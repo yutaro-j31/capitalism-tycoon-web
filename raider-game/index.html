@@ -6963,7 +6963,7 @@ function orgZoom(v){
 function openOrg(){
   closeOrg();
   const d = document.createElement('div'); d.id = 'orgovl';
-  d.innerHTML = `<div class="orgovl-h"><b>🏛 ${esc(S.company)} 組織図</b><span class="orgovl-b"><button class="btn sm" data-act="orgzoom" data-v="out">−</button><button class="btn sm" data-act="orgzoom" data-v="in">＋</button><button class="btn sm" data-act="orgzoom" data-v="fit">全体</button></span></div><div class="orgvp"><div class="oc-tree"></div></div><p class="note orgovl-f">カードの＋で開き、−で閉じます。ドラッグで移動、ピンチやボタンで拡大・縮小できます。この画面は表示専用です（課の設置や役員の任命は人事タブから）。</p><div class="btnrow orgovl-bt"><button class="btn gold" data-act="orgclose">← 人事へ戻る</button></div>`;
+  d.innerHTML = `<div class="orgovl-h"><b>${esc(S.company)} 組織図</b><span class="orgovl-b"><button class="btn sm" data-act="orgzoom" data-v="out">−</button><button class="btn sm" data-act="orgzoom" data-v="in">＋</button><button class="btn sm" data-act="orgzoom" data-v="fit">全体</button></span></div><div class="orgvp"><div class="oc-tree"></div></div><p class="note orgovl-f">カードの＋で開き、−で閉じます。ドラッグで移動、ピンチやボタンで拡大・縮小できます。この画面は表示専用です（課の設置や役員の任命は人事タブから）。</p><div class="btnrow orgovl-bt"><button class="btn gold" data-act="orgclose">← 人事へ戻る</button></div>`;
   document.body.appendChild(d);
   const vp = d.querySelector('.orgvp'), ptrs = new Map(); let lastD = 0;
   vp.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]); vp.setPointerCapture(e.pointerId); });

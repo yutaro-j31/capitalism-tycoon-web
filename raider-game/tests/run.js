@@ -6444,7 +6444,7 @@ async function testUip85(b) {
     for (const per of ['m', 'y']) { A.ui.gPer = per; A.renderAll(true); if (bad(document.getElementById('pbody').innerText)) o.graphPer = false; } if (o.graphPer !== false) o.graphPer = true;
     A.ui.accView = 'fs'; A.renderAll(true); o.fsBack = /純資産/.test(document.getElementById('pbody').innerText);
     /* the org chart opens, expands, zooms and closes */
-    A.act('orgfull', document.body); await wait(20); const ov = document.getElementById('orgovl'); o.orgOpen = !!ov && /組織図/.test(ov.innerText) && !bad(ov.innerText);
+    A.act('orgfull', document.body); await wait(20); const ov = document.getElementById('orgovl'); o.orgOpen = !!ov && /組織図/.test(ov.innerText) && !bad(ov.innerText); o.orgNoEmoji = !!ov && !/[\u{1F300}-\u{1FAFF}]/u.test(ov.innerText); /* rev85b: no emoji (rev80 UI rule) */
     if (ov) { const z = ov.querySelector('[data-act=orgzoom]'); if (z) z.click(); const e = ov.querySelector('[data-act=orgexp]'); if (e) e.click(); await wait(20); const ov2 = document.getElementById('orgovl'); o.orgOps = !!ov2 && !bad(ov2.innerText); const c = ov2 && ov2.querySelector('[data-act=orgclose]'); if (c) c.click(); await wait(20); o.orgClose = !document.getElementById('orgovl'); }
     /* a save from before the new fields loads, and the history starts again safely */
     const tx = JSON.parse(A.exportText()); delete tx.finHist; delete tx.finAcc; const m = A.importText(JSON.stringify(tx)); info.imp = m; o.oldSave = m === null && A.econCheck(A.S) === '';
