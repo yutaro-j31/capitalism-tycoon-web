@@ -902,7 +902,7 @@ async function testFeedback10(b) {
   const ph = await page(b, {...devices['iPhone 13']}); const q = ph.p;
   await q.click('[data-act=allu][data-v="1"]'); await q.click('[data-act=newgame]'); await q.click('[data-act=speed][data-v="0"]');
   await q.click('[data-act=why][data-v=cash]'); await q.click('#modal [data-act=bank]');
-  const bk = await q.evaluate(() => ({open: document.querySelector('#modal').innerText.includes('アトラス中央銀行'), o: document.documentElement.scrollWidth - innerWidth}));
+  const bk = await q.evaluate(() => ({open: document.querySelector('#modal').innerText.includes('キャピタリア中央銀行'), o: document.documentElement.scrollWidth - innerWidth}));
   await q.click('#modal [data-act=close]');
   await q.evaluate(() => { const A = window.__atlas, n = A.foundCompany('tyo', 'food', 10); A.ui.sel = n.id; A.ui.ctab = 'ceo'; });
   await q.click('[data-act=tab][data-v=market]'); await q.click('[data-act=listco]');
@@ -1118,7 +1118,7 @@ async function testFeedback12(b) {
   ok('feedback4: venture grades need an investment department; the CEO room accepts a typed amount', r.grade && r.amt, JSON.stringify(r));
   const ph = await page(b, {...devices['iPhone 13']}); const q = ph.p;
   await q.click('[data-act=allu][data-v="1"]'); await q.click('[data-act=newgame]'); await q.click('[data-act=speed][data-v="0"]');
-  await q.click('[data-act=tab][data-v=bank]'); const bank = await q.evaluate(() => ({ok: document.querySelector('#pbody').innerText.includes('アトラス中央銀行'), o: document.documentElement.scrollWidth - innerWidth}));
+  await q.click('[data-act=tab][data-v=bank]'); const bank = await q.evaluate(() => ({ok: document.querySelector('#pbody').innerText.includes('キャピタリア中央銀行'), o: document.documentElement.scrollWidth - innerWidth}));
   await q.evaluate(() => { const A = window.__atlas, S = A.S; S.won = true; S.settings.confirm = false; S.player.cash = 100; const c = S.cos.find(x => !x.priv && !x.ctrl); A.execBuy('P', c, A.sharesForMoney(c, 20)); A.ui.sel = c.id; A.ui.ctab = 'trade'; A.ui.sellF = .1; window.__c = c.id; });
   await q.click('[data-act=tab][data-v=market]');
   const h0 = await q.evaluate(() => window.__atlas.S.cos.find(x => x.id === window.__c).own.P);
