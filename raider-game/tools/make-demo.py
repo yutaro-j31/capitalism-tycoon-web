@@ -20,7 +20,7 @@ def section(s):
 
 
 EDITS = [
-    ('const DEMO = false;', 'const DEMO = true;'),
+    ('const DEMO_BUILD = false;', 'const DEMO_BUILD = true;'),
     ('<title>資本主義物語</title>', '<title>資本主義物語 体験版</title>'),
     ('<div class="brand"><b>資本主義</b>物語</div>', '<div class="brand"><b>資本主義</b>物語<small>体験版</small></div>'),
 ]

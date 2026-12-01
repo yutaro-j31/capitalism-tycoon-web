@@ -6352,8 +6352,64 @@ async function testDemoFb83(b) {
   console.log('demofb83', JSON.stringify(r));
   for (const [k, v] of Object.entries(r)) ok('demofb83: ' + k, v === true);
   ok('demofb83: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
-  ok('demofb83: the full game is not a demo', !require('fs').readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('const DEMO = true'));
+  ok('demofb83: the full game is not a demo', !require('fs').readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('const DEMO_BUILD = true') && require('fs').readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('const DEMO_BUILD = false;'));
   await ctx.close();
+}
+
+async function testGate84(b) {
+  /* rev84 App Store gate: window.__CS_GATE__ from the iOS wrapper. No gate or purchased: the full game. Gate closed: the demo's limits and end screen, purchase/restore buttons on the title and end screens (sent to csIap), __CS_setFull(true) lifts every limit at once without touching the save. The gate is never saved; the web demo build ignores it */
+  const file = 'file://' + path.join(ROOT, 'index.html');
+  const open = async (init, url) => { const ctx = await b.newContext({viewport: {width: 390, height: 844}}); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    if (init) await p.addInitScript(init); await p.goto(url || file); await p.waitForTimeout(400); return {ctx, p, errs}; };
+  const mock = (gate, price, seed) => { window.__CS_GATE__ = gate; if (price !== undefined) window.__CS_PRICE__ = price; window.__iap = []; window.webkit = {messageHandlers: {csIap: {postMessage: m => window.__iap.push(m)}}}; try { if (seed && !sessionStorage.getItem('__s')) { localStorage.setItem('atlas_capital_save_v1', seed); sessionStorage.setItem('__s', '1'); } } catch (e) { /* ignore */ } };
+  /* 1. no gate: the full game, unchanged */
+  { const {ctx, p, errs} = await open(null); const r = await p.evaluate(() => { const A = window.__atlas, M = document.getElementById('modal'); return {demo: A.DEMO, key: A.SAVE_KEY, btn: !!M.querySelector('[data-act=gatebuy]'), lock: !!M.querySelector('[data-act=scen] .ic-lock'), fn: typeof window.__CS_setFull, noop: window.__CS_setFull(true) === false && A.DEMO === false}; });
+    ok('gate84: no gate = the full game', r.demo === false && r.key === 'atlas_capital_save_v1' && !r.btn && !r.lock && r.noop, JSON.stringify(r)); ok('gate84: no gate, no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+  /* 2. purchased at launch: the full game */
+  { const {ctx, p, errs} = await open(`(${mock})({enabled: true, full: true}, '¥1,500')`); const r = await p.evaluate(() => { const A = window.__atlas, M = document.getElementById('modal'); return {demo: A.DEMO, btn: !!M.querySelector('[data-act=gatebuy]'), lock: !!M.querySelector('[data-act=scen] .ic-lock')}; });
+    ok('gate84: purchased at launch = the full game', r.demo === false && !r.btn && !r.lock, JSON.stringify(r)); ok('gate84: purchased, no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+  /* 3. gate closed: limits, buttons, end screens, purchase */
+  { const {ctx, p, errs} = await open(`(${mock})({enabled: true, full: false}, '¥1,500')`); const r = await p.evaluate(async () => { const A = window.__atlas, M = document.getElementById('modal'), o = {}, wait = ms => new Promise(f => setTimeout(f, ms));
+      o.key = A.SAVE_KEY === 'atlas_capital_save_v1' && A.DEMO === true && A.gateLocked();
+      const bb = M.querySelector('[data-act=gatebuy]'); o.titleBtns = !!bb && bb.textContent === 'フル版を購入（¥1,500）' && !!M.querySelector('[data-act=gaterestore]');
+      const sc = [...M.querySelectorAll('[data-act=scen]')]; o.locks = sc.filter(e => e.querySelector('.ic-lock')).length === sc.length - 1 && !sc.find(e => e.dataset.v === 'std').querySelector('.ic-lock');
+      bb.click(); M.querySelector('[data-act=gaterestore]').click(); await wait(20); o.sent = JSON.stringify(window.__iap) === '[{"action":"purchase"},{"action":"restore"}]';
+      M.querySelector('[data-act=scen][data-v=bubble]').click(); await wait(20); M.querySelector('[data-act=newgame]').click(); await wait(150); let S = A.S;
+      o.std = S.scen === 'std' && !S.allUnlocked; S.stage = 2; o.stageLim = A.has('short') && !A.has('pe') && !A.has('ceo');
+      o.noGateInSave = !/__CS_GATE__|gateLocked|"full"/.test(A.exportText());
+      for (let i = 0; i < 3; i++) A.step(); S.player.cash = 200; A.step(); await wait(30);
+      o.stageEnd = S.demoEnd === 'stage' && S.stage === 2 && /体験版はここまで/.test(M.innerText) && !!M.querySelector('#gatebuy [data-act=gatebuy]') && !!M.querySelector('#demofb a[href="https://x.com/capital_story1"]');
+      const w = S.week; A.step(); o.stops = S.week === w;
+      const nw = A.exportText(); o.cash = S.player.cash;
+      o.full = window.__CS_setFull(true) === true; await wait(30);
+      o.after = A.DEMO === false && !A.gateLocked() && M.hidden && !S.demoEnd && A.has('pe') !== undefined;
+      const saved = JSON.parse(localStorage.getItem('atlas_capital_save_v1') || 'null'); o.saveKept = !!saved && saved.week === w && !saved.demoEnd && Math.abs(saved.player.cash - o.cash) < 1e-9 && !/__CS_GATE__/.test(JSON.stringify(saved));
+      A.step(); o.goesOn = S.week === w + 1 && S.stage >= 3 && A.has('ceo');
+      o.twice = window.__CS_setFull(true) === false;
+      A.ui.tab = 'market'; A.renderAll(true); o.noBtnsLater = [...document.querySelectorAll('[data-act=gatebuy]')].every(e => !!e.closest('[hidden]')); A.showStart(true); o.noBtnsTitle = !M.querySelector('[data-act=gatebuy]') && !M.querySelector('[data-act=scen] .ic-lock'); A.closeModal();
+      return o; });
+    for (const [k, v] of Object.entries(r)) if (k !== 'cash') ok('gate84: closed: ' + k, v === true, JSON.stringify(r)); ok('gate84: closed, no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+  /* 4. five years end it too; no price injected: no price shown; a purchase on the title screen re-draws it unlocked */
+  { const {ctx, p, errs} = await open(`(${mock})({enabled: true, full: false})`); const r = await p.evaluate(async () => { const A = window.__atlas, M = document.getElementById('modal'), o = {}, wait = ms => new Promise(f => setTimeout(f, ms));
+      o.noPrice = M.querySelector('[data-act=gatebuy]').textContent === 'フル版を購入';
+      M.querySelector('[data-act=newgame]').click(); await wait(150); const S = A.S; S.week = 259; A.step(); A.step(); await wait(30);
+      o.timeEnd = S.demoEnd === 'time' && S.week === 260 && !!M.querySelector('#gatebuy');
+      M.querySelector('[data-act=restart]').click(); await wait(30); o.titleAgain = !!M.querySelector('#gatebuy');
+      window.__CS_setFull(true); await wait(30); o.titleOpen = !M.hidden && !!M.querySelector('[data-act=newgame]') && !M.querySelector('#gatebuy') && !M.querySelector('[data-act=scen] .ic-lock');
+      return o; });
+    for (const [k, v] of Object.entries(r)) ok('gate84: time: ' + k, v === true, JSON.stringify(r)); ok('gate84: time, no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+  /* 5. a full game already in the app's slot while the gate is closed: neither loaded nor written over */
+  const full = await (async () => { const {ctx, p} = await open(null); const t = await p.evaluate(() => { const A = window.__atlas; A.closeModal(); A.newGame(8401, 'normal', 'B', 'b', 'bubble', false); A.step(); return A.exportText(); }); await ctx.close(); return t; })();
+  { const {ctx, p, errs} = await open(`(${mock})({enabled: true, full: false}, '¥1,500', ${JSON.stringify(full)})`); const r = await p.evaluate(async (full) => { const A = window.__atlas, M = document.getElementById('modal'), o = {}, wait = ms => new Promise(f => setTimeout(f, ms));
+      o.trialSlot = A.SAVE_KEY === 'atlas_capital_save_v1_trial' && /製品版で遊んだセーブがあります/.test(M.innerText) && !M.querySelector('[data-act=continue]');
+      M.querySelector('[data-act=newgame]').click(); await wait(150); A.step(); A.save && A.save();
+      o.untouched = localStorage.getItem('atlas_capital_save_v1') === full && !localStorage.getItem('atlas_capital_save_v1_broken') && !!localStorage.getItem('atlas_capital_save_v1_trial');
+      return o; }, full);
+    for (const [k, v] of Object.entries(r)) ok('gate84: held: ' + k, v === true, JSON.stringify(r)); ok('gate84: held, no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
+  /* 6. the web demo build ignores the gate (and a purchase call) */
+  { const out = path.join(require('os').tmpdir(), 'atlas-demo-gate-test.html'); require('child_process').execFileSync('python3', [path.join(ROOT, 'tools', 'make-demo.py'), out]);
+    const {ctx, p, errs} = await open(`(${mock})({enabled: true, full: true}, '¥1,500')`, 'file://' + out); const r = await p.evaluate(() => { const A = window.__atlas, M = document.getElementById('modal'); return {demo: A.DEMO, key: A.SAVE_KEY, btn: !!M.querySelector('[data-act=gatebuy]'), set: window.__CS_setFull(true), still: A.DEMO}; });
+    ok('gate84: web demo build ignores the gate', r.demo === true && r.key === 'atlas_capital_demo_v1' && !r.btn && r.set === false && r.still === true, JSON.stringify(r)); ok('gate84: demo build, no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
 }
 
 (async () => {
@@ -6493,6 +6549,7 @@ async function testDemoFb83(b) {
     await testShort82(b);
     await testShort83(b);
     await testDemoFb83(b);
+    await testGate84(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
