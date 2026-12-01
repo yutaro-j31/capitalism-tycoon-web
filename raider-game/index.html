@@ -7470,7 +7470,7 @@ function tradeModel(c){ /* read-only except for the ui fields the existing actio
     else if (c.own.P > 0) { m.note = '本体で保有中の銘柄は空売りできません。全株売却すると空売りできます'; }
     else { m.max = Math.max(0, Math.min(cap, sharesForShort(c, sroom))); if (wholeSh('P')) m.max = roundSh(m.max); m.n = wholeSh('P') ? roundSh(m.max * tf) : m.max * tf; const q = m.n > 1e-9 ? quoteSell(c, m.n) : null; m.money = q ? q.n * q.avg : 0; ui.samt = m.money;
       const n0 = sp ? sp.n : 0, gross = m.money, fee = gross * .0025, net = gross - fee, liabAfter = q ? shortLiab() - n0 * c.price + (n0 + q.n) * q.mp : shortLiab(), lockAdd = q ? .5 * ((n0 + q.n) * q.mp - n0 * c.price) : 0, freeAfter = Math.max(0, S.player.cash + net - liabAfter * .5); /* BUG-98: the same arithmetic as execShort, shortLiab and freeCash */
-      m.rows = [['売却総額', fm(gross)], ['手数料（0.25%）', fm(fee)], ['現金に入る額', fm(net)], ['この銘柄で増える担保の拘束', fm(lockAdd)], ['約定後の担保の拘束（全銘柄・空売り時価の50%）', fm(liabAfter * .5)], ['約定後に使える現金（空売り代金の半分は担保として拘束・残り半分は使える）', fm(freeAfter)], ['平均単価 → 売却後の株価', q ? `${fp(q.avg)} → ${fp(q.mp)}` : '—']];
+      m.rows = [['売却総額', fm(gross)], ['手数料（0.25%）', fm(fee)], ['現金に入る額', fm(net)], ['この銘柄で増える担保の拘束', fm(lockAdd)], ['約定後の担保の拘束（全銘柄・空売り時価の50%）', fm(liabAfter * .5)], ['約定後に使える現金', fm(freeAfter)], ['空売り代金の扱い', '半分は担保として拘束・残り半分は使える'], ['平均単価 → 売却後の株価', q ? `${fp(q.avg)} → ${fp(q.mp)}` : '—']];
       m.can = m.n > 1e-9 && !ban && m.money <= sroom + 1e-9; m.note = cap <= 1e-9 ? '貸株の上限（発行済株式の' + pc(shortCap(), 0) + '）に達しています' : '純資産が空売り残高の30%を下回ると強制買い戻し（踏み上げ）'; }
   } else if (k === 'U') { m.avail = ''; m.note = '個人口座ではオプションを買えません（会社の口座で）'; m.act = 'buyopt'; m.label = '購入する'; m.cls = 'gold';
   } else {

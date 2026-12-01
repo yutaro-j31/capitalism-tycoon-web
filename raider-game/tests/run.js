@@ -5947,8 +5947,8 @@ async function testCov77(b) {
     /* ---- T16: save and load ---- */
     for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; } /* real weeks before saving (the save check rejects a record left by the direct week jumps above) */ const covS = covJ(c), debtS = c.debt; const tx = A.exportText(), S0 = A.S; info.ps = (() => { try { const x = A.parseSave(tx); return x && x.err ? x.err : typeof x; } catch (e) { return String(e).slice(0, 200); } })(); info.imp = A.importText(tx); info.terr = A.trialErr; S = A.S; const c2 = A.coById(c.id); out.T16 = S !== S0 && !!c2 && JSON.stringify(A.covOf(c2)) === covS && c2.debt === debtS && c2.pe.owner === 'P' && A.bankLock(c2) && A.econCheck(S) === ''; info.T16 = [!!c2, c2 && JSON.stringify(A.covOf(c2)), c2 && c2.debt === debtS, c2 && c2.pe.owner, c2 && A.bankLock(c2), A.econCheck(S)];
     /* ---- T12 / T11: further sales P → AI → AI keep the contract; an AI buyer's extra borrowing is the only change in debt ---- */
-    const cc = c2, e5 = A.ebitda(cc), pre = cc.debt, total = cc.price * cc.shares, acq = Math.min(total * .5, Math.max(0, e5 * 5 - pre)); toQ(cc, S.pe.firms[0]); const d1 = cc.debt; toQ(cc, S.pe.firms[1]);
-    out.T12 = JSON.stringify(A.covOf(cc)) === cov0 && cc.lockR === lock0 && A.bankLock(cc) && cc.pe.owner === S.pe.firms[1].id; out.T11debt = Math.abs(d1 - pre - acq) < 1e-6; info.T11 = [pre, d1, acq, cc.debt];
+    const cc = c2, lockPre = cc.lockR, e5 = A.ebitda(cc), /* rev79: the company's own rate just before the sales (bank control no longer writes it) */ pre = cc.debt, total = cc.price * cc.shares, acq = Math.min(total * .5, Math.max(0, e5 * 5 - pre)); toQ(cc, S.pe.firms[0]); const d1 = cc.debt; toQ(cc, S.pe.firms[1]);
+    out.T12 = JSON.stringify(A.covOf(cc)) === covS && /* rev79: compared with the contract just before the save (refinancing now thins the add-on kept on the contract) */ cc.lockR === lockPre && A.bankLock(cc) && cc.pe.owner === S.pe.firms[1].id; out.T11debt = Math.abs(d1 - pre - acq) < 1e-6; info.T11 = [pre, d1, acq, cc.debt];
     /* ---- T08: the week before the date refused; on the date allowed (no new breach: debt brought down) ---- */
     S.player.cash = 1e5; const eq2 = cc.price * cc.shares; A.covOf(cc).bank = S.week + 1; A.peBuySecondary(cc, 'P', eq2); A.recomputeCtrl(); const r8a = A.specialDividend(cc, .01); S.week = A.covOf(cc).bank; cc.cash = Math.max(cc.cash, 1); const r8b = A.specialDividend(cc, .01);
     out.T08 = cc.pe.owner === 'P' && r8a === 0 && r8b > 0 && !A.bankLock(cc);
@@ -6007,7 +6007,7 @@ async function testCov78(b) {
     /* T06: the limits met again: br back to 0; the bank's date is left as it was */
     const bk = A.covOf(d).bank; Object.assign(A.covOf(d), {lev: 1e3, cover: 0, br: 1}); q13(); A.covStep(); out.T06 = A.covOf(d).br === 0 && A.covOf(d).bank === bk;
     /* T07: no debt, or no covenants: nothing happens and nothing is made up */
-    const e = mk(); A.peClose(e, 'テスト'); e.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; e.debt = 0; const f = mk(); A.peClose(f, 'テスト'); delete f.cov; q13(); A.covStep(); out.T07 = A.covOf(e).br === 0 && !A.bankLock(e) && !A.covOf(f) && !A.bankLock(f);
+    const e = mk(); A.peClose(e, 'テスト'); e.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; e.debt = 0; const f = mk(); A.peClose(f, 'テスト'); delete f.cov; q13(); A.covStep(); out.T07 = (!A.covOf(e) || A.covOf(e).br === 0) && !A.bankLock(e) /* rev79 COV-02: with no debt the contract ends */ && !A.covOf(f) && !A.bankLock(f);
     /* T08: the date */
     S.week = A.covOf(d).bank - 1; out.T08 = A.specialDividend(d, .01) === 0; S.week = A.covOf(d).bank; d.cash = Math.max(d.cash, 1); out.T08b = A.specialDividend(d, .01) > 0;
     /* T13: the waiver by the company that is in control now (closed investment) */
