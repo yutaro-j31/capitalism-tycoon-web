@@ -6057,24 +6057,14 @@ function demoBlocked(a, el){ const v = el && el.dataset ? el.dataset.v : null; r
 function demoEnd(why){
   if (!S.demoEnd) { S.demoEnd = why; news(why === 'stage' ? `【体験版】${S.company}は「経営者」の段階に届きました。体験版はここまでです` : '【体験版】5年間の体験期間が終わりました', 'you'); try { save(); } catch (e) { /* storage refused */ } }
   ui.speed = 0; if (ui.sim) return;
-  demoFbInit();
   openModal(`<h2>体験版はここまでです</h2><p class="lede">${S.demoEnd === 'stage' ? '経営権の取得（または純資産15,000,000,000円）に届き、「経営者」の段階に入りました。' : '5年間の体験期間が終わりました。'}遊んでいただきありがとうございます。</p>
     <div class="kv"><div><span>会社の純資産</span><b>${fm(netWorth('P'))}</b></div><div><span>経過</span><b>${Math.floor(S.week / 52)}年${S.week % 52}週</b></div><div><span>難易度</span><b>${(DIFF[S.diff] || DIFF.normal).n}</b></div></div>
     <h3>製品版でできること</h3><ul class="ul"><li>子会社の経営（配当・価格・広告・増資・社債・合併）と会社の創業</li><li>委任状争奪戦・オプション・研究ツリー</li><li>LBO・事業売却・持株会社の上場・非公開化（「財閥」の段階）</li><li>PE投資とファンドの組成・運用、ベンチャー投資、自社のIPO</li><li>不動産開発と建設の3Dアニメーション</li><li>ほかの4シナリオ（バブル崩壊直後・超円高・巨人の時代・個人トレーダーから）</li></ul>
-    <div class="demofb" id="demofb"><h3>感想をお聞かせください</h3><p class="note">遊んでみての感想（面白かった点・分かりにくかった点・不具合など）を書いていただけると、製品版の改善に使います。ボタンを押すと、このページのコメント欄が開きます。</p><button type="button" class="btn gold" data-act="demofb">感想を書く</button><p class="note" id="demofbmsg" role="status"></p></div>
+    <div class="demofb" id="demofb"><h3>感想をお聞かせください</h3><p class="note">遊んでみての感想（面白かった点・分かりにくかった点・不具合など）は、Xの固定ポストへの返信で受け付けています。製品版の改善に使います。</p><a class="btn gold" href="${DEMO_FB_URL}" target="_blank" rel="noopener noreferrer">Xで感想を書く</a></div>
     <p class="note">「セーブを書き出す」で保存したテキストは、製品版の「セーブファイルから続きを遊ぶ」で読み込めます。</p>
     <div class="btnrow"><button type="button" class="btn" data-act="savemgr">セーブを書き出す</button><button type="button" class="btn" data-act="restart">体験版を最初から</button></div>`);
 }
-/* rev83: the demo's feedback goes to the published page's own comments (capability "comments", composer_only: the viewer's own comment box, no consent asked).
-   Outside claude.ai (a downloaded file) there is no comment box: the button says so. Nothing here touches the game state or its random numbers. */
-let demoFbApi; /* undefined: not asked yet; null: not available here */
-function demoFbInit(){ if (demoFbApi !== undefined) return; demoFbApi = null; try { const C = window.claude; if (C && typeof C.use === 'function') C.use('comments').then(x => { demoFbApi = x || null; }, () => { demoFbApi = null; }); } catch (e) { demoFbApi = null; } }
-function demoFb(){
-  const box = document.getElementById('demofb'), msg = document.getElementById('demofbmsg'), say = t => { if (msg) msg.textContent = t; };
-  if (!box) return;
-  if (!demoFbApi || typeof demoFbApi.openComposer !== 'function') { say('この画面ではコメント欄を開けません。公開ページ（claude.ai）で遊んでいる場合は、画面右上のコメント機能から感想を書けます。'); return; }
-  demoFbApi.openComposer({element: box}).then(r => say(r && r.opened ? 'コメント欄に感想を書いて送信してください。' : 'コメント欄を開けませんでした。もう一度押すか、画面右上のコメント機能から書いてください。'), () => say('コメント欄を開けませんでした。画面右上のコメント機能から書いてください。'));
-}
+const DEMO_FB_URL = 'https://x.com/capital_story1'; /* rev83b: the X account whose pinned post takes the demo's feedback as replies (opened in a new tab) */
 function parseSave(text){ try { const o = migrate(JSON.parse(text)); return o && trialLoad(o) && (!DEMO || demoSaveOk(o)) ? o : null; } catch (e) { return null; } }
 function loadSave(){
   let raw = null; try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { return null; }
@@ -8784,7 +8774,6 @@ case 'foundsh2': if (finite(+v)) ui.foundSh = clamp(r3((ui.foundSh || 100) + +v)
     case 'clogo': ui.clogo = +v; showStart(!!el.dataset.fresh); return;
     case 'unsaved':
     case 'savemgr': showSaveMgr(); return;
-    case 'demofb': demoFb(); return;
     case 'filesave': saveToFile(); return;
     case 'icopen': ui.icOpen = !ui.icOpen; break;
     case 'hqbuild': if (hqBuild(ui.hqbCity && CITY[ui.hqbCity] ? ui.hqbCity : office().city)) toast('自社ビルの建設を始めました'); else toast('建設できません（現金が足りないか、すでにあります）', true); break;
