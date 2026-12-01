@@ -12,7 +12,8 @@
   --panel:#0f2438; --panel-2:#15314a; --line:#23435f; --ink:#e8eef2; --mute:#8fa8ba;
   --gold:#f2b632; --up:#48c48c; --down:#f06a5d; --warn:#f2a03d;
   --r1:#ff7f5c; --r2:#3cc8d1; --r3:#b994ff; --pub:#56708a;
-  --f-display:'Dela Gothic One','Hiragino Sans','Noto Sans JP',system-ui,sans-serif;
+  --f-display:'Hiragino Sans','Noto Sans JP',system-ui,sans-serif; /* rev80 UI: no ultra-black face; weight and size do the work */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; /* rev80 UI: the one spacing scale */
   --f-body:'Noto Sans JP','Hiragino Sans','Yu Gothic',system-ui,sans-serif;
   --f-mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   color-scheme:dark;
@@ -20,16 +21,16 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--sea-deep);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--sea-deep);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.65;letter-spacing:.02em;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-#app{display:flex;flex-direction:column;min-height:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;gap:10px}
+#app{display:flex;flex-direction:column;min-height:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:var(--s3);gap:var(--s3)}
 
 /* header */
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:linear-gradient(180deg,var(--panel-2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:10px 14px}
-.brand{font-family:var(--f-display);font-size:20px;letter-spacing:.04em;line-height:1;white-space:nowrap}
-.brand b{color:var(--gold);font-weight:400}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s4);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:var(--s3) var(--s4)}
+.brand{font-family:var(--f-display);font-size:20px;font-weight:600;letter-spacing:.06em;line-height:1;white-space:nowrap}
+.brand b{color:var(--gold);font-weight:600}
 .brand small{display:block;font-family:var(--f-body);font-size:10px;letter-spacing:.18em;color:var(--mute);margin-top:4px}
 .date{display:flex;flex-direction:column;font-size:11px;color:var(--mute);line-height:1.35;min-width:0}
 .date b{font-size:14px;color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:16em}
@@ -38,10 +39,10 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .field.name label{min-width:4em}
 .stats{display:flex;flex-wrap:wrap;gap:6px 16px;flex:1;min-width:0}
 .stat{display:flex;flex-direction:column;min-width:74px}
-.stat span{font-size:10px;letter-spacing:.12em;color:var(--mute)}
+.stat span{font-size:10px;letter-spacing:.04em;color:var(--mute)}
 .stat b{font-family:var(--f-mono);font-size:15px;font-weight:600}
 .stat b small.sub{display:block;font-size:10px;font-weight:400;color:var(--mute);letter-spacing:0}
-.stat.nw b{color:var(--gold)}
+.stat.nw{flex-basis:100%;order:-1}.stat.nw b{color:var(--gold);font-size:20px;white-space:nowrap} /* rev80 UI: the goal number, on its own line and larger than the rest */
 .speed{display:flex;gap:4px;align-items:center}
 .speed button{background:var(--sea-deep);border:1px solid var(--line);border-radius:9px;min-width:44px;height:38px;padding:0 10px;font-family:var(--f-mono);font-size:13px}
 .speed button.on{background:var(--gold);border-color:var(--gold);color:#1b1404;font-weight:600}
@@ -73,7 +74,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .tabs button.on{color:var(--ink);border-bottom-color:var(--gold);font-weight:700}
 .badge{display:inline-block;background:var(--down);color:#fff;font-size:10px;border-radius:9px;padding:0 6px;margin-left:4px;font-family:var(--f-mono)}
 .pbody{padding:12px;overflow:auto;flex:1;min-height:0}
-.pbody h3{font-size:12px;letter-spacing:.14em;color:var(--mute);margin:16px 0 8px;font-weight:500}
+.pbody h3{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:var(--s5) 0 var(--s2);font-weight:500}
 .pbody h3:first-child{margin-top:0}
 
 /* lists */
@@ -90,6 +91,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .up{color:var(--up)} .down{color:var(--down)}
 .tag{font-size:10px;border-radius:6px;padding:1px 6px;font-weight:700;flex:none;letter-spacing:.04em}
 .tag.cheap{background:rgba(72,196,140,.16);color:var(--up)}
+.ic{display:inline-block;vertical-align:-1px}
 .selfchart{width:100%;height:80px;display:block;margin-top:8px}
 .tag.own{background:rgba(242,182,50,.18);color:var(--gold,#f2b632);margin-left:6px}.tag.sale{background:rgba(120,170,255,.16);color:#8fb6ff;margin-left:6px}
 details.fold{margin:10px 0}details.fold>summary{cursor:pointer;list-style:none}details.fold>summary::-webkit-details-marker{display:none}details.fold.forsale{border-left:3px solid rgba(120,170,255,.45);padding-left:8px}
@@ -199,7 +201,7 @@ h4.sub{margin:14px 0 4px;font-size:13px}
 .offer.tip{border-color:var(--warn);background:rgba(242,160,61,.06)}
 .link{background:none;border:0;padding:0;color:var(--gold);text-decoration:underline;font-size:inherit;min-height:0}
 .ownlist small{color:var(--mute);font-size:10px}
-.note{font-size:12px;color:var(--mute);margin:-2px 0 8px}
+.note{font-size:12px;color:var(--mute);margin:-2px 0 var(--s2);line-height:1.7}
 .box.war{border-color:var(--down);background:rgba(240,106,93,.06)}
 .shr{display:grid;grid-template-columns:auto minmax(60px,1fr) auto;gap:6px 10px;align-items:center;font-size:12px}
 .shr i{display:block;height:8px;border-radius:4px;background:var(--sea-deep);overflow:hidden}
@@ -210,22 +212,22 @@ h4.sub{margin:14px 0 4px;font-size:13px}
 /* company detail */
 .back{background:none;border:0;color:var(--mute);padding:6px 0;min-height:36px;font-size:13px}
 .cohead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.cohead h2{font-family:var(--f-display);font-weight:400;font-size:19px;margin:2px 0 0;line-height:1.25;text-wrap:balance}
+.cohead h2{font-family:var(--f-display);font-weight:600;font-size:19px;margin:2px 0 0;line-height:1.25;text-wrap:balance}
 .cohead .meta{font-size:11px;color:var(--mute);letter-spacing:.06em}
 .cohead .px{text-align:right;font-family:var(--f-mono);font-size:20px;font-weight:600;white-space:nowrap}
 .cohead .px small{display:block;font-size:12px;font-weight:400}
 canvas.chart{width:100%;height:120px;display:block;margin:10px 0 4px}
-.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);margin-top:var(--s2)}
 .kv div{display:flex;flex-direction:column;min-width:0}
-.kv span{font-size:10px;color:var(--mute);letter-spacing:.08em}
+.kv span{font-size:11px;color:var(--mute);letter-spacing:.02em}
 .kv b{font-family:var(--f-mono);font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ownbar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--pub)}
 .ownbar i{display:block;height:100%}
 .ownlist{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12px}
 .ownlist li{display:flex;align-items:center;gap:6px}
 .ownlist b{margin-left:auto;font-family:var(--f-mono);font-weight:600}
-.box{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:14px;background:rgba(7,26,44,.45)}
-.box h4{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.box{border:1px solid var(--line);border-radius:12px;padding:var(--s3);margin-top:var(--s4);background:rgba(7,26,44,.45)}
+.box h4{margin:0 0 var(--s2);font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:var(--s2)}
 .box h4 small{font-weight:400;color:var(--mute);font-size:11px}
 .box.ceo{border-color:rgba(242,182,50,.55)}
 .box p{margin:6px 0;font-size:12px;color:var(--mute)}
@@ -244,7 +246,7 @@ canvas.chart{width:100%;height:120px;display:block;margin:10px 0 4px}
 .field input,.field select{flex:1;min-width:0;background:var(--sea-deep);border:1px solid var(--line);border-radius:9px;color:var(--ink);height:40px;padding:0 10px;font-family:var(--f-mono);font-size:16px}
 .field select{font-family:var(--f-body);font-size:16px;width:0;flex:1 1 0;max-width:100%;text-overflow:ellipsis} /* 16px: no zoom on focus on iPhone; width 0: the select never widens the page */
 html,body{max-width:100%;overflow-x:hidden}
-.preview{font-size:12px;font-family:var(--f-mono);color:var(--ink);background:var(--sea-deep);border-radius:8px;padding:8px 10px;margin-top:8px;line-height:1.7}
+.preview{font-size:12px;font-family:var(--f-mono);color:var(--ink);background:var(--sea-deep);border-radius:8px;padding:var(--s2) var(--s3);margin-top:var(--s2);line-height:1.7}
 .preview em{font-style:normal;color:var(--mute);font-family:var(--f-body)}
 
 /* leaderboard / news */
@@ -264,7 +266,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .news .k-you{border-left:3px solid var(--gold);padding-left:8px}
 .news .k-warn{border-left:3px solid var(--down);padding-left:8px}
 .news .k-earn{border-left:3px solid var(--pub);padding-left:8px}
-.offer{border:1px solid var(--gold);border-radius:12px;padding:12px;margin-bottom:10px;background:rgba(242,182,50,.06)}
+.offer{border:1px solid var(--gold);border-radius:12px;padding:var(--s3);margin-bottom:var(--s3);background:rgba(242,182,50,.06)}
 .offer p{margin:0 0 4px}
 .empty{color:var(--mute);font-size:13px;padding:18px 4px;text-align:center}
 
@@ -275,8 +277,8 @@ html,body{max-width:100%;overflow-x:hidden}
 @keyframes tin{from{opacity:0;transform:translateY(8px)}}
 .modal{position:fixed;inset:0;background:rgba(3,12,22,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .sheet{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-width:560px;width:100%;max-height:100%;overflow:auto;padding:22px}
-.sheet h1{font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.1;margin:0}
-.sheet h1 b{color:var(--gold);font-weight:400}
+.sheet h1{font-family:var(--f-display);font-weight:600;font-size:30px;line-height:1.2;letter-spacing:.06em;margin:0}
+.sheet h1 b{color:var(--gold);font-weight:600}
 .sheet .lede{color:var(--mute);margin:8px 0 14px}
 .sheet ol{padding-left:20px;margin:0 0 14px;font-size:13px;display:flex;flex-direction:column;gap:6px}
 .sheet .goal{background:var(--sea-deep);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:14px}
@@ -325,7 +327,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .scr-h small{color:var(--mute)}.scr select{width:100%;min-height:40px;margin:6px 0}
 .scr .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .wl h3{margin-top:0}
-.cmp{border:1px solid var(--gold);border-radius:12px;padding:10px;margin:8px 0;background:rgba(242,182,50,.04)}
+.cmp{border:1px solid var(--gold);border-radius:12px;padding:var(--s3);margin:var(--s2) 0;background:rgba(242,182,50,.04)}
 .cmp svg{display:block;margin:0 auto;max-width:240px;width:100%;height:auto}
 .cmp table{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}.cmp td,.cmp th{padding:4px;border-bottom:1px solid var(--line);text-align:right}.cmp td:first-child,.cmp th:first-child{text-align:left}
 .cmp th{font-weight:500}.cmp .best{color:var(--up);font-weight:700}
@@ -357,7 +359,7 @@ body.has-dock .pbody{padding-bottom:84px}
 .cashsplit{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:12px;margin-top:6px}.cashsplit b{font-family:var(--f-mono);text-align:right}
 .hscroll{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;-webkit-overflow-scrolling:touch;max-width:100%}
 .hscroll>*{flex:0 0 86%;scroll-snap-align:center;min-width:0}
-.wcard{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(255,255,255,.02)}
+.wcard{border:1px solid var(--line);border-radius:12px;padding:var(--s3);background:rgba(255,255,255,.02)}
 .wcard.on{border-color:var(--gold)}.wcard h4{margin:6px 0 4px}.wcard p{font-size:12px;color:var(--mute);margin:0 0 6px;line-height:1.6}
 .wcard .ico{font-size:30px;line-height:1}
 .mcard{border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -435,7 +437,7 @@ button[data-act=step]{white-space:nowrap}
 <body>
 <div id="app">
   <header class="top">
-    <div class="brand"><b>資本主義</b>物語<small>GLOBAL RAID SIMULATOR</small></div>
+    <div class="brand"><b>資本主義</b>物語</div>
     <div class="date" id="date"></div>
     <div class="stats" id="stats"></div>
     <div class="speed" id="speed">
@@ -1038,7 +1040,7 @@ function bankHTML(){
     <p class="lbl">借りる</p><div class="btnrow">${amts.map(a => `<button class="btn sm buy" data-act="bankb" data-v="${a}">${fm(a)}</button>`).join('')}<button class="btn sm buy" data-act="bankb" data-v="${room}" ${room > .01 ? '' : 'disabled'}>枠いっぱい（${fm(room)}）</button></div>
     <p class="lbl">返す</p><div class="btnrow">${[5, 20].filter(a => a < (p.bank || 0)).map(a => `<button class="btn sm" data-act="bankr" data-v="${a}" ${freeCash() >= a - 1e-9 ? '' : 'disabled'}>${fm(a)}</button>`).join('')}<button class="btn sm" data-act="bankr" data-v="${p.bank || 0}" ${(p.bank || 0) > 0 && freeCash() > 1e-9 ? '' : 'disabled'}>${freeCash() >= (p.bank || 0) - 1e-9 ? '全額' : '返せる額'}（${fm(Math.min(p.bank || 0, freeCash()))}）</button></div>${freeCash() < p.cash - 1e-9 ? `<p class="note">現金 ${fm(p.cash)}のうち${fm(p.cash - freeCash())}は空売りの担保なので返済に使えません（使える現金 ${fm(freeCash())}）。</p>` : ''}
     <p class="note">利息は毎週現金から支払います。担保の価値が下がって融資枠を大きく超えると返済を求められます。</p>`;
-  return `${debtBox()}${govBox()}${sbBox()}<h1 style="font-size:22px">🏦 キャピタリア中央銀行</h1><p class="lede">ようこそ。${preCo() ? `${esc(S.pname)}様の個人向け融資（保有株を担保にした証券担保ローン）の窓口です。会社名義の半分までお貸しします。` : `${esc(S.company)}本体への融資窓口です。`}今日はどういったご用件で？</p>
+  return `${debtBox()}${govBox()}${sbBox()}<h1 style="font-size:22px">キャピタリア中央銀行</h1><p class="lede">${preCo() ? `${esc(S.pname)}様の個人向け融資（保有株を担保にした証券担保ローン）の窓口です。会社名義の半分までお貸しします。` : `${esc(S.company)}本体への融資窓口です。`}今日はどういったご用件で？</p>
   <div class="seg">${[['loan', 'ビジネスローン'], ['line', 'クレジットライン']].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="banktab" data-v="${k}">${l}</button>`).join('')}</div>
   ${tab === 'loan' ? loan : line}`;
 }
@@ -1384,8 +1386,8 @@ function pitchMore(){ /* the second wave of ideas: CFO, pre-emptive M&A, subsidi
       send(hr.n, 'CHRO（人事責任者）', `${r.n}が${p.n}（${roleName(p)}・能力${Math.round(topSkill(p))}）の引き抜きを狙っているようです。満足度は${(p.mood * 100).toFixed(0)}。年俸を15%上げて囲い込みましょう（定着しやすくなります）。`, {t: 'keep', pid: p.id}, `年俸を${fm(p.sal * .15)}上げる`); }
   }
 }
-function debateCard(it){ return `<div class="offer story"><p><b>⚖️ 幹部の意見が割れています</b><small class="note">（${shortDate(it.exp)}まで）</small></p>${it.opts.map((o, i) => `<div class="cand"><p><b>${esc(o.role)}・${esc(o.who)}</b>：${o.text}</p><div class="btnrow"><button class="btn ${i ? 'buy' : 'sell'}" data-act="debate" data-id="${it.id}" data-v="${i}">${esc(o.role)}に従う（${esc(o.why)}）</button></div></div>`).join('')}<div class="btnrow"><button class="btn" data-act="debate" data-id="${it.id}" data-v="-1">どちらもしない</button></div></div>`; }
-function pitchCard(it){ return `<div class="offer story"><p><b>💼 ${esc(it.role)}・${esc(it.who)}からの提案</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${it.text}</p><div class="btnrow"><button class="btn gold" data-act="pitch" data-id="${it.id}" data-v="1">任せる（${esc(it.why)}）</button>${pitchAlt(it) ? `<button class="btn" data-act="pitch" data-id="${it.id}" data-v="2" ${pitchAlt(it).ok ? '' : 'disabled'}>${pitchAlt(it).label}</button>` : ''}<button class="btn" data-act="pitch" data-id="${it.id}" data-v="0">見送る</button></div></div>`; }
+function debateCard(it){ return `<div class="offer story"><p><b>幹部の意見が割れています</b><small class="note">（${shortDate(it.exp)}まで）</small></p>${it.opts.map((o, i) => `<div class="cand"><p><b>${esc(o.role)}・${esc(o.who)}</b>：${o.text}</p><div class="btnrow"><button class="btn ${i ? 'buy' : 'sell'}" data-act="debate" data-id="${it.id}" data-v="${i}">${esc(o.role)}に従う（${esc(o.why)}）</button></div></div>`).join('')}<div class="btnrow"><button class="btn" data-act="debate" data-id="${it.id}" data-v="-1">どちらもしない</button></div></div>`; }
+function pitchCard(it){ return `<div class="offer story"><p><b>${esc(it.role)}・${esc(it.who)}からの提案</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${it.text}</p><div class="btnrow"><button class="btn gold" data-act="pitch" data-id="${it.id}" data-v="1">任せる（${esc(it.why)}）</button>${pitchAlt(it) ? `<button class="btn" data-act="pitch" data-id="${it.id}" data-v="2" ${pitchAlt(it).ok ? '' : 'disabled'}>${pitchAlt(it).label}</button>` : ''}<button class="btn" data-act="pitch" data-id="${it.id}" data-v="0">見送る</button></div></div>`; }
 function pitchAlt(it){ /* a second way to do the same thing: pay in cash instead of borrowing */
   const a = it.act || {};
   if (a.t === 'prop') { const p = S.props.find(x => x.id === a.pid); if (!p || p.own) return null; const need = propQuote(p, 1, 0).need; return {label: `現金で買う（借入なし・${fm(need)}）`, ok: canSpendP(need), act: Object.assign({}, a, {ltv: 0})}; }
@@ -2466,7 +2468,7 @@ function fundTopUp(f, c, lead, why){ /* BAL-08: working capital below the floor.
   if (fundMode(f) === 'auto' && need <= peStats(c).inv * .15) { if (!fundInject(f, c, need, why)) c.pe.injNo = fundInjOk(f, c, need); return; }
   fundAsk(f, 'inj', {cid: c.id, name: c.name, amt: need, why, exp: c.crisis ? Math.min(c.crisis.due - 1, S.week + 4) : S.week + 4}); }
 function fundInjCard(it){ const f = fundBy(it.fid), c = coById(it.cid); if (!f || !c) return ''; const no = fundInjOk(f, c, it.amt);
-  return `<div class="offer"><p><b>🏦 ファンドの追加出資の提案：${esc(c.name)}</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>${esc(f.n)}の責任者が、${esc(it.why)}のため、ファンドの資金から${fm(it.amt)}を出資したいと提案しています（GP負担 ${fm(it.amt * gpRatio(f))}）。手元資金 ${fm(c.cash)}・負債 ${fm(c.debt)}。${no ? `<br><small class="note warn">今は実行できません：${no}</small>` : ''}</p>
+  return `<div class="offer"><p><b>ファンドの追加出資の提案：${esc(c.name)}</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>${esc(f.n)}の責任者が、${esc(it.why)}のため、ファンドの資金から${fm(it.amt)}を出資したいと提案しています（GP負担 ${fm(it.amt * gpRatio(f))}）。手元資金 ${fm(c.cash)}・負債 ${fm(c.debt)}。${no ? `<br><small class="note warn">今は実行できません：${no}</small>` : ''}</p>
     <div class="btnrow"><button class="btn gold" data-act="fundinj" data-id="${it.id}" data-v="ok" ${no ? 'disabled' : ''}>出資する</button><button class="btn" data-act="fundinj" data-id="${it.id}" data-v="no">見送る</button></div></div>`; }
 function fundPlan(c){ /* BAL-08: the fund team's version of the 100-day plan: the same steps, but it keeps 5% of sales in cash (spending below that is skipped, never borrowed) */
   if (!pe100Plan(c).ok) return false; const id = c.id;
@@ -2520,7 +2522,7 @@ function fundRecapSettle(f, c, cap, why){ /* rev26 BUG-93: one calculation for a
   return P.amt; }
 function fundActCard(it){ const f = fundBy(it.fid); if (!f) return ''; const c = it.cid && coById(it.cid), d = it.did && (S.pe.deals || []).find(x => x.id === it.did), no = fundActWhy(it);
   const body = it.act === 'search' ? `${FUND_STRAT[f.strat].n}に合う案件を仲介会社に探してもらう（費用 上限${fm(it.amt)}・GPの現金から）` : it.act === 'bid' && it.bolt ? `${esc(d ? d.name : '')}を${esc(coById(it.bolt) ? coById(it.bolt).name : '')}に追加買収（必要資金 上限${fm(it.out)}＋統合費用${fm(it.integ || 0)}をファンドから出資・新しい借入なし）` : it.act === 'dd' ? `${esc(d ? d.name : '')}のデューデリジェンス（費用 上限${fm(it.amt)}・GPの現金から）` : it.act === 'bid' ? `${esc(d ? d.name : '')}に入札（必要資金 上限${fm(it.out)}・LBO${pc(it.lev, 0)}${it.recap > 1e-6 ? `・買収後に${fm(it.recap)}を出資して借入を返済する再建計画を含む` : ''}${it.wc > 1e-6 ? `・運転資金の余裕${fm(it.wc)}を出資` : ''}・ファンドの資金）` : it.act === 'plan' ? `${esc(c ? c.name : '')}の100日計画：方針「${POLICY[it.pol] ? POLICY[it.pol].n : ''}」・任せ方「自動」・${esc(it.what || '')}（投資先の資金・運転資金の下限は売上の5%）` : it.act === 'review' ? `${esc(c ? c.name : '')}：${(it.acts || []).map(a => ({ceo: 'CEOの起用', cost: 'コスト改革', repay: `借入返済（上限${fm(it.amt)}・投資先の資金）`})[a]).join('・')}` : it.act === 'exit' ? `${esc(c ? c.name : '')}の売却手続きを開始（${esc(it.why || '')}）` : `${esc(c ? c.name : '')}に${fm(it.amt)}を追加出資（${esc(it.why || '')}・ファンドの資金・GP負担 ${fm(it.amt * gpRatio(f))}）`;
-  return `<div class="offer"><p><b>🏦 ${esc(f.n)}：${FACT[it.act]}の提案</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>${body}</p>${no ? `<p class="note warn">今は実行できません：${no}</p>` : ''}
+  return `<div class="offer"><p><b>${esc(f.n)}：${FACT[it.act]}の提案</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>${body}</p>${no ? `<p class="note warn">今は実行できません：${no}</p>` : ''}
     <div class="btnrow"><button class="btn gold" data-act="fundact" data-id="${it.id}" data-v="ok" ${no ? 'disabled' : ''}>承認する</button><button class="btn" data-act="fundact" data-id="${it.id}" data-v="no">見送る</button></div></div>`; }
 function fundPlanRun(f, c, lead){ /* the plan with its policy, as one step */ const p = c.pe, e = ebitda(c), pol = e > 0 && c.debt / e > 3 ? 'fix' : e <= 0 ? 'fix' : 'bal';
   if (!p.pol) { c.deleg = pol; c.dm = 'auto'; c.lim = Object.assign({ad: .02, rt: 'BBB'}, c.lim || {}, {cash: .05}); p.pol = {w: S.week, pol, mode: 'auto', by: lead.id}; S.inbox = S.inbox.filter(i => !(i.kind === 'pepol' && i.cid === c.id)); }
@@ -2591,7 +2593,7 @@ function fundWind(f){ /* early wind-down, only on your explicit approval: open b
   S.inbox = S.inbox.filter(i => !((i.kind === 'fundact' || i.kind === 'fundrev' || i.kind === 'fundprop' || i.kind === 'fundinj') && i.fid === f.id)); f.wound = S.week; f.winding = 'early';
   news(`【ファンド早期清算】${f.n}の清算を開始。未払込の約束額${fm(rel)}を解除し、管理報酬を停止。保有資産を売却して分配します`, 'you'); fundWindStep(f); return true; }
 function fundRevCard(it){ const f = fundBy(it.fid); if (!f || f.closed) return ''; const lead = fundLead(f);
-  return `<div class="offer"><p><b>🏦 ${esc(f.n)}：投資が進んでいません</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>1年以上新しい投資がありません。払込 ${fm(fundCalled(f))}／約束額 ${fm(fundCommit(f))}（投資元本 ${fm((f.invT || 0) + (f.injT || 0))}・管理報酬 ${fm(f.fees)}）。${(f.pass || []).length ? `最近の見送り理由：${esc(f.pass[0].why)}。` : ''}</p>
+  return `<div class="offer"><p><b>${esc(f.n)}：投資が進んでいません</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>1年以上新しい投資がありません。払込 ${fm(fundCalled(f))}／約束額 ${fm(fundCommit(f))}（投資元本 ${fm((f.invT || 0) + (f.injT || 0))}・管理報酬 ${fm(f.fees)}）。${(f.pass || []).length ? `最近の見送り理由：${esc(f.pass[0].why)}。` : ''}</p>
     <div class="btnrow"><button class="btn sm" data-act="fundrev" data-id="${it.id}" data-v="search" ${fundSourceWhy(f, lead) ? 'disabled' : ''}>追加で案件を探す（${fm(fundSrchCost(f))}）</button>${fundSourceWhy(f, lead) ? `<small class="note down">探せない理由：${fundSourceWhy(f, lead)}</small>` : ''}<button class="btn sm" data-act="fundrev" data-id="${it.id}" data-v="short">投資期間を終える</button></div>
     <div class="btnrow"><button class="btn sm" data-act="fundrev" data-id="${it.id}" data-v="wind">早期に清算する（保有を売却・未払込を解除・報酬停止）</button><button class="btn sm" data-act="fundrev" data-id="${it.id}" data-v="keep">このまま続ける</button></div></div>`; }
 function fundAuto8(f){
@@ -2636,7 +2638,7 @@ function fundInvest(f, lead, held){ const cfg = f.cfg, auto = fundMode(f) === 'a
     if (peBid(d, prem, v.lev, false, f.id)) { news(`【ファンド】${f.n}の責任者${lead.n}が${d.name}に入札（必要資金${fm(v.q.out)}・LBO${pc(v.lev, 0)}${v.recap > 1e-6 ? `・買収後に${fm(v.recap)}を出資して借入を返済する再建計画` : ''}${d.dd === 2 ? '・DD済み' : ''}）`, 'you'); return; } }
 }
 function fundPropCard(it){ const f = fundBy(it.fid), d = (S.pe.deals || []).find(x => x.id === it.did); if (!f || !d) return '';
-  return `<div class="offer"><p><b>🏦 ファンドの入札提案：${esc(d.name)}</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>${esc(f.n)}の責任者が、${esc(d.name)}（${IND[d.ind].n}・売上${fm(d.rev)}${d.dd === 2 ? '・DD済み' : ''}）へ入札を提案しています。必要資金${fm(it.out)}・LBO${pc(it.lev, 0)}${it.recap > 1e-6 ? `。買収後にファンドから${fm(it.recap)}を出資して借入を返済する再建計画を含みます` : ''}。</p>
+  return `<div class="offer"><p><b>ファンドの入札提案：${esc(d.name)}</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p>${esc(f.n)}の責任者が、${esc(d.name)}（${IND[d.ind].n}・売上${fm(d.rev)}${d.dd === 2 ? '・DD済み' : ''}）へ入札を提案しています。必要資金${fm(it.out)}・LBO${pc(it.lev, 0)}${it.recap > 1e-6 ? `。買収後にファンドから${fm(it.recap)}を出資して借入を返済する再建計画を含みます` : ''}。</p>
     <div class="btnrow"><button class="btn gold" data-act="fundprop" data-id="${it.id}" data-v="ok">入札する</button><button class="btn" data-act="fundprop" data-id="${it.id}" data-v="no">見送る</button></div></div>`; }
 function fundWeekly(f){
   if (f.closed) return;
@@ -2885,7 +2887,7 @@ function hrOrphans(){ for (const x of Object.values(S.hr.people)) if (x.orphW !=
     if (cc && cc.ctrl !== 'P' && x.secFrom === 'HQ' && !S.inbox.some(i => i.kind === 'execback' && i.pid === x.id)) { const from = cc.name; unseat(x); S.hr.pool = S.hr.pool.filter(id => id !== x.id); x.secFrom = null; x.orphW = S.week; addInbox({kind: 'execback', pid: x.id, from, exp: S.week + 8}); news(`【人事】${from}の経営権を失ったため、出向中の${x.n}の今後を決める必要があります（受信箱）`, 'you', cc.city); continue; } /* rev79 */
     if (cc && cc.ctrl !== 'P') continue; if (cc) x.grp = cc.name; x.paid = (x.paid || 0) + paySal(x) / 52; } }
 function execBackCard(it){ const p = person(it.pid); if (!p || p.at) return ''; const ds = deptsOn();
-  return `<div class="offer"><p><b>👔 ${esc(p.n)}の処遇：${esc(it.from)}がなくなりました</b> <small class="note">（${shortDate(it.exp)}まで・決めなければ退職）</small></p>${personLine(p, null, 'CEO')}
+  return `<div class="offer"><p><b>${esc(p.n)}の処遇：${esc(it.from)}がなくなりました</b> <small class="note">（${shortDate(it.exp)}まで・決めなければ退職）</small></p>${personLine(p, null, 'CEO')}
     ${ds.length ? `<div class="btnrow">${ds.map(k => `<button class="btn sm gold" data-act="execback" data-id="${it.id}" data-v="${k}">本社の${DEPTS[k].n}付き幹部に戻す</button>`).join('')}</div>` : '<p class="note">本社に部署がないため戻せません。</p>'}
     <div class="btnrow"><button class="btn sm" data-act="execback" data-id="${it.id}" data-v="no">退職させる</button></div></div>`; }
 function seat(p, c, r, legacy){ // put a person into a role (salary goes into the company's fixed costs)
@@ -3776,7 +3778,7 @@ function ownChart(){ const P = S.player; ownRec('—'); const H = P.ownHist || [
   const x = i => n > 1 ? i / (n - 1) * W : W / 2, y = f => Ht - f * Ht, nowF = 1 - (P.outside || 0), sim = [.1, .2].map(p => [p, invAfter(p)]);
   return `<section class="box"><h4>支配率 <small>いま ${pc(nowF, 1)}</small></h4><svg viewBox="0 0 ${W} ${Ht}" width="100%" height="90" aria-label="支配率の推移"><line x1="0" x2="${W}" y1="${y(.5)}" y2="${y(.5)}" stroke="#e08a6a" stroke-dasharray="4 3"/><line x1="0" x2="${W}" y1="${y(1 / 3)}" y2="${y(1 / 3)}" stroke="#7a8aa0" stroke-dasharray="4 3"/><polyline fill="none" stroke="#d4af37" stroke-width="2" points="${H.map((h, i) => `${x(i).toFixed(1)},${y(h.f).toFixed(1)}`).join(' ')}"/></svg>
     <div class="rows">${H.slice(-5).reverse().map(h => `<div class="orow"><span>${shortDate(h.w)}　${esc(h.why)}</span><span class="num">${pc(h.f, 1)}</span></div>`).join('')}</div>
-    <p class="note">点線：50%（過半数）・33.4%（重要事項の拒否権）。次に増資すると：${sim.map(([p, f]) => `${pc(p, 0)}発行で${pc(f, 1)}${f < .5 && nowF >= .5 ? '（⚠ 過半数を割る）' : f < 1 / 3 && nowF >= 1 / 3 ? '（⚠ 拒否権ラインを割る）' : ''}`).join('・')}</p>
+    <p class="note">点線：50%（過半数）・33.4%（重要事項の拒否権）。次に増資すると：${sim.map(([p, f]) => `${pc(p, 0)}発行で${pc(f, 1)}${f < .5 && nowF >= .5 ? '（注意：過半数を割る）' : f < 1 / 3 && nowF >= 1 / 3 ? '（注意：拒否権ラインを割る）' : ''}`).join('・')}</p>
     ${!preCo() && has('ceo') ? `<div class="btnrow"><button class="btn sm" data-act="invask" ${S.inbox.some(i => i.kind === 'invoffer') ? 'disabled' : ''}>第三者割当増資の引受先を探す</button></div>` : ''}${(P.invSeats || []).filter(s => s.until > S.week).length ? `<p class="note">投資家の取締役：${P.invSeats.filter(s => s.until > S.week).map(s => esc(s.who)).join('・')}（在任中は取締役会で要求が出ることがあります）</p>` : ''}</section>`; }
 /* ---------- A9 bank layer ---------- */
 const BANK_POL = {bold: {n: '強気', rl: 1.1, std: -.1}, std: {n: '標準', rl: 1, std: 0}, safe: {n: '堅実', rl: .92, std: .12}};
@@ -3803,7 +3805,7 @@ function raidCard(it, c, b){
     return `<div class="offer"><p><b>買い戻しの要求（グリーンメール）</b></p><p>${esc(raiderName())}が${S.company}株の${pc(R.f, 1)}を保有し、市場価格+${pc(R.prem, 0)}での買い戻しを求めています（${fm(cost)}）。断ると委任状争奪戦に発展することがあります。</p><div class="btnrow">${b('pay', `支払って撤退させる（${fm(cost)}）`, 'gold')}${b('haggle', '値切る')}${b('no', '拒否する')}</div></div>`; }
   if (it.kind === 'selfcamp') return `<div class="offer"><p><b>委任状争奪戦（防衛）</b></p><p>${esc(raiderName())}が${S.company}の取締役の選任を求めています。本社 › グループで防衛費と対抗策を決めてください。</p><div class="btnrow">${b('go', '本社で対応する', 'gold')}</div></div>`;
   if (it.kind === 'bdemand') return `<div class="offer"><p><b>取締役会からの要求</b></p><p>${esc(it.who)}の取締役が${it.what === 'div' ? `特別配当（${fm(it.amt)}）` : `自社株買い（${fm(it.amt)}）`}を求めています。断ると評判が下がります。</p><div class="btnrow">${b('yes', '応じる', 'gold')}${b('no', '断る')}</div></div>`;
-  if (it.kind === 'invoffer') { const after = invAfter(it.pct), now = 1 - (S.player.outside || 0), warn = after < .5 && now >= .5 ? '⚠ 過半数を割ります' : after < 1 / 3 && now >= 1 / 3 ? '⚠ 拒否権ライン（1/3）を割ります' : '';
+  if (it.kind === 'invoffer') { const after = invAfter(it.pct), now = 1 - (S.player.outside || 0), warn = after < .5 && now >= .5 ? '注意：過半数を割ります' : after < 1 / 3 && now >= 1 / 3 ? '注意：拒否権ライン（1/3）を割ります' : '';
     return `<div class="offer"><p><b>${it.ctx === 'ipo' ? '上場の引受' : '第三者割当増資'}の条件：${esc(it.who)}</b></p><div class="kv"><div><span>評価額</span><b>純資産の${(it.val * 100).toFixed(0)}%</b></div><div><span>引受比率</span><b>${pc(it.pct, 1)}</b></div><div><span>調達額</span><b>${fm(it.pct / (1 - it.pct) * Math.max(0, grossWorth()) * it.val)}</b></div><div><span>取締役の派遣</span><b>${it.seat ? 'あり（3年）' : 'なし'}</b></div><div><span>あなたの持分</span><b class="${warn ? 'down' : ''}">${pc(now, 1)} → ${pc(it.ctx === 'ipo' ? now : after, 1)}</b></div></div>${warn && it.ctx !== 'ipo' ? `<p class="note warn">${warn}</p>` : ''}
       <div class="btnrow">${b('yes', '受諾する', 'gold')}${it.again ? '' : b('nego', '条件を交渉する（1回）')}${b('no', '断る')}</div></div>`; }
   if (it.kind === 'bankreg') return c ? `<div class="offer"><p><b>当局からの指導：${esc(c.name)}</b></p><p>自己資本比率が${pc(bankCAR(c), 1)}で、基準の8%を下回っています。${fm(it.need)}の増資か、貸出の抑制を求められています。期限までに増資しなければ貸出を抑制させられます。</p><div class="btnrow">${b('inject', `親会社から増資（${fm(it.need)}）`, 'gold')}${b('curb', '貸出を抑制する')}</div></div>` : '';
@@ -5063,7 +5065,7 @@ const WELFARE = {edu: {n: '学費支援', d: '大学院や資格の費用を会�
   child: {n: '育児支援', d: '保育費の補助と短時間勤務。辞めにくくなる', cost: 40, ab: 1, mo: 5}, house: {n: '住宅手当', d: '都心勤務の家賃を補助', cost: 60, ab: 0, mo: 6}, canteen: {n: '無料ランチ・社員食堂', d: '交流が増え、能力と士気が少し上がる', cost: 20, ab: 1, mo: 3},
   pension: {n: '企業年金', d: '年収の一部を会社が積み立て。長く勤めてもらえる', cost: 60, ab: 0, mo: 6}, insure: {n: '健康保険の上乗せ', d: '保険料の会社負担を増やす。安心して働ける', cost: 35, ab: 0, mo: 4},
   train: {n: '社員トレーニング', d: '研修制度。サービスの質と生産性が上がる', cost: 30, ab: 4, mo: 1}, rec: {n: '社外活動・レクリエーション', d: 'ストレス解消と社員同士の交流', cost: 15, ab: 0, mo: 4}, volun: {n: 'ボランティア活動', d: '社外の活動で視野が広がる', cost: 10, ab: 1, mo: 3}};
-const WICO = {edu: '🎓', health: '🏃', child: '🧸', house: '🏠', canteen: '🍱', pension: '🏖️', insure: '🏥', train: '📚', rec: '🎉', volun: '🌳'};
+const ICON = {lock: '<svg class="ic ic-lock" viewBox="0 0 16 16" width="12" height="12" aria-label="未解放" role="img"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>'}; /* rev80 UI: one line icon instead of an emoji */
 const wlv = k => { const v = S.welfare && S.welfare[k]; return v === true ? 2 : clamp(+v || 0, 0, 4); }; /* 0 = none, 2 = standard, 4 = generous */
 const SAL_NORM = 800; // head-office staff pay, 万円 a year (market rate)
 function hqInit(){
@@ -5310,7 +5312,7 @@ function showVC(id){
   <h3>主要株主</h3><div class="rows">${I.holders.map(([n, v]) => `<div class="orow"><span>${esc(n)}</span><span class="num">${v.toFixed(1)}%</span></div>`).join('')}</div>
   ${d ? (() => { const who = ui.vcWho || 'co', tr = vcTranches(d), tk = d.tk || [], cash = who === 'pres' ? S.pres.cash : buyingPower(); return `<div class="pl-h" style="margin-top:12px"><b>${VC_STAGE[d.st].n}ラウンド</b><div class="seg" style="max-width:200px">${[['co', '会社'], ['pres', '個人']].map(([k, l]) => `<button class="${who === k ? 'on' : ''}" data-act="vcwho" data-v="${k}" data-id="${d.id}">${l}</button>`).join('')}</div></div>
     <p class="note" style="text-align:right">${who === 'pres' ? `個人の現金 ${fm(S.pres.cash)}` : `${esc(S.company)}の買付余力 ${fm(buyingPower())}`}</p>
-    ${tr.map((f, i) => `<section class="box"><div class="pl-h"><b>📜 ${esc(d.name)}株</b><small>持分${pc(f, 0)}</small></div><div class="kv"><div><span>価格</span><b>${fm(d.val * f)}</b></div></div><div class="btnrow"><button class="btn sm buy" data-act="vcbuy" data-id="${d.id}" data-v="${f}" data-ti="${i}" data-who="${who}" ${tk[i] || cash < d.val * f ? 'disabled' : ''}>${tk[i] ? '取得済み' : '投資'}</button></div></section>`).join('')}
+    ${tr.map((f, i) => `<section class="box"><div class="pl-h"><b>${esc(d.name)}株</b><small>持分${pc(f, 0)}</small></div><div class="kv"><div><span>価格</span><b>${fm(d.val * f)}</b></div></div><div class="btnrow"><button class="btn sm buy" data-act="vcbuy" data-id="${d.id}" data-v="${f}" data-ti="${i}" data-who="${who}" ${tk[i] || cash < d.val * f ? 'disabled' : ''}>${tk[i] ? '取得済み' : '投資'}</button></div></section>`).join('')}
     <p class="note">個人で出資すると社長個人の資産になり、会社の純資産には入りません（成功すれば個人の財布が潤います）。</p>`; })() : ''}
   <p class="note">ベンチャー企業は非上場で、数字は会社の開示と投資部の調査によるものです。多くは失敗し、まれに何倍にもなります。</p>
   <div class="btnrow"><button class="btn gold" data-act="close">閉じる</button></div>`);
@@ -5327,8 +5329,8 @@ function expoStep(){
 }
 function showExpo(){
   const E = S.expo; if (!E) return;
-  openModal(`<h1 style="font-size:20px">🚩 ${esc(E.n)}</h1><p class="lede">${CITY[E.city].n}で開催中（${shortDate(E.end)}まで）。新興企業を探して、良い投資機会を見つけましょう。</p>
-  <div class="hscroll">${E.deals.map(d => `<div class="wcard"><div class="ico" aria-hidden="true">${{energy: '⚡', pharma: '🧬', air: '🚀', auto: '🚗', telecom: '🛰️', bank: '💳', tech: '🤖', food: '🥗', retail: '📦'}[d.ind] || '💡'}</div><h4>${esc(d.name)}</h4><p>${d.what}・${VC_STAGE[d.st].n}・評価額${fm(d.val)}<br>${VC_DESC[d.what] || ''}</p><p>投資部の評価 ${gradeTxt(d)}</p><div class="btnrow"><button class="btn sm gold" data-act="vcopen" data-id="${d.id}">詳細</button></div></div>`).join('') || '<p class="note">出展企業はすべて資金調達を終えました。</p>'}</div>
+  openModal(`<h1 style="font-size:20px">${esc(E.n)}</h1><p class="lede">${CITY[E.city].n}で開催中（${shortDate(E.end)}まで）。新興企業を探して、良い投資機会を見つけましょう。</p>
+  <div class="hscroll">${E.deals.map(d => `<div class="wcard"><h4>${esc(d.name)}</h4><p>${d.what}・${VC_STAGE[d.st].n}・評価額${fm(d.val)}<br>${VC_DESC[d.what] || ''}</p><p>投資部の評価 ${gradeTxt(d)}</p><div class="btnrow"><button class="btn sm gold" data-act="vcopen" data-id="${d.id}">詳細</button></div></div>`).join('') || '<p class="note">出展企業はすべて資金調達を終えました。</p>'}</div>
   <div class="btnrow"><button class="btn gold" data-act="close">閉じる</button></div>`);
 }
 function vcRelease(h){ const p = person(h.ex); if (p) { p.vc = null; news(`【出向終了】${p.n}が${h.name}から戻りました（本社で待機・別の会社へ出向できます）`, 'you'); } h.ex = null; }
@@ -6078,7 +6080,7 @@ function renderTop(){
   renderTasks(); renderLegend();
   const p = S.player, nw = myWorth(), shownNW = preCo() ? nw : netWorth('P'); /* rev66: with a company, the top shows the company's net assets; your own assets are on the president's screen (the goal and the ranking still use your total) */
   const rank = 1 + S.rivals.filter(r => netWorth(r.id) > nw).length;
-  $('#date').innerHTML = `${saveFailed ? '<button class="unsaved" data-act="unsaved">⚠ 未保存：タップして書き出す</button>' : ''}<b>${logoSVG(S.logo, OWNHEX.P, 18)} ${esc(S.company)}</b>${p.ipoPlan ? `<span class="${holdWhy() ? 'down' : 'up'}">${p.outside ? '公募増資' : '上場'}準備中・予定 ${dateOf(p.ipoPlan.end)}${holdWhy() ? `・このままだと見送り（${holdWhy()}）` : ''}</span>` : ''}<span>${preCo() ? '' : '社長 '}${esc(S.pname)}（${title()}）</span><span>${DIFF[S.diff].n}${S.scen !== 'std' ? '・' + SCEN[S.scen].n : ''} · ${dateOf(S.week)}</span>`;
+  $('#date').innerHTML = `${saveFailed ? '<button class="unsaved" data-act="unsaved">未保存：タップして書き出す</button>' : ''}<b>${logoSVG(S.logo, OWNHEX.P, 18)} ${esc(S.company)}</b>${p.ipoPlan ? `<span class="${holdWhy() ? 'down' : 'up'}">${p.outside ? '公募増資' : '上場'}準備中・予定 ${dateOf(p.ipoPlan.end)}${holdWhy() ? `・このままだと見送り（${holdWhy()}）` : ''}</span>` : ''}<span>${preCo() ? '' : '社長 '}${esc(S.pname)}（${title()}）</span><span>${DIFF[S.diff].n}${S.scen !== 'std' ? '・' + SCEN[S.scen].n : ''} · ${dateOf(S.week)}</span>`;
   $('#stats').innerHTML = [
     [preCo() ? '現金' : '会社の現金', fm(p.cash) + (shortLiab() > 1e-9 ? `<small class="sub">うち空売りの担保として拘束 ${fm(Math.min(Math.max(0, p.cash), shortLock()))}${shortGap() > 1e-9 ? `・担保不足 ${fm(shortGap())}` : ''}</small>` : ''), '', 'cash'], ['信用借入', fm(p.loan), '', 'loan'], ['空売り残高', fm(shortLiab()), '', 'short'], ['買付余力', fm(buyingPower()), '', 'bp'],
     [preCo() ? '純資産' : (S.player.outside || 0) > 1e-6 ? `会社の純資産（あなたの持株${pc(1 - S.player.outside, 1)}分）` : '会社の純資産', fm(ui.nwShown == null ? shownNW : ui.nwShown), 'nw', 'nw'], [S.won ? '次の目標' : '順位', S.won ? ((S.goalIdx || 1) >= GOALS.length ? '全制覇' : nextGoal()[1]) : rank + '位 / 4'],
@@ -6468,7 +6470,7 @@ function showExec(id){
   const p = person(id); if (!p || p.at !== 'HQ') return; const r = p.role, R0 = HQ_ROLES[r], gw = Math.max(0, grossWorth()), d = p.dlg || {};
   const bar = (l, v) => `<div class="xbar"><span>${l}</span><i><b style="width:${clamp(v, 0, 100)}%"></b></i><b>${Math.round(v)}</b></div>`;
   openModal(`<h1 style="font-size:20px">${esc(R0.n)}プロフィール</h1><div class="pl-h"><b style="font-size:18px">${esc(p.n)}</b><small>${p.age}歳・${TRAITS[p.tr].n}・着任 ${dateOf(p.since)}</small></div>
-  ${r === 'OP' ? `<p class="note">📍 派遣先：${(p.asg || []).map(id => esc((coById(id) || {name: '?'}).name)).join('・') || '未派遣'}</p>` : ''}
+  ${r === 'OP' ? `<p class="note">派遣先：${(p.asg || []).map(id => esc((coById(id) || {name: '?'}).name)).join('・') || '未派遣'}</p>` : ''}
   <p class="lbl">重役能力</p>${bar('リーダー能力', p.sk.gen)}${bar('専門能力', p.sk[R0.k])}${bar('忠誠度', (p.loyal || .3) * 100)}${bar('満足度', p.mood * 100)}
   ${(DLG[r] || []).length ? `<p class="lbl">重役への業務委任</p>${DLG[r].map(([k, l, dd]) => `<div class="setrow"><span>${l}<br><small class="note">${dd}</small></span><button class="btn sm ${d[k] ? 'on' : ''}" data-act="xdlg" data-id="${p.id}" data-v="${k}" aria-pressed="${!!d[k]}">${d[k] ? 'オン' : 'オフ'}</button></div>`).join('')}` : ''}
   <p class="lbl">年俸</p>${ladder('xsal', fm(p.sal), [.05, .5], v => fm(v), `data-id="${p.id}"`, `本人の希望 ${fm(salAsk(p))}`)}
@@ -6518,7 +6520,7 @@ function hqSection(){
   const pay = hqPayroll();
   return `<h3>本社の幹部 <small>年俸合計 ${fm(pay)}</small></h3>
     ${Object.entries(HQ_ROLES).filter(([r, R]) => !R.hidden || (S.hr.hq[r] || []).length).map(([r, R]) => { const ids = r === 'OP' || r === 'VCX' || r === 'BENCH' ? (S.hr.hq[r] || []) : [S.hr.hq[r]].filter(Boolean), open = ui.hire && ui.hire.t === 'HQ' && ui.hire.r === r;
-      return `<details class="slot" data-keep="hq_${r}" ${(ui['hq_' + r] == null ? ids.length <= 2 : ui['hq_' + r]) ? 'open' : ''}><summary class="slot-h"><b>${R.n}${R.multi ? ` ${ids.length}人` : ''}</b><small>${R.d}</small></summary>${ids.map(person).filter(Boolean).map(p => personLine(p, null, r) + (r === 'OP' ? `<p class="note">📍 派遣先：${(p.asg || []).length ? p.asg.map(id => coById(id) ? `<button class="link" data-act="sel" data-id="${id}">${esc(coById(id).name)}</button>` : '').join('・') : '<b class="down">未派遣</b>（下で選んでください）'}</p>` : '') + `<div class="btnrow"><button class="btn sm" data-act="xopen" data-id="${p.id}">詳細・委任・株報酬</button></div>` + (r === 'OP' ? `<div class="field"><label>派遣先</label><select data-act-input="opasg" data-id="${p.id}"><option value="">${(p.asg || []).length ? (p.asg || []).map(id => esc((coById(id) || {name: '?'}).name)).join('・') + '（選ぶと解除/追加）' : '派遣先を選ぶ'}</option>${ctrlP().map(c => `<option value="${c.id}">${(p.asg || []).includes(c.id) ? '✓ ' : ''}${esc(c.name)}</option>`).join('')}</select></div>` : '') + `<div class="btnrow"><button class="btn sm" data-act="htrain" data-id="${p.id}" ${S.week - p.trainW >= 26 && trainGain(p, roleSkill(p.role)).g > 0 ? '' : 'disabled'}>${trainLbl(p, roleSkill(p.role))}</button><button class="btn sm" data-act="hfire" data-id="${p.id}">解任（${fm(p.sal * .5)}）</button><button class="btn sm" data-act="secopen" data-id="${p.id}" ${secDests(p).length ? '' : 'disabled'}>出向させる</button></div>`).join('')}
+      return `<details class="slot" data-keep="hq_${r}" ${(ui['hq_' + r] == null ? ids.length <= 2 : ui['hq_' + r]) ? 'open' : ''}><summary class="slot-h"><b>${R.n}${R.multi ? ` ${ids.length}人` : ''}</b><small>${R.d}</small></summary>${ids.map(person).filter(Boolean).map(p => personLine(p, null, r) + (r === 'OP' ? `<p class="note">派遣先：${(p.asg || []).length ? p.asg.map(id => coById(id) ? `<button class="link" data-act="sel" data-id="${id}">${esc(coById(id).name)}</button>` : '').join('・') : '<b class="down">未派遣</b>（下で選んでください）'}</p>` : '') + `<div class="btnrow"><button class="btn sm" data-act="xopen" data-id="${p.id}">詳細・委任・株報酬</button></div>` + (r === 'OP' ? `<div class="field"><label>派遣先</label><select data-act-input="opasg" data-id="${p.id}"><option value="">${(p.asg || []).length ? (p.asg || []).map(id => esc((coById(id) || {name: '?'}).name)).join('・') + '（選ぶと解除/追加）' : '派遣先を選ぶ'}</option>${ctrlP().map(c => `<option value="${c.id}">${(p.asg || []).includes(c.id) ? '✓ ' : ''}${esc(c.name)}</option>`).join('')}</select></div>` : '') + `<div class="btnrow"><button class="btn sm" data-act="htrain" data-id="${p.id}" ${S.week - p.trainW >= 26 && trainGain(p, roleSkill(p.role)).g > 0 ? '' : 'disabled'}>${trainLbl(p, roleSkill(p.role))}</button><button class="btn sm" data-act="hfire" data-id="${p.id}">解任（${fm(p.sal * .5)}）</button><button class="btn sm" data-act="secopen" data-id="${p.id}" ${secDests(p).length ? '' : 'disabled'}>出向させる</button></div>`).join('')}
         ${!R.hidden && ids.length < (R.multi || 1) ? `<div class="btnrow"><button class="btn sm" data-act="hopenhq" data-v="${r}" ${!CXO_SEATS.includes(r) && slotUsed() >= OFFICE[office().lvl].slots ? 'disabled' : ''}>${!CXO_SEATS.includes(r) && slotUsed() >= OFFICE[office().lvl].slots ? 'オフィスが手狭です（本社を広げると採用できます）' : '採用する'}</button></div>` : ''}${open ? hirePanel('HQ', r) : ''}</details>`; }).join('')}
     <p class="note">本社の幹部の年俸は${esc(S.company)}本体が払います。PEファンドが同時に持てる投資先は ${peCapacity()}社（オペレーティングパートナー1人につき+2社）。</p>`;
 }
@@ -6553,7 +6555,8 @@ function secretaryMsg(){
   if (S.board.lastQ !== qNow() && t === 'board') return '今四半期の取締役会はまだ開いていません。配当とあなたの報酬を決めましょう。';
   if (t === 'hr' && deptsOn().includes('hr') && cov('hr') < .6) return '人事部の手が回っていません。社員の士気が下がりがちです。';
   if (t === 'inv' && S.vc.deals.length) return `ベンチャー投資の候補が${S.vc.deals.length}件あります。投資部の人数を増やすと、もっと多くの会社を調べられます。`;
-  return {legal: 'こちらは法務部とIR広報部です。会社の規模と案件に応じて、必要な人数が変わります。', acc: 'こちらは経理部です。本体の数字はここで確認できます。', hr: 'こちらは人事部です。今日はどういったご用件でしょうか。', board: 'こちらは取締役フロアです。四半期に一度、取締役会を開けます。', inv: 'こちらは投資部です。新しい投資の機会を探しています。', floor: `このビルにはあと${FLOORS[office().lvl] - deptsOn().length}フロア空きがあります。部門を追加できます。`, me: `社長室です。${S.pname}さんの個人資産と目標はこちらです。`, grp: 'こちらはグループの一覧です。子会社・投資先・グループ全体の数字を確認できます。'}[t] || ''; /* rev59: the group tab had no message and showed "undefined" */
+  const dn = k => S.dept && S.dept[k] && S.dept[k].on ? S.dept[k].staff : 0; /* rev80 UI: the facts of the floor, not a greeting */
+  return {legal: `法務部${dn('legal')}人・IR広報部${dn('ir')}人。必要な人数は会社の規模と案件で変わります。`, acc: `経理部${dn('acc')}人・処理能力${pc(cov('acc'), 0)}。財務諸表は${lag ? lag + '週前' : '今週'}の数字です。`, hr: `本社の社員${hqStaff()}人・本社の幹部${hqCount()}人。`, board: S.board.lastQ === qNow() ? `今四半期の取締役会は開催済み。次は${shortDate((qNow() + 1) * 13)}から開けます。` : '今四半期の取締役会はまだ開いていません。', inv: `投資部${dn('inv')}人・デスク配属${typeof deskUsed === 'function' ? deskUsed() : 0}人・ベンチャー候補${S.vc.deals.length}件。`, floor: `このビルにはあと${FLOORS[office().lvl] - deptsOn().length}フロア空きがあります。部門を追加できます。`, me: `${S.pname}さんの個人資産 ${fm(presWealth())}。`, grp: `子会社${ctrlP().length}社・保有銘柄${S.cos.filter(c => (c.own.P || 0) > 0 && c.ctrl !== 'P').length}社。`}[t] || ''; /* rev59: the group tab had no message and showed "undefined" */
 }
 const floorCv = (k, h) => `<canvas class="floor" data-floor="${k}" style="height:${h || 170}px" aria-hidden="true"></canvas>`;
 function drawFloors(){ // isometric office floors: desks fill up with people as you hire (drawn fresh, original art)
@@ -6655,7 +6658,7 @@ function renderHQ(){
   const top = `<div class="hqtitle"><b>${logoSVG(S.logo, OWNHEX.P, 22)} ${esc(S.company)} 本社</b><small>${CITY[o.city].n}・${OFFICE[o.lvl].n}</small></div>`;
   let body = '';
   if (t === 'acc') body = debtBox() + consolBox() + floorCv('acc') + `<div class="kv"><div><span>純資産</span><b>${fm(netWorth('P'))}</b></div><div><span>今期の本業の収支</span><b>${fm(PL_ITEMS.reduce((a, [k]) => a + (S.acct.q[0][k] || 0), 0))}</b></div><div><span>本社の年間コスト</span><b>${fm(OFFICE[o.lvl].rent + deptCost() + hqPayroll())}</b></div></div>` + deptBox('acc') + fsView();
-  else if (t === 'hr') body = (deptsOn().includes('hr') ? floorCv('hr') + deptBox('hr') + `<h3>福利厚生 <small>本社の全社員${hqStaff()}人が対象・横にスワイプ</small></h3><div class="hscroll">${Object.entries(WELFARE).map(([k, w]) => { const lv = wlv(k), per = w.cost * lv / 2; return `<div class="wcard ${lv ? 'on' : ''}"><div class="ico" aria-hidden="true">${WICO[k] || '★'}</div><h4>${w.n}</h4><p>${w.d}</p>
+  else if (t === 'hr') body = (deptsOn().includes('hr') ? floorCv('hr') + deptBox('hr') + `<h3>福利厚生 <small>本社の全社員${hqStaff()}人が対象・横にスワイプ</small></h3><div class="hscroll">${Object.entries(WELFARE).map(([k, w]) => { const lv = wlv(k), per = w.cost * lv / 2; return `<div class="wcard ${lv ? 'on' : ''}"><h4>${w.n}</h4><p>${w.d}</p>
     <p class="lbl">1人あたりの年間負担</p>${ladder('welfd', lv ? `${['なし', '控えめ', '標準', '手厚い', '最大'][lv]}・${yen(Math.round(per))}` : 'なし', [1, 2], v => v === 1 ? '1段' : '2段', `data-id="${k}"`)}
     <p class="note">推定週間経費 ${fm(per / 1e4 * hqStaff() / 52)}・${w.ab ? `能力+${(w.ab * Math.sqrt(lv / 2)).toFixed(1)} ` : ''}士気+${(w.mo * Math.sqrt(lv / 2)).toFixed(1)}</p></div>`; }).join('')}</div>` : `<section class="box"><h4>人事部はまだありません</h4><p>「フロア」で人事部を追加すると、本社社員の士気・採用・福利厚生を管理できます。</p></section>`) + hqSection();
   else if (t === 'board') body = cxoBox() + floorCv('board') + boardView(); /* rev74 #7 */
@@ -6825,7 +6828,7 @@ function wkBox(){ const W = S.wk || [], a = W[W.length - 1], b = W[W.length - 2]
     <p class="lbl">直近12週の本体の利益（本体の収支＋配当）</p>${bars}`; }
 /* the weekly / quarterly results with a newspaper */
 function wantReport(){ const m = (S.settings || {}).rep || 'w'; return m === 'w' || (m === 'q' && S.week % 13 === 0); }
-const NEWS_ICON = {warn: '📉', earn: '📈', deal: '🏢', econ: '🌐', you: '★'};
+const NEWS_ICON = {warn: '▼', earn: '▲', deal: '・', econ: '・', you: '★'}; /* rev80 UI: plain marks, not emoji (the colour bar already tells the kind) */
 function showReport(){
   const m = S.settings.rep || 'w', L = m === 'w' ? (S.player.plWH || [])[0] : (S.player.plHist || [])[0]; if (!L) return;
   const C = cfOf(L), op = PL_ITEMS.reduce((a, [k]) => a + (L[k] || 0), 0), since = L.w0, sec = ui.paper || 'top';
@@ -6833,7 +6836,7 @@ function showReport(){
   openModal(`<h2>${m === 'w' ? `週間業績 <small>${shortDate(Math.max(0, S.week - 1))}〜${shortDate(S.week)}</small>` : '四半期業績'}</h2>${m === 'w' ? wkBox() + '<p class="lbl">本体のお金の動き（今週）</p>' : ''}<div class="kv"><div><span>会社（本体）の純資産・あなたの持分</span><b>${fm(L.nw1)}</b></div><div><span>増減</span><b class="${L.nw1 >= L.nw0 ? 'up' : 'down'}">${L.nw1 >= L.nw0 ? '+' : ''}${fm(L.nw1 - L.nw0)}</b></div><div><span>本業の収支</span><b>${fm(op)}</b></div></div><p class="note">「会社（本体）の純資産・あなたの持分」は会社の純資産のうち外部株主の分を除いたものです（個人の現金や個人口座の株は含みません）。あなた個人の保有資産は「本社 › 社長」で見られます。</p>
     <div class="rtable pl two" style="margin-top:8px"><div><span>営業活動</span><span>${fm(C.op)}</span></div><div><span>投資活動</span><span>${fm(C.inv)}</span></div><div><span>財務活動</span><span>${fm(C.fin)}</span></div>${Math.abs(C.oth) > 1e-12 ? `<div><span>その他の資金流入（達成報酬）</span><span>${fm(C.oth)}</span></div>` : ''}<div class="sum"><span><b>現金の増減</b></span><span><b>${fm(C.tot)}</b></span></div></div>
     <div class="paper"><div class="paper-h">キャピタリア経済新聞<small>${dateOf(S.week)}</small></div><div class="paper-t">${[['top', 'トップ'], ['mkt', '株式市場'], ['biz', '企業'], ['eco', '経済']].map(([k, l]) => `<button class="${sec === k ? 'on' : ''}" data-act="paper" data-v="${k}">${l}</button>`).join('')}</div>
-    <div class="paper-g">${pick.map(n => `<div><i>${/赤字|急落|破綻|ショック|下落|ストライキ|不祥事|危機/.test(n.t) ? '📉' : NEWS_ICON[n.k] || '・'}</i><b>${esc(n.t.replace(/^【[^】]+】/, ''))}</b><small>${(n.t.match(/^【([^】]+)】/) || [])[1] || ''}</small></div>`).join('') || '<p>大きな出来事はありませんでした。</p>'}</div></div>
+    <div class="paper-g">${pick.map(n => `<div><i>${/赤字|急落|破綻|ショック|下落|ストライキ|不祥事|危機/.test(n.t) ? '▼' : NEWS_ICON[n.k] || '・'}</i><b>${esc(n.t.replace(/^【[^】]+】/, ''))}</b><small>${(n.t.match(/^【([^】]+)】/) || [])[1] || ''}</small></div>`).join('') || '<p>大きな出来事はありませんでした。</p>'}</div></div>
     <p class="lbl">この画面を出すタイミング</p><div class="seg">${[['w', '毎週'], ['q', '四半期ごと'], ['off', '出さない']].map(([k, l]) => `<button class="${S.settings.rep === k ? 'on' : ''}" data-act="repmode" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="btnrow"><button class="btn gold" data-act="close">閉じる</button></div>`);
 }
@@ -6869,7 +6872,7 @@ function renderMarket(){
   const memo = advice();
   return `${memo.length ? `<section class="memo"><h4>秘書のメモ</h4>${memo.map(([t, id, bad]) => id && id.startsWith('go:') ? `<button class="memo-i road" data-act="roadgo" data-v="${id.slice(3)}">${t} ›</button>` : id ? `<button class="memo-i ${bad ? 'bad' : ''}" data-act="sel" data-id="${id}">${t} ›</button>` : `<div class="memo-i ${bad ? 'bad' : ''}">${t}</div>`).join('')}</section>` : ''}
   <div class="filters" role="group" aria-label="地域">${RG.map(([k, l]) => `<button class="chip ${!ui.city && ui.region === k ? 'on' : ''}" data-act="region" data-v="${k}">${l}</button>`).join('')}</div>
-  <div class="filters">${ui.city ? `<button class="chip on" data-act="city" data-v="">📍 ${CITY[ui.city].n} ✕</button>` : ''}${S_.map(([k, l]) => `<button class="chip ${ui.sort === k ? 'on' : ''}" data-act="sort" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="filters">${ui.city ? `<button class="chip on" data-act="city" data-v="">${CITY[ui.city].n} ✕</button>` : ''}${S_.map(([k, l]) => `<button class="chip ${ui.sort === k ? 'on' : ''}" data-act="sort" data-v="${k}">${l}</button>`).join('')}</div>
   ${ui.city ? cityMarkets(ui.city) + cityOffice(ui.city) + cityProps(ui.city) : ''}
   ${icBox()}${watchBox()}${scrBox(list.length)}
   <div class="btnrow" style="margin-bottom:6px"><button class="btn sm" data-act="ownmap">資本関係マップ（誰が誰を持っているか）</button></div>
@@ -6915,7 +6918,7 @@ function marketCard(c){
 function vertCard(c){
   const ups = SUPPLY[c.ind] || []; if (!ups.length) return '';
   const links = vertLinks(c), b = vertBonus(c);
-  return `<p class="note" style="margin-top:8px">🔗 仕入れ先の業種：${ups.map(i => IND[i].n).join('・')}。${links.length ? `同じグループの${links.map(x => esc(x.name)).join('・')}から仕入れて原価${b >= 0 ? '−' : '+'}${pc(Math.abs(b), 0)}（垂直統合）` : '同じグループで仕入れ先（売上がこの会社の15%以上）を支配すると原価が3%下がります'}</p>`;
+  return `<p class="note" style="margin-top:8px">仕入れ先の業種：${ups.map(i => IND[i].n).join('・')}。${links.length ? `同じグループの${links.map(x => esc(x.name)).join('・')}から仕入れて原価${b >= 0 ? '−' : '+'}${pc(Math.abs(b), 0)}（垂直統合）` : '同じグループで仕入れ先（売上がこの会社の15%以上）を支配すると原価が3%下がります'}</p>`;
 }
 function attrCard(c){
   const a = c.attr; if (!a) return `<p class="note">利益の増減要因は、次の四半期決算（${dateOf(Math.ceil((S.week + 1) / 13) * 13)}）から表示されます。</p>`;
@@ -7054,7 +7057,7 @@ function infoBox(c){ if (c.priv) return ''; const a = analyst(c), has = rschHas(
     <div class="kv"><div><span>アナリストの評価</span><b class="${a.r === '買い' ? 'up' : a.r === '売り' ? 'down' : ''}">${a.r}</b></div><div><span>目標株価</span><b>${fp(a.tp)}（${spc(a.up)}）</b></div>
       <div><span>推定理論株価の精度</span><b>±${pc(has ? .015 : estAmp(), 0)}</b></div>${c.rum ? `<div><span>噂</span><b class="${c.rum.t === 'bad' ? 'down' : 'up'}">「${esc(c.rum.txt)}」（未確認）</b></div>` : ''}${c.frdW != null ? `<div><span>不正会計</span><b class="down">${shortDate(c.frdW)}に発覚</b></div>` : ''}</div>
     <p class="note">証券会社のアナリストは平均するとやや強気です。目標株価はうのみにせず、決算と推定理論株価で確かめましょう。</p>
-    ${has ? `<div class="preview">調査レポート（${shortDate(13 * (qIdx() + 1))}の決算まで有効）<br>次の決算の見込み純利益 <b>${fm(nx)}</b>・市場予想 ${c.est != null ? fm(c.est) : '—'}（${c.est != null ? `${nx > c.est * 1.03 ? '<b class="up">上振れ</b>' : nx < c.est * .97 ? '<b class="down">下振れ</b>' : '予想並み'}の見込み` : ''}）<br>推定理論株価 ${fp(repFair(c))}（誤差±1.5%）${fl ? '<br><b class="down">⚠ 会計に疑義：売掛金と在庫の増え方が売上と合いません。公表の利益は水増しの可能性があります</b>' : '<br>会計上の目立った問題は見つかりませんでした（見落としの可能性はあります）'}</div>`
+    ${has ? `<div class="preview">調査レポート（${shortDate(13 * (qIdx() + 1))}の決算まで有効）<br>次の決算の見込み純利益 <b>${fm(nx)}</b>・市場予想 ${c.est != null ? fm(c.est) : '—'}（${c.est != null ? `${nx > c.est * 1.03 ? '<b class="up">上振れ</b>' : nx < c.est * .97 ? '<b class="down">下振れ</b>' : '予想並み'}の見込み` : ''}）<br>推定理論株価 ${fp(repFair(c))}（誤差±1.5%）${fl ? '<br><b class="down">会計に疑義：売掛金と在庫の増え方が売上と合いません。公表の利益は水増しの可能性があります</b>' : '<br>会計上の目立った問題は見つかりませんでした（見落としの可能性はあります）'}</div>`
       : `<div class="btnrow"><button class="btn sm" data-act="rsch" ${freeCash() >= k - 1e-9 ? '' : 'disabled'}>詳しく調査する（${fm(k)}）</button></div><p class="note">調査会社が次の決算の見込み、推定理論株価（誤差±1.5%）、会計上の問題の有無を調べます。投資部があると費用が下がり、問題を見つけやすくなります。</p>`}</section>`; }
 const hrnd = key => (hashStr(S.seed + ':' + S.week + ':' + key) % 1000003) / 1000003; /* rev37: the business draws its own deterministic numbers, so the main random stream (and every event already in the game) is untouched */
 const hgauss = key => { const u = Math.max(1e-9, hrnd(key + ':a')), v = hrnd(key + ':b'); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
@@ -7419,7 +7422,7 @@ function devBox(k, can){ sitesEnsure(); const city = CITY[ui.devCity] ? ui.devCi
         <div class="btnrow"><button class="btn sm gold" data-act="devstart" data-id="${p.id}" ${devCan(p, kind) ? 'disabled' : ''}>着工する</button>${mine.filter(x => x !== p && x.st === 'land' && x.site.city === p.site.city && x.site.zone === p.site.zone).map(x => `<button class="btn sm" data-act="devmerge" data-id="${p.id}" data-v="${x.id}">${esc(x.site.n.replace('の用地', ''))}と統合（費用 ${fm(pxR((p.land + x.land) * .01))}）</button>`).join('')}</div>` : ''}</div>`; }).join('')}` : ''}
     <p class="note">相場より安い用地は、なりすましの売主（地面師）の詐欺のことがあります。権利調査をすると、その危険を大きく減らせます${k === 'P' ? '（法務・IRタブの体制が強いほどさらに下がります）' : ''}。</p></section>`; }
 function opsPropCard(it){ const c = coById(it.cid); if (!c) return ''; const pick = (ui.opsPick || {})[it.id] || [];
-  return `<div class="offer"><p><b>📋 ${esc(c.name)}の${esc(it.who)}からの提案</b> <small class="note">（${shortDate(it.exp)}まで・方針：${OPS_GOAL[(c.ops.pol || {}).goal] || '利益'}）</small></p>
+  return `<div class="offer"><p><b>${esc(c.name)}の${esc(it.who)}からの提案</b> <small class="note">（${shortDate(it.exp)}まで・方針：${OPS_GOAL[(c.ops.pol || {}).goal] || '利益'}）</small></p>
     ${it.acts.map((x, i) => `<label class="setrow"><span>${esc(x.why)}<br><small class="note">見込み：営業利益 年${x.est >= 0 ? '+' : ''}${fm(x.est)}（CEOの見立て）</small></span><input type="checkbox" data-act="opspick" data-id="${it.id}" data-v="${i}" ${pick.includes(i) ? 'checked' : ''}></label>`).join('')}
     <div class="btnrow"><button class="btn sm gold" data-act="opsans" data-id="${it.id}" data-v="ok">すべて承認</button><button class="btn sm" data-act="opsans" data-id="${it.id}" data-v="some" ${pick.length ? '' : 'disabled'}>選んだものを承認</button><button class="btn sm sell" data-act="opsans" data-id="${it.id}" data-v="no">却下</button></div></div>`; }
 function groupWkBox(){ const G = S.cos.filter(c => c.ctrl === 'P' && opsOn(c)); if (!G.length) return '';
@@ -7442,7 +7445,7 @@ function coInfo(c){
     <div><span>価格戦略</span><b>${PRICE[c.ps || 0].n}</b></div><div><span>ブランド</span><b>${(brandOf(c) * 100).toFixed(0)}</b></div><div><span>市場シェア</span><b>${pc(c.sh || 0)}${c.tsh != null && Math.abs(c.tsh - c.sh) > .002 ? ` <small class="${c.tsh > c.sh ? 'up' : 'down'}">${c.tsh > c.sh ? '↑' : '↓'}${pc(c.tsh)}</small>` : ''}</b></div>
     <div><span>業界シェア${c.ctrl ? '（グループ）' : ''}</span><b>${pc(indShare(c))}</b></div><div><span>為替の影響</span><b class="${fxe >= 0 ? 'up' : 'down'}">${spc(fxe)}</b></div><div><span>保有株式</span><b>${fm(c.pv || 0)}</b></div>
   </div>${infoBox(c)}
-  ${note ? `<p class="note" style="margin-top:10px">🛂 ${note}</p>` : ''}
+  ${note ? `<p class="note" style="margin-top:10px">${note}</p>` : ''}
   ${c.crisis ? `<div class="preview down">資金繰り危機：${shortDate(c.crisis.due)}までに資金を確保しないと破綻します</div>` : ''}${c.pen && c.pen.until > S.week ? `<p class="note">借り換えの上乗せ金利 +${c.pen.add}%（${shortDate(c.pen.until)}まで）</p>` : ''}
   ${c.priv ? '' : `<div class="btnrow"><button class="btn sm" data-act="cmpadd" data-id="${c.id}">比較に追加</button>${(ui.cmp || []).length ? `<button class="btn sm" data-act="cmpshow">比較を見る（${ui.cmp.length}社）</button>` : ''}</div>`}${posCard(c)}${bondCard(c)}${earnCard(c)}${exCard(c)}${synCard(c)}${marketCard(c)}${vertCard(c)}${attrCard(c)}
   <h3>株主構成${c.ctrl ? ` <span style="color:${OWNC[c.ctrl]}">· 支配 ${esc(ownerName(c.ctrl))}（グループ ${pc(gfrac(c, c.ctrl))}）</span>` : isCEO(c) ? ` <span style="color:var(--gold)">· 取締役会を掌握（${shortDate(c.boardEnd)}まで）</span>` : c.board && (c.boardEnd || 0) > S.week ? ` <span style="color:${OWNC[c.board]}">· 取締役会 ${esc(ownerName(c.board))}（${shortDate(c.boardEnd)}まで）</span>` : ''}${c.ract ? ` <small class="down">${esc(ownerName(c.ract.by))}の株主提案（${ACT_KIND[c.ract.kind]}）採決${shortDate(c.ract.end)}</small>` : ''}${c.proxy && c.proxy.by && c.proxy.by !== 'P' ? ` <small class="down">${esc(ownerName(c.proxy.by))}が委任状争奪戦中（${shortDate(c.proxy.end)}）</small>` : ''}</h3><div class="ownbar">${segs}</div><ul class="ownlist">${owners}</ul>`;
@@ -7507,7 +7510,7 @@ function coTrade(c){
   const m = tradeModel(c), lock = {short: !has('short'), opt: !has('options')};
   const verb = {cash: '買い', margin: '信用買い', sell: '売り', short: '空売り', opt: 'オプション'}[m.mode];
   const box = `<section class="box tr"><div class="tr-head"><div><b>${esc(c.name)}</b><small>${esc(c.tk)}</small></div><b class="tr-px">${fp(c.price)}</b></div>
-    <div class="seg tr-modes" role="tablist">${TMODES.map(([v, l]) => `<button role="tab" aria-selected="${m.mode === v}" class="${m.mode === v ? 'on' : ''}" data-act="trmode" data-v="${v}">${lock[v] ? '🔒' : ''}${l}</button>`).join('')}</div>
+    <div class="seg tr-modes" role="tablist">${TMODES.map(([v, l]) => `<button role="tab" aria-selected="${m.mode === v}" class="${m.mode === v ? 'on' : ''}" data-act="trmode" data-v="${v}">${lock[v] ? ICON.lock : ''}${l}</button>`).join('')}</div>
     ${lock[m.mode] ? lockNote(m.mode === 'opt' ? 'options' : 'short', m.mode === 'opt' ? 'オプション' : '空売り') : `
     ${['cash', 'margin', 'sell', 'opt'].includes(m.mode) && actors.length > 1 ? actorSel : ''}
     ${m.mode === 'opt' ? `<div class="seg">${[['call', 'コール（上昇に賭ける）'], ['put', 'プット（下落に賭ける）']].map(([v, l]) => `<button class="${ui.oType === v ? 'on' : ''}" data-act="otype" data-v="${v}">${l}</button>`).join('')}</div>
@@ -7702,7 +7705,7 @@ function coCeo(c){
       <div class="btnrow"><button class="btn gold" data-act="merge" ${mq && mq.go ? '' : 'disabled'}>合併を実行</button></div></section>`;
 }
 const lockText = f => f === 'pe' && !peDesk() && (S.allUnlocked || (S.stage || 4) >= (FEAT_STAGE.pe || 1)) ? '本社のフロアで「投資部」を作ると、PEタブが開きます' : preCo() && COMPANY_ONLY[f] ? '会社を設立すると使えます（個人の名義ではできません）' : `「${STAGES[(isTrader() && TRADER_STAGE[f]) || FEAT_STAGE[f]].n}」の段階で解放（${stageCond((isTrader() && TRADER_STAGE[f]) || FEAT_STAGE[f])}）`;
-const lockNote = (f, name) => `<section class="box locked"><h4>${name} <small>🔒 未解放</small></h4><p>${lockText(f)}</p></section>`;
+const lockNote = (f, name) => `<section class="box locked"><h4>${name} <small>${ICON.lock} 未解放</small></h4><p>${lockText(f)}</p></section>`;
 const deptOn = k => !!(S.dept && S.dept[k] && S.dept[k].on);
 const ROAD = [ /* the early game in order; each step shows once its moment has come (read-only, no PRNG) */
   {id: 'buy', t: '最初の株を買う', d: '「市場」タブで「割安」タグの会社を選び、売買画面の「現物買い」で買ってみましょう。', done: () => S.cos.some(c => (c.own.P || 0) > 0) || ctrlP().length > 0, go: 'market'},
@@ -8058,14 +8061,14 @@ function renderInbox(){
     if (it.kind === 'succ') return succCard(it);
     if (it.kind === 'applicant') return applicantCard(it);
     if (it.kind === 'srchres') { const x = (S.hr.srch || []).find(y => y.id === it.sid); if (srchDone(x)) return ''; const c = x.t === 'HQ' ? null : coById(x.t);
-      return `<div class="offer"><p><b>🤝 人材紹介：${c ? esc(c.name) + 'の' : '本社の'}${(ROLES[x.r] || HQ_ROLES[x.r]).n}候補</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p class="note">条件：${x.ind === 'any' ? '業界不問' : IND[x.ind].n}・${SKILLS[x.focus]}・${SRCH_CAR[x.car].n}・${SRCH_BG[x.bg].n}（${SRCH_TIER[x.tier].n}）。採用しなければ期限後に転職市場へ戻ります（着手金は戻りません）。</p>${x.cands.map(person).filter(p => p && !p.at).map(p => `<div class="cand">${personLine(p, c, x.r, false)}<p class="note">経歴：${esc(p.bg || '')}</p><div class="btnrow"><button class="btn sm buy" data-act="srchhire" data-id="${p.id}" data-v="${x.id}">採用（成功報酬 ${fm(chFee('search', p))}）</button></div></div>`).join('')}<div class="btnrow"><button class="btn sm" data-act="srchdrop" data-v="${x.id}">今回は見送る</button></div></div>`; }
+      return `<div class="offer"><p><b>人材紹介：${c ? esc(c.name) + 'の' : '本社の'}${(ROLES[x.r] || HQ_ROLES[x.r]).n}候補</b> <small class="note">（${shortDate(it.exp)}まで）</small></p><p class="note">条件：${x.ind === 'any' ? '業界不問' : IND[x.ind].n}・${SKILLS[x.focus]}・${SRCH_CAR[x.car].n}・${SRCH_BG[x.bg].n}（${SRCH_TIER[x.tier].n}）。採用しなければ期限後に転職市場へ戻ります（着手金は戻りません）。</p>${x.cands.map(person).filter(p => p && !p.at).map(p => `<div class="cand">${personLine(p, c, x.r, false)}<p class="note">経歴：${esc(p.bg || '')}</p><div class="btnrow"><button class="btn sm buy" data-act="srchhire" data-id="${p.id}" data-v="${x.id}">採用（成功報酬 ${fm(chFee('search', p))}）</button></div></div>`).join('')}<div class="btnrow"><button class="btn sm" data-act="srchdrop" data-v="${x.id}">今回は見送る</button></div></div>`; }
     if (it.kind === 'renew' || it.kind === 'poach') return hrInboxCard(it);
     if (it.kind === 'story') return storyCard(it);
     if (it.kind === 'pitch') return pitchCard(it);
     if (it.kind === 'debate') return debateCard(it);
-    if (it.kind === 'mmoffer') return `<div class="offer"><p><b>💼 運用委託の打診：${esc(it.who)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${fm(it.amt)}の運用を任せたいそうです（あなたの直近1年の成績 ${spc(it.yr)}）。預かったお金はあなたの口座と同じ配分で運用されたものとして計算し、年2%の管理報酬と、利益の20%の成功報酬（1年ごと・過去最高を超えた分）があなたの収入になります。成績が悪いと引き揚げられます。</p><div class="btnrow"><button class="btn buy" data-act="mmacc" data-id="${it.id}" data-v="1">引き受ける</button><button class="btn" data-act="mmacc" data-id="${it.id}" data-v="0">断る</button></div></div>`;
-    if (it.kind === 'vcfollow') { const h = S.vc.hold.find(x => x.id === it.hid && !!x.pres === it.pres); if (!h) return ''; return `<div class="offer"><p><b>📈 追加出資の打診：${esc(h.name)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>新しい資金調達ラウンドで持分が${pc(h.stake + it.add, 1)}から${pc(h.stake, 1)}に薄まります。${fm(it.cost)}を追加出資すれば持分を維持できます（評価額${fm(h.val)}）。</p><div class="btnrow"><button class="btn buy" data-act="vcfol" data-id="${it.id}" data-v="1" ${(it.pres ? S.pres.cash : buyingPower()) >= it.cost ? '' : 'disabled'}>${fm(it.cost)}を追加出資</button><button class="btn" data-act="vcfol" data-id="${it.id}" data-v="0">見送る（希薄化を受け入れる）</button></div></div>`; }
-    if (it.kind === 'vcoffer') { const h = S.vc.hold.find(x => x.id === it.hid && !!x.pres === it.pres); if (!h) return ''; return `<div class="offer"><p><b>🤝 ベンチャー買収の提案：${esc(h.name)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${esc(it.buyer)}が${esc(h.name)}（${h.what}）を評価額${fm(it.px)}で丸ごと買収したいと言ってきました。いまの評価額は${fm(h.val)}。</p><div class="kv"><div><span>あなたの受取</span><b>${fm(it.px * h.stake)}</b></div><div><span>出資額</span><b>${fm(h.cost)}</b></div><div><span>倍率</span><b>${(it.px * h.stake / Math.max(1e-9, h.cost)).toFixed(1)}倍</b></div></div><div class="btnrow"><button class="btn buy" data-act="vcsell" data-id="${it.id}" data-v="1">応じる（売却）</button><button class="btn" data-act="vcsell" data-id="${it.id}" data-v="0">断って持ち続ける</button><button class="btn sm" data-act="vcopen" data-id="${h.id}">詳細</button></div></div>`; }
+    if (it.kind === 'mmoffer') return `<div class="offer"><p><b>運用委託の打診：${esc(it.who)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${fm(it.amt)}の運用を任せたいそうです（あなたの直近1年の成績 ${spc(it.yr)}）。預かったお金はあなたの口座と同じ配分で運用されたものとして計算し、年2%の管理報酬と、利益の20%の成功報酬（1年ごと・過去最高を超えた分）があなたの収入になります。成績が悪いと引き揚げられます。</p><div class="btnrow"><button class="btn buy" data-act="mmacc" data-id="${it.id}" data-v="1">引き受ける</button><button class="btn" data-act="mmacc" data-id="${it.id}" data-v="0">断る</button></div></div>`;
+    if (it.kind === 'vcfollow') { const h = S.vc.hold.find(x => x.id === it.hid && !!x.pres === it.pres); if (!h) return ''; return `<div class="offer"><p><b>追加出資の打診：${esc(h.name)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>新しい資金調達ラウンドで持分が${pc(h.stake + it.add, 1)}から${pc(h.stake, 1)}に薄まります。${fm(it.cost)}を追加出資すれば持分を維持できます（評価額${fm(h.val)}）。</p><div class="btnrow"><button class="btn buy" data-act="vcfol" data-id="${it.id}" data-v="1" ${(it.pres ? S.pres.cash : buyingPower()) >= it.cost ? '' : 'disabled'}>${fm(it.cost)}を追加出資</button><button class="btn" data-act="vcfol" data-id="${it.id}" data-v="0">見送る（希薄化を受け入れる）</button></div></div>`; }
+    if (it.kind === 'vcoffer') { const h = S.vc.hold.find(x => x.id === it.hid && !!x.pres === it.pres); if (!h) return ''; return `<div class="offer"><p><b>ベンチャー買収の提案：${esc(h.name)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${esc(it.buyer)}が${esc(h.name)}（${h.what}）を評価額${fm(it.px)}で丸ごと買収したいと言ってきました。いまの評価額は${fm(h.val)}。</p><div class="kv"><div><span>あなたの受取</span><b>${fm(it.px * h.stake)}</b></div><div><span>出資額</span><b>${fm(h.cost)}</b></div><div><span>倍率</span><b>${(it.px * h.stake / Math.max(1e-9, h.cost)).toFixed(1)}倍</b></div></div><div class="btnrow"><button class="btn buy" data-act="vcsell" data-id="${it.id}" data-v="1">応じる（売却）</button><button class="btn" data-act="vcsell" data-id="${it.id}" data-v="0">断って持ち続ける</button><button class="btn sm" data-act="vcopen" data-id="${h.id}">詳細</button></div></div>`; }
     const c = coById(it.cid); if (!c) return '';
     if (it.kind === 'bsale') { const n = c.own.P || 0, cost = costOf('P', c.id), qs = c.priv ? null : quoteSell(c, n), mkt = qs ? qs.avg * qs.n * .9975 : 0, best = Math.max(...it.bids.map(b => b.px));
       return `<div class="offer"><p><b>売却の入札：${esc(c.name)}</b>（持ち株${pc(n / c.shares)}・${shortDate(it.exp)}まで）</p><p class="note">取得原価 ${fm(cost)}${mkt ? `・市場で全株売った場合の手取り ${fm(mkt)}` : ''}</p>${it.bids.map((b, i) => `<div class="orow"><span>${b.px === best ? '★ ' : ''}${esc(ownerName(b.k))} <small>${{strat: '同業・関連業種', rival: 'ライバル', pe: 'PEファンド'}[b.kind]}</small><br><small>1株${fp(b.px)}（時価比${spc(b.px / (c.priv ? fair(c) : c.price) - 1)}）・総額${fm(n * b.px)}${cost > 0 ? `・取得原価の<b class="${n * b.px >= cost ? 'up' : 'down'}">${(n * b.px / cost).toFixed(2)}倍</b>` : ''}</small></span><button class="btn sm sell" data-act="bsell" data-id="${it.id}" data-v="${i}">売る</button></div>`).join('')}<div class="btnrow"><button class="btn" data-act="inbox" data-id="${it.id}" data-v="0">すべて断る</button></div></div>`; }
@@ -8890,7 +8893,7 @@ function showWhy(k, c){
     h += `<p class="lbl">今週（${shortDate(S.week)}〜）</p>` + wr('週の初めの現金', W.cash0 == null ? p.cash : W.cash0) + PL_ITEMS.filter(([k2]) => Math.abs(W[k2] || 0) > 1e-6).map(([k2, l]) => wr(l, W[k2])).join('') + (W.raise ? wr('増資', W.raise) : '') + (W.odiv ? wr('本体の株主への配当', W.odiv) : '')
       + (Math.abs(dl) > 1e-6 ? wr(dl > 0 ? '信用借入で補った額' : '信用借入の返済', dl > 0 ? dl : dl) : '') + wr('株・不動産の売買、出資、報酬など', dc - wk - dl, '本業の収支と借入以外の現金の出入り') + wr('いまの現金', p.cash, '', 'tot') + `<p class="lbl">今四半期の本業の収支</p>`;
     h += PL_ITEMS.map(([k2, l]) => wr(l, pl[k2] || 0)).join('') + ((pl.odiv || 0) ? wr('本体の株主への配当', pl.odiv) : '') + ((pl.raise || 0) ? wr('増資による調達', pl.raise) : '') + wr('現金残高', p.cash, '', 'tot')
-      + `<div class="btnrow"><button class="btn sm" data-act="bank">🏦 銀行（融資枠 ${fm(Math.max(0, bankLimit() - (p.bank || 0)))}）</button></div>`
+      + `<div class="btnrow"><button class="btn sm" data-act="bank">銀行（融資枠 ${fm(Math.max(0, bankLimit() - (p.bank || 0)))}）</button></div>`
       + (S.tobs.filter(t => t.boss === 'P').length ? `<p class="lbl">締切日に支払うTOB代金（まだ現金から引かれていません）</p>` + S.tobs.filter(t => t.boss === 'P').map(t => { const x = coById(t.cid), q = x && tenderQuote(t.k, x, t.price, t.target, t.ref); return x ? wr(x.name, q ? -q.cost * (t.lbo ? 1 - LBO_DEBT : 1) : 0, `${shortDate(t.end)}締切`) : ''; }).join('') : '')
       + `<p class="note">株を買うと、まず現金から払い、足りない分は自動で信用借入になります（現金が0のときは借入が増えます）。現金があるときは自動で借入の返済に充てられます。「はじめの一歩」などの報酬は現金に加わります。株の売買は収支には入りません。</p>`;
   } else if (k === 'short') {
@@ -8938,11 +8941,11 @@ function scrPass(c){ const f = ui.scr || {}; for (const k in SCR) if (f[k] && !S
 function scrLabel(f){ const a = Object.keys(SCR).filter(k => f[k]).map(k => SCR[k][0].replace(/（.*）/, '')); if (f.ind) a.push(IND[f.ind].n); return a.join('・').slice(0, 24) || '条件'; }
 function scrBox(n){
   const f = ui.scr || {}, cnt = scrCount(), sv = S.scrSaved || [];
-  return `<section class="scr"><button class="scr-h" data-act="scropen" aria-expanded="${!!ui.scrOpen}"><span>🔍 スクリーナー${cnt ? `（${cnt}条件・${n}社）` : ''}</span><small>${ui.scrOpen ? '閉じる ▲' : '条件で絞り込む ▼'}</small></button>
+  return `<section class="scr"><button class="scr-h" data-act="scropen" aria-expanded="${!!ui.scrOpen}"><span>スクリーナー${cnt ? `（${cnt}条件・${n}社）` : ''}</span><small>${ui.scrOpen ? '閉じる ▲' : '条件で絞り込む ▼'}</small></button>
   ${ui.scrOpen ? `<div class="filters">${Object.entries(SCR).map(([k, [l]]) => `<button class="chip ${f[k] ? 'on' : ''}" data-act="scr" data-v="${k}" aria-pressed="${!!f[k]}">${l}</button>`).join('')}</div>
   <select data-act-input="scrind" aria-label="業種"><option value="">すべての業種</option>${Object.keys(IND).map(k => `<option value="${k}" ${f.ind === k ? 'selected' : ''}>${IND[k].n}</option>`).join('')}</select>
   <div class="btnrow"><button class="btn sm" data-act="scrsave">今の条件を保存</button><button class="btn sm" data-act="scrclear" ${cnt ? '' : 'disabled'}>条件をクリア</button></div>` : ''}
-  ${sv.length ? `<div class="presets">${sv.map((p, i) => `<button class="chip" data-act="scrload" data-v="${i}">📌 ${esc(p.n)}</button>${ui.scrOpen ? `<button class="chip" data-act="scrdel" data-v="${i}" aria-label="${esc(p.n)}を削除">✕</button>` : ''}`).join('')}</div>` : ''}</section>`;
+  ${sv.length ? `<div class="presets">${sv.map((p, i) => `<button class="chip" data-act="scrload" data-v="${i}">${esc(p.n)}</button>${ui.scrOpen ? `<button class="chip" data-act="scrdel" data-v="${i}" aria-label="${esc(p.n)}を削除">✕</button>` : ''}`).join('')}</div>` : ''}</section>`;
 }
 
 /* ---------- (4) map overlays ---------- */
@@ -9011,7 +9014,7 @@ function storyStep(){
 }
 function storyCard(it){
   const s = STBY[it.sid]; if (!s || (it.cid && !coById(it.cid)) || (it.rid && !rivalBy(it.rid))) return '';
-  return `<div class="offer story"><p><b>📰 ${esc(s.t)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${s.d(it)}</p>
+  return `<div class="offer story"><p><b>${esc(s.t)}</b><small class="note">（${shortDate(it.exp)}まで）</small></p><p>${s.d(it)}</p>
   ${s.o.map(([l, d], i) => `<button class="btn opt" data-act="story" data-id="${it.id}" data-v="${i}">${esc(l)}<small>${esc(d)}</small></button>`).join('')}</div>`;
 }
 function storyPick(it, i){
@@ -9035,8 +9038,8 @@ function yearAwards(){
 const awardWins = () => (S.awards || []).reduce((a, x) => a + x.wins.length, 0);
 function showAwards(){
   ui.pendingAward = false; const aw = S.awards || [], A = aw[aw.length - 1]; if (!A || modalOpen()) return;
-  const med = ['🥇', '🥈', '🥉', '4位'], f = Object.fromEntries(AWARDS.map(a => [a[0], a[3]]));
-  openModal(`<h1 style="font-size:22px">🏆 ${A.y}年目の年間表彰</h1><p class="lede">${A.wins.length ? `おめでとうございます！ ${A.wins.length}部門で1位（名声 +${A.wins.length * 3}・評判 +${A.wins.length * 2}）` : '今年は受賞を逃しました。来年こそ。'}</p>
+  const med = ['1位', '2位', '3位', '4位'], f = Object.fromEntries(AWARDS.map(a => [a[0], a[3]]));
+  openModal(`<h1 style="font-size:22px">${A.y}年目の年間表彰</h1><p class="lede">${A.wins.length ? `おめでとうございます！ ${A.wins.length}部門で1位（名声 +${A.wins.length * 3}・評判 +${A.wins.length * 2}）` : '今年は受賞を逃しました。来年こそ。'}</p>
   ${A.list.map(a => `<div class="award"><h4>${a.n}</h4><ol>${a.r.map(([k, v], i) => `<li class="${k === 'P' ? 'me' : ''}"><span>${i && Math.abs(v - a.r[i - 1][1]) < 1e-9 ? '同点' : med[i]} ${esc(ownerName(k))}</span><b>${f[a.id](v)}</b></li>`).join('')}</ol></div>`).join('')}
   <div class="btnrow"><button class="btn gold" data-act="awardok">続ける</button></div>`);
   if (A.wins.length) celebrate(true);
@@ -9149,11 +9152,11 @@ function traderView(){ /* before the company: the individual trader's desk */
 }
 function routesBox(){
   S.routes = S.routes || {}; const got = ROUTES.filter(r => S.routes[r[0]] != null).length;
-  return `<h3>もう一つの勝ち方 <small>称号 ${got} / ${ROUTES.length}</small></h3><p class="note">純資産の目標とは別の到達点です。どの作戦でも目指せます。</p><div class="ach">${ROUTES.map(([id, n, d, f, goal, fmt]) => { const v = f(), done = S.routes[id] != null; return `<div class="ach-i ${done ? 'on' : ''}"><b>${done ? '🏅' : '○'} ${n}</b><small>${d}${done ? `・${shortDate(S.routes[id])}獲得` : `・いま ${fmt(v)} / ${fmt(goal)}`}</small><i class="bar"><b style="width:${clamp(v / goal, 0, 1) * 100}%"></b></i></div>`; }).join('')}</div>`;
+  return `<h3>もう一つの勝ち方 <small>称号 ${got} / ${ROUTES.length}</small></h3><p class="note">純資産の目標とは別の到達点です。どの作戦でも目指せます。</p><div class="ach">${ROUTES.map(([id, n, d, f, goal, fmt]) => { const v = f(), done = S.routes[id] != null; return `<div class="ach-i ${done ? 'on' : ''}"><b>${done ? '✓' : '○'} ${n}</b><small>${d}${done ? `・${shortDate(S.routes[id])}獲得` : `・いま ${fmt(v)} / ${fmt(goal)}`}</small><i class="bar"><b style="width:${clamp(v / goal, 0, 1) * 100}%"></b></i></div>`; }).join('')}</div>`;
 }
 function awardHist(){
   const L = S.awards || []; if (!L.length) return '';
-  return `<h3>年間表彰の記録 <small>受賞${awardWins()}回</small></h3><div class="rows">${L.slice().reverse().slice(0, 6).map(a => `<div class="orow"><span>${a.y}年目</span><span>${a.list.map(x => { const i = x.r.findIndex(r => r[0] === 'P'); return `${x.n.replace('ランキング', '')} ${i === 0 ? '🥇' : i + 1 + '位'}`; }).join('・')}</span></div>`).join('')}</div>`;
+  return `<h3>年間表彰の記録 <small>受賞${awardWins()}回</small></h3><div class="rows">${L.slice().reverse().slice(0, 6).map(a => `<div class="orow"><span>${a.y}年目</span><span>${a.list.map(x => { const i = x.r.findIndex(r => r[0] === 'P'); return `${x.n.replace('ランキング', '')} ${i + 1}位`; }).join('・')}</span></div>`).join('')}</div>`;
 }
 
 /* ---------- (9) secretary guide ---------- */
@@ -9269,7 +9272,7 @@ function showStart(fresh){
   openModal(`<h1 style="white-space:nowrap"><b>資本主義</b>物語</h1><p class="lede">日本と世界の${CITIES.length}都市・${CO_DEF.length}社の株式市場で、買い占め・TOB・合併を駆使して巨大コングロマリットを築く投資シミュレーション。</p>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:0 0 8px;font-weight:500">新しいゲームの設定</h3>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:0 0 8px;font-weight:500">シナリオ</h3>
-  <div class="seg" role="radiogroup" aria-label="シナリオ">${Object.keys(SCEN).map(k => `<button role="radio" aria-checked="${ui.scen === k}" class="${ui.scen === k ? 'on' : ''}" data-act="scen" data-v="${k}" data-fresh="${fresh ? 1 : ''}" style="font-family:var(--f-body);font-size:13px;min-height:40px">${SCEN[k].n}${DEMO && k !== 'std' ? ' 🔒' : ''}</button>`).join('')}</div>
+  <div class="seg" role="radiogroup" aria-label="シナリオ">${Object.keys(SCEN).map(k => `<button role="radio" aria-checked="${ui.scen === k}" class="${ui.scen === k ? 'on' : ''}" data-act="scen" data-v="${k}" data-fresh="${fresh ? 1 : ''}" style="font-family:var(--f-body);font-size:13px;min-height:40px">${SCEN[k].n}${DEMO && k !== 'std' ? ' ' + ICON.lock : ''}</button>`).join('')}</div>
   ${ui.scen === 'trader' ? '<p class="note">個人トレーダーとして始めます。会社名・カラー・ロゴは、会社を設立するときに決めます。</p>' : `  <div class="field name"><label for="cname">会社名</label><input id="cname" class="txt" type="text" maxlength="20" autocomplete="off" placeholder="${DEF_CO}" value="${esc(ui.cname)}" data-act-input="cname"></div>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:0 0 8px;font-weight:500">会社のカラーとロゴ</h3>
   <div class="filters" role="radiogroup" aria-label="会社のカラー">${BRAND_COL.map((c, i) => `<button class="swatch ${(ui.ccol || 0) === i ? 'on' : ''}" style="background-color:${c}" data-act="ccol" data-v="${i}" data-fresh="${fresh ? 1 : ''}" aria-label="カラー${i + 1}"></button>`).join('')}</div>
@@ -9278,7 +9281,7 @@ function showStart(fresh){
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:12px 0 8px;font-weight:500">難易度</h3>
   <div class="seg" role="radiogroup" aria-label="難易度">${Object.keys(DIFF).map(k => `<button role="radio" aria-checked="${ui.diff === k}" class="${ui.diff === k ? 'on' : ''}" data-act="diff" data-v="${k}" data-fresh="${fresh ? 1 : ''}" style="font-family:var(--f-body);font-size:14px;min-height:44px;flex:1">${DIFF[k].n}</button>`).join('')}</div>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:12px 0 8px;font-weight:500">機能の解放</h3>
-  <div class="seg" role="radiogroup" aria-label="機能の解放">${[[false, '段階的に（おすすめ）'], [true, '最初から全部（上級者）']].map(([v, l]) => `<button role="radio" aria-checked="${ui.allU === v}" class="${ui.allU === v ? 'on' : ''}" data-act="allu" data-v="${v ? 1 : 0}" data-fresh="${fresh ? 1 : ''}" style="font-family:var(--f-body);font-size:13px;min-height:40px">${l}${DEMO && v ? ' 🔒' : ''}</button>`).join('')}</div>${ui.allU ? '<p class="note">資産額による段階の制限をなくします。部門が必要な機能（PEは投資部など）は、本社で部門を作ると使えます。</p>' : ''}
+  <div class="seg" role="radiogroup" aria-label="機能の解放">${[[false, '段階的に（おすすめ）'], [true, '最初から全部（上級者）']].map(([v, l]) => `<button role="radio" aria-checked="${ui.allU === v}" class="${ui.allU === v ? 'on' : ''}" data-act="allu" data-v="${v ? 1 : 0}" data-fresh="${fresh ? 1 : ''}" style="font-family:var(--f-body);font-size:13px;min-height:40px">${l}${DEMO && v ? ' ' + ICON.lock : ''}</button>`).join('')}</div>${ui.allU ? '<p class="note">資産額による段階の制限をなくします。部門が必要な機能（PEは投資部など）は、本社で部門を作ると使えます。</p>' : ''}
   <div class="goal" style="margin-top:8px">${diffDesc(ui.diff, ui.scen)}${ui.scen !== 'std' ? `<br><b>${SCEN[ui.scen].n}</b>：${SCEN[ui.scen].desc}` : ''}<br>目標：純資産 <b class="num" style="color:var(--gold)">100,000,000,000円</b>。3人のライバルより先に到達せよ。</div>
   <div class="btnrow">${has ? `<button class="btn gold" data-act="continue">続きから（${esc(S.company)}・${DIFF[S.diff].n}）</button>` : ''}<label class="btn filebtn">セーブファイルから続きを遊ぶ<input type="file" id="savefile" accept=".json,.txt,application/json,text/plain" hidden></label><button class="btn ${has ? '' : 'gold'}" data-act="newgame">「${D.n}${ui.scen !== 'std' ? '・' + SCEN[ui.scen].n : ''}」で新しく始める</button></div>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:18px 0 8px;font-weight:500">遊び方</h3>${HOWTO}`);
