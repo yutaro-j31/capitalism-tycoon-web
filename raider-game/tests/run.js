@@ -6225,6 +6225,63 @@ async function testShort80(b) {
   await p.close();
 }
 
+async function testShort82(b) {
+  /* rev82: SHORT-02 bank line net of the lock; SHORT-03 one settlement for company events; SHORT-04 margin interest and lines from free cash; SHORT-05 buy-back measured after the trade; SHORT-06 collateral shortfall with a deadline */
+  const {p, errs} = await page(b, {viewport: {width: 390, height: 844}});
+  const r = await p.evaluate(() => { const A = window.__atlas, out = {}, info = {};
+    A.closeModal(); A.newGame(8201, 'normal', 'B', 'b', 'std', true); A.closeModal(); let S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.inbox = [];
+    for (let i = 0; i < 3; i++) { A.step(); S.inbox = []; }
+    const L = S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0 && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares), c = L[2], d = L[3], e = L[4];
+    const reset = (cash) => { S.player.cash = cash; S.player.loan = 0; S.player.bank = 0; S.player.shorts = {}; S.player.sgap = null; for (const x of S.cos) delete x.own.P; };
+    /* 01/02: the bank line does not grow from a short sale */
+    reset(30); const b0 = A.bankLimit(); A.execShort(c, A.sharesForShort(c, 10)); const b1 = A.bankLimit(); info.bank = [b0, b1]; out.T02 = b1 <= b0 + 1e-9;
+    /* 03: a rise that leaves collateral uncovered lowers the line */
+    const p0 = c.price; c.price = p0 * 1.5; out.T03 = A.bankLimit() < b1; c.price = p0;
+    /* 06/11: delisting with enough collateral: no new margin loan, the other short's collateral untouched */
+    const g = L[6]; /* delisted here, so not used again */ reset(30); A.execShort(g, A.sharesForShort(g, 8)); A.execShort(d, A.sharesForShort(d, 6)); const lockD = A.shortLockOf(S.player.shorts[d.id], d.price), cash0 = S.player.cash, sc = S.player.shorts[g.id], cost = sc.n * g.price, n0 = (S.ledger || []).length;
+    A.delist(g, g.price, 'テスト'); info.del = [cash0, S.player.cash, S.player.loan, cost];
+    out.T06 = !S.player.shorts[g.id] && S.player.loan < 1e-9 && Math.abs(cash0 - S.player.cash - cost) < 1e-6 && S.player.cash >= lockD - 1e-9 && (S.ledger || []).length === n0 + 1;
+    /* 07: not enough: only the true shortfall is borrowed */
+    reset(0); S.player.cash = 30; A.execShort(e, A.sharesForShort(e, 10)); const se = S.player.shorts[e.id]; S.player.cash = A.shortLock() - 0; const costE = se.n * e.price * 1.4; const cB = S.player.cash; A.settleShort(e, e.price * 1.4, 'テスト'); out.T07 = Math.abs(S.player.loan - Math.max(0, costE - cB)) < 1e-6 && !S.player.shorts[e.id];
+    /* 12: wipe-out at price 0: nothing paid, lock released, gain booked once */
+    reset(30); A.execShort(c, A.sharesForShort(c, 8)); const cz = S.player.cash, bz = S.player.shorts[c.id].basis, nz = (S.ledger || []).length; const rz = A.settleShort(c, 0, '破綻'); out.T12 = !!rz && S.player.cash === cz && S.player.loan === 0 && Math.abs(rz.pnl - bz) < 1e-9 && A.shortLock() === 0 && (S.ledger || []).length === nz + 1 && A.settleShort(c, 0, '破綻') === null;
+    /* 08: a merger ends the short once */
+    reset(30); const pr = (() => { const LL = S.cos.filter(x => !x.priv && !x.ctrl && !A.activeTob(x) && ![c, d, e, g].includes(x)); /* keep the companies used below */ for (const y of LL) { const W = LL.find(x => x !== y && x.ind === y.ind && A.mergeQuote(x, y, .3, true).go && !A.mergeQuote(x, y, .3, true).sub); if (W) return [W, y]; } return null; })();
+    if (pr) { A.execShort(pr[1], A.sharesForShort(pr[1], 5)); const nm = (S.ledger || []).length, cm = S.player.cash; A.execMerge(pr[0], pr[1], .3, true); out.T08 = !S.player.shorts[pr[1].id] && (S.ledger || []).length === nm + 1 && S.player.loan < 1e-9 && S.player.cash < cm; } else out.T08 = 'N/A';
+    /* 13/14: margin interest with no free cash: the lock is not spent, the interest goes on the loan */
+    reset(30); A.execShort(c, A.sharesForShort(c, 8)); const h7 = L[7]; h7.own.P = 30 / h7.price; /* artificial: other listed shares, so the account is solvent */ S.player.cash = A.shortLock(); S.player.loan = 1; const lk = A.shortLock(), L0 = S.player.loan; A.playerWeekly(); info.int = [S.player.cash, lk, S.player.loan, L0];
+    out.T13 = S.player.cash >= lk - 1e-9 && S.player.loan > L0;
+    /* 15: the margin line does not count the locked proceeds */
+    out.T15 = A.freeCash() <= 1e-9;
+    /* 19/22: a partial buy-back: the preview is the trade, and the remaining short's collateral is measured after the trade */
+    reset(40); A.execShort(c, A.sharesForShort(c, 15)); S.player.cash = A.shortLock() + 1; const sp = S.player.shorts[c.id], q = A.coverQuote(c, sp.n / 2), cs = S.player.cash, ls = S.player.loan; A.execCover(c, sp.n / 2);
+    out.T22 = !!q && Math.abs(cs - S.player.cash - q.pay) < 1e-9 && Math.abs(S.player.loan - ls - q.loanAdd) < 1e-9 && Math.abs(A.shortLock() - q.lockAfter) < 1e-9;
+    out.T19 = Math.abs(A.shortGap() - q.gapAfter) < 1e-9; info.T19 = [A.shortGap(), q.gapAfter];
+    /* 23: bad input or a halted company changes nothing */
+    const sx = JSON.stringify([S.player.cash, S.player.loan, S.player.shorts, c.price]); c.reorg = {w: S.week}; const halted = A.execCover(c, 1); delete c.reorg; out.T23 = halted === null && A.execCover(c, NaN) === null && A.coverQuote(c, -1) === null && JSON.stringify([S.player.cash, S.player.loan, S.player.shorts, c.price]) === sx;
+    /* 24/26: a shortfall is noticed with a deadline; past it, shorts are bought back until it is gone */
+    reset(30); A.execShort(c, A.sharesForShort(c, 10)); A.execShort(d, A.sharesForShort(d, 5)); c.price *= 1.3; S.player.cash = A.shortLock() - 3; A.shortGapStep(); const due = S.player.sgap && S.player.sgap.due;
+    out.T24 = !!S.player.sgap && due === S.week + 2 && S.news.some(n => /【担保不足】/.test(n.t));
+    A.shortGapStep(); out.T24b = S.player.sgap.due === due; /* not moved while it lasts */
+    /* 28: a new short that would widen it is refused */
+    const s28 = JSON.stringify([S.player.cash, S.player.shorts]); const r28 = A.execShort(e, A.sharesForShort(e, 5)); out.T28 = r28 === null ? JSON.stringify([S.player.cash, S.player.shorts]) === s28 : A.shortGap() <= 3 + 1e-9;
+    S.week = due; A.shortGapStep(); out.T26 = !(A.shortGap() > 1e-6) && !S.player.sgap && S.news.some(n => /【強制買い戻し】/.test(n.t));
+    /* 25: cash put in clears it */
+    reset(30); A.execShort(c, A.sharesForShort(c, 10)); S.player.cash = A.shortLock() - 2; A.shortGapStep(); const had = !!S.player.sgap; S.player.cash += 5; A.shortGapStep(); out.T25 = had && !S.player.sgap && S.news.some(n => /担保不足の解消/.test(n.t));
+    /* 30: the shortfall's deadline survives a save (real weeks first) */
+    A.newGame(8203, 'normal', 'B', 'b', 'std', true); A.closeModal(); S = A.S; S.won = S.lost = true; for (let i = 0; i < 3; i++) { A.step(); S.inbox = []; } /* a fresh game: the save check rejects the week jumps above */
+    const c2 = S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0).sort((a, b) => b.price * b.shares - a.price * a.shares)[2]; S.player.cash = 60; A.execShort(c2, A.sharesForShort(c2, 10)); const h2 = S.cos.filter(x => !x.priv && !x.ctrl && x !== c2)[9]; h2.own.P = (h2.own.P || 0) + 40 / h2.price; A.recomputeCtrl(); /* artificial: other shares, so the account is solvent and only the cash collateral is short */ S.player.cash = A.shortLock() - 4; A.step(); S = A.S; S.inbox = [];
+    const sg = JSON.stringify(S.player.sgap); const tx = A.exportText(), S0 = A.S; info.imp = A.importText(tx); out.T30 = A.S !== S0 && !!A.S.player.sgap && JSON.stringify(A.S.player.sgap) === sg && A.econCheck(A.S) === ''; info.sg = sg; info.sg2 = [JSON.stringify(A.S.player.sgap), A.econCheck(A.S)]; S = A.S;
+    /* 33: same steps, same result */
+    const run = () => { A.newGame(8202, 'normal', 'B', 'b', 'std', true); A.closeModal(); const T = A.S; T.won = T.lost = true; for (let i = 0; i < 2; i++) { A.step(); T.inbox = []; } const x = T.cos.filter(y => !y.priv && !y.ctrl)[3]; T.player.cash = 50; T.player.loan = 5; A.execShort(x, A.sharesForShort(x, 20)); for (let i = 0; i < 8; i++) { A.step(); T.inbox = []; } A.execCover(x, 1e9); return JSON.stringify([T.player.cash, T.player.loan, T.player.sgap, T.cos.map(y => +y.price.toFixed(6))]); };
+    out.T33 = run() === run();
+    return {out, info}; });
+  console.log('short82', JSON.stringify(r.info).slice(0, 800));
+  for (const [k, v] of Object.entries(r.out)) ok('short82: ' + k, v === true || v === 'N/A', JSON.stringify(r.info).slice(0, 400));
+  ok('short82: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -6359,6 +6416,7 @@ async function testShort80(b) {
     await testCov78(b);
     await testCov79(b);
     await testShort80(b);
+    await testShort82(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
