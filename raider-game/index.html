@@ -9256,7 +9256,7 @@ const HOWTO = `<ol>
 </ol>`;
 function showStart(fresh){
   const has = !fresh && !!loadSave(), D = DIFF[ui.diff];
-  openModal(`<h1><b>資本主義</b><br>物語</h1><p class="lede">日本と世界の${CITIES.length}都市・${CO_DEF.length}社の株式市場で、買い占め・TOB・合併を駆使して巨大コングロマリットを築く投資シミュレーション。</p>
+  openModal(`<h1 style="white-space:nowrap"><b>資本主義</b>物語</h1><p class="lede">日本と世界の${CITIES.length}都市・${CO_DEF.length}社の株式市場で、買い占め・TOB・合併を駆使して巨大コングロマリットを築く投資シミュレーション。</p>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:0 0 8px;font-weight:500">新しいゲームの設定</h3>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:0 0 8px;font-weight:500">シナリオ</h3>
   <div class="seg" role="radiogroup" aria-label="シナリオ">${Object.keys(SCEN).map(k => `<button role="radio" aria-checked="${ui.scen === k}" class="${ui.scen === k ? 'on' : ''}" data-act="scen" data-v="${k}" data-fresh="${fresh ? 1 : ''}" style="font-family:var(--f-body);font-size:13px;min-height:40px">${SCEN[k].n}${DEMO && k !== 'std' ? ' 🔒' : ''}</button>`).join('')}</div>
