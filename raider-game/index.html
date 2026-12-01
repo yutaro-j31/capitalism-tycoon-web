@@ -433,6 +433,30 @@ button[data-act=step]{white-space:nowrap}
 @media (max-width:360px){button[data-act=speed],button[data-act=step],button[data-act=help]{padding-left:4px;padding-right:4px}}
 #mapwrap .mapctl #a3d-globebtn{padding:0;white-space:nowrap;letter-spacing:-.06em;font-size:11px!important}
 </style>
+<style id="uip-style">
+/* UIP prototype additions: company logos, accounting graphs, org chart */
+.clg{flex:none;display:inline-block;vertical-align:middle}
+.co-h2{display:flex;align-items:center;gap:9px}
+.gsvg{width:100%;height:auto;display:block}
+.uip-nowrap{white-space:nowrap;flex:none}
+#orgovl{position:fixed;inset:0;z-index:70;background:#071a2c;display:flex;flex-direction:column}
+.orgovl-h{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid #23435f;color:#e8eef2}
+.orgovl-h b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.orgovl-b{display:flex;gap:6px;flex:none}
+.orgovl-b .btn{min-width:40px}
+.orgvp{flex:1;overflow:hidden;position:relative;touch-action:none;background:radial-gradient(circle at 30% 20%,#0e3150 0,#071a2c 70%)}
+.oc-tree{position:absolute;left:0;top:0;transform-origin:0 0;padding:14px;width:max-content}
+.oc-svg{position:absolute;left:0;top:0;pointer-events:none}
+.oc-nw{display:flex;align-items:center;position:relative}
+.oc-kids{display:flex;flex-direction:column;justify-content:center;gap:12px;margin-left:36px}
+.oc-card{position:relative;background:#15314a;border:1px solid #23435f;border-radius:10px;padding:8px 30px 8px 10px;min-width:132px;max-width:210px;color:#e8eef2;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.oc-card b{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.35;word-break:break-word}
+.oc-card small{display:block;color:#8fa8ba;font-size:11px;line-height:1.4;margin-top:2px;word-break:break-word}
+.oc-tg{position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;border:1px solid #3a8ee6;background:#0f2438;color:#7db8f0;font-size:14px;line-height:1;padding:0;cursor:pointer;z-index:2}
+.orgovl-f{padding:8px 12px 0}
+.orgovl-bt{padding:8px 12px 14px}
+</style>
+
 </head>
 <body>
 <div id="app">
@@ -619,6 +643,88 @@ const OWNC = {P:'var(--gold)', R1:'var(--r1)', R2:'var(--r2)', R3:'var(--r3)'};
 const BRAND_COL = ['#f2b632', '#48c48c', '#3a8ee6', '#e05a8a', '#9b6cf0', '#f07a3a', '#e8eef2', '#2bb3a8'];
 const LOGOS = ['M12 3l9 9-9 9-9-9z', 'M12 2a10 10 0 1 0 .01 0zM12 7a5 5 0 1 1-.01 0z', 'M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z', 'M12 3l9 16H3z', 'M7 3h10l5 9-5 9H7l-5-9z', 'M3 15c3-6 6-6 9 0s6 6 9 0v4H3z', 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', 'M12 2l3 7h7l-5.5 4.5 2 7.5L12 16.5 5.5 21l2-7.5L2 9h7z', 'M3 12h4l3-8 4 16 3-8h4', 'M12 2C7 7 5 10 5 14a7 7 0 0 0 14 0c0-4-2-7-7-12z', 'M4 20V9l8-6 8 6v11h-6v-6h-4v6z', 'M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z'];
 const logoSVG = (i, col, sz) => `<svg class="logo" width="${sz || 22}" height="${sz || 22}" viewBox="0 0 24 24" aria-hidden="true"><path d="${LOGOS[(i || 0) % LOGOS.length]}" fill="${col}" fill-rule="evenodd"/></svg>`;
+/* ===== CLG company logos (prototype): display-only procedural marks.
+   Deterministic from the company/venture id via the existing hashStr (FNV-1a);
+   never calls rnd(), never touches S.rs or any game state, so saves are unaffected. ===== */
+const CLG_PAL = [['#ef476f','#ffffff'],['#ffd166','#5b4300'],['#06d6a0','#ffffff'],['#118ab2','#ffffff'],['#073b4c','#7fe7ff'],['#9b5de5','#ffffff'],['#f15bb5','#ffffff'],['#00bbf9','#ffffff'],['#fee440','#4d3d00'],['#3a86ff','#ffffff'],['#8338ec','#ffffff'],['#fb5607','#ffffff'],['#8ac926','#ffffff'],['#ff5964','#ffffff'],['#4cc9f0','#ffffff'],['#f2542d','#ffffff'],['#2ec4b6','#ffffff'],['#606c38','#fefae0']];
+const CLG_GND = [
+  b => `<rect x="2" y="2" width="20" height="20" rx="5.5" fill="${b}"/>`,
+  b => `<circle cx="12" cy="12" r="10" fill="${b}"/>`,
+  b => `<path d="M12 2.5l7.5 3v6c0 4.8-3.2 8.1-7.5 10-4.3-1.9-7.5-5.2-7.5-10v-6z" fill="${b}"/>`,
+  b => `<path d="M12 2.3l8.4 4.9v9.6L12 21.7l-8.4-4.9V7.2z" fill="${b}"/>`,
+  b => `<rect x="2.5" y="2.5" width="19" height="19" rx="2" fill="${b}"/>`,
+  b => `<rect x="2" y="2" width="20" height="20" rx="9" fill="${b}"/>`
+];
+/* motifs: drawn in currentColor (= palette fg); a = accent, b = ground colour (for cut-outs) */
+const CLG_MOT = {
+  bank: [
+    () => `<path d="M12 4.2L20 9H4z"/><rect x="5.8" y="10.4" width="2.7" height="6.2"/><rect x="10.65" y="10.4" width="2.7" height="6.2"/><rect x="15.5" y="10.4" width="2.7" height="6.2"/><rect x="4" y="17.8" width="16" height="2"/>`,
+    a => `<circle cx="12" cy="6.2" r="2" fill="${a}"/><path d="M4 12.4L12 6.8l8 5.6z"/><rect x="6" y="13.6" width="2.6" height="4.6"/><rect x="10.7" y="13.6" width="2.6" height="4.6"/><rect x="15.4" y="13.6" width="2.6" height="4.6"/><rect x="4.5" y="19.2" width="15" height="1.8"/>`
+  ],
+  tech: [
+    (a, b) => `<rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.4" y="10.4" width="3.2" height="3.2" fill="${b}"/><path d="M9.5 4v3M14.5 4v3M9.5 17v3M14.5 17v3M4 9.5h3M4 14.5h3M17 9.5h3M17 14.5h3" stroke="currentColor" stroke-width="1.7" fill="none"/>`,
+    a => `<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="8.6" ry="3.4" fill="none" stroke="currentColor" stroke-width="1.6" transform="rotate(-24 12 12)"/><circle cx="18.4" cy="8.4" r="1.5" fill="${a}"/>`
+  ],
+  auto: [
+    a => `<path fill-rule="evenodd" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 8.6a3.4 3.4 0 1 1-.01 0z"/><circle cx="12" cy="12" r="1.4" fill="${a}"/>`,
+    () => `<path fill-rule="evenodd" d="M12 4.5a7.5 7.5 0 1 0 .01 0zM12 6.9a5.1 5.1 0 1 1-.01 0z"/><path d="M12 11.4l-4.9 3.6 1.1 2L12 14.2l3.8 2.8 1.1-2z"/><circle cx="12" cy="12" r="1.5"/>`
+  ],
+  energy: [
+    () => `<path d="M13.2 3L5.4 13.6h4.9L9.2 21l7.8-10.6h-4.9z"/>`,
+    () => `<path d="M12 3.2c.9 3.8-3.2 5.4-3.2 8.9a3.2 3.2 0 0 0 6.4 0c0-1.4-.9-2.3-.9-2.3s2.3 1.1 2.3 3.9a4.6 4.6 0 0 1-9.2 0C7.4 9.4 11 7.2 12 3.2z"/>`
+  ],
+  retail: [
+    (a, b) => `<path d="M5.8 8h12.4l-1.1 12.2H6.9z"/><path d="M9.2 10.4V8a2.8 2.8 0 0 1 5.6 0v2.4" fill="none" stroke="${b}" stroke-width="1.8"/>`,
+    (a, b) => `<path d="M5 4.8h14l1.2 4.4a2.9 2.9 0 0 1-5.5 1.2 2.9 2.9 0 0 1-5.4 0A2.9 2.9 0 0 1 3.8 9.2z"/><path d="M6 13.2h12V20H6z"/><rect x="10" y="15.2" width="4" height="4.8" fill="${b}"/>`
+  ],
+  pharma: [
+    () => `<path d="M10 4.5h4v5.5h5.5v4H14v5.5h-4V14H4.5v-4H10z"/>`,
+    (a, b) => `<rect x="4.4" y="9.3" width="15.2" height="5.4" rx="2.7" transform="rotate(-45 12 12)"/><rect x="11.1" y="4.4" width="1.8" height="15.2" transform="rotate(-45 12 12)" fill="${b}"/>`
+  ],
+  ship: [
+    a => `<path d="M3.8 14.2h16.4l-2.6 5H6.4z"/><rect x="11.2" y="4.8" width="1.6" height="8"/><path d="M13.8 5.2l5 6.6h-5z"/><path d="M10.2 6.6L6.4 11.8h3.8z" fill="${a}"/><path d="M3.5 21.8c2.2-1.4 4.4-1.4 6.6 0s4.4 1.4 6.6 0 3-.8 3.8-.3" fill="none" stroke="currentColor" stroke-width="1.3"/>`,
+    () => `<circle cx="12" cy="5.2" r="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7.2V19.6M12 19.6c-4.2 0-7-2.6-7.4-6.4M12 19.6c4.2 0 7-2.6 7.4-6.4M8 10.4h8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4.6 13.2l2.2 1.4 1-2.8M19.4 13.2l-2.2 1.4-1-2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>`
+  ],
+  food: [
+    (a, b) => `<path d="M5.2 19.4C5.2 10.9 11.9 5 19.8 4.7c.3 8-4.6 14.2-13.2 14.5l-1.4.2z"/><path d="M5.8 18.6c1.9-4.6 5-7.9 9.2-9.9" fill="none" stroke="${b}" stroke-width="1.5"/>`,
+    a => `<path d="M12.6 8.6c1-2.1 3.1-3 4.8-2.6-.3 2-1.8 3.6-4 3.8l-.8-1.2zM12 9.6c-1.2-1-3-1.2-4.4-.2C5.4 11 5 14.2 6.4 17c1 2.1 2.4 3.2 3.7 2.5.6-.3 1.3-.3 1.9 0 1.3.7 2.7-.4 3.7-2.5C17 14.2 16.6 11 14.4 9.4c-.8-.6-1.7-.4-2.4.2z"/>`
+  ],
+  realty: [
+    (a, b) => `<rect x="4.6" y="7.6" width="6" height="12.4"/><rect x="12.4" y="3.8" width="6.8" height="16.2"/><rect x="6.2" y="9.6" width="1.7" height="1.7" fill="${b}"/><rect x="6.2" y="13" width="1.7" height="1.7" fill="${b}"/><rect x="14.2" y="6" width="1.7" height="1.7" fill="${b}"/><rect x="16.6" y="6" width="1.7" height="1.7" fill="${a}"/><rect x="14.2" y="9.4" width="1.7" height="1.7" fill="${b}"/><rect x="14.2" y="12.8" width="1.7" height="1.7" fill="${b}"/>`,
+    (a, b) => `<rect x="8" y="3.6" width="8" height="16.8"/><rect x="11" y="1.8" width="2" height="1.9"/><rect x="9.8" y="6.4" width="1.6" height="1.6" fill="${b}"/><rect x="12.6" y="6.4" width="1.6" height="1.6" fill="${b}"/><rect x="9.8" y="9.8" width="1.6" height="1.6" fill="${a}"/><rect x="12.6" y="9.8" width="1.6" height="1.6" fill="${b}"/><rect x="9.8" y="13.2" width="1.6" height="1.6" fill="${b}"/><rect x="12.6" y="13.2" width="1.6" height="1.6" fill="${b}"/>`
+  ],
+  telecom: [
+    () => `<circle cx="12" cy="13" r="2.2"/><path d="M8.6 16.4a4.8 4.8 0 0 1 0-6.8M15.4 9.6a4.8 4.8 0 0 1 0 6.8M6.2 18.8a8.4 8.4 0 0 1 0-11.6M17.8 7.2a8.4 8.4 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`,
+    a => `<circle cx="12" cy="12" r="3.2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(24 12 12)"/><circle cx="19.6" cy="15.9" r="1.4" fill="${a}"/>`
+  ],
+  steel: [
+    () => `<path fill-rule="evenodd" d="M12 3.4l7.6 4.4v8.4L12 20.6l-7.6-4.4V7.8zM12 8.4a3.6 3.6 0 1 0 .01 0z"/>`,
+    () => `<path d="M6.5 4.5h11V8h-3.4v8h3.4v3.5h-11V16h3.4V8H6.5z"/>`
+  ],
+  air: [
+    (a, b) => `<path d="M3 11.2L21 4l-5.8 16.2-3.9-6.1z"/><path d="M11.3 14.1L20.6 4.4" stroke="${b}" stroke-width="1.4" fill="none"/>`,
+    a => `<circle cx="12" cy="12" r="1.7" fill="${a}"/><path d="M12 10.6c-1.8-2.4-1.6-5.4 0-6.8 1.6 1.4 1.8 4.4 0 6.8zM13.2 12.8c2.8-.6 5.4.6 6.2 2.4-1.9 1-4.6.4-6.2-2.4zM10.8 12.8c-2.8-.6-5.4.6-6.2 2.4 1.9 1 4.6.4 6.2-2.4z"/>`
+  ],
+  media: [
+    (a, b) => `<rect x="5" y="5.5" width="14" height="13" rx="3.5"/><path d="M10.2 9.3l5 2.7-5 2.7z" fill="${b}"/>`,
+    () => `<path d="M12 3.4l2.5 5.7 6.2.5-4.7 4.1 1.5 6.1L12 16.4l-5.5 3.4L8 13.7 3.3 9.6l6.2-.5z"/>`
+  ],
+  health: [
+    () => `<path d="M12 20.4S4 15.4 4 9.9A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.9c0 5.5-8 10.5-8 10.5z"/>`,
+    () => `<path d="M10 4.5h4v5.5h5.5v4H14v5.5h-4V14H4.5v-4H10z" opacity=".92"/>`
+  ]
+};
+CLG_MOT._gen = LOGOS.map(p => () => `<path d="${p}" fill-rule="evenodd"/>`);
+const CLG_DOT = [[5.6, 5.6], [18.4, 5.6], [5.6, 18.4], [18.4, 18.4]];
+function clgSVG(key, ind, sz){
+  const h1 = hashStr('CLG1|' + key), h2 = hashStr('CLG2|' + key), h3 = hashStr('CLG3|' + key), h4 = hashStr('CLG4|' + key);
+  const pal = CLG_PAL[h1 % CLG_PAL.length], mots = CLG_MOT[ind] || CLG_MOT._gen;
+  const acc = CLG_PAL[(h1 >>> 4) % CLG_PAL.length][0], dp = CLG_DOT[h4 % 4];
+  return `<svg class="clg" width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true" style="color:${pal[1]}">${CLG_GND[h2 % CLG_GND.length](pal[0])}<g fill="currentColor">${mots[h3 % mots.length](acc, pal[0])}</g><circle cx="${dp[0]}" cy="${dp[1]}" r="1.5" fill="${acc}"/></svg>`;
+}
+const coLogo = (c, sz) => clgSVG('co:' + c.id, c.ind, sz || 20);
+const vcLogo = (d, sz) => clgSVG('vc:' + d.name, d.ind, sz || 20);
+function ownLogo(id, sz){ if (id === 'P') return logoSVG(S.logo, (S && S.color) || OWNHEX.P, sz); const c = coById(id); if (c) return coLogo(c, sz); return clgSVG('own:' + id, '_gen', sz); }
 function applyBrand(){ const c = (S && S.color) || BRAND_COL[0]; OWNC.P = c; OWNHEX.P = c; ui.legendH = null; }
 const OWNHEX = {P:'#f2b632', R1:'#ff7f5c', R2:'#3cc8d1', R3:'#b994ff', PUB:'#56708a'};
 
@@ -3725,7 +3831,7 @@ function ownMapHTML(){ const mode = ui.ownMode || 'map', who = ui.ownWho || 'all
   const tabs = `<div class="seg">${[['map', 'マップ'], ['list', '一覧']].map(([k, l]) => `<button class="${mode === k ? 'on' : ''}" data-act="ownmode" data-v="${k}">${l}</button>`).join('')}</div><div class="seg">${[['all', 'すべて'], ['P', '自社グループ'], ['R1', (rivalBy('R1') || {n: 'R1'}).n], ['R2', (rivalBy('R2') || {n: 'R2'}).n], ['R3', (rivalBy('R3') || {n: 'R3'}).n]].map(([k, l]) => `<button class="${who === k ? 'on' : ''}" data-act="ownwho" data-v="${k}">${esc(l)}</button>`).join('')}</div>`;
   if (!E.length) return `<h2>資本関係</h2>${tabs}<p class="note">5%以上の保有関係はまだありません。</p><div class="btnrow"><button class="btn gold" data-act="close">閉じる</button></div>`;
   if (mode === 'list') { const by = {}; for (const e of E) (by[e.to] = by[e.to] || []).push(e);
-    return `<h2>資本関係 <small>5%以上の保有</small></h2>${tabs}<div class="rows">${Object.keys(by).map(id => `<div class="orow"><span><button class="link" data-act="ownsel" data-id="${id}">${esc(ownName(id))}</button><br><small>${by[id].sort((a, b) => b.f - a.f).map(e => `<span style="color:${ownColor(e.from)}">●</span>${esc(ownName(e.from))} ${pc(e.f, 1)}`).join('・')}</small></span></div>`).join('')}</div><div class="btnrow"><button class="btn gold" data-act="close">閉じる</button></div>`; }
+    return `<h2>資本関係 <small>5%以上の保有</small></h2>${tabs}<div class="rows">${Object.keys(by).map(id => `<div class="orow"><span>${ownLogo(id, 16)} <button class="link" data-act="ownsel" data-id="${id}">${esc(ownName(id))}</button><br><small>${by[id].sort((a, b) => b.f - a.f).map(e => `<span style="color:${ownColor(e.from)}">●</span>${esc(ownName(e.from))} ${pc(e.f, 1)}`).join('・')}</small></span></div>`).join('')}</div><div class="btnrow"><button class="btn gold" data-act="close">閉じる</button></div>`; }
   /* rev69: two columns (left top→bottom, right bottom→top, the same order the circle had) so each name has its own row and sits on the outer side of its node */
   const ids = [...new Set(E.flatMap(e => [e.from, e.to]))], rows = Math.ceil(ids.length / 2), GAP = 36, W = 360, H = 44 + GAP * Math.max(1, rows - 1) + 20, XL = 122, XR = W - 122, pos = {}, side = {};
   ids.forEach((id, i) => { const left = i < rows, r = left ? i : ids.length - 1 - i; pos[id] = [left ? XL : XR, 30 + GAP * (ids.length === 1 ? 0 : left ? r : r + (rows * 2 - ids.length))]; side[id] = left ? -1 : 1; });
@@ -5323,7 +5429,7 @@ function showVC(id){
   const I = vcInfo(x, !!hd), mx = Math.max(1e-9, ...I.qs.map(q => Math.max(q.r, Math.abs(q.n))));
   const bars = `<svg viewBox="0 0 300 130" role="img" aria-label="四半期の売上と純利益">${I.qs.map((q, i) => { const X = 20 + i * 56, hr = q.r / mx * 90, hn = Math.abs(q.n) / mx * 90; return `<rect x="${X}" y="${100 - hr}" width="16" height="${hr}" rx="4" fill="#e8eef2"/><rect x="${X + 20}" y="${q.n >= 0 ? 100 - hn : 100}" width="16" height="${hn}" rx="4" fill="${q.n >= 0 ? '#3cc8d1' : '#f06a5d'}"/><text x="${X + 18}" y="124" font-size="9" fill="#8fa8ba" text-anchor="middle">${shortDate(S.week - (4 - i) * 13)}</text>`; }).join('')}<line x1="10" y1="100" x2="295" y2="100" stroke="rgba(143,168,186,.4)"/></svg>`;
   const last = I.qs[4];
-  openModal(`<h1 style="font-size:20px">${esc(x.name)}</h1><p class="lede">${x.what}・${VC_STAGE[x.st].n}${hd ? `${hC ? `・会社の持分 ${pc(hC.stake, 1)}` : ''}${hP ? `・個人の持分 ${pc(hP.stake, 1)}` : ''}` : `・投資部の評価 ${gradeTxt(x)}`}</p>${hC ? `<section class="box"><h4>出向 <small>${hC.ex && person(hC.ex) ? `${esc(person(hC.ex).n)}が出向中（成長の後押し +${Math.round(vcBoost(hC) * 100)}）` : 'まだ誰も出向していません'}</small></h4><div class="rows">${vcCands().filter(p => p.id !== hC.ex).slice(0, 4).map(p => `<div class="orow"><span>${esc(p.n)}<small class="note">経営${Math.round(p.sk.gen)}・${p.at ? roleName(p) : '幹部候補'}</small></span><span><button class="btn sm" data-act="vcsec" data-id="${hC.id}" data-p="${p.id}">出向させる</button></span></div>`).join('')}</div><p class="note">出向した幹部の経営力・事業運営の力に応じて、資金調達・上場の確率が上がり、事業停止しにくくなります（いまの職は離れます）。</p></section>` : ''}
+  openModal(`<h1 style="font-size:20px">${vcLogo(x, 26)} ${esc(x.name)}</h1><p class="lede">${x.what}・${VC_STAGE[x.st].n}${hd ? `${hC ? `・会社の持分 ${pc(hC.stake, 1)}` : ''}${hP ? `・個人の持分 ${pc(hP.stake, 1)}` : ''}` : `・投資部の評価 ${gradeTxt(x)}`}</p>${hC ? `<section class="box"><h4>出向 <small>${hC.ex && person(hC.ex) ? `${esc(person(hC.ex).n)}が出向中（成長の後押し +${Math.round(vcBoost(hC) * 100)}）` : 'まだ誰も出向していません'}</small></h4><div class="rows">${vcCands().filter(p => p.id !== hC.ex).slice(0, 4).map(p => `<div class="orow"><span>${esc(p.n)}<small class="note">経営${Math.round(p.sk.gen)}・${p.at ? roleName(p) : '幹部候補'}</small></span><span><button class="btn sm" data-act="vcsec" data-id="${hC.id}" data-p="${p.id}">出向させる</button></span></div>`).join('')}</div><p class="note">出向した幹部の経営力・事業運営の力に応じて、資金調達・上場の確率が上がり、事業停止しにくくなります（いまの職は離れます）。</p></section>` : ''}
   ${((S.vc.fixLog || []).filter(f => f.id === id)).map(f => `<p class="note">旧版データの補正（${shortDate(f.at)}）：${f.pres ? '個人' : '会社'}分の評価額 ${fm(f.v0)}→${fm(f.v1)}、持分 ${pc(f.s0, 2)}→${pc(f.s1, 2)}。${f.why}</p>`).join('')}
   <div class="guidebub"><i class="avatar">秘</i><div>${hd ? `出資して${((S.week - hd.w) / 52).toFixed(1)}年。いまの評価額は${fm(hd.val)}で、持分の価値は${fm(hd.val * hd.stake)}（出資額${fm(hd.cost)}）です。` : `同社は${x.what}の会社です。いま資金調達を行っており、評価額${fm(x.val)}で出資できます。`}</div></div>
   <p>${VC_DESC[x.what] || ''}</p>
@@ -5820,7 +5926,7 @@ function step(){
   snSyncAll(); if (mgSync()) recomputeCtrl(); acqFlush(); roadRec(); planClose(); checkEnd(); checkAch();
   for (const c of S.cos) opsRecord(c);
   devPurge();
-  recordNW(); wkRec(); /* BUG-109: the net-worth history and the weekly results are taken from the same final state of the week (after rewards); one entry a week */ plCloseKey('plW', 'plWH', 2); if (S.week % 13 === 0) plClose(); if (S.week % 52 === 0) plCloseKey('plY', 'plYH', 3); /* BUG-105: the week's records close after the week's rewards and achievements, so they show the net worth as the week ends */
+  recordNW(); wkRec(); /* BUG-109: the net-worth history and the weekly results are taken from the same final state of the week (after rewards); one entry a week */ plCloseKey('plW', 'plWH', 2); if (S.week % 13 === 0) plClose(); if (S.week % 52 === 0) plCloseKey('plY', 'plYH', 3); finHistStep(); /* BUG-105: the week's records close after the week's rewards and achievements, so they show the net worth as the week ends */
   if (S.acct && S.week - S.acct.w >= accLag()) acctSnap(); /* BUG-113: the accounting department's statements are taken when the week has closed (same moment for BS, PL and CF); the delay by its capacity is kept */
   trClose();
 }
@@ -6173,7 +6279,7 @@ function coRow(c, right, extra){
   const ch = chg(c), cheap = repCheap(c), t = activeTob(c); if (extra === undefined) extra = holdBy(c);
   const wide = right && String(right).replace(/<[^>]*>/g, '').length > 20;
   return `<button class="row${wide ? ' wide' : ''}" data-act="sel" data-id="${c.id}">
-    <div class="nm">${esc(c.name)} ${ctrlChip(c)}${c.priv ? '<span class="tag priv">非上場</span>' : ''}${c.ipoPlan ? `<span class="tag ${ipoWhy(c, c.ipoPlan.uw) ? 'loss' : 'cheap'}">上場準備中・${shortDate(c.ipoPlan.end)}${ipoWhy(c, c.ipoPlan.uw) ? '・審査条件未達' : ''}</span>` : ''}${c.gm ? '<span class="tag priv">新興</span>' : ''}${t ? `<span class="tag tob" style="border-color:${OWNC[t.boss] || 'var(--ink)'};color:${OWNC[t.boss] || 'var(--ink)'}">TOB</span>` : ''}${cheap ? '<span class="tag cheap">割安</span>' : ''}${c.ni < 0 ? '<span class="tag loss">赤字</span>' : ''}</div>
+    <div class="nm">${coLogo(c, 20)}${esc(c.name)} ${ctrlChip(c)}${c.priv ? '<span class="tag priv">非上場</span>' : ''}${c.ipoPlan ? `<span class="tag ${ipoWhy(c, c.ipoPlan.uw) ? 'loss' : 'cheap'}">上場準備中・${shortDate(c.ipoPlan.end)}${ipoWhy(c, c.ipoPlan.uw) ? '・審査条件未達' : ''}</span>` : ''}${c.gm ? '<span class="tag priv">新興</span>' : ''}${t ? `<span class="tag tob" style="border-color:${OWNC[t.boss] || 'var(--ink)'};color:${OWNC[t.boss] || 'var(--ink)'}">TOB</span>` : ''}${cheap ? '<span class="tag cheap">割安</span>' : ''}${c.ni < 0 ? '<span class="tag loss">赤字</span>' : ''}</div>
     <div class="rt">${c.priv ? `<small>評価額</small> ${fm(mcap(c))}` : `${fp(c.price)} <span class="${ch >= 0 ? 'up' : 'down'}">${spc(ch)}</span>`}</div>
     <div class="sub">${isJP(c) ? '<span class="jp">日本</span>' : ''}${c.tk} · ${IND[c.ind].n} · ${CITY[c.city].n}</div>
     <div class="rt sub">${right || (c.priv ? '非上場・株価なし' : '時価 ' + fm(mcap(c)))}</div>${extra ? `<div class="sub extra">${extra}</div>` : ''}</button>`;
@@ -6709,7 +6815,7 @@ function renderHQ(){
   hqInit(); const t = ui.hqTab || 'acc', o = office();
   const top = `<div class="hqtitle"><b>${logoSVG(S.logo, OWNHEX.P, 22)} ${esc(S.company)} 本社</b><small>${CITY[o.city].n}・${OFFICE[o.lvl].n}</small></div>`;
   let body = '';
-  if (t === 'acc') body = debtBox() + consolBox() + floorCv('acc') + `<div class="kv"><div><span>純資産</span><b>${fm(netWorth('P'))}</b></div><div><span>今期の本業の収支</span><b>${fm(PL_ITEMS.reduce((a, [k]) => a + (S.acct.q[0][k] || 0), 0))}</b></div><div><span>本社の年間コスト</span><b>${fm(OFFICE[o.lvl].rent + deptCost() + hqPayroll())}</b></div></div>` + deptBox('acc') + fsView();
+  if (t === 'acc') body = accSeg() + ((ui.accView || 'fs') === 'graph' ? graphView() : debtBox() + consolBox() + floorCv('acc') + `<div class="kv"><div><span>純資産</span><b>${fm(netWorth('P'))}</b></div><div><span>今期の本業の収支</span><b>${fm(PL_ITEMS.reduce((a, [k]) => a + (S.acct.q[0][k] || 0), 0))}</b></div><div><span>本社の年間コスト</span><b>${fm(OFFICE[o.lvl].rent + deptCost() + hqPayroll())}</b></div></div>` + deptBox('acc') + fsView());
   else if (t === 'hr') body = (deptsOn().includes('hr') ? floorCv('hr') + deptBox('hr') + `<h3>福利厚生 <small>本社の全社員${hqStaff()}人が対象・横にスワイプ</small></h3><div class="hscroll">${Object.entries(WELFARE).map(([k, w]) => { const lv = wlv(k), per = w.cost * lv / 2; return `<div class="wcard ${lv ? 'on' : ''}"><h4>${w.n}</h4><p>${w.d}</p>
     <p class="lbl">1人あたりの年間負担</p>${ladder('welfd', lv ? `${['なし', '控えめ', '標準', '手厚い', '最大'][lv]}・${yen(Math.round(per))}` : 'なし', [1, 2], v => v === 1 ? '1段' : '2段', `data-id="${k}"`)}
     <p class="note">推定週間経費 ${fm(per / 1e4 * hqStaff() / 52)}・${w.ab ? `能力+${(w.ab * Math.sqrt(lv / 2)).toFixed(1)} ` : ''}士気+${(w.mo * Math.sqrt(lv / 2)).toFixed(1)}</p></div>`; }).join('')}</div>` : `<section class="box"><h4>人事部はまだありません</h4><p>「フロア」で人事部を追加すると、本社社員の士気・採用・福利厚生を管理できます。</p></section>`) + hqSection();
@@ -6727,12 +6833,150 @@ function orgChart(){ /* who reports to whom: you, the head-office officers and d
   const bench = (S.hr.hq.BENCH || []).map(person).filter(Boolean), op = (S.hr.hq.OP || []).map(person).filter(Boolean), vcx = (S.hr.hq.VCX || []).map(person).filter(Boolean);
   const depts = deptsOn().map(k => { const B = bench.filter(p => p.dept === k); return `<div class="org-n"><b>${DEPTS[k].n}</b><small>社員${S.dept[k].staff}人${B.length ? `・付き幹部 ${B.map(p => esc(p.n)).join('・')}` : ''}</small></div>`; }).join('');
   const subs = ctrlP().map(c => `<div class="org-n"><b><button class="link" data-act="sel" data-id="${c.id}">${esc(c.name)}</button></b><small>社員${headcount(c).toLocaleString('ja-JP')}人</small><div class="org-sub">${Object.keys(ROLES).map(r => { const x = exOf(c, r); return x ? `<div>${r}：${esc(x.n)}</div>` : ''; }).join('') || '<div>役員なし</div>'}</div></div>`).join('');
-  return `<section class="box"><details data-keep="orgOpen" ${ui.orgOpen ? 'open' : ''}><summary class="slot-h"><b>組織図</b><small>本社${hqStaff()}人・子会社${ctrlP().length}社・タップで開閉</small></summary><div class="org">
+  return `<section class="box"><details data-keep="orgOpen" ${ui.orgOpen ? 'open' : ''}><summary class="slot-h"><b>組織図</b><small>本社${hqStaff()}人・子会社${ctrlP().length}社・タップで開閉</small></summary><div class="btnrow" style="margin:8px 0"><button class="btn sm gold" data-act="orgfull">組織図を大きく見る（ズーム・開閉つき）</button></div><div class="org">
     <div class="org-n org-top"><b>社長 ${esc(S.pname)}</b><small>${esc(S.company)}</small></div>
     ${hq.length ? `<div class="org-row">${hq.map(([R, p]) => `<div class="org-n"><b>${R.n}</b><small>${esc(p.n)}</small></div>`).join('')}</div>` : ''}
     ${depts ? `<div class="org-row">${depts}</div>` : ''}
     ${op.length || vcx.length ? `<div class="org-row">${op.map(p => `<div class="org-n"><b>オペレーティングパートナー</b><small>${esc(p.n)}${(p.asg || []).length ? `・${p.asg.map(id => esc((coById(id) || {name: '?'}).name)).join('・')}` : ''}</small></div>`).join('')}${vcx.map(p => `<div class="org-n"><b>ベンチャーへ出向</b><small>${esc(p.n)}${p.vc && vcHold(p.vc, false) ? `・${esc(vcHold(p.vc, false).name)}` : ''}</small></div>`).join('')}</div>` : ''}
     ${subs ? `<div class="org-row">${subs}</div>` : ''}</div></details></section>`; }
+/* ===== UIP (UI prototype): accounting graphs + full-screen org chart =====
+   Display-only additions. finHist is a new save field with safe defaults:
+   it is not covered by the save checksum (finSig watches money/contracts only),
+   and older saves simply start accumulating after load. */
+/* ---------- lightweight financial history ---------- */
+const FIN_REV_KEYS = ['div', 'rent', 'fee', 'nl'];
+function finRevOf(L){ if (!L) return 0; let r = 0; for (const k of FIN_REV_KEYS) r += L[k] || 0; if ((L.bond || 0) > 0) r += L.bond; return r; }
+function finOpOf(L){ if (!L) return 0; return PL_ITEMS.reduce((a, [k]) => a + (L[k] || 0), 0); }
+function finEmp(){ return hqStaff() + ctrlP().reduce((a, c) => a + headcount(c), 0); }
+function finHistInit(){
+  if (S.finHist) { if (!S.finAcc) S.finAcc = {m: 0, y: 0, rm: 0, om: 0, ry: 0, oy: 0}; return S.finHist; }
+  const H = S.finHist = {m: [], y: []};
+  S.finAcc = {m: 0, y: 0, rm: 0, om: 0, ry: 0, oy: 0};
+  for (const r of (S.player.plYH || []).slice().reverse()) H.y.push({w: r.w || 0, rev: finRevOf(r), op: finOpOf(r), emp: null, nw: r.nw1 != null ? r.nw1 : null}); /* seed yearly points from the ledgers an old save already holds */
+  return H;
+}
+function finHistStep(){ /* called once a week from step(), right after the weekly PL close */
+  if (!S || !S.player || preCo()) return;
+  const H = finHistInit(), A = S.finAcc, L = (S.player.plWH || [])[0]; if (!L) return;
+  const rv = finRevOf(L), op = finOpOf(L);
+  A.rm += rv; A.om += op; A.m++; A.ry += rv; A.oy += op; A.y++;
+  if (A.m >= 4) { H.m.push({w: S.week, rev: A.rm, op: A.om, emp: finEmp(), nw: netWorth('P')}); if (H.m.length > 120) H.m.shift(); A.m = 0; A.rm = 0; A.om = 0; }
+  if (A.y >= 52) { H.y.push({w: S.week, rev: A.ry, op: A.oy, emp: finEmp(), nw: netWorth('P')}); if (H.y.length > 20) H.y.shift(); A.y = 0; A.ry = 0; A.oy = 0; }
+}
+/* ---------- accounting graph screen ---------- */
+const trimN = x => x >= 100 ? String(Math.round(x)) : String(Math.round(x * 10) / 10);
+function fmtOk(v){ const a = Math.abs(v), s = v < 0 ? '-' : ''; if (a >= 10000) return s + trimN(a / 10000) + '兆'; if (a >= 100) return s + Math.round(a).toLocaleString('ja-JP') + '億'; if (a >= 1) return s + (Math.round(a * 10) / 10) + '億'; if (a < 0.005) return '0億'; return s + (Math.round(a * 100) / 100) + '億'; }
+function fmtEmpN(v){ return v >= 10000 ? trimN(v / 10000) + '万' : Math.round(v).toLocaleString('ja-JP'); }
+function svgChart(pts, kind, col, fmt){
+  const W = 340, H = 148, PL = 48, PR = 6, PT = 8, PB = 18, iw = W - PL - PR, ih = H - PT - PB;
+  const vs = pts.map(p => p.v).filter(v => v != null && isFinite(v));
+  if (!vs.length) return '<p class="note">まだ記録がありません。プレイを続けると、ここに記録がたまります。</p>';
+  let lo = Math.min(0, ...vs), hi = Math.max(0, ...vs); if (hi - lo < 1e-9) hi = lo + 1;
+  const pad = (hi - lo) * .12; hi += pad; if (lo < 0) lo -= pad;
+  const X = i => PL + (pts.length === 1 ? iw / 2 : i * iw / (pts.length - 1)), Y = v => PT + (hi - v) / (hi - lo) * ih;
+  let g = '';
+  for (let i = 0; i <= 3; i++) { const v = lo + (hi - lo) * i / 3, y = Y(v); g += `<line x1="${PL}" y1="${y.toFixed(1)}" x2="${W - PR}" y2="${y.toFixed(1)}" stroke="rgba(143,168,186,.18)"/><text x="${PL - 4}" y="${(y + 3).toFixed(1)}" text-anchor="end" font-size="9" fill="#8fa8ba">${fmt(v)}</text>`; }
+  const zero = lo < 0 ? `<line x1="${PL}" y1="${Y(0).toFixed(1)}" x2="${W - PR}" y2="${Y(0).toFixed(1)}" stroke="rgba(143,168,186,.45)"/>` : '';
+  let body = '';
+  if (kind === 'bar') { const bw = Math.max(3, Math.min(26, iw / pts.length * .55)); body = pts.map((p, i) => p.v == null ? '' : `<rect x="${(X(i) - bw / 2).toFixed(1)}" y="${Math.min(Y(p.v), Y(0)).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(Y(p.v) - Y(0))).toFixed(1)}" rx="2" fill="${col}"/>`).join(''); }
+  else { const line = pts.map((p, i) => p.v == null ? null : `${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).filter(Boolean);
+    if (line.length > 1 && vs.length === pts.length) body += `<polygon points="${PL},${Y(0).toFixed(1)} ${line.join(' ')} ${X(pts.length - 1).toFixed(1)},${Y(0).toFixed(1)}" fill="${col}" opacity=".15"/>`;
+    if (line.length > 1) body += `<polyline points="${line.join(' ')}" fill="none" stroke="${col}" stroke-width="2"/>`;
+    body += pts.map((p, i) => p.v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.4" fill="${col}"/>`).join(''); }
+  const li = [...new Set([0, Math.floor((pts.length - 1) / 2), pts.length - 1])];
+  const xl = li.map(i => `<text x="${X(i).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#8fa8ba">${pts[i].x}</text>`).join('');
+  return `<svg class="gsvg" viewBox="0 0 ${W} ${H}" role="img">${g}${zero}${body}${xl}</svg>`;
+}
+function accSeg(){ const k = ui.accView || 'fs'; return `<div class="seg" style="margin-bottom:8px">${[['fs', '財務諸表'], ['graph', 'グラフ']].map(([x, l]) => `<button class="${k === x ? 'on' : ''}" data-act="accview" data-v="${x}">${l}</button>`).join('')}</div>`; }
+function graphView(){
+  const H = finHistInit(), per = ui.gPer || 'y', yrMo = w => { const d = new Date(Date.UTC(2027, 0, 4) + w * 7 * 86400000); return per === 'm' ? `${d.getUTCFullYear()}/${d.getUTCMonth() + 1}` : `${d.getUTCFullYear()}年`; };
+  const src = per === 'm' ? H.m.slice(-24) : H.y.slice(-12), perN = per === 'm' ? '月次' : '年次';
+  const P = f => src.map(r => ({x: yrMo(r.w), v: f(r)}));
+  const card = (t, pts, kind, col, fmt, note) => `<section class="box"><h4>${t}（${perN}）</h4>${svgChart(pts, kind, col, fmt)}<p class="note">${note}</p></section>`;
+  const empPts = src.filter(r => r.emp != null).map(r => ({x: yrMo(r.w), v: r.emp}));
+  return `<section class="box"><h4><span class="uip-nowrap">グラフ</span> <small>${esc(S.company)}の売上と利益の記録</small></h4>
+    <div class="seg">${[['m', '月次'], ['y', '年次']].map(([x, l]) => `<button class="${per === x ? 'on' : ''}" data-act="gper" data-v="${x}">${l}</button>`).join('')}</div>
+    ${src.length ? '' : `<p class="note">記録は4週ごとに自動でたまります（年次は52週ごと）。このセーブではまだ記録がありません。今の純資産は ${fm(netWorth('P'))}、従業員数は ${grp(finEmp())}人です。</p>`}
+    <p class="note">縦軸＝金額・横軸＝${per === 'm' ? '年月' : '年'}（左が過去 → 右が最新）。月次は直近24か月、年次は直近12年を表示します。</p></section>`
+    + card('売上高', P(r => r.rev), 'bar', '#4a90d9', fmtOk, '売上高は、受取配当・賃料・ファンド報酬・レポート事業収入などの合計（営業収益）です。')
+    + card('営業利益', P(r => r.op), 'area', '#48c48c', fmtOk, '営業利益は本業の収支（損益計算書の全項目の合計）です。')
+    + card('従業員数', empPts, 'area', '#3cc8d1', fmtEmpN, '従業員数は本社の社員と子会社の従業員の合計です。')
+    + card('純資産', P(r => r.nw), 'area', '#f2b632', fmtOk, '純資産は各期間の終わり時点の値です。')
+    + '<p class="note">記録はこのセーブで遊んだ期間分だけたまります。古いセーブを読み込んだ場合は、年次のみ既存の決算記録から補い、月次と従業員数は読み込み後に蓄積が始まります。</p>';
+}
+/* ---------- full-screen org chart (read-only) ---------- */
+const ORG = {z: 1, x: 0, y: 0};
+function orgTree(){
+  const roles = Object.entries(HQ_ROLES).filter(([r]) => !['OP', 'VCX', 'BENCH'].includes(r));
+  const filled = roles.map(([r, R]) => [r, R, person(S.hr.hq[r])]).filter(([, , p]) => p);
+  const bench = (S.hr.hq.BENCH || []).map(person).filter(Boolean), op = (S.hr.hq.OP || []).map(person).filter(Boolean), vcx = (S.hr.hq.VCX || []).map(person).filter(Boolean);
+  const presKids = [];
+  for (const [r, R, p] of filled) presKids.push({key: 'cxo:' + r, t: R.n, s: esc(p.n), kids: []});
+  const E = typeof deskEff === 'function' ? deskEff() : {};
+  for (const k of deptsOn()) { const B = bench.filter(p => p.dept === k);
+    const kids = k === 'inv' ? Object.entries(DESKS).filter(([dk]) => (E[dk] || 0) > 0).map(([dk, D]) => ({key: 'desk:' + dk, t: D.n + 'デスク', s: `${E[dk]}人`, kids: []})) : [];
+    presKids.push({key: 'dept:' + k, t: DEPTS[k].n, s: `社員${S.dept[k].staff}人${B.length ? `・付き幹部 ${B.map(p => esc(p.n)).join('・')}` : ''}`, kids}); }
+  for (const p of op) presKids.push({key: 'op:' + p.id, t: 'オペレーティングパートナー', s: esc(p.n) + ((p.asg || []).length ? `・派遣先 ${(p.asg || []).map(id => esc((coById(id) || {name: '?'}).name)).join('・')}` : ''), kids: []});
+  for (const p of vcx) presKids.push({key: 'vcx:' + p.id, t: 'ベンチャーへ出向', s: esc(p.n) + (p.vc && vcHold(p.vc, false) ? `・${esc(vcHold(p.vc, false).name)}` : ''), kids: []});
+  for (const c of ctrlP()) { const ceo = ceoOf(c);
+    const offs = Object.keys(ROLES).map(r => { const x = exOf(c, r); return x ? {key: `so:${c.id}:${r}`, t: ROLES[r].n, s: esc(x.n), kids: []} : null; }).filter(Boolean);
+    presKids.push({key: 'sub:' + c.id, t: coLogo(c, 20) + ' ' + esc(c.name), s: `代表 ${ceo ? esc(ceo.n) : '—'}・出資 ${pc(frac(c, 'P'), 1)}・社員${grp(headcount(c))}人`, kids: offs}); }
+  return {key: 'gm', t: '株主総会', s: `${esc(S.company)}${selfListed() ? '・上場' : '・非上場'}`, kids: [
+    {key: 'board', t: '取締役会', s: `役員 ${1 + filled.length}名`, kids: [
+      {key: 'pres', t: '代表取締役社長', s: esc(S.pname), kids: presKids}]}]};
+}
+function ocNode(n){
+  const has = n.kids && n.kids.length, open = !has || !!(ui.orgExp && ui.orgExp[n.key]);
+  return `<div class="oc-nw"><div class="oc-card" data-occ="${n.key}"><b>${n.t}</b>${n.s ? `<small>${n.s}</small>` : ''}${has ? `<button class="oc-tg" data-act="orgexp" data-id="${n.key}" aria-label="開閉">${open ? '−' : '＋'}</button>` : ''}</div>${open && has ? `<div class="oc-kids">${n.kids.map(ocNode).join('')}</div>` : ''}</div>`;
+}
+function orgApplyTf(){ const cv = document.querySelector('#orgovl .oc-tree'); if (cv) cv.style.transform = `translate(${ORG.x}px,${ORG.y}px) scale(${ORG.z})`; }
+function orgLines(){
+  const tree = document.querySelector('#orgovl .oc-tree'), svg = tree && tree.querySelector('.oc-svg'); if (!tree || !svg) return;
+  const tr = tree.getBoundingClientRect(), z = ORG.z || 1, pos = el => { const r = el.getBoundingClientRect(); return {l: (r.left - tr.left) / z, r: (r.right - tr.left) / z, cy: (r.top - tr.top) / z + r.height / z / 2}; };
+  let paths = '';
+  tree.querySelectorAll('.oc-nw').forEach(w => { const kids = w.querySelector(':scope > .oc-kids'); if (!kids) return; const pc = pos(w.querySelector(':scope > .oc-card'));
+    kids.querySelectorAll(':scope > .oc-nw > .oc-card').forEach(cc => { const cp = pos(cc), mx = pc.r + 17; paths += `<path d="M${pc.r.toFixed(1)} ${pc.cy.toFixed(1)} H${mx.toFixed(1)} V${cp.cy.toFixed(1)} H${cp.l.toFixed(1)}" fill="none" stroke="#23435f" stroke-width="1.5"/>`; }); });
+  svg.setAttribute('width', tree.scrollWidth); svg.setAttribute('height', tree.scrollHeight); svg.setAttribute('viewBox', `0 0 ${tree.scrollWidth} ${tree.scrollHeight}`); svg.innerHTML = paths;
+}
+function orgRender(){
+  const tree = document.querySelector('#orgovl .oc-tree'); if (!tree) return;
+  ui.orgExp = ui.orgExp || {gm: 1, board: 1, pres: 1};
+  tree.innerHTML = '<svg class="oc-svg" aria-hidden="true"></svg>' + ocNode(orgTree());
+  orgApplyTf(); requestAnimationFrame(orgLines);
+}
+function orgFit(){
+  const vp = document.querySelector('#orgovl .orgvp'), tree = document.querySelector('#orgovl .oc-tree'); if (!vp || !tree) return;
+  const tw = tree.scrollWidth, th = tree.scrollHeight; if (!tw || !th) return;
+  ORG.z = Math.max(.15, Math.min(1.1, vp.clientWidth / tw, vp.clientHeight / th));
+  ORG.x = Math.max(0, (vp.clientWidth - tw * ORG.z) / 2); ORG.y = 10; orgApplyTf();
+}
+function orgZoomAt(f, cx, cy){
+  const vp = document.querySelector('#orgovl .orgvp'); if (!vp) return;
+  const nz = Math.max(.15, Math.min(2.5, ORG.z * f)); if (nz === ORG.z) return;
+  ORG.x = cx - (cx - ORG.x) * nz / ORG.z; ORG.y = cy - (cy - ORG.y) * nz / ORG.z; ORG.z = nz; orgApplyTf();
+}
+function orgZoom(v){
+  const vp = document.querySelector('#orgovl .orgvp'); if (!vp) return;
+  if (v === 'fit') { orgFit(); return; }
+  orgZoomAt(v === 'in' ? 1.25 : 1 / 1.25, vp.clientWidth / 2, vp.clientHeight / 2);
+}
+function openOrg(){
+  closeOrg();
+  const d = document.createElement('div'); d.id = 'orgovl';
+  d.innerHTML = `<div class="orgovl-h"><b>🏛 ${esc(S.company)} 組織図</b><span class="orgovl-b"><button class="btn sm" data-act="orgzoom" data-v="out">−</button><button class="btn sm" data-act="orgzoom" data-v="in">＋</button><button class="btn sm" data-act="orgzoom" data-v="fit">全体</button></span></div><div class="orgvp"><div class="oc-tree"></div></div><p class="note orgovl-f">カードの＋で開き、−で閉じます。ドラッグで移動、ピンチやボタンで拡大・縮小できます。この画面は表示専用です（課の設置や役員の任命は人事タブから）。</p><div class="btnrow orgovl-bt"><button class="btn gold" data-act="orgclose">← 人事へ戻る</button></div>`;
+  document.body.appendChild(d);
+  const vp = d.querySelector('.orgvp'), ptrs = new Map(); let lastD = 0;
+  vp.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]); vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener('pointermove', e => { if (!ptrs.has(e.pointerId)) return; const p = ptrs.get(e.pointerId), dx = e.clientX - p[0], dy = e.clientY - p[1]; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 1) { ORG.x += dx; ORG.y += dy; orgApplyTf(); }
+    else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]); if (lastD) { const r = vp.getBoundingClientRect(); orgZoomAt(dist / lastD, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); } lastD = dist; } });
+  const up = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) lastD = 0; };
+  vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
+  vp.addEventListener('wheel', e => { e.preventDefault(); const r = vp.getBoundingClientRect(); orgZoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top); }, {passive: false});
+  orgRender(); requestAnimationFrame(orgFit);
+}
+function closeOrg(){ const d = document.getElementById('orgovl'); if (d) d.remove(); }
+
 function grpAlerts(L){ /* priority 2: what needs attention, from the game's own conditions (nothing invented) */
   const a = [];
   for (const c of L) { if (c.reorg) a.push([3, c, `再建手続き中（${shortDate(c.reorg.end)}に決着）`]); else if (c.crisis) a.push([3, c, '資金繰りが悪化（危機）']);
@@ -6844,7 +7088,7 @@ function invView(){
   ${has('tob') ? `<h3>ベンチャー企業 <small>投資部の目利き ${pc(vcSkill(), 0)}</small></h3>
   <p class="note">投資部がスタートアップへの出資機会を調べています。社員を増やすと、もっと多くの会社を調べ、良し悪しを正確に見分けられます。多くは失敗しますが、まれに何倍にもなります。候補は四半期ごとに入れ替わります。</p>
   <div class="cards">${S.vc.deals.map(d => `<div class="card"><b>${esc(d.name)}</b><button class="link" data-act="vcopen" data-id="${d.id}">詳細を見る ›</button><small>${d.what}・${VC_STAGE[d.st].n}・評価額 ${fm(d.val)}</small><span>投資部の評価 ${gradeTxt(d)}</span>${(() => { const st = (ui.vcS || {})[d.id] || .05; return `${ladder('vcsd', pc(st, 0), [.01, .05], pctF, `data-id="${d.id}"`, fm(d.val * st), [.01, .2, st])}<div class="btnrow"><button class="btn sm buy" data-act="vcbuy" data-id="${d.id}" data-v="${st}" ${buyingPower() >= d.val * st ? '' : 'disabled'}>${pc(st, 0)}を出資（${fm(d.val * st)}）</button></div>`; })()}</div>`).join('') || '<div class="empty">次の四半期に候補が届きます。</div>'}</div>
-  ${S.vc.hold.length ? `<h4 class="sub">出資先 ${S.vc.hold.length}</h4><div class="rows">${S.vc.hold.map(h => `<div class="orow"><span><b><button class="link" data-act="vcopen" data-id="${h.id}">${esc(h.name)}</button></b> <small>${h.what}・${VC_STAGE[h.st].n}・${((S.week - h.w) / 52).toFixed(1)}年</small></span><span class="num">${fm(h.stake * h.val)} <span class="${h.stake * h.val >= h.cost ? 'up' : 'down'}">${(h.stake * h.val / h.cost).toFixed(1)}倍</span></span></div>`).join('')}</div>` : ''}
+  ${S.vc.hold.length ? `<h4 class="sub">出資先 ${S.vc.hold.length}</h4><div class="rows">${S.vc.hold.map(h => `<div class="orow"><span>${vcLogo(h, 18)} <b><button class="link" data-act="vcopen" data-id="${h.id}">${esc(h.name)}</button></b> <small>${h.what}・${VC_STAGE[h.st].n}・${((S.week - h.w) / 52).toFixed(1)}年</small></span><span class="num">${fm(h.stake * h.val)} <span class="${h.stake * h.val >= h.cost ? 'up' : 'down'}">${(h.stake * h.val / h.cost).toFixed(1)}倍</span></span></div>`).join('')}</div>` : ''}
   ${S.vc.track.length ? `<h4 class="sub">EXIT・終了</h4><div class="rows">${S.vc.track.slice(0, 8).map(t => `<div class="orow"><span>${t.cid && coById(t.cid) ? `<button class="link" data-act="sel" data-id="${t.cid}">${esc(t.name)}</button>` : esc(t.name)} <small>${t.pres ? '個人・' : ''}${t.why}${t.k === 'ipo' ? '（上場時の評価）' : ''}・${t.yrs.toFixed(1)}年</small></span><span class="num ${t.x >= 1 ? 'up' : 'down'}">${t.x.toFixed(1)}倍</span></div>`).join('')}</div>` : ''}` : lockNote('tob', 'ベンチャー投資')}`;
 }
 function floorView(){
@@ -6953,7 +7197,7 @@ function renderCompany(c){
   if (!T.some(x => x[0] === ui.ctab)) ui.ctab = 'info';
   const body = {info: x => coInfo(x) + (covOf(x) ? covLine(x) : '') + capNoteInd(x) + qhBox(x) + kidsBox(x), trade: coTrade, raid: coRaid, ceo: coCeo, ops: opsTab}[ui.ctab](c);
   return `<button class="back" data-act="back">← 企業一覧</button>
-  <div class="cohead"><div><div class="meta">${c.tk} · ${IND[c.ind].n} · ${CITY[c.city].n} · ${isJP(c) ? '日本企業' : '海外企業'}</div><h2>${esc(c.name)}</h2></div>
+  <div class="cohead"><div><div class="meta">${c.tk} · ${IND[c.ind].n} · ${CITY[c.city].n} · ${isJP(c) ? '日本企業' : '海外企業'}</div><h2 class="co-h2">${coLogo(c, 30)}<span>${esc(c.name)}</span></h2></div>
   <div class="pxw">${c.priv ? `<button class="px pxbtn" data-act="why" data-v="px" aria-label="評価額の内訳"><small>非上場・評価額</small>${fm(mcap(c))}<small>市場の株価はありません</small></button>` : `<button class="px pxbtn" data-act="why" data-v="px" aria-label="株価と理論株価の内訳">${fp(c.price)}<small class="${ch >= 0 ? 'up' : 'down'}">${spc(ch)} 週</small></button>`}<button class="star ${(S.watch || []).includes(c.id) ? 'on' : ''}" data-act="watch" aria-label="ウォッチリスト${(S.watch || []).includes(c.id) ? 'から外す' : 'に追加'}" aria-pressed="${(S.watch || []).includes(c.id)}">★</button></div></div>
   ${isBanned(c) ? `<div class="preview down">取引禁止中（${shortDate(S.player.ban[c.id])}まで）：インサイダー取引の処分</div>` : ''}
   <div class="subtabs" role="tablist">${T.map(([k, l]) => `<button role="tab" aria-selected="${ui.ctab === k}" class="${ui.ctab === k ? 'on' : ''}" data-act="ctab" data-v="${k}">${l}${k === 'raid' && activeTob(c) ? ' ●' : ''}</button>`).join('')}</div>
@@ -7899,7 +8143,7 @@ function renderPort(){
   <div class="rows">${list.map(c => { const v = c.own.P * c.price, b = S.player.cost[c.id] || 0; const u = b / c.own.P; return coRow(c, `${pc(frac(c, 'P'))} · ${fm(v)} <span class="${v >= b ? 'up' : 'down'}">${fm(v - b)}</span>`, `<span class="fundby">資金：${esc(acctName('P'))}</span>` + (b > 0 ? ' · ' : '') + (b > 0 ? (c.priv ? `取得額 ${fm(b)} → 評価額 ${fm(v)}（<span class="${v >= b ? 'up' : 'down'}">${spc(v / b - 1)}</span>）・非上場のため株価なし` : `取得単価 ${fp(u)} → 現在 ${fp(c.price)}（<span class="${c.price >= u ? 'up' : 'down'}">${spc(c.price / u - 1)}</span>）`) : '')); }).join('') || '<div class="empty">まだ株を持っていません。「市場」タブで「割安」タグの小型株から始めるのがおすすめです。</div>'}</div>
   ${shorts.length ? `<h3>空売り ${shorts.length} <small>買い戻し額 ${fm(shortLiab())}・担保として拘束 ${fm(shortLock())}${shortGap() > 1e-9 ? `・<span class="down">担保不足 ${fm(shortGap())}${p.sgap ? `（${shortDate(p.sgap.due)}までに解消）` : ''}</span>` : ''}</small>${shortGap() > 1e-9 ? '<p class="note down">解消するには、現金を用意する（保有株の売却など）か、空売りを買い戻してください（各銘柄の「売買」から）。期限を過ぎると、不足の大きい銘柄から強制的に買い戻されます。</p>' : ''}<p class="note">空売りの受取代金は全額拘束され、買い戻すまで他の投資には使えません。株価が上がると追加の担保が必要になります。</p></h3><div class="rows">${shorts.map(c => { const sp = p.shorts[c.id], v = sp.n * c.price; return coRow(c, `${fsh(sp.n)} · <span class="${sp.basis >= v ? 'up' : 'down'}">${fm(sp.basis - v)}</span>`, `<span class="fundby">資金：${esc(acctName('P'))}</span> · 平均売り単価 ${fp(sp.basis / sp.n)} → いま ${fp(c.price)} · 売却代金 ${fm(sp.basis)} / 買い戻し額 ${fm(v)}`); }).join('')}</div>` : ''}
   ${group.length ? `<h3>支配している会社 ${group.length}</h3><p class="note">同じ株を二重に持っているわけではありません。本体と子会社が持つ株を合計した「グループ持分」で支配を判定しています。</p><div class="rows">${group.map(c => { const d = frac(c, 'P'), g = gfrac(c, 'P'), via = Object.keys(c.own).filter(k => isCo(k) && bossOf(k) === 'P').map(k => `${esc(ownerName(k))} ${pc(frac(c, k))}`); return coRow(c, `合計 ${pc(g)}`, [d > 1e-7 ? `本体 ${pc(d)}` : '', via.length ? '子会社経由 ' + via.join('、') : ''].filter(Boolean).join(' ＋ ')); }).join('')}</div>` : ''}
-  ${(S.vc && S.vc.hold.length) ? `<h3>ベンチャー投資先 ${S.vc.hold.length}社 <small>評価額 ${fm(S.vc.hold.reduce((a, h) => a + h.stake * h.val, 0))}</small></h3><div class="rows">${S.vc.hold.map(h => `<button class="row" data-act="vcopen" data-id="${h.id}"><div class="nm">${esc(h.name)} ${h.pres ? '<span class="tag priv">個人</span>' : ''}</div><div class="rt">${fm(h.stake * h.val)} <span class="${h.stake * h.val >= h.cost ? 'up' : 'down'}">${spc(h.stake * h.val / Math.max(1e-9, h.cost) - 1)}</span></div><div class="sub">${h.what}・${VC_STAGE[h.st].n}・持分${pc(h.stake, 0)}</div><div class="rt sub">出資 ${fm(h.cost)}</div></button>`).join('')}</div>` : ''}
+  ${(S.vc && S.vc.hold.length) ? `<h3>ベンチャー投資先 ${S.vc.hold.length}社 <small>評価額 ${fm(S.vc.hold.reduce((a, h) => a + h.stake * h.val, 0))}</small></h3><div class="rows">${S.vc.hold.map(h => `<button class="row" data-act="vcopen" data-id="${h.id}"><div class="nm">${vcLogo(h, 20)}${esc(h.name)} ${h.pres ? '<span class="tag priv">個人</span>' : ''}</div><div class="rt">${fm(h.stake * h.val)} <span class="${h.stake * h.val >= h.cost ? 'up' : 'down'}">${spc(h.stake * h.val / Math.max(1e-9, h.cost) - 1)}</span></div><div class="sub">${h.what}・${VC_STAGE[h.st].n}・持分${pc(h.stake, 0)}</div><div class="rt sub">出資 ${fm(h.cost)}</div></button>`).join('')}</div>` : ''}
   ${subHold.length ? `<h3>子会社が保有する株 ${subHold.length}</h3><div class="rows">${subHold.map(([h, t]) => { const v = t.own[h.id] * t.price, b = costOf(h.id, t.id); return coRow(t, `${pc(frac(t, h.id))} · ${fm(v)} <span class="${v >= b ? 'up' : 'down'}">${fm(v - b)}</span>`, `<span class="fundby">資金：${esc(acctName(h.id))}</span> · 取得原価 ${fm(b)}${b > 0 ? ` · 取得単価 ${fp(b / t.own[h.id])}` : ''}`); }).join('')}</div>` : ''}
   ${(S.bonds || []).length ? `<h3>債権 ${S.bonds.length} <small>評価額 ${fm(bondsValue())}</small></h3><div class="rows">${S.bonds.map(b => { const c = coById(b.cid), v = c ? b.face * bondPx(c) : 0; return `<div class="orow"><button class="link" data-act="sel" data-id="${b.cid}">${esc(b.name)}</button><span class="num">額面${fm(b.face)} · ${fm(v)} <span class="${v >= b.cost ? 'up' : 'down'}">${fm(v - b.cost)}</span>${b.inst ? '<br><small>分割返済中</small>' : c && c.reorg ? '<br><small class="down">再建手続き中</small>' : b.mat != null ? `<br><small>満期${shortDate(b.mat)}・受取利息${b.cpn != null ? fm(b.cpn) : '（記録なし）'}</small>` : ''}</span></div>`; }).join('')}</div>` : ''}${bondRecBox()}
   ${p.opts.length ? `<h3>オプション ${p.opts.length}</h3><div class="rows">${p.opts.map(o => { const c = coById(o.cid), v = optUnit(o) * o.n; return c ? `<div class="orow"><button class="link" data-act="sel" data-id="${c.id}">${esc(c.name)}</button> ${o.type === 'call' ? 'コール' : 'プット'} 行使${fp(o.k)} · 満期${shortDate(o.exp)}<br><small class="fundby">資金：${esc(acctName(o.by || 'P'))}</small><span class="num">${fm(v)} <span class="${v >= o.cost ? 'up' : 'down'}">${fm(v - o.cost)}</span> ${optOwnerOk(o) ? `<button class="link" data-act="sellopt" data-id="${o.id}">決済</button>` : '<small class="note">経営権がないため決済不可</small>'}</span></div>` : ''; }).join('')}</div>` : ''}
@@ -8651,6 +8895,12 @@ case 'foundsh2': if (finite(+v)) ui.foundSh = clamp(r3((ui.foundSh || 100) + +v)
     case 'planok': { const pl = ui.plan; if (pl && Object.keys(DEPTS).filter(k => pl.on[k] || DEPTS[k].must).length > FLOORS[pl.lvl]) { toast(`${OFFICE[pl.lvl].n}は${FLOORS[pl.lvl]}フロアまでです。部門を減らすか広いオフィスを選んでください`, true); break; } /* the engine checks it too */ if (pl) { const o = office(); if (pl.lvl !== o.lvl && !setOffice(pl.lvl)) { toast(`移転費用（${fm(OFFICE[pl.lvl].rent)}）を払う現金が足りません（使える現金${fm(freeCash())}）`, true); break; } /* rev51: nothing is changed when the move is refused */ for (const k in DEPTS) { const d = S.dept[k]; if (!pl.on[k] && d.on) { d.staff = 0; news(`【本社】${DEPTS[k].n}を廃止`, 'you'); } if (pl.on[k] && !d.on) news(`【本社】${DEPTS[k].n}を新設`, 'you'); d.on = !!pl.on[k] || !!DEPTS[k].must; d.staff = Math.min(d.staff, seatsOf()); } deskFix(); ui.plan = null; toast('本社のフロア構成を変更しました'); } } break;
     case 'fskind': ui.fsKind = v; break;
     case 'fsper': ui.fsPer = v; break;
+    case 'accview': ui.accView = v; break;
+    case 'gper': ui.gPer = v; break;
+    case 'orgfull': openOrg(); return;
+    case 'orgclose': closeOrg(); return;
+    case 'orgexp': { ui.orgExp = ui.orgExp || {gm: 1, board: 1, pres: 1}; const ok = el.dataset.id; if (ui.orgExp[ok]) delete ui.orgExp[ok]; else ui.orgExp[ok] = 1; orgRender(); return; }
+    case 'orgzoom': orgZoom(v); return;
     case 'paper': ui.paper = v; showReport(); return;
     case 'repmode': S.settings.rep = v; showReport(); return;
     case 'propopen': { const pr = S.props.find(x => x.id === el.dataset.id); ui.poffer = 1; ui.pltv = 0; if (pr) showProp(pr); } return;

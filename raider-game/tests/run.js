@@ -6430,6 +6430,37 @@ async function testUi84(b) {
   await p.close();
 }
 
+async function testUip85(b) {
+  /* rev85: the integrated UI (company logos, accounting graphs with S.finHist/S.finAcc, full-screen org chart) on top of rev84: saves without the new fields still load, history stays bounded, screens draw without bad text, the same steps give the same result */
+  const {p, errs} = await page(b, {viewport: {width: 390, height: 844}});
+  const r = await p.evaluate(async () => { const A = window.__atlas, o = {}, info = {}, wait = ms => new Promise(f => setTimeout(f, ms)), bad = t => /undefined|NaN|\[object Object\]|Infinity/.test(t);
+    A.closeModal(); A.newGame(8501, 'normal', 'B', 'b', 'std', true); A.closeModal(); let S = A.S; S.won = S.lost = true; S.stage = 4; A.hqInit(); S.inbox = [];
+    for (let i = 0; i < 120; i++) { A.step(); S = A.S; S.inbox = []; }
+    const H = S.finHist; info.h = H ? [H.m.length, H.y.length] : null; o.hist = !!H && H.m.length > 0 && H.m.length <= 120 && H.y.length <= 20 /* kept: 120 months, 20 years (the screen shows the last 24 and 12) */ && !bad(JSON.stringify(H)) && !bad(JSON.stringify(S.finAcc));
+    /* logos: market rows and the company page */
+    A.ui.tab = 'market'; A.renderAll(true); o.logoList = document.querySelectorAll('#pbody .nm svg, .nm svg').length > 0;
+    /* the graph view in 経理 */
+    A.ui.tab = 'pres'; A.ui.hqTab = 'acc'; A.ui.accView = 'graph'; A.renderAll(true); const g = document.getElementById('pbody').innerText; info.g = g.slice(0, 120); o.graph = /グラフ/.test(g) && /売上高/.test(g) && !bad(g);
+    for (const per of ['m', 'y']) { A.ui.gPer = per; A.renderAll(true); if (bad(document.getElementById('pbody').innerText)) o.graphPer = false; } if (o.graphPer !== false) o.graphPer = true;
+    A.ui.accView = 'fs'; A.renderAll(true); o.fsBack = /純資産/.test(document.getElementById('pbody').innerText);
+    /* the org chart opens, expands, zooms and closes */
+    A.act('orgfull', document.body); await wait(20); const ov = document.getElementById('orgovl'); o.orgOpen = !!ov && /組織図/.test(ov.innerText) && !bad(ov.innerText);
+    if (ov) { const z = ov.querySelector('[data-act=orgzoom]'); if (z) z.click(); const e = ov.querySelector('[data-act=orgexp]'); if (e) e.click(); await wait(20); const ov2 = document.getElementById('orgovl'); o.orgOps = !!ov2 && !bad(ov2.innerText); const c = ov2 && ov2.querySelector('[data-act=orgclose]'); if (c) c.click(); await wait(20); o.orgClose = !document.getElementById('orgovl'); }
+    /* a save from before the new fields loads, and the history starts again safely */
+    const tx = JSON.parse(A.exportText()); delete tx.finHist; delete tx.finAcc; const m = A.importText(JSON.stringify(tx)); info.imp = m; o.oldSave = m === null && A.econCheck(A.S) === '';
+    for (let i = 0; i < 6; i++) { A.step(); A.S.inbox = []; } o.oldGoes = !!A.S.finHist && !bad(JSON.stringify(A.S.finHist));
+    /* the new fields survive a save */
+    const sv = JSON.stringify(A.S.finHist), m2 = A.importText(A.exportText()); o.roundTrip = m2 === null && JSON.stringify(A.S.finHist) === sv;
+    /* same steps, same result (the history uses no random numbers) */
+    const run = () => { A.newGame(8502, 'normal', 'B', 'b', 'std', true); A.closeModal(); const T = A.S; T.won = T.lost = true; for (let i = 0; i < 60; i++) { A.step(); T.inbox = []; } return JSON.stringify([T.finHist, T.finAcc, T.player.cash, T.cos.map(y => +y.price.toFixed(6))]); };
+    o.det = run() === run();
+    return {o, info}; });
+  console.log('uip85', JSON.stringify(r.info).slice(0, 400));
+  for (const [k, v] of Object.entries(r.o)) ok('uip85: ' + k, v === true, JSON.stringify(r.info).slice(0, 300));
+  ok('uip85: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -6569,6 +6600,7 @@ async function testUi84(b) {
     await testDemoFb83(b);
     await testGate84(b);
     await testUi84(b);
+    await testUip85(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
