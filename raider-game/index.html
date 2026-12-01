@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Atlas Capital</title>
+<title>資本主義物語</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: world-map command deck (map left, operations panel right; stacked on phones). Single deliberate night-ocean look. */
@@ -435,7 +435,7 @@ button[data-act=step]{white-space:nowrap}
 <body>
 <div id="app">
   <header class="top">
-    <div class="brand"><b>ATLAS</b> CAPITAL<small>GLOBAL RAID SIMULATOR</small></div>
+    <div class="brand"><b>資本主義</b>物語<small>GLOBAL RAID SIMULATOR</small></div>
     <div class="date" id="date"></div>
     <div class="stats" id="stats"></div>
     <div class="speed" id="speed">
@@ -522,7 +522,7 @@ const PROP2D = {
 function propImgSrc(kind, grade){ if (kind === 'office') return grade === 'hi' ? PROP2D.officeHi : PROP2D.officeStd; if (kind === 'retail') return PROP2D.retail; if (kind === 'logi') return PROP2D.logi; if (kind === 'hotel') return PROP2D.hotel; if (kind === 'tower') return PROP2D.tower; if (kind === 'mixed') return PROP2D.mixed; if (kind === 'house') return PROP2D.house; if (kind === 'factory') return PROP2D.factory; if (kind === 'lab') return PROP2D.lab; if (kind === 'dc') return PROP2D.dc; if (kind === 'parking') return PROP2D.parking; if (kind === 'medical') return PROP2D.medical; if (kind === 'care') return PROP2D.care; if (kind === 'solar') return PROP2D.solar; if (kind === 'arena') return PROP2D.arena; return PROP2D.resi; }
 function propImgHTML(kind, grade, size, building){ const src = building ? PROP2D.build : propImgSrc(kind, grade); const w = Math.round(Math.max(150, Math.min(360, 130 + (size || 1) * 110))); const nm = (typeof DEVK !== 'undefined' && DEVK[kind] || typeof PROP !== 'undefined' && PROP[kind] || {n: '建物'}).n; return `<img class="prop2d" src="${src}" alt="${nm}${grade === 'hi' ? '（高級）' : ''}の外観" style="width:${w}px">`; }
 /* =====================================================================
-   ATLAS CAPITAL — an original stock-market raiding sim.
+   資本主義物語 (formerly ATLAS CAPITAL) — an original stock-market raiding sim.
    Engine: deterministic weekly simulation (seeded PRNG only).
    Money unit: $ millions. Share unit: millions of shares.
    ===================================================================== */
@@ -9256,7 +9256,7 @@ const HOWTO = `<ol>
 </ol>`;
 function showStart(fresh){
   const has = !fresh && !!loadSave(), D = DIFF[ui.diff];
-  openModal(`<h1><b>ATLAS</b><br>CAPITAL</h1><p class="lede">日本と世界の${CITIES.length}都市・${CO_DEF.length}社の株式市場で、買い占め・TOB・合併を駆使して巨大コングロマリットを築く投資シミュレーション。</p>
+  openModal(`<h1><b>資本主義</b><br>物語</h1><p class="lede">日本と世界の${CITIES.length}都市・${CO_DEF.length}社の株式市場で、買い占め・TOB・合併を駆使して巨大コングロマリットを築く投資シミュレーション。</p>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:0 0 8px;font-weight:500">新しいゲームの設定</h3>
   <h3 style="font-size:12px;letter-spacing:.14em;color:var(--mute);margin:0 0 8px;font-weight:500">シナリオ</h3>
   <div class="seg" role="radiogroup" aria-label="シナリオ">${Object.keys(SCEN).map(k => `<button role="radio" aria-checked="${ui.scen === k}" class="${ui.scen === k ? 'on' : ''}" data-act="scen" data-v="${k}" data-fresh="${fresh ? 1 : ''}" style="font-family:var(--f-body);font-size:13px;min-height:40px">${SCEN[k].n}${DEMO && k !== 'std' ? ' 🔒' : ''}</button>`).join('')}</div>
@@ -9283,9 +9283,9 @@ function showUnlock(){
 function showHelp(){ openModal(`<h1 style="font-size:22px">遊び方と設定</h1><p class="lede">${dateOf(S.week)}・純資産 ${fm(myWorth())}</p>${settingsHTML()}${HOWTO}<div class="btnrow"><button class="btn gold" data-act="close">ゲームに戻る</button><button class="btn" data-act="savemgr">セーブ管理</button><button class="btn" data-act="restart">最初からやり直す</button></div>`); }
 const inFrame = () => { try { return window.top !== window; } catch (e) { return true; } }; /* inside a viewer that does not allow downloads, the save stays in this browser */
 function saveToFile(){ /* the share sheet on iPhone (save to Files), a download elsewhere */
-  const txt = exportText(), d = dateOf(S.week).replace(/[^0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''), name = `atlas-capital-${d}.json`;
+  const txt = exportText(), d = dateOf(S.week).replace(/[^0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, ''), name = `資本主義物語-${d}.json`;
   const dl = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], {type: 'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('セーブファイルを書き出しました'); };
-  try { const f = new File([txt], name, {type: 'application/json'}); if (navigator.canShare && navigator.canShare({files: [f]})) { navigator.share({files: [f], title: 'Atlas Capital セーブ'}).then(() => toast('セーブファイルを書き出しました'), e => { if (!e || e.name !== 'AbortError') dl(); }); return; } } catch (e) { /* fall back to a download */ }
+  try { const f = new File([txt], name, {type: 'application/json'}); if (navigator.canShare && navigator.canShare({files: [f]})) { navigator.share({files: [f], title: '資本主義物語 セーブ'}).then(() => toast('セーブファイルを書き出しました'), e => { if (!e || e.name !== 'AbortError') dl(); }); return; } } catch (e) { /* fall back to a download */ }
   dl();
 }
 function loadFromFile(file){ const r = new FileReader(); r.onload = () => { const err = importText(String(r.result || '')); if (err) showSaveMgr(`<span class="down">${err}</span>`); else { closeModal(); toast(loadNotice('セーブファイル'), !!ui.importUnsaved); } }; r.onerror = () => showSaveMgr('<span class="down">ファイルを読めませんでした</span>'); r.readAsText(file); }
