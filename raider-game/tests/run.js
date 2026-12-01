@@ -3939,12 +3939,13 @@ async function testTrader71(b) {
     out.history = pt.includes('改名テスト商事') && pt.includes(`旧社名 ${old}`); /* the trade history and the quarterly report name the company as it is called now */
     /* luxury goods before a company */
     A.ui.tab = 'pres'; A.ui.hqTab = 'me'; A.renderAll(true); const hq = document.getElementById('pbody').innerText;
-    out.luxShown = /ステータス資産/.test(hq) && document.querySelectorAll('#pbody [data-act=buylux]').length === A.LUX.length && !!document.querySelector('#pbody .a3d-luxbtn');
+    /* rev81: luxury goods are suspended (LUX_ON = false): no shop and no showroom button, nothing can be bought (not even by the 3D showroom's buyLux); what is owned can still be sold */
     const k = A.LUX[0][0], price = A.LUX[0][2], w0 = A.myWorth(), cash0 = S.player.cash, fl0 = (S.tr && S.tr.flow) || 0;
-    document.querySelector(`#pbody [data-act=buylux][data-v="${k}"]`).click();
-    out.luxBuy = S.pres.assets.some(a => a.k === k) && Math.abs(cash0 - S.player.cash - price) < 1e-9 && Math.abs(A.myWorth() - w0) < 1e-6 && Math.abs(((S.tr && S.tr.flow) || 0) - fl0 + price) < 1e-9;
-    /* not with borrowed money: free cash only */
-    const big = A.LUX.slice().sort((a, b) => b[2] - a[2])[0]; S.player.cash = big[2] * .5; S.player.loan = 0; out.luxNoLoan = A.buyLux(big[0]) === null;
+    out.luxShown = A.LUX_ON === false && !document.querySelector('#pbody [data-act=buylux]') && !document.querySelector('#pbody .a3d-luxbtn');
+    out.luxBuy = A.buyLux(k) === null && !S.pres.assets.some(a => a.k === k) && S.player.cash === cash0 && Math.abs(A.myWorth() - w0) < 1e-6 && ((S.tr && S.tr.flow) || 0) === fl0;
+    const big = A.LUX.slice().sort((a, b) => b[2] - a[2])[0]; S.player.cash = big[2] * 2; S.player.loan = 0; out.luxNoLoan = A.buyLux(big[0]) === null;
+    S.pres.assets.push({id: S.pres.seq++, k, val: price, w: S.week}); /* an item bought before the suspension (older save) */
+    A.renderAll(true); out.luxOwnedShown = /所有している資産/.test(document.getElementById('pbody').innerText) && !!document.querySelector('#pbody [data-act=selllux]');
     S.player.cash = 3000; const a = S.pres.assets.find(x => x.k === k), c1 = S.player.cash, v = A.sellLux(a.id); out.luxSell = v > 0 && Math.abs(S.player.cash - c1 - v) < 1e-9;
     for (let i = 0; i < 3; i++) { A.step(); A.S.inbox = []; } out.checks = A.econCheck(A.S) === '';
     const t = A.exportText(), S0 = A.S; A.importText(t); out.loads = A.S !== S0 && A.econCheck(A.S) === '';
