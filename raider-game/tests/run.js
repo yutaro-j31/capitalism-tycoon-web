@@ -4062,15 +4062,15 @@ async function testPe73(b) {
     const q = A.peQuote(d, A.dealAsk(d), .5, 'P'); d.rep.items.forEach(x => { if (!x.main) x.found = false; }); d.rep.items.push({cat: 'law', k: 'test', n: 'テスト用の見落とし', cost: d.rev * .01, found: false});
     const nMiss = d.rep.items.filter(x => !x.found && !x.main).length; const before = S.cos.length;
     const c = A.peAcquire(d, 'P', A.dealAsk(d), .5, false, 0, null) || S.cos.find(x => x.pe && x.pe.owner === 'P'); info.acq = !!c;
-    if (c) { out.risks2 = (c.pe.risks2 || []).length === nMiss; out.cov = !!c.pe.cov && c.pe.cov.lev >= 4 && c.pe.cov.lev <= 7;
+    if (c) { out.risks2 = (c.pe.risks2 || []).length === nMiss; out.cov = !!A.covOf(c) && A.covOf(c).lev >= 4 && A.covOf(c).lev <= 7;
       const w = Math.max(...c.pe.risks2.map(x => x.w)); const debt0 = c.debt + Math.max(0, -c.cash); while (S.week <= w) { A.step(); S.inbox = S.inbox.filter(i => i.kind === 'covbr'); }
       out.missHit = (c.pe.risks2 || []).length === 0 && (c.xl || []).some(x => /DDで見落とした問題/.test(x.why));
       /* a breach: the bank asks; waiver, cure, or the bank's control */
-      const e = A.ebitda(c), over = () => { c.debt = Math.max(c.debt, A.ebitda(c) * (c.pe.cov.lev + 1)); c.cash = Math.max(c.cash, c.rev * .3); }; over(); while (S.week % 13 !== 12) { A.step(); S.inbox = S.inbox.filter(i => i.kind === 'covbr'); } A.step();
+      const e = A.ebitda(c), over = () => { c.debt = Math.max(c.debt, A.ebitda(c) * (A.covOf(c).lev + 1)); c.cash = Math.max(c.cash, c.rev * .3); }; over(); while (S.week % 13 !== 12) { A.step(); S.inbox = S.inbox.filter(i => i.kind === 'covbr'); } A.step();
       const it = S.inbox.find(i => i.kind === 'covbr' && i.cid === c.id); out.covAsk = !!it && A.covBreach(c);
-      if (it) { const r0 = c.lockR, xl0 = (c.xl || []).length; A.ibxChoose(it.id, 'waive'); out.covWaive = c.lockR > (r0 == null ? A.S.econ.rate : r0) && (c.xl || []).length > xl0 && c.pe.cov.br === 0; }
+      if (it) { const r0 = A.covAdd(c), xl0 = (c.xl || []).length; A.ibxChoose(it.id, 'waive'); out.covWaive = A.covAdd(c) > r0 + .49 && (c.xl || []).length > xl0 && A.covOf(c).br === 0; }
       while (S.week % 13 !== 12) { over(); A.step(); S.inbox = S.inbox.filter(i => i.kind !== 'covbr'); } over(); A.step(); S.inbox = S.inbox.filter(i => i.kind !== 'covbr'); while (S.week % 13 !== 12) { over(); A.step(); S.inbox = S.inbox.filter(i => i.kind !== 'covbr'); } over(); A.step(); /* kept over the limit all quarter (the company would otherwise repay from its cash) */
-      out.covBank = c.pe.cov.bank > S.week && c.payout === 0;
+      out.covBank = A.covOf(c).bank > S.week && c.payout === 0;
       const it2 = (() => { over(); A.S.week = Math.ceil((A.S.week + 1) / 13) * 13 - 1; A.step(); return S.inbox.find(i => i.kind === 'covbr' && i.cid === c.id); })();
       if (it2) { const need = A.covCure(c), pc0 = S.player.cash, d0 = c.debt; A.ibxChoose(it2.id, 'cure'); out.covCure = need > 0 && S.player.cash < pc0 - need * .99 && c.debt < d0; } else out.covCure = 'no second ask';
       /* #12 the stages after the hundred days */
@@ -4085,7 +4085,7 @@ async function testPe73(b) {
     out.carryTeam = f.carry > 0 && Math.abs((f.teamCarry || 0) - f.carry * .3) < 1e-9 && (S.hr.people[pid].carry || 0) > 0 && Math.abs(S.player.cash - pc1 - (f.carry + f.distGP - f.teamCarry)) < 1e-6;
     out.waterfall = /キャリーの配分中|キャッチアップ中/.test(st.st);
     /* older saves: no new fields */
-    for (const x of S.cos) if (x.pe) { delete x.pe.cov; delete x.pe.ph; delete x.pe.proj; delete x.pe.risks2; delete x.pe.gov; } for (const x of S.pe.deals) { delete x.rep; delete x.ddLv; delete x.riskFound; }
+    for (const x of S.cos) if (x.pe) { delete x.cov; delete x.pe.ph; delete x.pe.proj; delete x.pe.risks2; delete x.pe.gov; } for (const x of S.pe.deals) { delete x.rep; delete x.ddLv; delete x.riskFound; }
     const tx = A.exportText(), S0 = A.S; A.importText(tx); let thrown = ''; try { for (let i = 0; i < 14; i++) { A.step(); A.S.inbox = []; } A.ui.tab = 'pe'; A.renderAll(true); } catch (e) { thrown = String(e); } out.loads = A.S !== S0 && !thrown && A.econCheck(A.S) === ''; info.thrown = thrown;
     return {out, info}; });
   console.log('rev73', JSON.stringify(r.info).slice(0, 500));
@@ -4175,7 +4175,7 @@ async function testUi75b(b) {
     const c = S.cos.find(x => !x.priv && x.debt > 0 && A.ebitda(x) > 0), ctrl0 = c.ctrl; c.ctrl = 'P'; /* rev78: the covenant card answers whoever runs the company now (set for this display test) */ c.pe = {owner: 'P', type: 'succ', flows: [], cov: {lev: 50, cover: 99, w0: S.week, br: 1}}; /* only the interest-cover limit is broken: no cure amount */
     S.inbox.push({id: 99751, kind: 'covbr', cid: c.id, exp: S.week + 6}); A.ui.tab = 'inbox'; A.renderAll(true); let t = document.getElementById('pbody').innerText;
     out.noZeroCure = A.covCure(c) === 0 && /コベナンツ抵触/.test(t) && !/エクイティ・キュア/.test(t) && !document.querySelector('[data-act=ibx][data-v=cure]');
-    c.pe.cov.lev = 1; A.renderAll(true); t = document.getElementById('pbody').innerText; out.cureShown = A.covCure(c) > 0 && /エクイティ・キュア/.test(t) && !!document.querySelector('[data-act=ibx][data-v=cure]');
+    A.covOf(c).lev = 1; A.renderAll(true); t = document.getElementById('pbody').innerText; out.cureShown = A.covCure(c) > 0 && /エクイティ・キュア/.test(t) && !!document.querySelector('[data-act=ibx][data-v=cure]');
     S.inbox = []; delete c.pe; c.ctrl = ctrl0;
     A.ui.tab = 'pres'; A.ui.hqTab = 'grp'; A.renderAll(true); const bEl = document.querySelector('.hqtitle b'), tn = [...bEl.childNodes].find(n => n.nodeType === 3 && n.textContent.includes('アトラス'));
     const i0 = tn.textContent.indexOf('アトラス'), rg = document.createRange(); rg.setStart(tn, i0); rg.setEnd(tn, i0 + 'アトラス・キャピタル'.length);
@@ -5837,7 +5837,7 @@ async function testFix76(b) {
     /* ---------- NEW-05 ---------- */
     const L5 = pick([sub, tgt]), c = L5[L5.length - 6]; control(c); c.cash = 100; c.debt = Math.max(1, A.ebitda(c) * .5); c.payout = .3; c.divAcc = 0;
     c.pe = {owner: 'P', type: 'succ', flows: [], cov: {lev: .1, cover: 99, w0: S.week, br: 1}}; /* artificial state: an LBO'd company already one quarter in breach */
-    while (S.week % 13) S.week++; const r0 = c.lockR == null ? S.econ.rate : c.lockR; A.covStep(); out.cov05 = c.pe.cov.bank === S.week + 52 && c.payout === 0 && Math.abs(c.lockR - r0 - 1.5) < 1e-9 && A.bankLock(c);
+    while (S.week % 13) S.week++; const r0 = A.covAdd(c) /* rev79: the covenant add-on is kept apart from the company's rate */; A.covStep(); out.cov05 = A.covOf(c).bank === S.week + 52 && c.payout === 0 && Math.abs(A.covAdd(c) - r0 - 1.5) < 1e-9 && A.bankLock(c);
     A.ui.tab = 'market'; A.ui.sel = c.id; A.ui.ctab = 'ceo'; A.renderAll(true); let tc = document.getElementById('pbody').innerText;
     out.ui05 = /銀行管理下・配当停止（解除予定/.test(tc) && !!document.querySelector('[data-act=payout][data-v="0.9"][disabled]') && !!document.querySelector('[data-act=sdiv][disabled]'); info.ui05 = /銀行管理下/.test(tc);
     /* 06: the payout buttons and the typed value do not raise it */
@@ -5855,7 +5855,7 @@ async function testFix76(b) {
     /* 11: nothing set aside each week; what was set aside before the bank waits for the date */
     c.divAcc = 2; const cash11 = c.cash; S.week += 13 - (S.week % 13 || 13); A.coStep(c); out.accr11 = c.divAcc >= 2 - 1e-9 && c.divAcc <= 2 + 1e-9; info.accr = [c.divAcc, c.cash - cash11];
     /* 12: after the date it works again */
-    S.week = c.pe.cov.bank; out.release12 = !A.bankLock(c) && A.payoutUp(c, .9) && A.specialDividend(c, 1) > 0; c.divAcc = 0; delete c.pe;
+    S.week = A.covOf(c).bank; out.release12 = !A.bankLock(c) && A.payoutUp(c, .9) && A.specialDividend(c, 1) > 0; c.divAcc = 0; delete c.pe;
     /* ---------- CHAOS-01 ---------- */
     const L1 = pick([sub, tgt, c]), osub = L1[L1.length - 4], under = L1[2]; control(osub); osub.cash = Math.max(osub.cash, 50);
     A.ui.actor = osub.id; const o = A.buyOption(under, 'call', 13, 5, osub.id); const oP = A.buyOption(L1[4], 'put', 26, 2, 'P') /* another company: each one has an open-interest cap */; out.opt14buy = !!o && o.by === osub.id && !!oP && !oP.by;
@@ -5919,21 +5919,21 @@ async function testCov77(b) {
     const mk = (owner) => { let d = null; for (let i = 0; i < 300 && !d; i++) { const x = A.peDealGen(); if (x && A.dealEbitda(x, false) > 0 && !x.big && x.type !== 'turn') d = x; else if (x) S.pe.deals = S.pe.deals.filter(y => y !== x); } d.dd = 2; d.risk = null; return A.peAcquire(d, owner, A.dealAsk(d), .3, false); };
     const Q = S.pe.firms[0], Q2 = S.pe.firms[1]; Q.cash = Q2.cash = 1e5;
     const toQ = (c, q) => { A.peTransfer(c, q.id, c.price * 1.0, 'テスト売却', 'sec'); };
-    const covJ = c => JSON.stringify(c.pe && c.pe.cov), st = c => JSON.stringify([c.cash, c.debt, c.price, c.shares, c.payout, c.divAcc || 0, c.lockR, JSON.stringify(c.own), S.player.cash, S.player.loan]);
-    const bank = (c, wk) => { c.debt = Math.max(c.debt, A.ebitda(c) * 3); c.pe.cov = {lev: .1, cover: 99, w0: S.week - 30, br: 1, x: 'keep'}; while (S.week % 13) S.week++; const r0 = c.lockR == null ? S.econ.rate : c.lockR; A.covStep(); return Math.abs(c.lockR - r0 - 1.5) < 1e-9 && c.pe.cov.bank === S.week + 52 && c.payout === 0; }; /* artificial: debt over the limit; covStep itself sets the bank */
+    const covJ = c => JSON.stringify(A.covOf(c)), st = c => JSON.stringify([c.cash, c.debt, c.price, c.shares, c.payout, c.divAcc || 0, c.lockR, JSON.stringify(c.own), S.player.cash, S.player.loan]);
+    const bank = (c, wk) => { c.debt = Math.max(c.debt, A.ebitda(c) * 3); c.cov = {lev: .1, cover: 99, w0: S.week - 30, br: 1, x: 'keep'}; while (S.week % 13) S.week++; const r0 = A.covAdd(c) /* rev79: the covenant add-on is kept apart from the company's rate */; A.covStep(); return Math.abs(A.covAdd(c) - r0 - 1.5) < 1e-9 && A.covOf(c).bank === S.week + 52 && c.payout === 0; }; /* artificial: debt over the limit; covStep itself sets the bank */
     /* ---- T11 (P → AI) and the NEW-05B set-up: an AI firm's company under bank control ---- */
     const c = mk('P'); info.c = c && c.id; if (!c) return {out: {made: false}, info};
     toQ(c, Q); out.T11owner = c.pe.owner === Q.id && !c.pe.closed;
-    out.T05bank = bank(c); const cov0 = covJ(c), debt0 = c.debt, lock0 = c.lockR, bank0 = c.pe.cov.bank; info.before = {owner: c.pe.owner, debt: debt0, cov: c.pe.cov, lock: A.bankLock(c), lockR: lock0};
+    out.T05bank = bank(c); const cov0 = covJ(c), debt0 = c.debt, lock0 = c.lockR, bank0 = A.covOf(c).bank; info.before = {owner: c.pe.owner, debt: debt0, cov: A.covOf(c), lock: A.bankLock(c), lockR: lock0};
     const n0 = A.specialDividend(c, .1); out.T00beforeRefused = n0 === 0 && A.bankLock(c);
     /* ---- T13: not enough money: nothing changes ---- */
     const eq = c.price * c.shares; S.player.cash = 0; const s13 = st(c) + covJ(c) + c.pe.owner, rs13 = S.rs, flows13 = JSON.stringify(c.pe.flows); out.T13 = A.peBuySecondary(c, 'P', eq) === false && st(c) + covJ(c) + c.pe.owner === s13 && S.rs === rs13 && JSON.stringify(c.pe.flows) === flows13;
     /* ---- T01: the secondary purchase (cash) ---- */
     S.player.cash = eq * 3; const cash1 = S.player.cash, ok1 = A.peBuySecondary(c, 'P', eq); A.recomputeCtrl();
-    info.after = {ok: ok1, owner: c.pe.owner, ctrl: c.ctrl, debt: c.debt, cov: c.pe.cov, lock: A.bankLock(c), lockR: c.lockR, payout: c.payout};
-    out.T01 = ok1 && c.pe.owner === 'P' && c.ctrl === 'P' && covJ(c) === cov0 && c.pe.cov.bank === bank0 && c.debt === debt0 && c.lockR === lock0 && c.payout === 0 && A.bankLock(c) && c.pe.cov !== null;
+    info.after = {ok: ok1, owner: c.pe.owner, ctrl: c.ctrl, debt: c.debt, cov: A.covOf(c), lock: A.bankLock(c), lockR: c.lockR, payout: c.payout};
+    out.T01 = ok1 && c.pe.owner === 'P' && c.ctrl === 'P' && covJ(c) === cov0 && A.covOf(c).bank === bank0 && c.debt === debt0 && c.lockR === lock0 && c.payout === 0 && A.bankLock(c) && A.covOf(c) !== null;
     /* ---- T15: the buyer's record starts at the price paid ---- */
-    out.T15 = c.pe.w0 === S.week && c.pe.flows.length === 1 && Math.abs(-c.pe.flows[0][1] - eq) < 1e-6 && Math.abs(c.pe.inv - eq) < 1e-6 && !c.pe.closed && !c.pe.rec && c.pe.cov.w0 !== c.pe.w0;
+    out.T15 = c.pe.w0 === S.week && c.pe.flows.length === 1 && Math.abs(-c.pe.flows[0][1] - eq) < 1e-6 && Math.abs(c.pe.inv - eq) < 1e-6 && !c.pe.closed && !c.pe.rec && A.covOf(c).w0 !== c.pe.w0;
     /* ---- T02/T03/T04/T06 ---- */
     let s = st(c); out.T02 = A.specialDividend(c, .1) === 0 && st(c) === s;
     A.ui.tab = 'market'; A.ui.sel = c.id; A.ui.ctab = 'ceo'; A.renderAll(true); const t18 = document.getElementById('pbody').innerText;
@@ -5945,20 +5945,20 @@ async function testCov77(b) {
     /* ---- T05: no new weekly set-aside ---- */
     c.divAcc = 0; while (S.week % 13 === 0) S.week++; A.coStep(c); out.T05 = (c.divAcc || 0) === 0;
     /* ---- T16: save and load ---- */
-    for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; } /* real weeks before saving (the save check rejects a record left by the direct week jumps above) */ const covS = covJ(c), debtS = c.debt; const tx = A.exportText(), S0 = A.S; info.ps = (() => { try { const x = A.parseSave(tx); return x && x.err ? x.err : typeof x; } catch (e) { return String(e).slice(0, 200); } })(); info.imp = A.importText(tx); info.terr = A.trialErr; S = A.S; const c2 = A.coById(c.id); out.T16 = S !== S0 && !!c2 && JSON.stringify(c2.pe.cov) === covS && c2.debt === debtS && c2.pe.owner === 'P' && A.bankLock(c2) && A.econCheck(S) === ''; info.T16 = [!!c2, c2 && JSON.stringify(c2.pe.cov), c2 && c2.debt === debtS, c2 && c2.pe.owner, c2 && A.bankLock(c2), A.econCheck(S)];
+    for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; } /* real weeks before saving (the save check rejects a record left by the direct week jumps above) */ const covS = covJ(c), debtS = c.debt; const tx = A.exportText(), S0 = A.S; info.ps = (() => { try { const x = A.parseSave(tx); return x && x.err ? x.err : typeof x; } catch (e) { return String(e).slice(0, 200); } })(); info.imp = A.importText(tx); info.terr = A.trialErr; S = A.S; const c2 = A.coById(c.id); out.T16 = S !== S0 && !!c2 && JSON.stringify(A.covOf(c2)) === covS && c2.debt === debtS && c2.pe.owner === 'P' && A.bankLock(c2) && A.econCheck(S) === ''; info.T16 = [!!c2, c2 && JSON.stringify(A.covOf(c2)), c2 && c2.debt === debtS, c2 && c2.pe.owner, c2 && A.bankLock(c2), A.econCheck(S)];
     /* ---- T12 / T11: further sales P → AI → AI keep the contract; an AI buyer's extra borrowing is the only change in debt ---- */
     const cc = c2, e5 = A.ebitda(cc), pre = cc.debt, total = cc.price * cc.shares, acq = Math.min(total * .5, Math.max(0, e5 * 5 - pre)); toQ(cc, S.pe.firms[0]); const d1 = cc.debt; toQ(cc, S.pe.firms[1]);
-    out.T12 = JSON.stringify(cc.pe.cov) === cov0 && cc.lockR === lock0 && A.bankLock(cc) && cc.pe.owner === S.pe.firms[1].id; out.T11debt = Math.abs(d1 - pre - acq) < 1e-6; info.T11 = [pre, d1, acq, cc.debt];
+    out.T12 = JSON.stringify(A.covOf(cc)) === cov0 && cc.lockR === lock0 && A.bankLock(cc) && cc.pe.owner === S.pe.firms[1].id; out.T11debt = Math.abs(d1 - pre - acq) < 1e-6; info.T11 = [pre, d1, acq, cc.debt];
     /* ---- T08: the week before the date refused; on the date allowed (no new breach: debt brought down) ---- */
-    S.player.cash = 1e5; const eq2 = cc.price * cc.shares; cc.pe.cov.bank = S.week + 1; A.peBuySecondary(cc, 'P', eq2); A.recomputeCtrl(); const r8a = A.specialDividend(cc, .01); S.week = cc.pe.cov.bank; cc.cash = Math.max(cc.cash, 1); const r8b = A.specialDividend(cc, .01);
+    S.player.cash = 1e5; const eq2 = cc.price * cc.shares; A.covOf(cc).bank = S.week + 1; A.peBuySecondary(cc, 'P', eq2); A.recomputeCtrl(); const r8a = A.specialDividend(cc, .01); S.week = A.covOf(cc).bank; cc.cash = Math.max(cc.cash, 1); const r8b = A.specialDividend(cc, .01);
     out.T08 = cc.pe.owner === 'P' && r8a === 0 && r8b > 0 && !A.bankLock(cc);
     /* ---- T09: a contract past its date: no new bank control from the change of owner ---- */
-    cc.debt = 0; toQ(cc, S.pe.firms[0]); const b9 = cc.pe.cov.bank; Object.assign(cc.pe.cov, {br: 0, lev: 1e3, cover: 0}); /* limits the company now meets */ A.peBuySecondary(cc, 'P', cc.price * cc.shares); while (S.week % 13) S.week++; A.covStep(); out.T09 = !A.bankLock(cc) && cc.pe.cov.bank === b9 && cc.pe.cov.br === 0;
+    cc.debt = 0; toQ(cc, S.pe.firms[0]); const b9 = A.covOf(cc).bank; Object.assign(A.covOf(cc), {br: 0, lev: 1e3, cover: 0}); /* limits the company now meets */ A.peBuySecondary(cc, 'P', cc.price * cc.shares); while (S.week % 13) S.week++; A.covStep(); out.T09 = !A.bankLock(cc) && A.covOf(cc).bank === b9 && A.covOf(cc).br === 0;
     /* ---- T07: one breach already counted: kept, and a second quarter in breach brings the bank in ---- */
-    const c7 = mk('P'); toQ(c7, S.pe.firms[0]); c7.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; c7.debt = Math.max(c7.debt, A.ebitda(c7) * 3); A.peBuySecondary(c7, 'P', c7.price * c7.shares); A.recomputeCtrl();
-    const br7 = c7.pe.cov.br; S.week++; while (S.week % 13) S.week++; c7.debt = Math.max(c7.debt, A.ebitda(c7) * 3); A.covStep(); out.T07 = br7 === 1 && A.bankLock(c7) && c7.pe.cov.bank === S.week + 52;
+    const c7 = mk('P'); toQ(c7, S.pe.firms[0]); c7.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; c7.debt = Math.max(c7.debt, A.ebitda(c7) * 3); A.peBuySecondary(c7, 'P', c7.price * c7.shares); A.recomputeCtrl();
+    const br7 = A.covOf(c7).br; S.week++; while (S.week % 13) S.week++; c7.debt = Math.max(c7.debt, A.ebitda(c7) * 3); A.covStep(); out.T07 = br7 === 1 && A.bankLock(c7) && A.covOf(c7).bank === S.week + 52;
     /* ---- T10: no covenants before: none made up ---- */
-    const c10 = mk('P'); toQ(c10, S.pe.firms[0]); delete c10.pe.cov; A.peBuySecondary(c10, 'P', c10.price * c10.shares); out.T10 = c10.pe.owner === 'P' && !c10.pe.cov && !A.bankLock(c10);
+    const c10 = mk('P'); toQ(c10, S.pe.firms[0]); delete c10.cov; A.peBuySecondary(c10, 'P', c10.price * c10.shares); out.T10 = c10.pe.owner === 'P' && !A.covOf(c10) && !A.bankLock(c10);
     /* ---- T14: on margin: the margin rules decide the votes; no control, no dividend actions ---- */
     const c14 = mk('P'); toQ(c14, S.pe.firms[0]); bank(c14); const cv14 = covJ(c14); S.player.cash = c14.price * c14.shares * .6; const ok14 = A.peBuySecondary(c14, 'P', c14.price * c14.shares); A.recomputeCtrl();
     out.T14 = ok14 ? covJ(c14) === cv14 && A.bankLock(c14) && (c14.ctrl === 'P' || A.peRecap(c14) === 0) : covJ(c14) === cv14; info.T14 = {ok: ok14, ctrl: c14.ctrl, mg: A.mgOf ? A.mgOf(c14) / c14.shares : null};
@@ -5971,12 +5971,12 @@ async function testCov77(b) {
     { A.newGame(2917, 'normal', 'T', 't', 'trader', false); const T = A.S; T.won = false; T.player.cash = 5; A.incorporate('Z', 0); A.hqInit(); T.player.cash = 5000; A.trClose(); T.allUnlocked = true; T.stage = 4; Object.assign(T.dept.inv, {on: true, staff: 3});
       T.pe.track.push({name: 'x', type: 'succ', inv: 50, ret: 90, moic: 1.8, irr: .25, w0: 0, w1: 100, why: 't'}, {name: 'y', type: 'succ', inv: 40, ret: 70, moic: 1.75, irr: .2, w0: 0, w1: 100, why: 't'});
       const pp = T.hr.people[T.hr.pool[0]]; for (const k in pp.sk) pp.sk[k] = 70; A.hireInto(pp, 'HQ', 'PEH', 'fixed', null); const f = A.fundRaise('buyout', .05, pp.id); for (let i = 0; i < 14; i++) { A.step(); T.inbox = []; } f.cfg.mode = 'manual'; S = T;
-      const k = mk(f.id); if (!k) out.T19cont = 'N/A'; else { k.pe.cov = {lev: 5, cover: 1, w0: T.week, br: 1, bank: T.week + 60}; const ref = k.pe.cov, cj = JSON.stringify(ref); T.week += 30; f.end = T.week + 10; const why = A.fundCont(f);
-        out.T19cont = why === '' && k.pe.owner !== f.id && JSON.stringify(k.pe.cov) === cj && k.pe.cov !== ref && A.bankLock(k); info.cont = [why, k.pe.owner]; } }
+      const k = mk(f.id); if (!k) out.T19cont = 'N/A'; else { k.cov = {lev: 5, cover: 1, w0: T.week, br: 1, bank: T.week + 60}; const ref = A.covOf(k), cj = JSON.stringify(ref); T.week += 30; f.end = T.week + 10; const why = A.fundCont(f);
+        out.T19cont = why === '' && k.pe.owner !== f.id && JSON.stringify(A.covOf(k)) === cj && !Object.values(k.pe).includes(ref) && A.bankLock(k) /* rev79: one contract on the company; the PE record holds none */; info.cont = [why, k.pe.owner]; } }
     /* T20: the same set-up twice gives the same result, and nothing here draws from the game's random numbers */
     const run = () => { A.newGame(7702, 'normal', 'B', 'b', 'std', true); A.closeModal(); const T = A.S; T.won = T.lost = true; T.allUnlocked = true; T.stage = 4; A.hqInit(); T.player.cash = 2e4; T.inbox = []; for (let i = 0; i < 2; i++) { A.step(); T.inbox = []; }
-      let d = null; for (let i = 0; i < 300 && !d; i++) { const x = A.peDealGen(); if (x && A.dealEbitda(x, false) > 0 && !x.big && x.type !== 'turn') d = x; } d.dd = 2; d.risk = null; const k = A.peAcquire(d, 'P', A.dealAsk(d), .3, false); A.peTransfer(k, T.pe.firms[0].id, k.price, 't', 'sec'); k.pe.cov = {lev: .1, cover: 99, w0: T.week, br: 1, bank: T.week + 40}; const rs = T.rs; A.peBuySecondary(k, 'P', k.price * k.shares); const same = T.rs === rs;
-      for (let i = 0; i < 8; i++) { A.step(); T.inbox = []; } return JSON.stringify([same, k.pe.cov, k.debt, T.player.cash, T.cos.map(x => +x.price.toFixed(6))]); };
+      let d = null; for (let i = 0; i < 300 && !d; i++) { const x = A.peDealGen(); if (x && A.dealEbitda(x, false) > 0 && !x.big && x.type !== 'turn') d = x; } d.dd = 2; d.risk = null; const k = A.peAcquire(d, 'P', A.dealAsk(d), .3, false); A.peTransfer(k, T.pe.firms[0].id, k.price, 't', 'sec'); k.cov = {lev: .1, cover: 99, w0: T.week, br: 1, bank: T.week + 40}; const rs = T.rs; A.peBuySecondary(k, 'P', k.price * k.shares); const same = T.rs === rs;
+      for (let i = 0; i < 8; i++) { A.step(); T.inbox = []; } return JSON.stringify([same, A.covOf(k), k.debt, T.player.cash, T.cos.map(x => +x.price.toFixed(6))]); };
     const a = run(), bb = run(); out.T20 = a === bb && JSON.parse(a)[0] === true;
     return {out, info}; });
   console.log('cov77', JSON.stringify(r.info).slice(0, 900));
@@ -5996,47 +5996,47 @@ async function testCov78(b) {
     const over = c => { c.debt = Math.max(c.debt, A.ebitda(c) * 3); };
     const covbr = c => S.inbox.filter(i => i.kind === 'covbr' && i.cid === c.id);
     /* T02: investment open, first breach: br 1 and one notice */
-    const c = mk(); c.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(c); q13(); A.covStep(); out.T02 = c.pe.cov.br === 1 && covbr(c).length === 1; S.inbox = [];
+    const c = mk(); c.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(c); q13(); A.covStep(); out.T02 = A.covOf(c).br === 1 && covbr(c).length === 1; S.inbox = [];
     /* T05: one breach, then the investment closes (artificial: peClose as after an IPO sale); the next quarter in breach brings the bank in */
     A.peClose(c, 'テスト：EXIT'); const rec0 = JSON.stringify(c.pe.rec), flows0 = JSON.stringify(c.pe.flows), track0 = S.pe.track.length; info.closed = c.pe.closed;
-    q13(); over(c); const r0 = c.lockR == null ? S.econ.rate : c.lockR; A.covStep(); out.T05 = c.pe.closed === true && A.bankLock(c) && c.pe.cov.bank === S.week + 52 && Math.abs(c.lockR - r0 - 1.5) < 1e-9 && c.payout === 0;
+    q13(); over(c); const r0 = A.covAdd(c) /* rev79: the covenant add-on is kept apart from the company's rate */; A.covStep(); out.T05 = c.pe.closed === true && A.bankLock(c) && A.covOf(c).bank === S.week + 52 && Math.abs(A.covAdd(c) - r0 - 1.5) < 1e-9 && c.payout === 0;
     /* the closed record is not reopened and its results do not move */
     out.T05rec = JSON.stringify(c.pe.rec) === rec0 && JSON.stringify(c.pe.flows) === flows0 && S.pe.track.length === track0;
     /* T03/T04: a closed investment with debt, first and second breach */
-    const d = mk(); A.peClose(d, 'テスト：EXIT'); d.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(d); q13(); A.covStep(); out.T03 = d.pe.closed && d.pe.cov.br === 1; q13(); over(d); A.covStep(); out.T04 = A.bankLock(d) && d.pe.cov.br === 0 && d.pe.cov.bank === S.week + 52;
+    const d = mk(); A.peClose(d, 'テスト：EXIT'); d.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(d); q13(); A.covStep(); out.T03 = d.pe.closed && A.covOf(d).br === 1; q13(); over(d); A.covStep(); out.T04 = A.bankLock(d) && A.covOf(d).br === 0 && A.covOf(d).bank === S.week + 52;
     /* T06: the limits met again: br back to 0; the bank's date is left as it was */
-    const bk = d.pe.cov.bank; Object.assign(d.pe.cov, {lev: 1e3, cover: 0, br: 1}); q13(); A.covStep(); out.T06 = d.pe.cov.br === 0 && d.pe.cov.bank === bk;
+    const bk = A.covOf(d).bank; Object.assign(A.covOf(d), {lev: 1e3, cover: 0, br: 1}); q13(); A.covStep(); out.T06 = A.covOf(d).br === 0 && A.covOf(d).bank === bk;
     /* T07: no debt, or no covenants: nothing happens and nothing is made up */
-    const e = mk(); A.peClose(e, 'テスト'); e.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; e.debt = 0; const f = mk(); A.peClose(f, 'テスト'); delete f.pe.cov; q13(); A.covStep(); out.T07 = e.pe.cov.br === 0 && !A.bankLock(e) && !f.pe.cov && !A.bankLock(f);
+    const e = mk(); A.peClose(e, 'テスト'); e.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; e.debt = 0; const f = mk(); A.peClose(f, 'テスト'); delete f.cov; q13(); A.covStep(); out.T07 = A.covOf(e).br === 0 && !A.bankLock(e) && !A.covOf(f) && !A.bankLock(f);
     /* T08: the date */
-    S.week = d.pe.cov.bank - 1; out.T08 = A.specialDividend(d, .01) === 0; S.week = d.pe.cov.bank; d.cash = Math.max(d.cash, 1); out.T08b = A.specialDividend(d, .01) > 0;
+    S.week = A.covOf(d).bank - 1; out.T08 = A.specialDividend(d, .01) === 0; S.week = A.covOf(d).bank; d.cash = Math.max(d.cash, 1); out.T08b = A.specialDividend(d, .01) > 0;
     /* T13: the waiver by the company that is in control now (closed investment) */
-    const g = mk(); A.peClose(g, 'テスト'); g.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(g); q13(); A.covStep(); const it = covbr(g)[0]; info.g = {ctrl: g.ctrl, it: !!it};
+    const g = mk(); A.peClose(g, 'テスト'); g.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(g); q13(); A.covStep(); const it = covbr(g)[0]; info.g = {ctrl: g.ctrl, it: !!it};
     A.ui.tab = 'inbox'; A.renderAll(true); const t13 = document.getElementById('pbody').innerText; out.T13card = !!it && /コベナンツ抵触/.test(t13) && !document.querySelector(`[data-act=ibx][data-id="${it && it.id}"][data-v=cure]`);
-    const c13 = g.cash, l13 = g.lockR == null ? S.econ.rate : g.lockR, fee = g.debt * .01; if (it) A.ibxChoose(it.id, 'waive'); out.T13 = !!it && g.pe.cov.br === 0 && Math.abs(g.lockR - l13 - .5) < 1e-9 && (g.cash < c13 - fee * .99 || g.debt > 0);
+    const c13 = g.cash, l13 = A.covAdd(g), fee = g.debt * .01; if (it) A.ibxChoose(it.id, 'waive'); out.T13 = !!it && A.covOf(g).br === 0 && Math.abs(A.covAdd(g) - l13 - .5) < 1e-9 && (g.cash < c13 - fee * .99 || g.debt > 0);
     /* T15: no equity cure into a closed investment: refused, its flows and record unchanged */
     q13(); over(g); A.covStep(); const it2 = covbr(g)[0]; const fl = JSON.stringify(g.pe.flows), inv = g.pe.inv, pc0 = S.player.cash, rec = JSON.stringify(g.pe.rec); if (it2) A.ibxChoose(it2.id, 'cure');
     out.T15 = !!it2 && JSON.stringify(g.pe.flows) === fl && g.pe.inv === inv && S.player.cash === pc0 && JSON.stringify(g.pe.rec) === rec;
     /* T12 / T09: the player loses control after the notice: the old button changes nothing; no new notice goes to the past owner */
-    S.inbox = []; const h = mk(); h.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(h); q13(); A.covStep(); const it3 = covbr(h)[0];
+    S.inbox = []; const h = mk(); h.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(h); q13(); A.covStep(); const it3 = covbr(h)[0];
     const R = S.rivals[0]; R.cash = 1e6; const held = h.own.P; A.transferShares('P', R.id, h, held * .9, h.price); A.recomputeCtrl(); info.h = {ctrl: h.ctrl, has: !!it3};
-    const s12 = JSON.stringify([h.cash, h.debt, h.lockR, h.pe.cov, S.player.cash]); if (it3) A.ibxChoose(it3.id, 'waive'); out.T12 = h.ctrl !== 'P' && !A.covMine(h) && JSON.stringify([h.cash, h.debt, h.lockR, h.pe.cov, S.player.cash]) === s12;
-    S.inbox = []; q13(); over(h); A.covStep(); out.T09 = covbr(h).length === 0 && (h.pe.cov.br > 0 || A.bankLock(h)); /* still watched, no notice to the past owner */
+    const s12 = JSON.stringify([h.cash, h.debt, h.lockR, A.covOf(h), S.player.cash]); if (it3) A.ibxChoose(it3.id, 'waive'); out.T12 = h.ctrl !== 'P' && !A.covMine(h) && JSON.stringify([h.cash, h.debt, h.lockR, A.covOf(h), S.player.cash]) === s12;
+    S.inbox = []; q13(); over(h); A.covStep(); out.T09 = covbr(h).length === 0 && (A.covOf(h).br > 0 || A.bankLock(h)); /* still watched, no notice to the past owner */
     /* T10: back in control: the notice comes again */
-    S.inbox = []; R.cash = 1e6; A.transferShares(R.id, 'P', h, h.own[R.id] || 0, h.price); A.recomputeCtrl(); h.pe.cov.br = 0; h.pe.cov.bank = 0; q13(); over(h); A.covStep(); out.T10 = h.ctrl === 'P' && covbr(h).length === 1;
+    S.inbox = []; R.cash = 1e6; A.transferShares(R.id, 'P', h, h.own[R.id] || 0, h.price); A.recomputeCtrl(); A.covOf(h).br = 0; A.covOf(h).bank = 0; q13(); over(h); A.covStep(); out.T10 = h.ctrl === 'P' && covbr(h).length === 1;
     /* T11: shares bought on margin carry no votes: no control, no waiver */
-    out.T11 = (() => { const k = mk(); A.peClose(k, 'テスト'); k.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; k.ctrl = null; const it4 = {id: 9e9, kind: 'covbr', cid: k.id, exp: S.week + 6}; S.inbox.push(it4); const s = JSON.stringify([k.cash, k.lockR, k.pe.cov]); A.ibxChoose(it4.id, 'waive'); A.recomputeCtrl(); return JSON.stringify([k.cash, k.lockR, k.pe.cov]) === s; })();
+    out.T11 = (() => { const k = mk(); A.peClose(k, 'テスト'); k.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; k.ctrl = null; const it4 = {id: 9e9, kind: 'covbr', cid: k.id, exp: S.week + 6}; S.inbox.push(it4); const s = JSON.stringify([k.cash, k.lockR, A.covOf(k)]); A.ibxChoose(it4.id, 'waive'); A.recomputeCtrl(); return JSON.stringify([k.cash, k.lockR, A.covOf(k)]) === s; })();
     /* T22: the company's own information tab shows the covenants and the bank's date */
-    A.ui.tab = 'market'; A.ui.sel = d.id; A.ui.ctab = 'info'; S.week = d.pe.cov.bank - 3; A.renderAll(true); out.T22 = /財務制限条項（コベナンツ）/.test(document.getElementById('pbody').innerText) && /銀行の管理下/.test(document.getElementById('pbody').innerText); S.week = d.pe.cov.bank + 1;
+    A.ui.tab = 'market'; A.ui.sel = d.id; A.ui.ctab = 'info'; S.week = A.covOf(d).bank - 3; A.renderAll(true); out.T22 = /財務制限条項（コベナンツ）/.test(document.getElementById('pbody').innerText) && /銀行の管理下/.test(document.getElementById('pbody').innerText); S.week = A.covOf(d).bank + 1;
     /* T18: a closed record with covenants survives a save */
     { A.newGame(7804, 'normal', 'B', 'b', 'std', true); A.closeModal(); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.player.cash = 2e4; S.inbox = []; for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; }
-      const k = mk(); A.peClose(k, 'テスト'); k.pe.cov = {lev: 1e3, cover: 0, w0: S.week, br: 1, bank: S.week + 40}; for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; } /* no week jumps before the save (the save check rejects them) */
-      const cj = JSON.stringify(k.pe.cov); const tx = A.exportText(), S0 = A.S; info.imp = A.importText(tx); S = A.S; const k2 = A.coById(k.id); out.T18 = S !== S0 && !!k2 && k2.pe.closed === true && JSON.stringify(k2.pe.cov) === cj && A.bankLock(k2) && A.econCheck(S) === ''; }
+      const k = mk(); A.peClose(k, 'テスト'); k.cov = {lev: 1e3, cover: 0, w0: S.week, br: 1, bank: S.week + 40}; for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; } /* no week jumps before the save (the save check rejects them) */
+      const cj = JSON.stringify(A.covOf(k)); const tx = A.exportText(), S0 = A.S; info.imp = A.importText(tx); S = A.S; const k2 = A.coById(k.id); out.T18 = S !== S0 && !!k2 && k2.pe.closed === true && JSON.stringify(A.covOf(k2)) === cj && A.bankLock(k2) && A.econCheck(S) === ''; }
     /* COV-01 (measured, not changed): a merger moves the debt to the buyer; the covenants do not follow */
     const L = S.cos.filter(x => !x.priv && !x.ctrl && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares); let Bc = null, Aw = null;
     for (const y of L.slice().reverse()) { const W = L.find(x => x !== y && x.ind === y.ind && A.mergeQuote(x, y, .3, true).go && !A.mergeQuote(x, y, .3, true).sub); if (W) { Bc = y; Aw = W; break; } }
     if (Bc) Bc.pe = {owner: 'P', type: 'succ', flows: [], closed: true, cov: {lev: 2, cover: 3, w0: S.week, br: 1, bank: S.week + 30}};
-    if (Aw) { const dA = Aw.debt, dB = Bc.debt, cA = JSON.stringify(Aw.pe && Aw.pe.cov); const res = A.execMerge(Aw, Bc, .3, true); info.cov01 = {merged: !!res, gone: !S.cos.includes(Bc), debtMoved: +(Aw.debt - dA).toFixed(3), debtB: +dB.toFixed(3), covA: JSON.stringify(Aw.pe && Aw.pe.cov), covA0: cA, lockA: A.bankLock(Aw)}; }
+    if (Aw) { const dA = Aw.debt, dB = Bc.debt, cA = JSON.stringify(A.covOf(Aw)); const res = A.execMerge(Aw, Bc, .3, true); info.cov01 = {merged: !!res, gone: !S.cos.includes(Bc), debtMoved: +(Aw.debt - dA).toFixed(3), debtB: +dB.toFixed(3), covA: JSON.stringify(A.covOf(Aw)), covA0: cA, lockA: A.bankLock(Aw)}; }
     else info.cov01 = 'no merger partner';
     /* ---------- user items ---------- */
     /* rescue offers wait for a company with an accounting or investment department */
@@ -6064,6 +6064,95 @@ async function testCov78(b) {
   console.log('cov78', JSON.stringify(r.info).slice(0, 1200));
   for (const [k, v] of Object.entries(r.out)) ok('cov78: ' + k, v === true, JSON.stringify(r.info).slice(0, 400));
   ok('cov78: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
+async function testCov79(b) {
+  /* rev79: COV-01 covenants merged into the surviving company; COV-02 released when the loan is repaid in full; the contract on the company (c.cov) with its own interest add-on; and the player's items */
+  const {p, errs} = await page(b, {viewport: {width: 390, height: 844}});
+  const r = await p.evaluate(() => { const A = window.__atlas, out = {}, info = {};
+    A.closeModal(); A.newGame(7901, 'normal', 'B', 'b', 'std', true); A.closeModal(); let S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.dept.inv.on = true; S.player.cash = 20000; S.inbox = [];
+    for (let i = 0; i < 3; i++) { A.step(); S.inbox = []; }
+    const covJ = c => JSON.stringify(A.covOf(c));
+    const pairs = () => { const L = S.cos.filter(x => !x.priv && !x.ctrl && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares), out2 = [];
+      for (const y of L.slice().reverse()) { const W = L.find(x => x !== y && x.ind === y.ind && !out2.some(q => q.includes(x) || q.includes(y)) && A.mergeQuote(x, y, .3, true).go && !A.mergeQuote(x, y, .3, true).sub); if (W && !out2.some(q => q.includes(y))) out2.push([W, y]); } return out2; };
+    let P2 = pairs(); info.pairs = P2.length;
+    /* T01 both have contracts: lev min, cover max, bank latest, br max, add-on max (not summed) */
+    { const [Aw, Bc] = P2[0]; Aw.cov = {lev: 5, cover: 1.5, w0: S.week - 10, br: 0, bank: S.week + 20, addR: .5}; Bc.cov = {lev: 4, cover: 2, w0: S.week - 5, br: 1, bank: S.week + 35, addR: 1.5}; S.inbox.push({id: 99001, kind: 'covbr', cid: Bc.id, exp: S.week + 6});
+      const dA = Aw.debt, dB = Bc.debt, res = A.execMerge(Aw, Bc, .3, true); const C = A.covOf(Aw);
+      out.T01 = !!res && !S.cos.includes(Bc) && C.lev === 4 && C.cover === 2 && C.bank === S.week + 35 && C.br === 1 && C.addR === 1.5 && Math.abs(Aw.debt - dA - dB) < Math.max(1e-6, dB * .5 + 1) && !S.inbox.some(i => i.cid === Bc.id);
+      info.T01 = C;
+      /* T04 bank control carried: dividend routes refused, add-on in the interest */
+      out.T04 = A.bankLock(Aw) && A.specialDividend(Aw, .01) === 0 && !A.payoutUp(Aw, .5) && A.covAdd(Aw) === 1.5;
+      /* T15 the next quarter: one breach counted, and no notice to a player who does not run A */
+      Object.assign(C, {lev: .1, cover: 99}); while (S.week % 13) S.week++; A.covStep(); out.T15 = C.br === 2 || (C.br === 0 && C.bank === S.week + 52); out.T15b = !S.inbox.some(i => i.kind === 'covbr'); }
+    P2 = pairs();
+    /* T02 only B has one; A has no PE record */
+    { const [Aw, Bc] = P2[0]; delete Aw.cov; Bc.cov = {lev: 4.5, cover: 1.8, w0: S.week, br: 1, bank: S.week + 30, addR: 1.5}; const cb = covJ(Bc); A.execMerge(Aw, Bc, .3, true);
+      out.T02 = !Aw.pe && covJ(Aw) === cb && A.bankLock(Aw); }
+    P2 = pairs();
+    /* T03 only A has one; neither has one */
+    { const [Aw, Bc] = P2[0]; Aw.cov = {lev: 6, cover: 1.2, w0: S.week, br: 0}; delete Bc.cov; const ca = covJ(Aw); A.execMerge(Aw, Bc, .3, true); out.T03a = covJ(Aw) === ca;
+      const [A2, B2] = P2[1] || []; if (A2) { delete A2.cov; delete B2.cov; A.execMerge(A2, B2, .3, true); out.T03b = !A.covOf(A2); } else out.T03b = true; }
+    /* T05 a different industry: bought as a wholly owned subsidiary; each keeps its own */
+    { const L = S.cos.filter(x => !x.priv && !x.ctrl && !A.activeTob(x)); let pr = null; for (const y of L) { const W = L.find(x => x !== y && x.ind !== y.ind && A.mergeQuote(x, y, .3, true).go && A.mergeQuote(x, y, .3, true).sub); if (W) { pr = [W, y]; break; } }
+      if (pr) { const [Aw, Bc] = pr; Aw.cov = {lev: 5, cover: 1.5, w0: S.week, br: 0}; Bc.cov = {lev: 3, cover: 3, w0: S.week, br: 1, bank: S.week + 10}; const ca = covJ(Aw), cb = covJ(Bc); A.execMerge(Aw, Bc, .3, true); out.T05 = S.cos.includes(Bc) && covJ(Aw) === ca && covJ(Bc) === cb; } else out.T05 = 'N/A'; info.T05 = !!pr; }
+    /* T13 a merger that cannot go ahead changes nothing */
+    { const L = S.cos.filter(x => !x.priv && !x.ctrl); const Aw = L[0], Bc = L.find(x => x !== Aw && !A.mergeQuote(Aw, x, -.5, false).go); if (Bc) { Aw.cov = {lev: 5, cover: 1.5, w0: S.week, br: 0}; Bc.cov = {lev: 3, cover: 3, w0: S.week, br: 1}; const s0 = covJ(Aw) + covJ(Bc); out.T13 = A.execMerge(Aw, Bc, -.5, false) === null && covJ(Aw) + covJ(Bc) === s0; delete Aw.cov; delete Bc.cov; } else out.T13 = 'N/A'; }
+    /* T06/T07/T09/T14 repayment: partial keeps it; full ends it (contract, bank, count, add-on, notice) at once; a new loan does not bring it back */
+    { const c = S.cos.find(x => !x.priv && x.debt > 2 && !x.ctrl && S.cos.includes(x)); c.cov = {lev: .1, cover: 99, w0: S.week, br: 1, bank: S.week + 40, addR: 1.5}; c.payout = 0; S.inbox.push({id: 99002, kind: 'covbr', cid: c.id, exp: S.week + 6});
+      c.cash = c.debt * 2; const part = A.repay(c, c.debt / 2); out.T06 = part > 0 && !!A.covOf(c) && A.bankLock(c) && A.covAdd(c) === 1.5;
+      Object.assign(A.covOf(c), {lev: 1e3, cover: 0}); out.T06b = A.bankLock(c); /* better figures do not end the bank's control early */
+      const n0 = S.news.filter(n => /財務制限の解除/.test(n.t)).length; A.repay(c, c.debt); out.T07 = !(c.debt > 1e-9) && !A.covOf(c) && !A.bankLock(c) && A.covAdd(c) === 0 && !S.inbox.some(i => i.kind === 'covbr' && i.cid === c.id) && c.payout === 0;
+      out.T07once = A.covEnd(c, 'again') === false; info.relNews = S.news.filter(n => /財務制限の解除/.test(n.t)).length - n0;
+      c.debt += 10; c.cash += 10; out.T09 = !A.covOf(c) && !A.bankLock(c) && A.covAdd(c) === 0; out.T14 = A.payoutUp(c, .6) && A.specialDividend(c, .01) > 0; }
+    /* T07 other routes: the weekly check (debt gone by any route) and the equity cure that repays everything */
+    { const c = S.cos.find(x => !x.priv && x.debt > 1 && !A.covOf(x) && S.cos.includes(x)); c.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; c.debt = 0; A.covStep(); out.T07week = !A.covOf(c); }
+    { let d = null; for (let i = 0; i < 300 && !d; i++) { const x = A.peDealGen(); if (x && A.dealEbitda(x, false) > 0 && !x.big && x.type !== 'turn') d = x; } d.dd = 2; d.risk = null; const k = A.peAcquire(d, 'P', A.dealAsk(d), .3, false); A.recomputeCtrl();
+      k.cov = {lev: .001, cover: 99, w0: S.week, br: 1}; k.cash = 0; S.player.cash = 1e5; const it = {id: 99003, kind: 'covbr', cid: k.id, exp: S.week + 6}; S.inbox.push(it); let thrown = ''; try { A.ibxChoose(it.id, 'cure'); } catch (e) { thrown = String(e); }
+      info.cure = [thrown, k.debt, !!A.covOf(k)]; out.T07cure = !thrown && (!(k.debt > 1e-9) ? !A.covOf(k) : !!A.covOf(k));
+      /* T10 the PE investment ends (EXIT): the contract stays on the company, the record does not change */
+      k.cov = {lev: .1, cover: 99, w0: S.week, br: 0, bank: S.week + 20}; k.debt = Math.max(k.debt, 5); const rec0 = JSON.stringify(k.pe.flows); A.peClose(k, 'テスト：EXIT'); out.T10 = k.pe.closed && A.bankLock(k) && JSON.stringify(k.pe.flows) === rec0 && !k.pe.cov; }
+    /* T08 refinancing (no zero balance): the contract stays; the add-on fades like the old blended rate */
+    { const c = S.cos.find(x => !x.priv && x.debt > 5 && !A.covOf(x)); A.debtInit(c); c.cov = {lev: 50, cover: 0, w0: S.week, br: 0, addR: 1.5, bank: S.week + 30}; c.dueW = S.week; c.cash = Math.max(c.cash, c.debt); A.refiStep(); out.T08 = !!A.covOf(c) && A.bankLock(c) && A.covAdd(c) < 1.5 && A.covAdd(c) > 0; info.T08 = A.covAdd(c); }
+    /* T11 an older save: the contract on the PE record moves to the company once; save and reload keep it */
+    { let d = null; for (let i = 0; i < 300 && !d; i++) { const x = A.peDealGen(); if (x && A.dealEbitda(x, false) > 0 && !x.big && x.type !== 'turn') d = x; } d.dd = 2; d.risk = null; const k = A.peAcquire(d, 'P', A.dealAsk(d), .3, false);
+      delete k.cov; k.pe.cov = {lev: 1e3, cover: 0, w0: S.week, br: 1, bank: S.week + 60}; const cj = JSON.stringify(k.pe.cov);
+      for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; } /* real weeks before saving */
+      const tx = A.exportText(), S0 = A.S; info.imp = A.importText(tx); S = A.S; const k2 = A.coById(k.id); const tx2 = A.exportText(); A.importText(tx2); const k3 = A.coById(k.id);
+      out.T11 = S !== S0 && !!k2 && JSON.stringify(k2.cov) === cj && !(k2.pe && k2.pe.cov) && JSON.stringify(k3.cov) === cj && !(k3.pe && k3.pe.cov) && A.bankLock(k3) && A.econCheck(A.S) === ''; S = A.S; }
+    /* T22-style display: the company tab shows the contract, the add-on, and that it ends on repayment */
+    { const c = S.cos.find(x => !x.priv && x.debt > 1); c.cov = {lev: 9, cover: .5, w0: S.week, br: 0, addR: .5}; A.ui.tab = 'market'; A.ui.sel = c.id; A.ui.ctab = 'info'; A.renderAll(true); const t = document.getElementById('pbody').innerText; out.covUI = /契約による金利の上乗せ/.test(t) && /完済すると/.test(t); delete c.cov; }
+    /* ---------- the player's items ---------- */
+    /* CXO delegation for COO, CTO, CMO */
+    out.dlgRoles = ['COO', 'CTO', 'CMO'].every(r => (A.DLG[r] || []).length > 0);
+    { const ids = Object.keys(S.hr.people).filter(id => !S.hr.people[id].at); const pc = S.hr.people[ids[0]], pt = S.hr.people[ids[1]]; A.hireInto(pc, 'HQ', 'COO', 'fixed', null); A.hireInto(pt, 'HQ', 'CTO', 'fixed', null); pc.dlg = {auto: true}; pt.dlg = {rs: true};
+      const L = S.cos.filter(x => !x.priv && !x.ctrl && !['air', 'telecom', 'bank'].includes(x.ind)).sort((a, b) => a.price * a.shares - b.price * b.shares), sub = L[5]; let g = 0; while ((sub.own.P || 0) / sub.shares < .6 && g++ < 40) A.execBuy('P', sub, sub.shares * (.6 - (sub.own.P || 0) / sub.shares) * 1.02); A.recomputeCtrl(); sub.dm = 'manual';
+      S.research.pts = 1e6; const done0 = Object.keys(S.research.done || {}).length; A.dlgStep(); out.dlgCOO = sub.ctrl !== 'P' || sub.dm === 'auto'; out.dlgCTO = Object.keys(S.research.done || {}).length === done0 + 1;
+      /* a secondee comes back when control is lost */
+      const ps = S.hr.people[ids[2]]; A.hireInto(ps, 'HQ', 'BENCH', 'fixed', null); const okSec = A.secondTo(ps, sub.id, 'CFO'); info.sec = [okSec, ps.at, ps.secFrom];
+      A.execSell('P', sub, sub.own.P || 0); A.recomputeCtrl(); A.step(); out.secBack = okSec && sub.ctrl !== 'P' && !ps.at && A.S.inbox.some(i => i.kind === 'execback' && i.pid === ps.id); S = A.S; S.inbox = []; }
+    /* an in-house start-up: holders add up to 100%, only its founder and the company; an ordinary venture too */
+    { const pp = Object.values(S.hr.people)[0], h = {id: 'SPX', name: 'テストラボ', ind: 'tech', what: 'ソフトウェア', st: 0, val: 3, stake: .35, cost: 1.05, q: .6, w: S.week, grade: 'B', spin: pp.id};
+      const I = A.vcInfo(h, true), sum = I.holders.reduce((a, x) => a + x[1], 0); out.spinHolders = I.holders.length === 2 && Math.abs(sum - 100) < .2 && I.holders[0][0].includes(pp.n); info.spin = I.holders;
+      const h2 = Object.assign({}, h, {id: 'VCX', spin: null}); const I2 = A.vcInfo(h2, true), s2 = I2.holders.reduce((a, x) => a + x[1], 0); out.vcHolders = Math.abs(s2 - 100) < .2; info.vc = I2.holders; }
+    /* your company: one share count, its chart, its shares in the holdings tab */
+    { S.player.listed = true; S.player.outside = .2; S.player.tk = 'ABC'; S.player.ipoW = S.week; S.player.pxH = []; for (let i = 0; i < 3; i++) { A.step(); A.S.inbox = []; } S = A.S;
+      out.selfChart = (S.player.pxH || []).length >= 3 && /<svg/.test(A.selfSpark()); out.oneCount = Math.abs(A.ytrSh() - A.selfSh() * 1e6) < 1e-6;
+      A.ui.tab = 'pres'; A.ui.hqTab = 'board'; A.renderAll(true); const tb = document.getElementById('pbody').innerText; info.board = (tb.match(/発行済[^\n]{0,20}/) || [''])[0]; out.boardCount = tb.includes('発行済' + (A.shCount ? A.shCount(A.selfSh()) : '')) ;
+      A.ui.tab = 'port'; A.renderAll(true); out.selfInPort = /あなたの持株/.test(document.getElementById('pbody').innerText); }
+    /* a company bought by your fund: listed with the fund and run by it */
+    { A.newGame(2917, 'normal', 'T', 't', 'trader', false); const T = A.S; T.won = false; T.player.cash = 5; A.incorporate('Z', 0); A.hqInit(); T.player.cash = 5000; A.trClose(); T.allUnlocked = true; T.stage = 4; Object.assign(T.dept.inv, {on: true, staff: 3});
+      T.pe.track.push({name: 'x', type: 'succ', inv: 50, ret: 90, moic: 1.8, irr: .25, w0: 0, w1: 100, why: 't'}, {name: 'y', type: 'succ', inv: 40, ret: 70, moic: 1.75, irr: .2, w0: 0, w1: 100, why: 't'});
+      const pp = T.hr.people[T.hr.pool[0]]; for (const k in pp.sk) pp.sk[k] = 70; A.hireInto(pp, 'HQ', 'PEH', 'fixed', null); const f = A.fundRaise('buyout', .05, pp.id); for (let i = 0; i < 14; i++) { A.step(); T.inbox = []; } f.cfg.mode = 'manual';
+      let d = null; for (let i = 0; i < 300 && !d; i++) { const x = A.peDealGen(); if (x && A.dealEbitda(x, false) > 0 && x.type !== 'turn') d = x; } d.dd = 2; d.risk = null; const k = A.peAcquire(d, f.id, A.dealAsk(d), .3, false);
+      if (k) { k.dm = 'manual'; A.dlgStep(); out.fundRun = k.dm === 'auto'; out.fundList = A.fundCosBox(f).includes(k.name); } else { out.fundRun = 'N/A'; out.fundList = 'N/A'; } }
+    /* the CHRO does not ask again about graduates once offers are out */
+    { const T = A.S; T.gradQ = {acc: 2}; const before = T.inbox.length; for (let i = 0; i < 12; i++) { A.step(); } out.gradOnce = !A.S.inbox.some(i => i.kind === 'pitch' && /新卒採用の季節/.test(i.text || '')); }
+    return {out, info}; });
+  console.log('cov79', JSON.stringify(r.info).slice(0, 1500));
+  for (const [k, v] of Object.entries(r.out)) ok('cov79: ' + k, v === true || v === 'N/A', JSON.stringify(r.info).slice(0, 400));
+  ok('cov79: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
   await p.close();
 }
 
@@ -6199,6 +6288,7 @@ async function testCov78(b) {
     await testFix76(b);
     await testCov77(b);
     await testCov78(b);
+    await testCov79(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
