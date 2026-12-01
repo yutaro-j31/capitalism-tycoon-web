@@ -2885,8 +2885,8 @@ async function testRev27(b) {
     /* BUG-98: the short preview matches the trade: cash in = gross less 0.25%; collateral = half the short value afterwards */
     { A.newGame(2899, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = true; S.allUnlocked = true; S.stage = 4; S.player.cash = 500; const c = S.cos.find(x => !x.priv && !(x.own.P > 0) && x.price > 1); A.ui.sel = c.id; A.ui.tmode = 'short'; A.ui.tf = .3; A.ui.actor = 'P';
       const m = A.tradeModel(c); const row = l => (m.rows.find(x => x[0] === l) || [])[1]; const cash0 = S.player.cash; const res = A.execShort(c, m.n);
-      const gotNet = S.player.cash - cash0, lock = A.shortLock() /* rev80 SHORT-01: the full lock */, free = A.freeCash(); info.b98 = {net: row('現金に入る額'), gotNet: A.fm(gotNet), lock: row('約定後の担保の拘束（全銘柄・空売り時価の50%）'), gotLock: A.fm(lock), free: row('約定後に使える現金'), gotFree: A.fm(free)};
-      out.b98 = row('現金に入る額') === A.fm(gotNet) && row('約定後の担保の拘束（全銘柄・空売り時価の50%）') === A.fm(lock) && row('約定後に使える現金') === A.fm(free); }
+      const gotNet = S.player.cash - cash0, lock = A.shortLock() /* rev80 SHORT-01: the full lock */, free = A.freeCash(); info.b98 = {net: row('現金に入る額'), gotNet: A.fm(gotNet), lock: row('約定後の担保の拘束（全銘柄）'), gotLock: A.fm(lock), free: row('約定後に使える現金'), gotFree: A.fm(free)};
+      out.b98 = row('現金に入る額') === A.fm(gotNet) && row('約定後の担保の拘束（全銘柄）') === A.fm(lock) && row('約定後に使える現金') === A.fm(free); }
     /* BUG-100: starting a wind-down with an unsellable asset says it started; the finish comes once, when the asset is sold */
     { let f; ({S, f} = fundCo(2900)); const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 1); c.own[f.id] = c.shares * .05; c.reorg = {w: S.week}; S.inbox.push({id: 990777, kind: 'fundrev', fid: f.id, exp: S.week + 8});
       click('fundrev', 990777, 'wind', {ok: '1'}); const t1 = lastToast(); out.b100start = f.winding === 'early' && !f.closed && /開始/.test(t1) && !/清算が完了しました/.test(t1);
@@ -3322,7 +3322,7 @@ async function testFunds53(b) {
     const loads = () => { const txt = A.exportText(); const ok1 = !!A.parseSave(txt); const S0 = A.S; A.importText(txt); return ok1 && A.S !== S0 && A.econCheck(A.S) === ''; };
     let S; const fresh = (seed, sc) => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', sc || 'std', sc !== 'trader'); S = A.S; S.won = S.lost = true; S.allUnlocked = true; if (sc !== 'trader') S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); return S; };
     /* artificial: cash and short positions set by the test (a real short sale through execShort) */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = 0; A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return lock; };
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = (raise || 10); /* rev80: cash to cover the fee and price impact the full lock adds */ A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return lock; };
     const held = () => S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9;
     const pub = i => S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0)[i];
     const rs = () => JSON.stringify([S.player.cash, S.player.loan, S.research.pts, (S.player.plW || {}).rd || 0]);
@@ -3381,7 +3381,7 @@ async function testFunds52(b) {
     const click = (act, id, v, extra) => { const el = document.createElement('button'); if (id != null) el.dataset.id = id; if (v != null) el.dataset.v = v; Object.assign(el.dataset, extra || {}); A.act(act, el); };
     let S; const fresh = seed => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); return S; };
     /* artificial: cash set by the test around a real short sale; the collateral is half the short's current value */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = 0; A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {sc: c, lock}; };
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = (raise || 10); /* rev80: cash to cover the fee and price impact the full lock adds */ A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {sc: c, lock}; };
     const weeks = n => { for (let i = 0; i < n; i++) { A.step(); S = A.S; S.inbox = []; } }; /* a real track record (the save checks its length) */
     const held = () => S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9;
     const pub = i => S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0)[i];
@@ -3443,7 +3443,7 @@ async function testFunds51(b) {
     const click = (act, id, v, extra) => { const el = document.createElement('button'); if (id != null) el.dataset.id = id; if (v != null) el.dataset.v = v; Object.assign(el.dataset, extra || {}); A.act(act, el); };
     let S; const fresh = seed => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); A.sitesEnsure(); return S; };
     /* artificial: cash set by the test around a real short sale (execShort); the collateral is half the short's current value */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = 0; S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {c, lock}; };
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = raise; /* rev80: cash to cover the fee and price impact the full lock adds */ S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {c, lock}; };
     const st = () => JSON.stringify([S.player.cash, S.player.bank, S.player.loan, S.player.tl, S.player.shorts, S.player.plW, S.inbox.map(i => i.id)]);
     const held = () => S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9;
     /* RE-12 */
@@ -3454,7 +3454,7 @@ async function testFunds51(b) {
     { fresh(5205); S.player.cash = 100; A.bankBorrow(5); const {lock} = shortTo(0, 10); S.player.cash = lock * .5; const s0 = st(); const a1 = A.bankRepay(5); S.player.cash = -2; const s1 = st(); const a2 = A.bankRepay(5); out.T05 = a1 === 0 && a2 === 0 && st() === s1; }
     { fresh(5206); S.player.cash = 100; A.bankBorrow(5); shortTo(3, 10); const s0 = st(); const z = [-1, NaN, Infinity, undefined, 0].map(v => A.bankRepay(v)).concat([-1, NaN, Infinity, undefined, 0].map(v => A.loanRepay(v))); out.T06 = z.every(x => x === 0) && st() === s0; }
     { fresh(5207); S.player.cash = 100; A.bankBorrow(8); S.player.loan = 3; shortTo(2, 10); const box = A.debtBox(), bank = A.bankHTML ? A.bankHTML() : ''; const shown = (box.match(/返せる額を返す（200,000,000円）/g) || []).length === 2 && bank.includes('返せる額を返す（200,000,000円）'); /* bank and margin loan: both show what can be paid now */ const b0 = S.player.bank; click('bankr', null, A.S.player.bank); out.T07 = shown && Math.abs(b0 - S.player.bank - 2) < 1e-9 && held(); info.T07 = {shown}; }
-    { fresh(5208); S.player.cash = 100; A.bankBorrow(8); const {c} = shortTo(3, 10); A.bankHTML && A.bankHTML(); c.price *= 1.4; const f = A.freeCash(), b0 = S.player.bank; click('bankr', null, 3); out.T08 = Math.abs(b0 - S.player.bank - Math.max(0, f)) < 1e-9 && held(); }
+    { fresh(5208); S.player.cash = 100; A.bankBorrow(8); const {c} = shortTo(3, 10); A.bankHTML && A.bankHTML(); c.price *= 1.4; const f = A.freeCash(), b0 = S.player.bank, c0 = S.player.cash; click('bankr', null, 3); out.T08 = Math.abs(b0 - S.player.bank - Math.max(0, f)) < 1e-9 && S.player.cash >= Math.min(c0, A.shortLock()) - 1e-9; } /* rev80: with the full lock the rise itself can leave collateral uncovered; the repayment must not take any of it */
     /* AUD-01: CFO */
     const cfo = () => { const m = Object.values(S.hr.people).find(x => !x.at); m.at = 'HQ'; m.role = 'CFO'; S.hr.hq.CFO = m.id; m.dlg = {bank: true, prop: true}; return m; };
     const buf = () => Math.max(5, Math.max(0, A.grossWorth()) * .05);
@@ -3496,7 +3496,7 @@ async function testRealEstate50(b) {
     const click = (act, id, v, extra) => { const el = document.createElement('button'); if (id != null) el.dataset.id = id; if (v != null) el.dataset.v = v; Object.assign(el.dataset, extra || {}); A.act(act, el); };
     let S; const fresh = seed => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); A.sitesEnsure(); return S; };
     /* artificial set-up: cash chosen by the test, then a real short sale through execShort (half of what it raised is collateral) */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = 0; S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {c, lock}; };
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = raise; /* rev80: cash to cover the fee and price impact the full lock adds */ S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {c, lock}; };
     const state = x => JSON.stringify([x.own, x.mort, x.cost, x.bw, x.everOwned, x.offW, x.lease, x.reno, x.renoN, x.renoC, S.player.cash, S.player.loan, S.player.bank, S.player.shorts, S.player.plW && S.player.plW.fee]);
     const SH = () => S.props.find(x => x.name === 'シンガポールステーションハイツ') || S.props.find(x => x.city === 'sin' && x.kind === 'resi');
     /* 11-01/02: the reported case — 50% loan, short collateral; refused through the offer screen and through buyProp itself */
