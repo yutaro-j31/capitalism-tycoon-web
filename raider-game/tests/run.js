@@ -4172,11 +4172,11 @@ async function testUi75b(b) {
   const r = await p.evaluate(() => { const A = window.__atlas, out = {};
     A.closeModal(); A.newGame(7551, 'normal', 'B', 'b', 'std', true); A.closeModal(); const S = A.S; S.company = 'アトラス・キャピタル'; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.player.cash = 3000; S.inbox = [];
     for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; }
-    const c = S.cos.find(x => !x.priv && x.debt > 0 && A.ebitda(x) > 0); c.pe = {owner: 'P', type: 'succ', flows: [], cov: {lev: 50, cover: 99, w0: S.week, br: 1}}; /* only the interest-cover limit is broken: no cure amount */
+    const c = S.cos.find(x => !x.priv && x.debt > 0 && A.ebitda(x) > 0), ctrl0 = c.ctrl; c.ctrl = 'P'; /* rev78: the covenant card answers whoever runs the company now (set for this display test) */ c.pe = {owner: 'P', type: 'succ', flows: [], cov: {lev: 50, cover: 99, w0: S.week, br: 1}}; /* only the interest-cover limit is broken: no cure amount */
     S.inbox.push({id: 99751, kind: 'covbr', cid: c.id, exp: S.week + 6}); A.ui.tab = 'inbox'; A.renderAll(true); let t = document.getElementById('pbody').innerText;
     out.noZeroCure = A.covCure(c) === 0 && /コベナンツ抵触/.test(t) && !/エクイティ・キュア/.test(t) && !document.querySelector('[data-act=ibx][data-v=cure]');
     c.pe.cov.lev = 1; A.renderAll(true); t = document.getElementById('pbody').innerText; out.cureShown = A.covCure(c) > 0 && /エクイティ・キュア/.test(t) && !!document.querySelector('[data-act=ibx][data-v=cure]');
-    S.inbox = []; delete c.pe;
+    S.inbox = []; delete c.pe; c.ctrl = ctrl0;
     A.ui.tab = 'pres'; A.ui.hqTab = 'grp'; A.renderAll(true); const bEl = document.querySelector('.hqtitle b'), tn = [...bEl.childNodes].find(n => n.nodeType === 3 && n.textContent.includes('アトラス'));
     const i0 = tn.textContent.indexOf('アトラス'), rg = document.createRange(); rg.setStart(tn, i0); rg.setEnd(tn, i0 + 'アトラス・キャピタル'.length);
     const tops = [...rg.getClientRects()].map(x => Math.round(x.top)); out.nameOneLine = tops.length > 0 && new Set(tops).size === 1; out.noOverflow = document.documentElement.scrollWidth <= innerWidth;
@@ -5136,7 +5136,7 @@ async function testFix1120(b) {
     /* 3: 20% of a company with 100 million shares and no outsiders: 25 million new shares, 125 million after, 80% yours */
     { S = traderCo(2813, 3000); const N = A.ytrNew(.2); out.f3 = Math.abs(N.add - 25) < 1e-9 && Math.abs(N.after - 125) < 1e-9 && Math.abs(N.o2 - .2) < 1e-12; }
     /* 4: Prime needs 300 on the review day too */
-    { const go = gw => { S = traderCo(2814, gw); S.allUnlocked = true; S.stage = 4; Object.assign(S.dept.acc, {on: true, staff: 40}); S.player.ipoPlan = {f: .2, w0: S.week, end: S.week + 1, uw: 'mid', mkt: 'prime', tk: 'PRM'}; S.player.cash = gw - (A.grossWorth() - S.player.cash); S.week += 1; A.step(); return A.selfListed(); };
+    { const go = gw => { S = traderCo(2814, gw); S.allUnlocked = true; S.stage = 4; Object.assign(S.dept.acc, {on: true, staff: 40}); { const cf = Object.values(S.hr.people).find(q => !q.at || q.at === 'pool') || Object.values(S.hr.people)[0]; A.hireInto(cf, 'HQ', 'CFO', 'fixed', null); } /* rev78: listing needs a CFO */ S.player.ipoPlan = {f: .2, w0: S.week, end: S.week + 1, uw: 'mid', mkt: 'prime', tk: 'PRM'}; S.player.cash = gw - (A.grossWorth() - S.player.cash); S.week += 1; A.step(); return A.selfListed(); };
       const lo = go(100); const hi = go(300.5); info.f4 = {lo, hi}; out.f4 = !lo && hi; }
     /* 5: at 60% outside, the screen says so and nothing can be issued */
     { S = traderCo(2815, 3000); S.allUnlocked = true; S.stage = 4; S.player.outside = .6; S.player.listed = true; S.player.ipoW = S.week - 100; out.f5 = A.ytrMax() === 0 && A.ytrBox().includes('上限の60%に達して'); }
@@ -5163,7 +5163,7 @@ async function testPlay27(b) {
     /* company you run: the year's figures come from the last report (do not move weekly) */
     { A.newGame(2702, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = true; for (let i = 0; i < 14; i++) { A.step(); S.inbox = []; } const c = S.cos.find(x => !x.priv && x.qh && x.qh.length); c.ctrl = 'P'; const h0 = A.coInfo(c).match(/純利益（年・直近決算）<\/span><b[^>]*>([^<]*)</)[1]; c.ni *= 1.37; const h1 = A.coInfo(c).match(/純利益（年・直近決算）<\/span><b[^>]*>([^<]*)</)[1]; out.repNi = h0 === h1; }
     /* listing your company: shares to sell chosen freely, market and ticker; options do not make it 'listed' */
-    { A.newGame(2703, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); Object.assign(S.dept.acc, {on: true, staff: 20}); S.player.cash = 3000; S.player.outside = .05;
+    { A.newGame(2703, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); Object.assign(S.dept.acc, {on: true, staff: 20}); { const cf = Object.values(S.hr.people).find(q => !q.at || q.at === 'pool') || Object.values(S.hr.people)[0]; A.hireInto(cf, 'HQ', 'CFO', 'fixed', null); } /* rev78: listing needs a CFO */ S.player.cash = 3000; S.player.outside = .05;
       out.notListed = !A.selfListed() && !A.ytrBox().includes('上場済み');
       A.ui.ytrF = .2; click('ytrfd', null, '-.05'); click('ytrfd', null, '-.01'); info.f = A.ui.ytrF; click('ytrmkt', null, 'prime'); A.ui.ytrTk = 'ABCD';
       click('ytripo', null, String(A.ui.ytrF), {uw: 'mid'}); const pl = S.player.ipoPlan; out.plan = !!pl && Math.abs(pl.f - .14) < 1e-9 && pl.mkt === 'prime' && pl.tk === 'ABCD';
