@@ -5985,6 +5985,88 @@ async function testCov77(b) {
   await p.close();
 }
 
+async function testCov78(b) {
+  /* rev78: NEW-05C covenants watched after the PE investment closes; 05C-A who answers the bank; COV-01 (merger) measured; user items: rescue offers, folding, property labels, chart, CFO for the IPO, CXO seats */
+  const {p, errs} = await page(b, {viewport: {width: 390, height: 844}});
+  const r = await p.evaluate(() => { const A = window.__atlas, out = {}, info = {};
+    A.closeModal(); A.newGame(7801, 'normal', 'B', 'b', 'std', true); A.closeModal(); let S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.dept.inv.on = true; S.player.cash = 20000; S.inbox = [];
+    for (let i = 0; i < 3; i++) { A.step(); S.inbox = []; }
+    const mk = () => { let d = null; for (let i = 0; i < 300 && !d; i++) { const x = A.peDealGen(); if (x && A.dealEbitda(x, false) > 0 && !x.big && x.type !== 'turn') d = x; else if (x) S.pe.deals = S.pe.deals.filter(y => y !== x); } d.dd = 2; d.risk = null; return A.peAcquire(d, 'P', A.dealAsk(d), .3, false); };
+    const q13 = () => { S.week++; while (S.week % 13) S.week++; };
+    const over = c => { c.debt = Math.max(c.debt, A.ebitda(c) * 3); };
+    const covbr = c => S.inbox.filter(i => i.kind === 'covbr' && i.cid === c.id);
+    /* T02: investment open, first breach: br 1 and one notice */
+    const c = mk(); c.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(c); q13(); A.covStep(); out.T02 = c.pe.cov.br === 1 && covbr(c).length === 1; S.inbox = [];
+    /* T05: one breach, then the investment closes (artificial: peClose as after an IPO sale); the next quarter in breach brings the bank in */
+    A.peClose(c, 'テスト：EXIT'); const rec0 = JSON.stringify(c.pe.rec), flows0 = JSON.stringify(c.pe.flows), track0 = S.pe.track.length; info.closed = c.pe.closed;
+    q13(); over(c); const r0 = c.lockR == null ? S.econ.rate : c.lockR; A.covStep(); out.T05 = c.pe.closed === true && A.bankLock(c) && c.pe.cov.bank === S.week + 52 && Math.abs(c.lockR - r0 - 1.5) < 1e-9 && c.payout === 0;
+    /* the closed record is not reopened and its results do not move */
+    out.T05rec = JSON.stringify(c.pe.rec) === rec0 && JSON.stringify(c.pe.flows) === flows0 && S.pe.track.length === track0;
+    /* T03/T04: a closed investment with debt, first and second breach */
+    const d = mk(); A.peClose(d, 'テスト：EXIT'); d.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(d); q13(); A.covStep(); out.T03 = d.pe.closed && d.pe.cov.br === 1; q13(); over(d); A.covStep(); out.T04 = A.bankLock(d) && d.pe.cov.br === 0 && d.pe.cov.bank === S.week + 52;
+    /* T06: the limits met again: br back to 0; the bank's date is left as it was */
+    const bk = d.pe.cov.bank; Object.assign(d.pe.cov, {lev: 1e3, cover: 0, br: 1}); q13(); A.covStep(); out.T06 = d.pe.cov.br === 0 && d.pe.cov.bank === bk;
+    /* T07: no debt, or no covenants: nothing happens and nothing is made up */
+    const e = mk(); A.peClose(e, 'テスト'); e.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 1}; e.debt = 0; const f = mk(); A.peClose(f, 'テスト'); delete f.pe.cov; q13(); A.covStep(); out.T07 = e.pe.cov.br === 0 && !A.bankLock(e) && !f.pe.cov && !A.bankLock(f);
+    /* T08: the date */
+    S.week = d.pe.cov.bank - 1; out.T08 = A.specialDividend(d, .01) === 0; S.week = d.pe.cov.bank; d.cash = Math.max(d.cash, 1); out.T08b = A.specialDividend(d, .01) > 0;
+    /* T13: the waiver by the company that is in control now (closed investment) */
+    const g = mk(); A.peClose(g, 'テスト'); g.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(g); q13(); A.covStep(); const it = covbr(g)[0]; info.g = {ctrl: g.ctrl, it: !!it};
+    A.ui.tab = 'inbox'; A.renderAll(true); const t13 = document.getElementById('pbody').innerText; out.T13card = !!it && /コベナンツ抵触/.test(t13) && !document.querySelector(`[data-act=ibx][data-id="${it && it.id}"][data-v=cure]`);
+    const c13 = g.cash, l13 = g.lockR == null ? S.econ.rate : g.lockR, fee = g.debt * .01; if (it) A.ibxChoose(it.id, 'waive'); out.T13 = !!it && g.pe.cov.br === 0 && Math.abs(g.lockR - l13 - .5) < 1e-9 && (g.cash < c13 - fee * .99 || g.debt > 0);
+    /* T15: no equity cure into a closed investment: refused, its flows and record unchanged */
+    q13(); over(g); A.covStep(); const it2 = covbr(g)[0]; const fl = JSON.stringify(g.pe.flows), inv = g.pe.inv, pc0 = S.player.cash, rec = JSON.stringify(g.pe.rec); if (it2) A.ibxChoose(it2.id, 'cure');
+    out.T15 = !!it2 && JSON.stringify(g.pe.flows) === fl && g.pe.inv === inv && S.player.cash === pc0 && JSON.stringify(g.pe.rec) === rec;
+    /* T12 / T09: the player loses control after the notice: the old button changes nothing; no new notice goes to the past owner */
+    S.inbox = []; const h = mk(); h.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; over(h); q13(); A.covStep(); const it3 = covbr(h)[0];
+    const R = S.rivals[0]; R.cash = 1e6; const held = h.own.P; A.transferShares('P', R.id, h, held * .9, h.price); A.recomputeCtrl(); info.h = {ctrl: h.ctrl, has: !!it3};
+    const s12 = JSON.stringify([h.cash, h.debt, h.lockR, h.pe.cov, S.player.cash]); if (it3) A.ibxChoose(it3.id, 'waive'); out.T12 = h.ctrl !== 'P' && !A.covMine(h) && JSON.stringify([h.cash, h.debt, h.lockR, h.pe.cov, S.player.cash]) === s12;
+    S.inbox = []; q13(); over(h); A.covStep(); out.T09 = covbr(h).length === 0 && (h.pe.cov.br > 0 || A.bankLock(h)); /* still watched, no notice to the past owner */
+    /* T10: back in control: the notice comes again */
+    S.inbox = []; R.cash = 1e6; A.transferShares(R.id, 'P', h, h.own[R.id] || 0, h.price); A.recomputeCtrl(); h.pe.cov.br = 0; h.pe.cov.bank = 0; q13(); over(h); A.covStep(); out.T10 = h.ctrl === 'P' && covbr(h).length === 1;
+    /* T11: shares bought on margin carry no votes: no control, no waiver */
+    out.T11 = (() => { const k = mk(); A.peClose(k, 'テスト'); k.pe.cov = {lev: .1, cover: 99, w0: S.week, br: 0}; k.ctrl = null; const it4 = {id: 9e9, kind: 'covbr', cid: k.id, exp: S.week + 6}; S.inbox.push(it4); const s = JSON.stringify([k.cash, k.lockR, k.pe.cov]); A.ibxChoose(it4.id, 'waive'); A.recomputeCtrl(); return JSON.stringify([k.cash, k.lockR, k.pe.cov]) === s; })();
+    /* T22: the company's own information tab shows the covenants and the bank's date */
+    A.ui.tab = 'market'; A.ui.sel = d.id; A.ui.ctab = 'info'; S.week = d.pe.cov.bank - 3; A.renderAll(true); out.T22 = /財務制限条項（コベナンツ）/.test(document.getElementById('pbody').innerText) && /銀行の管理下/.test(document.getElementById('pbody').innerText); S.week = d.pe.cov.bank + 1;
+    /* T18: a closed record with covenants survives a save */
+    { A.newGame(7804, 'normal', 'B', 'b', 'std', true); A.closeModal(); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.player.cash = 2e4; S.inbox = []; for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; }
+      const k = mk(); A.peClose(k, 'テスト'); k.pe.cov = {lev: 1e3, cover: 0, w0: S.week, br: 1, bank: S.week + 40}; for (let i = 0; i < 2; i++) { A.step(); S.inbox = []; } /* no week jumps before the save (the save check rejects them) */
+      const cj = JSON.stringify(k.pe.cov); const tx = A.exportText(), S0 = A.S; info.imp = A.importText(tx); S = A.S; const k2 = A.coById(k.id); out.T18 = S !== S0 && !!k2 && k2.pe.closed === true && JSON.stringify(k2.pe.cov) === cj && A.bankLock(k2) && A.econCheck(S) === ''; }
+    /* COV-01 (measured, not changed): a merger moves the debt to the buyer; the covenants do not follow */
+    const L = S.cos.filter(x => !x.priv && !x.ctrl && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares); let Bc = null, Aw = null;
+    for (const y of L.slice().reverse()) { const W = L.find(x => x !== y && x.ind === y.ind && A.mergeQuote(x, y, .3, true).go && !A.mergeQuote(x, y, .3, true).sub); if (W) { Bc = y; Aw = W; break; } }
+    if (Bc) Bc.pe = {owner: 'P', type: 'succ', flows: [], closed: true, cov: {lev: 2, cover: 3, w0: S.week, br: 1, bank: S.week + 30}};
+    if (Aw) { const dA = Aw.debt, dB = Bc.debt, cA = JSON.stringify(Aw.pe && Aw.pe.cov); const res = A.execMerge(Aw, Bc, .3, true); info.cov01 = {merged: !!res, gone: !S.cos.includes(Bc), debtMoved: +(Aw.debt - dA).toFixed(3), debtB: +dB.toFixed(3), covA: JSON.stringify(Aw.pe && Aw.pe.cov), covA0: cA, lockA: A.bankLock(Aw)}; }
+    else info.cov01 = 'no merger partner';
+    /* ---------- user items ---------- */
+    /* rescue offers wait for a company with an accounting or investment department */
+    { A.newGame(7802, 'normal', 'T', 't', 'trader', false); const T = A.S; T.won = T.lost = true; T.allUnlocked = true; T.player.cash = 500; const x = T.cos.find(y => !y.priv && !y.ctrl); x.crisis = {due: T.week + 8, k0: 'equity'};
+      out.rescueIndiv = A.rescueAsk(x) === false && !T.inbox.some(i => i.kind === 'rescue');
+      T.player.cash = 5; A.incorporate('Z', 0); A.hqInit(); T.player.cash = 500; T.dept.acc.on = false; T.dept.inv.on = false; out.rescueNoDept = A.rescueReady() === false; T.dept.acc.on = true; out.rescueDept = A.rescueReady() === true; }
+    S = A.S;
+    /* folding: trade history and property */
+    A.ui.tab = 'port'; A.renderAll(true); const dl = document.querySelector('details[data-keep=foldLedger]'), dr = document.querySelector('details[data-keep=foldRe]'); out.foldLedger = !!dl && dl.open;
+    if (dl) { dl.open = false; dl.dispatchEvent(new Event('toggle')); } A.renderAll(true); out.foldKeep = !!document.querySelector('details[data-keep=foldLedger]') && !document.querySelector('details[data-keep=foldLedger]').open;
+    out.foldRe = !!dr; const sale = document.querySelector('details[data-keep=foldReBuy]'); out.reForSale = !sale || (/売り出し中の物件/.test(sale.innerText) && /まだあなたの物件ではありません/.test(sale.innerText) && !!sale.querySelector('.tag.sale'));
+    /* the chart ends at the price shown */
+    const pc = S.cos.find(y => !y.priv && y.hist.length > 3); const p0 = pc.price; pc.price = pc.hist[pc.hist.length - 1] * .5; out.chart = A.histNow(pc)[A.histNow(pc).length - 1] === pc.price && A.histNow(pc).length === pc.hist.length + 1; pc.price = p0; out.chartSame = A.histNow(pc).length === pc.hist.length || A.histNow(pc)[A.histNow(pc).length - 1] === pc.price;
+    /* IPO of your own company needs a CFO */
+    { A.newGame(7803, 'normal', 'B', 'b', 'std', true); A.closeModal(); const T = A.S; T.won = T.lost = true; T.allUnlocked = true; T.stage = 4; A.hqInit(); T.player.cash = 200; delete T.hr.hq.CFO;
+      A.ui.tab = 'pres'; A.ui.hqTab = 'me'; A.renderAll(true); const box = A.ytrBox(); info.ipoText = /CFO（最高財務責任者）がいる/.test(box);
+      out.ipoCfoUI = /CFO（最高財務責任者）がいる/.test(box) && /空席/.test(box) && !/data-act="ytripo"[^>]*data-uw="mid" >/.test(box);
+      const ids = Object.keys(T.hr.people), pp = T.hr.people[ids[0]]; A.hireInto(pp, 'HQ', 'CFO', 'fixed', null); out.ipoCfoOk = A.cfoIn(); }
+    /* CXO seats do not depend on the office's room */
+    { const T = A.S; T.office.lvl = 0; for (const r of ['MA', 'PEH', 'HR', 'COO', 'CTO', 'CMO']) delete T.hr.hq[r]; T.hr.hq.OP = [];
+      const ids = Object.keys(T.hr.people).filter(id => !T.hr.people[id].at || T.hr.people[id].at === 'pool'); A.ui.tab = 'pres'; A.ui.hqTab = 'hr'; A.renderAll(true);
+      const bt = [...document.querySelectorAll('[data-act=hopenhq]')]; info.cxo = bt.map(x => [x.dataset.v, x.disabled]);
+      out.cxoSeats = bt.length > 0 && bt.filter(x => ['MA', 'PEH', 'HR', 'COO', 'CTO', 'CMO'].includes(x.dataset.v)).every(x => !x.disabled) && A.appSlots().filter(s => s[0] === 'HQ').length >= 6; }
+    return {out, info}; });
+  console.log('cov78', JSON.stringify(r.info).slice(0, 1200));
+  for (const [k, v] of Object.entries(r.out)) ok('cov78: ' + k, v === true, JSON.stringify(r.info).slice(0, 400));
+  ok('cov78: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -6116,6 +6198,7 @@ async function testCov77(b) {
     await testUi75b(b);
     await testFix76(b);
     await testCov77(b);
+    await testCov78(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
