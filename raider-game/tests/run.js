@@ -6332,6 +6332,34 @@ async function testShort83(b) {
   await p.close();
 }
 
+async function testDemoFb83(b) {
+  /* rev83: the demo's end screen offers "感想を書く", which opens the published page's own comment box (comments capability, composer_only); without it the button only says so; the game is not touched */
+  const out = path.join(require('os').tmpdir(), 'atlas-demo-fb-test.html');
+  require('child_process').execFileSync('python3', [path.join(ROOT, 'tools', 'make-demo.py'), out]);
+  const runOne = async (mock) => {
+    const ctx = await b.newContext({viewport: {width: 390, height: 844}}); const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
+    if (mock) await p.addInitScript(() => { window.__fbCalls = []; window.__useCalls = []; window.claude = {use: n => { window.__useCalls.push(n); return Promise.resolve(n === 'comments' ? {openComposer: t => { window.__fbCalls.push(t && t.element ? t.element.id : null); return Promise.resolve({opened: true}); }} : null); }}; });
+    await p.goto('file://' + out); await p.waitForTimeout(400);
+    const r = await p.evaluate(async () => { const A = window.__atlas, o = {}, wait = ms => new Promise(f => setTimeout(f, ms)), M = document.getElementById('modal');
+      A.closeModal(); A.newGame(8310, 'normal', 'B', 'b', 'std', false); const S = A.S; for (let i = 0; i < 3; i++) A.step();
+      o.notAtLoad = !(window.__useCalls || []).length; /* not asked before the end */
+      S.week = 259; A.step(); A.step(); await wait(50);
+      o.ended = !!S.demoEnd && /体験版はここまで/.test(M.innerText) && !!M.querySelector('#demofb [data-act=demofb]') && /感想を書く/.test(M.innerText);
+      const before = A.exportText(); M.querySelector('[data-act=demofb]').click(); await wait(80);
+      o.msg = (document.getElementById('demofbmsg') || {}).textContent || ''; o.calls = window.__fbCalls || null; o.same = A.exportText() === before; return o; });
+    await ctx.close(); return {r, errs};
+  };
+  const a = await runOne(true), n = await runOne(false);
+  console.log('demofb83', JSON.stringify([a.r, n.r]).slice(0, 600));
+  ok('demofb83: not asked at load', a.r.notAtLoad);
+  ok('demofb83: end screen has the button', a.r.ended && n.r.ended);
+  ok('demofb83: opens the comment box on the feedback block', JSON.stringify(a.r.calls) === '["demofb"]' && /コメント欄に感想を書いて/.test(a.r.msg));
+  ok('demofb83: without comments it only says so', /コメント欄を開けません/.test(n.r.msg));
+  ok('demofb83: the game is not touched', a.r.same && n.r.same);
+  ok('demofb83: no page errors', !a.errs.length && !n.errs.length, a.errs.concat(n.errs).slice(0, 2).join(' | '));
+  ok('demofb83: the full game has no feedback button', !require('fs').readFileSync(path.join(ROOT, 'index.html'), 'utf8').includes('const DEMO = true'));
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -6468,6 +6496,7 @@ async function testShort83(b) {
     await testShort80(b);
     await testShort82(b);
     await testShort83(b);
+    await testDemoFb83(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
