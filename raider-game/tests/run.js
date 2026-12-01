@@ -1844,9 +1844,9 @@ async function testUxFin(b) {
     for (let i = 0; i < 14; i++) A.step(); let mism = 0; for (const c of S.cos.filter(x => !x.priv)) if (A.repCheap(c) !== A.SCR.cheap[1](c)) mism++; out.pub39 = mism === 0;
     /* BUG-40: half of the short-sale proceeds stay locked; a cash purchase cannot use them */
     A.newGame(8302, 'normal', 'T', 't', 'std', true); S = A.S; S.won = S.lost = true; S.player.cash = .2; const sh = S.cos.filter(x => !x.priv && !x.ctrl)[5]; A.execShort(sh, A.sharesForShort(sh, .1));
-    const free = Math.max(0, S.player.cash - A.shortLiab() * .5), bu = S.cos.filter(x => !x.priv && !x.ctrl && x !== sh)[3];
+    const free = Math.max(0, S.player.cash - A.shortLock() /* rev80 SHORT-01: the full lock */), bu = S.cos.filter(x => !x.priv && !x.ctrl && x !== sh)[3];
     A.ui.tab = 'market'; A.ui.sel = bu.id; A.ui._trSel = bu.id; A.ui.ctab = 'trade'; A.ui.actor = 'P'; A.ui.tmode = 'cash'; A.ui.tf = 1; A.renderAll(true); const go = document.querySelector('#tr-go'), c1 = S.player.cash; go.click();
-    out.short40 = c1 - S.player.cash <= free + 1e-9 && S.player.cash >= A.shortLiab() * .5 - 1e-9 && S.player.loan === 0;
+    out.short40 = c1 - S.player.cash <= free + 1e-9 && S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9 && S.player.loan === 0;
     /* BUG-41: a subsidiary's cash purchase does not borrow; borrowing is the explicit 'margin' mode */
     A.newGame(8303, 'normal', 'T', 't', 'std', true); S = A.S; S.won = S.lost = true; S.player.cash = 20000; const sub = S.cos.filter(x => !x.priv && !x.ctrl && x.ind !== 'air' && x.ind !== 'telecom').sort((a, b) => a.price * a.shares - b.price * b.shares)[6];
     for (let i = 0; i < 8 && sub.ctrl !== 'P'; i++) A.execBuy('P', sub, sub.shares * .2); sub.cash = 5; const tgt = S.cos.filter(x => !x.priv && !x.ctrl && x !== sub)[2], debt0 = sub.debt;
@@ -2885,7 +2885,7 @@ async function testRev27(b) {
     /* BUG-98: the short preview matches the trade: cash in = gross less 0.25%; collateral = half the short value afterwards */
     { A.newGame(2899, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = true; S.allUnlocked = true; S.stage = 4; S.player.cash = 500; const c = S.cos.find(x => !x.priv && !(x.own.P > 0) && x.price > 1); A.ui.sel = c.id; A.ui.tmode = 'short'; A.ui.tf = .3; A.ui.actor = 'P';
       const m = A.tradeModel(c); const row = l => (m.rows.find(x => x[0] === l) || [])[1]; const cash0 = S.player.cash; const res = A.execShort(c, m.n);
-      const gotNet = S.player.cash - cash0, lock = A.shortLiab() * .5, free = A.freeCash(); info.b98 = {net: row('現金に入る額'), gotNet: A.fm(gotNet), lock: row('約定後の担保の拘束（全銘柄・空売り時価の50%）'), gotLock: A.fm(lock), free: row('約定後に使える現金'), gotFree: A.fm(free)};
+      const gotNet = S.player.cash - cash0, lock = A.shortLock() /* rev80 SHORT-01: the full lock */, free = A.freeCash(); info.b98 = {net: row('現金に入る額'), gotNet: A.fm(gotNet), lock: row('約定後の担保の拘束（全銘柄・空売り時価の50%）'), gotLock: A.fm(lock), free: row('約定後に使える現金'), gotFree: A.fm(free)};
       out.b98 = row('現金に入る額') === A.fm(gotNet) && row('約定後の担保の拘束（全銘柄・空売り時価の50%）') === A.fm(lock) && row('約定後に使える現金') === A.fm(free); }
     /* BUG-100: starting a wind-down with an unsellable asset says it started; the finish comes once, when the asset is sold */
     { let f; ({S, f} = fundCo(2900)); const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 1); c.own[f.id] = c.shares * .05; c.reorg = {w: S.week}; S.inbox.push({id: 990777, kind: 'fundrev', fid: f.id, exp: S.week + 8});
@@ -3322,8 +3322,8 @@ async function testFunds53(b) {
     const loads = () => { const txt = A.exportText(); const ok1 = !!A.parseSave(txt); const S0 = A.S; A.importText(txt); return ok1 && A.S !== S0 && A.econCheck(A.S) === ''; };
     let S; const fresh = (seed, sc) => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', sc || 'std', sc !== 'trader'); S = A.S; S.won = S.lost = true; S.allUnlocked = true; if (sc !== 'trader') S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); return S; };
     /* artificial: cash and short positions set by the test (a real short sale through execShort) */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = 0; A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLiab() * .5; S.player.cash = free + lock; return lock; };
-    const held = () => S.player.cash >= A.shortLiab() * .5 - 1e-9;
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = 0; A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return lock; };
+    const held = () => S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9;
     const pub = i => S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0)[i];
     const rs = () => JSON.stringify([S.player.cash, S.player.loan, S.research.pts, (S.player.plW || {}).rd || 0]);
     const resFresh = seed => { fresh(seed); S.research.budget = 3; S.player.shorts = {}; S.player.cash = 2e4; for (const id of ['R-tyo-02', 'R-nyc-02', 'R-lon-01']) { const x = S.props.find(y => y.id === id); A.buyProp('P', x, 0, A.propQuote(x, 1, 0).price); } S.player.cash = 0; return A.researchQuote().target; }; /* artificial: net worth mostly in buildings (they count in net worth, not in the buying power), so the budget is large and the money to pay it small */
@@ -3381,21 +3381,21 @@ async function testFunds52(b) {
     const click = (act, id, v, extra) => { const el = document.createElement('button'); if (id != null) el.dataset.id = id; if (v != null) el.dataset.v = v; Object.assign(el.dataset, extra || {}); A.act(act, el); };
     let S; const fresh = seed => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); return S; };
     /* artificial: cash set by the test around a real short sale; the collateral is half the short's current value */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = 0; A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLiab() * .5; S.player.cash = free + lock; return {sc: c, lock}; };
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.shorts = {}; S.player.cash = 0; A.execShort(c, A.sharesForShort(c, raise || 10)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {sc: c, lock}; };
     const weeks = n => { for (let i = 0; i < n; i++) { A.step(); S = A.S; S.inbox = []; } }; /* a real track record (the save checks its length) */
-    const held = () => S.player.cash >= A.shortLiab() * .5 - 1e-9;
+    const held = () => S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9;
     const pub = i => S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0)[i];
     const mgState = () => JSON.stringify([S.player.cash, S.player.loan, S.player.mg, S.player.mgB, S.cos.map(c => [c.id, c.ctrl, c.own.P || 0])]);
     /* RE-14: 現引き */
     const marginSetup = seed => { fresh(seed); const {lock} = shortTo(0, 10); S.player.cash = lock + 10; const a = pub(3), b2 = pub(7); A.execBuy('P', a, A.sharesForMoney(a, 14)); A.execBuy('P', b2, A.sharesForMoney(b2, 5)); if (!(S.player.mgB && S.player.mgB[a.id] > 0 && S.player.mgB[b2.id] > 0)) throw new Error('margin setup failed ' + JSON.stringify([S.player.mgB, A.buyingPower()])); return {a, b2}; }; /* within the buying power: both purchases are partly on margin */
-    { const {a} = marginSetup(5301); S.player.cash = A.shortLiab() * .5; const s0 = mgState(); const n = A.mgSettle(a); out.T01 = n === 0 && mgState() === s0 && A.mgOf(a) > 0; info.T01 = {loan: S.player.loan, mgB: S.player.mgB[a.id]};
-      click('sel', a.id); S.player.cash = A.shortLiab() * .5; /* selecting may pay a beginner's reward: back to no free cash */ const s1 = mgState(); click('mgsettle', a.id); A.closeModal(); out.T02 = mgState() === s1; }
-    { const {a, b2} = marginSetup(5302); S.player.cash = A.shortLiab() * .5 + 2; const L0 = S.player.loan, B0 = S.player.mgB[a.id], M0 = S.player.mg[a.id], c0 = S.player.cash, ob = JSON.stringify([S.player.mg[b2.id], S.player.mgB[b2.id]]); const n = A.mgSettle(a);
+    { const {a} = marginSetup(5301); S.player.cash = A.shortLock() /* rev80 SHORT-01: the full lock */; const s0 = mgState(); const n = A.mgSettle(a); out.T01 = n === 0 && mgState() === s0 && A.mgOf(a) > 0; info.T01 = {loan: S.player.loan, mgB: S.player.mgB[a.id]};
+      click('sel', a.id); S.player.cash = A.shortLock() /* rev80 SHORT-01: the full lock */; /* selecting may pay a beginner's reward: back to no free cash */ const s1 = mgState(); click('mgsettle', a.id); A.closeModal(); out.T02 = mgState() === s1; }
+    { const {a, b2} = marginSetup(5302); S.player.cash = A.shortLock() /* rev80 SHORT-01: the full lock */ + 2; const L0 = S.player.loan, B0 = S.player.mgB[a.id], M0 = S.player.mg[a.id], c0 = S.player.cash, ob = JSON.stringify([S.player.mg[b2.id], S.player.mgB[b2.id]]); const n = A.mgSettle(a);
       out.T03 = Math.abs(c0 - S.player.cash - 2) < 1e-9 && Math.abs(L0 - S.player.loan - 2) < 1e-9 && Math.abs(B0 - S.player.mgB[a.id] - 2) < 1e-9 && Math.abs(S.player.mg[a.id] - M0 * (1 - 2 / B0)) < 1e-9 && Math.abs(n - M0 * 2 / B0) < 1e-9 && held();
       S.player.cash += 100; const n2 = A.mgSettle(a); out.T04 = !S.player.mg[a.id] && !S.player.mgB[a.id] && held(); out.T05 = JSON.stringify([S.player.mg[b2.id], S.player.mgB[b2.id]]) === ob; }
-    { const {a} = marginSetup(5303); S.player.cash = A.shortLiab() * .5 + 1e-12; const s0 = mgState(); for (let i = 0; i < 20; i++) A.mgSettle(a); out.T06 = mgState() === s0; }
+    { const {a} = marginSetup(5303); S.player.cash = A.shortLock() /* rev80 SHORT-01: the full lock */ + 1e-12; const s0 = mgState(); for (let i = 0; i < 20; i++) A.mgSettle(a); out.T06 = mgState() === s0; }
     /* RE-15: block trades */
-    const blockSetup = (seed, free) => { fresh(seed); const c = pub(5), R = S.rivals[0]; R.cash = 1e5; A.execBuy(R.id, c, c.shares * .12); const {lock} = shortTo(0, 10); S.player.cash = lock + 30; const h = pub(9); A.execBuy('P', h, A.sharesForMoney(h, 30)); /* some holdings give margin room */ const n = c.own[R.id] * .5, price = c.price * 3, amt = n * price; S.player.cash = A.shortLiab() * .5 + (typeof free === 'function' ? free(amt) : free); return {c, R, n, price, amt}; };
+    const blockSetup = (seed, free) => { fresh(seed); const c = pub(5), R = S.rivals[0]; R.cash = 1e5; A.execBuy(R.id, c, c.shares * .12); const {lock} = shortTo(0, 10); S.player.cash = lock + 30; const h = pub(9); A.execBuy('P', h, A.sharesForMoney(h, 30)); /* some holdings give margin room */ const n = c.own[R.id] * .5, price = c.price * 3, amt = n * price; S.player.cash = A.shortLock() /* rev80 SHORT-01: the full lock */ + (typeof free === 'function' ? free(amt) : free); return {c, R, n, price, amt}; };
     { const {c, R, n, price, amt} = blockSetup(5304, a => a - 2); const L0 = S.player.loan, mg0 = (S.player.mg || {})[c.id] || 0, r0 = R.cash, bp = A.buyingPower(); const res = A.negotiate(R.id, c, n, price, 'P');
       out.T07 = res.res === 'ok' && held() && Math.abs(S.player.loan - L0 - 2) < 1e-6 && Math.abs(((S.player.mg || {})[c.id] || 0) - mg0 - n * 2 / amt) < 1e-6 && Math.abs(R.cash - r0 - amt) < 1e-6; info.T07 = {res, bp, amt, loanUp: S.player.loan - L0, mg: ((S.player.mg || {})[c.id] || 0) - mg0, expectMg: n * 2 / amt}; }
     out.T08 = 'N/A: 相対取引に現金限定の経路はありません（信用取引の範囲で決済）';
@@ -3428,7 +3428,7 @@ async function testFunds52(b) {
     { fresh(5318); const {lock} = shortTo(1, 10); const c = pub(4); const L0 = S.player.loan; const r1 = A.execBuy('P', c, A.sharesForMoney(c, 1.8)); const margin = !!r1 && held() && S.player.loan - L0 > .7; const r2 = A.execBuy('P', c, 1e9); const capped = !r2 || r2.cost <= A.buyingPower() + r2.cost + 1e-6; const s = A.execSell('P', c, c.own.P * .5); out.T27 = margin && capped && held(); info.T27 = {loanUp: S.player.loan - L0}; }
     { fresh(5319); const {sc} = shortTo(0, 10); const n = S.player.shorts[sc.id].n; A.execCover(sc, n); out.T28 = !S.player.shorts[sc.id] && Number.isFinite(S.player.cash) && Number.isFinite(S.player.loan); }
     { const {a} = marginSetup(5320); S.player.cash += 1; const ac = a; A.nlStart(); const before = JSON.stringify([S.player.cash, S.player.loan, S.player.mg, S.player.mgB, S.player.shorts, !!S.nl]); const ok = loads(); S = A.S; out.T29 = ok && JSON.stringify([S.player.cash, S.player.loan, S.player.mg, S.player.mgB, S.player.shorts, !!S.nl]) === before; }
-    { const run = () => { marginSetup(5321); const a = pub(3); S.player.cash = A.shortLiab() * .5 + 1; A.mgSettle(a); const c = pub(5), R = S.rivals[0]; R.cash = 1e5; A.execBuy(R.id, c, c.shares * .1); A.negotiate(R.id, c, c.own[R.id] * .3, c.price * 3, 'P'); for (let i = 0; i < 20; i++) { A.step(); S.inbox = []; } return JSON.stringify([A.S.player.cash, A.S.player.loan, A.S.player.mg, A.S.cos.map(x => x.price)]); };
+    { const run = () => { marginSetup(5321); const a = pub(3); S.player.cash = A.shortLock() /* rev80 SHORT-01: the full lock */ + 1; A.mgSettle(a); const c = pub(5), R = S.rivals[0]; R.cash = 1e5; A.execBuy(R.id, c, c.shares * .1); A.negotiate(R.id, c, c.own[R.id] * .3, c.price * 3, 'P'); for (let i = 0; i < 20; i++) { A.step(); S.inbox = []; } return JSON.stringify([A.S.player.cash, A.S.player.loan, A.S.player.mg, A.S.cos.map(x => x.price)]); };
       const h1 = run(), h2 = run(); out.T30 = h1 === h2; }
     return {out, info}; })(); } catch (e) { return {out: {threw: false}, info: {err: String(e.stack).slice(0, 600)}}; } });
   console.log('rev52 funds', JSON.stringify(r.info).slice(0, 2500));
@@ -3443,9 +3443,9 @@ async function testFunds51(b) {
     const click = (act, id, v, extra) => { const el = document.createElement('button'); if (id != null) el.dataset.id = id; if (v != null) el.dataset.v = v; Object.assign(el.dataset, extra || {}); A.act(act, el); };
     let S; const fresh = seed => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); A.sitesEnsure(); return S; };
     /* artificial: cash set by the test around a real short sale (execShort); the collateral is half the short's current value */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = 0; S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLiab() * .5; S.player.cash = free + lock; return {c, lock}; };
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = 0; S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {c, lock}; };
     const st = () => JSON.stringify([S.player.cash, S.player.bank, S.player.loan, S.player.tl, S.player.shorts, S.player.plW, S.inbox.map(i => i.id)]);
-    const held = () => S.player.cash >= A.shortLiab() * .5 - 1e-9;
+    const held = () => S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9;
     /* RE-12 */
     { fresh(5201); S.player.cash = 100; A.bankBorrow(5); const {lock} = shortTo(.07645479154030799, 10); click('bankr', null, 5); out.T01 = Math.abs(S.player.bank - (5 - .07645479154030799)) < 1e-9 && Math.abs(S.player.cash - lock) < 1e-9 && A.freeCash() < 1e-9; info.T01 = {bank: S.player.bank, cash: S.player.cash, lock}; }
     { fresh(5202); S.player.cash = 100; A.bankBorrow(5); shortTo(3, 10); const c0 = S.player.cash; const a = A.bankRepay(1); out.T02 = a === 1 && Math.abs(c0 - S.player.cash - 1) < 1e-9 && Math.abs(S.player.bank - 4) < 1e-9; }
@@ -3464,7 +3464,7 @@ async function testFunds51(b) {
       out.T11 = held() && A.freeCash() >= Math.min(bf, 10) - 1e-6 && S.player.bank < 10 && S.player.loan < 10 + 1e-9 && x.mort <= m0; info.T11 = {free: A.freeCash(), bf, bank: S.player.bank, loan: S.player.loan, mortPaid: m0 - x.mort}; }
     /* AUD-02: term loans and the margin loan */
     { fresh(5212); S.player.cash = 300; A.takeLoan(0); const l = S.player.tl[0]; shortTo(l.a - .01, 10); const s0 = st(); click('loanoff', null, l.id); out.T12 = st() === s0 && S.player.tl.length === 1; S.player.cash += .02; const c0 = S.player.cash; click('loanoff', null, l.id); out.T13 = S.player.tl.length === 0 && Math.abs(c0 - S.player.cash - l.a) < 1e-9 && held(); }
-    { fresh(5213); const {lock} = shortTo(6, 10); const c = S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0)[6]; A.execBuy('P', c, A.sharesForMoney(c, 12)); /* rev76: 6 of free cash and 6 borrowed (within the buying power) */ const L0 = S.player.loan; S.player.cash = lock + 1; click('loanpay', null, 6); const a = S.player.loan; S.player.cash = A.shortLiab() * .5 + .5; click('repayloan', null, 'all'); out.T14 = L0 > 5 && Math.abs(L0 - a - 1) < 1e-9 && Math.abs(a - S.player.loan - .5) < 1e-9 && held(); info.T14 = {L0, a, l: S.player.loan}; } /* a real margin loan (from a margin purchase), then both repayment buttons */
+    { fresh(5213); const {lock} = shortTo(6, 10); const c = S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0)[6]; A.execBuy('P', c, A.sharesForMoney(c, 12)); /* rev76: 6 of free cash and 6 borrowed (within the buying power) */ const L0 = S.player.loan; S.player.cash = lock + 1; click('loanpay', null, 6); const a = S.player.loan; S.player.cash = A.shortLock() /* rev80 SHORT-01: the full lock */ + .5; click('repayloan', null, 'all'); out.T14 = L0 > 5 && Math.abs(L0 - a - 1) < 1e-9 && Math.abs(a - S.player.loan - .5) < 1e-9 && held(); info.T14 = {L0, a, l: S.player.loan}; } /* a real margin loan (from a margin purchase), then both repayment buttons */
     /* RE-13: the inbox */
     const pitch = x => { S.inbox = S.inbox.filter(i => i.id !== 9951); S.inbox.unshift({id: 9950, kind: 'pitch', who: 'a', role: 'a', text: 'other', act: {t: 'x'}, why: 'x', exp: S.week + 8}); S.inbox.splice(1, 0, {id: 9951, kind: 'pitch', who: '投資部', role: '投資部', text: 't', act: {t: 'prop', pid: x.id}, why: 'x', exp: S.week + 4}); return S.inbox.find(i => i.id === 9951); };
     const same = (it, w) => { const i = S.inbox.findIndex(z => z.id === 9951); return i === 1 && S.inbox[i].exp === w && JSON.stringify(S.inbox[i].act) === JSON.stringify(it.act); };
@@ -3496,7 +3496,7 @@ async function testRealEstate50(b) {
     const click = (act, id, v, extra) => { const el = document.createElement('button'); if (id != null) el.dataset.id = id; if (v != null) el.dataset.v = v; Object.assign(el.dataset, extra || {}); A.act(act, el); };
     let S; const fresh = seed => { A.closeModal(); A.newGame(seed, 'normal', 'B', 'b', 'std', true); S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; S.settings.confirm = false; A.hqInit && A.hqInit(); A.sitesEnsure(); return S; };
     /* artificial set-up: cash chosen by the test, then a real short sale through execShort (half of what it raised is collateral) */
-    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = 0; S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLiab() * .5; S.player.cash = free + lock; return {c, lock}; };
+    const shortTo = (free, raise) => { const c = S.cos.find(x => !x.priv && !x.ctrl && x.price > 0); S.player.cash = 0; S.player.shorts = {}; A.execShort(c, A.sharesForShort(c, raise)); const lock = A.shortLock() /* rev80 SHORT-01: the full lock */; S.player.cash = free + lock; return {c, lock}; };
     const state = x => JSON.stringify([x.own, x.mort, x.cost, x.bw, x.everOwned, x.offW, x.lease, x.reno, x.renoN, x.renoC, S.player.cash, S.player.loan, S.player.bank, S.player.shorts, S.player.plW && S.player.plW.fee]);
     const SH = () => S.props.find(x => x.name === 'シンガポールステーションハイツ') || S.props.find(x => x.city === 'sin' && x.kind === 'resi');
     /* 11-01/02: the reported case — 50% loan, short collateral; refused through the offer screen and through buyProp itself */
@@ -3553,7 +3553,7 @@ async function testRealEstate50(b) {
     /* 11-20: several optional payments in one week never exceed the free cash at each point, a failure leaves the others alone */
     { fresh(5016); S.player.shorts = {}; S.player.cash = 1e4; const a = S.props.find(y => y.id === 'R-syd-02'), b2 = S.props.find(y => y.id === 'R-syd-03'); A.buyProp('P', a, .5, A.propQuote(a, 1, .5).price); const qb = A.propQuote(b2, 1, .5), rq = A.renoQuote(a);
       shortTo(qb.need + rq.cost * .5, 20); const f0 = A.freeCash(); const okB = A.buyProp('P', b2, .5, qb.price); const f1 = A.freeCash(); const s0 = state(a); const okR = A.propReno(a); const unchanged = state(a) === s0; const rp = A.repayMort(a);
-      out['11-20'] = okB && Math.abs(f0 - f1 - qb.need) < 1e-9 && !okR && unchanged && Math.abs(rp - f1) < 1e-9 && A.freeCash() < 1e-9 && S.player.cash >= A.shortLiab() * .5 - 1e-9; }
+      out['11-20'] = okB && Math.abs(f0 - f1 - qb.need) < 1e-9 && !okR && unchanged && Math.abs(rp - f1) < 1e-9 && A.freeCash() < 1e-9 && S.player.cash >= A.shortLock() /* rev80 SHORT-01: the full lock */ - 1e-9; }
     /* extra: no cash at all, or cash below the collateral: nothing optional goes through */
     { fresh(5017); const x = S.props.find(y => y.id === 'R-bue-02'); S.player.shorts = {}; S.player.cash = 0; const s0 = state(x); const a1 = A.buyProp('P', x, .5); S.player.cash = -5; const a2 = A.buyProp('P', x, .6); shortTo(-3, 10); const a3 = A.buyProp('P', x, .6);
       out.extra = !a1 && !a2 && !a3 && !x.own; }
@@ -6156,6 +6156,74 @@ async function testCov79(b) {
   await p.close();
 }
 
+async function testShort80(b) {
+  /* rev80: SHORT-01 a short sale's proceeds stay locked in full (the larger of the proceeds and the buy-back value, position by position); COV-03 the covenant add-on is at most 3 points */
+  const {p, errs} = await page(b, {viewport: {width: 390, height: 844}});
+  const r = await p.evaluate(() => { const A = window.__atlas, out = {}, info = {};
+    A.closeModal(); A.newGame(8001, 'normal', 'B', 'b', 'std', true); A.closeModal(); let S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.inbox = [];
+    for (let i = 0; i < 3; i++) { A.step(); S.inbox = []; }
+    const L = S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0 && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares), c = L[2], d = L[3];
+    S.player.cash = 30; S.player.loan = 0; S.player.shorts = {}; for (const x of S.cos) delete x.own.P;
+    const st = () => ({cash: S.player.cash, lock: A.shortLock(), free: A.freeCash(), liab: A.shortLiab(), gap: A.shortGap(), nw: A.grossWorth()});
+    /* S01/S02: a new short does not add free cash; proceeds after the fee are what is locked; net worth falls only by the fee and impact */
+    const s0 = st(), q = A.execShort(c, A.sharesForShort(c, 20)), s1 = st(), pos = S.player.shorts[c.id]; info.s = [s0, s1];
+    out.S01 = !!q && s1.free <= s0.free + 1e-9 && s0.free - s1.free < q.proceeds * .02 && Math.abs(s1.cash - s0.cash - q.proceeds) < 1e-9; /* free cash does not grow (it falls by the fee and the price impact still locked) */
+    out.S02 = Math.abs(pos.basis - q.proceeds) < 1e-9 && Math.abs(s1.lock - Math.max(pos.basis, pos.n * c.price)) < 1e-9 && s1.nw <= s0.nw + 1e-9 && s0.nw - s1.nw < q.proceeds * .05;
+    /* S03: the price falls: nothing is released before the buy-back */
+    const p0 = c.price; c.price = p0 * .75; out.S03 = Math.abs(A.shortLock() - pos.basis) < 1e-9 && Math.abs(A.freeCash() - (S.player.cash - pos.basis)) < 1e-9 && A.freeCash() <= s0.free + 1e-9; /* the proceeds stay locked; the gain is not free until the buy-back */
+    /* S04: the price rises above the proceeds: more is locked; with no free cash left, a shortfall shows */
+    c.price = p0 * 1.6; const lk = A.shortLock(); out.S04 = lk > pos.basis + 1e-9 && Math.abs(lk - pos.n * c.price) < 1e-9 && Math.abs(A.freeCash() - Math.max(0, S.player.cash - lk)) < 1e-9;
+    S.player.cash = lk - 1; out.S04gap = Math.abs(A.shortGap() - 1) < 1e-9 && A.freeCash() === 0; S.player.cash = s1.cash; c.price = p0;
+    /* S05: two shorts add up position by position (a gain on one does not free the other's lock) */
+    const q2 = A.execShort(d, A.sharesForShort(d, 10)), pd = S.player.shorts[d.id]; c.price = p0 * .5; d.price = d.price * 1.3;
+    out.S05 = Math.abs(A.shortLock() - (Math.max(pos.basis, pos.n * c.price) + Math.max(pd.basis, pd.n * d.price))) < 1e-9;
+    c.price = p0;
+    /* S10: no ordinary spending out of the lock: payments, optional buys and the margin's buying power */
+    const freeNow = A.freeCash(), cash0 = S.player.cash, loan0 = S.player.loan; A.playerPayOpt(freeNow + 5, true); out.S10 = Math.abs(S.player.cash - (cash0 - freeNow)) < 1e-9 && Math.abs(S.player.loan - loan0 - 5) < 1e-9 && S.player.cash >= A.shortLock() - 1e-9;
+    S.player.cash = cash0; S.player.loan = loan0;
+    /* S06/S07: a partial buy-back reduces shares and proceeds pro rata; the full one clears the lock */
+    const n0 = pos.n, b0 = pos.basis, cv = A.execCover(c, n0 / 2); out.S06 = !!cv && Math.abs(S.player.shorts[c.id].n - n0 / 2) < 1e-9 && Math.abs(S.player.shorts[c.id].basis - b0 / 2) < 1e-9 && S.player.cash >= A.shortLock() - 1e-9;
+    A.execCover(c, 1e9); A.execCover(d, 1e9); out.S07 = !S.player.shorts[c.id] && !S.player.shorts[d.id] && A.shortLock() === 0 && A.shortLiab() === 0;
+    /* S08: a loss on the buy-back: the extra comes from free cash, then margin; no money appears or vanishes */
+    S.player.cash = 30; S.player.loan = 0; const q3 = A.execShort(c, A.sharesForShort(c, 15)); c.price *= 1.5; const nwB = A.grossWorth(), cB = S.player.cash, lB = S.player.loan; const cv3 = A.execCover(c, 1e9);
+    out.S08 = !!cv3 && Math.abs((S.player.cash - S.player.loan) - (cB - lB - cv3.cost)) < 1e-9 && !S.player.shorts[c.id];
+    /* S12: the order screen shows the same figures as the trade */
+    S.player.cash = 30; S.player.loan = 0; A.ui.tab = 'market'; A.ui.sel = c.id; A.ui.ctab = 'trade'; A.ui.tmode = 'short'; A.renderAll(true); const t = document.getElementById('pbody').innerText;
+    out.S12 = /約定後の担保の拘束（全銘柄）/.test(t) && /全額を担保として拘束/.test(t) && !/空売り時価の50%/.test(t); info.S12 = (t.match(/約定後に使える現金[^\n]*\n?[^\n]*/) || [''])[0];
+    /* S14: a bad input changes nothing */
+    const sx = JSON.stringify([S.player.cash, S.player.loan, c.price, S.player.shorts]); out.S14 = A.execShort(c, NaN) === null && A.execCover(c, NaN) === null && JSON.stringify([S.player.cash, S.player.loan, c.price, S.player.shorts]) === sx;
+    /* S13: an older save with collateral not covered: shown, not paid for */
+    S.player.shorts = {[c.id]: {n: 1, basis: c.price * 1.2}}; S.player.cash = 0; out.S13 = A.shortGap() > 0 && A.freeCash() === 0 && S.player.cash === 0; A.ui.tab = 'port'; A.renderAll(true); out.S13ui = /担保不足/.test(document.getElementById('pbody').innerText); S.player.shorts = {}; S.player.cash = 30;
+    /* ---------- COV-03 ---------- */
+    const k = S.cos.find(x => !x.priv && x.debt > 1 && !x.ctrl); k.cov = {lev: .1, cover: 99, w0: S.week, br: 0};
+    const bank = () => { k.cov.br = 1; k.debt = Math.max(k.debt, A.ebitda(k) * 3); S.week++; while (S.week % 13) S.week++; A.covStep(); return A.covAdd(k); };
+    const a1 = bank(), a2 = bank(), b2 = k.cov.bank, a3 = bank(); out.C01 = a1 === 1.5 && a2 === 3 && a3 === 3 && k.cov.bank >= b2 && k.payout === 0; info.C = [a1, a2, a3];
+    k.cov.addR = 2.8; const up = A.covRaise(k.cov, .5); out.C03 = Math.abs(up - .2) < 1e-9 && k.cov.addR === 3; out.C02 = A.covRaise(k.cov, .5) === 0 && k.cov.addR === 3;
+    /* C05: the waiver at the cap: the fee is paid, the breach forgiven, the rate unchanged */
+    const m = S.cos.filter(x => !x.priv && !x.ctrl && !['air', 'telecom', 'bank'].includes(x.ind)).sort((a, b) => a.price * a.shares - b.price * b.shares)[4]; S.player.cash = 1e5; let g = 0; while ((m.own.P || 0) / m.shares < .6 && g++ < 40) A.execBuy('P', m, m.shares * (.6 - (m.own.P || 0) / m.shares) * 1.02); A.recomputeCtrl();
+    m.cov = {lev: .1, cover: 99, w0: S.week, br: 1, addR: 3}; m.debt = Math.max(m.debt, A.ebitda(m) * 3); m.cash = Math.max(m.cash, m.debt * .05); const it = {id: 98001, kind: 'covbr', cid: m.id, exp: S.week + 6}; S.inbox.push(it);
+    A.ui.tab = 'inbox'; A.renderAll(true); const tc = document.getElementById('pbody').innerText; const c0 = m.cash + 0, dbt0 = m.debt; A.ibxChoose(it.id, 'waive');
+    out.C05 = m.ctrl === 'P' && m.cov.addR === 3 && m.cov.br === 0 && (m.cash < c0 - 1e-9 || m.debt > dbt0) && /上限のため据え置き/.test(tc) && S.news.some(n => /金利の上乗せは上限のため据え置き/.test(n.t));
+    /* C04: in breach again at the cap: rate unchanged, payout stopped, the date moved on, and the news says so */
+    m.cov.br = 1; m.cov.lev = .1; m.cov.cover = 99; m.debt = Math.max(m.debt, A.ebitda(m) * 3); m.payout = .3; S.week++; while (S.week % 13) S.week++; A.covStep(); out.C04 = m.cov.addR === 3 && m.payout === 0 && m.cov.bank === S.week + 52 && S.news.some(n => /上限（3%）に達しているため据え置き/.test(n.t));
+    /* C06: merging keeps the larger add-on, never above 3 */
+    const P2 = (() => { const LL = S.cos.filter(x => !x.priv && !x.ctrl && !A.activeTob(x)); for (const y of LL) { const W = LL.find(x => x !== y && x.ind === y.ind && A.mergeQuote(x, y, .3, true).go && !A.mergeQuote(x, y, .3, true).sub); if (W) return [W, y]; } return null; })();
+    if (P2) { P2[0].cov = {lev: 5, cover: 1, w0: S.week, br: 0, addR: 2}; P2[1].cov = {lev: 4, cover: 2, w0: S.week, br: 0, addR: 9}; A.execMerge(P2[0], P2[1], .3, true); out.C06 = A.covOf(P2[0]).addR === 3; } else out.C06 = 'N/A';
+    /* C08: an older save above the cap is brought to 3 on load, and stays there */
+    for (let i = 0; i < 2; i++) { A.step(); A.S.inbox = []; } S = A.S;
+    const z = S.cos.find(x => !x.priv && x.debt > 1 && !A.covOf(x)); z.cov = {lev: 1e3, cover: 0, w0: S.week, br: 0, addR: 7.5};
+    const tx = A.exportText(), S0 = A.S; info.imp = A.importText(tx); const z2 = A.coById(z.id); const tx2 = A.exportText(); A.importText(tx2); const z3 = A.coById(z.id);
+    out.C08 = A.S !== S0 && z2.cov.addR === 3 && z3.cov.addR === 3 && A.econCheck(A.S) === '';
+    /* R02: the same short and cover twice give the same result */
+    const run = () => { A.newGame(8002, 'normal', 'B', 'b', 'std', true); A.closeModal(); const T = A.S; T.won = T.lost = true; for (let i = 0; i < 2; i++) { A.step(); T.inbox = []; } const x = T.cos.filter(y => !y.priv && !y.ctrl)[3]; T.player.cash = 50; A.execShort(x, A.sharesForShort(x, 20)); for (let i = 0; i < 6; i++) { A.step(); T.inbox = []; } A.execCover(x, 1e9); return JSON.stringify([T.player.cash, T.player.loan, T.cos.map(y => +y.price.toFixed(6))]); };
+    out.R02 = run() === run();
+    return {out, info}; });
+  console.log('short80', JSON.stringify(r.info).slice(0, 900));
+  for (const [k, v] of Object.entries(r.out)) ok('short80: ' + k, v === true || v === 'N/A', JSON.stringify(r.info).slice(0, 400));
+  ok('short80: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -6289,6 +6357,7 @@ async function testCov79(b) {
     await testCov77(b);
     await testCov78(b);
     await testCov79(b);
+    await testShort80(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
