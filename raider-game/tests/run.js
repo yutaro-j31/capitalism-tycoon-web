@@ -6412,6 +6412,24 @@ async function testGate84(b) {
     ok('gate84: web demo build ignores the gate', r.demo === true && r.key === 'atlas_capital_demo_v1' && !r.btn && r.set === false && r.still === true, JSON.stringify(r)); ok('gate84: demo build, no page errors', !errs.length, errs.join(' | ')); await ctx.close(); }
 }
 
+async function testUi84(b) {
+  /* rev84 UI-05 (rev83b test report, No.42): the fund's paid-in share is shown at most as 100% ("100%超" above it) */
+  const {p, errs} = await page(b, {viewport: {width: 390, height: 844}});
+  const r = await p.evaluate(() => { const A = window.__atlas, o = {}, info = {};
+    o.cap = A.pcCap(.5, 0) === '50%' && A.pcCap(1, 0) === '100%' && A.pcCap(20, 0) === '100%超' && A.pcCap(NaN, 0) === '0%' && A.pcCap(-1, 0) === '0%';
+    A.closeModal(); A.newGame(8410, 'normal', 'B', 'b', 'std', true); A.closeModal(); const S = A.S; S.won = S.lost = true; S.stage = 4; A.hqInit(); S.inbox = [];
+    S.pe.track.push({name: 'x', type: 'succ', inv: 50, ret: 90, moic: 1.8, irr: .25, w0: 0, w1: 100, why: 't'}, {name: 'y', type: 'succ', inv: 40, ret: 70, moic: 1.75, irr: .2, w0: 0, w1: 100, why: 't'});
+    S.player.cash = 2000; const f = A.fundRaise('buyout', .05); info.f = !!f;
+    if (f) { const c0 = f.calledLP, lp0 = f.lp; if (!(A.fundCommit(f) > 0)) f.lp = 11; /* artificial: a commitment to measure against */ info.commit = A.fundCommit(f); f.calledLP = A.fundCommit(f) * 20; const h = A.fundCtl(f); const t = (h.match(/払込 [^（]*（[^）]*）/) || [''])[0]; info.t = t; o.shown = /（100%超）/.test(t) && !/2000%/.test(h);
+      f.calledLP = A.fundCommit(f) * .4; const t2 = (A.fundCtl(f).match(/払込 [^（]*（[^）]*）/) || [''])[0]; o.normal = /（\d+%）/.test(t2) && !/超/.test(t2); f.calledLP = c0; f.lp = lp0; }
+    else o.shown = o.normal = false;
+    return {o, info}; });
+  console.log('ui84', JSON.stringify(r.info));
+  for (const [k, v] of Object.entries(r.o)) ok('ui84: ' + k, v === true, JSON.stringify(r.info));
+  ok('ui84: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -6550,6 +6568,7 @@ async function testGate84(b) {
     await testShort83(b);
     await testDemoFb83(b);
     await testGate84(b);
+    await testUi84(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');
