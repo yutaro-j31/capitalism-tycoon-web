@@ -4263,7 +4263,7 @@ async function testDemo65(b) {
   await p.goto('file://' + out); await p.waitForTimeout(500);
   const r = await p.evaluate(async () => { const A = window.__atlas, out = {}, info = {}, wait = ms => new Promise(f => setTimeout(f, ms)), M = document.getElementById('modal');
     out.title = document.title === '資本主義物語 体験版' && /体験版/.test(document.querySelector('.brand').textContent);
-    const scBtns = [...M.querySelectorAll('[data-act=scen]')]; out.locksShown = scBtns.filter(e => /🔒/.test(e.textContent)).length === 4 && !/🔒/.test(scBtns.find(e => e.dataset.v === 'std').textContent) && /🔒/.test(M.querySelector('[data-act=allu][data-v="1"]').textContent);
+    const scBtns = [...M.querySelectorAll('[data-act=scen]')]; out.locksShown = scBtns.filter(e => e.querySelector('.ic-lock')).length === 4 && !scBtns.find(e => e.dataset.v === 'std').querySelector('.ic-lock') && !!M.querySelector('[data-act=allu][data-v="1"] .ic-lock'); /* rev80 UI: the lock is a line icon, not an emoji */
     M.querySelector('[data-act=scen][data-v=bubble]').click(); await wait(30); M.querySelector('[data-act=allu][data-v="1"]').click(); await wait(30);
     M.querySelector('[data-act=newgame]').click(); await wait(200); let S = A.S;
     out.startsStd = S.scen === 'std' && !S.allUnlocked && S.stage === 1 && S.player.cash === 1;

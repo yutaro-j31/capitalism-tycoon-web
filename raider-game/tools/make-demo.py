@@ -22,7 +22,7 @@ def section(s):
 EDITS = [
     ('const DEMO = false;', 'const DEMO = true;'),
     ('<title>資本主義物語</title>', '<title>資本主義物語 体験版</title>'),
-    ('<small>GLOBAL RAID SIMULATOR</small>', '<small>GLOBAL RAID SIMULATOR · 体験版</small>'),
+    ('<div class="brand"><b>資本主義</b>物語</div>', '<div class="brand"><b>資本主義</b>物語<small>体験版</small></div>'),
 ]
 s = src
 for a, b in EDITS:
