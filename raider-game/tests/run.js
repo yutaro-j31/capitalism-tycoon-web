@@ -6282,6 +6282,56 @@ async function testShort82(b) {
   await p.close();
 }
 
+async function testShort83(b) {
+  /* rev83: owner decision on SHORT-06 (2 weeks, deadline never moved, halted shares bought back the week trading resumes) and regression cases for forced buy-backs: full subsidiary (No.9), PE take-private (No.10), with another short's collateral, with too little cash, and with halted shares */
+  const {p, errs} = await page(b, {viewport: {width: 390, height: 844}});
+  const r = await p.evaluate(() => { const A = window.__atlas, out = {}, info = {};
+    A.closeModal(); A.newGame(8301, 'normal', 'B', 'b', 'std', true); A.closeModal(); let S = A.S; S.won = S.lost = true; S.allUnlocked = true; S.stage = 4; A.hqInit(); S.inbox = [];
+    for (let i = 0; i < 3; i++) { A.step(); S.inbox = []; }
+    const reset = (cash) => { S.player.cash = cash; S.player.loan = 0; S.player.bank = 0; S.player.shorts = {}; S.player.sgap = null; for (const x of S.cos) delete x.own.P; };
+    const L = S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0 && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares), d = L[3], e = L[4];
+    /* No.9: a cross-industry merger (full subsidiary) ends the short once; another short's collateral is not touched; no loan when the cash covers it */
+    reset(60); const pr = (() => { const LL = S.cos.filter(x => !x.priv && !x.ctrl && !A.activeTob(x) && ![d, e].includes(x)); for (const y of LL) { const W = LL.find(x => x !== y && x.ind !== y.ind && A.mergeQuote(x, y, .3, true).go && A.mergeQuote(x, y, .3, true).sub); if (W) return [W, y]; } return null; })();
+    if (pr) { const B = pr[1]; A.execShort(d, A.sharesForShort(d, 6)); A.execShort(B, A.sharesForShort(B, 6)); const lockD = A.shortLockOf(S.player.shorts[d.id], d.price), n0 = (S.ledger || []).length, c0 = S.player.cash, sn = S.player.shorts[B.id].n; const q = A.execMerge(pr[0], B, .3, true);
+      const pay = q ? sn * q.price : NaN; info.n9 = [c0, S.player.cash, pay, S.player.loan, lockD];
+      out.N09 = !!q && !S.player.shorts[B.id] && !!S.player.shorts[d.id] && S.player.loan < 1e-9 && Math.abs(c0 - S.player.cash - pay) < 1e-6 && S.player.cash >= lockD - 1e-9 && S.news.some(n => /買収され.*強制買い戻し/.test(n.t));
+      out.N09once = (S.ledger || []).filter(x => x.side === '清算買戻し' && x.cid === B.id).length === 1; /* the newest entries are first */ }
+    else { out.N09 = 'N/A'; out.N09once = 'N/A'; }
+    /* No.10: a PE take-private of a company you are short in: settled at the offer price, once, from free cash then margin */
+    reset(1e5); const m = S.cos.filter(x => !x.priv && !x.ctrl && !['air', 'telecom', 'bank'].includes(x.ind) && x !== d && x !== e && (!pr || !pr.includes(x)) && S.cos.includes(x)).sort((a, b) => a.price * a.shares - b.price * b.shares)[5];
+    let g = 0; while ((m.own.P || 0) / m.shares < .6 && g++ < 40) A.execBuy('P', m, m.shares * (.6 - (m.own.P || 0) / m.shares) * 1.02); A.recomputeCtrl();
+    A.execShort(d, A.sharesForShort(d, 6)); const sn10 = m.shares * .01; S.player.shorts[m.id] = {n: sn10, basis: sn10 * m.price}; /* artificial: a short left from before you took control */
+    const lockD10 = A.shortLockOf(S.player.shorts[d.id], d.price), n10 = (S.ledger || []).length; const tp = A.peTakePrivate(m, .5); info.n10 = [m.ctrl, !!tp, m.priv];
+    out.N10 = !!tp && m.priv && !S.player.shorts[m.id] && !!S.player.shorts[d.id] && S.player.cash >= lockD10 - 1e-9 && (S.ledger || []).filter(x => x.side === '清算買戻し' && x.cid === m.id).length === 1;
+    /* too little cash: only the true shortfall is borrowed; the other short's collateral stays in cash */
+    reset(40); const L2 = S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0 && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares), d2 = L2[3], e2 = L2[4];
+    A.execShort(d2, A.sharesForShort(d2, 8)); A.execShort(e2, A.sharesForShort(e2, 8)); const lockO = A.shortLockOf(S.player.shorts[d2.id], d2.price); S.player.cash = A.shortLock() + 1; const cash1 = S.player.cash, n2 = S.player.shorts[e2.id].n, px = e2.price * 1.6, cost = n2 * px, free = cash1 - lockO;
+    A.settleShort(e2, px, 'テスト'); info.low = [cash1, S.player.cash, S.player.loan, cost, free, lockO];
+    out.LOW = Math.abs(S.player.loan - Math.max(0, cost - free)) < 1e-6 && Math.abs(S.player.cash - lockO) < 1e-6 && !!S.player.shorts[d2.id];
+    /* SHORT-06: real weeks: noticed, deadline 2 weeks later, not moved, bought back when it comes */
+    A.newGame(8302, 'normal', 'B', 'b', 'std', true); A.closeModal(); S = A.S; S.won = S.lost = true; for (let i = 0; i < 3; i++) { A.step(); S.inbox = []; }
+    const pick = () => A.S.cos.filter(x => !x.priv && !x.ctrl && x.price > 0 && !A.activeTob(x)).sort((a, b) => b.price * b.shares - a.price * a.shares);
+    const P3 = pick(), c3 = P3[2], h3 = P3[9]; S.player.cash = 60; A.execShort(c3, A.sharesForShort(c3, 10)); h3.own.P = (h3.own.P || 0) + 60 / h3.price; A.recomputeCtrl(); S.player.cash = A.shortLock() - 4;
+    A.step(); S = A.S; S.inbox = []; const sg0 = S.player.sgap && {...S.player.sgap}; info.sg = [sg0, S.week];
+    out.G01 = !!sg0 && sg0.due === sg0.w + 2;
+    if (sg0) { const ws = []; while (S.week < sg0.due && ws.length < 4) { S.player.cash = Math.min(S.player.cash, A.shortLock() - 1); A.step(); S = A.S; S.inbox = []; ws.push(S.player.sgap ? S.player.sgap.due : null); } info.ws = ws;
+      out.G02 = ws.slice(0, -1).every(x => x === sg0.due) && !S.player.shorts[c3.id] && !S.player.sgap && S.news.some(n => /【強制買い戻し】/.test(n.t)); }
+    /* halted at the deadline: kept with the same deadline, told once, bought back the first week trading resumes */
+    S.player.cash = 60; S.player.loan = 0; const P4 = pick(), c4 = P4[3], d4 = P4[4]; A.execShort(c4, A.sharesForShort(c4, 8)); A.execShort(d4, A.sharesForShort(d4, 6)); c4.price *= 1.3; const lockD4 = A.shortLockOf(S.player.shorts[d4.id], d4.price); S.player.cash = A.shortLock() - lockD4 - 3; /* buying the tradable one back does not clear it */
+    A.shortGapStep(); const due4 = S.player.sgap.due; c4.reorg = {w: S.week}; S.week = due4; A.shortGapStep(); const keep = S.player.sgap && {...S.player.sgap};
+    out.H01 = !!S.player.shorts[c4.id] && !!keep && keep.due === due4 && keep.held === 1 && !S.player.shorts[d4.id]; /* the tradable one goes first; the halted one waits */
+    const nw0 = S.news.filter(n => /【強制買い戻し待ち】/.test(n.t)).length; S.week++; A.shortGapStep(); out.H02 = S.player.sgap && S.player.sgap.due === due4 && S.news.filter(n => /【強制買い戻し待ち】/.test(n.t)).length === nw0 && !!S.player.shorts[c4.id]; info.h = [keep, nw0];
+    delete c4.reorg; S.week++; A.shortGapStep(); out.H03 = !S.player.shorts[c4.id] && !(A.shortGap() > 1e-6) && !S.player.sgap;
+    /* the determinism of the whole */
+    const run = () => { A.newGame(8303, 'normal', 'B', 'b', 'std', true); A.closeModal(); const T = A.S; T.won = T.lost = true; for (let i = 0; i < 2; i++) { A.step(); T.inbox = []; } const x = T.cos.filter(y => !y.priv && !y.ctrl)[3]; T.player.cash = 30; A.execShort(x, A.sharesForShort(x, 15)); T.player.cash = A.shortLock() - 2; for (let i = 0; i < 6; i++) { A.step(); T.inbox = []; } return JSON.stringify([T.player.cash, T.player.loan, T.player.sgap, T.player.shorts, T.cos.map(y => +y.price.toFixed(6))]); };
+    out.R01 = run() === run();
+    return {out, info}; });
+  console.log('short83', JSON.stringify(r.info).slice(0, 900));
+  for (const [k, v] of Object.entries(r.out)) ok('short83: ' + k, v === true || v === 'N/A', JSON.stringify(r.info).slice(0, 400));
+  ok('short83: no page errors', !errs.length, errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
 (async () => {
   const b = await chromium.launch();
   try {
@@ -6417,6 +6467,7 @@ async function testShort82(b) {
     await testCov79(b);
     await testShort80(b);
     await testShort82(b);
+    await testShort83(b);
     await balance(b);
   } finally { await b.close(); }
   console.log(failures ? `\n${failures} test(s) failed` : '\nall tests passed');

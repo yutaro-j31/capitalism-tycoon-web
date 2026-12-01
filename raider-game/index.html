@@ -5408,14 +5408,18 @@ function plCur(){ if (!S.player.pl) S.player.pl = plOpenRec(); return S.player.p
 function plAdd(k, v){ if (!S || !v) return; if (S.tr && TR_FLOW[k]) trFlow(k, v); plCur(); for (const key of ['pl', 'plW', 'plY']) { if (!S.player[key]) S.player[key] = plOpenRec(); S.player[key][k] = (S.player[key][k] || 0) + v; } } // the holding company's income and costs (week, quarter, year)
 function plClose(){ plCloseKey('pl', 'plHist', 8); }
 function offsetLoan(){ const p = S.player, a = Math.min(freeCash(), p.loan); if (a > 0) { p.cash -= a; p.loan -= a; } } // cash in the margin account pays the loan down automatically. rev51 AUD-03: only the free cash — the short sales' collateral is not swept into the loan
-const SGAP_WEEKS = 2; /* rev82 SHORT-06 (proposed value, awaiting the owner's decision): weeks to cover a short-sale collateral shortfall, as for a margin call */
+const SGAP_WEEKS = 2; /* rev82 SHORT-06, approved by the owner in rev83: weeks to cover a short-sale collateral shortfall; the deadline is never moved while the same shortfall lasts */
 function shortGapStep(){ const p = S.player, gap = shortGap();
   if (!(gap > 1e-6) || !Object.keys(p.shorts || {}).length) { if (p.sgap) { p.sgap = null; news('【担保不足の解消】空売りの担保が現金でまかなえるようになりました', 'you'); } return; }
   if (!p.sgap) { p.sgap = {w: S.week, due: S.week + SGAP_WEEKS}; news(`【担保不足】空売りの担保が現金で${fm(gap)}足りません。${shortDate(p.sgap.due)}までに現金を用意する（保有株の売却など）か、空売りを買い戻してください。期限を過ぎると強制的に買い戻されます`, 'warn'); return; }
   if (S.week < p.sgap.due) return; /* the deadline is not moved while the same shortfall lasts */
   const ids = Object.keys(p.shorts).filter(id => coById(id) && !coById(id).reorg).sort((a, b) => { const A = p.shorts[a], B = p.shorts[b], ca = coById(a), cb = coById(b), ga = shortLockOf(A, ca.price) - A.basis, gb = shortLockOf(B, cb.price) - B.basis; return gb - ga || (a < b ? -1 : 1); });
   let k = 0; for (const id of ids) { if (!(shortGap() > 1e-6)) break; LTAG = '強制買い戻し（担保不足）'; if (execCover(coById(id), p.shorts[id].n)) k++; } LTAG = '';
-  p.sgap = shortGap() > 1e-6 ? {w: p.sgap.w, due: S.week + SGAP_WEEKS} : null; news(`【強制買い戻し】空売りの担保不足が期限までに解消されなかったため、${k}銘柄を買い戻しました${p.sgap ? `（なお${fm(shortGap())}不足）` : ''}`, 'warn'); }
+  const left = shortGap() > 1e-6, held = left ? Object.keys(p.shorts).filter(id => coById(id) && coById(id).reorg).length : 0;
+  /* rev83: what is left is in halted shares; the deadline stays where it was, so they are bought back the first week trading resumes (no new grace) */
+  if (k > 0 || !left) news(`【強制買い戻し】空売りの担保不足が期限までに解消されなかったため、${k}銘柄を買い戻しました${left ? `（なお${fm(shortGap())}不足${held ? `。取引停止中の${held}銘柄は取引再開後すぐに買い戻します` : ''}）` : ''}`, 'warn');
+  else if (!p.sgap.held) news(`【強制買い戻し待ち】担保不足が残っていますが、空売り中の${held}銘柄が取引停止中のため買い戻せません。取引再開後すぐに強制的に買い戻します`, 'warn');
+  p.sgap = left ? {w: p.sgap.w, due: p.sgap.due, held: held > 0 ? 1 : 0} : null; }
 function playerWeekly(){
   const p = S.player, e = S.econ; offsetLoan();
   if (p.loan > 0) {
