@@ -101,7 +101,7 @@
     /* triangle budget over what is on screen: demote the farthest from the centre (landmarks last) */
     let demoted = 0;
     if (LODMODE === 'chunk' && st.forceLod == null) {
-      LM.budget = Math.max(150000, LM.target - LM.other); /* what is left after ground, roads, trees, cars (measured last frame) */
+      LM.budget = Math.max(70000, LM.target - LM.other); /* what is left after ground, roads, trees, cars (measured last frame) */
       const triOf = () => vis.reduce((s2, v) => s2 + v.gr.tris[want.get(v.gr.key)], 0); let tot = triOf();
       const order = vis.slice().sort((a, b) => (b.d + (b.gr.kind === 'landmark' ? -1 : 0)) - (a.d + (a.gr.kind === 'landmark' ? -1 : 0)));
       for (let pass = 0; pass < 2 && tot > LM.budget; pass++) for (const v of order) { const w = want.get(v.gr.key); if (w < 2 && w === pass) { want.set(v.gr.key, w + 1); tot += v.gr.tris[w + 1] - v.gr.tris[w]; demoted++; if (tot <= LM.budget) break; } }
@@ -401,7 +401,7 @@
     if (window.__city.onFrame) window.__city.onFrame(now);
     if (rt && (st.anim || CE.night.value > 0)) { rt.update(dt, camS.span > 0 ? 620 / camS.span : 1); rt.setNight(CE.night.value, 620 / camS.span); dirty = true; }
     if (!dirty) return;
-    renderer.render(scene, cam); dirty = false; placeMarkers(); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE === 'chunk' && LM.stats.tris + LM.other > LM.target + 8000 && LM.stats.tris > 150000) LM.pending = true;
+    renderer.render(scene, cam); dirty = false; placeMarkers(); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE === 'chunk' && LM.stats.tris + LM.other > LM.target + 8000 && LM.stats.tris > 70000) LM.pending = true;
     acc += dt; frames++;
     if (acc > 1) { perf.fps = Math.round(frames / acc); perf.ms = Math.round(acc / frames * 1000); perf.calls = renderer.info.render.calls; perf.tris = renderer.info.render.triangles; perf.dpr = dpr; acc = 0; frames = 0;
       if (quality === 'auto' && st.anim && !st.benchLock) { if (perf.fps < 28) slow++; else slow = 0; if (perf.fps > 55) fast++; else fast = 0; if (slow >= 2 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); resize(); slow = 0; } if (fast >= 4 && dpr < Math.min(DPR_MAX, mobile ? 1.6 : 2)) { dpr = Math.min(DPR_MAX, dpr + 0.25); renderer.setPixelRatio(dpr); resize(); fast = 0; } }
@@ -467,7 +467,7 @@
     set(o) { Object.assign(camS, o); applyCam(); }, style: s => { st.style = s; syncSettings(); return build(s); }, time: t => { st.time = t; syncSettings(); applyLight(); },
     select(id) { return CityMap.focus(id); }, close: closePanel, pickAt: (x, y) => { const r = pick(x, y); return r && (r.fac ? r.fac.id : r.id); },
     lod(n) { st.forceLod = n; LOD = -1; LM.cur.clear(); updateLOD(); dirty = true; }, get LOD() { return LOD; }, get LM() { return LM; }, get state() { return CS; }, LODMODE, applyCam, get tw() { return tw; }, get sel() { return sel.rec; }, pick: (x, y) => pick(x, y), get dpr() { return dpr; }, setDpr(v) { dpr = v; renderer.setPixelRatio(dpr); resize(); }, rebuild: () => build(st.style), forceDirty: false, onFrame: null,
-    render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } for (let k = 0; k < 3; k++) { while (LM.pending) updateLOD(); renderer.render(scene, cam); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE !== 'chunk' || st.forceLod != null || LM.stats.tris + LM.other <= LM.target + 8000 || LM.stats.tris <= 150000) break; updateLOD(); } placeMarkers(); }, ready: false,
+    render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } for (let k = 0; k < 3; k++) { while (LM.pending) updateLOD(); renderer.render(scene, cam); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE !== 'chunk' || st.forceLod != null || LM.stats.tris + LM.other <= LM.target + 8000 || LM.stats.tris <= 70000) break; updateLOD(); } placeMarkers(); }, ready: false,
   };
   /* boot */
   $('#date').textContent = dateTxt(); syncSettings();

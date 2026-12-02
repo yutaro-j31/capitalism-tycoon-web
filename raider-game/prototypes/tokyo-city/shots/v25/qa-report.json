@@ -1,0 +1,911 @@
+{
+ "api-7-core-districts": {
+  "pass": true,
+  "detail": [
+   "tokyo:marunouchi",
+   "tokyo:nihonbashi",
+   "tokyo:ginza",
+   "tokyo:shibuya",
+   "tokyo:shinjuku",
+   "tokyo:bay",
+   "tokyo:tama"
+  ]
+ },
+ "api-store-open": {
+  "pass": true,
+  "detail": {
+   "brand": "テスト珈琲",
+   "color": "#1f7a5a",
+   "open": true,
+   "facilityId": "store:0001"
+  }
+ },
+ "api-hq-moved": {
+  "pass": true,
+  "detail": {
+   "facilityId": "hq",
+   "name": "自社本社",
+   "sub": "キャピタリア・ホールディングス",
+   "cat": "own",
+   "entityId": "ent.player",
+   "parcelId": "tokyo.shinjuku.p0026",
+   "buildingId": "B:tokyo.shinjuku.p0026:1",
+   "districtId": "tokyo:shinjuku"
+  }
+ },
+ "api-transfer-owner": {
+  "pass": true,
+  "detail": "ent.player"
+ },
+ "api-construction-then-complete": {
+  "pass": true,
+  "detail": [
+   "B:tokyo.marunouchi.p0018:1",
+   "B:tokyo.marunouchi.p0018:2",
+   "B:tokyo.marunouchi.p0018:2",
+   "tower"
+  ]
+ },
+ "api-vacancy": {
+  "pass": true,
+  "detail": {
+   "v": 0.4,
+   "rebuildMs": 32
+  }
+ },
+ "api-store-close": {
+  "pass": true,
+  "detail": {
+   "brand": "テスト珈琲",
+   "color": "#1f7a5a",
+   "open": false,
+   "facilityId": "store:0001"
+  }
+ },
+ "api-rival": {
+  "pass": true
+ },
+ "api-search-district": {
+  "pass": true,
+  "detail": [
+   "bank",
+   "ib",
+   "rival2",
+   "station",
+   "news"
+  ]
+ },
+ "api-focus": {
+  "pass": true
+ },
+ "api-markers-badges": {
+  "pass": true,
+  "detail": [
+   "閉店",
+   "空室40%"
+  ]
+ },
+ "state-survives-style-switch": {
+  "pass": true
+ },
+ "state-survives-context-loss": {
+  "pass": true
+ },
+ "state-survives-reload": {
+  "pass": true
+ },
+ "state-migration-by-anchor": {
+  "pass": true,
+  "detail": {
+   "r": {
+    "moved": 4,
+    "unplaced": []
+   },
+   "owners": 3,
+   "lv": "tokyo-L2.5.1"
+  }
+ },
+ "api-no-errors": {
+  "pass": true,
+  "detail": []
+ },
+ "no-network": {
+  "pass": true,
+  "detail": []
+ },
+ "bench-runs-8-tests": {
+  "pass": true,
+  "detail": [
+   "全景表示:1.6",
+   "中距離表示:0.8",
+   "最大ズーム:1.6",
+   "都市内の連続移動:0.8",
+   "カメラの連続回転:0.8",
+   "ランドマークへのフォーカス:1.4",
+   "建物の選択と解除:1.4",
+   "昼夜の切り替え:1.4"
+  ]
+ },
+ "bench-no-estimates": {
+  "pass": true
+ },
+ "bench-ui-copy": {
+  "pass": true,
+  "detail": "JSONをコピーしました"
+ },
+ "bench-no-errors": {
+  "pass": true,
+  "detail": []
+ },
+ "gen-A-no-interference": {
+  "pass": true,
+  "detail": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 0
+  }
+ },
+ "gen-A-no-errors": {
+  "pass": true,
+  "detail": []
+ },
+ "gen-B-no-interference": {
+  "pass": true,
+  "detail": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 0
+  }
+ },
+ "gen-B-no-errors": {
+  "pass": true,
+  "detail": []
+ },
+ "stats": {
+  "lots": 1259,
+  "buildings": 1038,
+  "blocks": 165,
+  "roads": 148,
+  "procRoads": 121,
+  "alleys": 73,
+  "rotatedLots": 67,
+  "lShaped": 215,
+  "chunks": 34,
+  "supers": 8,
+  "trees": 3987,
+  "baseTris": 153281,
+  "lodTris": [
+   692937,
+   69281,
+   36851
+  ],
+  "ms": 1423
+ },
+ "districts": [
+  {
+   "id": "nihonbashi",
+   "name": "日本橋・兜町",
+   "lots": 35,
+   "buildings": 31,
+   "coverage": 0.84,
+   "h50": 34,
+   "h90": 49,
+   "hmax": 53,
+   "types": {
+    "office": 16,
+    "historic": 3,
+    "commercial": 6,
+    "exchange": 1,
+    "restaurant": 4,
+    "parking": 1
+   }
+  },
+  {
+   "id": "shibuya",
+   "name": "渋谷",
+   "lots": 77,
+   "buildings": 58,
+   "coverage": 0.8,
+   "h50": 33,
+   "h90": 53,
+   "hmax": 69,
+   "types": {
+    "commercial": 22,
+    "restaurant": 7,
+    "office": 22,
+    "apartment": 4,
+    "zakkyo": 1,
+    "parking": 2
+   }
+  },
+  {
+   "id": "shitamachi",
+   "name": "神田・下町",
+   "lots": 345,
+   "buildings": 249,
+   "coverage": 0.61,
+   "h50": 8,
+   "h90": 8,
+   "hmax": 32,
+   "types": {
+    "house": 143,
+    "apartment": 1,
+    "office": 3,
+    "restaurant": 86,
+    "parking": 12,
+    "zakkyo": 2,
+    "commercial": 2
+   }
+  },
+  {
+   "id": "minato",
+   "name": "芝・港区",
+   "lots": 54,
+   "buildings": 52,
+   "coverage": 0.81,
+   "h50": 33,
+   "h90": 53,
+   "hmax": 129,
+   "types": {
+    "apartment": 17,
+    "office": 26,
+    "court": 1,
+    "house": 4,
+    "restaurant": 1,
+    "commercial": 1,
+    "condo": 1,
+    "embassy": 1
+   }
+  },
+  {
+   "id": "tama",
+   "name": "多摩",
+   "lots": 530,
+   "buildings": 456,
+   "coverage": 0.6,
+   "h50": 8,
+   "h90": 13,
+   "hmax": 50,
+   "types": {
+    "house": 351,
+    "restaurant": 16,
+    "apartment": 41,
+    "parking": 36,
+    "commercial": 6,
+    "office": 2,
+    "condo": 2,
+    "public": 1,
+    "court": 1
+   }
+  },
+  {
+   "id": "oshiage",
+   "name": "押上",
+   "lots": 12,
+   "buildings": 10,
+   "coverage": 0.81,
+   "h50": 16,
+   "h90": 41,
+   "hmax": 41,
+   "types": {
+    "parking": 3,
+    "apartment": 1,
+    "house": 2,
+    "office": 4
+   }
+  },
+  {
+   "id": "bay",
+   "name": "湾岸",
+   "lots": 71,
+   "buildings": 67,
+   "coverage": 0.7,
+   "h50": 40,
+   "h90": 119,
+   "hmax": 141,
+   "types": {
+    "warehouse": 7,
+    "parking": 11,
+    "office": 19,
+    "condo": 11,
+    "factory": 1,
+    "yard": 2,
+    "construction": 2,
+    "commercial": 10,
+    "hotel": 4
+   }
+  },
+  {
+   "id": "marunouchi",
+   "name": "丸の内・大手町",
+   "lots": 19,
+   "buildings": 18,
+   "coverage": 0.77,
+   "h50": 147,
+   "h90": 192,
+   "hmax": 192,
+   "types": {
+    "commercial": 2,
+    "public": 1,
+    "tower": 4,
+    "historic": 1,
+    "curved": 2,
+    "bank": 2,
+    "parking": 1,
+    "office": 1,
+    "hq": 3,
+    "construction": 1
+   }
+  },
+  {
+   "id": "shinjuku",
+   "name": "新宿",
+   "lots": 35,
+   "buildings": 28,
+   "coverage": 0.71,
+   "h50": 163,
+   "h90": 229,
+   "hmax": 230,
+   "types": {
+    "tower": 10,
+    "twin": 1,
+    "office": 3,
+    "commercial": 7,
+    "hotel": 1,
+    "restaurant": 2,
+    "curved": 2,
+    "apartment": 1,
+    "zakkyo": 1
+   }
+  },
+  {
+   "id": "ginza",
+   "name": "銀座",
+   "lots": 81,
+   "buildings": 69,
+   "coverage": 0.83,
+   "h50": 28,
+   "h90": 41,
+   "hmax": 45,
+   "types": {
+    "restaurant": 23,
+    "zakkyo": 11,
+    "commercial": 22,
+    "office": 5,
+    "parking": 6,
+    "historic": 1,
+    "apartment": 1
+   }
+  }
+ ],
+ "facilities-all-placed": {
+  "pass": true,
+  "detail": [
+   "hq@tokyo.marunouchi.p0006",
+   "bank@tokyo.marunouchi.p0008",
+   "exchange@tokyo.nihonbashi.p0009",
+   "ib@tokyo.marunouchi.p0011",
+   "pe@tokyo.minato.p0005",
+   "vc@tokyo.shibuya.p0018",
+   "re@tokyo.ginza.p0004",
+   "rival1@tokyo.shinjuku.p0032",
+   "rival2@tokyo.marunouchi.p0017",
+   "factory@tokyo.bay.p0016",
+   "home@tokyo.tama.p0447",
+   "station@lm:tokyoStation",
+   "news@tokyo.marunouchi.p0004"
+  ]
+ },
+ "gen-C-no-interference": {
+  "pass": true,
+  "detail": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 0
+  }
+ },
+ "gen-C-no-errors": {
+  "pass": true,
+  "detail": []
+ },
+ "determinism-layout-identical-ABC": {
+  "pass": true
+ },
+ "determinism-reload": {
+  "pass": true
+ },
+ "perf": {
+  "A": {
+   "overview": {
+    "calls": 92,
+    "tris": 201621,
+    "groups": 36851,
+    "L": "0/0/39",
+    "sup": 8
+   },
+   "mid": {
+    "calls": 100,
+    "tris": 278370,
+    "groups": 35168,
+    "L": "0/18/0",
+    "sup": 0
+   },
+   "near": {
+    "calls": 83,
+    "tris": 461872,
+    "groups": 190362,
+    "L": "6/4/0",
+    "sup": 0
+   },
+   "max": {
+    "calls": 56,
+    "tris": 285622,
+    "groups": 141452,
+    "L": "5/0/0",
+    "sup": 0
+   },
+   "lm-tokyoTower": {
+    "calls": 121,
+    "tris": 184358
+   },
+   "lm-skytree": {
+    "calls": 97,
+    "tris": 142527
+   },
+   "lm-tocho": {
+    "calls": 111,
+    "tris": 189280
+   },
+   "lm-tokyoStation": {
+    "calls": 80,
+    "tris": 411766
+   },
+   "lm-rainbow": {
+    "calls": 103,
+    "tris": 287225
+   }
+  },
+  "B": {
+   "overview": {
+    "calls": 92,
+    "tris": 208551,
+    "groups": 36851,
+    "L": "0/0/39",
+    "sup": 8
+   },
+   "mid": {
+    "calls": 100,
+    "tris": 266240,
+    "groups": 36938,
+    "L": "0/18/0",
+    "sup": 0
+   },
+   "near": {
+    "calls": 83,
+    "tris": 458052,
+    "groups": 194562,
+    "L": "6/4/0",
+    "sup": 0
+   },
+   "max": {
+    "calls": 56,
+    "tris": 288862,
+    "groups": 146022,
+    "L": "5/0/0",
+    "sup": 0
+   },
+   "lm-tokyoTower": {
+    "calls": 121,
+    "tris": 189478
+   },
+   "lm-skytree": {
+    "calls": 97,
+    "tris": 146157
+   },
+   "lm-tocho": {
+    "calls": 111,
+    "tris": 193850
+   },
+   "lm-tokyoStation": {
+    "calls": 80,
+    "tris": 408946
+   },
+   "lm-rainbow": {
+    "calls": 103,
+    "tris": 283995
+   }
+  },
+  "C": {
+   "overview": {
+    "calls": 92,
+    "tris": 210963,
+    "groups": 36851,
+    "L": "0/0/39",
+    "sup": 8
+   },
+   "mid": {
+    "calls": 100,
+    "tris": 237496,
+    "groups": 36938,
+    "L": "0/18/0",
+    "sup": 0
+   },
+   "near": {
+    "calls": 80,
+    "tris": 300092,
+    "groups": 113326,
+    "L": "6/4/0",
+    "sup": 0
+   },
+   "max": {
+    "calls": 56,
+    "tris": 213438,
+    "groups": 80882,
+    "L": "5/0/0",
+    "sup": 0
+   },
+   "lm-tokyoTower": {
+    "calls": 121,
+    "tris": 190904
+   },
+   "lm-skytree": {
+    "calls": 97,
+    "tris": 147213
+   },
+   "lm-tocho": {
+    "calls": 111,
+    "tris": 196298
+   },
+   "lm-tokyoStation": {
+    "calls": 79,
+    "tris": 292968
+   },
+   "lm-rainbow": {
+    "calls": 103,
+    "tris": 250869
+   }
+  }
+ },
+ "budget-overview<=300k": {
+  "pass": true,
+  "detail": {
+   "calls": 92,
+   "tris": 208551,
+   "groups": 36851,
+   "L": "0/0/39",
+   "sup": 8
+  }
+ },
+ "budget-mid<=300k": {
+  "pass": true,
+  "detail": {
+   "calls": 100,
+   "tris": 266240,
+   "groups": 36938,
+   "L": "0/18/0",
+   "sup": 0
+  }
+ },
+ "budget-max<=500k": {
+  "pass": true,
+  "detail": {
+   "calls": 56,
+   "tris": 288862,
+   "groups": 146022,
+   "L": "5/0/0",
+   "sup": 0
+  }
+ },
+ "budget-near<=500k": {
+  "pass": true,
+  "detail": {
+   "calls": 83,
+   "tris": 458052,
+   "groups": 194562,
+   "L": "6/4/0",
+   "sup": 0
+  }
+ },
+ "drawcalls<=150 (B, all views incl. landmarks)": {
+  "pass": true,
+  "detail": [
+   [
+    "overview",
+    92
+   ],
+   [
+    "mid",
+    100
+   ],
+   [
+    "near",
+    83
+   ],
+   [
+    "max",
+    56
+   ],
+   [
+    "lm-tokyoTower",
+    121
+   ],
+   [
+    "lm-skytree",
+    97
+   ],
+   [
+    "lm-tocho",
+    111
+   ],
+   [
+    "lm-tokyoStation",
+    80
+   ],
+   [
+    "lm-rainbow",
+    103
+   ]
+  ]
+ },
+ "lodSweep_global": {
+  "tris": 663541,
+  "calls": 179,
+  "span": 656,
+  "tx": -330,
+  "tz": -40,
+  "frame": 0
+ },
+ "resources": {
+  "start": {
+   "geo": 343,
+   "tex": 3,
+   "prog": 12,
+   "heapMB": 159,
+   "sceneObjs": 457
+  },
+  "afterSelect100": {
+   "geo": 343,
+   "tex": 3,
+   "prog": 12,
+   "heapMB": 159,
+   "sceneObjs": 457
+  },
+  "afterCamera60": {
+   "geo": 343,
+   "tex": 3,
+   "prog": 12,
+   "heapMB": 159,
+   "sceneObjs": 457
+  },
+  "afterTime": {
+   "geo": 343,
+   "tex": 3,
+   "prog": 12,
+   "heapMB": 159,
+   "sceneObjs": 457
+  },
+  "afterStyle20": {
+   "geo": 108,
+   "tex": 4,
+   "prog": 12,
+   "heapMB": 266,
+   "sceneObjs": 457
+  },
+  "afterRegen2": {
+   "geo": 108,
+   "tex": 4,
+   "prog": 12,
+   "heapMB": 302,
+   "sceneObjs": 457
+  },
+  "afterContextLoss3": {
+   "geo": 108,
+   "tex": 4,
+   "prog": 11,
+   "heapMB": 160,
+   "sceneObjs": 457
+  },
+  "afterRebuild10": {
+   "geo": 108,
+   "tex": 4,
+   "prog": 13,
+   "heapMB": 195,
+   "sceneObjs": 457
+  }
+ },
+ "resources-stable (no growth; B holds one extra PMREM texture after its first rebuild; same view: geometries/textures/programs after 100 selections, camera loops, 20 style switches, 2 regenerations, 3 context losses, 10 rebuilds)": {
+  "pass": true,
+  "detail": {
+   "start": {
+    "geo": 343,
+    "tex": 3,
+    "prog": 12,
+    "heapMB": 159,
+    "sceneObjs": 457
+   },
+   "afterSelect100": {
+    "geo": 343,
+    "tex": 3,
+    "prog": 12,
+    "heapMB": 159,
+    "sceneObjs": 457
+   },
+   "afterCamera60": {
+    "geo": 343,
+    "tex": 3,
+    "prog": 12,
+    "heapMB": 159,
+    "sceneObjs": 457
+   },
+   "afterTime": {
+    "geo": 343,
+    "tex": 3,
+    "prog": 12,
+    "heapMB": 159,
+    "sceneObjs": 457
+   },
+   "afterStyle20": {
+    "geo": 108,
+    "tex": 4,
+    "prog": 12,
+    "heapMB": 266,
+    "sceneObjs": 457
+   },
+   "afterRegen2": {
+    "geo": 108,
+    "tex": 4,
+    "prog": 12,
+    "heapMB": 302,
+    "sceneObjs": 457
+   },
+   "afterContextLoss3": {
+    "geo": 108,
+    "tex": 4,
+    "prog": 11,
+    "heapMB": 160,
+    "sceneObjs": 457
+   },
+   "afterRebuild10": {
+    "geo": 108,
+    "tex": 4,
+    "prog": 13,
+    "heapMB": 195,
+    "sceneObjs": 457
+   }
+  }
+ },
+ "heap-returns (JS heap after all loops within 25% of start)": {
+  "pass": true,
+  "detail": {
+   "a": 159,
+   "b": 195
+  }
+ },
+ "resources-no-errors": {
+  "pass": true,
+  "detail": []
+ },
+ "drag-does-not-open-panel": {
+  "pass": true
+ },
+ "tap-opens-panel": {
+  "pass": true,
+  "detail": {
+   "open": true,
+   "sel": "tokyo.ginza.p0015",
+   "occ": 3
+  }
+ },
+ "occlusion-refreshes-after-camera-move": {
+  "pass": true,
+  "detail": {
+   "before": 3,
+   "after": 1,
+   "a": [
+    34.4,
+    -0.5,
+    35.4
+   ]
+  }
+ },
+ "pointercancel-does-not-select": {
+  "pass": true
+ },
+ "pinch-zoom-and-twist-rotate": {
+  "pass": true,
+  "detail": {
+   "span": [
+    300,
+    166.66666666666666
+   ],
+   "yaw": [
+    0.7853981633974483,
+    0.4853981633974483
+   ],
+   "panel": true
+  }
+ },
+ "low-rise-pick (house centre picks that house unless a building stands in front)": {
+  "pass": true,
+  "detail": {
+   "n": 40,
+   "hit": 28,
+   "occl": 12,
+   "wrong": []
+  }
+ },
+ "markers-do-not-overlap": {
+  "pass": true,
+  "detail": {
+   "n": 11,
+   "overlaps": 0
+  }
+ },
+ "background-and-return": {
+  "pass": true,
+  "detail": {
+   "bg": {
+    "ctxLost": false
+   },
+   "errs": []
+  }
+ },
+ "no-hscroll-iphone-portrait": {
+  "pass": true,
+  "detail": {
+   "sw": 390,
+   "cw": 390
+  }
+ },
+ "no-hscroll-iphone-landscape": {
+  "pass": true,
+  "detail": {
+   "sw": 844,
+   "cw": 844
+  }
+ },
+ "no-hscroll-ipad": {
+  "pass": true,
+  "detail": {
+   "sw": 820,
+   "cw": 820
+  }
+ },
+ "lodSweep_chunk": {
+  "tris": 477034,
+  "calls": 124,
+  "span": 430,
+  "tx": -330,
+  "tz": -40,
+  "frame": 0,
+  "note": "re-run after the budget change"
+ },
+ "lod-switch-worst<=500k (chunk)": {
+  "pass": true,
+  "detail": {
+   "tris": 477034,
+   "calls": 124,
+   "span": 430,
+   "tx": -330,
+   "tz": -40,
+   "frame": 0
+  }
+ },
+ "triangles<=500k (B, all views incl. landmark near views)": {
+  "pass": true,
+  "detail": {
+   "overview": 208551,
+   "mid": 266240,
+   "near": 458052,
+   "max": 288862,
+   "lm-tokyoTower": 189478,
+   "lm-skytree": 146157,
+   "lm-tocho": 193850,
+   "lm-tokyoStation": 408946,
+   "lm-rainbow": 283995
+  }
+ }
+}
