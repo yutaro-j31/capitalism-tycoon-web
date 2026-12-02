@@ -22,7 +22,10 @@
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; /* static city: redraw shadows only when the view or the light changes */
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fatal('描画が中断されました（GPU のメモリ不足など）', '画面を再読み込みしてください。描画品質を「低」にすると起きにくくなります。'); $('#fatal-retry').hidden = false; });
+  /* context loss: keep the page, rebuild every GPU resource when the browser gives the context back */
+  let lostAt = 0;
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lostAt = performance.now(); $('#loading').hidden = false; $('#loading-msg').textContent = '描画を復旧しています（GPU のメモリが不足しました）'; setTimeout(() => { if (lostAt) { fatal('描画を復旧できませんでした', '画面を再読み込みしてください。描画品質を「低」にすると起きにくくなります。'); $('#fatal-retry').hidden = false; } }, 8000); });
+  canvas.addEventListener('webglcontextrestored', () => { lostAt = 0; build(st.style).catch(err => fatal('都市を再生成できませんでした', String(err))); });
   $('#fatal-retry').addEventListener('click', () => location.reload());
 
   const scene = new THREE.Scene();
@@ -57,7 +60,16 @@
     /* shadows follow the view: a tighter frustum when zoomed in keeps them sharp */
     const sd = CE.clamp(camS.span * 0.9, 160, 1100), L = LIGHT;
     if (L) { sun.position.set(camS.tx + L.sunDir[0] * 900, L.sunDir[1] * 900, camS.tz + L.sunDir[2] * 900); sun.target.position.set(camS.tx, 0, camS.tz); const sc = sun.shadow.camera; sc.left = -sd; sc.right = sd; sc.top = sd; sc.bottom = -sd; sc.near = 50; sc.far = 2400; sc.updateProjectionMatrix(); }
-    renderer.shadowMap.needsUpdate = true; dirty = true;
+    renderer.shadowMap.needsUpdate = true; dirty = true; updateLOD();
+  }
+  /* LOD by on-screen size: with an orthographic camera every building has the same scale, so the
+     visible span (metres per screen height) decides. Hysteresis keeps it from flickering at a threshold. */
+  let LOD = -1; const pvM = new THREE.Matrix4();
+  const lodFor = span => { if (st.forceLod != null) return st.forceLod; const L = LOD < 0 ? 1 : LOD; if (L === 0) return span > 200 ? (span > 700 ? 2 : 1) : 0; if (L === 1) return span < 170 ? 0 : span > 700 ? 2 : 1; return span < 620 ? (span < 170 ? 0 : 1) : 2; };
+  function updateLOD() {
+    if (!city) return; const L = lodFor(camS.span), changed = L !== LOD; LOD = L;
+    if (changed) { city.lodMeshes.forEach((ms, i) => ms.forEach(m => { m.visible = i === L; })); city.baseMeshes.forEach(m => { if (m.userData.slot === 'mark' || m.userData.slot === 'furn') m.visible = L < 2; }); renderer.shadowMap.needsUpdate = true; }
+    cam.updateMatrixWorld(); pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); if (rt) rt.setView(L, pvM.elements);
   }
   const ndc = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
   const groundAt = (px, py) => { const r = canvas.getBoundingClientRect(); ndc.set((px - r.left) / r.width * 2 - 1, -(py - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam); return ray.ray.intersectPlane(plane, hit) ? hit.clone() : null; };
@@ -103,9 +115,9 @@
     if (env) { env.dispose(); env = null; }
     if (styleId === 'B') env = CE.makeEnv(renderer, '#9fb8cf', '#dfe7ec', '#6f6a62');
     const t0 = performance.now();
-    city = CE.generate(PROFILE, styleId, { envMap: env });
+    city = CE.generate(PROFILE, styleId, { envMap: env, renderer }); LOD = -1;
     scene.add(city.root);
-    rt = CE.Runtime(scene, city, { envMap: env }); rt.animate = st.anim;
+    rt = CE.Runtime(scene, city, { envMap: env }); rt.animate = st.anim; updateLOD();
     perf.gen = Math.round(performance.now() - t0);
     buildMarkers(); applyLight(); ld.hidden = true; dirty = true;
     window.__city.ready = true;
@@ -152,7 +164,8 @@
   }
 
   /* ---------- selection & panels ---------- */
-  function clearSelection() { if (sel.box) { scene.remove(sel.box); sel.box.geometry.dispose(); sel.box = null; } if (sel.ring) { scene.remove(sel.ring); sel.ring.geometry.dispose(); sel.ring = null; } sel.rec = null; }
+  function clearOcc() { CE.occ.n.value = 0; }
+  function clearSelection() { clearOcc(); if (sel.box) { scene.remove(sel.box); sel.box.geometry.dispose(); sel.box = null; } if (sel.ring) { scene.remove(sel.ring); sel.ring.geometry.dispose(); sel.ring = null; } sel.rec = null; }
   function highlight(rec) {
     clearSelection(); sel.rec = rec; const [x0, y0, z0, x1, y1, z1] = rec.aabb;
     const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1));
@@ -160,6 +173,19 @@
     sel.box.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); sel.box.renderOrder = 10; scene.add(sel.box);
     const r = Math.max(x1 - x0, z1 - z0) * 0.72; sel.ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 1.6, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: rec.fac && rec.fac.owned ? 0xe2b341 : 0x3fd0ff, transparent: true, opacity: 0.85, depthWrite: false }));
     sel.ring.position.set((x0 + x1) / 2, 0.3, (z0 + z1) / 2); scene.add(sel.ring); dirty = true;
+    setOcc(rec);
+  }
+  /* buildings standing between the camera and the selection are drawn see-through (screen-door), max 8 */
+  function setOcc(rec) {
+    const [x0, y0, z0, x1, y1, z1] = rec.aabb, d = new THREE.Vector3(Math.sin(camS.yaw) * Math.cos(camS.pitch), Math.sin(camS.pitch), Math.cos(camS.yaw) * Math.cos(camS.pitch)), r = new THREE.Ray(), bb = new THREE.Box3(), hitP = new THREE.Vector3();
+    const pts = [[(x0 + x1) / 2, y1 * 0.25, (z0 + z1) / 2], [(x0 + x1) / 2, y1 * 0.6, (z0 + z1) / 2], [(x0 + x1) / 2, y1, (z0 + z1) / 2], [x0, y1 * 0.5, z1], [x1, y1 * 0.5, z0], [x1, y1 * 0.5, z1]];
+    const hits = [];
+    for (const o of city.buildings.concat(city.landmarks)) { if (o === rec) continue; const a = o.aabb; bb.min.set(a[0], a[1], a[2]); bb.max.set(a[3], a[4], a[5]); let best = 1e9;
+      for (const p of pts) { r.origin.set(p[0], p[1], p[2]); r.direction.copy(d); if (r.intersectBox(bb, hitP)) best = Math.min(best, hitP.distanceTo(r.origin)); }
+      if (best < 1e9 && a[4] > 6) hits.push([best, a]); }
+    hits.sort((p, q) => p[0] - q[0]); const n = Math.min(8, hits.length);
+    for (let i = 0; i < n; i++) { const a = hits[i][1]; CE.occ.a.value[i].set(a[0] - 0.6, a[1] - 0.5, a[2] - 0.6); CE.occ.b.value[i].set(a[3] + 0.6, a[4] + 12, a[5] + 0.6); }
+    CE.occ.n.value = n; sel.occ = n; dirty = true;
   }
   function select(rec, focus) {
     if (!sel.prev) sel.prev = Object.assign({}, camS);
@@ -174,7 +200,7 @@
     if (rec.floors && rec.kind !== 'house') rows.push(['階数', rec.floors + '階']);
     if (rec.h) rows.push(['高さ', Math.round(rec.h) + ' m']);
     if (rec.district) rows.push(['地区', rec.district]);
-    rows.push(['所有', f && f.owned ? 'あなたの会社' : f && f.cat === 'rival' ? 'ライバル企業' : f ? '取引先' : rec.kind === 'landmark' ? '—' : '他社']);
+    rows.push(['所有', rec.owner === 'player' || (f && f.owned) ? 'あなたの会社' : rec.owner ? rec.owner : f && f.cat === 'rival' ? 'ライバル企業' : f ? '取引先' : rec.kind === 'landmark' ? '—' : '他社']);
     p.querySelector('.p-cat').textContent = f ? ({ own: '自社', bank: '銀行', exchange: '証券取引所', ib: '投資銀行', pe: 'PEファンド', vc: 'VCファンド', re: '不動産会社', rival: '他社本社', factory: '工場', home: '自宅', news: '新聞社', station: '空港・駅' })[f.cat] || '' : rec.kind === 'landmark' ? 'ランドマーク' : '建物';
     p.querySelector('.p-title').textContent = f ? (f.sub || f.name) : rec.name;
     p.querySelector('.p-rows').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
@@ -278,7 +304,7 @@
     acc += dt; frames++;
     if (acc > 1) { perf.fps = Math.round(frames / acc); perf.ms = Math.round(acc / frames * 1000); perf.calls = renderer.info.render.calls; perf.tris = renderer.info.render.triangles; perf.dpr = dpr; acc = 0; frames = 0;
       if (quality === 'auto' && st.anim) { if (perf.fps < 28) slow++; else slow = 0; if (perf.fps > 55) fast++; else fast = 0; if (slow >= 2 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); resize(); slow = 0; } if (fast >= 4 && dpr < Math.min(DPR_MAX, mobile ? 1.6 : 2)) { dpr = Math.min(DPR_MAX, dpr + 0.25); renderer.setPixelRatio(dpr); resize(); fast = 0; } }
-      if (st.fps) $('#fpsbox').textContent = `${perf.fps} fps · ${perf.ms} ms · DPR ${dpr} · ${perf.calls} draw · ${(perf.tris / 1000).toFixed(0)}k tri`; }
+      if (st.fps) $('#fpsbox').textContent = `${perf.fps} fps · ${perf.ms} ms · DPR ${dpr} · LOD ${LOD} · ${perf.calls} draw · ${(perf.tris / 1000).toFixed(0)}k tri`; }
   }
 
   /* ---------- public API for a game (and for tests) ---------- */
@@ -286,13 +312,18 @@
   window.CityMap = {
     onOpen(fn) { listeners.push(fn); }, _emit(id, fn) { listeners.forEach(f => { try { f(id, fn); } catch (e) { /* listener error */ } }); },
     setHud(o) { if (o.date) $('#date').textContent = o.date; if (o.cash) $('#cash').textContent = o.cash; if (o.nw) $('#nw').textContent = o.nw; },
-    focus(id) { const r = city && city.facilities.find(f => f.fac && f.fac.id === id); if (r) select(r, true); },
+    focus(id) { const r = city && (city.facilities.find(f => f.fac && f.fac.id === id) || city.buildings.find(b => b.id === id)); if (r) select(r, true); },
+    cityId: () => PROFILE.id,
+    /* stable ids: '<city>:<type>:<x>:<z>' — the same seed always gives the same ids */
+    getBuildings() { return city ? city.buildings.map(b => ({ id: b.id, kind: b.kind, name: b.name, district: b.district, floors: b.floors, height: Math.round(b.h), owner: b.owner || null, facility: b.fac ? b.fac.id : null })) : []; },
+    setOwner(id, owner) { const b = city && city.buildings.find(x => x.id === id); if (!b) return false; b.owner = owner || null; if (sel.rec === b) openPanel(b); return true; },
   };
   window.__city = {
     get gen() { return city; }, get rt() { return rt; }, perf, st, camS, renderer,
     view(name) { tw = null; const v = { overview: () => { fitAll(); tw && (Object.assign(camS, tw.to), tw = null, applyCam()); }, mid: () => { Object.assign(camS, { tx: -60, tz: -40, span: 260 }); applyCam(); }, max: () => { Object.assign(camS, { tx: -50, tz: -10, span: 60 }); applyCam(); } }; (v[name] || (() => { }))(); dirty = true; },
     set(o) { Object.assign(camS, o); applyCam(); }, style: s => { st.style = s; syncSettings(); return build(s); }, time: t => { st.time = t; syncSettings(); applyLight(); },
     select(id) { const r = city.facilities.find(f => (f.fac && f.fac.id === id) || f.id === id) || city.landmarks.find(l => l.id === id); if (r) select(r, true); return !!r; }, close: closePanel, pickAt: (x, y) => { const r = pick(x, y); return r && (r.fac ? r.fac.id : r.id); },
+    lod(n) { st.forceLod = n; LOD = -1; updateLOD(); dirty = true; }, get LOD() { return LOD; },
     render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } renderer.render(scene, cam); placeMarkers(); }, ready: false,
   };
   /* boot */

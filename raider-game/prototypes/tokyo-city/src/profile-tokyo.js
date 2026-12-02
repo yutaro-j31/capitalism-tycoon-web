@@ -23,7 +23,7 @@ CE.PROFILES.tokyo = {
     { v: -300, a: -100, b: 2000, cls: 'local' },
     { v: -240, a: -2000, b: 2000, cls: 'arterial', name: '明治通り' },
     { v: -110, a: -2000, b: 2000, cls: 'arterial', name: '日比谷通り' },
-    { v: -45, a: -140, b: 160, cls: 'local', name: '丸の内仲通り', boulevard: true },
+    { v: -45, a: -140, b: 160, cls: 'local', name: '丸の内仲通り', boulevard: true, pedestrian: true },
     { v: 60, a: -2000, b: 2000, cls: 'general', name: '昭和通り' },
     { v: 110, a: -140, b: 130, cls: 'local' },
     { v: 160, a: -2000, b: 2000, cls: 'arterial', name: '中央通り' },
@@ -44,6 +44,19 @@ CE.PROFILES.tokyo = {
     { v: 520, a: 150, b: 318, cls: 'general', name: 'お台場中央' },
     { h: 200, a: 450, b: 620, cls: 'local' },
   ],
+  /* roads that do not follow the grid: diagonals and gentle curves (polylines [x, z]) */
+  curves: [
+    { name: '外堀通り（斜め）', cls: 'general', pts: [[60, -128], [118, -78], [170, -32], [225, 12]] },
+    { name: '道玄坂', cls: 'general', pts: [[-240, 225], [-300, 252], [-370, 290], [-440, 322]] },
+    { name: '下町の曲がり道', cls: 'local', fn: { x0: -440, x1: 160, z: -268, amp: 8, len: 70 } },
+    { name: '芝浦の曲がり道', cls: 'local', pts: [[60, 192], [100, 196], [140, 210], [180, 232], [225, 248]] },
+  ],
+  /* a covered-feel shopping street (商店街): shop-houses, banner lamps, bunting */
+  shotengai: { h: -300, x0: -380, x1: -120, name: '神田商店街' },
+  /* Imperial Palace outer garden: moat, stone wall, black pines */
+  palace: { park: '皇居外苑', moat: 9 },
+  /* port: container cranes on the wharf */
+  port: { z0: -150, z1: -40, n: 3 },
   /* elevated railways (viaducts): x centre, deck height, livery */
   rails: [
     { id: 'A', x: 16, w: 16, deck: 9, band: 'trainBand', stations: [{ name: '東京駅', z0: -64, z1: 36, wide: true }] },
@@ -53,7 +66,7 @@ CE.PROFILES.tokyo = {
   expressway: { y: 12, w: 15, route: [[-2000, 'river'], [246, 'river'], [246, 210], [262, 225]] },
   bridge: { xa: 268, xb: 432, z: 225, deck: 26, t1: 302, t2: 398, H: 92 },
   parks: [
-    { name: '日比谷公園', rect: [-185, -43, -127, 23], pond: [-160, -18, 9], fountain: [-150, 6] },
+    { name: '皇居外苑', rect: [-185, -43, -127, 23], fountain: [-150, 0], pines: true },
     { name: '芝公園', rect: [-93, 177, 8, 345], trees: 1.2 },
     { name: 'お台場海浜公園', rect: [440, 250, 600, 334], beach: true },
     { name: '隅田公園', rect: [238, -292, 300, -248] },
@@ -61,15 +74,15 @@ CE.PROFILES.tokyo = {
   plazas: [{ name: '丸の内駅前広場', rect: [-39, -43, -30, 23] }],
   /* districts: building mix (weights), lot sizes, floors */
   districts: [
-    { id: 'shitamachi', name: '神田・下町', rect: [-2000, -2000, 160, -190], mix: { house: 5, apartment: 3, restaurant: 2.2, konbini: 0.9, office: 1.2, shrine: 0.35, parking: 0.6 }, lot: [9, 17], utility: true },
+    { id: 'shitamachi', name: '神田・下町', rect: [-2000, -2000, 160, -190], mix: { house: 5, apartment: 3, restaurant: 2.2, konbini: 0.9, office: 1.2, zakkyo: 0.5, shrine: 0.35, parking: 0.6, construction: 0.15 }, lot: [9, 17], utility: true },
     { id: 'oshiage', name: '押上', rect: [160, -2000, 2000, -190], mix: { apartment: 3, condo: 0.8, office: 1, house: 2, konbini: 0.8, restaurant: 1, parking: 0.4 }, lot: [12, 24], utility: true },
-    { id: 'shinjuku', name: '西新宿', rect: [-2000, -190, -188, 110], mix: { tower: 4, hotel: 1.6, commercial: 1.4, office: 2, condo: 0.4 }, lot: [30, 62] },
-    { id: 'shibuya', name: '渋谷', rect: [-2000, 110, -188, 2000], mix: { commercial: 4, office: 3, restaurant: 2, tower: 1.1, hotel: 0.5, konbini: 0.6 }, lot: [16, 34] },
-    { id: 'marunouchi', name: '丸の内・大手町', rect: [-188, -190, 8, 160], mix: { tower: 4, hq: 1.2, office: 1.6, bank: 0.7, public: 0.3 }, lot: [30, 62] },
-    { id: 'nihonbashi', name: '日本橋・兜町', rect: [8, -190, 236, 10], mix: { office: 4, bank: 1.6, commercial: 1.4, tower: 1, restaurant: 1, dept: 0.5 }, lot: [16, 40] },
-    { id: 'ginza', name: '銀座', rect: [8, 10, 236, 165], mix: { commercial: 5, dept: 1.4, restaurant: 2, office: 1.4, hotel: 0.6 }, lot: [14, 34] },
-    { id: 'minato', name: '芝・港区', rect: [-188, 160, 236, 2000], mix: { condo: 2, embassy: 1.2, office: 2, apartment: 2, house: 1.4, tower: 0.8, hotel: 0.5 }, lot: [16, 40] },
-    { id: 'bay', name: '湾岸', rect: [236, -190, 432, 2000], mix: { warehouse: 4, condo: 2, factory: 0.8, office: 0.8, parking: 0.4 }, lot: [28, 70] },
+    { id: 'shinjuku', name: '西新宿', rect: [-2000, -190, -188, 110], mix: { tower: 3, twin: 1.1, curved: 1, hotel: 1.4, commercial: 1.2, office: 1.6, complex: 0.7, condo: 0.4, construction: 0.3 }, lot: [30, 62] },
+    { id: 'shibuya', name: '渋谷', rect: [-2000, 110, -188, 2000], mix: { commercial: 3.2, zakkyo: 2.4, office: 2.2, restaurant: 2, tower: 0.8, curved: 0.5, terrace: 0.7, hotel: 0.4, konbini: 0.6 }, lot: [16, 34] },
+    { id: 'marunouchi', name: '丸の内・大手町', rect: [-188, -190, 8, 160], mix: { tower: 3, hq: 1, historic: 1.1, curved: 0.7, court: 0.6, office: 1.2, bank: 0.6, public: 0.3, construction: 0.25 }, lot: [30, 62] },
+    { id: 'nihonbashi', name: '日本橋・兜町', rect: [8, -190, 236, 10], mix: { office: 3, bank: 1.4, historic: 1.2, commercial: 1.2, zakkyo: 1, tower: 0.8, restaurant: 1, dept: 0.4, court: 0.5 }, lot: [16, 40] },
+    { id: 'ginza', name: '銀座', rect: [8, 10, 236, 165], mix: { commercial: 4, dept: 1.4, zakkyo: 1.2, restaurant: 1.6, historic: 0.8, office: 1, hotel: 0.6, curved: 0.3 }, lot: [14, 34] },
+    { id: 'minato', name: '芝・港区', rect: [-188, 160, 236, 2000], mix: { condo: 1.6, embassy: 1, office: 1.6, apartment: 1.6, house: 1.4, court: 1, terrace: 0.8, tower: 0.6, hotel: 0.4, complex: 0.5, construction: 0.4 }, lot: [16, 40] },
+    { id: 'bay', name: '湾岸', rect: [236, -190, 432, 2000], mix: { warehouse: 3, yard: 1.6, condo: 2, factory: 0.7, office: 0.6, parking: 0.3 }, lot: [28, 70] },
     { id: 'odaiba', name: 'お台場', rect: [432, -2000, 2000, 2000], mix: { condo: 2, hotel: 1, commercial: 1, office: 1 }, lot: [30, 60] },
   ],
   /* Tokyo landmarks: built from CE.TOKYO_ASSETS; rect = reserved footprint; front = street side */

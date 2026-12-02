@@ -38,12 +38,12 @@ CE.Z3 = [0, 0, 0];
 class Geo {
   constructor(tileSize) {
     this.slots = new Map(); this.m = new THREE.Matrix4(); this.stack = [];
-    this.tileSize = tileSize || 220; this.tileKey = '0,0'; this.ao = false; this.aoH = 7; this.verts = 0;
+    this.tileSize = tileSize || 220; this.lod = null; this.tileKey = '0,0'; this.ao = false; this.aoH = 7; this.verts = 0;
   }
   setTile(x, z) { this.tileKey = Math.floor(x / this.tileSize) + ',' + Math.floor(z / this.tileSize); }
   buf(slot) {
     const k = slot + '|' + this.tileKey; let b = this.slots.get(k);
-    if (!b) { b = { slot, tile: this.tileKey, p: [], n: [], c: [], e: [] }; this.slots.set(k, b); }
+    if (!b) { b = { slot, tile: this.tileKey, p: [], n: [], c: [], e: [], u: [], gl: [] }; this.slots.set(k, b); }
     return b;
   }
   frame(x, z, rot, y) { this.m.makeRotationY(rot || 0); this.m.setPosition(x, y || 0, z); }
@@ -60,6 +60,14 @@ class Geo {
     let k = 1; if (this.ao && Math.abs(NY) < 0.5) k = 0.64 + 0.36 * Math.min(1, Math.max(0, Y) / this.aoH); /* baked ground occlusion on walls */
     b.p.push(X, Y, Z); b.n.push(NX, NY, NZ); b.c.push(c[0] * k, c[1] * k, c[2] * k); b.e.push(e[0], e[1], e[2]);
     this.verts++;
+  }
+  /* textured quad for LOD facades: uv in (bays, floors), gl = glass colour, e = [seedX, seedY, litShare] */
+  quadT(slot, P4, n, c, U4, gl, e) {
+    const b = this.buf(slot); let [p0, p1, p2, p3] = P4, [u0, u1, u2, u3] = U4;
+    const ax = p1[0] - p0[0], ay = p1[1] - p0[1], az = p1[2] - p0[2], bx = p2[0] - p0[0], by = p2[1] - p0[1], bz = p2[2] - p0[2];
+    if ((ay * bz - az * by) * n[0] + (az * bx - ax * bz) * n[1] + (ax * by - ay * bx) * n[2] < 0) { let t = p1; p1 = p3; p3 = t; t = u1; u1 = u3; u3 = t; }
+    const P = [p0, p1, p2, p0, p2, p3], UV = [u0, u1, u2, u0, u2, u3];
+    for (let i = 0; i < 6; i++) { this._v(b, P[i][0], P[i][1], P[i][2], n[0], n[1], n[2], c, e); b.u.push(UV[i][0], UV[i][1]); b.gl.push(gl[0], gl[1], gl[2]); }
   }
   /* quad p0..p3 (any winding: fixed to face normal n) */
   quad(slot, p0, p1, p2, p3, n, c, e) {
@@ -190,9 +198,10 @@ class Geo {
       g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3));
       g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3));
       g.setAttribute('aEm', new THREE.Float32BufferAttribute(b.e, 3));
+      if (b.u.length) { g.setAttribute('uv', new THREE.Float32BufferAttribute(b.u, 2)); g.setAttribute('aGl', new THREE.Float32BufferAttribute(b.gl, 3)); }
       g.computeBoundingSphere(); g.computeBoundingBox();
       const mat = materials[b.slot]; if (!mat) continue;
-      const mesh = new THREE.Mesh(g, mat); mesh.name = b.slot + '@' + b.tile;
+      const mesh = new THREE.Mesh(g, mat); mesh.name = b.slot + '@' + b.tile; mesh.userData.lod = this.lod; mesh.userData.slot = b.slot;
       const o = (opts && opts[b.slot]) || {};
       mesh.castShadow = !!o.cast; mesh.receiveShadow = o.receive !== false; mesh.matrixAutoUpdate = false; mesh.updateMatrix();
       out.push(mesh);
@@ -254,13 +263,21 @@ CE.Raster = Raster;
 
 /* ---------- materials: one shader family with per-vertex emissive ---------- */
 CE.night = { value: 0 }; /* 0 day .. 1 night: drives every aEm */
-CE.patchEm = function (mat) {
+/* buildings in front of the selected one: up to 8 boxes drawn with a screen-door pattern (no sorting, no extra passes) */
+CE.occ = { n: { value: 0 }, a: { value: Array.from({ length: 8 }, () => new THREE.Vector3()) }, b: { value: Array.from({ length: 8 }, () => new THREE.Vector3()) } };
+CE.patchOcc = function (sh) {
+  sh.uniforms.uOccN = CE.occ.n; sh.uniforms.uOccA = CE.occ.a; sh.uniforms.uOccB = CE.occ.b;
+  sh.vertexShader = 'varying vec3 vWP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWP = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  sh.fragmentShader = 'uniform int uOccN; uniform vec3 uOccA[8]; uniform vec3 uOccB[8]; varying vec3 vWP;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n for (int i = 0; i < 8; i++) { if (i >= uOccN) break; if (all(greaterThan(vWP, uOccA[i])) && all(lessThan(vWP, uOccB[i]))) { float d = mod(floor(gl_FragCoord.x), 3.0) + mod(floor(gl_FragCoord.y), 3.0) * 3.0; if (d < 6.5) discard; } }');
+};
+CE.patchEm = function (mat, occ) {
   mat.onBeforeCompile = sh => {
+    if (occ) CE.patchOcc(sh);
     sh.uniforms.uNight = CE.night;
     sh.vertexShader = 'attribute vec3 aEm;\nvarying vec3 vEm;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vEm = aEm;');
     sh.fragmentShader = 'uniform float uNight;\nvarying vec3 vEm;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vEm * uNight;');
   };
-  mat.customProgramCacheKey = () => 'aEm' + mat.type;
+  mat.customProgramCacheKey = () => 'aEm' + mat.type + (occ ? 'o' : '');
   return mat;
 };
 CE.makeMaterials = function (theme, envMap) {
@@ -269,13 +286,14 @@ CE.makeMaterials = function (theme, envMap) {
     const p = Object.assign({ vertexColors: true }, o);
     if (theme.lambert) { delete p.roughness; delete p.metalness; delete p.envMapIntensity; }
     if (!theme.lambert && p.envMapIntensity != null) p.envMap = envMap || null;
-    const m = new M(p); if (theme.flat) m.flatShading = true; return CE.patchEm(m);
+    const occ = !!p.occ; delete p.occ; const m = new M(p); if (theme.flat) m.flatShading = true; return CE.patchEm(m, occ);
   };
   const T = theme.mat;
   return {
-    wall: mk({ roughness: T.wallR, metalness: 0, envMapIntensity: T.wallEnv }),
-    glass: mk({ roughness: T.glassR, metalness: T.glassM, envMapIntensity: T.glassEnv }),
-    metal: mk({ roughness: T.metalR, metalness: T.metalM, envMapIntensity: T.metalEnv }),
+    wall: mk({ roughness: T.wallR, metalness: 0, envMapIntensity: T.wallEnv, occ: true }),
+    glass: mk({ roughness: T.glassR, metalness: T.glassM, envMapIntensity: T.glassEnv, occ: true }),
+    metal: mk({ roughness: T.metalR, metalness: T.metalM, envMapIntensity: T.metalEnv, occ: true }),
+    furn: mk({ roughness: T.metalR, metalness: T.metalM, envMapIntensity: T.metalEnv }),
     ground: mk({ roughness: 1, metalness: 0, envMapIntensity: 0.25, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }),
     mark: mk({ roughness: 0.9, metalness: 0, envMapIntensity: 0.2, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     green: mk({ roughness: 1, metalness: 0, envMapIntensity: 0.2 }),
@@ -302,4 +320,47 @@ CE.disposeTree = function (obj) {
     if (o.geometry) o.geometry.dispose();
     if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); }); }
   });
+};
+
+/* ---------- textured facades for LOD 1/2: one small mask tile per facade system ----------
+   R = glass mask, G = relief shading. The shader mixes the wall colour (vertex colour) and the
+   glass colour (aGl) by the mask, so every building keeps its own colours with shared textures.
+   Lit windows at night are chosen per window cell by a hash: no per-window geometry. */
+CE.FACADE_KINDS = ['curtain', 'punched', 'ribbon', 'grid', 'balcony', 'brick', 'house'];
+CE.makeFacadeTextures = function (renderer) {
+  const out = {}, S = 64, aniso = renderer ? renderer.capabilities.getMaxAnisotropy() : 1;
+  const draw = {
+    curtain: x => { x.fillStyle = 'rgb(255,235,0)'; x.fillRect(4, 0, 56, 52); x.fillStyle = 'rgb(0,200,0)'; x.fillRect(0, 52, 64, 12); x.fillStyle = 'rgb(0,150,0)'; x.fillRect(0, 0, 4, 64); x.fillRect(60, 0, 4, 64); },
+    punched: x => { x.fillStyle = 'rgb(0,150,0)'; x.fillRect(13, 17, 38, 37); x.fillStyle = 'rgb(255,240,0)'; x.fillRect(15, 17, 34, 35); x.fillStyle = 'rgb(0,255,0)'; x.fillRect(12, 52, 40, 3); },
+    ribbon: x => { x.fillStyle = 'rgb(255,240,0)'; x.fillRect(0, 10, 64, 34); x.fillStyle = 'rgb(0,140,0)'; x.fillRect(0, 7, 64, 3); x.fillRect(31, 10, 2, 34); },
+    grid: x => { x.fillStyle = 'rgb(0,120,0)'; x.fillRect(0, 0, 64, 64); x.fillStyle = 'rgb(255,230,0)'; x.fillRect(9, 6, 46, 48); x.fillStyle = 'rgb(0,255,0)'; x.fillRect(0, 0, 6, 64); x.fillRect(58, 0, 6, 64); },
+    balcony: x => { x.fillStyle = 'rgb(255,230,0)'; x.fillRect(8, 6, 48, 40); x.fillStyle = 'rgb(0,255,0)'; x.fillRect(0, 46, 64, 4); x.fillStyle = 'rgb(0,210,0)'; x.fillRect(0, 50, 64, 14); x.fillStyle = 'rgb(0,130,0)'; x.fillRect(0, 0, 3, 64); },
+    brick: x => { x.fillStyle = 'rgb(0,235,0)'; x.fillRect(0, 58, 64, 6); x.fillStyle = 'rgb(255,240,0)'; x.fillRect(20, 16, 24, 34); x.fillStyle = 'rgb(0,255,0)'; x.fillRect(18, 12, 28, 4); },
+    house: x => { x.fillStyle = 'rgb(255,240,0)'; x.fillRect(22, 22, 20, 24); x.fillStyle = 'rgb(0,170,0)'; x.fillRect(20, 46, 24, 3); },
+  };
+  for (const k of CE.FACADE_KINDS) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d');
+    x.fillStyle = 'rgb(0,230,0)'; x.fillRect(0, 0, S, S); draw[k](x);
+    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, aniso); t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true; out[k] = t;
+  }
+  return out;
+};
+CE.makeFacadeMaterial = function (theme, tex, envMap, litHex) {
+  const T = theme.mat, lam = theme.lambert, M = lam ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial;
+  const p = { vertexColors: true, map: tex }; if (!lam) Object.assign(p, { roughness: T.wallR, metalness: 0, envMap: T.glassEnv > 0 ? envMap : null, envMapIntensity: T.glassEnv });
+  const m = new M(p); if (theme.flat) m.flatShading = true;
+  const lit = new THREE.Color(litHex || '#ffd9a1');
+  m.onBeforeCompile = sh => {
+    CE.patchOcc(sh);
+    sh.uniforms.uNight = CE.night; sh.uniforms.uLit = { value: new THREE.Vector3(lit.r, lit.g, lit.b) }; sh.uniforms.uGR = { value: T.glassR }; sh.uniforms.uGM = { value: T.glassM };
+    sh.vertexShader = 'attribute vec3 aEm; attribute vec3 aGl; varying vec3 vEm; varying vec3 vGl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vEm = aEm; vGl = aGl;');
+    let f = 'uniform float uNight; uniform vec3 uLit; uniform float uGR; uniform float uGM; varying vec3 vEm; varying vec3 vGl;\n' + sh.fragmentShader;
+    f = f.replace('#include <map_fragment>', 'vec4 fm = texture2D(map, vMapUv, -0.8);'); /* slightly sharper: keeps the window rhythm readable when far */
+    f = f.replace('#include <color_fragment>', 'diffuseColor.rgb = mix(vColor.rgb, vGl * 0.86, fm.r) * (0.45 + 0.55 * fm.g);');
+    if (!lam) { f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, uGR, fm.r);'); f = f.replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(metalness, uGM, fm.r);'); }
+    f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n { vec2 cell = floor(vMapUv); float h = fract(sin(dot(cell + vEm.xy, vec2(12.9898, 78.233))) * 43758.5453); totalEmissiveRadiance += fm.r * uLit * step(1.0 - vEm.z, h) * uNight; }');
+    sh.fragmentShader = f;
+  };
+  m.customProgramCacheKey = () => 'facade' + (lam ? 'L' : 'S');
+  return m;
 };
