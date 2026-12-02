@@ -22,26 +22,31 @@ CE.Runtime = function (scene, city, opts) {
 
   const Hh = city.H || (() => 0);
   /* ---------- trees: 3 LOD geometries per crown kind, culled ---------- */
-  let tree = city.trees; const kindOf = t => t.kind === 'conifer' ? 'cone' : t.kind === 'palm' ? 'palm' : (D.tree === 'stylized' && (CE.hash(t.x.toFixed(1)) % 3 === 0)) ? 'cone' : 'round';
+  /* crown shapes: three round variants (dome, wide flat keyaki, clustered) chosen per tree from its position, plus cones and palms */
+  let tree = city.trees; const kindOf = t => { if (t.kind === 'conifer') return 'cone'; if (t.kind === 'palm') return 'palm'; const h = CE.hash(t.x.toFixed(1) + t.z.toFixed(1)); if (D.tree === 'stylized') return h % 3 === 0 ? 'cone' : 'round'; if (t.kind === 'zelkova') return 'round2'; if (t.kind === 'willow') return 'round3'; return ['round', 'round2', 'round3', 'round'][h % 4]; };
   const crown = {
     round: [D.tree === 'model' ? fromStd(new THREE.IcosahedronGeometry(2.2, 2)) : D.tree === 'stylized' ? fromStd(new THREE.IcosahedronGeometry(2.3, 0)) : merge([fromStd(new THREE.IcosahedronGeometry(1.9, 1)), fromStd(new THREE.IcosahedronGeometry(1.5, 0).translate(1.1, -0.3, 0.5)), fromStd(new THREE.IcosahedronGeometry(1.4, 0).translate(-0.9, -0.2, -0.6)), fromStd(new THREE.IcosahedronGeometry(1.2, 0).translate(0.2, 0.9, -0.2))]),
       D.tree === 'natural' ? merge([fromStd(new THREE.IcosahedronGeometry(1.95, 0)), fromStd(new THREE.IcosahedronGeometry(1.5, 0).translate(0.9, -0.2, 0.4))]) : fromStd(new THREE.IcosahedronGeometry(2.2, D.tree === 'model' ? 1 : 0)),
       fromStd(new THREE.OctahedronGeometry(2.2, 0))],
+    round2: [merge([fromStd(new THREE.IcosahedronGeometry(2.2, 1).scale(1.35, 0.62, 1.25)), fromStd(new THREE.IcosahedronGeometry(1.3, 0).translate(1.2, 0.5, -0.4)), fromStd(new THREE.IcosahedronGeometry(1.2, 0).translate(-1.1, 0.4, 0.7))]),
+      merge([fromStd(new THREE.IcosahedronGeometry(2.2, 0).scale(1.35, 0.62, 1.25)), fromStd(new THREE.IcosahedronGeometry(1.2, 0).translate(1.1, 0.5, -0.4))]), fromStd(new THREE.OctahedronGeometry(2.2, 0).scale(1.35, 0.65, 1.25))],
+    round3: [merge([[0, 0.3, 0, 1.25], [1.1, -0.2, 0.5, 1.0], [-0.9, -0.1, -0.7, 1.05], [0.3, 1.0, -0.5, 0.95], [-0.6, 0.6, 0.9, 0.9], [0.9, 0.5, -1.0, 0.85]].map(([x, y, z, r]) => fromStd(new THREE.IcosahedronGeometry(r, 0).translate(x, y, z)))),
+      merge([[0, 0.3, 0, 1.4], [1.0, -0.1, 0.4, 1.1], [-0.8, 0.2, -0.6, 1.1]].map(([x, y, z, r]) => fromStd(new THREE.IcosahedronGeometry(r, 0).translate(x, y, z)))), fromStd(new THREE.OctahedronGeometry(2.0, 0).scale(1, 1.1, 1))],
     cone: [fromStd(new THREE.ConeGeometry(1.8, 5.5, D.tree === 'stylized' ? 6 : 9).translate(0, 2.75, 0)), fromStd(new THREE.ConeGeometry(1.8, 5.5, 6).translate(0, 2.75, 0)), fromStd(new THREE.ConeGeometry(1.9, 5.5, 4).translate(0, 2.75, 0))],
     palm: [fromStd(new THREE.ConeGeometry(2.6, 0.9, 7)), fromStd(new THREE.ConeGeometry(2.6, 0.9, 5)), fromStd(new THREE.ConeGeometry(2.6, 0.9, 4))],
   };
   const trunkG = [fromStd(new THREE.CylinderGeometry(0.16, 0.24, 1, 6).translate(0, 0.5, 0)), fromStd(new THREE.CylinderGeometry(0.16, 0.24, 1, 4).translate(0, 0.5, 0))];
   const leafMat = mkMat({ roughness: 0.95 }), trunkMat = mkMat({ roughness: 1 });
   /* species: ginkgo (yellow), cherry, pine, zelkova (keyaki: wide), willow (銀座の柳: tall, drooping, light green), palm */
-  const pal = (k, tr) => k === 'ginkgo' ? P.ginkgo : k === 'cherry' ? (S.id === 'B' ? CE.C('#9c5a3c') : S.id === 'C' ? CE.C('#ff9eb5') : CE.C('#d9c8bd')) : k === 'conifer' || k === 'pine' ? CE.mul(CE.pick(tr, P.tree), 0.72) : k === 'willow' ? CE.mix(CE.pick(tr, P.tree), CE.C('#b8c96a'), 0.45) : k === 'zelkova' ? CE.mul(CE.pick(tr, P.tree), 1.08) : CE.pick(tr, P.tree);
+  const pal = (k, tr) => k === 'ginkgo' ? P.ginkgo : k === 'cherry' ? (S.id === 'B' ? CE.C('#b07d78') : S.id === 'C' ? CE.C('#ff9eb5') : CE.C('#d9c8bd')) : k === 'conifer' || k === 'pine' ? CE.mul(CE.pick(tr, P.tree), 0.72) : k === 'willow' ? CE.mix(CE.pick(tr, P.tree), CE.C('#b8c96a'), 0.45) : k === 'zelkova' ? CE.mul(CE.pick(tr, P.tree), 1.08) : CE.pick(tr, P.tree);
   let TK, treeM = {}, trunkM = [];
   const buildTrees = () => {
-    const tr = CE.rng(tree.length * 31 + 7); TK = { round: [], cone: [], palm: [] };
+    const tr = CE.rng(tree.length * 31 + 7); TK = { round: [], round2: [], round3: [], cone: [], palm: [] };
     for (const t of tree) { const k = kindOf(t), s = t.s, th = k === 'palm' ? 6 * s : k === 'cone' ? 1.6 * s : 3.2 * s, yaw = tr() * 6.28, pine = t.kind === 'pine', wil = t.kind === 'willow', zel = t.kind === 'zelkova';
       const sx = s * (pine ? 1.25 : zel ? 1.3 : wil ? 0.8 : 1), sy = s * (pine ? 0.5 : wil ? 1.35 : zel ? 0.85 : 0.9 + tr() * 0.25);
-      const m = (k === 'round' ? compose(t.x, t.y + th + 1.6 * s - (wil ? 0.6 * s : 0), t.z, yaw, sx, sy, sx) : compose(t.x, t.y + th, t.z, yaw, s, s, s)).clone();
-      const tm = compose(t.x, t.y, t.z, 0, s * 1.6, th + (k === 'round' ? 1.4 * s : 0.3), s * 1.6).clone();
-      TK[k].push({ x: t.x, y: t.y + th, z: t.z, m, tm, c: CE.vary(pal(t.kind, tr), tr, 0.08) }); }
+      const m = (k.startsWith('round') ? compose(t.x, t.y + th + 1.6 * s - (wil ? 0.6 * s : 0), t.z, yaw, sx, sy, sx) : compose(t.x, t.y + th, t.z, yaw, s, s, s)).clone();
+      const tm = compose(t.x, t.y, t.z, 0, s * 1.6, th + (k.startsWith('round') ? 1.4 * s : 0.3), s * 1.6).clone();
+      TK[k].push({ x: t.x, y: t.y + th, z: t.z, m, tm, c: CE.mix(CE.vary(pal(t.kind, tr), tr, 0.12), CE.pick(tr, P.tree), t.kind === 'park' || t.kind === 'street' ? tr() * 0.35 : 0) }); }
     for (const k in treeM) treeM[k].forEach(m => { grp.remove(m); m.dispose(); }); trunkM.forEach(m => { grp.remove(m); m.dispose(); });
     treeM = {}; for (const k in TK) treeM[k] = crown[k].map(g => inst(g, leafMat, TK[k].length, true));
     trunkM = trunkG.map(g => inst(g, trunkMat, tree.length, true));

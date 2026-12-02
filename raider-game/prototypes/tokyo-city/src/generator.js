@@ -19,7 +19,7 @@ CE.ROAD = {
 CE.LU.LOT = 10;
 CE.CHUNK = 200; CE.SUPER = 3; /* LOD chunk size (m) and how many chunks a far-LOD super-chunk merges per side */
 /* the size of the detail that LOD 0 adds, per building type (m): drives the projected-size LOD choice */
-CE.FEATURE = { house: 2.2, restaurant: 2.2, shrine: 2.0, konbini: 2.6, zakkyo: 2.6, apartment: 2.8, historic: 2.6, bank: 3.0, embassy: 3.0, commercial: 3.2, court: 3.2, office: 3.4, terrace: 3.4, public: 3.4, exchange: 3.4, condo: 3.4, dept: 3.6, hotel: 3.6, station: 3.6, construction: 3.5, tower: 4.0, hq: 4.0, curved: 4.0, twin: 4.0, complex: 4.0, warehouse: 4.5, factory: 4.5, yard: 4.5, parking: 5, green: 5 };
+CE.FEATURE = { school: 3.2, house: 2.2, restaurant: 2.2, shrine: 2.0, konbini: 2.6, zakkyo: 2.6, apartment: 2.8, historic: 2.6, bank: 3.0, embassy: 3.0, commercial: 3.2, court: 3.2, office: 3.4, terrace: 3.4, public: 3.4, exchange: 3.4, condo: 3.4, dept: 3.6, hotel: 3.6, station: 3.6, construction: 3.5, tower: 4.0, hq: 4.0, curved: 4.0, twin: 4.0, complex: 4.0, warehouse: 4.5, factory: 4.5, yard: 4.5, parking: 5, green: 5 };
 
 CE.generate = function (profile, styleId, opts) {
   opts = opts || {};
@@ -96,6 +96,7 @@ CE.generate = function (profile, styleId, opts) {
   if (palace) { const [x0, z0, x1, z1] = palace.rect, m = profile.palace.moat; ras.fill(x0, z0, x0 + m, z1, LU.WATER, [LU.PARK]); ras.fill(x0, z0, x1, z0 + m, LU.WATER, [LU.PARK]); ras.fill(x0, z1 - m, x1, z1, LU.WATER, [LU.PARK]); }
   for (const p of profile.plazas || []) ras.fill(p.rect[0], p.rect[1], p.rect[2], p.rect[3], LU.PLAZA, [LU.LAND]);
   for (const l of profile.landmarks) ras.fill(l.rect[0], l.rect[1], l.rect[2], l.rect[3], LU.RESERVED, [LU.LAND, LU.PARK]);
+  for (const dk of profile.decks || []) for (let i = 0; i + 1 < dk.pts.length; i++) { const [ax, az] = dk.pts[i], [bx, bz] = dk.pts[i + 1], m = dk.w / 2 + 1.5; ras.fill(Math.min(ax, bx) - m - (i === 0 ? 11 : 0), Math.min(az, bz) - m - (i === 0 ? 11 : 0), Math.max(ax, bx) + m, Math.max(az, bz) + m, LU.RESERVED, [LU.LAND]); } /* keep buildings clear of the decks and their stairs */
 
   /* ---------- 4. district-grown local roads and alleys (road hierarchy: arterial > general > local > alley) ----------
      Lines are laid at each district's spacing, then kept only where they run over free land and join an
@@ -215,7 +216,7 @@ CE.generate = function (profile, styleId, opts) {
   for (let i = lots.length - 1; i >= 0; i--) if (gone.has(lots[i])) lots.splice(i, 1);
 
   /* ---------- 7. zoning: district blending, setbacks (coverage), facilities, building types ---------- */
-  const MIN = { curved: [34, 34], twin: [46, 34], court: [32, 30], terrace: [24, 26], zakkyo: [7, 12], historic: [18, 18], complex: [70, 52], construction: [22, 22], yard: [36, 28], tower: [30, 30], hq: [40, 40], dept: [30, 26], hotel: [30, 30], condo: [26, 26], commercial: [10, 12], office: [14, 14], apartment: [14, 16], house: [8, 10], restaurant: [6, 9], konbini: [16, 22], warehouse: [30, 26], factory: [36, 32], public: [30, 28], embassy: [28, 28], bank: [24, 26], exchange: [30, 30], shrine: [18, 22], parking: [10, 10], station: [30, 30] };
+  const MIN = { school: [44, 40], curved: [34, 34], twin: [46, 34], court: [32, 30], terrace: [24, 26], zakkyo: [7, 12], historic: [18, 18], complex: [70, 52], construction: [22, 22], yard: [36, 28], tower: [30, 30], hq: [40, 40], dept: [30, 26], hotel: [30, 30], condo: [26, 26], commercial: [10, 12], office: [14, 14], apartment: [14, 16], house: [8, 10], restaurant: [6, 9], konbini: [16, 22], warehouse: [30, 26], factory: [36, 32], public: [30, 28], embassy: [28, 28], bank: [24, 26], exchange: [30, 30], shrine: [18, 22], parking: [10, 10], station: [30, 30] };
   const MAX = { house: [20, 22], restaurant: [14, 18], konbini: [30, 36], zakkyo: [12, 26], historic: [44, 40] };
   for (const l of lots) {
     l.dist = districtAt(l.cx, l.cz); const W = weightsAt(l.cx, l.cz); l.weights = W;
@@ -254,13 +255,13 @@ CE.generate = function (profile, styleId, opts) {
   if (stg) for (const l of lots) { if (l.fac || l.rotated || l.dist.id !== stg.district || l.cx < stg.x0 || l.cx > stg.x1) continue; const dz = Math.min(Math.abs(l.z0 - (stg.h + 6)), Math.abs(l.z1 - (stg.h - 6))); if (dz > 2.5) continue; if (l.w >= 6 && l.d >= 9 && l.w <= 22) { l.type = 'restaurant'; l.shop = R() < 0.6; l.sb = { front: 0, side: 0, rear: l.sb.rear }; } }
 
   /* heights: type range x blended district multiplier x local peak, capped by the district rule (銀座 56 m etc.) */
-  const SCALE = new Set(['tower', 'hq', 'office', 'commercial', 'hotel', 'condo', 'apartment', 'curved', 'twin', 'complex', 'court', 'terrace', 'zakkyo']);
+  const SCALE = new Set(['school', 'tower', 'hq', 'office', 'commercial', 'hotel', 'condo', 'apartment', 'curved', 'twin', 'complex', 'court', 'terrace', 'zakkyo']);
   const floorsFor = (t, rr) => {
     switch (t) {
       case 'tower': return 26 + rr() * 12; case 'hq': return 22 + rr() * 9; case 'office': return 7 + rr() * 7; case 'commercial': return 5 + rr() * 5; case 'dept': return Math.round(8 + rr() * 2);
       case 'hotel': return 20 + rr() * 12; case 'condo': return 28 + rr() * 14; case 'apartment': return 3 + rr() * 4; case 'warehouse': return 2 + (rr() < 0.4 ? 1 : 0); case 'public': return Math.round(4 + rr() * 3);
       case 'curved': return 24 + rr() * 14; case 'twin': return 26 + rr() * 12; case 'complex': return 26 + rr() * 9; case 'court': return 5 + rr() * 4; case 'terrace': return 9 + rr() * 6; case 'zakkyo': return 7 + rr() * 4;
-      case 'historic': return Math.round(3 + rr() * 1.4); case 'station': return 8; case 'exchange': return 5; case 'bank': return 4; case 'embassy': return 3; case 'konbini': case 'factory': return 1; default: return 2;
+      case 'historic': return Math.round(3 + rr() * 1.4); case 'school': return 4; case 'station': return 8; case 'exchange': return 5; case 'bank': return 4; case 'embassy': return 3; case 'konbini': case 'factory': return 1; default: return 2;
     }
   };
   const FH = t => (t === 'condo' || t === 'apartment' || t === 'court') ? 3.1 : t === 'zakkyo' ? 3.4 : 4;
@@ -292,7 +293,7 @@ CE.generate = function (profile, styleId, opts) {
 
   const LMA = (CE.CITY_ASSETS && CE.CITY_ASSETS[profile.id]) || {};
   /* ---------- 8. base geometry ---------- */
-  const g = new CE.Geo(660); g.lod = 'base'; g.terrain = Ter; g.alias = { metal: 'wall', green: 'ground' }; /* terrain, roads, parks, infrastructure: drapes over the hills */
+  const g = new CE.Geo(660); g.lod = 'base'; g.terrain = Ter; g.alias = { metal: 'wall', green: 'ground', roof: 'wall' }; /* terrain, roads, parks, infrastructure: drapes over the hills */
   const root = new THREE.Group(); root.name = 'city';
   const toW = (G, lx, ly, lz) => { const e = G.m.elements; return [e[0] * lx + e[4] * ly + e[8] * lz + e[12], e[1] * lx + e[5] * ly + e[9] * lz + e[13], e[2] * lx + e[6] * ly + e[10] * lz + e[14]]; };
   const yawW = (G, ly) => { const e = G.m.elements; return Math.atan2(e[8], e[10]) + ly; };
@@ -508,6 +509,16 @@ CE.generate = function (profile, styleId, opts) {
   }
   for (const p of profile.plazas || []) { const [x0, z0, x1, z1] = p.rect; g.setTile((x0 + x1) / 2, (z0 + z1) / 2); g.flat('ground', x0, z0, x1, z1, 0.06, P.plaza); }
 
+  /* elevated pedestrian decks: deck, glass parapets, pillars kept off carriageways, stairs at the ends */
+  for (const dk of profile.decks || []) for (let i = 0; i + 1 < dk.pts.length; i++) {
+    const [ax, az] = dk.pts[i], [bx, bz] = dk.pts[i + 1], L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L, nx = -uz, nz = ux; g.setTile((ax + bx) / 2, (az + bz) / 2);
+    const yb = dk.y + H(ax, az); g.terrain = null; /* the deck is level: no draping */
+    g.beam('wall', [ax, yb, az], [bx, yb, bz], dk.w, 0.7, CE.mul(P.curb, 0.92)); g.beam('ground', [ax, yb + 0.36, az], [bx, yb + 0.36, bz], dk.w - 0.4, 0.02, P.plaza);
+    for (const sg of [-1, 1]) g.beam('glass', [ax + nx * sg * dk.w / 2, yb + 0.9, az + nz * sg * dk.w / 2], [bx + nx * sg * dk.w / 2, yb + 0.9, bz + nz * sg * dk.w / 2], 0.08, 1.1, CE.mul(P.glass[0], 1.25));
+    for (let t = 4; t < L - 2; t += 12) { const px = ax + ux * t, pz = az + uz * t; if (ras.get(px, pz) === LU.ROAD || ras.get(px, pz) === LU.RAIL) continue; g.beam('wall', [px, H(px, pz) - 0.5, pz], [px, yb - 0.35, pz], 0.8, 0.8, CE.mul(P.bank, 1.02)); }
+    if (i === 0) { const sx = ax - ux * 10, sz = az - uz * 10; g.beam('wall', [sx, H(sx, sz), sz], [ax, yb, az], 2.2, 0.4, CE.mul(P.curb, 0.9)); }
+    g.terrain = Ter;
+  }
   /* 商店街 decoration: banner lamps on both sides, bunting across the street */
   if (stg) { const hr = roads.find(r => r.axis === 'h' && r.at === stg.h), cols = P.sign;
     if (hr) for (let x = stg.x0; x <= stg.x1; x += 12) { if (inGridCarriage(x, stg.h + hr.tot - 0.6)) continue; g.setTile(x, stg.h);
@@ -611,28 +622,52 @@ CE.generate = function (profile, styleId, opts) {
   /* landmark plazas belong to the base pass */
   for (const l of profile.landmarks) { if (!LMA[l.fn]) continue; const [x0, z0, x1, z1] = l.rect, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; g.setTile(cx, cz); g.flat('ground', x0, z0, x1, z1, 0.05, P.plaza); }
 
-  /* ---------- outskirts: lower-detail city beyond the plan so the map has no hard edge ---------- */
+  /* ---------- outskirts: a continuous low-detail city beyond the plan (no hard edge) ----------
+     A jittered street grid continues past the plan; each block is lined with buildings along its edges
+     (heights follow the district it extends), with courtyards, the odd park, and colours fading into haze. */
   {
-    const orr = CE.rng(seed + 31), longRoads = roads.filter(r => r.a <= -1400 || r.b >= 1400);
-    for (let x = -1300; x < 900; x += 30) for (let z = -1300; z < 1300; z += 30) {
-      const cx = x + orr() * 6, cz = z + orr() * 6; if (inPlan(cx, cz, 20)) continue; if (water(cx, cz) || water(cx + 12, cz) || water(cx - 12, cz) || Math.abs(cz - riverZ(cx)) < RW + 12) continue;
-      if (longRoads.some(r => Math.abs((r.axis === 'v' ? cx : cz) - r.at) < r.tot + 9)) continue;
-      if (profile.rails.some(rl => Math.abs(cx - rl.x) < rl.w / 2 + 9)) continue;
-      const dist = Math.hypot(cx, cz), sub = districtAt(cx, cz), low = sub.res && sub.height.mul < 0.8, w = (low ? 9 : 12) + orr() * (low ? 7 : 12), d = (low ? 9 : 12) + orr() * (low ? 7 : 12), westTall = cx < -300 && cz < 120 && cz > -190 && cx > -470 ? 2.4 : 1;
-      if (orr() < 0.22) continue;
-      const h = low ? 5 + orr() * 5 : Math.max(5, (6 + orr() * 22) * westTall * CE.clamp(1.25 - dist / 1500, 0.35, 1.1));
-      const fogC = CE.C(S.light.day.fog), base = CE.mix(CE.vary(CE.pick(orr, P.walls), orr, 0.05), fogC, CE.clamp((dist - 500) / 900, 0.15, 0.6));
-      g.setTile(cx, cz); const kind = low ? 'house' : h > 40 ? CE.pick(orr, ['curtain', 'grid', 'ribbon']) : CE.pick(orr, ['punched', 'ribbon', 'balcony', 'punched']);
-      CE.ASSETS.tbox(g, { seed: (Math.abs(cx * 7 + cz * 13) | 0) + 11, lod: 2 }, cx - w / 2, cx + w / 2, cz - d / 2, cz + d / 2, 0, h, { kind, wall: base, glass: CE.mix(CE.pick(orr, P.glass), base, 0.35), fh: h > 40 ? 4 : low ? 2.9 : 3.2, bay: 3, lit: 0.3, roof: low ? CE.mix(CE.pick(orr, P.roofHouse), fogC, 0.3) : CE.mul(P.roof, 0.95) });
-      if (orr() < 0.25) gtree(cx + w / 2 + 3, 0, cz, 0.7, 'park');
+    const orr = CE.rng(seed + 31), longRoads = roads.filter(r => r.a <= -1400 || r.b >= 1400), fogC = CE.C(S.light.day.fog), SP = 96;
+    const xs = [], zs = []; for (let x = -1400; x <= 1000; x += SP) xs.push(x + (orr() - 0.5) * 24); for (let z = -1400; z <= 1400; z += SP) zs.push(z + (orr() - 0.5) * 24);
+    const nearRoad = (x, z, m) => longRoads.some(r => Math.abs((r.axis === 'v' ? x : z) - r.at) < r.tot + m) || profile.rails.some(rl => Math.abs(x - rl.x) < rl.w / 2 + m);
+    const wet = (x, z) => water(x, z) || Math.abs(z - riverZ(x)) < RW + 10;
+    let nB = 0;
+    for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < zs.length; j++) {
+      const x0 = xs[i] + 4, x1 = xs[i + 1] - 4, z0 = zs[j] + 4, z1 = zs[j + 1] - 4, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+      if (inPlan(cx, cz, 30) || (x1 > pl.x0 - 10 && x0 < pl.x1 + 10 && z1 > pl.z0 - 10 && z0 < pl.z1 + 10)) continue;
+      const dist = Math.hypot(cx, cz), fade = CE.clamp((dist - 520) / 900, 0.12, 0.62), sub = districtAt(cx, cz), low = !!sub.res, tallW = cx < -300 && cx > -470 && cz < 120 && cz > -190;
+      const road = CE.mix(P.asphalt2, fogC, fade * 0.8); g.setTile(cx, cz);
+      /* streets on the south and east edges of each block (together they make the grid) */
+      for (const [a, b, c2, d2] of [[xs[i] - 3.5, zs[j + 1] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5], [xs[i + 1] - 3.5, zs[j] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5]]) { if (wet((a + c2) / 2, (b + d2) / 2) || wet(a, b) || wet(c2, d2) || (c2 > pl.x0 && a < pl.x1 && d2 > pl.z0 && b < pl.z1)) continue; g.flat('ground', a, b, c2, d2, 0.04, road); }
+      if (wet(cx, cz) || wet(x0, z0) || wet(x1, z1) || wet(x0, z1) || wet(x1, z0)) continue;
+      if (orr() < 0.07) { g.flat('green', x0, z0, x1, z1, 0.035, CE.mix(P.park, fogC, fade * 0.7)); for (let k = 0; k < 14; k++) gtree(x0 + 4 + orr() * (x1 - x0 - 8), 0.03, z0 + 4 + orr() * (z1 - z0 - 8), 0.7 + orr() * 0.5, orr() < 0.3 ? 'conifer' : 'park'); continue; }
+      g.flat('ground', x0, z0, x1, z1, 0.03, CE.mix(CE.vary(low ? CE.mix(P.site, P.grass, 0.25) : P.site, orr, 0.04), fogC, fade * 0.6));
+      const keep = CE.clamp(1.05 - dist / 2600, 0.45, 0.95);
+      for (const side of [0, 1, 2, 3]) { /* lots along each edge, facing out */
+        const horiz = side % 2 === 0, L = horiz ? x1 - x0 : z1 - z0; let t = 0;
+        while (t < L - 6) {
+          const w = (low ? 9 : 12) + orr() * (low ? 8 : 14), d = (low ? 9 : 12) + orr() * (low ? 6 : 10); if (t + w > L) break;
+          const bx = horiz ? x0 + t + w / 2 : side === 1 ? x1 - d / 2 : x0 + d / 2, bz = horiz ? (side === 0 ? z0 + d / 2 : z1 - d / 2) : z0 + t + w / 2, W = horiz ? w : d, Dd = horiz ? d : w;
+          t += w + 1 + orr() * 2;
+          if (orr() > keep || nearRoad(bx, bz, Math.max(W, Dd) / 2 + 3) || wet(bx, bz)) continue;
+          if (!horiz && (bz - Dd / 2 < z0 + 12 || bz + Dd / 2 > z1 - 12)) continue; /* corners belong to the horizontal edges */
+          const h = low ? 4.5 + orr() * (orr() < 0.15 ? 14 : 5) : Math.max(6, (7 + orr() * 26) * (tallW ? 2.4 : 1) * CE.clamp(1.3 - dist / 1600, 0.35, 1.1));
+          const wallC = CE.mix(CE.vary(CE.pick(orr, P.walls), orr, 0.06), fogC, fade), kind = low && h < 12 ? 'house' : h > 40 ? CE.pick(orr, ['curtain', 'grid', 'ribbon']) : CE.pick(orr, ['punched', 'ribbon', 'balcony', 'punched', 'brick']);
+          const roofC = low && h < 12 ? CE.mix(CE.pick(orr, P.roofHouse), fogC, fade * 0.8) : CE.mix(CE.vary(P.roof, orr, 0.06), fogC, fade * 0.7);
+          CE.ASSETS.tbox(g, { seed: (Math.abs(bx * 7 + bz * 13) | 0) + 11, lod: 2 }, bx - W / 2, bx + W / 2, bz - Dd / 2, bz + Dd / 2, 0, h, { kind, wall: wallC, glass: CE.mix(CE.pick(orr, P.glass), wallC, 0.35), fh: h > 40 ? 4 : kind === 'house' ? 2.9 : 3.2, bay: 3, lit: 0.3, roof: roofC });
+          if (low && h < 12) g.gable('wall', bx - W / 2, bz - Dd / 2, bx + W / 2, bz + Dd / 2, h, 1.8, W > Dd, roofC, wallC); /* pitched roofs on the houses */
+          nB++;
+        }
+      }
+      if (orr() < 0.5) gtree(cx + (orr() - 0.5) * 20, 0.03, cz + (orr() - 0.5) * 20, 0.8, 'park'); /* courtyard tree */
     }
+    out.outskirtsBuildings = nB;
   }
 
   /* ---------- materials ---------- */
   const mats = CE.makeMaterials(S, opts.envMap);
   if (!S.lambert) mats.glassM = CE.patchEm(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.04, metalness: 0.75, envMap: opts.envMap || null, envMapIntensity: 1.5 }), true); else mats.glassM = mats.glass;
   mats.f = CE.makeFacadeMaterial(S, CE.makeFacadeTextures(opts.renderer), opts.envMap, S.pal.lit);
-  const cast = { wall: { cast: true }, glass: { cast: false }, glassM: { cast: false }, metal: { cast: true }, furn: { cast: false }, ground: { cast: false }, mark: { cast: false }, green: { cast: false }, f: { cast: true } };
+  const cast = { wall: { cast: true }, roof: { cast: false }, glass: { cast: false }, glassM: { cast: false }, metal: { cast: true }, furn: { cast: false }, ground: { cast: false }, mark: { cast: false }, green: { cast: false }, f: { cast: true } };
   const castFar = Object.assign({}, cast, { wall: { cast: false }, metal: { cast: false } }); /* far LOD: only the facade volumes cast (simplified far shadows) */
   const meshes = g.build(mats, cast); meshes.forEach(m => root.add(m));
   out.baseMeshes = meshes; out.mats = mats;
@@ -693,7 +728,7 @@ CE.generate = function (profile, styleId, opts) {
   };
   const lmRecs = new Map();
   const emitGroup = (gr) => {
-    const Gs = [new CE.Geo(1e9), new CE.Geo(1e9), new CE.Geo(1e9)], bag = { trees: [], cars: [] }; Gs.forEach((G, i) => { G.lod = i; G.setTile(0, 0); if (i === 1) G.alias = { green: 'wall', metal: 'wall', glassM: 'glass' }; if (i === 2) G.alias = { green: 'wall', metal: 'wall', glassM: 'wall', glass: 'wall' }; });
+    const Gs = [new CE.Geo(1e9), new CE.Geo(1e9), new CE.Geo(1e9)], bag = { trees: [], cars: [] }; Gs.forEach((G, i) => { G.lod = i; G.setTile(0, 0); G.roofSplit = true; if (i === 1) G.alias = { green: 'wall', metal: 'wall', glassM: 'glass' }; if (i === 2) G.alias = { green: 'wall', metal: 'wall', glassM: 'wall', glass: 'wall', roof: 'wall' }; });
     const built = [];
     if (gr.kind === 'landmark') { const rec = emitLandmark(gr, Gs, bag); lmRecs.set(gr.key, rec); built.push(rec); }
     else for (const l of gr.lots) { const rec = emitLot(l, Gs, bag); if (rec) built.push(rec); }
@@ -770,4 +805,4 @@ CE.generate = function (profile, styleId, opts) {
   };
   return out;
 };
-CE.TYPE_NAMES = { tower: '超高層オフィスビル', hq: '大企業本社', office: '中層オフィスビル', bank: '銀行（石造）', exchange: '証券取引所', commercial: '商業ビル', dept: '百貨店', hotel: 'ホテル', condo: '高層マンション', apartment: '中低層マンション', house: '戸建て住宅', restaurant: '飲食店', konbini: 'コンビニエンスストア', station: '駅ビル', warehouse: '倉庫', factory: '工場', public: '公共施設', embassy: '大使館', shrine: '神社', parking: 'コインパーキング', curved: '曲面ガラスのビル', twin: 'ツインタワー', court: '中庭型の建物', terrace: 'テラス付きオフィス', zakkyo: '雑居ビル', historic: '歴史的建築', complex: '再開発の複合施設', construction: '建設中', yard: 'コンテナヤード' };
+CE.TYPE_NAMES = { school: '学校', tower: '超高層オフィスビル', hq: '大企業本社', office: '中層オフィスビル', bank: '銀行（石造）', exchange: '証券取引所', commercial: '商業ビル', dept: '百貨店', hotel: 'ホテル', condo: '高層マンション', apartment: '中低層マンション', house: '戸建て住宅', restaurant: '飲食店', konbini: 'コンビニエンスストア', station: '駅ビル', warehouse: '倉庫', factory: '工場', public: '公共施設', embassy: '大使館', shrine: '神社', parking: 'コインパーキング', curved: '曲面ガラスのビル', twin: 'ツインタワー', court: '中庭型の建物', terrace: 'テラス付きオフィス', zakkyo: '雑居ビル', historic: '歴史的建築', complex: '再開発の複合施設', construction: '建設中', yard: 'コンテナヤード' };

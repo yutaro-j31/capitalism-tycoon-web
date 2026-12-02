@@ -11,6 +11,7 @@ CE.PROFILES = CE.PROFILES || {};
 CE.PROFILES.tokyo = {
   id: 'tokyo', name: '東京', seed: 1868, layoutVersion: 'tokyo-L2.5.1',
   view: { x0: -800, x1: 600, z0: -330, z1: 330 }, /* camera limits */
+  core: { x0: -560, x1: 600, z0: -290, z1: 340 }, /* what the portrait overview frames: the seven core districts */
   plan: { x0: -860, x1: 650, z0: -370, z1: 370 }, /* detailed area (raster) */
   /* Tokyo Bay coastline: [z, x] points, water lies east of it */
   coast: [[-2000, 335], [-370, 334], [-300, 326], [-230, 318], [-190, 314], [-130, 306], [-60, 300], [20, 293], [90, 286], [150, 276], [200, 268], [260, 262], [330, 256], [2000, 250]],
@@ -97,9 +98,16 @@ CE.PROFILES.tokyo = {
     { name: 'お台場海浜公園', rect: [440, 250, 600, 334], beach: true },
     { name: '隅田公園', rect: [238, -292, 300, -248] },
     { name: '多摩の緑地', rect: [-820, 200, -730, 300], trees: 1.6 },
+    { name: '新宿中央公園', rect: [-462, -72, -394, 28], trees: 1.5, pond: [-428, -10, 9] },
     { name: '多摩川の河川敷', rect: [-860, -150, -470, -132], trees: 0.25, lawn: true },
   ],
   plazas: [{ name: '丸の内駅前広場', rect: [-39, -43, -30, 23] }],
+  /* elevated pedestrian decks (渋谷の立体交通): polylines at deck height y, width w */
+  decks: [
+    { name: '渋谷駅西口デッキ', y: 6.5, w: 5, pts: [[-266, 192], [-212, 192]] },
+    { name: '渋谷駅南デッキ', y: 6.5, w: 5, pts: [[-230, 196], [-230, 250]] },
+    { name: '宮益坂デッキ', y: 6.5, w: 4, pts: [[-178, 214], [-120, 214]] },
+  ],
   /* Tokyo landmarks: built from CE.TOKYO_ASSETS; rect = reserved footprint; front = street side */
   landmarks: [
     { id: 'tokyoTower', name: '東京タワー', fn: 'tokyoTower', at: [-42, 252], rect: [-82, 212, -2, 292], lodFeature: 2.4 },

@@ -56,7 +56,7 @@ CE.PROFILES.tokyo.districts = [
     setback: { front: [4, 9], side: [2, 4], rear: [1, 3] }, yard: 'parking',
     height: { mul: 1.0, cap: 180 }, roads: { local: { spacing: 85, jitter: 8, drop: 0.35 } }, green: { street: 'street', density: 0.6 }, blend: 20 },
   { id: 'tama', core: true, name: '多摩', role: '住宅・郊外（丘陵地）', area: [-2000, -2000, -470, 2000],
-    mix: { house: 7, apartment: 2.2, court: 0.5, condo: 0.35, konbini: 0.5, restaurant: 0.5, shrine: 0.25, parking: 0.6, public: 0.25, commercial: 0.2 }, lot: [10, 22],
+    mix: { house: 7, apartment: 2.2, court: 0.5, condo: 0.35, konbini: 0.5, restaurant: 0.5, shrine: 0.25, parking: 0.6, public: 0.25, commercial: 0.2, school: 1.2 }, lot: [10, 22],
     setback: { front: [2, 4], side: [0.8, 1.5], rear: [1, 2.5] }, yard: 'garden', res: true,
     height: { mul: 0.75, cap: 45 }, roads: { local: { spacing: 46, jitter: 6, drop: 0.25 } }, green: { street: 'cherry', yard: 'park', density: 1.4 }, utility: true, blend: 40 },
 

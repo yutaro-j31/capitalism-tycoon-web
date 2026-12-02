@@ -11,7 +11,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 SRC = os.path.join(HERE, 'src')
-ORDER = ['engine.js', 'styles.js', 'assets-common.js', 'assets-tokyo.js', 'profile-tokyo.js', 'districts-tokyo.js', 'generator.js', 'runtime.js', 'cityapi.js', 'app.js', 'bench.js']
+ORDER = ['engine.js', 'styles.js', 'assets-common.js', 'assets-japan.js', 'assets-tokyo.js', 'profile-tokyo.js', 'districts-tokyo.js', 'generator.js', 'runtime.js', 'cityapi.js', 'app.js', 'bench.js']
 
 three = open(os.path.join(ROOT, 'assets', 'vendor', 'three-r160.min.js'), encoding='utf-8').read()
 three = three.replace('console.warn(\'Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\'),', 'void 0,', 1)

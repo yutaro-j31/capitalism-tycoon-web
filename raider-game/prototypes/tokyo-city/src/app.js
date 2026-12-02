@@ -136,12 +136,17 @@
   let tw = null;
   function tweenTo(to, ms) { const from = Object.assign({}, camS); let dy = (to.yaw != null ? to.yaw : from.yaw) - from.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); tw = { from, to: Object.assign({}, from, to, { yaw: from.yaw + dy }), t0: performance.now(), ms: ms || 650 }; }
   function stepTween(now) { if (!tw) return; const k = CE.clamp((now - tw.t0) / tw.ms, 0, 1), e = 1 - Math.pow(1 - k, 3); for (const key of ['tx', 'tz', 'yaw', 'pitch', 'span']) camS[key] = CE.lerp(tw.from[key], tw.to[key], e); applyCam(); if (k >= 1) tw = null; }
-  function fitAll() {
-    const a = (canvas.clientWidth || 1) / (canvas.clientHeight || 1), cx = (V.x0 + V.x1) / 2 - 20, cz = (V.z0 + V.z1) / 2;
-    const up = new THREE.Vector3().crossVectors(new THREE.Vector3(Math.sin(camS.yaw) * Math.cos(camS.pitch), Math.sin(camS.pitch), Math.cos(camS.yaw) * Math.cos(camS.pitch)), right).normalize();
-    let mx = 0, my = 0; for (const x of [V.x0, V.x1]) for (const z of [V.z0, V.z1]) for (const y of [0, 120]) { const dx = x - cx, dz = z - cz; mx = Math.max(mx, Math.abs(dx * right.x + dz * right.z)); my = Math.max(my, Math.abs(dx * up.x + y * up.y + dz * up.z)); }
-    tweenTo({ tx: cx, tz: cz, span: Math.max(my * 2, mx * 2 / a) * 0.92 }, 700);
+  /* overview framing. Landscape: the whole plan in the classic 45° view. Portrait: the city's long (east-west)
+     axis is turned towards the screen's long side and the seven core districts fill the width, instead of the
+     whole plan shrinking into a small diamond. */
+  const portrait = () => (canvas.clientWidth || 1) / (canvas.clientHeight || 1) < 0.8;
+  function overviewCam() {
+    const a = (canvas.clientWidth || 1) / (canvas.clientHeight || 1), P2 = portrait(), R0 = P2 ? (PROFILE.core || V) : V, yaw = P2 ? Math.PI / 2 - 0.32 : Math.PI / 4, pitch = Math.atan(1 / Math.SQRT2);
+    const cx = (R0.x0 + R0.x1) / 2 - (P2 ? 0 : 20), cz = (R0.z0 + R0.z1) / 2, rt = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw)), dir = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)), up = new THREE.Vector3().crossVectors(dir, rt).normalize();
+    let mx = 0, my = 0; for (const x of [R0.x0, R0.x1]) for (const z of [R0.z0, R0.z1]) for (const y of [0, 120]) { const dx = x - cx, dz = z - cz; mx = Math.max(mx, Math.abs(dx * rt.x + dz * rt.z)); my = Math.max(my, Math.abs(dx * up.x + y * up.y + dz * up.z)); }
+    return { tx: cx, tz: cz, yaw, pitch, span: P2 ? Math.min(my * 2 * 1.04, mx * 2 / a * 1.02) : Math.max(my * 2, mx * 2 / a) * 0.92 };
   }
+  function fitAll() { tweenTo(overviewCam(), 700); }
 
   /* ---------- lighting per style/time ---------- */
   let LIGHT = null;
@@ -463,7 +468,7 @@
   };
   window.__city = {
     get gen() { return city; }, get rt() { return rt; }, perf, st, camS, renderer, cam, groundAt: (x, y) => groundAt(x, y),
-    view(name) { tw = null; const v = { overview: () => { fitAll(); tw && (Object.assign(camS, tw.to), tw = null, applyCam()); }, mid: () => { Object.assign(camS, { tx: -60, tz: -40, span: 260 }); applyCam(); }, max: () => { Object.assign(camS, { tx: -50, tz: -10, span: 60 }); applyCam(); } }; (v[name] || (() => { }))(); dirty = true; },
+    view(name) { tw = null; const v = { overview: () => { tw = null; Object.assign(camS, overviewCam()); applyCam(); }, mid: () => { Object.assign(camS, { tx: -60, tz: -40, span: 260 }); applyCam(); }, max: () => { Object.assign(camS, { tx: -50, tz: -10, span: 60 }); applyCam(); } }; (v[name] || (() => { }))(); dirty = true; },
     set(o) { Object.assign(camS, o); applyCam(); }, style: s => { st.style = s; syncSettings(); return build(s); }, time: t => { st.time = t; syncSettings(); applyLight(); },
     select(id) { return CityMap.focus(id); }, close: closePanel, pickAt: (x, y) => { const r = pick(x, y); return r && (r.fac ? r.fac.id : r.id); },
     lod(n) { st.forceLod = n; LOD = -1; LM.cur.clear(); updateLOD(); dirty = true; }, get LOD() { return LOD; }, get LM() { return LM; }, get state() { return CS; }, LODMODE, applyCam, get tw() { return tw; }, get sel() { return sel.rec; }, pick: (x, y) => pick(x, y), get dpr() { return dpr; }, setDpr(v) { dpr = v; renderer.setPixelRatio(dpr); resize(); }, rebuild: () => build(st.style), forceDirty: false, onFrame: null,
@@ -471,5 +476,5 @@
   };
   /* boot */
   $('#date').textContent = dateTxt(); syncSettings();
-  build(st.style).then(() => { resize(); requestAnimationFrame(frame); window.__cityReady = true; }).catch(e => fatal('都市の生成に失敗しました', String(e && e.stack || e)));
+  build(st.style).then(() => { resize(); if (portrait()) { Object.assign(camS, overviewCam()); Object.assign(HOME, camS); applyCam(); } requestAnimationFrame(frame); window.__cityReady = true; }).catch(e => fatal('都市の生成に失敗しました', String(e && e.stack || e)));
 })();

@@ -84,7 +84,8 @@ class Geo {
   }
   /* quad p0..p3 (any winding: fixed to face normal n) */
   quad(slot, p0, p1, p2, p3, n, c, e) {
-    e = e || CE.Z3; const b = this.buf(slot);
+    e = e || CE.Z3; if (this.roofSplit && slot === 'wall' && n[1] > 0.9) slot = 'roof'; /* tops of building masses use the roof material */
+    const b = this.buf(slot);
     const ax = p1[0] - p0[0], ay = p1[1] - p0[1], az = p1[2] - p0[2], bx = p2[0] - p0[0], by = p2[1] - p0[1], bz = p2[2] - p0[2];
     const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
     if (cx * n[0] + cy * n[1] + cz * n[2] < 0) { const t = p1; p1 = p3; p3 = t; }
@@ -325,11 +326,14 @@ CE.makeMaterials = function (theme, envMap) {
     const p = Object.assign({ vertexColors: true }, o);
     if (theme.lambert) { delete p.roughness; delete p.metalness; delete p.envMapIntensity; }
     if (!theme.lambert && p.envMapIntensity != null) p.envMap = envMap || null;
-    const occ = !!p.occ; delete p.occ; const m = new M(p); if (theme.flat) m.flatShading = true; return CE.patchEm(m, occ);
+    const occ = !!p.occ, rn = !!p.roofNoise; delete p.occ; delete p.roofNoise; const m = new M(p); if (theme.flat) m.flatShading = true; CE.patchEm(m, occ);
+    if (rn) { const base = m.onBeforeCompile; m.onBeforeCompile = sh => { base(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n { vec2 q = floor(vWP.xz * 1.4); float h = fract(sin(dot(q, vec2(12.9898, 78.233))) * 43758.5453); float k = fract(sin(dot(floor(vWP.xz * 0.25), vec2(39.3468, 11.135))) * 43758.5453); diffuseColor.rgb *= 0.9 + 0.07 * h + 0.06 * k; }'); }; m.customProgramCacheKey = () => 'aEm' + m.type + 'o-roof'; }
+    return m;
   };
   const T = theme.mat;
   return {
     wall: mk({ roughness: T.wallR, metalness: 0, envMapIntensity: T.wallEnv, occ: true }),
+    roof: mk({ roughness: Math.min(1, T.wallR + 0.08), metalness: 0, envMapIntensity: T.wallEnv * 0.4, occ: true, roofNoise: !theme.flat }),
     glass: mk({ roughness: T.glassR, metalness: T.glassM, envMapIntensity: T.glassEnv, occ: true }),
     metal: mk({ roughness: T.metalR, metalness: T.metalM, envMapIntensity: T.metalEnv, occ: true }),
     furn: mk({ roughness: T.metalR, metalness: T.metalM, envMapIntensity: T.metalEnv }),
