@@ -117,17 +117,17 @@ CE.PROFILES.tokyo = {
   ],
   /* economic actors shown on the map (dummy data for the prototype; the game owns the real ones) */
   entities: [
-    { id: 'ent.player', name: 'あなたの会社', rel: 'self' },
+    { id: 'ent.player', name: 'あなたの会社', rel: 'self', logo: '#c9a227', mark: 'キ' },
     { id: 'ent.player.person', name: 'あなた（個人）', rel: 'self-person' },
-    { id: 'ent.rival.shinjuku', name: '新宿ホールディングス', rel: 'rival' },
-    { id: 'ent.rival.otemachi', name: '大手町重工', rel: 'rival' },
-    { id: 'ent.bank.capitalia', name: 'キャピタリア中央銀行', rel: 'partner' },
+    { id: 'ent.rival.shinjuku', name: '新宿ホールディングス', rel: 'rival', logo: '#c0392b', mark: '新' },
+    { id: 'ent.rival.otemachi', name: '大手町重工', rel: 'rival', logo: '#2c3e50', mark: '大' },
+    { id: 'ent.bank.capitalia', name: 'キャピタリア中央銀行', rel: 'partner', logo: '#1f5fa8', mark: '銀' },
     { id: 'ent.exchange', name: 'キャピタリア証券取引所', rel: 'market' },
-    { id: 'ent.ib.marunouchi', name: '丸の内キャピタル証券', rel: 'partner' },
+    { id: 'ent.ib.marunouchi', name: '丸の内キャピタル証券', rel: 'partner', logo: '#6c3fa0', mark: '証' },
     { id: 'ent.pe.toranomon', name: '虎ノ門パートナーズ', rel: 'partner' },
     { id: 'ent.vc.shibuya', name: '渋谷ベンチャーズ', rel: 'partner' },
-    { id: 'ent.re.kyobashi', name: '京橋エステート', rel: 'partner' },
-    { id: 'ent.media', name: 'キャピタリア経済新聞', rel: 'media' },
+    { id: 'ent.re.kyobashi', name: '京橋エステート', rel: 'partner', logo: '#1e8c6b', mark: '京' },
+    { id: 'ent.media', name: 'キャピタリア経済新聞', rel: 'media', logo: '#8a6d1f', mark: '経' },
   ],
   /* the game's buildings: placed on the nearest suitable lot to `at` (default placement only;
      the game's own state decides where a facility is once it has moved) */

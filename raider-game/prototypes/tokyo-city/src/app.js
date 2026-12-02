@@ -36,11 +36,13 @@
 
   /* ---------- state ---------- */
   const PROFILE = CE.PROFILES.tokyo;
+  const PCHECK = CE.validateProfile(PROFILE); /* a city is data: check it before generating anything */
+  if (!PCHECK.ok) { fatal('都市データ（プロファイル）に誤りがあります', PCHECK.errors.join(' / ')); return; }
   const st = { style: 'B', time: 'day', labels: 'auto', markers: true, anim: true, fps: false };
-  try { const s = JSON.parse(localStorage.getItem('cityproto') || '{}'); Object.assign(st, s); } catch (e) { /* storage blocked */ }
+  try { const s = JSON.parse(localStorage.getItem('cityproto' + CE.STORE) || '{}'); Object.assign(st, s); } catch (e) { /* storage blocked */ }
   if (/[?&#]style=([ABC])/.test(location.href)) st.style = RegExp.$1;
   if (/[?&#]time=(day|dusk|night)/.test(location.href)) st.time = RegExp.$1;
-  const persist = () => { try { localStorage.setItem('cityproto', JSON.stringify({ style: st.style, time: st.time, labels: st.labels, markers: st.markers, anim: st.anim })); } catch (e) { /* ignore */ } };
+  const persist = () => { try { localStorage.setItem('cityproto' + CE.STORE, JSON.stringify({ style: st.style, time: st.time, labels: st.labels, markers: st.markers, anim: st.anim })); } catch (e) { /* ignore */ } };
   const V = PROFILE.view;
   const camS = { tx: -40, tz: -20, yaw: Math.PI / 4, pitch: Math.atan(1 / Math.SQRT2), span: 620 };
   const HOME = Object.assign({}, camS);
@@ -48,8 +50,8 @@
   /* the economy-facing state: owned by the game in production; here it lives beside the map and is kept
      across style switches, context loss and reloads (renderer is never the source of truth) */
   let CS = new CE.CityState(PROFILE);
-  try { const j = JSON.parse(localStorage.getItem('cityproto-state') || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
-  const saveState = () => { try { localStorage.setItem('cityproto-state', JSON.stringify(CS)); } catch (e) { /* ignore */ } };
+  try { const j = JSON.parse(localStorage.getItem('cityproto-state' + CE.STORE) || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
+  const saveState = () => { try { localStorage.setItem('cityproto-state' + CE.STORE, JSON.stringify(CS)); } catch (e) { /* ignore */ } };
   const LODMODE = /[?&#]lod=global/.test(location.href) ? 'global' : 'chunk';
 
   /* ---------- camera ---------- */
@@ -165,6 +167,7 @@
   }
 
   /* ---------- build / rebuild the city ---------- */
+  const hooks = { panel: null, pickMode: null, afterRefresh: null, onWeek: null };
   const sel = { rec: null, box: null, ring: null, prev: null }; let occDirty = false, occT = 0;
   async function build(styleId) {
     const ld = $('#loading'); ld.hidden = false; $('#loading-msg').textContent = `東京を生成しています（${CE.STYLES[styleId].name}）`;
@@ -294,6 +297,7 @@
     p.querySelector('.p-title').textContent = f ? (f.sub || f.name) : rec.name;
     p.querySelector('.p-rows').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     const acts = p.querySelector('.p-acts'); acts.innerHTML = '';
+    if (hooks.panel) hooks.panel(rec, acts, p); else
     (f ? f.fn : ['建物の情報']).forEach((fn, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (i === 0 ? ' primary' : ''); b.textContent = fn + (f ? 'を開く' : ''); b.addEventListener('click', () => { CityMap._emit(f ? f.id : rec.id, fn, { parcelId: rec.parcelId, buildingId: rec.buildingId }); toast(`試作：ここから本編の「${fn}」画面に接続します`); }); acts.appendChild(b); });
     p.classList.toggle('owned', !!(f && f.owned)); p.hidden = false; $('#app').classList.add('panel-open'); requestAnimationFrame(() => p.classList.add('open'));
   }
@@ -341,7 +345,7 @@
   });
   const end = e => {
     const p = ptr.get(e.pointerId); if (!p) return; ptr.delete(e.pointerId);
-    if (ptr.size === 0) { if (gest && gest.mode === 'pan' && moved <= 8 && performance.now() - downT < 450 && p) { const r = pick(p.x, p.y); if (r) select(r, true); } else if (gest && gest.mode === 'pan' && Math.hypot(vel.x, vel.y) > 0.5) inertia(); gest = null; }
+    if (ptr.size === 0) { if (gest && gest.mode === 'pan' && moved <= 8 && performance.now() - downT < 450 && p) { const r = pick(p.x, p.y); if (r && hooks.pickMode) { const f = hooks.pickMode; f(r); } else if (r) select(r, true); } else if (gest && gest.mode === 'pan' && Math.hypot(vel.x, vel.y) > 0.5) inertia(); gest = null; }
     else if (ptr.size === 1) { gest = { mode: 'pan' }; moved = 99; }
   };
   canvas.addEventListener('pointerup', end);
@@ -366,9 +370,9 @@
   on('#mkt', () => { st.markers = !st.markers; persist(); syncSettings(); dirty = true; });
   function closePanelQuiet() { const p = $('#panel'); p.classList.remove('open'); $('#app').classList.remove('panel-open'); p.hidden = true; clearSelection(); sel.prev = null; }
   let week = 1; const dateTxt = () => `2027年1月 第${week}週`;
-  on('#next', () => { week++; if (week > 4) week = 1; $('#date').textContent = dateTxt(); toast('1週進めました（試作：経済エンジンは未接続）'); CityMap._emit('nextWeek'); });
-  on('#bell', () => toggleSheet('#notes'));
-  on('#world', () => toggleSheet('#worldsheet'));
+  on('#next', () => { if (hooks.onWeek) return hooks.onWeek(); week++; if (week > 4) week = 1; $('#date').textContent = dateTxt(); toast('1週進めました（試作：経済エンジンは未接続）'); CityMap._emit('nextWeek'); });
+  on('#bell', () => { if (hooks.bell) hooks.bell(); else toggleSheet('#notes'); });
+  on('#world', () => { if (hooks.world) hooks.world(); else toggleSheet('#worldsheet'); });
   on('#gear', () => toggleSheet('#settings'));
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeSheets));
   function toggleSheet(id) { const s = $(id), open = s.hidden; closeSheets(); s.hidden = !open; }
@@ -427,7 +431,7 @@
       if (rt) { rt.setTrees(city.trees); rt.setParked(city.cars); }
       applyLOD(); updateLOD(); renderer.shadowMap.needsUpdate = true;
     }
-    const selPid = sel.rec && sel.rec.parcelId; resolveFacilities(); buildMarkers(); saveState();
+    const selPid = sel.rec && sel.rec.parcelId; resolveFacilities(); buildMarkers(); saveState(); if (hooks.afterRefresh) hooks.afterRefresh();
     if (selPid) { const r = city.recByParcel(selPid); if (r) { sel.rec = r; openPanel(r); } }
     dirty = true;
   }
@@ -464,10 +468,43 @@
     focus(id) { if (!city) return false; let r = null; const p = pidOf(id); if (p) r = city.recByParcel(p); if (!r) { const f = FAC.find(q => q.f.id === id); r = f && f.rec; } if (!r) r = city.landmarks.find(l => l.id === id); if (r) select(r, true); return !!r; },
     exportState: () => JSON.parse(JSON.stringify(CS)),
     importState(j) { const pids = Object.keys(CS.parcels); CS = CE.CityState.from(j, PROFILE); const m = city ? CE.migrateState(CS, city, PROFILE) : null; refresh([...new Set(pids.concat(Object.keys(CS.parcels)))]); return m; },
-    resetState() { const pids = Object.keys(CS.parcels); CS = new CE.CityState(PROFILE); refresh(pids); },
+    resetState() { const pids = Object.keys(CS.parcels).concat(city ? city.buildings.filter(b => b.owner && CS.logoOf(b.owner)).map(b => b.parcelId) : []); CS = new CE.CityState(PROFILE); refresh([...new Set(pids)]); },
+    /* a company joins a group (acquisition): every building it owns shows the group's sign */
+    setEntityParent(entityId, parent) { const e = CS.entities[entityId]; if (!e) return false; e.parent = parent || null; CS.note('parent', { entityId, parent: parent || null }); refresh(city.buildings.filter(b => b.owner === entityId).map(b => b.parcelId)); return true; },
+    getEntity: id => CS.entities[id] ? JSON.parse(JSON.stringify(CS.entities[id])) : null,
+    /* events from the economy (rev85 in the future, the mock now). Idempotent: an eventId is applied once, even across reloads.
+       A failed request never reaches here, so a failure never changes the map. */
+    applyEvents(events) {
+      const done = []; for (const e of events || []) { if (!e || !e.eventId || CS.applied[e.eventId]) continue; let ok = true;
+        switch (e.type) {
+          case 'ownerChanged': ok = this.setOwner(e.parcelId, e.to); break;
+          case 'companyAcquired': ok = this.setEntityParent(e.entityId, e.parent); break;
+          case 'companyReleased': ok = this.setEntityParent(e.entityId, null); break;
+          case 'storeOpened': ok = !!this.openStore(e.parcelId, { brand: e.brand, color: e.color, entityId: e.entityId }); break;
+          case 'storeClosed': ok = this.closeStore(e.facilityId); break;
+          case 'hqMoved': ok = this.moveFacility('hq', e.parcelId); break;
+          case 'constructionStarted': ok = this.setConstruction(e.parcelId, true, { type: e.building || 'tower', floors: e.floors }); break;
+          case 'constructionCompleted': ok = this.setConstruction(e.parcelId, false); break;
+          case 'vacancyChanged': ok = this.setVacancy(e.parcelId, e.ratio); break;
+          default: ok = true; /* trades, loans, the week: no change on the map itself (HUD only) */
+        }
+        if (ok !== false) { CS.applied[e.eventId] = 1; done.push(e.eventId); } }
+      saveState(); return done;
+    },
+    pickMode(fn) { hooks.pickMode = fn || null; $('#app').classList.toggle('picking', !!fn); },
+    closePanel: () => closePanel(), closePanelQuiet: () => closePanelQuiet(),
+    camera: () => Object.assign({}, camS), setCamera(c, ms) { if (ms) tweenTo(c, ms); else { tw = null; Object.assign(camS, c); applyCam(); } },
+    /* keep the selected building visible above a bottom sheet (phone) or beside a side sheet (wide screens) */
+    frameSelection(mode) { if (!sel.rec) return; const [x0, , z0, x1, y1, z1] = sel.rec.aabb, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, span = CE.clamp(Math.max(x1 - x0, z1 - z0, y1) * 2.4, 170, 520), a = (canvas.clientWidth || 1) / (canvas.clientHeight || 1);
+      const t = { tx: cx + fwd.x * y1 * 0.35 / Math.tan(camS.pitch), tz: cz + fwd.z * y1 * 0.35 / Math.tan(camS.pitch), span };
+      if (mode === 'bottom') { const k = span * 0.27 / Math.sin(camS.pitch); t.tx -= fwd.x * k; t.tz -= fwd.z * k; } else if (mode === 'side') { const k = span * a * 0.2; t.tx += right.x * k; t.tz += right.z * k; }
+      tweenTo(t, 500); },
+    hooks,
+    get selected() { return sel.rec ? pub(sel.rec) : null; },
+    get state() { return CS; },
   };
   window.__city = {
-    get gen() { return city; }, get rt() { return rt; }, perf, st, camS, renderer, cam, groundAt: (x, y) => groundAt(x, y),
+    get gen() { return city; }, profileCheck: PCHECK, get rt() { return rt; }, perf, st, camS, renderer, cam, groundAt: (x, y) => groundAt(x, y),
     view(name) { tw = null; const v = { overview: () => { tw = null; Object.assign(camS, overviewCam()); applyCam(); }, mid: () => { Object.assign(camS, { tx: -60, tz: -40, span: 260 }); applyCam(); }, max: () => { Object.assign(camS, { tx: -50, tz: -10, span: 60 }); applyCam(); } }; (v[name] || (() => { }))(); dirty = true; },
     set(o) { Object.assign(camS, o); applyCam(); }, style: s => { st.style = s; syncSettings(); return build(s); }, time: t => { st.time = t; syncSettings(); applyLight(); },
     select(id) { return CityMap.focus(id); }, close: closePanel, pickAt: (x, y) => { const r = pick(x, y); return r && (r.fac ? r.fac.id : r.id); },

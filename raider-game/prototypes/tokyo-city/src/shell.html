@@ -131,6 +131,40 @@ button { font: inherit; color: inherit; }
 .mk .bdg { position: absolute; left: 50%; top: -14px; transform: rotate(45deg) translateX(-10%); font: 700 9.5px/1 system-ui; font-style: normal; padding: 2px 4px; border-radius: 6px; background: #f2c94c; color: #2a2205; white-space: nowrap; pointer-events: none; }
 .mk.c-store .pin { border-color: #1f7a5a; } .mk.c-store .pin svg { fill: #1f7a5a; }
 .p-rows .ids { font-size: 10.5px; color: var(--ink-2); word-break: break-all; }
+
+/* ---------- Phase 3: map-driven navigation ---------- */
+#app.picking #view { cursor: crosshair; }
+#app.picking::after { content: "移転先のビルをタップ"; position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 70px); transform: translateX(-50%); background: #c9a227; color: #231a02; font-weight: 700; padding: 6px 14px; border-radius: 999px; pointer-events: none; }
+.p-acts .btn.locked { opacity: .62; }
+.p-acts .btn small { margin-left: 6px; font-size: 10px; font-weight: 600; opacity: .75; }
+.p-acts .btn .lk { margin-right: 4px; }
+.p-acts .btn.fav.on { color: #8a6a00; border-color: #c9a227; }
+.p-mock, .mocknote { font-size: 10.5px; color: var(--ink-2); margin: 8px 0 0; }
+.fs { position: absolute; left: max(8px, env(safe-area-inset-left, 0px)); right: max(8px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); height: 62%; overflow: auto; border-radius: 20px; padding: 12px 16px 16px; transform: translateY(24px); opacity: 0; transition: transform .22s ease, opacity .22s ease; z-index: 6; }
+.fs.open { transform: none; opacity: 1; }
+#app.fs-open .panel, #app.fs-open .bottom, #app.fs-open .cam { display: none; }
+.fs-head { display: flex; align-items: center; gap: 8px; position: sticky; top: -12px; background: inherit; padding-top: 2px; }
+.fs-tt { flex: 1; min-width: 0; } .fs-title { margin: 0; font-size: 18px; } .fs-sub { font-size: 12px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fs-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; font-size: 11px; color: var(--ink-2); }
+.fs-status { padding: 2px 8px; border-radius: 999px; font-weight: 700; } .st-mock { background: #dff2e8; color: #12603e; } .st-none { background: #f3e6d0; color: #7a4d0b; } .st-map { background: #dfeaf7; color: #1d4f86; }
+.fs-body .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 6px 0 10px; } .fs-body .kv div { background: var(--glass-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; } .fs-body .kv span { display: block; font-size: 11px; color: var(--ink-2); }
+.fs-body .row, .sheet .row { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 8px 10px; margin: 4px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--glass-2); color: var(--ink); text-align: left; font: inherit; }
+.fs-body .orow, .sheet .orow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.fs-body .btnrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } .fs-body .btnrow .btn, .orow .btn { min-height: 40px; }
+.fs-body .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; } .fs-body .chip { flex: none; min-height: 36px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); font: inherit; font-size: 12.5px; } .fs-body .chip.on { background: var(--accent); color: #fff; border-color: transparent; }
+.lockbox { border: 1px dashed #c9a227; border-radius: 12px; padding: 12px; background: rgba(201, 162, 39, .08); } .tag.own { background: #c9a227; color: #231a02; border-radius: 6px; padding: 1px 6px; font-size: 11px; }
+.sheet input[type=search] { width: 100%; min-height: 44px; border-radius: 10px; border: 1px solid var(--line); padding: 0 12px; font: inherit; background: var(--glass-2); color: var(--ink); box-sizing: border-box; }
+.sheet .lbl, .fs-body .lbl { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin: 12px 0 2px; }
+#searchbtn { margin-left: auto; }
+#toast.bad { background: #8e2a20; color: #fff; }
+.world { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, #1d3a52, #0d1a26); color: #e7eef5; z-index: 8; opacity: 0; transition: opacity .3s ease; display: flex; flex-direction: column; }
+.world.open { opacity: 1; }
+.w-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: calc(env(safe-area-inset-top, 0px) + 14px) max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px)); } .w-head b { font-size: 20px; display: block; } .w-head small { color: #a9bccc; }
+.wsvg { flex: 1; min-height: 0; padding: 8px; } .wsvg svg { width: 100%; height: 100%; }
+.wsvg .land path { fill: #2f5a3f; stroke: #4f7f5e; stroke-width: 1; } .wsvg .grid line { stroke: rgba(255, 255, 255, .07); }
+.wsvg .pin circle { fill: #6b7c8c; stroke: #0d1a26; stroke-width: 1.5; } .wsvg .pin text { fill: #b9c7d4; font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: #0d1a26; stroke-width: 3px; }
+.wsvg .pin.on circle { fill: #f2c94c; } .wsvg .pin.on text { fill: #fff; font-size: 15px; font-weight: 700; } .wsvg .pin { cursor: pointer; } .wsvg .pin.off { opacity: .8; }
+@media (min-width: 760px) { .fs { left: auto; right: max(16px, env(safe-area-inset-right, 0px)); top: 84px; bottom: 16px; height: auto; width: 420px; } }
 </style>
 <div id="app">
   <canvas id="view" aria-label="東京の3D都市マップ。建物をタップすると機能が開きます"></canvas>
@@ -140,6 +174,7 @@ button { font: inherit; color: inherit; }
   <header class="top">
     <div class="city glass"><b>東京</b><span id="date">2027年1月 第1週</span></div>
     <div class="money glass" aria-label="資金"><div><span>現金</span><b id="cash">12.4億円</b></div><div><span>純資産</span><b id="nw">58.2億円</b></div></div>
+    <button id="searchbtn" class="ib glass" type="button" aria-label="検索・お気に入り"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
     <button id="bell" class="ib glass" type="button" aria-label="通知 3件"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg><i>3</i></button>
   </header>
 
@@ -180,12 +215,18 @@ button { font: inherit; color: inherit; }
     <label class="chk"><input type="checkbox" id="opt-anim"> 車・人・電車を動かす</label>
     <label class="chk"><input type="checkbox" id="opt-fps"> 描画性能を表示</label>
     <div class="row"><span>検証</span><div class="seg"><button type="button" id="bench-run">実機性能テスト（約50秒）</button></div></div>
+    <div class="row"><span>試作の段階</span><div class="seg"><button type="button" data-stage="0">創業前</button><button type="button" data-stage="1">個人投資家</button><button type="button" data-stage="2">大株主</button><button type="button" data-stage="3" aria-pressed="true">経営者</button><button type="button" data-stage="4">財閥</button></div></div>
     <div class="row"><span>本編接続の試作</span><div class="seg"><button type="button" id="demo-ev">ダミーイベントを1つ実行</button><button type="button" id="demo-reset">元に戻す</button></div></div>
     <p class="note">ドラッグで移動、2本指でつまんで拡大・縮小、ひねって回転、2本指を上下でカメラ角度。建物をタップすると機能が開きます。</p>
   </section>
   <section id="notes" class="sheet glass" hidden>
     <h3>通知<button class="ib" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
-    <ul class="notes"><li>証券取引所：日経平均が前週比 <b>+1.2%</b>（試作の表示例）</li><li>銀行：融資枠の見直し期限まで <b>2週</b>（試作の表示例）</li><li>他社本社：大手町重工が決算を発表（試作の表示例）</li></ul>
+    <div class="sbody"></div><p class="note">試作データです。「地図で見る」で該当する施設へ移動します。</p>
+  </section>
+  <section id="search" class="sheet glass" hidden>
+    <h3>検索・お気に入り<button class="ib" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+    <input type="search" placeholder="施設・企業・機能・地区を検索" aria-label="検索">
+    <div class="sbody"></div>
   </section>
   <section id="worldsheet" class="sheet glass" hidden>
     <h3>世界地図<button class="ib" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
@@ -193,6 +234,15 @@ button { font: inherit; color: inherit; }
     <div class="cities"><span class="on">東京</span><span>大阪</span><span>ニューヨーク</span><span>ロンドン</span><span>パリ</span><span>香港</span><span>シンガポール</span><span>上海</span><span>ドバイ</span></div>
   </section>
 
+  <section id="fs" class="fs glass" hidden aria-live="polite">
+    <div class="fs-head"><button id="fs-back" class="ib" type="button" aria-label="施設に戻る"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="fs-tt"><h2 class="fs-title"></h2><div class="fs-sub"></div></div><button id="fs-close" class="ib" type="button" aria-label="閉じて地図に戻る"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="fs-meta"><span class="fs-status"></span><span class="fs-ref"></span></div>
+    <div class="fs-body"></div>
+  </section>
+  <section id="worldmap" class="world" hidden>
+    <div class="w-head"><div><b>世界地図</b><small>都市を選んで入ります。いま制作してあるのは東京だけです。</small></div><button id="world-back" class="btn primary" type="button">東京に入る</button></div>
+    <div class="wsvg"></div>
+  </section>
   <section id="benchbox" class="sheet glass bench" hidden>
     <h3>実機性能テスト<button class="ib" id="bench-close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
     <p id="bench-status" class="note">準備しています</p>

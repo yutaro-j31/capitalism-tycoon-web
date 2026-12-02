@@ -5,6 +5,8 @@
    ===================================================================== */
 'use strict';
 const CE = {};
+/* storage namespace: a QA/test run never touches the normal play state (?qa or ?navtest in the URL) */
+CE.STORE = /[?&#](qa|navtest)\b/.test(typeof location !== 'undefined' ? location.href : '') ? '-test' : '';
 
 /* ---------- deterministic RNG (map only; never the economy's RNG) ---------- */
 CE.rng = function (seed) {

@@ -694,13 +694,18 @@ CE.generate = function (profile, styleId, opts) {
   const emitLot = (l, Gs, bag) => {
     const ov = ST(l.id), md = modelOf(l, ov), fn = CE.ASSETS.types[md.type]; if (!fn) return null;
     const b = { w: l.bw, d: l.bd, floors: md.floors, owned: !!(l.fac && l.fac.entity === 'ent.player'), corner: l.corner, shop: l.shop, res: l.res, shape: l.shape };
-    const sb = (seed ^ CE.hash('b' + l.id)) >>> 0, found = l.base - l.hmin > 0.2;
+    const sb = (seed ^ CE.hash('b' + l.id)) >>> 0, found = l.base - l.hmin > 0.2, owner0 = (ov && ov.owner !== undefined) ? ov.owner : (l.fac ? l.fac.entity : null), logo = state && state.logoOf ? state.logoOf(owner0) : null;
     let res = null;
     for (let L = 0; L < 3; L++) {
       const G = Gs[L]; G.frame(l.cx, l.cz, l.rot, l.base); G.translate(0, 0, l.off); G.ao = true; G.aoY = l.base;
       if (found) G.box('wall', -l.bw / 2 - 0.4, l.hmin - l.base - 0.3, -l.bd / 2 - 0.4, l.bw / 2 + 0.4, 0.06, l.bd / 2 + 0.4, CE.mul(P.bank, 0.92), null, 1); /* retaining plinth on slopes */
       const r = fn(G, ctxFor(sb, L, G, bag), b) || { h: 10 }; if (!res) res = r;
       if (L < 2 && ov) overlays(G, L, l, ov, r);
+      if (logo && r.h > 9 && md.type !== 'construction') { /* the owner's sign on the roof edge, facing the street (changes with ownership / acquisition) */
+        const c = CE.C(logo.color), sw = Math.min(l.bw * 0.62, 16), zz = l.bd / 2 - 1.2;
+        G.box('wall', -sw / 2, r.h - 0.2, zz - 0.35, sw / 2, r.h + 2.6, zz, c, CE.mul(c, 0.7), 1);
+        if (L < 2) G.box('wall', -sw * 0.16, r.h + 0.4, zz + 0.01, sw * 0.16, r.h + 2.0, zz + 0.06, [0.95, 0.95, 0.93], [0.6, 0.6, 0.58], 0);
+      }
       G.ao = false; G.aoY = 0; G.identity();
     }
     const fe = l.fac ? l.fac.entity : null;
