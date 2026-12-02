@@ -23,8 +23,8 @@
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; /* static city: redraw shadows only when the view or the light changes */
   /* context loss: keep the page, rebuild every GPU resource when the browser gives the context back */
-  let lostAt = 0;
-  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lostAt = performance.now(); $('#loading').hidden = false; $('#loading-msg').textContent = '描画を復旧しています（GPU のメモリが不足しました）'; setTimeout(() => { if (lostAt) { fatal('描画を復旧できませんでした', '画面を再読み込みしてください。描画品質を「低」にすると起きにくくなります。'); $('#fatal-retry').hidden = false; } }, 8000); });
+  let lostAt = 0, staleGL = false; /* after a context loss the old GL objects belong to a dead context: drop them, never delete them */
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lostAt = performance.now(); staleGL = true; $('#loading').hidden = false; $('#loading-msg').textContent = '描画を復旧しています（GPU のメモリが不足しました）'; setTimeout(() => { if (lostAt) { fatal('描画を復旧できませんでした', '画面を再読み込みしてください。描画品質を「低」にすると起きにくくなります。'); $('#fatal-retry').hidden = false; } }, 8000); });
   canvas.addEventListener('webglcontextrestored', () => { lostAt = 0; build(st.style).catch(err => fatal('都市を再生成できませんでした', String(err))); });
   $('#fatal-retry').addEventListener('click', () => location.reload());
 
@@ -78,15 +78,17 @@
      ?lod=global reproduces the Phase 2 behaviour (one level for the whole city) for comparison. */
   let LOD = -1; const pvM = new THREE.Matrix4();
   const lodFor = span => { if (st.forceLod != null) return st.forceLod; const L = LOD < 0 ? 1 : LOD; if (L === 0) return span > 200 ? (span > 700 ? 2 : 1) : 0; if (L === 1) return span < 170 ? 0 : span > 700 ? 2 : 1; return span < 620 ? (span < 170 ? 0 : 1) : 2; };
+  /* runtime objects (thousands of trees, cars, people) drop detail earlier than buildings do */
+  let RTL = -1; const rtLodFor = span => { if (st.forceLod != null) return st.forceLod; const L = RTL < 0 ? 1 : RTL; if (L === 0) return span > 200 ? (span > 470 ? 2 : 1) : 0; if (L === 1) return span < 170 ? 0 : span > 470 ? 2 : 1; return span < 420 ? (span < 170 ? 0 : 1) : 2; };
   const LM = { cur: new Map(), supShown: new Map(), budget: 440000, target: 470000, other: 0, step: 8, pending: false, stats: { tris: 0, groups: 0, L: [0, 0, 0], super: 0, demoted: 0 } };
   const corner = new THREE.Vector3();
   const boxOnScreen = (b, m) => { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (let k = 0; k < 8; k++) { corner.set(k & 1 ? b[3] : b[0], k & 2 ? b[4] : b[1], k & 4 ? b[5] : b[2]).applyMatrix4(pvM); if (corner.x < x0) x0 = corner.x; if (corner.x > x1) x1 = corner.x; if (corner.y < y0) y0 = corner.y; if (corner.y > y1) y1 = corner.y; } const k = 1 + (m || 0.05); return x1 > -k && x0 < k && y1 > -k && y0 < k ? Math.hypot((x0 + x1) / 2, (y0 + y1) / 2) : -1; };
   function updateLOD() {
     if (!city) return;
     cam.updateMatrixWorld(); pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
-    const L = lodFor(camS.span), changed = L !== LOD; LOD = L;
-    if (changed) { city.baseMeshes.forEach(m => { if (m.userData.slot === 'mark' || m.userData.slot === 'furn') m.visible = L < 2; }); renderer.shadowMap.needsUpdate = true; }
-    if (rt) rt.setView(L, pvM.elements);
+    const L = lodFor(camS.span), changed = L !== LOD; LOD = L; if (city && !city.baseMeshes) return;
+    if (changed) renderer.shadowMap.needsUpdate = true; city.baseMeshes.forEach(m => { if (m.userData.slot === 'mark' || m.userData.slot === 'furn') m.visible = (LODMODE === 'global' ? L : rtLodFor(camS.span)) < 2; });
+    const RL = LODMODE === 'global' ? L : rtLodFor(camS.span); RTL = RL; if (rt) rt.setView(RL, pvM.elements);
     const ppm = (canvas.clientHeight || 800) / camS.span, ff = Math.sqrt(Math.max(0.25, Math.cos(camS.pitch))), want = new Map(), vis = [];
     for (const gr of city.groups.values()) {
       const d = boxOnScreen(gr.bbox, 0.08), prev = LM.cur.has(gr.key) ? LM.cur.get(gr.key) : 2; let t;
@@ -162,10 +164,11 @@
   async function build(styleId) {
     const ld = $('#loading'); ld.hidden = false; $('#loading-msg').textContent = `東京を生成しています（${CE.STYLES[styleId].name}）`;
     await new Promise(r => setTimeout(r, 30));
-    if (rt) { rt.dispose(); rt = null; }
-    if (city) { scene.remove(city.root); CE.disposeTree(city.root); city = null; }
+    if (rt) { if (staleGL) scene.remove(rt.group); else rt.dispose(); rt = null; }
+    if (city) { scene.remove(city.root); if (!staleGL) CE.disposeTree(city.root); city = null; }
     clearSelection();
-    if (env) { env.dispose(); env = null; }
+    if (env) { if (!staleGL) { if (env.userData.rt) env.userData.rt.dispose(); else env.dispose(); } env = null; }
+    if (staleGL && sun.shadow.map) sun.shadow.map = null; staleGL = false;
     if (styleId === 'B') env = CE.makeEnv(renderer, '#9fb8cf', '#dfe7ec', '#6f6a62');
     const t0 = performance.now();
     city = CE.generate(PROFILE, styleId, { envMap: env, renderer, state: CS }); LOD = -1; LM.cur.clear();
@@ -216,7 +219,7 @@
       host.appendChild(el); markers.push({ el, rec, kind, prio, v: new THREE.Vector3(...rec.top) });
     };
     for (const { rec } of FAC) add(rec, 'fac', rec.fac.owned ? 3 : 2);
-    for (const r of city.buildings) if (!r.fac && (r.owner && (ownedBySelf(r.owner) || relOf(r.owner) === 'rival') || r.status || r.vacancy > 0)) add(r, 'prop', ownedBySelf(r.owner) ? 2.5 : 1.5);
+    for (const r of city.buildings) if (!r.fac && (r.owner && (ownedBySelf(r.owner) || relOf(r.owner) === 'rival') || r.status || r.vacancy > 0 || r.store)) add(r, 'prop', ownedBySelf(r.owner) ? 2.5 : 1.5);
     for (const r of city.landmarks) if (!r.fac && r.kind === 'landmark') add(r, 'landmark', 1);
   }
   const pv = new THREE.Vector3();
@@ -315,7 +318,7 @@
 
   /* ---------- input: one-finger pan, pinch zoom + twist rotate, two-finger tilt, wheel, right-drag ---------- */
   const ptr = new Map(); let gest = null, moved = 0, downT = 0, vel = { x: 0, y: 0 }, lastMove = 0;
-  canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); tw = null; vel = { x: 0, y: 0 };
+  canvas.addEventListener('pointerdown', e => { try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* synthetic or already released pointer */ } ptr.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); tw = null; vel = { x: 0, y: 0 };
     if (ptr.size === 1) { moved = 0; downT = performance.now(); gest = { mode: e.button === 2 || e.shiftKey ? 'orbit' : 'pan' }; }
     if (ptr.size === 2) { const [a, b] = [...ptr.values()]; gest = { mode: 'pinch', d: Math.hypot(a.x - b.x, a.y - b.y), ang: Math.atan2(b.y - a.y, b.x - a.x), my: (a.y + b.y) / 2 }; moved = 99; } });
   canvas.addEventListener('pointermove', e => {
@@ -426,7 +429,7 @@
   const pidOf = id => { if (!city || !id) return null; if (city.lots.some(l => l.id === id)) return id; const m = /^B:(.+):\d+$/.exec(id); if (m) return m[1]; const f = FAC.find(q => q.f.id === id); if (f) return f.rec.parcelId || f.f.anchorId; return null; };
   const lotOf = pid => city.lots.find(l => l.id === pid);
   const anchorOf = pid => { const l = lotOf(pid); return l ? { x: +l.cx.toFixed(2), z: +l.cz.toFixed(2) } : null; };
-  const pub = r => r && ({ parcelId: r.parcelId, buildingId: r.buildingId, districtId: PROFILE.id + ':' + r.districtId, subAreaId: r.subAreaId, modelId: r.modelId, type: r.kind, floors: r.floors, height: Math.round(r.h), owner: r.owner || null, status: r.status, vacancy: r.vacancy, store: r.store, facilityId: r.fac ? r.fac.id : null });
+  const pub = r => r && JSON.parse(JSON.stringify({ parcelId: r.parcelId, buildingId: r.buildingId, districtId: PROFILE.id + ':' + r.districtId, subAreaId: r.subAreaId, modelId: r.modelId, type: r.kind, floors: r.floors, height: Math.round(r.h), owner: r.owner || null, status: r.status, vacancy: r.vacancy, store: r.store, facilityId: r.fac ? r.fac.id : null }));
 
   /* ---------- public API for a game (and for tests) ---------- */
   const listeners = [];

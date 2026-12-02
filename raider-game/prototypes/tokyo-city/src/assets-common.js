@@ -168,13 +168,14 @@ CE.ASSETS = {};
 
   /* ---------- roof kit ---------- */
   A.roof = function (g, c, x0, x1, z0, z1, y, o) {
-    o = o || {}; const r1 = c.R(), r2 = c.R(), r3 = c.R(), r4 = c.R(); /* always the same draws, whatever the LOD */ if (c.lod === 2) return;
+    o = o || {}; const r1 = c.R(), r2 = c.R(), r3 = c.R(), r4 = c.R(); /* always the same draws, whatever the LOD */
     const D = c.S.detail, Rd = c.Rd, w = x1 - x0, d = z1 - z0, metal = c.P.metal, frame = o.frame || c.P.frame, L0 = c.lod === 0;
     if (o.parapet !== false && L0) {
       const t = 0.3, h = 1.1;
       g.box('wall', x0, y, z0, x1, y + h, z0 + t, frame, null, 1); g.box('wall', x0, y, z1 - t, x1, y + h, z1, frame, null, 1);
       g.box('wall', x0, y, z0 + t, x0 + t, y + h, z1 - t, frame, null, 1); g.box('wall', x1 - t, y, z0 + t, x1, y + h, z1 - t, frame, null, 1);
     }
+    if (o.parapet !== false && c.lod === 1) g.box('wall', x0, y, z0, x1, y + 0.9, z1, frame, null, 3); /* mid LOD: the parapet as one band */
     let mx = 0, mz = 0;
     if (o.mech) { const mw = w * o.mech, md = d * o.mech; mx = (x0 + x1) / 2 + (r1 - 0.5) * (w - mw) * 0.5; mz = (z0 + z1) / 2 + (r2 - 0.5) * (d - md) * 0.5;
       g.box('wall', mx - mw / 2, y, mz - md / 2, mx + mw / 2, y + 4.2, mz + md / 2, mul(c.P.roof, 0.95 + r3 * 0.1), null, 1);
@@ -191,6 +192,7 @@ CE.ASSETS = {};
       if (o.cool && D.roofKit >= 1) { const cx = x0 + w * 0.22, cz = z1 - d * 0.25; g.cyl('metal', cx, y, cz, 1.7, 1.4, 3.2, 10, mul(metal, 0.95 + r4 * 0.1)); g.cyl('metal', cx, y + 3.2, cz, 1.4, 1.4, 0.4, 10, mul(metal, 0.5)); }
     }
     if (o.tank) { const tx = x0 + w * 0.75, tz = z0 + d * 0.3; if (L0) for (const [ox, oz] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) g.box('metal', tx + ox - 0.1, y, tz + oz - 0.1, tx + ox + 0.1, y + 2, tz + oz + 0.1, metal); g.cyl('metal', tx, y + 2, tz, 1.4, 1.4, 2.2, segs(c, 12), mul(metal, 0.96 + r4 * 0.08)); }
+    if (c.lod === 2) return; /* far LOD keeps the roof silhouette (plant room, water tank) and nothing smaller */
     if (o.antenna) { const ax = x0 + w * 0.3, az = z0 + d * 0.3; g.beam('metal', [ax, y, az], [ax, y + o.antenna, az], 0.4, 0.4, metal); g.boxc('wall', ax, y + o.antenna, az, 0.6, 0.6, 0.6, CE.C('#a01010'), CE.C('#ff3020')); }
     if (o.heli) { /* emergency helipad: dark pad, white edge and H (tall buildings in Tokyo carry one) */
       const s = Math.min(w, d) * 0.62, hx = (x0 + x1) / 2, hz = (z0 + z1) / 2, yy = y + 0.04, wh = c.P.mark;
@@ -210,6 +212,11 @@ CE.ASSETS = {};
     if (c.lod === 2) return; const gl = V(o && o.glass || CE.mul(c.P.glass[0] || c.P.glass, 0.8), c.Rd, 0.05);
     g.quad('glass', [x0, 0.25, zf + 0.05], [x1, 0.25, zf + 0.05], [x1, h, zf + 0.05], [x0, h, zf + 0.05], [0, 0, 1], gl, mul(c.P.lit, 1.3));
     if (c.lod === 0) for (let x = x0 + 2; x < x1 - 0.5; x += 2) g.box('wall', x - 0.06, 0.25, zf, x + 0.06, h, zf + 0.12, c.P.frameDark, null, 1);
+    if (x1 - x0 > 4 && (!o || o.fascia !== false)) { /* fascia sign over the shop front (lit at night) and a recessed entrance */
+      const sg = c.P.sign, sc = sg[((c.seed >>> 3) + Math.round(Math.abs(x0) * 7)) % sg.length], fy = Math.min(h - 0.1, 3.2); /* colour from the seed, not an RNG: identical in every LOD */
+      g.box('wall', x0 + 0.2, fy, zf + 0.06, x1 - 0.2, fy + 0.75, zf + 0.32, sc, mul(CE.mix(sc, [1, 1, 1], 0.3), 0.8), 0);
+      if (c.lod === 0) { const ex = (x0 + x1) / 2 + (((c.seed >>> 5) % 100) / 100 - 0.5) * (x1 - x0) * 0.4; g.quad('wall', [ex - 0.9, 0.25, zf + 0.08], [ex + 0.9, 0.25, zf + 0.08], [ex + 0.9, 2.5, zf + 0.08], [ex - 0.9, 2.5, zf + 0.08], [0, 0, 1], mul(c.P.frameDark, 0.6), mul(c.P.lit, 0.5)); g.box('wall', ex - 1.2, 0.15, zf + 0.08, ex + 1.2, 0.25, zf + 1.1, mul(c.P.walk || c.P.frame, 0.95), null, 1); }
+    }
   };
   A.awning = function (g, c, x0, x1, y, zf, depth, colr) { if (c.lod === 2) return; const d = depth || 1.4; g.quad('wall', [x0, y, zf], [x1, y, zf], [x1, y - 0.7, zf + d], [x0, y - 0.7, zf + d], [0, 0.9, 0.44], colr); if (c.lod === 0) g.quad('wall', [x0, y - 0.7, zf + d], [x1, y - 0.7, zf + d], [x1, y - 1.0, zf + d], [x0, y - 1.0, zf + d], [0, 0, 1], CE.mul(colr, 0.85)); };
   /* vertical blade sign perpendicular to the facade with stacked "characters" (Japanese signs read top to bottom) */

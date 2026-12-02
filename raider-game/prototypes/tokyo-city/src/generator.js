@@ -292,7 +292,7 @@ CE.generate = function (profile, styleId, opts) {
 
   const LMA = (CE.CITY_ASSETS && CE.CITY_ASSETS[profile.id]) || {};
   /* ---------- 8. base geometry ---------- */
-  const g = new CE.Geo(660); g.lod = 'base'; g.terrain = Ter; /* terrain, roads, parks, infrastructure: drapes over the hills */
+  const g = new CE.Geo(660); g.lod = 'base'; g.terrain = Ter; g.alias = { metal: 'wall', green: 'ground' }; /* terrain, roads, parks, infrastructure: drapes over the hills */
   const root = new THREE.Group(); root.name = 'city';
   const toW = (G, lx, ly, lz) => { const e = G.m.elements; return [e[0] * lx + e[4] * ly + e[8] * lz + e[12], e[1] * lx + e[5] * ly + e[9] * lz + e[13], e[2] * lx + e[6] * ly + e[10] * lz + e[14]]; };
   const yawW = (G, ly) => { const e = G.m.elements; return Math.atan2(e[8], e[10]) + ly; };
@@ -324,7 +324,7 @@ CE.generate = function (profile, styleId, opts) {
     const zs = []; for (let z = tz0; z < tz1; z += 8) zs.push(z); zs.push(tz1);
     const tiles = new Map(), tileOf = (x, z) => Math.floor(x / 240) + ',' + Math.floor(z / 240);
     const nrm = (x, z) => { const gx = H(x + 0.8, z) - H(x - 0.8, z), gz = H(x, z + 0.8) - H(x, z - 0.8), l = Math.hypot(gx / 1.6, 1, gz / 1.6); return [-gx / 1.6 / l, 1 / l, -gz / 1.6 / l]; };
-    const col = (x) => CE.mix(P.ground, P.grass, 0.22 * CE.smooth(-470, -560, x));
+    const col = (x, z) => { const h = H(x, z), t = h > 0 ? 0.9 + Math.min(0.16, h * 0.006) : 1; return CE.mul(CE.mix(P.ground, P.grass, 0.22 * CE.smooth(-470, -560, x)), t); };
     for (let j = 0; j + 1 < zs.length; j++) {
       const za = zs[j], zb = zs[j + 1];
       let i = 0;
@@ -333,7 +333,7 @@ CE.generate = function (profile, styleId, opts) {
         const flat = q => H(xs[q], za) === 0 && H(xs[q], zb) === 0;
         if (flat(i) && flat(i + 1)) { while (k + 1 < xs.length && flat(k + 1) && xs[k + 1] - xa < 240) k++; }
         const xb = xs[k], key = tileOf((xa + xb) / 2, (za + zb) / 2); let t = tiles.get(key); if (!t) { t = { p: [], n: [], c: [] }; tiles.set(key, t); }
-        const V = [[xa, za], [xb, za], [xb, zb], [xa, zb]].map(([x, z]) => ({ p: [x, H(x, z), z], n: nrm(x, z), c: col(x) }));
+        const V = [[xa, za], [xb, za], [xb, zb], [xa, zb]].map(([x, z]) => ({ p: [x, H(x, z), z], n: nrm(x, z), c: col(x, z) }));
         for (const q of [V[0], V[3], V[2], V[0], V[2], V[1]]) { t.p.push(...q.p); t.n.push(...q.n); t.c.push(...q.c); }
         i = k;
       }
@@ -693,7 +693,7 @@ CE.generate = function (profile, styleId, opts) {
   };
   const lmRecs = new Map();
   const emitGroup = (gr) => {
-    const Gs = [new CE.Geo(1e9), new CE.Geo(1e9), new CE.Geo(1e9)], bag = { trees: [], cars: [] }; Gs.forEach((G, i) => { G.lod = i; G.setTile(0, 0); });
+    const Gs = [new CE.Geo(1e9), new CE.Geo(1e9), new CE.Geo(1e9)], bag = { trees: [], cars: [] }; Gs.forEach((G, i) => { G.lod = i; G.setTile(0, 0); if (i === 1) G.alias = { green: 'wall', metal: 'wall', glassM: 'glass' }; if (i === 2) G.alias = { green: 'wall', metal: 'wall', glassM: 'wall', glass: 'wall' }; });
     const built = [];
     if (gr.kind === 'landmark') { const rec = emitLandmark(gr, Gs, bag); lmRecs.set(gr.key, rec); built.push(rec); }
     else for (const l of gr.lots) { const rec = emitLot(l, Gs, bag); if (rec) built.push(rec); }

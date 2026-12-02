@@ -43,6 +43,7 @@ class Geo {
   }
   setTile(x, z) { this.tileKey = Math.floor(x / this.tileSize) + ',' + Math.floor(z / this.tileSize); }
   buf(slot) {
+    if (this.alias && this.alias[slot]) slot = this.alias[slot]; /* coarser LODs fold small material families together: fewer draw calls */
     const k = slot + '|' + this.tileKey; let b = this.slots.get(k);
     if (!b) { b = { slot, tile: this.tileKey, p: [], n: [], c: [], e: [], u: [], gl: [], k: [] }; this.slots.set(k, b); }
     return b;
@@ -60,7 +61,7 @@ class Geo {
     const NX = m[0] * nx + m[4] * ny + m[8] * nz, NY = m[1] * nx + m[5] * ny + m[9] * nz, NZ = m[2] * nx + m[6] * ny + m[10] * nz;
     let k = 1; if (this.ao && Math.abs(NY) < 0.5) k = 0.64 + 0.36 * Math.min(1, Math.max(0, Y - this.aoY) / this.aoH); /* baked ground occlusion on walls */
     const T = this.terrain;
-    if (T && T.inside(X, Z)) { const h = T.h(X, Z); if (NY > 0.9) { const gx = T.h(X + 0.6, Z) - T.h(X - 0.6, Z), gz = T.h(X, Z + 0.6) - T.h(X, Z - 0.6), l = Math.hypot(gx / 1.2, 1, gz / 1.2); b.p.push(X, Y + h, Z); b.n.push(-gx / 1.2 / l, 1 / l, -gz / 1.2 / l); } else { b.p.push(X, Y + h, Z); b.n.push(NX, NY, NZ); } }
+    if (T && T.inside(X, Z)) { const h = T.h(X, Z); if (h > 0) { const t = 0.9 + Math.min(0.16, h * 0.006); c = [c[0] * t, c[1] * t, c[2] * t]; } /* hypsometric tint: valley floors darker, ridges lighter */ if (NY > 0.9) { const gx = T.h(X + 0.6, Z) - T.h(X - 0.6, Z), gz = T.h(X, Z + 0.6) - T.h(X, Z - 0.6), l = Math.hypot(gx / 1.2, 1, gz / 1.2); b.p.push(X, Y + h, Z); b.n.push(-gx / 1.2 / l, 1 / l, -gz / 1.2 / l); } else { b.p.push(X, Y + h, Z); b.n.push(NX, NY, NZ); } }
     else { b.p.push(X, Y, Z); b.n.push(NX, NY, NZ); }
     b.c.push(c[0] * k, c[1] * k, c[2] * k); b.e.push(e[0], e[1], e[2]);
     this.verts++;
@@ -349,7 +350,9 @@ CE.makeEnv = function (renderer, top, mid, bottom) {
   const bm = new THREE.MeshBasicMaterial({ color: 0x8a96a0 });
   for (let i = 0; i < 18; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(4 + (i % 3) * 3, 6 + (i * 7 % 11), 4), bm); const ang = i / 18 * Math.PI * 2; m.position.set(Math.cos(ang) * 40, -2, Math.sin(ang) * 40); scene.add(m); }
   const pm = new THREE.PMREMGenerator(renderer); const rt = pm.fromScene(scene, 0.02); pm.dispose();
-  geo.dispose(); return rt.texture;
+  geo.dispose(); scene.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+  rt.texture.userData.rt = rt; /* dispose the whole render target, not only its texture */
+  return rt.texture;
 };
 
 /* dispose everything under an object */
