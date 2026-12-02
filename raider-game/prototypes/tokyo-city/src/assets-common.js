@@ -21,9 +21,9 @@ CE.ASSETS = {};
     const D = c.S.detail, R = c.R, F = Geo.faces(x0, x1, z0, z1), top = y0 + n * fh;
     for (let i = 0; i < n; i++) {
       const y = y0 + i * fh;
-      for (const f of F) {
-        const L = R() < o.lit;
-        g.rectF('glass', f, 0.4, f.len - 0.4, y, y + fh, -0.3, V(o.glass, R, 0.06), L ? lit(c) : null);
+      for (const f of F) { /* glazing in office-width groups so each lights on its own at night */
+        const gc = V(o.glass, R, 0.05), ng = Math.max(1, Math.round((f.len - 0.8) / 6)), gw = (f.len - 0.8) / ng;
+        for (let k = 0; k < ng; k++) g.rectF('glass', f, 0.4 + k * gw, 0.4 + (k + 1) * gw, y, y + fh, -0.3, V(gc, R, 0.02), R() < o.lit ? lit(c) : null);
       }
       if (i % D.bandEvery === 0) g.box('wall', x0 - 0.04, y, z0 - 0.04, x1 + 0.04, y + fh * o.band, z1 + 0.04, o.frame, null, 3);
     }

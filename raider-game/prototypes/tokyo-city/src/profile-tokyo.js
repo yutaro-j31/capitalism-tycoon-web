@@ -90,7 +90,7 @@ CE.PROFILES.tokyo = {
     { id: 're', name: '不動産会社', sub: '京橋エステート', cat: 're', type: 'office', at: [110, 70], min: [16, 16], fn: ['不動産投資', '物件管理'] },
     { id: 'rival1', name: '他社本社', sub: '新宿ホールディングス', cat: 'rival', type: 'tower', at: [-330, 80], min: [34, 34], fn: ['企業情報', '買収'] },
     { id: 'rival2', name: '他社本社', sub: '大手町重工', cat: 'rival', type: 'hq', at: [-40, 110], min: [38, 38], fn: ['企業情報', '買収'] },
-    { id: 'factory', name: '工場', sub: '芝浦工場', cat: 'factory', type: 'factory', at: [300, 60], min: [44, 40], fn: ['生産', '設備投資'] },
+    { id: 'factory', name: '工場', sub: '芝浦工場', cat: 'factory', type: 'factory', at: [300, 60], min: [36, 32], fn: ['生産', '設備投資'] },
     { id: 'home', name: '自宅', sub: 'あなたの自宅', cat: 'home', type: 'house', at: [200, 300], min: [12, 14], owned: true, fn: ['個人資産'] },
     { id: 'news', name: '新聞社', sub: 'キャピタリア経済新聞', cat: 'news', type: 'public', at: [-70, -160], min: [32, 30], fn: ['経済ニュース'] },
   ],

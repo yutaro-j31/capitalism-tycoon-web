@@ -56,7 +56,6 @@ CE.generate = function (profile, styleId, opts) {
   ras.fillFn((x, z) => Math.abs(z - riverZ(x)) < RW + profile.river.promenade, LU.BANK, [LU.LAND]);
   ras.fillFn((x, z) => !inIsland(x, z) && x > coastX(z) - 9, LU.BANK, [LU.LAND]);
   for (const rl of profile.rails) ras.fill(rl.x - rl.w / 2 - 1, pl.z0, rl.x + rl.w / 2 + 1, pl.z1, LU.RAIL, [LU.LAND, LU.BANK, LU.WALK]);
-  ras.fill(237, -210, 256, 236, LU.RESERVED, [LU.LAND, LU.BANK]); /* expressway corridor along the waterfront */
   const br = profile.bridge; if (br) { ras.fill(br.xa - 14, br.z - 22, br.xa + 10, br.z + 22, LU.RESERVED, [LU.LAND, LU.BANK, LU.WALK]); ras.fill(br.xb - 10, br.z - 22, br.xb + 22, br.z + 22, LU.RESERVED, [LU.LAND, LU.BANK]); }
   for (const p of profile.parks) ras.fill(p.rect[0], p.rect[1], p.rect[2], p.rect[3], LU.PARK, [LU.LAND, LU.BANK]);
   for (const p of profile.plazas || []) ras.fill(p.rect[0], p.rect[1], p.rect[2], p.rect[3], LU.PLAZA, [LU.LAND]);
@@ -92,14 +91,15 @@ CE.generate = function (profile, styleId, opts) {
   }
   const rotOf = f => ({ S: 0, N: Math.PI, E: Math.PI / 2, W: -Math.PI / 2 })[f];
   const localWD = l => (l.front === 'E' || l.front === 'W') ? [l.D, l.W] : [l.W, l.D];
-  const MIN = { tower: [30, 30], hq: [40, 40], dept: [30, 26], hotel: [30, 30], condo: [26, 26], commercial: [12, 14], office: [14, 14], apartment: [14, 16], house: [8, 11], restaurant: [7, 10], konbini: [16, 24], warehouse: [30, 26], factory: [42, 38], public: [30, 28], embassy: [28, 28], bank: [24, 26], exchange: [30, 30], shrine: [18, 22], parking: [12, 12], station: [30, 30] };
+  const MIN = { tower: [30, 30], hq: [40, 40], dept: [30, 26], hotel: [30, 30], condo: [26, 26], commercial: [12, 14], office: [14, 14], apartment: [14, 16], house: [8, 11], restaurant: [7, 10], konbini: [16, 24], warehouse: [30, 26], factory: [36, 32], public: [30, 28], embassy: [28, 28], bank: [24, 26], exchange: [30, 30], shrine: [18, 22], parking: [12, 12], station: [30, 30] };
   const MAX = { house: [20, 22], restaurant: [14, 18], konbini: [30, 36] };
   const fits = (t, l) => { const [w, d] = localWD(l), m = MIN[t], M = MAX[t]; return w >= m[0] && d >= m[1] && (!M || (w <= M[0] && d <= M[1])); };
 
   /* facilities: the nearest suitable street-facing lot */
   for (const f of profile.facilities) {
     let best = null, bd = 1e9;
-    for (const l of lots) { if (l.fac || l.frontage < 4) continue; const [w, d] = localWD(l); if (w < f.min[0] || d < f.min[1] || !fits(f.type, l)) continue; const dd = Math.hypot(l.cx - f.at[0], l.cz - f.at[1]); if (dd < bd) { bd = dd; best = l; } }
+    const ok = (l, k) => { if (l.fac || l.frontage < 4) return false; const [w, d] = localWD(l), m = MIN[f.type]; return w >= Math.max(f.min[0], m[0]) * k && d >= Math.max(f.min[1], m[1]) * k; }; /* a facility may take a larger lot than its type normally would */
+    for (const [rad, k] of [[150, 1], [150, 0.85], [400, 0.85], [2000, 0.7]]) { for (const l of lots) { if (!ok(l, k)) continue; const dd = Math.hypot(l.cx - f.at[0], l.cz - f.at[1]); if (dd < rad && dd < bd) { bd = dd; best = l; } } if (best) break; }
     if (best) { best.fac = f; best.type = f.type; }
   }
   /* zoning -> building type per lot */
@@ -310,9 +310,11 @@ CE.generate = function (profile, styleId, opts) {
   /* ---------- Metropolitan Expressway: over the river, along the waterfront, onto the bridge ---------- */
   const ew = profile.expressway, exPts = [];
   if (ew) {
-    for (let x = -1400; x <= 246; x += 12) exPts.push([x, ew.y, riverZ(x)]);
-    const zr = riverZ(246); for (let z = zr; z <= 150; z += 12) exPts.push([246, ew.y, z]);
-    for (let k = 1; k <= 8; k++) { const t = k / 8; exPts.push([CE.lerp(246, br.xa, t), CE.lerp(ew.y, br.deck + 1.4, t * t * (3 - 2 * t)), CE.lerp(158, br.z, t)]); }
+    /* along the river to its mouth, then on piers just off the seawall, then up onto the bridge */
+    let xm = -1400; for (; xm < 600; xm += 12) { if (xm + 20 > coastX(riverZ(xm))) break; exPts.push([xm, ew.y, riverZ(xm)]); }
+    const z0e = riverZ(xm) + RW + 14; exPts.push([coastX(z0e) + 9, ew.y, z0e]);
+    for (let z = z0e + 12; z <= br.z - 70; z += 12) exPts.push([coastX(z) + 9, ew.y, z]);
+    const xs0 = coastX(br.z - 70) + 9; for (let k = 1; k <= 8; k++) { const t = k / 8; exPts.push([CE.lerp(xs0, br.xa, t), CE.lerp(ew.y, br.deck + 1.4, t * t * (3 - 2 * t)), CE.lerp(br.z - 70, br.z, Math.sin(t * Math.PI / 2))]); }
     for (let i = 0; i + 1 < exPts.length; i++) {
       const a = exPts[i], b = exPts[i + 1]; g.setTile(a[0], a[2]);
       g.beam('wall', [a[0], a[1] - 0.8, a[2]], [b[0], b[1] - 0.8, b[2]], ew.w, 1.6, CE.mul(P.bank, 1.05));
