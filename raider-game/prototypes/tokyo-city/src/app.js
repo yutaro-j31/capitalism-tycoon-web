@@ -45,6 +45,12 @@
   const camS = { tx: -40, tz: -20, yaw: Math.PI / 4, pitch: Math.atan(1 / Math.SQRT2), span: 620 };
   const HOME = Object.assign({}, camS);
   let city = null, rt = null, env = null, dirty = true;
+  /* the economy-facing state: owned by the game in production; here it lives beside the map and is kept
+     across style switches, context loss and reloads (renderer is never the source of truth) */
+  let CS = new CE.CityState(PROFILE);
+  try { const j = JSON.parse(localStorage.getItem('cityproto-state') || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
+  const saveState = () => { try { localStorage.setItem('cityproto-state', JSON.stringify(CS)); } catch (e) { /* ignore */ } };
+  const LODMODE = /[?&#]lod=global/.test(location.href) ? 'global' : 'chunk';
 
   /* ---------- camera ---------- */
   const cdir = new THREE.Vector3(), right = new THREE.Vector3(), fwd = new THREE.Vector3();
@@ -60,16 +66,63 @@
     /* shadows follow the view: a tighter frustum when zoomed in keeps them sharp */
     const sd = CE.clamp(camS.span * 0.9, 160, 1100), L = LIGHT;
     if (L) { sun.position.set(camS.tx + L.sunDir[0] * 900, L.sunDir[1] * 900, camS.tz + L.sunDir[2] * 900); sun.target.position.set(camS.tx, 0, camS.tz); const sc = sun.shadow.camera; sc.left = -sd; sc.right = sd; sc.top = sd; sc.bottom = -sd; sc.near = 50; sc.far = 2400; sc.updateProjectionMatrix(); }
-    renderer.shadowMap.needsUpdate = true; dirty = true; updateLOD();
+    renderer.shadowMap.needsUpdate = true; dirty = true; updateLOD(); if (sel.rec) occDirty = true;
   }
-  /* LOD by on-screen size: with an orthographic camera every building has the same scale, so the
-     visible span (metres per screen height) decides. Hysteresis keeps it from flickering at a threshold. */
+  /* ---------- LOD ----------
+     Runtime objects (trees, cars, people, signals) follow one global level from the zoom.
+     Buildings and landmarks choose a level per spatial chunk (200 m) or per landmark from the projected size
+     of the detail that level adds (orthographic camera: px = feature size x pixels per metre x facade
+     foreshortening), with hysteresis, a triangle budget that demotes the groups farthest from the screen
+     centre first, and staggered promotions so a zoom never adds a burst of geometry in one frame.
+     Far chunks whose 3x3 neighbourhood is entirely far are drawn as one merged super-chunk (fewer draw calls).
+     ?lod=global reproduces the Phase 2 behaviour (one level for the whole city) for comparison. */
   let LOD = -1; const pvM = new THREE.Matrix4();
   const lodFor = span => { if (st.forceLod != null) return st.forceLod; const L = LOD < 0 ? 1 : LOD; if (L === 0) return span > 200 ? (span > 700 ? 2 : 1) : 0; if (L === 1) return span < 170 ? 0 : span > 700 ? 2 : 1; return span < 620 ? (span < 170 ? 0 : 1) : 2; };
+  const LM = { cur: new Map(), supShown: new Map(), budget: 440000, target: 470000, other: 0, step: 8, pending: false, stats: { tris: 0, groups: 0, L: [0, 0, 0], super: 0, demoted: 0 } };
+  const corner = new THREE.Vector3();
+  const boxOnScreen = (b, m) => { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (let k = 0; k < 8; k++) { corner.set(k & 1 ? b[3] : b[0], k & 2 ? b[4] : b[1], k & 4 ? b[5] : b[2]).applyMatrix4(pvM); if (corner.x < x0) x0 = corner.x; if (corner.x > x1) x1 = corner.x; if (corner.y < y0) y0 = corner.y; if (corner.y > y1) y1 = corner.y; } const k = 1 + (m || 0.05); return x1 > -k && x0 < k && y1 > -k && y0 < k ? Math.hypot((x0 + x1) / 2, (y0 + y1) / 2) : -1; };
   function updateLOD() {
-    if (!city) return; const L = lodFor(camS.span), changed = L !== LOD; LOD = L;
-    if (changed) { city.lodMeshes.forEach((ms, i) => ms.forEach(m => { m.visible = i === L; })); city.baseMeshes.forEach(m => { if (m.userData.slot === 'mark' || m.userData.slot === 'furn') m.visible = L < 2; }); renderer.shadowMap.needsUpdate = true; }
-    cam.updateMatrixWorld(); pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); if (rt) rt.setView(L, pvM.elements);
+    if (!city) return;
+    cam.updateMatrixWorld(); pvM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+    const L = lodFor(camS.span), changed = L !== LOD; LOD = L;
+    if (changed) { city.baseMeshes.forEach(m => { if (m.userData.slot === 'mark' || m.userData.slot === 'furn') m.visible = L < 2; }); renderer.shadowMap.needsUpdate = true; }
+    if (rt) rt.setView(L, pvM.elements);
+    const ppm = (canvas.clientHeight || 800) / camS.span, ff = Math.sqrt(Math.max(0.25, Math.cos(camS.pitch))), want = new Map(), vis = [];
+    for (const gr of city.groups.values()) {
+      const d = boxOnScreen(gr.bbox, 0.08), prev = LM.cur.has(gr.key) ? LM.cur.get(gr.key) : 2; let t;
+      if (st.forceLod != null) t = st.forceLod;
+      else if (LODMODE === 'global') t = L;
+      else { const px = gr.feature * ppm * ff; t = px >= (prev === 0 ? 11 : 13) ? 0 : px < (prev === 2 ? 4.8 : 4.2) ? 2 : 1; }
+      if (d < 0 && st.forceLod == null) t = Math.max(t, prev === 2 ? 2 : t); /* off screen: do not promote */
+      want.set(gr.key, t); if (d >= 0) vis.push({ gr, d });
+    }
+    /* triangle budget over what is on screen: demote the farthest from the centre (landmarks last) */
+    let demoted = 0;
+    if (LODMODE === 'chunk' && st.forceLod == null) {
+      LM.budget = Math.max(150000, LM.target - LM.other); /* what is left after ground, roads, trees, cars (measured last frame) */
+      const triOf = () => vis.reduce((s2, v) => s2 + v.gr.tris[want.get(v.gr.key)], 0); let tot = triOf();
+      const order = vis.slice().sort((a, b) => (b.d + (b.gr.kind === 'landmark' ? -1 : 0)) - (a.d + (a.gr.kind === 'landmark' ? -1 : 0)));
+      for (let pass = 0; pass < 2 && tot > LM.budget; pass++) for (const v of order) { const w = want.get(v.gr.key); if (w < 2 && w === pass) { want.set(v.gr.key, w + 1); tot += v.gr.tris[w + 1] - v.gr.tris[w]; demoted++; if (tot <= LM.budget) break; } }
+    }
+    /* apply: demotions at once, promotions a few per frame, central groups first */
+    const promo = []; LM.pending = false;
+    for (const gr of city.groups.values()) { const w = want.get(gr.key), c = LM.cur.has(gr.key) ? LM.cur.get(gr.key) : 2; if (w >= c || !LM.cur.has(gr.key)) LM.cur.set(gr.key, w); else promo.push(gr); }
+    const dOf = new Map(vis.map(v => [v.gr.key, v.d])); promo.sort((a, b) => (dOf.has(a.key) ? dOf.get(a.key) : 9) - (dOf.has(b.key) ? dOf.get(b.key) : 9));
+    const stepN = (LODMODE === 'global' || st.forceLod != null) ? 1e9 : LM.step;
+    promo.forEach((gr, i) => { if (i < stepN) LM.cur.set(gr.key, want.get(gr.key)); else LM.pending = true; });
+    applyLOD(); LM.stats.demoted = demoted;
+  }
+  function applyLOD() {
+    const sup = new Map(); for (const gr of city.groups.values()) if (gr.kind === 'chunk') { const ok = LM.cur.get(gr.key) === 2; sup.set(gr.sup, (sup.has(gr.sup) ? sup.get(gr.sup) : true) && ok); }
+    let changed = false, tris = 0, nL = [0, 0, 0], nS = 0;
+    for (const gr of city.groups.values()) {
+      const L = LM.cur.get(gr.key), useSup = gr.kind === 'chunk' && sup.get(gr.sup);
+      gr.meshes.forEach((list, i) => list.forEach(m => { const v = i === L && !(useSup && i === 2); if (m.visible !== v) { m.visible = v; changed = true; } }));
+      if (boxOnScreen(gr.bbox, 0) >= 0) { nL[L]++; if (!useSup) tris += gr.tris[L]; }
+    }
+    for (const [sk, sp] of city.supers) { const v = !!sup.get(sk); sp.meshes.forEach(m => { if (m.visible !== v) { m.visible = v; changed = true; } }); if (v && boxOnScreen(sp.bbox, 0) >= 0) { tris += sp.tris; nS++; } }
+    if (changed) { renderer.shadowMap.needsUpdate = true; dirty = true; }
+    LM.stats.tris = tris; LM.stats.L = nL; LM.stats.super = nS;
   }
   const ndc = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
   const groundAt = (px, py) => { const r = canvas.getBoundingClientRect(); ndc.set((px - r.left) / r.width * 2 - 1, -(py - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam); return ray.ray.intersectPlane(plane, hit) ? hit.clone() : null; };
@@ -105,7 +158,7 @@
   }
 
   /* ---------- build / rebuild the city ---------- */
-  const sel = { rec: null, box: null, ring: null, prev: null };
+  const sel = { rec: null, box: null, ring: null, prev: null }; let occDirty = false, occT = 0;
   async function build(styleId) {
     const ld = $('#loading'); ld.hidden = false; $('#loading-msg').textContent = `東京を生成しています（${CE.STYLES[styleId].name}）`;
     await new Promise(r => setTimeout(r, 30));
@@ -115,7 +168,10 @@
     if (env) { env.dispose(); env = null; }
     if (styleId === 'B') env = CE.makeEnv(renderer, '#9fb8cf', '#dfe7ec', '#6f6a62');
     const t0 = performance.now();
-    city = CE.generate(PROFILE, styleId, { envMap: env, renderer }); LOD = -1;
+    city = CE.generate(PROFILE, styleId, { envMap: env, renderer, state: CS }); LOD = -1; LM.cur.clear();
+    const mig = CE.migrateState(CS, city, PROFILE); if (mig.moved || mig.unplaced.length) { city.rebuildParcels(Object.keys(CS.parcels)); saveState(); }
+    for (const gr of city.groups.values()) gr.meshes.flat().forEach(m => city.root.add(m)); for (const sp of city.supers.values()) sp.meshes.forEach(m => city.root.add(m));
+    resolveFacilities();
     scene.add(city.root);
     rt = CE.Runtime(scene, city, { envMap: env }); rt.animate = st.anim; updateLOD();
     perf.gen = Math.round(performance.now() - t0);
@@ -125,28 +181,48 @@
 
   /* ---------- markers ---------- */
   const ICON = {
-    own: '<path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z"/>', bank: '<path d="M3 9l9-5 9 5zM5 10h2v7H5zm4 0h2v7H9zm4 0h2v7h-2zm4 0h2v7h-2zM3 18h18v2H3z"/>', exchange: '<path d="M3 19h18v2H3zM5 15l4-5 4 3 6-8 1.5 1.2L13 15.5l-4-3-2.6 3.3z"/>', ib: '<path d="M7 3h10v18H7zM9 6h2v2H9zm4 0h2v2h-2zM9 10h2v2H9zm4 0h2v2h-2zM9 14h2v2H9zm4 0h2v2h-2z"/>',
+    own: '<path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z"/>', prop: '<path d="M5 21V5h9v16zM16 21V10h4v11zM7 7h2v2H7zm3 0h2v2h-2zM7 11h2v2H7zm3 0h2v2h-2zM7 15h2v2H7zm3 0h2v2h-2z"/>', store: '<path d="M4 9l1.5-5h13L20 9c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S8 10.7 8 9c0 1.7-1.3 3-3 3M5 12v9h14v-9M10 21v-5h4v5"/>', bank: '<path d="M3 9l9-5 9 5zM5 10h2v7H5zm4 0h2v7H9zm4 0h2v7h-2zm4 0h2v7h-2zM3 18h18v2H3z"/>', exchange: '<path d="M3 19h18v2H3zM5 15l4-5 4 3 6-8 1.5 1.2L13 15.5l-4-3-2.6 3.3z"/>', ib: '<path d="M7 3h10v18H7zM9 6h2v2H9zm4 0h2v2h-2zM9 10h2v2H9zm4 0h2v2h-2zM9 14h2v2H9zm4 0h2v2h-2z"/>',
     pe: '<path d="M12 3l8 4v6c0 4-3.4 7.3-8 8-4.6-.7-8-4-8-8V7z"/>', vc: '<path d="M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zm-2 15h4l-.5 3h-3zM12 7a2 2 0 100 4 2 2 0 000-4z"/>', re: '<path d="M3 21V10l6-4v4l6-4v15zM17 21V8h4v13z"/>', rival: '<path d="M7 3h10v18H7zM10 6h4v3h-4zm0 5h4v3h-4z"/>',
     factory: '<path d="M2 21V10l6 3V10l6 3V6h3l1 15z"/>', home: '<path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z"/>', news: '<path d="M4 5h13v14H4zM18 8h2v10a1 1 0 01-1 1h-1zM6 7h9v3H6zm0 5h9v1.5H6zm0 3h9v1.5H6z"/>', station: '<path d="M7 3h10a3 3 0 013 3v9a3 3 0 01-3 3l2 3h-2l-2-3h-6l-2 3H5l2-3a3 3 0 01-3-3V6a3 3 0 013-3zm0 3v5h10V6zm1 7a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z"/>',
   };
   let markers = [];
+  const relOf = e => (e && CS.entities[e] && CS.entities[e].rel) || null;
+  const ownedBySelf = e => /^self/.test(relOf(e) || '');
+  /* facility table: profile facilities at their default parcel, unless the state moved them; plus created ones (stores) */
+  let FAC = [];
+  function resolveFacilities() {
+    if (!city) return;
+    for (const r of city.buildings) r.fac = null; for (const r of city.landmarks) r.fac = null;
+    FAC = [];
+    const defs = PROFILE.facilities.map(f => Object.assign({}, f)).concat(Object.values(CS.facilities).filter(f => f.def).map(f => Object.assign({}, f.def)));
+    for (const f of defs) {
+      const sf = CS.facilities[f.id]; if (sf && sf.closed) continue;
+      const at = (sf && sf.parcelId) || city.defaultFacilities[f.id]; if (!at) continue;
+      const rec = at.startsWith('lm:') ? city.landmarks.find(l => l.anchor === at) : city.recByParcel(at); if (!rec) continue;
+      f.owned = ownedBySelf(f.entity); f.anchorId = at; rec.fac = f; FAC.push({ f, rec });
+    }
+  }
   function buildMarkers() {
     const host = $('#markers'); host.innerHTML = ''; markers = [];
-    const add = (rec, kind, prio) => {
+    const add = (rec, kind, prio, extra) => {
       const el = document.createElement('button'); el.type = 'button';
-      const f = rec.fac, cat = f ? f.cat : 'landmark';
-      el.className = 'mk ' + (kind === 'landmark' ? 'lm' : 'fac') + ' c-' + cat + (f && f.owned ? ' owned' : '');
-      el.setAttribute('aria-label', (f ? f.name + '：' + (f.sub || '') : rec.name));
-      el.innerHTML = kind === 'landmark' ? `<span class="lab">${rec.name}</span>` : `<span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[cat] || ICON.rival}</svg></span><span class="lab">${f.name}<small>${f.sub || ''}</small></span>`;
+      const f = rec.fac, cat = f ? f.cat : kind === 'prop' ? 'prop' : 'landmark';
+      el.className = 'mk ' + (kind === 'landmark' ? 'lm' : 'fac') + ' c-' + cat + ((f && f.owned) || (kind === 'prop' && ownedBySelf(rec.owner)) ? ' owned' : '') + (kind === 'prop' && relOf(rec.owner) === 'rival' ? ' c-rival' : '') + (kind === 'prop' ? ' small' : '');
+      const badge = rec.status === 'construction' ? '<i class="bdg">建設中</i>' : rec.vacancy > 0 ? `<i class="bdg">空室${Math.round(rec.vacancy * 100)}%</i>` : rec.store && rec.store.open === false ? '<i class="bdg">閉店</i>' : '';
+      const title = f ? f.name : kind === 'prop' ? (ownedBySelf(rec.owner) ? '自社の不動産' : (CS.entities[rec.owner] || {}).name || '他社の不動産') : rec.name, sub = f ? (f.sub || '') : kind === 'prop' ? rec.name : '';
+      el.setAttribute('aria-label', title + (sub ? '：' + sub : ''));
+      el.innerHTML = kind === 'landmark' ? `<span class="lab">${rec.name}</span>` : `<span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[cat] || ICON.rival}</svg>${badge}</span><span class="lab">${title}<small>${sub}</small></span>`;
       el.addEventListener('click', e => { e.stopPropagation(); select(rec, true); });
       host.appendChild(el); markers.push({ el, rec, kind, prio, v: new THREE.Vector3(...rec.top) });
     };
-    for (const r of city.facilities) add(r, 'fac', r.fac.owned ? 3 : 2);
+    for (const { rec } of FAC) add(rec, 'fac', rec.fac.owned ? 3 : 2);
+    for (const r of city.buildings) if (!r.fac && (r.owner && (ownedBySelf(r.owner) || relOf(r.owner) === 'rival') || r.status || r.vacancy > 0)) add(r, 'prop', ownedBySelf(r.owner) ? 2.5 : 1.5);
     for (const r of city.landmarks) if (!r.fac && r.kind === 'landmark') add(r, 'landmark', 1);
   }
   const pv = new THREE.Vector3();
+  let hudCache = null, hudT = 0; const topHud = () => { const now = performance.now(); if (!hudCache || now - hudT > 1000) { const t = document.querySelector('.top'), b = document.querySelector('.bottom'), r = canvas.getBoundingClientRect(); hudCache = { top: t ? t.getBoundingClientRect().bottom - r.top : 0, bottom: b ? r.bottom - b.getBoundingClientRect().top : 0 }; hudT = now; } return hudCache; };
   function placeMarkers() {
-    const show = st.markers, w = canvas.clientWidth, h = canvas.clientHeight, placed = [];
+    const show = st.markers, w = canvas.clientWidth, h = canvas.clientHeight, placed = [], hud = topHud();
     const zoomFar = camS.span > 1000, labelsOn = st.labels === 'on' || (st.labels === 'auto' && camS.span < 430);
     const list = markers.slice().sort((a, b) => (b.rec === sel.rec) - (a.rec === sel.rec) || b.prio - a.prio);
     for (const m of list) {
@@ -154,8 +230,10 @@
       let vis = show && x > -40 && x < w + 40 && y > -40 && y < h + 40 && !(zoomFar && m.kind === 'landmark');
       if (m.kind === 'landmark' && camS.span > 760) vis = false;
       const isSel = m.rec === sel.rec, lab = isSel || labelsOn || m.kind === 'landmark';
-      const bw = m.kind === 'landmark' ? 110 : lab ? 150 : 36, bh = lab ? 46 : 36;
+      const small = m.kind === 'prop' && !isSel; if (small && camS.span > 520 && !lab) vis = vis && camS.span < 700;
+      const bw = m.kind === 'landmark' ? 110 : lab ? 150 : small ? 28 : 36, bh = lab ? 46 : small ? 30 : 36;
       const box = [x - (m.kind === 'landmark' ? bw / 2 : 18), y - bh, x - (m.kind === 'landmark' ? bw / 2 : 18) + bw, y];
+      if (vis && !isSel && (y - bh < hud.top || y > h - hud.bottom)) vis = false; /* never under the HUD bars */
       if (vis && !isSel) for (const p of placed) if (box[0] < p[2] && p[0] < box[2] && box[1] < p[3] && p[1] < box[3]) { vis = false; break; }
       if (vis) placed.push(box);
       m.el.classList.toggle('hide', !vis); m.el.classList.toggle('sel', isSel); m.el.classList.toggle('lbl', lab);
@@ -165,14 +243,14 @@
 
   /* ---------- selection & panels ---------- */
   function clearOcc() { CE.occ.n.value = 0; }
-  function clearSelection() { clearOcc(); if (sel.box) { scene.remove(sel.box); sel.box.geometry.dispose(); sel.box = null; } if (sel.ring) { scene.remove(sel.ring); sel.ring.geometry.dispose(); sel.ring = null; } sel.rec = null; }
+  function clearSelection() { clearOcc(); if (sel.box) { scene.remove(sel.box); sel.box.geometry.dispose(); sel.box.material.dispose(); sel.box = null; } if (sel.ring) { scene.remove(sel.ring); sel.ring.geometry.dispose(); sel.ring.material.dispose(); sel.ring = null; } sel.rec = null; }
   function highlight(rec) {
     clearSelection(); sel.rec = rec; const [x0, y0, z0, x1, y1, z1] = rec.aabb;
     const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1));
     sel.box = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: rec.fac && rec.fac.owned ? 0xe2b341 : 0x3fd0ff, transparent: true, opacity: 0.95, depthTest: false }));
     sel.box.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); sel.box.renderOrder = 10; scene.add(sel.box);
     const r = Math.max(x1 - x0, z1 - z0) * 0.72; sel.ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 1.6, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: rec.fac && rec.fac.owned ? 0xe2b341 : 0x3fd0ff, transparent: true, opacity: 0.85, depthWrite: false }));
-    sel.ring.position.set((x0 + x1) / 2, 0.3, (z0 + z1) / 2); scene.add(sel.ring); dirty = true;
+    sel.ring.position.set((x0 + x1) / 2, y0 + 0.3, (z0 + z1) / 2); scene.add(sel.ring); dirty = true;
     setOcc(rec);
   }
   /* buildings standing between the camera and the selection are drawn see-through (screen-door), max 8 */
@@ -200,12 +278,15 @@
     if (rec.floors && rec.kind !== 'house') rows.push(['階数', rec.floors + '階']);
     if (rec.h) rows.push(['高さ', Math.round(rec.h) + ' m']);
     if (rec.district) rows.push(['地区', rec.district]);
-    rows.push(['所有', rec.owner === 'player' || (f && f.owned) ? 'あなたの会社' : rec.owner ? rec.owner : f && f.cat === 'rival' ? 'ライバル企業' : f ? '取引先' : rec.kind === 'landmark' ? '—' : '他社']);
-    p.querySelector('.p-cat').textContent = f ? ({ own: '自社', bank: '銀行', exchange: '証券取引所', ib: '投資銀行', pe: 'PEファンド', vc: 'VCファンド', re: '不動産会社', rival: '他社本社', factory: '工場', home: '自宅', news: '新聞社', station: '空港・駅' })[f.cat] || '' : rec.kind === 'landmark' ? 'ランドマーク' : '建物';
+    const ent = rec.owner && CS.entities[rec.owner]; rows.push(['所有', ent ? ent.name : f && f.cat === 'rival' ? 'ライバル企業' : rec.kind === 'landmark' ? '—' : '不明（他社）']);
+    if (rec.status === 'construction') rows.push(['状態', '建設中（完成後：' + (CE.TYPE_NAMES[rec.planned] || rec.planned) + '）']); else if (rec.vacancy > 0) rows.push(['空室', Math.round(rec.vacancy * 100) + '%（テナント募集中）']);
+    if (rec.store) rows.push(['店舗', rec.store.brand + (rec.store.open === false ? '（閉店）' : '（営業中）')]);
+    if (rec.parcelId) rows.push(['ID', `<small class="ids">${rec.parcelId}<br>${rec.buildingId}${f ? '<br>facility: ' + f.id : ''}</small>`]);
+    p.querySelector('.p-cat').textContent = f ? ({ own: '自社', store: '店舗', bank: '銀行', exchange: '証券取引所', ib: '投資銀行', pe: 'PEファンド', vc: 'VCファンド', re: '不動産会社', rival: '他社本社', factory: '工場', home: '自宅', news: '新聞社', station: '空港・駅' })[f.cat] || '' : rec.kind === 'landmark' ? 'ランドマーク' : '建物';
     p.querySelector('.p-title').textContent = f ? (f.sub || f.name) : rec.name;
     p.querySelector('.p-rows').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     const acts = p.querySelector('.p-acts'); acts.innerHTML = '';
-    (f ? f.fn : ['建物の情報']).forEach((fn, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (i === 0 ? ' primary' : ''); b.textContent = fn + (f ? 'を開く' : ''); b.addEventListener('click', () => { CityMap._emit(f ? f.id : rec.id, fn); toast(`試作：ここから本編の「${fn}」画面に接続します`); }); acts.appendChild(b); });
+    (f ? f.fn : ['建物の情報']).forEach((fn, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (i === 0 ? ' primary' : ''); b.textContent = fn + (f ? 'を開く' : ''); b.addEventListener('click', () => { CityMap._emit(f ? f.id : rec.id, fn, { parcelId: rec.parcelId, buildingId: rec.buildingId }); toast(`試作：ここから本編の「${fn}」画面に接続します`); }); acts.appendChild(b); });
     p.classList.toggle('owned', !!(f && f.owned)); p.hidden = false; $('#app').classList.add('panel-open'); requestAnimationFrame(() => p.classList.add('open'));
   }
   function closePanel() {
@@ -214,10 +295,21 @@
   }
   $('#panel-close').addEventListener('click', closePanel);
   window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!$('#panel').hidden) closePanel(); else closeSheets(); } });
+  /* picking: ray against each building's oriented box (rotated lots stay tight); if nothing is hit, the nearest
+     building top within 24 px is taken, so low houses and small shops stay easy to tap */
+  const ob = new THREE.Box3(), lo = new THREE.Vector3(), ld = new THREE.Vector3(), hp = new THREE.Vector3();
   function pick(px, py) {
     const r = canvas.getBoundingClientRect(); ndc.set((px - r.left) / r.width * 2 - 1, -(py - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam);
-    let best = null, bt = 1e12; const bb = new THREE.Box3(), out = new THREE.Vector3();
-    for (const rec of city.buildings.concat(city.landmarks)) { const a = rec.aabb; bb.min.set(a[0], a[1], a[2]); bb.max.set(a[3], a[4], a[5]); if (ray.ray.intersectBox(bb, out)) { const t = out.distanceTo(ray.ray.origin); if (t < bt) { bt = t; best = rec; } } }
+    let best = null, bt = 1e12; const o = ray.ray.origin, d = ray.ray.direction;
+    for (const rec of city.buildings.concat(city.landmarks)) {
+      const a = rec.aabb; ob.min.set(a[0], a[1], a[2]); ob.max.set(a[3], a[4], a[5]); if (!ray.ray.intersectsBox(ob)) continue;
+      let t;
+      if (rec.obb) { const B = rec.obb, c = Math.cos(-B.rot), s2 = Math.sin(-B.rot), tx = o.x - B.cx, tz = o.z - B.cz; lo.set(tx * c + tz * s2, o.y, -tx * s2 + tz * c); ld.set(d.x * c + d.z * s2, d.y, -d.x * s2 + d.z * c); const r2 = new THREE.Ray(lo, ld); ob.min.set(-B.w / 2, a[1], -B.d / 2); ob.max.set(B.w / 2, a[4], B.d / 2); if (!r2.intersectBox(ob, hp)) continue; t = hp.distanceTo(lo); }
+      else { ray.ray.intersectBox(ob, hp); t = hp.distanceTo(o); }
+      if (t < bt) { bt = t; best = rec; }
+    }
+    if (best) return best;
+    let bd = 24; for (const rec of city.buildings) { pv.set(rec.top[0], rec.top[1] - 4, rec.top[2]).project(cam); const x = (pv.x + 1) / 2 * r.width + r.left, y = (1 - pv.y) / 2 * r.height + r.top, dd = Math.hypot(x - px, y - py); if (dd < bd) { bd = dd; best = rec; } }
     return best;
   }
 
@@ -240,11 +332,13 @@
     }
   });
   const end = e => {
-    const p = ptr.get(e.pointerId); ptr.delete(e.pointerId);
+    const p = ptr.get(e.pointerId); if (!p) return; ptr.delete(e.pointerId);
     if (ptr.size === 0) { if (gest && gest.mode === 'pan' && moved <= 8 && performance.now() - downT < 450 && p) { const r = pick(p.x, p.y); if (r) select(r, true); } else if (gest && gest.mode === 'pan' && Math.hypot(vel.x, vel.y) > 0.5) inertia(); gest = null; }
     else if (ptr.size === 1) { gest = { mode: 'pan' }; moved = 99; }
   };
-  canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+  canvas.addEventListener('pointerup', end);
+  /* pointercancel (iOS system gesture, call, notification): forget the gesture, never treat it as a tap */
+  canvas.addEventListener('pointercancel', e => { ptr.delete(e.pointerId); if (ptr.size === 0) gest = null; else { gest = { mode: 'pan' }; moved = 99; } });
   canvas.addEventListener('contextmenu', e => e.preventDefault());
   canvas.addEventListener('wheel', e => { e.preventDefault(); tw = null; if (e.ctrlKey) zoomAt(Math.exp(e.deltaY * 0.01), e.clientX, e.clientY); else zoomAt(Math.exp(e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
   function inertia() { let v = Object.assign({}, vel); const f = () => { if (ptr.size || tw) return; v.x *= 0.9; v.y *= 0.9; pan(v.x, v.y); if (Math.hypot(v.x, v.y) > 0.3) requestAnimationFrame(f); }; requestAnimationFrame(f); }
@@ -298,33 +392,79 @@
     requestAnimationFrame(frame);
     if (document.hidden || !city) { last = now; return; }
     const dt = (now - last) / 1000; last = now; stepTween(now);
+    if (LM.pending) updateLOD();
+    if (occDirty && sel.rec && !tw && now - occT > 120) { occDirty = false; occT = now; setOcc(sel.rec); }
+    if (window.__city.forceDirty) dirty = true;
+    if (window.__city.onFrame) window.__city.onFrame(now);
     if (rt && (st.anim || CE.night.value > 0)) { rt.update(dt, camS.span > 0 ? 620 / camS.span : 1); rt.setNight(CE.night.value, 620 / camS.span); dirty = true; }
     if (!dirty) return;
-    renderer.render(scene, cam); dirty = false; placeMarkers();
+    renderer.render(scene, cam); dirty = false; placeMarkers(); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE === 'chunk' && LM.stats.tris + LM.other > LM.target + 8000 && LM.stats.tris > 150000) LM.pending = true;
     acc += dt; frames++;
     if (acc > 1) { perf.fps = Math.round(frames / acc); perf.ms = Math.round(acc / frames * 1000); perf.calls = renderer.info.render.calls; perf.tris = renderer.info.render.triangles; perf.dpr = dpr; acc = 0; frames = 0;
-      if (quality === 'auto' && st.anim) { if (perf.fps < 28) slow++; else slow = 0; if (perf.fps > 55) fast++; else fast = 0; if (slow >= 2 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); resize(); slow = 0; } if (fast >= 4 && dpr < Math.min(DPR_MAX, mobile ? 1.6 : 2)) { dpr = Math.min(DPR_MAX, dpr + 0.25); renderer.setPixelRatio(dpr); resize(); fast = 0; } }
-      if (st.fps) $('#fpsbox').textContent = `${perf.fps} fps · ${perf.ms} ms · DPR ${dpr} · LOD ${LOD} · ${perf.calls} draw · ${(perf.tris / 1000).toFixed(0)}k tri`; }
+      if (quality === 'auto' && st.anim && !st.benchLock) { if (perf.fps < 28) slow++; else slow = 0; if (perf.fps > 55) fast++; else fast = 0; if (slow >= 2 && dpr > 1) { dpr = Math.max(1, dpr - 0.25); renderer.setPixelRatio(dpr); resize(); slow = 0; } if (fast >= 4 && dpr < Math.min(DPR_MAX, mobile ? 1.6 : 2)) { dpr = Math.min(DPR_MAX, dpr + 0.25); renderer.setPixelRatio(dpr); resize(); fast = 0; } }
+      if (st.fps) $('#fpsbox').textContent = `${perf.fps} fps · ${perf.ms} ms · DPR ${dpr} · ${perf.calls} draw · ${(perf.tris / 1000).toFixed(0)}k tri · LOD ${LM.stats.L.join('/')}${LM.stats.super ? ' +' + LM.stats.super + 'S' : ''}`; }
   }
+
+  /* app to the background and back (iOS Safari tab switch, lock screen, bfcache) */
+  const wake = () => { last = performance.now(); if (renderer.getContext().isContextLost()) return; renderer.shadowMap.needsUpdate = true; dirty = true; if (city) updateLOD(); };
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); else { ptr.clear(); gest = null; } });
+  window.addEventListener('pageshow', wake);
+
+  /* ---------- applying state changes: rebuild only the chunks that hold the changed parcels ---------- */
+  function refresh(pids) {
+    if (!city) return;
+    if (pids && pids.length) {
+      const ch = city.rebuildParcels(pids);
+      for (const c of ch) { for (const m of c.old) { city.root.remove(m); if (!c.disposed) m.geometry.dispose(); } for (const m of c.fresh) { m.visible = false; city.root.add(m); } }
+      if (rt) { rt.setTrees(city.trees); rt.setParked(city.cars); }
+      applyLOD(); updateLOD(); renderer.shadowMap.needsUpdate = true;
+    }
+    const selPid = sel.rec && sel.rec.parcelId; resolveFacilities(); buildMarkers(); saveState();
+    if (selPid) { const r = city.recByParcel(selPid); if (r) { sel.rec = r; openPanel(r); } }
+    dirty = true;
+  }
+  const pidOf = id => { if (!city || !id) return null; if (city.lots.some(l => l.id === id)) return id; const m = /^B:(.+):\d+$/.exec(id); if (m) return m[1]; const f = FAC.find(q => q.f.id === id); if (f) return f.rec.parcelId || f.f.anchorId; return null; };
+  const lotOf = pid => city.lots.find(l => l.id === pid);
+  const anchorOf = pid => { const l = lotOf(pid); return l ? { x: +l.cx.toFixed(2), z: +l.cz.toFixed(2) } : null; };
+  const pub = r => r && ({ parcelId: r.parcelId, buildingId: r.buildingId, districtId: PROFILE.id + ':' + r.districtId, subAreaId: r.subAreaId, modelId: r.modelId, type: r.kind, floors: r.floors, height: Math.round(r.h), owner: r.owner || null, status: r.status, vacancy: r.vacancy, store: r.store, facilityId: r.fac ? r.fac.id : null });
 
   /* ---------- public API for a game (and for tests) ---------- */
   const listeners = [];
   window.CityMap = {
-    onOpen(fn) { listeners.push(fn); }, _emit(id, fn) { listeners.forEach(f => { try { f(id, fn); } catch (e) { /* listener error */ } }); },
+    version: '2.5',
+    onOpen(fn) { listeners.push(fn); }, _emit(id, fn, info) { listeners.forEach(f => { try { f(id, fn, info); } catch (e) { /* listener error */ } }); },
     setHud(o) { if (o.date) $('#date').textContent = o.date; if (o.cash) $('#cash').textContent = o.cash; if (o.nw) $('#nw').textContent = o.nw; },
-    focus(id) { const r = city && (city.facilities.find(f => f.fac && f.fac.id === id) || city.buildings.find(b => b.id === id)); if (r) select(r, true); },
     cityId: () => PROFILE.id,
-    /* stable ids: '<city>:<type>:<x>:<z>' — the same seed always gives the same ids */
-    getBuildings() { return city ? city.buildings.map(b => ({ id: b.id, kind: b.kind, name: b.name, district: b.district, floors: b.floors, height: Math.round(b.h), owner: b.owner || null, facility: b.fac ? b.fac.id : null })) : []; },
-    setOwner(id, owner) { const b = city && city.buildings.find(x => x.id === id); if (!b) return false; b.owner = owner || null; if (sel.rec === b) openPanel(b); return true; },
+    getCity: () => ({ cityId: PROFILE.id, name: PROFILE.name, layoutVersion: PROFILE.layoutVersion, districts: PROFILE.districts.filter(d => !d.parent).map(d => ({ districtId: PROFILE.id + ':' + d.id, name: d.name, role: d.role, core: !!d.core })) }),
+    getDistrictStats: () => city ? city.districtStats() : [],
+    /* parcels / buildings: filter by districtId ('tokyo:ginza'), type, owner (entityId) */
+    getParcels(q) { q = q || {}; if (!city) return []; const did = q.districtId && q.districtId.split(':').pop(); return city.buildings.filter(r => (!did || r.districtId === did) && (!q.type || r.kind === q.type) && (q.owner === undefined || r.owner === q.owner)).map(pub); },
+    getBuildings(q) { return this.getParcels(q); },
+    getBuilding(id) { const p = pidOf(id); return p ? pub(city.recByParcel(p)) : null; },
+    findFacilities(q) { q = q || {}; const did = q.districtId && q.districtId.split(':').pop(); return FAC.filter(({ f, rec }) => (!did || rec.districtId === did || (!rec.districtId && did === 'marunouchi')) && (!q.cat || f.cat === q.cat) && (!q.entityId || f.entity === q.entityId)).map(({ f, rec }) => ({ facilityId: f.id, name: f.name, sub: f.sub, cat: f.cat, entityId: f.entity || null, parcelId: rec.parcelId || f.anchorId, buildingId: rec.buildingId || null, districtId: rec.districtId ? PROFILE.id + ':' + rec.districtId : null })); },
+    /* ownership and property deals (visual only: no money moves here) */
+    setOwner(id, entityId) { const p = pidOf(id); if (!p) return false; const r = city.recByParcel(p); CS.patchParcel(p, { owner: entityId || null }, anchorOf(p)); CS.note('owner', { parcelId: p, from: r && r.owner, to: entityId || null }); if (r) r.owner = entityId || null; refresh([]); return true; },
+    transferProperty(id, toEntity) { return this.setOwner(id, toEntity); },
+    /* facilities */
+    moveFacility(fid, toId) { const p = pidOf(toId); const f = FAC.find(q => q.f.id === fid); if (!p || !f) return false; const sf = CS.facilities[fid] || (CS.facilities[fid] = {}); sf.parcelId = p; sf.anchor = anchorOf(p); CS.note('move', { facilityId: fid, to: p }); refresh([]); return true; },
+    openStore(id, o) { o = o || {}; const p = pidOf(id); if (!p) return null; const fid = 'store:' + String(++CS.seq).padStart(4, '0'); CS.facilities[fid] = { parcelId: p, anchor: anchorOf(p), def: { id: fid, name: '店舗', sub: o.brand || '新店舗', cat: 'store', entity: o.entityId || 'ent.player', fn: ['店舗の運営', '売上'] } }; CS.patchParcel(p, { store: { brand: o.brand || '新店舗', color: o.color || '#d24a3d', open: true, facilityId: fid } }, anchorOf(p)); CS.note('open', { facilityId: fid, parcelId: p }); refresh([p]); return fid; },
+    closeStore(fid) { const sf = CS.facilities[fid]; if (!sf) return false; sf.closed = true; const pp = CS.parcels[sf.parcelId]; if (pp && pp.store) pp.store.open = false; CS.note('close', { facilityId: fid }); refresh([sf.parcelId]); return true; },
+    /* buildings: rebuild (new buildingId; the parcel and its owner stay), construction, vacancy */
+    rebuild(id, o) { o = o || {}; const p = pidOf(id); if (!p) return null; const old = city.recByParcel(p), pp = CS.parcel(p) || {}; const gen = (pp.gen || 1) + 1; CS.patchParcel(p, { type: o.type || (old && old.planned), floors: o.floors || null, gen, status: null }, anchorOf(p)); CS.note('rebuild', { parcelId: p, retired: old && old.buildingId, gen }); refresh([p]); return 'B:' + p + ':' + gen; },
+    setConstruction(id, on, o) { o = o || {}; const p = pidOf(id); if (!p) return false; if (on) { const pp = CS.parcel(p) || {}, old = city.recByParcel(p); CS.patchParcel(p, { status: 'construction', type: o.type || (pp.type) || (old && old.planned), floors: o.floors || pp.floors || null, gen: (pp.gen || 1) + 1 }, anchorOf(p)); CS.note('construction', { parcelId: p, retired: old && old.buildingId }); } else { CS.patchParcel(p, { status: null }); CS.note('completed', { parcelId: p }); } refresh([p]); return true; },
+    setVacancy(id, ratio) { const p = pidOf(id); if (!p) return false; CS.patchParcel(p, { vacancy: CE.clamp(+ratio || 0, 0, 1) }, anchorOf(p)); refresh([p]); return true; },
+    focus(id) { if (!city) return false; let r = null; const p = pidOf(id); if (p) r = city.recByParcel(p); if (!r) { const f = FAC.find(q => q.f.id === id); r = f && f.rec; } if (!r) r = city.landmarks.find(l => l.id === id); if (r) select(r, true); return !!r; },
+    exportState: () => JSON.parse(JSON.stringify(CS)),
+    importState(j) { const pids = Object.keys(CS.parcels); CS = CE.CityState.from(j, PROFILE); const m = city ? CE.migrateState(CS, city, PROFILE) : null; refresh([...new Set(pids.concat(Object.keys(CS.parcels)))]); return m; },
+    resetState() { const pids = Object.keys(CS.parcels); CS = new CE.CityState(PROFILE); refresh(pids); },
   };
   window.__city = {
-    get gen() { return city; }, get rt() { return rt; }, perf, st, camS, renderer,
+    get gen() { return city; }, get rt() { return rt; }, perf, st, camS, renderer, cam, groundAt: (x, y) => groundAt(x, y),
     view(name) { tw = null; const v = { overview: () => { fitAll(); tw && (Object.assign(camS, tw.to), tw = null, applyCam()); }, mid: () => { Object.assign(camS, { tx: -60, tz: -40, span: 260 }); applyCam(); }, max: () => { Object.assign(camS, { tx: -50, tz: -10, span: 60 }); applyCam(); } }; (v[name] || (() => { }))(); dirty = true; },
     set(o) { Object.assign(camS, o); applyCam(); }, style: s => { st.style = s; syncSettings(); return build(s); }, time: t => { st.time = t; syncSettings(); applyLight(); },
-    select(id) { const r = city.facilities.find(f => (f.fac && f.fac.id === id) || f.id === id) || city.landmarks.find(l => l.id === id); if (r) select(r, true); return !!r; }, close: closePanel, pickAt: (x, y) => { const r = pick(x, y); return r && (r.fac ? r.fac.id : r.id); },
-    lod(n) { st.forceLod = n; LOD = -1; updateLOD(); dirty = true; }, get LOD() { return LOD; },
-    render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } renderer.render(scene, cam); placeMarkers(); }, ready: false,
+    select(id) { return CityMap.focus(id); }, close: closePanel, pickAt: (x, y) => { const r = pick(x, y); return r && (r.fac ? r.fac.id : r.id); },
+    lod(n) { st.forceLod = n; LOD = -1; LM.cur.clear(); updateLOD(); dirty = true; }, get LOD() { return LOD; }, get LM() { return LM; }, get state() { return CS; }, LODMODE, applyCam, get tw() { return tw; }, get sel() { return sel.rec; }, pick: (x, y) => pick(x, y), get dpr() { return dpr; }, setDpr(v) { dpr = v; renderer.setPixelRatio(dpr); resize(); }, rebuild: () => build(st.style), forceDirty: false, onFrame: null,
+    render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } for (let k = 0; k < 3; k++) { while (LM.pending) updateLOD(); renderer.render(scene, cam); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE !== 'chunk' || st.forceLod != null || LM.stats.tris + LM.other <= LM.target + 8000 || LM.stats.tris <= 150000) break; updateLOD(); } placeMarkers(); }, ready: false,
   };
   /* boot */
   $('#date').textContent = dateTxt(); syncSettings();

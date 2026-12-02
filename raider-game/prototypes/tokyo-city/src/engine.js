@@ -437,5 +437,12 @@ CE.makeTerrain = function (spec) {
     }
     return y;
   };
-  return { rect: spec.rect, step: spec.step || 5, h, inside: (x, z) => x > rx0 && x < rx1 && z > rz0 && z < rz1, overlaps: (x0, z0, x1, z1) => x1 > rx0 && x0 < rx1 && z1 > rz0 && z0 < rz1, spec };
+  /* does a box touch any slope? (sampled; used to decide whether a quad needs draping) */
+  const overlaps = (x0, z0, x1, z1) => {
+    if (!(x1 > rx0 && x0 < rx1 && z1 > rz0 && z0 < rz1)) return false;
+    const n = Math.min(12, Math.max(2, Math.ceil(Math.max(x1 - x0, z1 - z0) / 10)));
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) if (h(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * j / n) > 0) return true;
+    return false;
+  };
+  return { rect: spec.rect, step: spec.step || 8, h, inside: (x, z) => x > rx0 && x < rx1 && z > rz0 && z < rz1, overlaps, spec };
 };

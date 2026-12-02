@@ -20,25 +20,33 @@ CE.Runtime = function (scene, city, opts) {
   /* view test: the app passes the camera's projection * view matrix */
   let PV = null; const vis = (x, y, z, m) => { if (!PV) return true; const e = PV; const w = e[3] * x + e[7] * y + e[11] * z + e[15]; const cx = (e[0] * x + e[4] * y + e[8] * z + e[12]) / w, cy = (e[1] * x + e[5] * y + e[9] * z + e[13]) / w; const k = 1 + (m || 0.08); return cx > -k && cx < k && cy > -k && cy < k; };
 
+  const Hh = city.H || (() => 0);
   /* ---------- trees: 3 LOD geometries per crown kind, culled ---------- */
-  const tree = city.trees, kindOf = t => t.kind === 'conifer' ? 'cone' : t.kind === 'palm' ? 'palm' : (D.tree === 'stylized' && (CE.hash(t.x.toFixed(1)) % 3 === 0)) ? 'cone' : 'round';
+  let tree = city.trees; const kindOf = t => t.kind === 'conifer' ? 'cone' : t.kind === 'palm' ? 'palm' : (D.tree === 'stylized' && (CE.hash(t.x.toFixed(1)) % 3 === 0)) ? 'cone' : 'round';
   const crown = {
-    round: [D.tree === 'model' ? fromStd(new THREE.IcosahedronGeometry(2.2, 2)) : D.tree === 'stylized' ? fromStd(new THREE.IcosahedronGeometry(2.3, 0)) : merge([fromStd(new THREE.IcosahedronGeometry(1.9, 1)), fromStd(new THREE.IcosahedronGeometry(1.5, 1).translate(1.1, -0.3, 0.5)), fromStd(new THREE.IcosahedronGeometry(1.4, 1).translate(-0.9, -0.2, -0.6)), fromStd(new THREE.IcosahedronGeometry(1.2, 1).translate(0.2, 0.9, -0.2))]),
+    round: [D.tree === 'model' ? fromStd(new THREE.IcosahedronGeometry(2.2, 2)) : D.tree === 'stylized' ? fromStd(new THREE.IcosahedronGeometry(2.3, 0)) : merge([fromStd(new THREE.IcosahedronGeometry(1.9, 1)), fromStd(new THREE.IcosahedronGeometry(1.5, 0).translate(1.1, -0.3, 0.5)), fromStd(new THREE.IcosahedronGeometry(1.4, 0).translate(-0.9, -0.2, -0.6)), fromStd(new THREE.IcosahedronGeometry(1.2, 0).translate(0.2, 0.9, -0.2))]),
       D.tree === 'natural' ? merge([fromStd(new THREE.IcosahedronGeometry(1.95, 0)), fromStd(new THREE.IcosahedronGeometry(1.5, 0).translate(0.9, -0.2, 0.4))]) : fromStd(new THREE.IcosahedronGeometry(2.2, D.tree === 'model' ? 1 : 0)),
-      fromStd(new THREE.IcosahedronGeometry(2.2, 0))],
+      fromStd(new THREE.OctahedronGeometry(2.2, 0))],
     cone: [fromStd(new THREE.ConeGeometry(1.8, 5.5, D.tree === 'stylized' ? 6 : 9).translate(0, 2.75, 0)), fromStd(new THREE.ConeGeometry(1.8, 5.5, 6).translate(0, 2.75, 0)), fromStd(new THREE.ConeGeometry(1.9, 5.5, 4).translate(0, 2.75, 0))],
     palm: [fromStd(new THREE.ConeGeometry(2.6, 0.9, 7)), fromStd(new THREE.ConeGeometry(2.6, 0.9, 5)), fromStd(new THREE.ConeGeometry(2.6, 0.9, 4))],
   };
   const trunkG = [fromStd(new THREE.CylinderGeometry(0.16, 0.24, 1, 6).translate(0, 0.5, 0)), fromStd(new THREE.CylinderGeometry(0.16, 0.24, 1, 4).translate(0, 0.5, 0))];
   const leafMat = mkMat({ roughness: 0.95 }), trunkMat = mkMat({ roughness: 1 });
-  const pal = k => k === 'ginkgo' ? P.ginkgo : k === 'cherry' ? (S.id === 'B' ? CE.C('#9c5a3c') : S.id === 'C' ? CE.C('#ff9eb5') : CE.C('#d9c8bd')) : k === 'conifer' || k === 'pine' ? CE.mul(CE.pick(R, P.tree), 0.72) : CE.pick(R, P.tree);
-  const TK = { round: [], cone: [], palm: [] };
-  for (const t of tree) { const k = kindOf(t), s = t.s, th = k === 'palm' ? 6 * s : k === 'cone' ? 1.6 * s : 3.2 * s, yaw = R() * 6.28, pine = t.kind === 'pine';
-    const m = (k === 'round' ? compose(t.x, t.y + th + 1.6 * s, t.z, yaw, s * (pine ? 1.25 : 1), s * (pine ? 0.5 : 0.9 + R() * 0.25), s * (pine ? 1.25 : 1)) : compose(t.x, t.y + th, t.z, yaw, s, s, s)).clone();
-    const tm = compose(t.x, t.y, t.z, 0, s * 1.6, th + (k === 'round' ? 1.4 * s : 0.3), s * 1.6).clone();
-    TK[k].push({ x: t.x, y: t.y + th, z: t.z, m, tm, c: CE.vary(pal(t.kind), R, 0.08) }); }
-  const treeM = {}; for (const k in TK) treeM[k] = crown[k].map(g => inst(g, leafMat, TK[k].length, true));
-  const trunkM = trunkG.map(g => inst(g, trunkMat, tree.length, true));
+  /* species: ginkgo (yellow), cherry, pine, zelkova (keyaki: wide), willow (銀座の柳: tall, drooping, light green), palm */
+  const pal = (k, tr) => k === 'ginkgo' ? P.ginkgo : k === 'cherry' ? (S.id === 'B' ? CE.C('#9c5a3c') : S.id === 'C' ? CE.C('#ff9eb5') : CE.C('#d9c8bd')) : k === 'conifer' || k === 'pine' ? CE.mul(CE.pick(tr, P.tree), 0.72) : k === 'willow' ? CE.mix(CE.pick(tr, P.tree), CE.C('#b8c96a'), 0.45) : k === 'zelkova' ? CE.mul(CE.pick(tr, P.tree), 1.08) : CE.pick(tr, P.tree);
+  let TK, treeM = {}, trunkM = [];
+  const buildTrees = () => {
+    const tr = CE.rng(tree.length * 31 + 7); TK = { round: [], cone: [], palm: [] };
+    for (const t of tree) { const k = kindOf(t), s = t.s, th = k === 'palm' ? 6 * s : k === 'cone' ? 1.6 * s : 3.2 * s, yaw = tr() * 6.28, pine = t.kind === 'pine', wil = t.kind === 'willow', zel = t.kind === 'zelkova';
+      const sx = s * (pine ? 1.25 : zel ? 1.3 : wil ? 0.8 : 1), sy = s * (pine ? 0.5 : wil ? 1.35 : zel ? 0.85 : 0.9 + tr() * 0.25);
+      const m = (k === 'round' ? compose(t.x, t.y + th + 1.6 * s - (wil ? 0.6 * s : 0), t.z, yaw, sx, sy, sx) : compose(t.x, t.y + th, t.z, yaw, s, s, s)).clone();
+      const tm = compose(t.x, t.y, t.z, 0, s * 1.6, th + (k === 'round' ? 1.4 * s : 0.3), s * 1.6).clone();
+      TK[k].push({ x: t.x, y: t.y + th, z: t.z, m, tm, c: CE.vary(pal(t.kind, tr), tr, 0.08) }); }
+    for (const k in treeM) treeM[k].forEach(m => { grp.remove(m); m.dispose(); }); trunkM.forEach(m => { grp.remove(m); m.dispose(); });
+    treeM = {}; for (const k in TK) treeM[k] = crown[k].map(g => inst(g, leafMat, TK[k].length, true));
+    trunkM = trunkG.map(g => inst(g, trunkMat, tree.length, true));
+  };
+  buildTrees();
   const fillTrees = () => {
     const L = self.lod, tl = L === 0 ? 0 : 1; let nt = 0;
     for (const k in TK) { treeM[k].forEach((m, i) => { m.visible = i === L; }); const m = treeM[k][L]; let n = 0;
@@ -90,11 +98,11 @@ CE.Runtime = function (scene, city, opts) {
   /* ---------- people on sidewalks and the pedestrian street ---------- */
   const walkers = [];
   for (const r of city.roads) {
-    if (!r.walkIvals || r.sw < 2) continue; const busy = r.pedestrian ? 1.4 : r.cls === 'arterial' ? 1 : r.cls === 'general' ? 0.7 : 0.35;
+    if (!r.walkIvals || (r.sw < 2 && !r.pedestrian)) continue; const busy = r.cls === 'alley' ? 0.5 : r.pedestrian ? 1.4 : r.cls === 'arterial' ? 1 : r.cls === 'general' ? 0.7 : 0.35;
     for (const [s0, s1] of r.walkIvals) {
       const lo = Math.max(s0, (r.axis === 'v' ? city.raster.z0 : city.raster.x0) + 10), hi = Math.min(s1, (r.axis === 'v' ? city.raster.z0 + city.raster.H : city.raster.x0 + city.raster.W) - 10); if (hi - lo < 8) continue;
       const n = Math.floor((hi - lo) / 14 * busy * D.people);
-      for (let i = 0; i < n; i++) { const onRoad = r.pedestrian && R() < 0.5, sg = R() < 0.5 ? -1 : 1; walkers.push({ r, lo, hi, off: onRoad ? (R() - 0.5) * r.cw * 0.9 : sg * (r.half + 0.6 + R() * (r.sw - 1.2)), s: lo + R() * (hi - lo), v: (R() < 0.5 ? -1 : 1) * (1.0 + R() * 0.5), y: onRoad ? 0.06 : 0.16 }); }
+      for (let i = 0; i < n; i++) { const onRoad = r.pedestrian && (r.sw < 2 || R() < 0.5), sg = R() < 0.5 ? -1 : 1; walkers.push({ r, lo, hi, off: onRoad ? (R() - 0.5) * r.cw * 0.9 : sg * (r.half + 0.6 + R() * (r.sw - 1.2)), s: lo + R() * (hi - lo), v: (R() < 0.5 ? -1 : 1) * (1.0 + R() * 0.5), y: onRoad ? 0.06 : 0.16 }); }
     }
   }
   for (const i of city.inter) if (i.scramble) for (let k = 0; k < 90 * D.people; k++) { const a = R() * 6.28, rr = Math.sqrt(R()) * Math.min(i.v.half, i.h.half) * 0.9; walkers.push({ cross: i, x: i.x + Math.cos(a) * rr, z: i.z + Math.sin(a) * rr, dir: R() < 0.5 ? 1 : -1, ang: R() < 0.5 ? Math.PI / 4 : -Math.PI / 4, v: 1.2 + R() * 0.4, d0: (R() - 0.5) * 2, y: 0.06 }); }
@@ -118,7 +126,7 @@ CE.Runtime = function (scene, city, opts) {
   const bMat = mkMat({ roughness: 0.6 });
   const yb = inst(yakata, bMat, 3, true), fb = inst(ferry, bMat, 2, true); yb.count = 3; fb.count = 2; COL.setRGB(1, 1, 1); for (let i = 0; i < 3; i++) yb.setColorAt(i, COL); for (let i = 0; i < 2; i++) fb.setColorAt(i, COL);
   for (let i = 0; i < 3; i++) boats.push({ m: yb, i, river: true, x: -400 + i * 230 + R() * 60, v: (i % 2 ? -1 : 1) * (2 + R()) });
-  for (let i = 0; i < 2; i++) boats.push({ m: fb, i, bay: true, z: -250 + i * 300, v: (i ? -1 : 1) * 5 });
+  for (let i = 0; i < 2; i++) boats.push({ m: fb, i, bay: true, z: 40 + i * 220, v: (i ? -1 : 1) * 5 });
 
   /* ---------- street-light glow (night) ---------- */
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; const cx = cv.getContext('2d'); const gr = cx.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,230,180,1)'); gr.addColorStop(0.25, 'rgba(255,210,150,.55)'); gr.addColorStop(1, 'rgba(255,200,140,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 64, 64);
@@ -133,12 +141,12 @@ CE.Runtime = function (scene, city, opts) {
   /* ---------- update ---------- */
   const laneXZ = (L, s) => {
     if (L.poly) { const pts = L.poly, cum = L.cum; let i = 1; while (i < cum.length - 1 && cum[i] < s) i++; const t = (s - cum[i - 1]) / (cum[i] - cum[i - 1] || 1), a = pts[i - 1], b = pts[i]; return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, Math.atan2(b[0] - a[0], b[2] - a[2])]; }
-    const c = L.dir > 0 ? L.a + s : L.b - s; return L.axis === 'v' ? [L.at, L.y, c, L.dir > 0 ? 0 : Math.PI] : [c, L.y, L.at, L.dir > 0 ? Math.PI / 2 : -Math.PI / 2];
+    const c = L.dir > 0 ? L.a + s : L.b - s; return L.axis === 'v' ? [L.at, L.y + Hh(L.at, c), c, L.dir > 0 ? 0 : Math.PI] : [c, L.y + Hh(c, L.at), L.at, L.dir > 0 ? Math.PI / 2 : -Math.PI / 2];
   };
-  const drawPeople = () => { if (self.lod === 2) { bodyM.count = headM.count = 0; return; } let n = 0; for (const w of walkers) { if (!vis(w.x, w.y, w.z, 0.03)) continue; const m = compose(w.x, w.y, w.z, w.yaw); bodyM.setMatrixAt(n, m); headM.setMatrixAt(n, m); COL.setRGB(w.col[0], w.col[1], w.col[2]); bodyM.setColorAt(n, COL); COL.setRGB(1, 1, 1); headM.setColorAt(n, COL); n++; } bodyM.count = headM.count = n; bodyM.instanceMatrix.needsUpdate = headM.instanceMatrix.needsUpdate = true; if (bodyM.instanceColor) bodyM.instanceColor.needsUpdate = true; if (headM.instanceColor) headM.instanceColor.needsUpdate = true; };
+  const drawPeople = () => { if (self.lod === 2) { bodyM.count = headM.count = 0; return; } let n = 0; for (const w of walkers) { if (!vis(w.x, w.yy != null ? w.yy : w.y, w.z, 0.03)) continue; const m = compose(w.x, w.yy != null ? w.yy : w.y, w.z, w.yaw); bodyM.setMatrixAt(n, m); headM.setMatrixAt(n, m); COL.setRGB(w.col[0], w.col[1], w.col[2]); bodyM.setColorAt(n, COL); COL.setRGB(1, 1, 1); headM.setColorAt(n, COL); n++; } bodyM.count = headM.count = n; bodyM.instanceMatrix.needsUpdate = headM.instanceMatrix.needsUpdate = true; if (bodyM.instanceColor) bodyM.instanceColor.needsUpdate = true; if (headM.instanceColor) headM.instanceColor.needsUpdate = true; };
   const stepWalkers = (dt, t) => { for (const w of walkers) {
     if (w.cross) { const go = ((t + w.cross.off) % 30 + 30) % 30, L = Math.min(w.cross.v.half, w.cross.h.half) * 2.2, along = ((go * w.v * w.dir) % L + L) % L - L / 2; w.x = w.cross.x + Math.cos(w.ang) * along + Math.sin(w.ang) * w.d0; w.z = w.cross.z + Math.sin(w.ang) * along - Math.cos(w.ang) * w.d0; w.yaw = w.dir > 0 ? Math.PI / 2 - w.ang : -Math.PI / 2 - w.ang; }
-    else { w.s += w.v * dt; if (w.s > w.hi) w.s = w.lo; if (w.s < w.lo) w.s = w.hi; w.x = w.r.axis === 'v' ? w.r.at + w.off : w.s; w.z = w.r.axis === 'v' ? w.s : w.r.at + w.off; w.yaw = w.r.axis === 'v' ? (w.v > 0 ? 0 : Math.PI) : (w.v > 0 ? Math.PI / 2 : -Math.PI / 2); } } };
+    else { w.s += w.v * dt; if (w.s > w.hi) w.s = w.lo; if (w.s < w.lo) w.s = w.hi; w.x = w.r.axis === 'v' ? w.r.at + w.off : w.s; w.z = w.r.axis === 'v' ? w.s : w.r.at + w.off; w.yy = w.y + Hh(w.x, w.z); w.yaw = w.r.axis === 'v' ? (w.v > 0 ? 0 : Math.PI) : (w.v > 0 ? Math.PI / 2 : -Math.PI / 2); } } };
   self.animate = true;
   let frame = 0;
   self.update = function (dt) {
@@ -162,8 +170,8 @@ CE.Runtime = function (scene, city, opts) {
     if (self.lod < 2) { stepWalkers(dt, t); drawPeople(); }
     for (const tr of trains) { tr.s = (tr.s + tr.v * dt) % 1700; for (let j = 0; j < tr.nc; j++) { const z = tr.dir > 0 ? -850 + tr.s - j * 20.2 : 850 - tr.s + j * 20.2; tr.m.setMatrixAt(tr.base + j, compose(tr.x, tr.y, z, tr.dir > 0 ? 0 : Math.PI)); } tr.m.instanceMatrix.needsUpdate = true; }
     for (const b of boats) {
-      if (b.river) { b.x += b.v * dt; if (b.x > 260) b.x = -460; if (b.x < -460) b.x = 260; const z = city.riverZ(b.x) + (b.v > 0 ? 5 : -5), z2 = city.riverZ(b.x + 1) + (b.v > 0 ? 5 : -5); b.m.setMatrixAt(b.i, compose(b.x, -1.6, z, Math.atan2(b.v > 0 ? 1 : -1, (z2 - z) * (b.v > 0 ? 1 : -1)))); }
-      else { b.z += b.v * dt; if (b.z > 340) b.z = -340; if (b.z < -340) b.z = 340; b.m.setMatrixAt(b.i, compose(380, -1.6, b.z, b.v > 0 ? 0 : Math.PI)); }
+      if (b.river) { b.x += b.v * dt; if (b.x > 260) b.x = -820; if (b.x < -820) b.x = 260; const z = city.riverZ(b.x) + (b.v > 0 ? 5 : -5), z2 = city.riverZ(b.x + 1) + (b.v > 0 ? 5 : -5); b.m.setMatrixAt(b.i, compose(b.x, -1.6, z, Math.atan2(b.v > 0 ? 1 : -1, (z2 - z) * (b.v > 0 ? 1 : -1)))); }
+      else { b.z += b.v * dt; if (b.z > 330) { b.z = 330; b.v = -Math.abs(b.v); } if (b.z < 0) { b.z = 0; b.v = Math.abs(b.v); } b.m.setMatrixAt(b.i, compose(380, -1.6, b.z, b.v > 0 ? 0 : Math.PI)); }
       b.m.instanceMatrix.needsUpdate = true;
     }
   };
@@ -172,6 +180,8 @@ CE.Runtime = function (scene, city, opts) {
   for (const L of lanes) if (L.cars) for (const c of L.cars) { const p = laneXZ(L, c.s); c.x = p[0]; c.y = p[1]; c.z = p[2]; c.yaw = p[3]; }
   stepWalkers(0, 0); fillTrees(); drawCars(); drawPeople();
   for (const tr of trains) for (let j = 0; j < tr.nc; j++) { const z = tr.dir > 0 ? -850 + tr.s - j * 20.2 : 850 - tr.s + j * 20.2; tr.m.setMatrixAt(tr.base + j, compose(tr.x, tr.y, z, tr.dir > 0 ? 0 : Math.PI)); }
+  self.setTrees = list => { tree = list; buildTrees(); fillTrees(); };
+  self.setParked = list => { for (const k in byType) byType[k] = byType[k].filter(c => !c.parked); for (const p of list) byType[p.type].push({ parked: true, x: p.x, y: p.y, z: p.z, yaw: p.yaw, type: p.type, col: carColor(p.type) }); for (const k in byType) { const need = byType[k].length; self.carMeshes[k].forEach((m, i) => { if (m.instanceMatrix.count < need) { grp.remove(m); m.dispose(); self.carMeshes[k][i] = inst(i ? farGeo[k] : carGeo[k], carMat, Math.ceil(need * 1.3), false); } }); } drawCars(); };
   self.dispose = () => { scene.remove(grp); CE.disposeTree(grp); };
   return self;
 };

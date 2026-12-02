@@ -26,7 +26,7 @@ CE.PROFILES.tokyo = {
   /* terrain: Shibuya sits in a valley (the station on the floor, Dogenzaka climbing west),
      Tama is rolling hill country. Height is 0 at the rect border so flat ground meets it. */
   terrain: {
-    rect: [-1320, -146, -116, 720], step: 5,
+    rect: [-1320, -146, -116, 720], step: 8,
     features: [
       { type: 'band', name: '道玄坂・松濤〜多摩の台地', h: 14, x: [-1310, -1220, -335, -214], z: [60, 205, 640, 715] },
       { type: 'band', name: '宮益坂・青山の尾根', h: 6, x: [-178, -150, -138, -121], z: [80, 160, 360, 420] },

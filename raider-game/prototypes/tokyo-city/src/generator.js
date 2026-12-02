@@ -172,7 +172,7 @@ CE.generate = function (profile, styleId, opts) {
   /* ---------- 6. blocks -> lots ---------- */
   const blocks = ras.components(LU.LAND, 150);
   const fitLot = (x0, z0, x1, z1) => { /* shrink a candidate until it is entirely free land */
-    for (let k = 0; k < 40; k++) {
+    for (let k = 0; k < 90; k++) {
       if (x1 - x0 < 6 || z1 - z0 < 6) return null;
       if (ras.all(x0, z0, x1, z1, [LU.LAND])) return [x0, z0, x1, z1];
       const c = [ras.count(x0, z0, x0 + 1, z1, LU.LAND) / (z1 - z0), ras.count(x1 - 1, z0, x1, z1, LU.LAND) / (z1 - z0), ras.count(x0, z0, x1, z0 + 1, LU.LAND) / (x1 - x0), ras.count(x0, z1 - 1, x1, z1, LU.LAND) / (x1 - x0)];
@@ -183,7 +183,10 @@ CE.generate = function (profile, styleId, opts) {
   const axisLots = [];
   const split = (x0, z0, x1, z1, dist, depth) => {
     const w = x1 - x0, d = z1 - z0, [mn, mx] = dist.lot;
-    if ((w <= mx && d <= mx) || depth > 10 || (w < mn * 2 && d < mn * 2)) { const f = fitLot(x0, z0, x1, z1); if (f && !axisLots.some(o => f[0] < o.x1 && o.x0 < f[2] && f[1] < o.z1 && o.z0 < f[3])) axisLots.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3] }); return; } /* blocks with irregular outlines share bounding boxes: never let two lots overlap */
+    if ((w <= mx && d <= mx) || depth > 13 || (w < mn * 2 && d < mn * 2)) { /* blocks with irregular outlines share bounding boxes: never let two lots overlap */
+      const f = fitLot(x0, z0, x1, z1); if (f && !axisLots.some(o => f[0] < o.x1 && o.x0 < f[2] && f[1] < o.z1 && o.z0 < f[3])) { axisLots.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3] }); return; }
+      if (depth > 13 || (w < mn * 1.3 && d < mn * 1.3)) return; /* an irregular leaf that does not fit: cut it smaller instead of losing the land */
+    }
     const t = 0.38 + R() * 0.24;
     if (w >= d) { const xm = Math.round(x0 + w * t); split(x0, z0, xm, z1, dist, depth + 1); split(xm, z0, x1, z1, dist, depth + 1); }
     else { const zm = Math.round(z0 + d * t); split(x0, z0, x1, zm, dist, depth + 1); split(x0, zm, x1, z1, dist, depth + 1); }
@@ -232,14 +235,18 @@ CE.generate = function (profile, styleId, opts) {
     for (const [rad, k] of [[150, 1], [150, 0.85], [400, 0.85], [2000, 0.7]]) { for (const l of lots) { if (!ok(l, k)) continue; const dd = Math.hypot(l.cx - f.at[0], l.cz - f.at[1]); if (dd < rad && dd < bd) { bd = dd; best = l; } } if (best) break; }
     if (best) { best.fac = f; best.type = f.type; const m = MIN[f.type]; best.sb.side = Math.min(best.sb.side, Math.max(0, (best.w - m[0]) / 2)); best.sb.front = Math.min(best.sb.front, Math.max(0, best.d - m[1] - best.sb.rear)); }
   }
+  /* a type fits with the district's setbacks, or with them halved / dropped (small lots keep their building) */
+  const fitK = (t, l) => { for (const k of [1, 0.5, 0]) { const sv = l.sb; l.sb = { front: sv.front * k, side: sv.side * k, rear: sv.rear * k }; const ok = fits(t, l); if (ok) return true; l.sb = sv; } return false; };
   for (const l of lots) {
     if (l.type) continue;
-    if (l.frontage < 4) { /* landlocked: reached by a private lane — small homes, a car park, or a pocket green */
+    const big = l.w * l.d > 700;
+    if (l.frontage < 4 && !big) { /* landlocked: reached by a private lane — small homes, a car park, or a pocket green */
       const res = l.zd.res, q = R();
-      l.type = res && q < 0.55 && fits('house', l) ? 'house' : res && q < 0.75 && fits('apartment', l) ? 'apartment' : (l.w * l.d > 220 && q < 0.85) ? 'parking' : 'green'; continue; }
-    const mix = Object.assign({}, l.zd.mix); let t = null;
-    for (let k = 0; k < 8 && !t; k++) { const c = CE.wpick(R, mix); if (fits(c, l)) t = c; else delete mix[c]; if (!Object.keys(mix).length) break; }
-    if (!t) { l.sb.side *= 0.3; l.sb.front *= 0.3; const order = ['office', 'commercial', 'apartment', 'restaurant', 'house', 'parking']; t = order.find(x => fits(x, l)) || 'green'; }
+      l.type = res && q < 0.6 && fitK('house', l) ? 'house' : res && q < 0.8 && fitK('apartment', l) ? 'apartment' : (l.w * l.d > 220 && q < 0.7) ? 'parking' : fitK('house', l) && res ? 'house' : 'green'; continue; }
+    const mix = Object.assign({}, l.zd.mix); let t = null; /* big landlocked lots are reached by a private drive and still built on */
+    if (l.frontage < 4) delete mix.parking;
+    for (let k = 0; k < 8 && !t; k++) { const c = CE.wpick(R, mix); if (fitK(c, l)) t = c; else delete mix[c]; if (!Object.keys(mix).length) break; }
+    if (!t) { const order = l.zd.res ? ['house', 'apartment', 'restaurant', 'konbini', 'parking'] : ['commercial', 'zakkyo', 'office', 'restaurant', 'parking']; t = order.find(x => fitK(x, l)) || 'green'; }
     l.type = t;
   }
   /* 商店街: the lots along the shopping street become shop-houses and eateries */
@@ -283,6 +290,7 @@ CE.generate = function (profile, styleId, opts) {
   for (const l of lots) if (l.fac) out.defaultFacilities[l.fac.id] = l.id;
   for (const f of profile.facilities) if (f.landmark) out.defaultFacilities[f.id] = 'lm:' + f.landmark;
 
+  const LMA = (CE.CITY_ASSETS && CE.CITY_ASSETS[profile.id]) || {};
   /* ---------- 8. base geometry ---------- */
   const g = new CE.Geo(660); g.lod = 'base'; g.terrain = Ter; /* terrain, roads, parks, infrastructure: drapes over the hills */
   const root = new THREE.Group(); root.name = 'city';
@@ -312,8 +320,8 @@ CE.generate = function (profile, styleId, opts) {
   for (const isl of islands) { const ip = [], r = 22; for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, q = Math.floor(i / 16) % 4; const cx = q === 0 || q === 3 ? isl.x1 - r : isl.x0 + r, cz = q < 2 ? isl.z1 - r : isl.z0 + r; ip.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r]); } addShape(ip, P.ground); }
   /* terrain mesh: rows of cells; flat runs merge into one quad, slopes stay finely tessellated; tiled for culling */
   if (Ter) {
-    const [tx0, tz0, tx1, tz1] = Ter.rect, xs = []; for (let x = tx0; x < -480; x += 12) xs.push(x); for (let x = -480; x < tx1; x += 5) xs.push(x); xs.push(tx1);
-    const zs = []; for (let z = tz0; z < tz1; z += 6) zs.push(z); zs.push(tz1);
+    const [tx0, tz0, tx1, tz1] = Ter.rect, xs = []; for (let x = tx0; x < -480; x += 16) xs.push(x); for (let x = -480; x < tx1; x += 8) xs.push(x); xs.push(tx1);
+    const zs = []; for (let z = tz0; z < tz1; z += 8) zs.push(z); zs.push(tz1);
     const tiles = new Map(), tileOf = (x, z) => Math.floor(x / 240) + ',' + Math.floor(z / 240);
     const nrm = (x, z) => { const gx = H(x + 0.8, z) - H(x - 0.8, z), gz = H(x, z + 0.8) - H(x, z - 0.8), l = Math.hypot(gx / 1.6, 1, gz / 1.6); return [-gx / 1.6 / l, 1 / l, -gz / 1.6 / l]; };
     const col = (x) => CE.mix(P.ground, P.grass, 0.22 * CE.smooth(-470, -560, x));
@@ -635,7 +643,6 @@ CE.generate = function (profile, styleId, opts) {
   /* ---------- 9. buildings and landmarks, emitted per chunk (and per landmark) in three LODs ----------
      Structure (sizes, colours, variants) comes from the same RNG in every LOD, so LOD never changes a
      building's outline, position or ID. A chunk can be rebuilt alone when the game changes a parcel. */
-  const LMA = (CE.CITY_ASSETS && CE.CITY_ASSETS[profile.id]) || {};
   const ctxFor = (seedB, lod, G, bag) => { const rr = CE.rng(seedB), rd = CE.rng(seedB ^ 0x5bd1e995); return {
     R: rr, Rd: rd, seed: seedB >>> 0, lod: lod || 0, S, P,
     tree: (x, y, z, s, kind) => { if (lod) return; const p = toW(G, x, y, z); bag.trees.push({ x: p[0], y: p[1], z: p[2], s: s || 0.6, kind }); },

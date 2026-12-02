@@ -120,6 +120,17 @@ button { font: inherit; color: inherit; }
 @media (max-width: 600px) { .seg.tod { display: none; } .bottom { gap: 6px; } .p-title { font-size: 17.5px; } }
 @media (max-width: 760px) { #app.panel-open .cam { display: none; } }
 @media (max-width: 360px) { .seg.styles { display: none; } }
+
+.bench { max-height: 78vh; overflow: auto; }
+.bench table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 6px 0; }
+.bench th, .bench td { padding: 4px 3px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.bench th:first-child, .bench td:first-child { text-align: left; white-space: normal; }
+.bench textarea { width: 100%; font: 11px/1.3 ui-monospace, Menlo, monospace; margin-top: 8px; }
+.mk.small .pin { left: -13px; top: -34px; width: 26px; height: 26px; }
+.mk.small .pin svg { width: 13px; height: 13px; }
+.mk .bdg { position: absolute; left: 50%; top: -14px; transform: rotate(45deg) translateX(-10%); font: 700 9.5px/1 system-ui; font-style: normal; padding: 2px 4px; border-radius: 6px; background: #f2c94c; color: #2a2205; white-space: nowrap; pointer-events: none; }
+.mk.c-store .pin { border-color: #1f7a5a; } .mk.c-store .pin svg { fill: #1f7a5a; }
+.p-rows .ids { font-size: 10.5px; color: var(--ink-2); word-break: break-all; }
 </style>
 <div id="app">
   <canvas id="view" aria-label="東京の3D都市マップ。建物をタップすると機能が開きます"></canvas>
@@ -168,6 +179,8 @@ button { font: inherit; color: inherit; }
     <label class="chk"><input type="checkbox" id="opt-markers"> マーカーを表示</label>
     <label class="chk"><input type="checkbox" id="opt-anim"> 車・人・電車を動かす</label>
     <label class="chk"><input type="checkbox" id="opt-fps"> 描画性能を表示</label>
+    <div class="row"><span>検証</span><div class="seg"><button type="button" id="bench-run">実機性能テスト（約50秒）</button></div></div>
+    <div class="row"><span>本編接続の試作</span><div class="seg"><button type="button" id="demo-ev">ダミーイベントを1つ実行</button><button type="button" id="demo-reset">元に戻す</button></div></div>
     <p class="note">ドラッグで移動、2本指でつまんで拡大・縮小、ひねって回転、2本指を上下でカメラ角度。建物をタップすると機能が開きます。</p>
   </section>
   <section id="notes" class="sheet glass" hidden>
@@ -180,6 +193,13 @@ button { font: inherit; color: inherit; }
     <div class="cities"><span class="on">東京</span><span>大阪</span><span>ニューヨーク</span><span>ロンドン</span><span>パリ</span><span>香港</span><span>シンガポール</span><span>上海</span><span>ドバイ</span></div>
   </section>
 
+  <section id="benchbox" class="sheet glass bench" hidden>
+    <h3>実機性能テスト<button class="ib" id="bench-close" type="button" aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+    <p id="bench-status" class="note">準備しています</p>
+    <div id="bench-res"></div>
+    <div class="seg"><button type="button" id="bench-copy" disabled>テキストでコピー</button><button type="button" id="bench-json" disabled>JSONでコピー</button></div>
+    <textarea id="bench-out" hidden readonly rows="6"></textarea>
+  </section>
   <div id="toast" hidden role="status"></div>
   <div id="fpsbox" hidden></div>
   <div id="loading"><div class="spin"></div><p id="loading-msg">東京を生成しています</p></div>
