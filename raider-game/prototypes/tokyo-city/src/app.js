@@ -35,8 +35,10 @@
   const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 10, 9000);
 
   /* ---------- state ---------- */
-  const PROFILE = CE.PROFILES.tokyo;
-  const PCHECK = CE.validateProfile(PROFILE); /* a city is data: check it before generating anything */
+  /* ?city=qa-ny / qa-hk / qa-ldn opens a small engine test area (not a real city build); default Tokyo */
+  const CITYQ = (/[?&#]city=([a-z-]+)/.exec(location.href) || [])[1];
+  const PMIG = CE.migrateProfile(CE.PROFILES[CITYQ] || CE.PROFILES.tokyo), PROFILE = PMIG.profile;
+  const PCHECK = CE.validateProfile(PROFILE); PCHECK.migration = { from: PMIG.from, to: PMIG.to, changes: PMIG.changes }; /* a city is data: check it before generating anything */
   if (!PCHECK.ok) { fatal('都市データ（プロファイル）に誤りがあります', PCHECK.errors.join(' / ')); return; }
   const st = { style: 'B', time: 'day', labels: 'auto', markers: true, anim: true, fps: false };
   try { const s = JSON.parse(localStorage.getItem('cityproto' + CE.STORE) || '{}'); Object.assign(st, s); } catch (e) { /* storage blocked */ }
@@ -51,7 +53,7 @@
      across style switches, context loss and reloads (renderer is never the source of truth) */
   let CS = new CE.CityState(PROFILE);
   try { const j = JSON.parse(localStorage.getItem('cityproto-state' + CE.STORE) || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
-  const STATE_VIEW = { parcel: pid => CS.parcel(pid), logoOf: id => CS.logoOf(id) };
+  const STATE_VIEW = { parcel: pid => CS.parcel(pid), logoOf: id => CS.logoOf(id), topo: () => CS.topo || [] };
   const saveState = () => { try { localStorage.setItem('cityproto-state' + CE.STORE, JSON.stringify(CS)); } catch (e) { /* ignore */ } };
   const LODMODE = /[?&#]lod=global/.test(location.href) ? 'global' : 'chunk';
 
@@ -195,7 +197,12 @@
   const ICON = {
     own: '<path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z"/>', prop: '<path d="M5 21V5h9v16zM16 21V10h4v11zM7 7h2v2H7zm3 0h2v2h-2zM7 11h2v2H7zm3 0h2v2h-2zM7 15h2v2H7zm3 0h2v2h-2z"/>', store: '<path d="M4 9l1.5-5h13L20 9c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3S8 10.7 8 9c0 1.7-1.3 3-3 3M5 12v9h14v-9M10 21v-5h4v5"/>', bank: '<path d="M3 9l9-5 9 5zM5 10h2v7H5zm4 0h2v7H9zm4 0h2v7h-2zm4 0h2v7h-2zM3 18h18v2H3z"/>', exchange: '<path d="M3 19h18v2H3zM5 15l4-5 4 3 6-8 1.5 1.2L13 15.5l-4-3-2.6 3.3z"/>', ib: '<path d="M7 3h10v18H7zM9 6h2v2H9zm4 0h2v2h-2zM9 10h2v2H9zm4 0h2v2h-2zM9 14h2v2H9zm4 0h2v2h-2z"/>',
     pe: '<path d="M12 3l8 4v6c0 4-3.4 7.3-8 8-4.6-.7-8-4-8-8V7z"/>', vc: '<path d="M12 2c3 2 5 6 5 10l-2 4H9l-2-4c0-4 2-8 5-10zm-2 15h4l-.5 3h-3zM12 7a2 2 0 100 4 2 2 0 000-4z"/>', re: '<path d="M3 21V10l6-4v4l6-4v15zM17 21V8h4v13z"/>', rival: '<path d="M7 3h10v18H7zM10 6h4v3h-4zm0 5h4v3h-4z"/>',
-    factory: '<path d="M2 21V10l6 3V10l6 3V6h3l1 15z"/>', home: '<path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z"/>', news: '<path d="M4 5h13v14H4zM18 8h2v10a1 1 0 01-1 1h-1zM6 7h9v3H6zm0 5h9v1.5H6zm0 3h9v1.5H6z"/>', station: '<path d="M7 3h10a3 3 0 013 3v9a3 3 0 01-3 3l2 3h-2l-2-3h-6l-2 3H5l2-3a3 3 0 01-3-3V6a3 3 0 013-3zm0 3v5h10V6zm1 7a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z"/>',
+    factory: '<path d="M2 21V10l6 3V10l6 3V6h3l1 15z"/>',
+    /* land states: each has its own shape as well as its own words (never colour alone) */
+    'l-none': '<path d="M3 12V4h8l10 10-8 8zM7 6.5a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>', 'l-dd': '<path d="M10 3a7 7 0 015.6 11.2l5.6 5.6-1.4 1.4-5.6-5.6A7 7 0 1110 3zm0 2a5 5 0 100 10 5 5 0 000-10z"/>',
+    'l-land': '<path d="M5 21V3h2v1h12l-3 4.5L19 13H7v8z"/>', 'l-build': '<path d="M4 21V9h2v12zm0-14V5h16v3h-2V7H9v2H7V7zm5 4h2v10H9zm4 3h7v7h-7z"/>',
+    'l-halt': '<path d="M8 2h8l6 6v8l-6 6H8l-6-6V8zm-1 9v2h10v-2z"/>', 'l-done': '<path d="M5 21V4h10v17zm12 0V9h3v12zM7 6h2v2H7zm4 0h2v2h-2zM7 10h2v2H7zm4 0h2v2h-2zM7 14h2v2H7zm4 0h2v2h-2z"/>',
+    'l-sold': '<path d="M3 11l5-5 4 2 4-2 5 5-3 3-2-1-4 4-3-1-3-3zm7 1l2 2 3-3-1-1z"/>', 'l-group': '<path d="M8 13a3 3 0 010-4l3-3a3 3 0 014 4l-1 1-1.4-1.4 1-1a1 1 0 00-1.4-1.4l-3 3a1 1 0 000 1.4zm8-2a3 3 0 010 4l-3 3a3 3 0 01-4-4l1-1 1.4 1.4-1 1a1 1 0 001.4 1.4l3-3a1 1 0 000-1.4z"/>', home: '<path d="M3 11l9-7 9 7v10h-6v-6H9v6H3z"/>', news: '<path d="M4 5h13v14H4zM18 8h2v10a1 1 0 01-1 1h-1zM6 7h9v3H6zm0 5h9v1.5H6zm0 3h9v1.5H6z"/>', station: '<path d="M7 3h10a3 3 0 013 3v9a3 3 0 01-3 3l2 3h-2l-2-3h-6l-2 3H5l2-3a3 3 0 01-3-3V6a3 3 0 013-3zm0 3v5h10V6zm1 7a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2z"/>',
   };
   let markers = [];
   const relOf = e => (e && CS.entities[e] && CS.entities[e].rel) || null;
@@ -219,6 +226,12 @@
     const add = (rec, kind, prio, extra) => {
       const el = document.createElement('button'); el.type = 'button';
       const f = rec.fac, cat = f ? f.cat : kind === 'prop' ? 'prop' : 'landmark';
+      if (kind === 'land') { const ld = rec.land || { phase: 'none' }, ph = ld.phase, mine = ld.owner === 'ent.player', txt = LAND_PH[ph] || ph, pct = ph === 'build' || ph === 'halt' ? ` ${Math.round((ld.progress || 0) * 100)}%` : '';
+        el.className = 'mk fac c-land ph-' + ph + (mine ? ' owned' : '') + ' small'; el.dataset.phase = ph;
+        const title = rec.vacant ? '更地（検証用地）' : (ld.kindName || rec.name), sub = txt + pct + (ld.stage ? '・' + STAGE_TXT[ld.stage] : '');
+        el.setAttribute('aria-label', `${title}：${sub}`);
+        el.innerHTML = `<span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON['l-' + ph] || ICON['l-none']}</svg><i class="bdg">${txt.split('・')[0]}${pct}</i></span><span class="lab">${title}<small>${sub}</small></span>`;
+        el.addEventListener('click', e => { e.stopPropagation(); select(rec, true); }); host.appendChild(el); markers.push({ el, rec, kind: 'prop', prio: mine ? 2.6 : 1.6, v: new THREE.Vector3(...rec.top) }); return; }
       el.className = 'mk ' + (kind === 'landmark' ? 'lm' : 'fac') + ' c-' + cat + ((f && f.owned) || (kind === 'prop' && ownedBySelf(rec.owner)) ? ' owned' : '') + (kind === 'prop' && relOf(rec.owner) === 'rival' ? ' c-rival' : '') + (kind === 'prop' ? ' small' : '');
       const badge = rec.status === 'construction' ? '<i class="bdg">建設中</i>' : rec.vacancy > 0 ? `<i class="bdg">空室${Math.round(rec.vacancy * 100)}%</i>` : rec.store && rec.store.open === false ? '<i class="bdg">閉店</i>' : '';
       const title = f ? f.name : kind === 'prop' ? (ownedBySelf(rec.owner) ? '自社の不動産' : (CS.entities[rec.owner] || {}).name || '他社の不動産') : rec.name, sub = f ? (f.sub || '') : kind === 'prop' ? rec.name : '';
@@ -228,7 +241,8 @@
       host.appendChild(el); markers.push({ el, rec, kind, prio, v: new THREE.Vector3(...rec.top) });
     };
     for (const { rec } of FAC) add(rec, 'fac', rec.fac.owned ? 3 : 2);
-    for (const r of city.buildings) if (!r.fac && (r.owner && (ownedBySelf(r.owner) || relOf(r.owner) === 'rival') || r.status || r.vacancy > 0 || r.store)) add(r, 'prop', ownedBySelf(r.owner) ? 2.5 : 1.5);
+    for (const r of city.buildings) if (!r.fac && (r.vacant || (r.lot && r.lot.vacant))) add(r, 'land', 2);
+    for (const r of city.buildings) if (!r.fac && !(r.lot && r.lot.vacant) && (r.owner && (ownedBySelf(r.owner) || relOf(r.owner) === 'rival') || r.status || r.vacancy > 0 || r.store)) add(r, 'prop', ownedBySelf(r.owner) ? 2.5 : 1.5);
     for (const r of city.landmarks) if (!r.fac && r.kind === 'landmark') add(r, 'landmark', 1);
   }
   const pv = new THREE.Vector3();
@@ -255,7 +269,7 @@
 
   /* ---------- selection & panels ---------- */
   function clearOcc() { CE.occ.n.value = 0; }
-  function clearSelection() { clearOcc(); if (sel.box) { scene.remove(sel.box); sel.box.geometry.dispose(); sel.box.material.dispose(); sel.box = null; } if (sel.ring) { scene.remove(sel.ring); sel.ring.geometry.dispose(); sel.ring.material.dispose(); sel.ring = null; } sel.rec = null; }
+  function clearSelection() { clearOcc(); if (sel.box) { scene.remove(sel.box); sel.box.geometry.dispose(); sel.box.material.dispose(); sel.box = null; } if (sel.ring) { scene.remove(sel.ring); sel.ring.geometry.dispose(); sel.ring.material.dispose(); sel.ring = null; } if (sel.outline) { scene.remove(sel.outline); sel.outline.geometry.dispose(); sel.outline.material.dispose(); sel.outline = null; } sel.rec = null; }
   function highlight(rec) {
     clearSelection(); sel.rec = rec; const [x0, y0, z0, x1, y1, z1] = rec.aabb;
     const g = new THREE.EdgesGeometry(new THREE.BoxGeometry(x1 - x0 + 1, y1 - y0 + 1, z1 - z0 + 1));
@@ -263,6 +277,7 @@
     sel.box.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); sel.box.renderOrder = 10; scene.add(sel.box);
     const r = Math.max(x1 - x0, z1 - z0) * 0.72; sel.ring = new THREE.Mesh(new THREE.RingGeometry(r, r + 1.6, 48).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: rec.fac && rec.fac.owned ? 0xe2b341 : 0x3fd0ff, transparent: true, opacity: 0.85, depthWrite: false }));
     sel.ring.position.set((x0 + x1) / 2, y0 + 0.3, (z0 + z1) / 2); scene.add(sel.ring); dirty = true;
+    if (rec.lot && rec.lot.vacant) { /* the parcel's own outline (land has no building to box) */ const pts = rec.lot.poly.map(([x, z]) => new THREE.Vector3(x, rec.base + 0.35, z)); sel.outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true })); sel.outline.renderOrder = 12; scene.add(sel.outline); }
     setOcc(rec);
   }
   /* buildings standing between the camera and the selection are drawn see-through (screen-door), max 8 */
@@ -293,8 +308,17 @@
     const ent = rec.owner && CS.entities[rec.owner]; rows.push(['所有', ent ? ent.name : f && f.cat === 'rival' ? 'ライバル企業' : rec.kind === 'landmark' ? '—' : '不明（他社）']);
     if (rec.status === 'construction') rows.push(['状態', '建設中（完成後：' + (CE.TYPE_NAMES[rec.planned] || rec.planned) + '）']); else if (rec.vacancy > 0) rows.push(['空室', Math.round(rec.vacancy * 100) + '%（テナント募集中）']);
     if (rec.store) rows.push(['店舗', rec.store.brand + (rec.store.open === false ? '（閉店）' : '（営業中）')]);
-    if (rec.parcelId) rows.push(['ID', `<small class="ids">${rec.parcelId}<br>${rec.buildingId}${f ? '<br>facility: ' + f.id : ''}</small>`]);
-    p.querySelector('.p-cat').textContent = f ? ({ own: '自社', store: '店舗', bank: '銀行', exchange: '証券取引所', ib: '投資銀行', pe: 'PEファンド', vc: 'VCファンド', re: '不動産会社', rival: '他社本社', factory: '工場', home: '自宅', news: '新聞社', station: '空港・駅' })[f.cat] || '' : rec.kind === 'landmark' ? 'ランドマーク' : '建物';
+    if (rec.lot && rec.lot.vacant) { const ld = rec.land || { phase: 'none' }, ph = ld.phase, ZN = { com: '商業地', res: '住宅地', ind: '工業地' };
+      rows.length = 0; rows.push(['状態', `<span class="lstate ph-${ph}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON['l-' + ph] || ICON['l-none']}</svg>${LAND_PH[ph] || ph}${ph === 'build' || ph === 'halt' ? `（${STAGE_TXT[ld.stage] || ''}・${Math.round((ld.progress || 0) * 100)}%）` : ''}</span>`]);
+      rows.push(['都市・地区', `${PROFILE.name}・${rec.district}`]); rows.push(['用途地域', ZN[ld.zone || rec.zone] || '—']); rows.push(['面積', `${(ld.area || rec.area).toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）`]);
+      if (ld.far) rows.push(['容積率', Math.round(ld.far * 100) + '%（経済側の値）']);
+      const owner = ld.owner ? (CS.entities[ld.owner] ? CS.entities[ld.owner].name : ld.owner) : '—（売り出し' + (ld.listed !== false && ph === 'none' ? '中' : 'なし') + '）'; rows.push(['土地の所有', owner]);
+      if (ph === 'done' || ph === 'sold') rows.push(['建物の所有', ld.buildingOwner ? (CS.entities[ld.buildingOwner] || {}).name || ld.buildingOwner : '—']);
+      if (ld.kindName) rows.push(['計画', `${ld.kindName}・延床 ${(ld.gfa || 0).toLocaleString()} m²${rec.proj ? `・地図上 ${rec.proj.floors}階${rec.proj.capped ? '（高さ制限で表示を調整）' : ''}` : ''}`]);
+      if (ph === 'none') rows.push(['取引', ld.listed === false ? '売り出しなし' : '売り出し中（取得は「用地」から）']);
+      if (rec.buildingId) rows.push(['ID', `<small class="ids">${rec.parcelId}<br>${rec.buildingId}</small>`]); else rows.push(['ID', `<small class="ids">${rec.parcelId}<br>建物なし（buildingId: null）</small>`]);
+    } else if (rec.parcelId) rows.push(['ID', `<small class="ids">${rec.parcelId}<br>${rec.buildingId}${f ? '<br>facility: ' + f.id : ''}</small>`]);
+    p.querySelector('.p-cat').textContent = rec.lot && rec.lot.vacant ? (rec.vacant ? '更地' : '開発用地') : f ? ({ own: '自社', store: '店舗', bank: '銀行', exchange: '証券取引所', ib: '投資銀行', pe: 'PEファンド', vc: 'VCファンド', re: '不動産会社', rival: '他社本社', factory: '工場', home: '自宅', news: '新聞社', station: '空港・駅' })[f.cat] || '' : rec.kind === 'landmark' ? 'ランドマーク' : '建物';
     p.querySelector('.p-title').textContent = f ? (f.sub || f.name) : rec.name;
     p.querySelector('.p-rows').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     const acts = p.querySelector('.p-acts'); acts.innerHTML = '';
@@ -424,13 +448,18 @@
   window.addEventListener('pageshow', wake);
 
   /* ---------- applying state changes: rebuild only the chunks that hold the changed parcels ---------- */
+  /* chunk rebuild metrics (PERF-02): how many chunks, how long, per refresh */
+  const RB = { refreshes: 0, chunks: 0, ms: 0, maxMs: 0, last: null };
+  function swap(ch) {
+    for (const c of ch) { for (const m of c.old) { city.root.remove(m); if (!c.disposed) m.geometry.dispose(); } for (const m of c.fresh) { m.visible = false; city.root.add(m); } }
+    if (rt) { rt.setTrees(city.trees); rt.setParked(city.cars); }
+    applyLOD(); updateLOD(); renderer.shadowMap.needsUpdate = true;
+  }
   function refresh(pids) {
     if (!city) return;
     if (pids && pids.length) {
-      const ch = city.rebuildParcels(pids);
-      for (const c of ch) { for (const m of c.old) { city.root.remove(m); if (!c.disposed) m.geometry.dispose(); } for (const m of c.fresh) { m.visible = false; city.root.add(m); } }
-      if (rt) { rt.setTrees(city.trees); rt.setParked(city.cars); }
-      applyLOD(); updateLOD(); renderer.shadowMap.needsUpdate = true;
+      const t0 = performance.now(), ch = city.rebuildParcels(pids); swap(ch);
+      const ms = performance.now() - t0, n = ch.filter(c => !/^S/.test(c.key)).length; RB.refreshes++; RB.chunks += n; RB.ms += ms; RB.maxMs = Math.max(RB.maxMs, ms); RB.last = { chunks: n, supers: ch.length - n, ms: +ms.toFixed(1), parcels: pids.length };
     }
     const selPid = sel.rec && sel.rec.parcelId; resolveFacilities(); buildMarkers(); saveState(); if (hooks.afterRefresh) hooks.afterRefresh();
     if (selPid) { const r = city.recByParcel(selPid); if (r) { sel.rec = r; openPanel(r); } }
@@ -439,12 +468,101 @@
   const pidOf = id => { if (!city || !id) return null; if (city.lots.some(l => l.id === id)) return id; const m = /^B:(.+):\d+$/.exec(id); if (m) return m[1]; const f = FAC.find(q => q.f.id === id); if (f) return f.rec.parcelId || f.f.anchorId; return null; };
   const lotOf = pid => city.lots.find(l => l.id === pid);
   const anchorOf = pid => { const l = lotOf(pid); return l ? { x: +l.cx.toFixed(2), z: +l.cz.toFixed(2) } : null; };
-  const pub = r => r && JSON.parse(JSON.stringify({ parcelId: r.parcelId, buildingId: r.buildingId, districtId: PROFILE.id + ':' + r.districtId, subAreaId: r.subAreaId, modelId: r.modelId, type: r.kind, floors: r.floors, height: Math.round(r.h), owner: r.owner || null, status: r.status, vacancy: r.vacancy, store: r.store, facilityId: r.fac ? r.fac.id : null }));
+  const pub = r => r && JSON.parse(JSON.stringify({ parcelId: r.parcelId, buildingId: r.buildingId, districtId: PROFILE.id + ':' + r.districtId, subAreaId: r.subAreaId, modelId: r.modelId, type: r.kind, floors: r.floors, height: Math.round(r.h), owner: r.owner || null, status: r.status, vacancy: r.vacancy, store: r.store, facilityId: r.fac ? r.fac.id : null, vacant: !!r.vacant, landPhase: r.land ? r.land.phase : (r.vacant ? 'none' : null) }));
+
+
+  /* ---------- Phase 4: land life cycle. The map DRAWS the economy's land state; it never decides it. ----------
+     Land events are state events with a revision (rev) that only grows: an event older than what a parcel
+     already shows is ignored (never a roll-back); an unknown parcel is rejected and NOT marked applied (so a
+     retry after the map catches up works); topology (split / merge) is derived from the economy's site record
+     and logged in CS.topo with fresh parcel IDs (never reused). See docs/LAND-LIFECYCLE.md. */
+  const LAND_PH = { none: '未取得', dd: '権利調査中', land: '保有・着工可能', build: '建設中', halt: '工事中断', done: '完成・保有（賃貸）', sold: '完成・売却済み', group: '統合（非隣接・グループ）' };
+  const STAGE_TXT = { found: '整地・基礎', frame: '躯体', finish: '仕上げ' };
+  const stageOf = p => p < 0.25 ? 'found' : p < 0.7 ? 'frame' : 'finish';
+  const liveLot = pid => city && city.lots.find(l => l.id === pid);
+  /* follow retired IDs forward: a merge has one successor; a split has two (part picks one) */
+  function resolvePid(pid, part) { let p = pid, n = 0; while (p && !liveLot(p) && city.retired[p] && n++ < 32) { const r = city.retired[p]; if (r.into.length === 1) p = r.into[0]; else if (part) { p = r.into[part - 1]; part = null; } else return null; } return liveLot(p) ? p : null; }
+  const newPid = pid => { const l = liveLot(pid); return `${PROFILE.id}.${l ? l.districtId : 'x'}.t${++CS.tseq}`; };
+  function retireParcel(old, into, op) { const ov = CS.parcels[old]; if (ov) { CS.history.push({ n: ++CS.seq, kind: 'parcelRetired', parcelId: old, into, op, data: ov }); delete CS.parcels[old]; } else CS.note('parcelRetired', { parcelId: old, into, op }); }
+  function topology(op) { /* live split / merge: the generator checks it atomically; on success only the touched chunks are rebuilt */
+    const t0 = performance.now(), r = city.applyTopology(op); if (!r.ok) return r;
+    op.anchors = r.born.map(anchorOf); CS.topo.push(op); swap(r.changes);
+    const olds = op.op === 'split' ? [op.pid] : op.pids; for (const o of olds) retireParcel(o, r.born, op.op);
+    for (const b of r.born) CS.patchParcel(b, {}, anchorOf(b));
+    RB.topo = (RB.topo || 0) + 1; RB.last = { topo: op.op, chunks: r.chunks.length, ms: +(performance.now() - t0).toFixed(1) }; return r;
+  }
+  const visKey = ld => !ld ? 'v' : [ld.phase, ld.kind || '', ld.gfa || 0, ld.gen || 0, ld.phase === 'build' || ld.phase === 'halt' ? Math.floor((ld.progress || 0) * 20) : 0, ld.owner || ''].join(':');
+  /* one land STATE event -> the parcel(s). Returns { ok, stale, reason, pids } */
+  function applyLand(e, opts) {
+    const force = opts && opts.force, parts = Array.isArray(e.parcels) ? e.parcels : []; if (!parts.length) return { ok: false, reason: 'no-parcel' };
+    const res = parts.map(q => resolvePid(q, parts.length === 1 ? e.part : null)), needSplit = parts.length === 1 && e.part && liveLot(parts[0]);
+    if (res.some(q => !q)) return { ok: false, reason: 'unknown-parcel' };
+    const cur = [...new Set(res.filter(Boolean))];
+    if (!force) for (const q of cur) { const ld = (CS.parcels[q] || {}).land; if (ld && ld.rev >= e.rev) return { ok: true, stale: true, pids: [] }; }
+    const touched = new Set(); let target;
+    if (needSplit) { /* QA split: the economy split this site; draw the halves */
+      const pid = parts[0], ids = [newPid(pid), newPid(pid)], r = topology({ op: 'split', pid, ids, n: CS.tseq });
+      if (!r.ok) { CS.tseq -= 2; return { ok: false, reason: 'topology-' + r.error }; } target = ids[e.part - 1]; ids.forEach(i => touched.add(i));
+      const sib = ids[2 - e.part], pl = (CS.parcels[sib] || {}); if (!pl.land) CS.patchParcel(sib, { owner: e.owner || null, land: { phase: 'land', rev: 0, pending: true } }, anchorOf(sib)); /* the other half's own event follows */
+    } else if (cur.length >= 2) { /* assembled land: merge neighbours into one parcel; land that does not touch stays a group (never invented) */
+      let list = cur.slice(), merged = true;
+      while (merged && list.length > 1) { merged = false; for (let i = 0; i < list.length && !merged; i++) for (let j = i + 1; j < list.length && !merged; j++) if (city.adjacent(list[i], list[j])) { const id = newPid(list[i]), r = topology({ op: 'merge', pids: [list[i], list[j]], id, n: CS.tseq }); if (r.ok) { list = list.filter((_, k) => k !== i && k !== j).concat([id]); merged = true; } else CS.tseq--; } }
+      target = list[0]; list.forEach(q => touched.add(q));
+      if (list.length > 1) { CS.groups[e.siteId] = { parcels: list.slice(), primary: target, adjacent: false }; for (const q of list.slice(1)) CS.patchParcel(q, { owner: e.owner || null, land: { phase: 'group', primary: target, rev: e.rev, siteId: e.siteId, devId: e.devId } }, anchorOf(q)); }
+      else delete CS.groups[e.siteId];
+    } else target = cur[0];
+    const prev = (CS.parcels[target] || {}).land || null;
+    let gen = prev ? prev.gen || 0 : 0;
+    if (e.buildKey) { if (!CS.builds[e.buildKey]) { CS.builds[e.buildKey] = (CS.gens[target] || 0) + 1; CS.gens[target] = CS.builds[e.buildKey]; CS.note('buildingStarted', { parcelId: target, buildingId: 'B:' + target + ':' + CS.builds[e.buildKey] }); } gen = CS.builds[e.buildKey]; }
+    else if (prev && prev.gen && (prev.phase === 'done' || prev.phase === 'sold' || prev.phase === 'build' || prev.phase === 'halt')) { CS.note('buildingRetired', { parcelId: target, buildingId: 'B:' + target + ':' + prev.gen, cause: e.cause || null }); gen = 0; }
+    const land = { phase: e.gone ? 'none' : e.phase, rev: e.rev, siteId: e.siteId, devId: e.devId, zone: e.zone, area: e.area, far: e.far, listed: !!e.listed, priceMock: e.priceMock, owner: e.gone ? null : e.owner || null, ready: e.ready, kind: e.kind || null, kindName: e.kindName || null, grade: e.grade || null, gfa: e.gfa || null, cost: e.cost || null, spent: e.spent || 0, progress: e.progress || 0,
+      stage: e.phase === 'build' || e.phase === 'halt' ? stageOf(e.progress || 0) : null, doneWeek: e.doneWeek || null, weeks: e.weeks || null, how: e.how || null, halt: e.halt || 0, qaHalt: !!e.qaHalt, gen, propId: e.propId || null, buildingOwner: e.buildingOwner || null, merged: e.merged || 0, cause: e.cause || null, week: e.week };
+    const before = visKey(prev); CS.patchParcel(target, { owner: land.owner, land }, anchorOf(target));
+    CS.links['site:' + e.siteId] = target; if (e.devId != null) CS.links['dev:' + e.devId] = target; if (e.propId) CS.links['prop:' + e.propId] = target; if (e.retiredSite) CS.links['site:' + e.retiredSite] = target;
+    if (before !== visKey(land) || touched.size) touched.add(target); else if (!touched.size) touched.add('#' + target); /* '#': state changed, model unchanged (no rebuild) */
+    return { ok: true, pids: [...touched] };
+  }
+  /* the land snapshot from the economy replaces what the map shows (after a load, a missed event, or a desync) */
+  function resyncLand(snap) {
+    if (!snap || !Array.isArray(snap.sites)) return { ok: false, reason: 'no-snapshot' };
+    /* a split / merge the economy no longer has (e.g. an older save of the map) cannot be kept: the parcels are rebuilt
+       from the profile and the snapshot's own topology is applied again. Parcel IDs made before stay retired (tseq is kept). */
+    const implied = op => snap.sites.some(e => op.op === 'merge' ? op.pids.every(q => e.parcels.includes(q) || (city.retired[q] && city.retired[q].op === 'split' && e.parcels.includes(city.retired[q].from))) || e.parcels.length > 1 : e.part && e.parcels[0] === op.pid);
+    if ((CS.topo || []).length && !CS.topo.every(implied)) { const n = CS.topo.length; CS.topo = []; CS.note('topologyReset', { ops: n, reason: 'resync' }); clearPreview(); return build(st.style).then(() => Object.assign(resyncLand(snap), { regenerated: true })); }
+    const prevLand = Object.entries(CS.parcels).filter(([, p]) => p.land).map(([k]) => k), touched = new Set(prevLand), rejected = [];
+    for (const k of prevLand) { const p = CS.parcels[k]; delete p.land; p.owner = null; }
+    CS.groups = {};
+    for (const e of snap.sites) { const r = applyLand(Object.assign({}, e, { rev: snap.landRev }), { force: true }); if (!r.ok) rejected.push({ siteId: e.siteId, reason: r.reason }); else r.pids.forEach(q => touched.add(q.replace(/^#/, ''))); }
+    CS.landRev = snap.landRev; CS.note('resync', { landRev: snap.landRev, sites: snap.sites.length, rejected: rejected.length });
+    refresh([...touched].filter(liveLot)); return { ok: true, rejected, parcels: touched.size };
+  }
+  function getParcel(id) {
+    if (!city) return null; const pid = pidOf(id) || id, l = liveLot(pid);
+    if (!l) { const r = city.retired[pid]; if (!r) return null; return { parcelId: pid, retired: true, op: r.op, successors: r.into.slice(), area: r.area, history: CS.history.filter(h => h.parcelId === pid).map(h => ({ kind: h.kind, into: h.into })) }; }
+    const rec = city.recByParcel(pid), ov = CS.parcel(pid) || {}, ld = ov.land || null, grp = Object.entries(CS.groups).find(([, g]) => g.parcels.includes(pid));
+    return JSON.parse(JSON.stringify({ parcelId: pid, cityId: PROFILE.id, gameCityId: PROFILE.gameCityId || null, districtId: PROFILE.id + ':' + l.districtId, subAreaId: l.dist.parent ? l.dist.id : null,
+      vacant: !!(rec && rec.vacant), qaSite: l.siteKey || null, buildingId: rec ? rec.buildingId : null, modelId: rec ? rec.modelId : null, type: rec ? rec.kind : null,
+      area: Math.round(l.w * l.d), frontage: +l.w.toFixed(1), depth: +l.d.toFixed(1), zone: l.zone || null, heightCap: l.zd.height && l.zd.height.cap || null,
+      landOwner: ld ? ld.owner : (rec ? rec.owner || null : null), buildingOwner: rec && rec.buildingId ? (ld ? ld.buildingOwner || ld.owner : rec.owner || null) : null, operator: rec && rec.store ? rec.store.facilityId || null : null, facilityId: rec && rec.fac ? rec.fac.id : null,
+      land: ld, group: grp ? { groupId: grp[0], parcels: grp[1].parcels, primary: grp[1].primary } : null, origin: l.origin || null,
+      links: Object.entries(CS.links).filter(([, v]) => v === pid).map(([k]) => k), generationMax: CS.gens[pid] || 0 }));
+  }
+  /* plan preview: a translucent ghost of what the economy's plan would build (no state change, cancellable) */
+  const PV = { meshes: [], line: null, pid: null, fit: null };
+  function clearPreview() { for (const m of PV.meshes) { scene.remove(m); m.geometry.dispose(); } if (PV.mat) { PV.mat.dispose(); PV.mat = null; } if (PV.line) { scene.remove(PV.line); PV.line.geometry.dispose(); PV.line.material.dispose(); PV.line = null; } PV.meshes = []; PV.pid = null; PV.fit = null; dirty = true; }
+  function previewPlan(id, plan) {
+    clearPreview(); const pid = pidOf(id) || id; if (!plan || !plan.gfa || !liveLot(pid)) return null;
+    const r = city.previewPlan(pid, plan.kind, plan.gfa); if (!r) return null;
+    PV.mat = new THREE.MeshBasicMaterial({ color: r.fit.ok ? 0x56d68a : 0xf2b84b, transparent: true, opacity: 0.42, depthWrite: false });
+    for (const m of r.meshes) { m.material = PV.mat; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 6; scene.add(m); PV.meshes.push(m); }
+    const pts = r.poly.map(([x, z]) => new THREE.Vector3(x, r.base + 0.5, z)); PV.line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: r.fit.ok ? 0x56d68a : 0xf2b84b, depthTest: false, transparent: true }));
+    PV.line.renderOrder = 11; scene.add(PV.line); PV.pid = pid; PV.fit = r.fit; dirty = true; return r.fit;
+  }
 
   /* ---------- public API for a game (and for tests) ---------- */
   const listeners = [];
   window.CityMap = {
-    version: '2.5',
+    version: '4.0',
     onOpen(fn) { listeners.push(fn); }, _emit(id, fn, info) { listeners.forEach(f => { try { f(id, fn, info); } catch (e) { /* listener error */ } }); },
     setHud(o) { if (o.date) $('#date').textContent = o.date; if (o.cash) $('#cash').textContent = o.cash; if (o.nw) $('#nw').textContent = o.nw; },
     cityId: () => PROFILE.id,
@@ -452,7 +570,16 @@
     getDistrictStats: () => city ? city.districtStats() : [],
     /* parcels / buildings: filter by districtId ('tokyo:ginza'), type, owner (entityId) */
     getParcels(q) { q = q || {}; if (!city) return []; const did = q.districtId && q.districtId.split(':').pop(); return city.buildings.filter(r => (!did || r.districtId === did) && (!q.type || r.kind === q.type) && (q.owner === undefined || r.owner === q.owner)).map(pub); },
-    getBuildings(q) { return this.getParcels(q); },
+    getBuildings(q) { return this.getParcels(q).filter(b => b.buildingId); }, /* a vacant parcel has no building (buildingId null) */
+    /* Phase 4: one parcel with its land state, owners and links (also answers for a retired parcel: its successors) */
+    getParcel: id => getParcel(id),
+    getVacantParcels: () => city ? city.lots.filter(l => l.vacant).map(l => getParcel(l.id)) : [],
+    canSplit(id) { const pid = pidOf(id) || id; if (!city) return { ok: false, error: 'no-city' }; const e = city.topoCheck({ op: 'split', pid, ids: ['#chk1', '#chk2'] }); return { ok: !e, error: e || null }; },
+    isAdjacent: (a, b) => !!city && city.adjacent(pidOf(a) || a, pidOf(b) || b),
+    previewPlan: (id, plan) => previewPlan(id, plan), clearPreview: () => clearPreview(), get preview() { return PV.pid ? { parcelId: PV.pid, fit: PV.fit } : null; },
+    resync: snap => resyncLand(snap),
+    landStages: () => Object.assign({}, LAND_PH),
+    rebuildStats: () => Object.assign({}, RB),
     getBuilding(id) { const p = pidOf(id); return p ? pub(city.recByParcel(p)) : null; },
     findFacilities(q) { q = q || {}; const did = q.districtId && q.districtId.split(':').pop(); return FAC.filter(({ f, rec }) => (!did || rec.districtId === did || (!rec.districtId && did === 'marunouchi')) && (!q.cat || f.cat === q.cat) && (!q.entityId || f.entity === q.entityId)).map(({ f, rec }) => ({ facilityId: f.id, name: f.name, sub: f.sub, cat: f.cat, entityId: f.entity || null, parcelId: rec.parcelId || f.anchorId, buildingId: rec.buildingId || null, districtId: rec.districtId ? PROFILE.id + ':' + rec.districtId : null })); },
     /* ownership and property deals (visual only: no money moves here) */
@@ -468,15 +595,17 @@
     setVacancy(id, ratio) { const p = pidOf(id); if (!p) return false; CS.patchParcel(p, { vacancy: CE.clamp(+ratio || 0, 0, 1) }, anchorOf(p)); refresh([p]); return true; },
     focus(id) { if (!city) return false; let r = null; const p = pidOf(id); if (p) r = city.recByParcel(p); if (!r) { const f = FAC.find(q => q.f.id === id); r = f && f.rec; } if (!r) r = city.landmarks.find(l => l.id === id); if (r) select(r, true); return !!r; },
     exportState: () => JSON.parse(JSON.stringify(CS)),
-    importState(j) { const pids = Object.keys(CS.parcels); CS = CE.CityState.from(j, PROFILE); const m = city ? CE.migrateState(CS, city, PROFILE) : null; refresh([...new Set(pids.concat(Object.keys(CS.parcels)))]); return m; },
-    resetState() { const pids = Object.keys(CS.parcels).concat(city ? city.buildings.filter(b => b.owner && CS.logoOf(b.owner)).map(b => b.parcelId) : []); CS = new CE.CityState(PROFILE); refresh([...new Set(pids)]); },
+    /* a different topology (split / merge log) means different parcels: the city is regenerated from the new log */
+    importState(j) { const pids = Object.keys(CS.parcels), t0 = JSON.stringify(CS.topo || []); CS = CE.CityState.from(j, PROFILE); if (JSON.stringify(CS.topo || []) !== t0) { clearPreview(); return build(st.style).then(() => ({ regenerated: true })); } const m = city ? CE.migrateState(CS, city, PROFILE) : null; refresh([...new Set(pids.concat(Object.keys(CS.parcels)))].filter(liveLot)); return m; },
+    resetState() { const pids = Object.keys(CS.parcels).concat(city ? city.buildings.filter(b => b.owner && CS.logoOf(b.owner)).map(b => b.parcelId) : []), topo = (CS.topo || []).length; CS = new CE.CityState(PROFILE); clearPreview(); if (topo) return build(st.style); refresh([...new Set(pids)].filter(liveLot)); },
     /* a company joins a group (acquisition): every building it owns shows the group's sign */
     setEntityParent(entityId, parent) { const e = CS.entities[entityId]; if (!e) return false; e.parent = parent || null; CS.note('parent', { entityId, parent: parent || null }); refresh(city.buildings.filter(b => b.owner === entityId).map(b => b.parcelId)); return true; },
     getEntity: id => CS.entities[id] ? JSON.parse(JSON.stringify(CS.entities[id])) : null,
     /* events from the economy (rev85 in the future, the mock now). Idempotent: an eventId is applied once, even across reloads.
        A failed request never reaches here, so a failure never changes the map. */
     applyEvents(events) {
-      const done = []; for (const e of events || []) { if (!e || !e.eventId || CS.applied[e.eventId]) continue; let ok = true;
+      const done = [], rejected = [], landPids = new Set(); for (const e of events || []) { if (!e || !e.eventId || CS.applied[e.eventId]) continue; let ok = true;
+        if (e.type === 'landState') { const r = applyLand(e); if (!r.ok) { rejected.push({ eventId: e.eventId, reason: r.reason }); continue; } r.pids.forEach(q => landPids.add(q)); CS.applied[e.eventId] = 1; done.push(e.eventId); continue; }
         switch (e.type) {
           case 'ownerChanged': ok = this.setOwner(e.parcelId, e.to); break;
           case 'companyAcquired': ok = this.setEntityParent(e.entityId, e.parent); break;
@@ -487,10 +616,13 @@
           case 'constructionStarted': ok = this.setConstruction(e.parcelId, true, { type: e.building || 'tower', floors: e.floors }); break;
           case 'constructionCompleted': ok = this.setConstruction(e.parcelId, false); break;
           case 'vacancyChanged': ok = this.setVacancy(e.parcelId, e.ratio); break;
+          case 'landMerged': case 'landSplit': ok = true; break; /* informational: the landState that follows carries the parcels */
           default: ok = true; /* trades, loans, the week: no change on the map itself (HUD only) */
         }
         if (ok !== false) { CS.applied[e.eventId] = 1; done.push(e.eventId); } }
-      saveState(); return done;
+      if (landPids.size) refresh([...landPids].filter(q => q[0] !== '#' && liveLot(q))); /* one rebuild per batch, only chunks whose drawing changed */
+      if (rejected.length) CS.note('rejected', { events: rejected });
+      saveState(); done.rejected = rejected; return done;
     },
     pickMode(fn) { hooks.pickMode = fn || null; $('#app').classList.toggle('picking', !!fn); },
     closePanel: () => closePanel(), closePanelQuiet: () => closePanelQuiet(),

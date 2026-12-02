@@ -747,4 +747,78 @@ CE.ASSETS = {};
     if (c.lod === 0) g.box('metal', b.w / 2 - 2, 0, b.d / 2 - 1.2, b.w / 2 - 1.2, 1.4, b.d / 2 - 0.8, CE.C('#d6c34a'), null, 1);
     return { h: 1.5 };
   };
+
+  /* ===== Phase 4: land lifecycle (vacant lot -> construction stages). Drawn over the whole lot, not the setback footprint ===== */
+  const lotBox = b => { const L = b.lot || { w: b.w, d: b.d, off: 0 }; return { x0: -L.w / 2 + 0.6, x1: L.w / 2 - 0.6, z0: -L.d / 2 - L.off + 0.6, z1: L.d / 2 - L.off - 0.6 }; };
+  /* the colour of the site board tells the state at a glance; the panel and the marker add text and an icon (never colour only) */
+  A.LAND_BOARD = { none: '#2f6fb3', dd: '#e08a1e', land: '#c9a227', build: '#d8d4ca', halt: '#c0392b' };
+  /* 更地 — graded soil, a low rope fence, weed patches and a site board facing the street */
+  T.vacant = function (g, c, b) {
+    const P = c.P, R = c.R, { x0, x1, z0, z1 } = lotBox(b), soil = CE.C(c.S.id === 'A' ? '#e2dccd' : c.S.id === 'C' ? '#8f8270' : '#a99a80');
+    g.flat('wall', x0, z0, x1, z1, 0.06, soil);
+    if (c.lod === 0) for (let i = 0; i < 6; i++) { const wx = x0 + 1 + R() * (x1 - x0 - 4), wz = z0 + 1 + R() * (z1 - z0 - 4), s = 1.2 + R() * 2.2; g.flat('green', wx, wz, Math.min(x1, wx + s), Math.min(z1, wz + s * 0.7), 0.08, CE.vary(P.grass, R, 0.08)); }
+    const post = CE.C('#e9e6de'), rope = CE.C('#d3b23a');
+    if (c.lod === 0) { const pts = []; for (let x = x0; x <= x1 + 0.01; x += Math.max(2.5, (x1 - x0) / Math.round((x1 - x0) / 3))) pts.push([x, z0], [x, z1]); for (let z = z0; z <= z1 + 0.01; z += Math.max(2.5, (z1 - z0) / Math.round((z1 - z0) / 3))) pts.push([x0, z], [x1, z]);
+      for (const [x, z] of pts) g.box('wall', x - 0.08, 0, z - 0.08, x + 0.08, 0.9, z + 0.08, post, null, 1);
+      for (const [a, bb] of [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]]) g.beam('metal', [a[0], 0.8, a[1]], [bb[0], 0.8, bb[1]], 0.05, 0.05, rope); }
+    else if (c.lod === 1) for (const [a, bb] of [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]]) g.box('wall', Math.min(a[0], bb[0]) - 0.06, 0, Math.min(a[1], bb[1]) - 0.06, Math.max(a[0], bb[0]) + 0.06, 0.8, Math.max(a[1], bb[1]) + 0.06, post, null, 1);
+    const ph = (b.land && b.land.phase) || 'none', bc = CE.C(A.LAND_BOARD[ph] || A.LAND_BOARD.none), bx = x1 - 3.2;
+    if (c.lod < 2) { g.box('wall', bx - 0.06, 0, z1 - 0.3, bx + 0.06, 1.2, z1 - 0.2, CE.C('#5b5f64'), null, 1); g.box('wall', bx + 2.4 - 0.06, 0, z1 - 0.3, bx + 2.4 + 0.06, 1.2, z1 - 0.2, CE.C('#5b5f64'), null, 1); }
+    g.box('wall', bx - 0.3, 1.2, z1 - 0.35, bx + 2.7, 2.9, z1 - 0.15, bc, CE.mul(bc, 0.6), 1);
+    if (c.lod === 0) g.box('wall', bx, 1.55, z1 - 0.14, bx + 2.4, 1.85, z1 - 0.1, [0.97, 0.97, 0.95], null, 0);
+    return { h: 3 };
+  };
+  /* hoarding around the lot (street side has a gate), coloured warning band when work is halted */
+  const hoarding = (g, c, b, halt) => {
+    const { x0, x1, z0, z1 } = lotBox(b), fence = CE.C(c.S.id === 'A' ? '#f0eee8' : '#e8e6df'), H = 3, gx = Math.min(4, (x1 - x0) * 0.2);
+    g.box('wall', x0, 0, z0, x1, H, z0 + 0.2, fence, null, 1); g.box('wall', x0, 0, z0, x0 + 0.2, H, z1, fence, null, 1); g.box('wall', x1 - 0.2, 0, z0, x1, H, z1, fence, null, 1);
+    g.box('wall', x0, 0, z1 - 0.2, -gx, H, z1, fence, null, 1); g.box('wall', gx, 0, z1 - 0.2, x1, H, z1, fence, null, 1);
+    if (c.lod < 2) g.box('metal', -gx, 0, z1 - 0.15, gx, H - 0.2, z1 - 0.05, CE.C(halt ? '#9a9c9f' : '#7f8a93'), null, 1); /* gate (closed and grey when halted) */
+    if (halt) { const red = CE.C('#c0392b'), yel = CE.C('#f2c94c'); g.box('wall', x0, H - 0.9, z1 + 0.01, -gx, H - 0.2, z1 + 0.08, red, null, 0); g.box('wall', gx, H - 0.9, z1 + 0.01, x1, H - 0.2, z1 + 0.08, red, null, 0);
+      g.box('wall', x0 - 0.08, H - 0.9, z0 - 0.08, x1 + 0.08, H - 0.2, z0 + 0.28, red, null, 0); g.box('wall', x0 - 0.08, H - 0.9, z0, x0 + 0.28, H - 0.2, z1, red, null, 0); g.box('wall', x1 - 0.28, H - 0.9, z0, x1 + 0.08, H - 0.2, z1, red, null, 0); /* the warning band is seen from every side */
+      if (c.lod === 0) for (let x = x0 + 0.5; x < x1 - 0.5; x += 1.6) if (Math.abs(x) > gx) g.box('wall', x, H - 0.85, z1 + 0.09, x + 0.7, H - 0.25, z1 + 0.11, yel, null, 0);
+      g.box('wall', -2.2, H + 0.2, z1 - 0.1, 2.2, H + 2.0, z1 + 0.1, red, CE.mul(red, 0.6), 1); if (c.lod < 2) g.box('wall', -1.6, H + 0.6, z1 + 0.11, 1.6, H + 1.6, z1 + 0.15, [0.97, 0.97, 0.95], null, 0); }
+    return { x0, x1, z0, z1 };
+  };
+  const craneAt = (g, c, mx, mz, H, jl, halt, hookY) => {
+    const yel = CE.C(c.S.id === 'A' ? '#efe9dc' : '#e8b420');
+    if (c.lod === 0) { for (const [ox, oz] of [[-0.9, -0.9], [0.9, -0.9], [0.9, 0.9], [-0.9, 0.9]]) g.beam('metal', [mx + ox, 0, mz + oz], [mx + ox, H, mz + oz], 0.22, 0.22, yel); for (let y = 0; y < H; y += 3) g.beam('metal', [mx - 0.9, y, mz - 0.9], [mx + 0.9, y + 3, mz + 0.9], 0.12, 0.12, yel); }
+    else g.box('metal', mx - 0.9, 0, mz - 0.9, mx + 0.9, H, mz + 0.9, yel, null, 1);
+    g.beam('metal', [mx, H, mz], [mx + jl, H, mz + 2], 1.0, 1.2, yel); g.beam('metal', [mx, H, mz], [mx - 10, H, mz - 0.5], 1.0, 1.2, yel); g.box('wall', mx - 10, H - 2.5, mz - 1.5, mx - 7, H - 0.4, mz + 1, CE.C('#8b8f93'));
+    g.box('metal', mx - 1.2, H - 3, mz - 1.2, mx + 1.2, H - 0.5, mz + 1.2, CE.C(halt ? '#b9bcc0' : '#e8e8e2'), null, 0);
+    if (c.lod === 0) g.beam('metal', [mx + jl * 0.6, H - 0.5, mz + 1.2], [mx + jl * 0.6, hookY, mz + 1.2], 0.06, 0.06, CE.C('#30343a'));
+  };
+  /* 工事中（Phase 4）— stages follow the economy's progress only: 0-25% site prep and foundations, 25-70% structural frame,
+     70-100% finishing (the planned building with scaffold coming down), then the completed model replaces it */
+  T.devsite = function (g, c, b) {
+    const R = c.R, p = CE.clamp(b.progress || 0, 0, 1), halt = !!b.halt, F = Math.max(1, b.planFloors || 1), fh = b.plan === 'condo' || b.plan === 'apartment' ? 3.1 : 4;
+    const { x0, x1, z0, z1 } = hoarding(g, c, b, halt), conc = CE.C(c.S.id === 'C' ? '#d9d4c5' : '#b9b5ac'), soilC = CE.C(c.S.id === 'A' ? '#d8cfbe' : '#8c7a60');
+    const fx0 = -b.w / 2 + 1, fx1 = b.w / 2 - 1, fz0 = -b.d / 2 + 1, fz1 = b.d / 2 - 1, topH = F * fh + 6;
+    g.flat('wall', x0 + 0.2, z0 + 0.2, x1 - 0.2, z1 - 0.2, 0.05, soilC);
+    let h = 3.2, stage;
+    if (p < 0.25) { stage = 'found'; const k = p / 0.25;
+      g.flat('wall', fx0, fz0, fx1, fz1, 0.07, CE.mul(soilC, 0.7)); /* excavation */
+      const nx = Math.max(2, Math.round((fx1 - fx0) / 6)), nz = Math.max(2, Math.round((fz1 - fz0) / 6)), n = Math.round(nx * nz * k);
+      for (let i = 0, m = 0; i < nx; i++) for (let j = 0; j < nz; j++, m++) if (m < Math.max(1, n)) { const x = fx0 + (i + 0.5) * (fx1 - fx0) / nx, z = fz0 + (j + 0.5) * (fz1 - fz0) / nz; g.box('wall', x - 1.1, 0, z - 1.1, x + 1.1, 0.4 + 0.8 * k, z + 1.1, conc, null, 1); }
+      if (k > 0.6) g.box('wall', fx0, 0, fz0, fx1, 0.35, fz1, conc, null, 1); /* base slab */
+      if (c.lod < 2) { const rx = fx1 - 3, rz = fz0 + 3; g.box('metal', rx - 1.6, 0, rz - 1.2, rx + 1.6, 1.4, rz + 1.2, CE.C('#3d4650'), null, 1); g.box('metal', rx - 0.3, 1.4, rz - 0.3, rx + 0.3, 17, rz + 0.3, CE.C('#e8b420'), null, 1); h = 17; } /* piling rig */
+    } else if (p < 0.7) { stage = 'frame'; const k = (p - 0.25) / 0.45, fl = Math.max(1, Math.round(F * k)), y1 = fl * fh;
+      g.box('wall', fx0, 0, fz0, fx1, 0.35, fz1, conc, null, 1);
+      for (let i = 1; i <= fl; i++) g.box('wall', fx0, i * fh - 0.35, fz0, fx1, i * fh, fz1, conc, null, i === fl ? 0 : 3);
+      const sx = Math.max(2, Math.round((fx1 - fx0) / 7)), sz = Math.max(2, Math.round((fz1 - fz0) / 7));
+      if (c.lod < 2) for (let i = 0; i <= sx; i++) for (let j = 0; j <= sz; j++) { const x = fx0 + i * (fx1 - fx0) / sx, z = fz0 + j * (fz1 - fz0) / sz; g.box('wall', x - 0.4, 0, z - 0.4, x + 0.4, y1, z + 0.4, conc, null, 3); }
+      else g.box('wall', fx0 + 0.4, 0, fz0 + 0.4, fx1 - 0.4, y1, fz1 - 0.4, CE.mul(conc, 0.8), null, 1);
+      const net = CE.C(halt ? '#5d6b63' : c.S.id === 'C' ? '#7fc89a' : '#6c8f78');
+      g.box('glass', fx0 - 1, Math.max(0, y1 - 3 * fh), fz1 + 0.6, fx1 + 1, y1 + 1.5, fz1 + 0.9, net, null, 0); /* scaffold net on the street side, on the top floors being cast (the frame stays visible below and from the sides) */
+      if (c.lod === 0) for (const x of [fx0 - 0.8, fx1 + 0.8]) for (let y = fh; y <= y1 + 0.1; y += fh) g.box('metal', x - 0.05, y - 0.05, fz0 - 0.8, x + 0.05, y + 0.05, fz1 + 0.8, CE.C('#8a8f96'), null, 0); /* scaffold ledgers on the sides */
+      const H = topH + 14; craneAt(g, c, fx0 - 2.4, fz0 + 2, H, Math.min(40, b.w * 0.85), halt, halt ? 0.5 : y1 + 6); h = H + 1;
+    } else { stage = 'finish'; const k = (p - 0.7) / 0.3, fn = b.planFn;
+      const r = fn ? fn(g, c, Object.assign({}, b, { floors: F, owned: false })) || { h: topH } : { h: topH }; h = r.h;
+      const net = CE.C(halt ? '#5d6b63' : c.S.id === 'C' ? '#7fc89a' : '#6c8f78'), cov = 1 - 0.85 * k, ny = h * cov; /* scaffold removed top-down */
+      if (ny > 3) { g.box('glass', fx0 - 1.2, 0, fz1 + 0.8, fx1 + 1.2, ny, fz1 + 1.1, net, null, 0); if (c.lod < 2) { g.box('glass', fx0 - 1.2, 0, fz0 - 1.1, fx0 - 0.9, ny, fz1 + 1.1, net, null, 0); g.box('glass', fx1 + 0.9, 0, fz0 - 1.1, fx1 + 1.2, ny, fz1 + 1.1, net, null, 0); } }
+      if (k < 0.6) { const H = h + 12; craneAt(g, c, fx0 - 2.4, fz0 + 2, H, Math.min(40, b.w * 0.85), halt, halt ? 0.5 : h + 4); h = H + 1; }
+    }
+    if (c.lod < 2) for (let i = 0; i < 2; i++) g.box('wall', x1 - 7.5, i * 2.7, z0 + 0.6, x1 - 1, i * 2.7 + 2.5, z0 + 2.8, CE.C(i % 2 ? '#e9e5dc' : '#d9d3c6'), null, 1); /* site office */
+    void R; return { h, stage };
+  };
 })();

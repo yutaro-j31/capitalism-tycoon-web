@@ -9,7 +9,20 @@
 'use strict';
 CE.PROFILES = CE.PROFILES || {};
 CE.PROFILES.tokyo = {
-  id: 'tokyo', name: '東京', seed: 1868, layoutVersion: 'tokyo-L3.0',
+  id: 'tokyo', name: '東京', seed: 1868, layoutVersion: 'tokyo-L4.0', schema: 2,
+  gameCityId: 'tyo', /* rev85 CITIES id (explicit mapping: the map's cityId 'tokyo' <-> the game's 'tyo') */
+  style: { regional: 'japan', drive: 'left' },
+  /* Phase 4 verification sites (更地): real lots chosen near these points are left empty for the land life cycle.
+     zone = rev85 ZONE key. pair = the lot is cut into two adjacent halves (split / merge checks). Not for sale in the
+     real game: the mock economy lists them (prices are 試作). */
+  vacantSites: [
+    { id: 'qa-fin', at: [-96, -30], district: 'marunouchi', zone: 'com', minArea: 700, maxArea: 4200 },
+    { id: 'qa-com', at: [140, 110], district: 'ginza', zone: 'com', minArea: 350, maxArea: 2600 },
+    { id: 'qa-kanda', at: [-300, -320], district: 'shitamachi', zone: 'com', minArea: 200, maxArea: 1200 },
+    { id: 'qa-res', at: [-640, 60], district: 'tama', zone: 'res', minArea: 250, maxArea: 1600 },
+    { id: 'qa-pair', at: [-600, 260], district: 'tama', zone: 'res', minArea: 500, maxArea: 2600, pair: true },
+    { id: 'qa-bay', at: [540, -40], district: 'bay', zone: 'ind', minArea: 1200, maxArea: 9000 },
+  ],
   view: { x0: -800, x1: 600, z0: -330, z1: 330 }, /* camera limits */
   core: { x0: -560, x1: 600, z0: -290, z1: 340 }, /* what the portrait overview frames: the seven core districts */
   plan: { x0: -860, x1: 650, z0: -370, z1: 370 }, /* detailed area (raster) */

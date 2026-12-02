@@ -57,6 +57,7 @@ CE.MockGame = class {
     if (fn.feat && (FEAT[fn.feat] || 1) > s.stage) { const st = CE.MOCK_STAGES[FEAT[fn.feat]]; return { ok: false, reason: `「${st.n}」の段階で解放（条件：${st.cond}）` }; }
     if (fn.bank && !s.founded && s.stage < 2) return { ok: false, reason: '個人の段階では「大株主」になると銀行ローンが使えます' };
     if (fn.peDesk && !(s.invDept || s.stage >= 4)) return { ok: false, reason: '本社に投資部門を置く、またはPE案件に入札すると使えます（本編の peDesk 条件）' };
+    if (fn.inv && !(s.invDept && s.stage >= 2)) return { ok: false, reason: s.invDept ? '「大株主」の段階で不動産の機能が解放されます' : '本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn("inv") と has("realty")）' };
     return { ok: true };
   }
   price(c) { return c.price; }

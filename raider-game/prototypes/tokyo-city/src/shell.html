@@ -129,7 +129,24 @@ button { font: inherit; color: inherit; }
 .mk.small .pin { left: -13px; top: -34px; width: 26px; height: 26px; }
 .mk.small .pin svg { width: 13px; height: 13px; }
 .mk .bdg { position: absolute; left: 50%; top: -14px; transform: rotate(45deg) translateX(-10%); font: 700 9.5px/1 system-ui; font-style: normal; padding: 2px 4px; border-radius: 6px; background: #f2c94c; color: #2a2205; white-space: nowrap; pointer-events: none; }
-.mk.c-store .pin { border-color: #1f7a5a; } .mk.c-store .pin svg { fill: #1f7a5a; }
+.mk.c-store .pin { border-color: #1f7a5a; }
+.mk.c-land .pin { border-color: #2f6fb3; border-style: dashed; }
+.mk.c-land .pin svg { fill: #2f6fb3; }
+.mk.c-land.ph-dd .pin { border-color: #b8650f; } .mk.c-land.ph-dd .pin svg { fill: #b8650f; }
+.mk.c-land.ph-build .pin, .mk.c-land.ph-done .pin { border-style: solid; }
+.mk.c-land.ph-halt .pin { border-color: #c0392b; border-style: solid; } .mk.c-land.ph-halt .pin svg { fill: #c0392b; } .mk.c-land.ph-halt .bdg { background: #c0392b; color: #fff; }
+.mk.c-land.ph-sold .pin { border-color: #6b7280; } .mk.c-land.ph-sold .pin svg { fill: #6b7280; }
+.mk.c-land .bdg { background: #fff; color: #1d2a3a; border: 1px solid rgba(0,0,0,.25); }
+.lstate { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+.lstate svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+.lstate.ph-halt { color: #c0392b; } .lstate.ph-dd { color: #b8650f; }
+.fs-body .qa { border: 1.5px dashed #b8650f; border-radius: 10px; padding: 8px 10px; margin-top: 10px; }
+.fs-body .qa > b { display: block; color: #b8650f; font-size: 12px; margin-bottom: 6px; }
+.fs-body .fit { border-radius: 8px; padding: 6px 9px; margin: 8px 0; font-size: 13px; }
+.fs-body .fit.ok { background: rgba(86, 214, 138, .16); } .fs-body .fit.adj { background: rgba(242, 184, 75, .2); }
+.fs-body select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--glass-2); color: var(--ink); min-height: 40px; }
+.fs-body .bar { height: 8px; border-radius: 4px; background: rgba(127,127,127,.25); overflow: hidden; margin: 6px 0; } .fs-body .bar i { display: block; height: 100%; background: #2f6fb3; }
+ .mk.c-store .pin svg { fill: #1f7a5a; }
 .p-rows .ids { font-size: 10.5px; color: var(--ink-2); word-break: break-all; }
 
 /* ---------- Phase 3: map-driven navigation ---------- */

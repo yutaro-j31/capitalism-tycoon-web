@@ -19,7 +19,7 @@ CE.ROAD = {
 CE.LU.LOT = 10;
 CE.CHUNK = 200; CE.SUPER = 3; /* LOD chunk size (m) and how many chunks a far-LOD super-chunk merges per side */
 /* the size of the detail that LOD 0 adds, per building type (m): drives the projected-size LOD choice */
-CE.FEATURE = { school: 3.2, house: 2.2, restaurant: 2.2, shrine: 2.0, konbini: 2.6, zakkyo: 2.6, apartment: 2.8, historic: 2.6, bank: 3.0, embassy: 3.0, commercial: 3.2, court: 3.2, office: 3.4, terrace: 3.4, public: 3.4, exchange: 3.4, condo: 3.4, dept: 3.6, hotel: 3.6, station: 3.6, construction: 3.5, tower: 4.0, hq: 4.0, curved: 4.0, twin: 4.0, complex: 4.0, warehouse: 4.5, factory: 4.5, yard: 4.5, parking: 5, green: 5 };
+CE.FEATURE = { school: 3.2, house: 2.2, restaurant: 2.2, shrine: 2.0, konbini: 2.6, zakkyo: 2.6, apartment: 2.8, historic: 2.6, bank: 3.0, embassy: 3.0, commercial: 3.2, court: 3.2, office: 3.4, terrace: 3.4, public: 3.4, exchange: 3.4, condo: 3.4, dept: 3.6, hotel: 3.6, station: 3.6, construction: 3.5, devsite: 3.5, vacant: 3.4, tower: 4.0, hq: 4.0, curved: 4.0, twin: 4.0, complex: 4.0, warehouse: 4.5, factory: 4.5, yard: 4.5, parking: 5, green: 5 };
 
 CE.generate = function (profile, styleId, opts) {
   opts = opts || {};
@@ -276,17 +276,60 @@ CE.generate = function (profile, styleId, opts) {
     l.floors = Math.round(f);
   }
 
+  /* ---------- verification sites (更地): explicit profile data picks real lots and leaves them empty ----------
+     A pair entry cuts one lot into two adjacent halves (for split / merge checks). Facilities, rotated and
+     L-shaped lots are never taken, so nothing already for sale or in use disappears. */
+  const cloneLot = (l, o) => Object.assign({}, l, { fac: null, ext: null }, o);
+  for (const v of profile.vacantSites || []) {
+    let best = null, bd = 1e9;
+    for (const l of lots) { if (l.fac || l.rotated || l.ext || l.vacant || l.frontage < 4 || l.type === 'green') continue; const a = l.w * l.d; if (a < (v.minArea || 300) || a > (v.maxArea || 3200)) continue; if (v.district && (l.dist.parent || l.dist.id) !== v.district) continue; if (v.pair && l.w < 22) continue; const dd = Math.hypot(l.cx - v.at[0], l.cz - v.at[1]); if (dd < bd) { bd = dd; best = l; } }
+    if (!best) continue;
+    const mark = (l, key) => { l.vacant = true; l.type = 'vacant'; l.siteKey = key; l.zone = v.zone; l.floors = 0; };
+    if (v.pair) { /* two halves side by side along the street */
+      const l = best, i = lots.indexOf(l), half = l.w / 2, c = Math.cos(l.rot), sn = Math.sin(l.rot), mk = sg => { const cx = l.cx + sg * (half / 2) * c, cz = l.cz - sg * (half / 2) * sn, poly = lotPoly(cx, cz, l.rot, half, l.d), xs = poly.map(q => q[0]), zs = poly.map(q => q[1]); return cloneLot(l, { cx, cz, w: half, poly, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), frontage: l.frontage / 2, corner: false }); };
+      const A = mk(-1), Bq = mk(1); mark(A, v.id + '-a'); mark(Bq, v.id + '-b'); lots.splice(i, 1, A, Bq);
+    } else mark(best, v.id);
+  }
   /* ---------- parcel IDs: stable for a given layout version (see docs/ID-API.md for migration) ---------- */
   const idOrder = lots.slice().sort((a, b) => (a.dist.parent || a.dist.id).localeCompare(b.dist.parent || b.dist.id) || Math.round(a.cz / 10) - Math.round(b.cz / 10) || a.cx - b.cx);
   const perD = {};
   for (const l of idOrder) { const did = l.dist.parent || l.dist.id; perD[did] = (perD[did] || 0) + 1; l.districtId = did; l.id = `${profile.id}.${did}.p${String(perD[did]).padStart(4, '0')}`; }
   /* footprint, terrain base and chunk per lot */
-  for (const l of lots) {
+  const finishLot = l => {
     const [bw, bd] = bdims(l, l.type); l.bw = Math.max(4, bw); l.bd = Math.max(4, bd); l.off = (l.sb.rear - l.sb.front) / 2;
     const c = Math.cos(l.rot), s = Math.sin(l.rot), hs = [[-l.bw / 2, l.off - l.bd / 2], [l.bw / 2, l.off - l.bd / 2], [l.bw / 2, l.off + l.bd / 2], [-l.bw / 2, l.off + l.bd / 2], [0, l.off]].map(([lx, lz]) => H(l.cx + lx * c + lz * s, l.cz - lx * s + lz * c));
     l.base = Math.max(...hs); l.hmin = Math.min(...hs);
     l.chunk = Math.floor(l.cx / CE.CHUNK) + ',' + Math.floor(l.cz / CE.CHUNK);
-  }
+  };
+  lots.forEach(finishLot);
+  /* ---------- Phase 4 topology: split / merge of vacant land. The same function runs at generation (replaying
+     the state's topology log, so a reload or an import gives the same parcels) and live (one op, then only the
+     touched chunks are rebuilt). Atomic: every check happens before anything changes. Retired parcel IDs are
+     kept in out.retired and never reused (new IDs come from the state's sequence: <city>.<district>.t<n>). ---------- */
+  out.retired = {}; out.topoErrors = [];
+  const MIN_SPLIT = { w: 8, area: 150 };
+  const halves = (l, ids) => { const half = l.w / 2, c = Math.cos(l.rot), sn = Math.sin(l.rot); return [-1, 1].map((sg, k) => { const cx = l.cx + sg * (half / 2) * c, cz = l.cz - sg * (half / 2) * sn, poly = lotPoly(cx, cz, l.rot, half, l.d), xs = poly.map(q => q[0]), zs = poly.map(q => q[1]); return cloneLot(l, { id: ids[k], cx, cz, w: half, poly, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), frontage: l.frontage / 2, corner: false, siteKey: (l.siteKey || 'site') + '/' + (k + 1), origin: l.id }); }); };
+  /* local frame of a lot: x along the street; two lots are adjacent when they share a full side edge */
+  const adjacent = (a, b) => { if (Math.abs(Math.atan2(Math.sin(a.rot - b.rot), Math.cos(a.rot - b.rot))) > 1e-3 || Math.abs(a.d - b.d) > 0.6) return false; const c = Math.cos(a.rot), sn = Math.sin(a.rot), dx = b.cx - a.cx, dz = b.cz - a.cz, lx = dx * c - dz * sn, lz = dx * sn + dz * c; return Math.abs(lz) < 0.6 && Math.abs(Math.abs(lx) - (a.w + b.w) / 2) < 0.6; };
+  const topoCheck = op => {
+    if (op.op === 'split') { const l = lots.find(q => q.id === op.pid); if (!l) return 'unknown-parcel'; if (!l.vacant) return 'not-vacant'; if (l.w / 2 < MIN_SPLIT.w || l.w * l.d / 2 < MIN_SPLIT.area) return 'below-minimum'; if (!op.ids || op.ids.length !== 2 || op.ids.some(i => lots.some(q => q.id === i) || out.retired[i])) return 'bad-ids'; return null; }
+    if (op.op === 'merge') { const ls = op.pids.map(id => lots.find(q => q.id === id)); if (ls.some(q => !q)) return 'unknown-parcel'; if (ls.some(q => !q.vacant)) return 'not-vacant'; if (!adjacent(ls[0], ls[1])) return 'not-adjacent'; if (!op.id || lots.some(q => q.id === op.id) || out.retired[op.id]) return 'bad-ids'; return null; }
+    return 'unknown-op';
+  };
+  out.topoCheck = topoCheck; out.adjacent = (pa, pb) => { const a = lots.find(q => q.id === pa), b = lots.find(q => q.id === pb); return !!(a && b && adjacent(a, b)); };
+  const topoApply = op => {
+    const err = topoCheck(op); if (err) return { ok: false, error: err };
+    const chunks = new Set(); let born;
+    if (op.op === 'split') { const l = lots.find(q => q.id === op.pid), i = lots.indexOf(l); born = halves(l, op.ids); born.forEach(finishLot); lots.splice(i, 1, ...born); chunks.add(l.chunk); out.retired[l.id] = { op: 'split', into: op.ids.slice(), area: Math.round(l.w * l.d) }; }
+    else { const [a, b] = op.pids.map(id => lots.find(q => q.id === id)), c = Math.cos(a.rot), sn = Math.sin(a.rot), lx = (b.cx - a.cx) * c - (b.cz - a.cz) * sn, w = a.w + b.w, ox = (lx > 0 ? 1 : -1) * b.w / 2, cx = a.cx + ox * c, cz = a.cz - ox * sn;
+      const poly = lotPoly(cx, cz, a.rot, w, a.d), xs = poly.map(q => q[0]), zs = poly.map(q => q[1]); const m = cloneLot(a, { id: op.id, cx, cz, w, d: (a.d + b.d) / 2, poly, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), frontage: a.frontage + b.frontage, corner: a.corner || b.corner, siteKey: (a.siteKey || 'a') + '+' + (b.siteKey || 'b'), origin: [a.id, b.id] });
+      m.sb = { front: Math.min(a.sb.front, b.sb.front), side: Math.min(a.sb.side, b.sb.side), rear: Math.min(a.sb.rear, b.sb.rear) }; finishLot(m);
+      lots.splice(lots.indexOf(a), 1, m); lots.splice(lots.indexOf(b), 1); born = [m]; chunks.add(a.chunk); chunks.add(b.chunk);
+      for (const q of [a, b]) out.retired[q.id] = { op: 'merge', into: [op.id], area: Math.round(q.w * q.d) }; }
+    born.forEach(q => chunks.add(q.chunk));
+    return { ok: true, born: born.map(q => q.id), chunks: [...chunks] };
+  };
+  for (const op of (state && state.topo ? state.topo() : [])) { const r = topoApply(op); if (!r.ok) out.topoErrors.push({ op, error: r.error }); }
   out.lots = lots; out.parcels = lots; out.defaultFacilities = {};
   for (const l of lots) if (l.fac) out.defaultFacilities[l.fac.id] = l.id;
   for (const f of profile.facilities) if (f.landmark) out.defaultFacilities[f.id] = 'lm:' + f.landmark;
@@ -584,7 +627,7 @@ CE.generate = function (profile, styleId, opts) {
   out.exPts = exPts;
 
   /* ---------- lots: ground, yards in the setback, contact shadow (all in the base pass: independent of what stands there) ---------- */
-  const yardOf = l => l.type === 'green' ? 'green' : l.type === 'parking' || l.type === 'yard' || l.type === 'construction' ? 'none' : (l.zd.yard || 'none');
+  const yardOf = l => l.type === 'green' ? 'green' : l.type === 'parking' || l.type === 'yard' || l.type === 'construction' || l.vacant ? 'none' : (l.zd.yard || 'none');
   for (const l of lots) {
     const rl = CE.rng(seed ^ CE.hash('yard:' + l.id)), w = l.w, d = l.d, dg = l.zd.green || {};
     g.setTile(l.cx, l.cz); g.frame(l.cx, l.cz, l.rot);
@@ -605,7 +648,7 @@ CE.generate = function (profile, styleId, opts) {
       for (let x = -w / 2 + 2.5; x < w / 2 - 2; x += 2.6) g.flat('mark', x - 0.06, zf + 0.6, x + 0.06, d / 2 - 1, 0.055, P.mark);
     }
     /* contact shadow: a soft dark ring hugging the footprint so buildings sit on the ground */
-    if (l.type !== 'parking' && l.type !== 'construction') {
+    if (l.type !== 'parking' && l.type !== 'construction' && !l.vacant) {
       const inC = CE.mul(yd === 'garden' ? P.grass : siteC, 0.62), outC = yd === 'garden' ? P.grass : siteC, e = 1.3, y = 0.05;
       const x0 = -bw / 2, x1 = bw / 2, z0 = of - bd / 2, z1 = of + bd / 2;
       g.quadC('ground', [[x0, y, z1], [x1, y, z1], [x1 + e, y, z1 + e], [x0 - e, y, z1 + e]], [0, 1, 0], [inC, inC, outC, outC]);
@@ -689,27 +732,45 @@ CE.generate = function (profile, styleId, opts) {
   for (const lm of profile.landmarks) if (LMA[lm.fn]) groups.set('lm:' + lm.id, { key: 'lm:' + lm.id, kind: 'landmark', lm, lots: [] });
   if (br && LMA[br.fn]) groups.set('lm:' + br.id, { key: 'lm:' + br.id, kind: 'landmark', lm: Object.assign({ bridge: true }, br), lots: [] });
   const ST = s => (state && state.parcel) ? state.parcel(s) : null;
-  const modelOf = (l, ov) => { const type = ov && ov.status === 'construction' ? 'construction' : (ov && ov.type) || l.type, floors = (ov && ov.floors) || l.floors; return { type, floors, planned: (ov && ov.type) || l.type, modelId: `${type}@${styleId}:${((seed ^ CE.hash('b' + l.id)) >>> 0).toString(36)}:f${floors}` }; };
+  /* a development kind of the economy -> an existing asset type that fits the lot (the map only draws; the floor area comes from the economy) */
+  const KIND_ASSET = { office: f => f > 22 ? 'tower' : 'office', retail: () => 'commercial', resi: f => f > 12 ? 'condo' : 'apartment', apt: () => 'apartment', condo: f => f > 14 ? 'condo' : 'apartment', tower: () => 'condo', hotel: () => 'hotel', mixed: () => 'complex', lab: () => 'office', medical: () => 'public', care: () => 'apartment', arena: () => 'complex', logi: () => 'warehouse', factory: () => 'factory', dc: () => 'warehouse', solar: () => 'yard', parking: () => 'parking', house: () => 'house' };
+  const FALLBACK = ['office', 'commercial', 'apartment', 'house'];
+  const fitsDims = (t, l) => { const m = MIN[t], M = MAX[t]; return !m || (l.bw >= m[0] * 0.9 && l.bd >= m[1] * 0.9 && (!M || (l.bw <= M[0] && l.bd <= M[1]))); };
+  /* gfa (economy) -> floors on this footprint; the district height cap may shorten the drawing (the accounting floor area does not change) */
+  const projectBuild = (l, kind, gfa) => {
+    const foot = Math.max(30, l.bw * l.bd * 0.85), raw = Math.max(1, Math.round(gfa / foot)); let t = (KIND_ASSET[kind] || (() => 'office'))(raw);
+    if (!fitsDims(t, l)) t = FALLBACK.find(x => fitsDims(x, l)) || 'vacant';
+    const fh = t === 'condo' || t === 'apartment' ? 3.1 : 4, cap = l.zd.height && l.zd.height.cap ? Math.floor((l.zd.height.cap - 6) / fh) : 999, floors = Math.min(raw, cap);
+    return { type: t, floors, rawFloors: raw, capped: floors < raw, fh };
+  };
+  const landOf = ov => ov && ov.land ? ov.land : null;
+  const modelOf = (l, ov) => {
+    if (l.vacant) { const ld = landOf(ov), ph = ld && ld.phase;
+      if (ph === 'build' || ph === 'halt') { const pj = projectBuild(l, ld.kind, ld.gfa); return { type: 'devsite', floors: pj.floors, planned: pj.type, proj: pj, modelId: `devsite@${styleId}:${pj.type}:f${pj.floors}:p${Math.round((ld.progress || 0) * 100)}` }; }
+      if (ph === 'done' || ph === 'sold') { const pj = projectBuild(l, ld.kind, ld.gfa); return { type: pj.type, floors: pj.floors, planned: pj.type, proj: pj, modelId: `${pj.type}@${styleId}:${((seed ^ CE.hash('b' + l.id + ':' + (ld.gen || 1))) >>> 0).toString(36)}:f${pj.floors}` }; }
+      return { type: 'vacant', floors: 0, planned: 'vacant', modelId: `vacant@${styleId}` }; }
+    const type = ov && ov.status === 'construction' ? 'construction' : (ov && ov.type) || l.type, floors = (ov && ov.floors) || l.floors; return { type, floors, planned: (ov && ov.type) || l.type, modelId: `${type}@${styleId}:${((seed ^ CE.hash('b' + l.id)) >>> 0).toString(36)}:f${floors}` }; };
   const recs = new Map(); /* parcelId -> building record (replaced on rebuild) */
   const emitLot = (l, Gs, bag) => {
     const ov = ST(l.id), md = modelOf(l, ov), fn = CE.ASSETS.types[md.type]; if (!fn) return null;
-    const b = { w: l.bw, d: l.bd, floors: md.floors, owned: !!(l.fac && l.fac.entity === 'ent.player'), corner: l.corner, shop: l.shop, res: l.res, shape: l.shape };
-    const sb = (seed ^ CE.hash('b' + l.id)) >>> 0, found = l.base - l.hmin > 0.2, owner0 = (ov && ov.owner !== undefined) ? ov.owner : (l.fac ? l.fac.entity : null), logo = state && state.logoOf ? state.logoOf(owner0) : null;
+    const ld = landOf(ov);
+    const b = { w: l.bw, d: l.bd, floors: md.floors, owned: !!(l.fac && l.fac.entity === 'ent.player'), corner: l.corner, shop: l.shop, res: l.res, shape: l.shape, lot: { w: l.w, d: l.d, off: l.off }, land: ld, plan: md.planned, planFloors: md.floors, progress: ld ? ld.progress || 0 : 0, halt: !!(ld && ld.phase === 'halt'), planFn: md.type === 'devsite' ? CE.ASSETS.types[md.planned] : null };
+    const sb = (seed ^ CE.hash('b' + l.id + (l.vacant && ld && ld.gen ? ':' + ld.gen : ''))) >>> 0, found = l.base - l.hmin > 0.2, owner0 = (ov && ov.owner !== undefined) ? ov.owner : (l.fac ? l.fac.entity : null), logo = state && state.logoOf ? state.logoOf(owner0) : null;
     let res = null;
     for (let L = 0; L < 3; L++) {
       const G = Gs[L]; G.frame(l.cx, l.cz, l.rot, l.base); G.translate(0, 0, l.off); G.ao = true; G.aoY = l.base;
       if (found) G.box('wall', -l.bw / 2 - 0.4, l.hmin - l.base - 0.3, -l.bd / 2 - 0.4, l.bw / 2 + 0.4, 0.06, l.bd / 2 + 0.4, CE.mul(P.bank, 0.92), null, 1); /* retaining plinth on slopes */
       const r = fn(G, ctxFor(sb, L, G, bag), b) || { h: 10 }; if (!res) res = r;
       if (L < 2 && ov) overlays(G, L, l, ov, r);
-      if (logo && r.h > 9 && md.type !== 'construction') { /* the owner's sign on the roof edge, facing the street (changes with ownership / acquisition) */
+      if (logo && r.h > 9 && md.type !== 'construction' && md.type !== 'devsite') { /* the owner's sign on the roof edge, facing the street (changes with ownership / acquisition) */
         const c = CE.C(logo.color), sw = Math.min(l.bw * 0.62, 16), zz = l.bd / 2 - 1.2;
         G.box('wall', -sw / 2, r.h - 0.2, zz - 0.35, sw / 2, r.h + 2.6, zz, c, CE.mul(c, 0.7), 1);
         if (L < 2) G.box('wall', -sw * 0.16, r.h + 0.4, zz + 0.01, sw * 0.16, r.h + 2.0, zz + 0.06, [0.95, 0.95, 0.93], [0.6, 0.6, 0.58], 0);
       }
       G.ao = false; G.aoY = 0; G.identity();
     }
-    const fe = l.fac ? l.fac.entity : null;
-    const rec = { id: 'B:' + l.id + ':' + ((ov && ov.gen) || 1), buildingId: 'B:' + l.id + ':' + ((ov && ov.gen) || 1), parcelId: l.id, districtId: l.districtId, subAreaId: l.dist.parent ? l.dist.id : null, modelId: md.modelId, kind: md.type, planned: md.planned, name: CE.TYPE_NAMES[md.type] || md.type, district: (DBY[l.districtId] || l.dist).name, floors: md.floors, h: res.h, base: l.base,
+    const fe = l.fac ? l.fac.entity : null, gen = l.vacant ? (ld && ld.gen) || 0 : ((ov && ov.gen) || 1), bid = l.vacant && (!ld || !['build', 'halt', 'done', 'sold'].includes(ld.phase)) ? null : 'B:' + l.id + ':' + gen;
+    const rec = { id: bid || ('P:' + l.id), buildingId: bid, vacant: !!l.vacant && !bid, siteKey: l.siteKey || null, zone: l.zone || null, area: Math.round(l.w * l.d), lotW: +l.w.toFixed(1), lotD: +l.d.toFixed(1), land: ld ? Object.assign({}, ld) : null, proj: md.proj || null, parcelId: l.id, districtId: l.districtId, subAreaId: l.dist.parent ? l.dist.id : null, modelId: md.modelId, kind: md.type, planned: md.planned, name: CE.TYPE_NAMES[md.type] || md.type, district: (DBY[l.districtId] || l.dist).name, floors: md.floors, h: res.h, base: l.base,
       owner: (ov && ov.owner !== undefined) ? ov.owner : fe, status: (ov && ov.status) || null, vacancy: (ov && ov.vacancy) || 0, store: (ov && ov.store) || null,
       aabb: [l.x0, Math.min(l.hmin, l.base), l.z0, l.x1, l.base + res.h, l.z1], obb: { cx: l.cx, cz: l.cz, rot: l.rot, w: l.w, d: l.d }, top: [l.cx, l.base + res.h + 4, l.cz], fac: null, lot: l };
     recs.set(l.id, rec); return rec;
@@ -756,14 +817,29 @@ CE.generate = function (profile, styleId, opts) {
   const collect = () => { out.buildings = [...groups.values()].filter(g2 => g2.kind === 'chunk').flatMap(g2 => g2.recs); out.landmarks = out.landmarks.filter(l => !l.group).concat([...lmRecs.values()]); out.trees = baseTrees.concat([...groups.values()].flatMap(g2 => g2.trees)); out.cars = [...groups.values()].flatMap(g2 => g2.cars); };
   collect();
   /* rebuild the chunks holding these parcels (state changed): returns the old and new meshes for the app to swap */
-  out.rebuildParcels = (pids) => {
-    const keys = new Set(); for (const pid of pids) { const l = lots.find(q => q.id === pid); if (l && groups.has(l.chunk)) keys.add(l.chunk); }
+  const regroup = keys => { for (const k of keys) { let gr = groups.get(k); if (!gr) { gr = { key: k, kind: 'chunk', lots: [], sup: supOf(k) }; groups.set(k, gr); } gr.lots = lots.filter(l => l.chunk === k && l.type !== 'green'); } };
+  /* live topology op: mutate the parcels, then rebuild only the chunks that held or now hold them */
+  out.applyTopology = op => { const r = topoApply(op); if (!r.ok) return r; for (const pid of Object.keys(out.retired)) recs.delete(pid); regroup(r.chunks); r.changes = out.rebuildParcels([], r.chunks); return r; };
+  out.rebuildParcels = (pids, extraKeys) => {
+    const keys = new Set(extraKeys || []); for (const pid of pids) { const l = lots.find(q => q.id === pid); if (l && groups.has(l.chunk)) keys.add(l.chunk); }
     const changes = [];
-    for (const k of keys) { const gr = groups.get(k), old = gr.meshes.flat(); emitGroup(gr); changes.push({ key: k, old, fresh: gr.meshes.flat() }); }
-    const sks = new Set([...keys].map(k => groups.get(k).sup)); for (const sk of sks) { const old = supers.get(sk).meshes.slice(); const s2 = buildSuper(sk); changes.push({ key: s2.key, old, fresh: s2.meshes, disposed: true }); }
+    for (const k of keys) { const gr = groups.get(k), old = gr.meshes ? gr.meshes.flat() : []; emitGroup(gr); changes.push({ key: k, old, fresh: gr.meshes.flat() }); }
+    const sks = new Set([...keys].map(k => groups.get(k).sup)); for (const sk of sks) { const old = supers.has(sk) ? supers.get(sk).meshes.slice() : []; const s2 = buildSuper(sk); changes.push({ key: s2.key, old, fresh: s2.meshes, disposed: true }); }
     collect(); return changes;
   };
   out.recByParcel = pid => recs.get(pid) || null;
+  out.projectBuild = (pid, kind, gfa) => { const l = lots.find(q => q.id === pid); return l ? projectBuild(l, kind, gfa) : null; };
+  /* plan preview (no state change): the building the economy's plan would make, drawn once at LOD1 for a translucent ghost,
+     with the fit check (does the asset fit the lot, does the height cap shorten it). Floors come from the economy's floor area. */
+  out.previewPlan = (pid, kind, gfa) => {
+    const l = lots.find(q => q.id === pid); if (!l || !gfa) return null;
+    const pj = projectBuild(l, kind, gfa), fn = CE.ASSETS.types[pj.type]; if (!fn) return null;
+    const G = new CE.Geo(1e9); G.lod = 1; G.setTile(0, 0); G.alias = { green: 'wall', metal: 'wall', glassM: 'glass' }; G.frame(l.cx, l.cz, l.rot, l.base); G.translate(0, 0, l.off);
+    const bag = { trees: [], cars: [] }, r = fn(G, ctxFor((seed ^ CE.hash('plan:' + l.id)) >>> 0, 1, G, bag), { w: l.bw, d: l.bd, floors: pj.floors, corner: l.corner, shop: l.shop, res: l.res, shape: l.shape, lot: { w: l.w, d: l.d, off: l.off } }) || { h: 10 }; G.identity();
+    const want = (KIND_ASSET[kind] || (() => pj.type))(pj.rawFloors), cap = l.zd.height && l.zd.height.cap ? l.zd.height.cap : null;
+    const fit = { ok: !pj.capped && pj.type === want, capped: pj.capped, typeAdjusted: pj.type !== want, wantType: want, type: pj.type, floors: pj.floors, rawFloors: pj.rawFloors, heightCap: cap, footprint: Math.round(l.bw * l.bd), h: Math.round(r.h) };
+    return { meshes: G.build(mats, false), fit, poly: l.poly, base: l.base };
+  };
   out.root = root; out.P = P; out.S = S; out.roads = roads; out.raster = ras; out.districts = DIST; out.districtAt = districtAt;
 
   /* lanes for traffic (left-hand traffic); district-grown streets carry parked cars only */
@@ -810,4 +886,4 @@ CE.generate = function (profile, styleId, opts) {
   };
   return out;
 };
-CE.TYPE_NAMES = { school: '学校', tower: '超高層オフィスビル', hq: '大企業本社', office: '中層オフィスビル', bank: '銀行（石造）', exchange: '証券取引所', commercial: '商業ビル', dept: '百貨店', hotel: 'ホテル', condo: '高層マンション', apartment: '中低層マンション', house: '戸建て住宅', restaurant: '飲食店', konbini: 'コンビニエンスストア', station: '駅ビル', warehouse: '倉庫', factory: '工場', public: '公共施設', embassy: '大使館', shrine: '神社', parking: 'コインパーキング', curved: '曲面ガラスのビル', twin: 'ツインタワー', court: '中庭型の建物', terrace: 'テラス付きオフィス', zakkyo: '雑居ビル', historic: '歴史的建築', complex: '再開発の複合施設', construction: '建設中', yard: 'コンテナヤード' };
+CE.TYPE_NAMES = { vacant: '更地', devsite: '工事中', school: '学校', tower: '超高層オフィスビル', hq: '大企業本社', office: '中層オフィスビル', bank: '銀行（石造）', exchange: '証券取引所', commercial: '商業ビル', dept: '百貨店', hotel: 'ホテル', condo: '高層マンション', apartment: '中低層マンション', house: '戸建て住宅', restaurant: '飲食店', konbini: 'コンビニエンスストア', station: '駅ビル', warehouse: '倉庫', factory: '工場', public: '公共施設', embassy: '大使館', shrine: '神社', parking: 'コインパーキング', curved: '曲面ガラスのビル', twin: 'ツインタワー', court: '中庭型の建物', terrace: 'テラス付きオフィス', zakkyo: '雑居ビル', historic: '歴史的建築', complex: '再開発の複合施設', construction: '建設中', yard: 'コンテナヤード' };

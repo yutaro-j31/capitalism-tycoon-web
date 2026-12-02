@@ -16,21 +16,29 @@
 'use strict';
 CE.CityState = class {
   constructor(profile) {
-    this.v = 1; this.cityId = profile.id; this.layoutVersion = profile.layoutVersion;
-    this.parcels = {};    /* parcelId -> { owner, type, floors, gen, status, vacancy, store, anchor:{x,z} } */
+    this.v = 2; this.cityId = profile.id; this.layoutVersion = profile.layoutVersion;
+    this.parcels = {};    /* parcelId -> { owner, type, floors, gen, status, vacancy, store, anchor:{x,z}, land:{phase, rev, ...} } */
     this.facilities = {}; /* facilityId -> { parcelId, def?, anchor } (only facilities that moved or were created) */
     this.entities = {}; for (const e of profile.entities || []) this.entities[e.id] = Object.assign({}, e);
     this.history = [];    /* retired buildings and every change, newest last (bounded) */
     this.applied = {};    /* eventIds already applied (an event delivered twice is applied once) */
     this.seq = 0;
+    /* v2 (Phase 4): the map diff for land. Plain data the economy can rebuild with resync(). */
+    this.topo = [];       /* split / merge log, replayed in order at generation: { op, pid|pids, ids|id, anchors, n } */
+    this.links = {};      /* economy id -> parcelId: 'site:<siteId>', 'dev:<devId>', 'prop:<propId>' */
+    this.groups = {};     /* non-adjacent land assembled by the economy: groupId -> { parcels:[...], primary } */
+    this.builds = {};     /* buildKey (devId:startWeek) -> generation, so a replayed event never makes a new building */
+    this.gens = {};       /* parcelId -> highest generation ever used (never reused) */
+    this.tseq = 0;        /* parcel IDs made by split / merge: <city>.<district>.t<n> */
   }
   parcel(pid) { return this.parcels[pid] || null; }
   /* the sign an owner shows on its buildings: a group company shows its parent's (グループの統一ロゴ) */
   logoOf(id) { let e = id && this.entities[id], n = 0; while (e && e.parent && this.entities[e.parent] && n++ < 8) e = this.entities[e.parent]; return e && e.logo ? { color: e.logo, mark: e.mark || '', id: e.id } : null; }
   patchParcel(pid, o, anchor) { const p = this.parcels[pid] || (this.parcels[pid] = {}); Object.assign(p, o); if (anchor) p.anchor = anchor; return p; }
   note(kind, data) { this.history.push(Object.assign({ n: ++this.seq, kind }, data)); if (this.history.length > 500) this.history.shift(); }
-  toJSON() { return { v: this.v, cityId: this.cityId, layoutVersion: this.layoutVersion, parcels: this.parcels, facilities: this.facilities, entities: this.entities, history: this.history, seq: this.seq, applied: this.applied }; }
-  static from(json, profile) { const s = new CE.CityState(profile); if (!json || json.cityId !== profile.id) return s; const base = s.entities; Object.assign(s, JSON.parse(JSON.stringify(json))); for (const k in base) s.entities[k] = Object.assign({}, base[k], s.entities[k]); s.applied = s.applied || {}; return s; }
+  toJSON() { return { v: this.v, cityId: this.cityId, layoutVersion: this.layoutVersion, parcels: this.parcels, facilities: this.facilities, entities: this.entities, history: this.history, seq: this.seq, applied: this.applied, topo: this.topo, links: this.links, groups: this.groups, builds: this.builds, gens: this.gens, tseq: this.tseq }; }
+  /* a v1 save (Phase 2.5 / 3: no land diff) loads as v2 with an empty land diff: the default map is drawn */
+  static from(json, profile) { const s = new CE.CityState(profile); if (!json || json.cityId !== profile.id) return s; const base = s.entities, fresh = { topo: [], links: {}, groups: {}, builds: {}, gens: {}, tseq: 0 }; Object.assign(s, JSON.parse(JSON.stringify(json))); for (const k in base) s.entities[k] = Object.assign({}, base[k], s.entities[k]); s.applied = s.applied || {}; for (const k in fresh) if (s[k] == null) s[k] = fresh[k]; if ((json.v || 1) < 2) { s.note('stateMigrated', { from: json.v || 1, to: 2 }); s.v = 2; } return s; }
 };
 /* explicit migration when the layout version changes (new generator, re-plotted districts, parcel split/merge):
    every override carries the anchor point of its parcel, so it moves to whichever new parcel now contains
