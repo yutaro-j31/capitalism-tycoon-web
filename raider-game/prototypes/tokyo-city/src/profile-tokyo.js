@@ -41,6 +41,8 @@ CE.PROFILES.tokyo = {
     { h: 225, a: 60, b: 'coast', cls: 'general' },
     { h: 290, a: -2000, b: -110, cls: 'local' },
     { h: 290, a: 60, b: 225, cls: 'local' },
+    { v: 520, a: 150, b: 318, cls: 'general', name: 'お台場中央' },
+    { h: 200, a: 450, b: 620, cls: 'local' },
   ],
   /* elevated railways (viaducts): x centre, deck height, livery */
   rails: [

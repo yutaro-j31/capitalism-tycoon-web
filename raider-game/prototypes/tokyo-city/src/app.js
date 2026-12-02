@@ -53,7 +53,7 @@
     cam.position.set(camS.tx + cdir.x * 3000, cdir.y * 3000, camS.tz + cdir.z * 3000); cam.up.set(0, 1, 0); cam.lookAt(camS.tx, 0, camS.tz);
     cam.left = -camS.span * a / 2; cam.right = camS.span * a / 2; cam.top = camS.span / 2; cam.bottom = -camS.span / 2; cam.near = 10; cam.far = 9000; cam.updateProjectionMatrix();
     right.set(Math.cos(camS.yaw), 0, -Math.sin(camS.yaw)); fwd.set(-Math.sin(camS.yaw), 0, -Math.cos(camS.yaw));
-    if (scene.fog) { scene.fog.near = 3000 - 900; scene.fog.far = 3000 + 1500 + camS.span * 0.4; }
+    if (scene.fog) { const Sx = Math.max(camS.span, 700); scene.fog.near = 3000 - 0.2 * Sx; scene.fog.far = 3000 + 1.5 * Sx; } /* haze grows with distance from the view centre, never on the subject */
     /* shadows follow the view: a tighter frustum when zoomed in keeps them sharp */
     const sd = CE.clamp(camS.span * 0.9, 160, 1100), L = LIGHT;
     if (L) { sun.position.set(camS.tx + L.sunDir[0] * 900, L.sunDir[1] * 900, camS.tz + L.sunDir[2] * 900); sun.target.position.set(camS.tx, 0, camS.tz); const sc = sun.shadow.camera; sc.left = -sd; sc.right = sd; sc.top = sd; sc.bottom = -sd; sc.near = 50; sc.far = 2400; sc.updateProjectionMatrix(); }

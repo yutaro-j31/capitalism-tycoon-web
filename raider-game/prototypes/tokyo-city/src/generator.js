@@ -105,7 +105,9 @@ CE.generate = function (profile, styleId, opts) {
   /* zoning -> building type per lot */
   for (const l of lots) {
     if (l.type) continue;
-    if (l.frontage < 4) { l.type = (l.W * l.D > 260 && R() < 0.55) ? 'parking' : 'green'; continue; } /* landlocked: car park or pocket green */
+    if (l.frontage < 4) { /* landlocked: reached by a private lane — small homes, a car park, or a pocket green */
+      const res = l.dist.utility || l.dist.id === 'minato', q = R();
+      l.type = res && q < 0.55 && fits('house', l) ? 'house' : res && q < 0.75 && fits('apartment', l) ? 'apartment' : (l.W * l.D > 260 && q < 0.85) ? 'parking' : 'green'; continue; }
     const mix = Object.assign({}, l.dist.mix); let t = null;
     for (let k = 0; k < 8 && !t; k++) { const c = CE.wpick(R, mix); if (fits(c, l)) t = c; else delete mix[c]; if (!Object.keys(mix).length) break; }
     if (!t) { const order = ['office', 'commercial', 'apartment', 'restaurant', 'house', 'parking']; t = order.find(x => fits(x, l)) || 'green'; }
@@ -388,8 +390,10 @@ CE.generate = function (profile, styleId, opts) {
       if (longRoads.some(r => Math.abs((r.axis === 'v' ? cx : cz) - r.at) < r.tot + 9)) continue;
       if (profile.rails.some(rl => Math.abs(cx - rl.x) < rl.w / 2 + 9)) continue;
       const dist = Math.hypot(cx, cz), w = 12 + orr() * 12, d = 12 + orr() * 12, westTall = cx < -300 && cz < 120 && cz > -190 ? 2.4 : 1;
-      const h = Math.max(6, (8 + orr() * 30) * westTall * CE.clamp(1.4 - dist / 1600, 0.4, 1.3));
-      g.setTile(cx, cz); g.box('wall', cx - w / 2, 0, cz - d / 2, cx + w / 2, h, cz + d / 2, CE.vary(CE.pick(orr, P.walls), orr, 0.05), null, 1);
+      if (orr() < 0.22) continue; /* gaps: courtyards, low roofs, parks */
+      const h = Math.max(5, (6 + orr() * 22) * westTall * CE.clamp(1.25 - dist / 1500, 0.35, 1.1));
+      const fogC = CE.C(S.light.day.fog), base = CE.mix(CE.vary(CE.pick(orr, P.walls), orr, 0.05), fogC, CE.clamp((dist - 500) / 900, 0.15, 0.6));
+      g.setTile(cx, cz); g.box('wall', cx - w / 2, 0, cz - d / 2, cx + w / 2, h, cz + d / 2, base, null, 1);
       g.flat('wall', cx - w / 2 + 0.6, cz - d / 2 + 0.6, cx + w / 2 - 0.6, cz + d / 2 - 0.6, h + 0.02, CE.mul(P.roof, 0.95));
       if (orr() < 0.25) out.trees.push({ x: cx + w / 2 + 3, y: 0, z: cz, s: 0.7, kind: 'park' });
     }
