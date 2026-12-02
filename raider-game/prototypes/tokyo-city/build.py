@@ -14,7 +14,7 @@ SRC = os.path.join(HERE, 'src')
 ORDER = ['engine.js', 'styles.js', 'assets-common.js', 'assets-tokyo.js', 'profile-tokyo.js', 'generator.js', 'runtime.js', 'app.js']
 
 three = open(os.path.join(ROOT, 'assets', 'vendor', 'three-r160.min.js'), encoding='utf-8').read()
-three = three.replace('console.warn(\'Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\'),', '', 1)
+three = three.replace('console.warn(\'Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\'),', 'void 0,', 1)
 shell = open(os.path.join(SRC, 'shell.html'), encoding='utf-8').read()
 app = '\n'.join(open(os.path.join(SRC, f), encoding='utf-8').read() for f in ORDER)
 for bad in ('</script', '<!--'):
