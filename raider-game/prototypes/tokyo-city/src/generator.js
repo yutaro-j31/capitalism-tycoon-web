@@ -393,15 +393,15 @@ CE.generate = function (profile, styleId, opts) {
       if (orr() < 0.22) continue; /* gaps: courtyards, low roofs, parks */
       const h = Math.max(5, (6 + orr() * 22) * westTall * CE.clamp(1.25 - dist / 1500, 0.35, 1.1));
       const fogC = CE.C(S.light.day.fog), base = CE.mix(CE.vary(CE.pick(orr, P.walls), orr, 0.05), fogC, CE.clamp((dist - 500) / 900, 0.15, 0.6));
-      g.setTile(cx, cz); g.box('wall', cx - w / 2, 0, cz - d / 2, cx + w / 2, h, cz + d / 2, base, null, 1);
-      g.flat('wall', cx - w / 2 + 0.6, cz - d / 2 + 0.6, cx + w / 2 - 0.6, cz + d / 2 - 0.6, h + 0.02, CE.mul(P.roof, 0.95));
+      g.setTile(cx, cz); g.box('far', cx - w / 2, 0, cz - d / 2, cx + w / 2, h, cz + d / 2, base, null, 1);
+      g.flat('far', cx - w / 2 + 0.6, cz - d / 2 + 0.6, cx + w / 2 - 0.6, cz + d / 2 - 0.6, h + 0.02, CE.mul(P.roof, 0.95));
       if (orr() < 0.25) out.trees.push({ x: cx + w / 2 + 3, y: 0, z: cz, s: 0.7, kind: 'park' });
     }
   }
 
   /* ---------- materials, meshes ---------- */
-  const mats = CE.makeMaterials(S, opts.envMap);
-  const meshes = g.build(mats, { wall: { cast: true }, glass: { cast: true }, metal: { cast: true }, ground: { cast: false }, mark: { cast: false }, green: { cast: false } });
+  const mats = CE.makeMaterials(S, opts.envMap); mats.far = mats.wall;
+  const meshes = g.build(mats, { wall: { cast: true }, glass: { cast: false }, metal: { cast: true }, ground: { cast: false }, mark: { cast: false }, green: { cast: false }, far: { cast: false } });
   meshes.forEach(m => root.add(m));
   for (const geo of groundMeshes) { const m = new THREE.Mesh(geo, mats.ground); m.receiveShadow = true; m.matrixAutoUpdate = false; root.add(m); }
   out.verts = g.verts; out.mats = mats;

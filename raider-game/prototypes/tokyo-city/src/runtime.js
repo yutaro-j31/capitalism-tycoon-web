@@ -65,7 +65,7 @@ CE.Runtime = function (scene, city, opts) {
   for (const p of city.cars) { const c = { parked: true, x: p.x, y: p.y, z: p.z, yaw: p.yaw, type: p.type }; byType[c.type].push(c); }
   self.carMeshes = {};
   for (const k in byType) {
-    const L = byType[k]; if (!L.length) continue; const m = inst(carGeo[k], carMat, L.length, true); self.carMeshes[k] = m;
+    const L = byType[k]; if (!L.length) continue; const m = inst(carGeo[k], carMat, L.length, false); self.carMeshes[k] = m;
     L.forEach((c, i) => { c.m = m; c.i = i; COL.setRGB(...carColor(k)); m.setColorAt(i, COL); if (c.parked) set(m, i, c.x, c.y, c.z, c.yaw); });
     if (m.instanceColor) m.instanceColor.needsUpdate = true; m.instanceMatrix.needsUpdate = true;
   }
@@ -102,7 +102,7 @@ CE.Runtime = function (scene, city, opts) {
   const tcar = (band) => geoFrom(g => { g.box('m', -1.45, 0.9, -9.8, 1.45, 3.75, 9.8, W); g.box('m', -1.47, 1.0, -9.8, 1.47, 1.35, 9.8, band); g.box('m', -1.47, 1.9, -9.2, 1.47, 2.85, 9.2, glassC); for (const z of [-6, -2, 2, 6]) g.box('m', -1.48, 1.0, z - 0.65, 1.48, 3.3, z + 0.65, CE.mul(band, 0.8)); g.box('m', -1.2, 3.75, -6, 1.2, 4.15, -2.5, [0.7, 0.7, 0.7]); g.box('m', -1.2, 3.75, 2.5, 1.2, 4.15, 6, [0.7, 0.7, 0.7]); g.box('m', -1.3, 0.4, -9.6, 1.3, 0.95, 9.6, [0.2, 0.2, 0.22]); g.box('m', -1.0, 1.4, 9.79, 1.0, 1.7, 9.82, [1, 1, 1], head); });
   const tMat = mkMat({ roughness: 0.35, metalness: 0.4 }); if (S.id === 'B' && opts.envMap) { tMat.envMap = opts.envMap; tMat.envMapIntensity = 0.7; }
   for (const rl of city.rails || []) {
-    const geo = tcar(P[rl.band] || P.trainBand), nc = 10, m = inst(geo, tMat, nc * 2, true);
+    const geo = tcar(P[rl.band] || P.trainBand), nc = 10, m = inst(geo, tMat, nc * 2, false);
     for (let k = 0; k < 2; k++) { trains.push({ m, base: k * nc, nc, x: rl.x + (k ? -3.2 : 3.2), y: rl.deck + 0.42, dir: k ? -1 : 1, s: R() * 1600, v: 14 + R() * 3 }); for (let j = 0; j < nc; j++) { COL.setRGB(...P.train); m.setColorAt(k * nc + j, COL); } }
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
   }

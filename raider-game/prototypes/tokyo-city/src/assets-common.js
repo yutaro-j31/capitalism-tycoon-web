@@ -142,7 +142,9 @@ CE.ASSETS = {};
       g.flat('wall', hx - s / 2, hz - s / 2, hx + s / 2, hz + s / 2, yy, mul(c.P.asphalt, 0.95));
       const e = 0.35; g.flat('wall', hx - s / 2 + 0.6, hz - s / 2 + 0.6, hx + s / 2 - 0.6, hz - s / 2 + 0.6 + e, yy + 0.01, wh); g.flat('wall', hx - s / 2 + 0.6, hz + s / 2 - 0.6 - e, hx + s / 2 - 0.6, hz + s / 2 - 0.6, yy + 0.01, wh);
       g.flat('wall', hx - s / 2 + 0.6, hz - s / 2 + 0.6, hx - s / 2 + 0.6 + e, hz + s / 2 - 0.6, yy + 0.01, wh); g.flat('wall', hx + s / 2 - 0.6 - e, hz - s / 2 + 0.6, hx + s / 2 - 0.6, hz + s / 2 - 0.6, yy + 0.01, wh);
-      const hs = s * 0.32; g.flat('wall', hx - hs / 2, hz - hs / 2, hx - hs / 2 + hs * 0.18, hz + hs / 2, yy + 0.02, wh); g.flat('wall', hx + hs / 2 - hs * 0.18, hz - hs / 2, hx + hs / 2, hz + hs / 2, yy + 0.02, wh); g.flat('wall', hx - hs / 2, hz - hs * 0.09, hx + hs / 2, hz + hs * 0.09, yy + 0.02, wh);
+      const hs = s * 0.32, q = Math.abs(g.m.elements[0]) < 0.5; /* keep the H upright in world space whatever the building's rotation */
+      if (!q) { g.flat('wall', hx - hs / 2, hz - hs / 2, hx - hs / 2 + hs * 0.18, hz + hs / 2, yy + 0.02, wh); g.flat('wall', hx + hs / 2 - hs * 0.18, hz - hs / 2, hx + hs / 2, hz + hs / 2, yy + 0.02, wh); g.flat('wall', hx - hs / 2, hz - hs * 0.09, hx + hs / 2, hz + hs * 0.09, yy + 0.02, wh); }
+      else { g.flat('wall', hx - hs / 2, hz - hs / 2, hx + hs / 2, hz - hs / 2 + hs * 0.18, yy + 0.02, wh); g.flat('wall', hx - hs / 2, hz + hs / 2 - hs * 0.18, hx + hs / 2, hz + hs / 2, yy + 0.02, wh); g.flat('wall', hx - hs * 0.09, hz - hs / 2, hx + hs * 0.09, hz + hs / 2, yy + 0.02, wh); }
     }
     if (o.garden) { const gw = w * 0.5, gd = d * 0.4; g.flat('green', -gw / 2, z0 + 1.5, gw / 2, z0 + 1.5 + gd, y + 0.05, CE.vary(c.P.grass, R, 0.05)); for (let i = 0; i < 4; i++) c.tree(-gw / 2 + 2 + R() * (gw - 4), y + 0.05, z0 + 2.5 + R() * (gd - 2), 0.45 + R() * 0.2); }
   };

@@ -21,7 +21,7 @@
   let dpr = Math.min(DPR_MAX, mobile ? 1.6 : 2), quality = 'auto';
   renderer.setPixelRatio(dpr);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false; /* static city: redraw shadows only when the view or the light changes */
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); fatal('描画が中断されました（GPU のメモリ不足など）', '画面を再読み込みしてください。描画品質を「低」にすると起きにくくなります。'); $('#fatal-retry').hidden = false; });
   $('#fatal-retry').addEventListener('click', () => location.reload());
 
@@ -57,7 +57,7 @@
     /* shadows follow the view: a tighter frustum when zoomed in keeps them sharp */
     const sd = CE.clamp(camS.span * 0.9, 160, 1100), L = LIGHT;
     if (L) { sun.position.set(camS.tx + L.sunDir[0] * 900, L.sunDir[1] * 900, camS.tz + L.sunDir[2] * 900); sun.target.position.set(camS.tx, 0, camS.tz); const sc = sun.shadow.camera; sc.left = -sd; sc.right = sd; sc.top = sd; sc.bottom = -sd; sc.near = 50; sc.far = 2400; sc.updateProjectionMatrix(); }
-    dirty = true;
+    renderer.shadowMap.needsUpdate = true; dirty = true;
   }
   const ndc = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
   const groundAt = (px, py) => { const r = canvas.getBoundingClientRect(); ndc.set((px - r.left) / r.width * 2 - 1, -(py - r.top) / r.height * 2 + 1); ray.setFromCamera(ndc, cam); return ray.ray.intersectPlane(plane, hit) ? hit.clone() : null; };
