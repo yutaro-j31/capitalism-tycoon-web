@@ -39,11 +39,12 @@ class Geo {
   constructor(tileSize) {
     this.slots = new Map(); this.m = new THREE.Matrix4(); this.stack = [];
     this.tileSize = tileSize || 220; this.lod = null; this.tileKey = '0,0'; this.ao = false; this.aoH = 7; this.verts = 0;
+    this.aoY = 0; this.terrain = null; /* optional CE.Terrain: base geometry drapes over it (quads are subdivided on slopes) */
   }
   setTile(x, z) { this.tileKey = Math.floor(x / this.tileSize) + ',' + Math.floor(z / this.tileSize); }
   buf(slot) {
     const k = slot + '|' + this.tileKey; let b = this.slots.get(k);
-    if (!b) { b = { slot, tile: this.tileKey, p: [], n: [], c: [], e: [], u: [], gl: [] }; this.slots.set(k, b); }
+    if (!b) { b = { slot, tile: this.tileKey, p: [], n: [], c: [], e: [], u: [], gl: [], k: [] }; this.slots.set(k, b); }
     return b;
   }
   frame(x, z, rot, y) { this.m.makeRotationY(rot || 0); this.m.setPosition(x, y || 0, z); }
@@ -57,17 +58,28 @@ class Geo {
     const m = this.m.elements;
     const X = m[0] * x + m[4] * y + m[8] * z + m[12], Y = m[1] * x + m[5] * y + m[9] * z + m[13], Z = m[2] * x + m[6] * y + m[10] * z + m[14];
     const NX = m[0] * nx + m[4] * ny + m[8] * nz, NY = m[1] * nx + m[5] * ny + m[9] * nz, NZ = m[2] * nx + m[6] * ny + m[10] * nz;
-    let k = 1; if (this.ao && Math.abs(NY) < 0.5) k = 0.64 + 0.36 * Math.min(1, Math.max(0, Y) / this.aoH); /* baked ground occlusion on walls */
-    b.p.push(X, Y, Z); b.n.push(NX, NY, NZ); b.c.push(c[0] * k, c[1] * k, c[2] * k); b.e.push(e[0], e[1], e[2]);
+    let k = 1; if (this.ao && Math.abs(NY) < 0.5) k = 0.64 + 0.36 * Math.min(1, Math.max(0, Y - this.aoY) / this.aoH); /* baked ground occlusion on walls */
+    const T = this.terrain;
+    if (T && T.inside(X, Z)) { const h = T.h(X, Z); if (NY > 0.9) { const gx = T.h(X + 0.6, Z) - T.h(X - 0.6, Z), gz = T.h(X, Z + 0.6) - T.h(X, Z - 0.6), l = Math.hypot(gx / 1.2, 1, gz / 1.2); b.p.push(X, Y + h, Z); b.n.push(-gx / 1.2 / l, 1 / l, -gz / 1.2 / l); } else { b.p.push(X, Y + h, Z); b.n.push(NX, NY, NZ); } }
+    else { b.p.push(X, Y, Z); b.n.push(NX, NY, NZ); }
+    b.c.push(c[0] * k, c[1] * k, c[2] * k); b.e.push(e[0], e[1], e[2]);
     this.verts++;
   }
   /* textured quad for LOD facades: uv in (bays, floors), gl = glass colour, e = [seedX, seedY, litShare] */
-  quadT(slot, P4, n, c, U4, gl, e) {
+  quadT(slot, P4, n, c, U4, gl, e, kind) {
     const b = this.buf(slot); let [p0, p1, p2, p3] = P4, [u0, u1, u2, u3] = U4;
     const ax = p1[0] - p0[0], ay = p1[1] - p0[1], az = p1[2] - p0[2], bx = p2[0] - p0[0], by = p2[1] - p0[1], bz = p2[2] - p0[2];
     if ((ay * bz - az * by) * n[0] + (az * bx - ax * bz) * n[1] + (ax * by - ay * bx) * n[2] < 0) { let t = p1; p1 = p3; p3 = t; t = u1; u1 = u3; u3 = t; }
     const P = [p0, p1, p2, p0, p2, p3], UV = [u0, u1, u2, u0, u2, u3];
-    for (let i = 0; i < 6; i++) { this._v(b, P[i][0], P[i][1], P[i][2], n[0], n[1], n[2], c, e); b.u.push(UV[i][0], UV[i][1]); b.gl.push(gl[0], gl[1], gl[2]); }
+    for (let i = 0; i < 6; i++) { this._v(b, P[i][0], P[i][1], P[i][2], n[0], n[1], n[2], c, e); b.u.push(UV[i][0], UV[i][1]); b.gl.push(gl[0], gl[1], gl[2]); b.k.push(kind || 0); }
+  }
+  /* quad with one colour per corner (contact shadows, gradients) */
+  quadC(slot, P4, n, C4) {
+    const b = this.buf(slot); let [p0, p1, p2, p3] = P4, [c0, c1, c2, c3] = C4;
+    const ax = p1[0] - p0[0], ay = p1[1] - p0[1], az = p1[2] - p0[2], bx = p2[0] - p0[0], by = p2[1] - p0[1], bz = p2[2] - p0[2];
+    if ((ay * bz - az * by) * n[0] + (az * bx - ax * bz) * n[1] + (ax * by - ay * bx) * n[2] < 0) { let t = p1; p1 = p3; p3 = t; t = c1; c1 = c3; c3 = t; }
+    const P = [p0, p1, p2, p0, p2, p3], C = [c0, c1, c2, c0, c2, c3];
+    for (let i = 0; i < 6; i++) this._v(b, P[i][0], P[i][1], P[i][2], n[0], n[1], n[2], C[i], CE.Z3);
   }
   /* quad p0..p3 (any winding: fixed to face normal n) */
   quad(slot, p0, p1, p2, p3, n, c, e) {
@@ -75,7 +87,18 @@ class Geo {
     const ax = p1[0] - p0[0], ay = p1[1] - p0[1], az = p1[2] - p0[2], bx = p2[0] - p0[0], by = p2[1] - p0[1], bz = p2[2] - p0[2];
     const cx = ay * bz - az * by, cy = az * bx - ax * bz, cz = ax * by - ay * bx;
     if (cx * n[0] + cy * n[1] + cz * n[2] < 0) { const t = p1; p1 = p3; p3 = t; }
+    if (this.terrain && this._onSlope(p0, p1, p2, p3)) { /* drape: split long edges so the quad follows the ground */
+      const st = this.terrain.step, hl = (a, q) => Math.hypot(q[0] - a[0], q[2] - a[2]), nu = Math.min(48, Math.max(1, Math.ceil(Math.max(hl(p0, p1), hl(p3, p2)) / st))), nv = Math.min(48, Math.max(1, Math.ceil(Math.max(hl(p1, p2), hl(p0, p3)) / st)));
+      const L = (a, q, t) => [a[0] + (q[0] - a[0]) * t, a[1] + (q[1] - a[1]) * t, a[2] + (q[2] - a[2]) * t], P = (u, v) => L(L(p0, p1, u), L(p3, p2, u), v);
+      for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = P(i / nu, j / nv), q = P((i + 1) / nu, j / nv), r = P((i + 1) / nu, (j + 1) / nv), s = P(i / nu, (j + 1) / nv); for (const p of [a, q, r, a, r, s]) this._v(b, p[0], p[1], p[2], n[0], n[1], n[2], c, e); }
+      return;
+    }
     for (const p of [p0, p1, p2, p0, p2, p3]) this._v(b, p[0], p[1], p[2], n[0], n[1], n[2], c, e);
+  }
+  _onSlope(p0, p1, p2, p3) { /* world-space bounds of the quad touch the terrain region */
+    const m = this.m.elements, T = this.terrain; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    for (const p of [p0, p1, p2, p3]) { const X = m[0] * p[0] + m[4] * p[1] + m[8] * p[2] + m[12], Z = m[2] * p[0] + m[6] * p[1] + m[10] * p[2] + m[14]; if (X < x0) x0 = X; if (X > x1) x1 = X; if (Z < z0) z0 = Z; if (Z > z1) z1 = Z; }
+    return T.overlaps(x0, z0, x1, z1);
   }
   tri(slot, p0, p1, p2, n, c, e) {
     e = e || CE.Z3; const b = this.buf(slot);
@@ -198,17 +221,32 @@ class Geo {
       g.setAttribute('normal', new THREE.Float32BufferAttribute(b.n, 3));
       g.setAttribute('color', new THREE.Float32BufferAttribute(b.c, 3));
       g.setAttribute('aEm', new THREE.Float32BufferAttribute(b.e, 3));
-      if (b.u.length) { g.setAttribute('uv', new THREE.Float32BufferAttribute(b.u, 2)); g.setAttribute('aGl', new THREE.Float32BufferAttribute(b.gl, 3)); }
+      if (b.u.length) { g.setAttribute('uv', new THREE.Float32BufferAttribute(b.u, 2)); g.setAttribute('aGl', new THREE.Float32BufferAttribute(b.gl, 3)); g.setAttribute('aKind', new THREE.Float32BufferAttribute(b.k, 1)); }
       g.computeBoundingSphere(); g.computeBoundingBox();
       const mat = materials[b.slot]; if (!mat) continue;
-      const mesh = new THREE.Mesh(g, mat); mesh.name = b.slot + '@' + b.tile; mesh.userData.lod = this.lod; mesh.userData.slot = b.slot;
+      const mesh = new THREE.Mesh(g, mat); mesh.name = b.slot + '@' + b.tile; mesh.userData.lod = this.lod; mesh.userData.slot = b.slot; mesh.userData.tile = b.tile; mesh.userData.tris = b.p.length / 9;
       const o = (opts && opts[b.slot]) || {};
       mesh.castShadow = !!o.cast; mesh.receiveShadow = o.receive !== false; mesh.matrixAutoUpdate = false; mesh.updateMatrix();
       out.push(mesh);
     }
+    this.slots.clear(); /* the JS arrays are large: keep only the GPU-side copies */
     return out;
   }
 }
+/* merge meshes that share a material into one (used for far-LOD super-chunks) */
+CE.mergeMeshes = function (meshes, name) {
+  const by = new Map();
+  for (const m of meshes) { const k = m.userData.slot; if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
+  const out = [];
+  for (const [slot, list] of by) {
+    const g0 = list[0].geometry, names = Object.keys(g0.attributes), g = new THREE.BufferGeometry();
+    for (const a of names) { const it = g0.attributes[a].itemSize; let n = 0; for (const m of list) n += m.geometry.attributes[a].array.length; const arr = new Float32Array(n); let o = 0; for (const m of list) { arr.set(m.geometry.attributes[a].array, o); o += m.geometry.attributes[a].array.length; } g.setAttribute(a, new THREE.BufferAttribute(arr, it)); }
+    g.computeBoundingSphere(); g.computeBoundingBox();
+    const mesh = new THREE.Mesh(g, list[0].material); mesh.name = slot + '@' + name; Object.assign(mesh.userData, list[0].userData, { tile: name, tris: list.reduce((s, m) => s + m.userData.tris, 0) });
+    mesh.castShadow = list[0].castShadow; mesh.receiveShadow = list[0].receiveShadow; mesh.matrixAutoUpdate = false; mesh.updateMatrix(); out.push(mesh);
+  }
+  return out;
+};
 CE.Geo = Geo;
 
 /* ---------- land-use raster: what is where, at 1 m ---------- */
@@ -327,8 +365,12 @@ CE.disposeTree = function (obj) {
    glass colour (aGl) by the mask, so every building keeps its own colours with shared textures.
    Lit windows at night are chosen per window cell by a hash: no per-window geometry. */
 CE.FACADE_KINDS = ['curtain', 'punched', 'ribbon', 'grid', 'balcony', 'brick', 'house'];
+CE.FACADE_INDEX = {}; CE.FACADE_KINDS.forEach((k, i) => { CE.FACADE_INDEX[k] = i; });
+/* one atlas (4 x 2 cells of 64 px, each padded by 4 px of its own wrap) so every textured facade shares a
+   single material: one draw call per chunk instead of seven */
+CE.ATLAS = { cols: 4, rows: 2, cell: 64, pad: 4 };
 CE.makeFacadeTextures = function (renderer) {
-  const out = {}, S = 64, aniso = renderer ? renderer.capabilities.getMaxAnisotropy() : 1;
+  const A = CE.ATLAS, S = A.cell, st = S + A.pad * 2, aniso = renderer ? renderer.capabilities.getMaxAnisotropy() : 1;
   const draw = {
     curtain: x => { x.fillStyle = 'rgb(255,235,0)'; x.fillRect(4, 0, 56, 52); x.fillStyle = 'rgb(0,200,0)'; x.fillRect(0, 52, 64, 12); x.fillStyle = 'rgb(0,150,0)'; x.fillRect(0, 0, 4, 64); x.fillRect(60, 0, 4, 64); },
     punched: x => { x.fillStyle = 'rgb(0,150,0)'; x.fillRect(13, 17, 38, 37); x.fillStyle = 'rgb(255,240,0)'; x.fillRect(15, 17, 34, 35); x.fillStyle = 'rgb(0,255,0)'; x.fillRect(12, 52, 40, 3); },
@@ -338,29 +380,62 @@ CE.makeFacadeTextures = function (renderer) {
     brick: x => { x.fillStyle = 'rgb(0,235,0)'; x.fillRect(0, 58, 64, 6); x.fillStyle = 'rgb(255,240,0)'; x.fillRect(20, 16, 24, 34); x.fillStyle = 'rgb(0,255,0)'; x.fillRect(18, 12, 28, 4); },
     house: x => { x.fillStyle = 'rgb(255,240,0)'; x.fillRect(22, 22, 20, 24); x.fillStyle = 'rgb(0,170,0)'; x.fillRect(20, 46, 24, 3); },
   };
-  for (const k of CE.FACADE_KINDS) {
+  const atlas = document.createElement('canvas'); atlas.width = st * A.cols; atlas.height = st * A.rows; const ax = atlas.getContext('2d');
+  CE.FACADE_KINDS.forEach((k, i) => {
     const cv = document.createElement('canvas'); cv.width = cv.height = S; const x = cv.getContext('2d');
     x.fillStyle = 'rgb(0,230,0)'; x.fillRect(0, 0, S, S); draw[k](x);
-    const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, aniso); t.colorSpace = THREE.NoColorSpace; t.needsUpdate = true; out[k] = t;
-  }
-  return out;
+    const ox = (i % A.cols) * st, oy = Math.floor(i / A.cols) * st;
+    ax.save(); ax.beginPath(); ax.rect(ox, oy, st, st); ax.clip();
+    /* flipY is off for the atlas: draw each tile upside down so v still runs up the floor */
+    ax.translate(ox + A.pad, oy + A.pad + S); ax.scale(1, -1);
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) ax.drawImage(cv, dx * S, dy * S);
+    ax.restore();
+  });
+  const t = new THREE.CanvasTexture(atlas); t.flipY = false; t.anisotropy = Math.min(8, aniso); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true;
+  return t;
 };
 CE.makeFacadeMaterial = function (theme, tex, envMap, litHex) {
-  const T = theme.mat, lam = theme.lambert, M = lam ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial;
+  const T = theme.mat, lam = theme.lambert, M = lam ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial, A = CE.ATLAS;
   const p = { vertexColors: true, map: tex }; if (!lam) Object.assign(p, { roughness: T.wallR, metalness: 0, envMap: T.glassEnv > 0 ? envMap : null, envMapIntensity: T.glassEnv });
   const m = new M(p); if (theme.flat) m.flatShading = true;
-  const lit = new THREE.Color(litHex || '#ffd9a1');
+  const lit = new THREE.Color(litHex || '#ffd9a1'), st = A.cell + A.pad * 2, W = st * A.cols, H = st * A.rows;
   m.onBeforeCompile = sh => {
     CE.patchOcc(sh);
     sh.uniforms.uNight = CE.night; sh.uniforms.uLit = { value: new THREE.Vector3(lit.r, lit.g, lit.b) }; sh.uniforms.uGR = { value: T.glassR }; sh.uniforms.uGM = { value: T.glassM };
-    sh.vertexShader = 'attribute vec3 aEm; attribute vec3 aGl; varying vec3 vEm; varying vec3 vGl;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vEm = aEm; vGl = aGl;');
-    let f = 'uniform float uNight; uniform vec3 uLit; uniform float uGR; uniform float uGM; varying vec3 vEm; varying vec3 vGl;\n' + sh.fragmentShader;
-    f = f.replace('#include <map_fragment>', 'vec4 fm = texture2D(map, vMapUv, -0.8);'); /* slightly sharper: keeps the window rhythm readable when far */
+    sh.vertexShader = 'attribute vec3 aEm; attribute vec3 aGl; attribute float aKind; varying vec3 vEm; varying vec3 vGl; varying float vKind;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vEm = aEm; vGl = aGl; vKind = aKind;');
+    let f = 'uniform float uNight; uniform vec3 uLit; uniform float uGR; uniform float uGM; varying vec3 vEm; varying vec3 vGl; varying float vKind;\n' + sh.fragmentShader;
+    /* atlas lookup: wrap inside the cell, explicit gradients (no seams), mip level capped so cells never bleed */
+    f = f.replace('#include <map_fragment>', `vec2 aCell = vec2(mod(vKind + 0.5, ${A.cols}.0) - 0.5, floor((vKind + 0.5) / ${A.cols}.0));
+      vec2 aUv = (aCell * ${st}.0 + ${A.pad}.0 + fract(vMapUv) * ${A.cell}.0) / vec2(${W}.0, ${H}.0);
+      vec2 aGx = dFdx(vMapUv) * ${A.cell}.0 / vec2(${W}.0, ${H}.0) * 0.6, aGy = dFdy(vMapUv) * ${A.cell}.0 / vec2(${W}.0, ${H}.0) * 0.6;
+      float aL = max(length(aGx * vec2(${W}.0, ${H}.0)), length(aGy * vec2(${W}.0, ${H}.0))); if (aL > 8.0) { aGx *= 8.0 / aL; aGy *= 8.0 / aL; }
+      vec4 fm = textureGrad(map, aUv, aGx, aGy);`);
     f = f.replace('#include <color_fragment>', 'diffuseColor.rgb = mix(vColor.rgb, vGl * 0.86, fm.r) * (0.45 + 0.55 * fm.g);');
     if (!lam) { f = f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(roughness, uGR, fm.r);'); f = f.replace('#include <metalnessmap_fragment>', 'float metalnessFactor = mix(metalness, uGM, fm.r);'); }
     f = f.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n { vec2 cell = floor(vMapUv); float h = fract(sin(dot(cell + vEm.xy, vec2(12.9898, 78.233))) * 43758.5453); totalEmissiveRadiance += fm.r * uLit * step(1.0 - vEm.z, h) * uNight; }');
     sh.fragmentShader = f;
   };
-  m.customProgramCacheKey = () => 'facade' + (lam ? 'L' : 'S');
+  m.customProgramCacheKey = () => 'facadeAtlas' + (lam ? 'L' : 'S');
   return m;
+};
+
+/* ---------- terrain: a smooth height field made of data-driven features (no city is hard-coded) ----------
+   spec = { rect:[x0,z0,x1,z1], step, features:[ {type:'band', h, x:[a,b,c,d], z:[a,b,c,d]} | {type:'hills', base, amp, x:[..], z:[..], waves:[[wx,wz,phase,k],..]} ] }
+   band(v; a,b,c,d) rises a->b and falls c->d (smoothstep). The height is 0 on the rect border so flat ground meets it. */
+CE.makeTerrain = function (spec) {
+  if (!spec) return null;
+  const [rx0, rz0, rx1, rz1] = spec.rect, sm = CE.smooth;
+  const band = (v, q) => (q[0] === q[1] ? 1 : sm(q[0], q[1], v)) * (q.length > 2 ? 1 - sm(q[2], q[3], v) : 1);
+  const F = spec.features.map(f => Object.assign({}, f));
+  const h = (x, z) => {
+    if (x <= rx0 || x >= rx1 || z <= rz0 || z >= rz1) return 0;
+    let y = 0;
+    for (const f of F) {
+      const m = band(x, f.x) * band(z, f.z); if (m <= 0) continue;
+      if (f.type === 'band') y += f.h * m;
+      else { let w = f.base; for (const [wx, wz, ph, k] of f.waves) w += f.amp * k * Math.sin(x / wx + ph) * Math.cos(z / wz - ph * 0.7); y += Math.max(0, w) * m; }
+    }
+    return y;
+  };
+  return { rect: spec.rect, step: spec.step || 5, h, inside: (x, z) => x > rx0 && x < rx1 && z > rz0 && z < rz1, overlaps: (x0, z0, x1, z1) => x1 > rx0 && x0 < rx1 && z1 > rz0 && z0 < rz1, spec };
 };

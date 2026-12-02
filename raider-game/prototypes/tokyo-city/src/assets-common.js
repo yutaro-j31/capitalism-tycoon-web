@@ -24,18 +24,18 @@ CE.ASSETS = {};
 
   /* ---------- textured volume (LOD 1/2) ---------- */
   A.tbox = function (g, c, x0, x1, z0, z1, y0, y1, o) {
-    const fh = o.fh || 4, em = [(c.seed % 97) / 7, (c.seed % 89) / 5, o.lit == null ? 0.4 : o.lit], slot = 'f_' + o.kind;
+    const fh = o.fh || 4, em = [(c.seed % 97) / 7, (c.seed % 89) / 5, o.lit == null ? 0.4 : o.lit], slot = 'f', kd = CE.FACADE_INDEX[o.kind] || 0;
     for (const f of Geo.faces(x0, x1, z0, z1)) {
       const nb = Math.max(1, Math.round(f.len / (o.bay || 3))), v1 = (y1 - y0) / fh;
-      g.quadT(slot, [f.P(0, y0, 0), f.P(f.len, y0, 0), f.P(f.len, y1, 0), f.P(0, y1, 0)], f.n, o.wall, [[0, 0], [nb, 0], [nb, v1], [0, v1]], o.glass, em);
+      g.quadT(slot, [f.P(0, y0, 0), f.P(f.len, y0, 0), f.P(f.len, y1, 0), f.P(0, y1, 0)], f.n, o.wall, [[0, 0], [nb, 0], [nb, v1], [0, v1]], o.glass, em, kd);
     }
     if (o.roof !== null) g.flat('wall', x0, z0, x1, z1, y1, o.roof || mul(o.wall, 0.92));
   };
   A.tcyl = function (g, c, cx, cz, r, y0, y1, o) {
-    const n = segs(c, 24), fh = o.fh || 4, em = [(c.seed % 97) / 7, (c.seed % 89) / 5, o.lit == null ? 0.4 : o.lit], slot = 'f_' + o.kind, arc = 2 * Math.PI * r / n, nb = Math.max(1, arc / (o.bay || 3)), v1 = (y1 - y0) / fh;
+    const n = segs(c, 24), fh = o.fh || 4, em = [(c.seed % 97) / 7, (c.seed % 89) / 5, o.lit == null ? 0.4 : o.lit], slot = 'f', kd = CE.FACADE_INDEX[o.kind] || 0, arc = 2 * Math.PI * r / n, nb = Math.max(1, arc / (o.bay || 3)), v1 = (y1 - y0) / fh;
     for (let i = 0; i < n; i++) {
       const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, am = (a0 + a1) / 2;
-      g.quadT(slot, [[cx + Math.cos(a0) * r, y0, cz + Math.sin(a0) * r], [cx + Math.cos(a1) * r, y0, cz + Math.sin(a1) * r], [cx + Math.cos(a1) * r, y1, cz + Math.sin(a1) * r], [cx + Math.cos(a0) * r, y1, cz + Math.sin(a0) * r]], [Math.cos(am), 0, Math.sin(am)], o.wall, [[i * nb, 0], [(i + 1) * nb, 0], [(i + 1) * nb, v1], [i * nb, v1]], o.glass, em);
+      g.quadT(slot, [[cx + Math.cos(a0) * r, y0, cz + Math.sin(a0) * r], [cx + Math.cos(a1) * r, y0, cz + Math.sin(a1) * r], [cx + Math.cos(a1) * r, y1, cz + Math.sin(a1) * r], [cx + Math.cos(a0) * r, y1, cz + Math.sin(a0) * r]], [Math.cos(am), 0, Math.sin(am)], o.wall, [[i * nb, 0], [(i + 1) * nb, 0], [(i + 1) * nb, v1], [i * nb, v1]], o.glass, em, kd);
     }
     if (o.roof !== null) g.cyl('wall', cx, y1 - 0.01, cz, r, r, 0.02, n, o.roof || mul(o.wall, 0.92));
   };
@@ -676,7 +676,7 @@ CE.ASSETS = {};
     const R = c.R, P = c.P, x0 = -b.w / 2 + 1, x1 = b.w / 2 - 1, z0 = -b.d / 2 + 1, z1 = b.d / 2 - 1, conc = CE.C(c.S.id === 'C' ? '#d9d4c5' : '#b9b5ac'), fence = CE.C(c.S.id === 'A' ? '#f0eee8' : '#e8e6df');
     g.flat('wall', x0, z0, x1, z1, 0.05, CE.C(c.S.id === 'A' ? '#ddd6c8' : '#a8977c'));
     g.box('wall', x0, 0, z1 - 0.2, x1, 3, z1, fence, null, 1); g.box('wall', x0, 0, z0, x0 + 0.2, 3, z1, fence, null, 1); g.box('wall', x1 - 0.2, 0, z0, x1, 3, z1, fence, null, 1);
-    const fx0 = x0 + 4, fx1 = x1 - 4, fz0 = z0 + 4, fz1 = z1 - 6, fl = 4 + Math.floor(R() * 6);
+    const ix = Math.min(4, b.w * 0.16), iz = Math.min(4, b.d * 0.16), fx0 = x0 + ix, fx1 = x1 - ix, fz0 = z0 + iz, fz1 = z1 - Math.min(6, b.d * 0.22), fl = Math.max(2, Math.min(4 + Math.floor(R() * 6), Math.round(Math.min(b.w, b.d) / 3)));
     for (let i = 0; i <= fl; i++) g.box('wall', fx0, i * 4, fz0, fx1, i * 4 + 0.35, fz1, conc, null, 0);
     if (c.lod < 2) for (let x = fx0; x <= fx1 + 0.1; x += (fx1 - fx0) / 4) for (let z = fz0; z <= fz1 + 0.1; z += (fz1 - fz0) / 3) g.box('wall', x - 0.4, 0, z - 0.4, x + 0.4, fl * 4, z + 0.4, conc, null, 1);
     g.box('glass', fx0 - 1.2, 0, fz1 + 0.6, fx1 + 1.2, fl * 4 - 2, fz1 + 0.9, CE.C(c.S.id === 'C' ? '#7fc89a' : '#6c8f78'), null, 0); /* scaffold net on the street side */

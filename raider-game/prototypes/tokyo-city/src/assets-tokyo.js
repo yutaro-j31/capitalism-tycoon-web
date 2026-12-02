@@ -171,3 +171,6 @@ CE.TOKYO_ASSETS = {};
     }
   };
 })();
+
+/* register as Tokyo's city-specific asset set (landmarks); the generator looks assets up by city id */
+CE.CITY_ASSETS = CE.CITY_ASSETS || {}; CE.CITY_ASSETS.tokyo = CE.TOKYO_ASSETS;
