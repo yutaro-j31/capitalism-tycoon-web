@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Bundle the Tokyo city-map prototype into single HTML files.
+
+dist/tokyo-city.html           full document, three.js inlined (open directly in Safari, works offline)
+dist/tokyo-city.artifact.html  page body only (the Artifact publisher adds the document skeleton)
+
+three.js r160 (MIT) comes from the repository's assets/vendor copy; nothing is fetched.
+"""
+import os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+SRC = os.path.join(HERE, 'src')
+ORDER = ['engine.js', 'styles.js', 'assets-common.js', 'assets-tokyo.js', 'profile-tokyo.js', 'generator.js', 'runtime.js', 'app.js']
+
+three = open(os.path.join(ROOT, 'assets', 'vendor', 'three-r160.min.js'), encoding='utf-8').read()
+three = three.replace('console.warn(\'Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\'),', '', 1)
+shell = open(os.path.join(SRC, 'shell.html'), encoding='utf-8').read()
+app = '\n'.join(open(os.path.join(SRC, f), encoding='utf-8').read() for f in ORDER)
+for bad in ('</script', '<!--'):
+    assert bad not in app, bad
+body = shell + '\n<script>/* three.js r160 — MIT License, Copyright 2010-2023 three.js authors */\n' + three + '\n</script>\n<script>\n' + app + '\n</script>\n'
+os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
+full = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">\n'
+        '</head>\n<body>\n' + body + '</body>\n</html>\n')
+open(os.path.join(HERE, 'dist', 'tokyo-city.html'), 'w', encoding='utf-8').write(full)
+open(os.path.join(HERE, 'dist', 'tokyo-city.artifact.html'), 'w', encoding='utf-8').write(body)
+print('dist/tokyo-city.html', len(full.encode('utf-8')), 'bytes')

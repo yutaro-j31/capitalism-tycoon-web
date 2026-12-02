@@ -1,0 +1,530 @@
+/* =====================================================================
+   Common architectural asset kit (any city).
+   Buildings are assembled from parts: plinth, lobby, entrance canopy,
+   floors with real floor heights, spandrels, mullions, punched windows,
+   balconies, setbacks, parapets, plant rooms, AC units, antennas, signs.
+   Local frame: lot centred at the origin, the street front faces +z.
+   ===================================================================== */
+'use strict';
+CE.ASSETS = {};
+(function () {
+  const A = CE.ASSETS, Geo = CE.Geo;
+  const V = CE.vary, mul = CE.mul;
+  const col = (c, k) => { const v = c.P[k]; return Array.isArray(v[0]) ? V(CE.pick(c.R, v), c.R, 0.035) : v; };
+  A.col = col;
+  const lit = (c, k) => mul(c.P.lit, (k || 1) * (0.75 + c.R() * 0.5));
+  A.lit = lit;
+
+  /* ---------- facade systems ---------- */
+  /* glass curtain wall: recessed glazing, spandrel band per floor, mullions on a real bay grid, corner columns */
+  A.curtain = function (g, c, x0, x1, z0, z1, y0, n, fh, o) {
+    const D = c.S.detail, R = c.R, F = Geo.faces(x0, x1, z0, z1), top = y0 + n * fh;
+    for (let i = 0; i < n; i++) {
+      const y = y0 + i * fh;
+      for (const f of F) {
+        const L = R() < o.lit;
+        g.rectF('glass', f, 0.4, f.len - 0.4, y, y + fh, -0.3, V(o.glass, R, 0.06), L ? lit(c) : null);
+      }
+      if (i % D.bandEvery === 0) g.box('wall', x0 - 0.04, y, z0 - 0.04, x1 + 0.04, y + fh * o.band, z1 + 0.04, o.frame, null, 3);
+    }
+    const step = o.bay * D.mullStep;
+    for (const f of F) for (let u = step; u < f.len - step * 0.5; u += step) g.boxF('wall', f, u - 0.1, u + 0.1, y0, top, -0.32, o.fin || 0.18, o.frame, null, 3);
+    for (const [cx, cz] of [[x0, z0], [x1, z0], [x0, z1], [x1, z1]]) g.box('wall', cx - 0.45, y0, cz - 0.45, cx + 0.45, top, cz + 0.45, o.frame, null, 1);
+    g.box('wall', x0 - 0.15, top, z0 - 0.15, x1 + 0.15, top + 0.6, z1 + 0.15, o.roof || o.frame, null, 1);
+    return top + 0.6;
+  };
+  /* solid wall with punched windows sized to the floor height */
+  A.punched = function (g, c, x0, x1, z0, z1, y0, n, fh, o) {
+    const D = c.S.detail, R = c.R, F = Geo.faces(x0, x1, z0, z1), top = y0 + n * fh;
+    g.box('wall', x0, y0, z0, x1, top, z1, o.wall, null, 1);
+    const sills = D.sills && o.sill !== false && n <= 12;
+    for (const f of F) {
+      if (o.faces && !o.faces.includes(f.id)) continue;
+      const nb = Math.max(1, Math.round(f.len / o.bay)), bw = f.len / nb;
+      for (let i = 0; i < n; i++) {
+        const y = y0 + i * fh, wy0 = y + fh * (o.sillH || 0.3), wy1 = Math.min(y + fh - 0.35, wy0 + fh * o.winH);
+        for (let j = 0; j < nb; j++) {
+          const u0 = j * bw + bw * (1 - o.winW) / 2, u1 = u0 + bw * o.winW;
+          g.rectF('glass', f, u0, u1, wy0, wy1, 0.04, V(o.glass, R, 0.05), R() < o.lit ? lit(c) : null);
+          if (sills) g.boxF('wall', f, u0 - 0.12, u1 + 0.12, wy0 - 0.16, wy0, 0, 0.2, o.frame, null, 1);
+          if (o.lintel && sills) g.boxF('wall', f, u0 - 0.12, u1 + 0.12, wy1, wy1 + 0.25, 0, 0.12, o.frame, null, 1);
+        }
+      }
+    }
+    if (o.band) for (let i = 1; i < n; i += D.bandEvery) g.box('wall', x0 - 0.08, y0 + i * fh - 0.18, z0 - 0.08, x1 + 0.08, y0 + i * fh + 0.08, z1 + 0.08, o.frame, null, 3);
+    return top;
+  };
+  /* horizontal ribbon windows with sun-shade ledges */
+  A.ribbon = function (g, c, x0, x1, z0, z1, y0, n, fh, o) {
+    const D = c.S.detail, R = c.R, F = Geo.faces(x0, x1, z0, z1), top = y0 + n * fh;
+    g.box('wall', x0, y0, z0, x1, top, z1, o.wall, null, 1);
+    for (let i = 0; i < n; i++) {
+      const y = y0 + i * fh;
+      for (const f of F) {
+        g.rectF('glass', f, 0.7, f.len - 0.7, y + fh * 0.3, y + fh * 0.84, 0.04, V(o.glass, R, 0.05), R() < o.lit ? lit(c) : null);
+        if (D.mullStep === 1) g.boxF('wall', f, 0.5, f.len - 0.5, y + fh * 0.84, y + fh * 0.84 + 0.14, 0, 0.55, o.frame, null, 1);
+      }
+    }
+    if (D.mullStep === 1) for (const f of F) for (let u = o.bay; u < f.len - 0.5; u += o.bay) g.boxF('wall', f, u - 0.05, u + 0.05, y0, top, 0, 0.08, o.frame, null, 3);
+    return top;
+  };
+  /* stone/metal grid: deep vertical fins and floor ledges around punched glazing (government, hotels) */
+  A.grid = function (g, c, x0, x1, z0, z1, y0, n, fh, o) {
+    const D = c.S.detail, R = c.R, F = Geo.faces(x0, x1, z0, z1), top = y0 + n * fh;
+    g.box('wall', x0, y0, z0, x1, top, z1, o.wall, null, 1);
+    for (const f of F) {
+      const nb = Math.max(1, Math.round(f.len / o.bay)), bw = f.len / nb;
+      for (let i = 0; i < n; i++) {
+        const y = y0 + i * fh;
+        for (let j = 0; j < nb; j++) g.rectF('glass', f, j * bw + 0.35, (j + 1) * bw - 0.35, y + 0.35, y + fh - 0.25, 0.04, V(o.glass, R, 0.05), R() < o.lit ? lit(c) : null);
+      }
+      const fs = D.mullStep === 1 ? 1 : 2;
+      for (let j = 0; j <= nb; j += fs) g.boxF('wall', f, Math.max(0, j * bw - 0.22), Math.min(f.len, j * bw + 0.22), y0, top, 0, o.fin || 0.45, o.frame, null, 3);
+    }
+    for (let i = 1; i < n; i += D.bandEvery) g.box('wall', x0 - 0.2, y0 + i * fh - 0.2, z0 - 0.2, x1 + 0.2, y0 + i * fh + 0.05, z1 + 0.2, o.frame, null, 3);
+    return top;
+  };
+  /* residential: balconies with railings and party walls on the chosen faces, small windows elsewhere */
+  A.balcony = function (g, c, x0, x1, z0, z1, y0, n, fh, o) {
+    const D = c.S.detail, R = c.R, F = Geo.faces(x0, x1, z0, z1), top = y0 + n * fh, dep = o.depth || 1.5;
+    g.box('wall', x0, y0, z0, x1, top, z1, o.wall, null, 1);
+    for (const f of F) {
+      const bal = o.faces.includes(f.id), uw = o.unit || 6, nu = Math.max(1, Math.round(f.len / uw)), bw = f.len / nu;
+      for (let i = o.from || 0; i < n; i++) {
+        const y = y0 + i * fh;
+        for (let j = 0; j < nu; j++) {
+          const L = R() < o.lit ? lit(c) : null;
+          if (bal) g.rectF('glass', f, j * bw + bw * 0.12, j * bw + bw * 0.88, y + 0.15, y + fh * 0.8, 0.03, V(o.glass, R, 0.05), L);
+          else if (bw > 2.5) g.rectF('glass', f, j * bw + bw * 0.35, j * bw + bw * 0.65, y + fh * 0.35, y + fh * 0.75, 0.03, V(o.glass, R, 0.05), L);
+        }
+        if (bal) {
+          g.boxF('wall', f, 0.15, f.len - 0.15, y - 0.05, y + 0.2, 0, dep, o.slab || o.wall, null, 1);
+          g.boxF(o.railGlass ? 'glass' : 'wall', f, 0.15, f.len - 0.15, y + 0.2, y + 1.15, dep - 0.1, dep, o.rail, null, 1);
+          if (D.mullStep === 1) for (let j = 1; j < nu; j++) g.boxF('wall', f, j * bw - 0.08, j * bw + 0.08, y + 0.2, y + fh - 0.2, 0, dep, o.wall, null, 1);
+        }
+      }
+    }
+    return top;
+  };
+  /* brick with white stone banding (historic red-brick buildings) */
+  A.brick = function (g, c, x0, x1, z0, z1, y0, n, fh, o) {
+    const top = A.punched(g, c, x0, x1, z0, z1, y0, n, fh, Object.assign({}, o, { band: false, lintel: true }));
+    for (let i = 0; i <= n; i++) g.box('wall', x0 - 0.12, y0 + i * fh - 0.35, z0 - 0.12, x1 + 0.12, y0 + i * fh + 0.05, z1 + 0.12, o.trim, null, 3);
+    return top;
+  };
+
+  /* ---------- roof kit ---------- */
+  A.roof = function (g, c, x0, x1, z0, z1, y, o) {
+    const D = c.S.detail, R = c.R, w = x1 - x0, d = z1 - z0, metal = c.P.metal, frame = o.frame || c.P.frame;
+    o = o || {};
+    if (o.parapet !== false) {
+      const t = 0.3, h = 1.1;
+      g.box('wall', x0, y, z0, x1, y + h, z0 + t, frame, null, 1); g.box('wall', x0, y, z1 - t, x1, y + h, z1, frame, null, 1);
+      g.box('wall', x0, y, z0 + t, x0 + t, y + h, z1 - t, frame, null, 1); g.box('wall', x1 - t, y, z0 + t, x1, y + h, z1 - t, frame, null, 1);
+    }
+    let mx = 0, mz = 0;
+    if (o.mech) { const mw = w * o.mech, md = d * o.mech; mx = (R() - 0.5) * (w - mw) * 0.5; mz = (R() - 0.5) * (d - md) * 0.5;
+      g.box('wall', mx - mw / 2, y, mz - md / 2, mx + mw / 2, y + 4.2, mz + md / 2, V(c.P.roof, R, 0.05), null, 1);
+      if (D.mullStep === 1) for (const f of Geo.faces(mx - mw / 2, mx + mw / 2, mz - md / 2, mz + md / 2)) for (let u = 0.6; u < f.len - 0.3; u += 0.6) g.boxF('wall', f, u - 0.06, u + 0.06, y + 0.4, y + 3.9, 0, 0.12, frame, null, 3);
+    }
+    const nAc = Math.floor((o.ac || 0) * D.roofKit);
+    for (let i = 0; i < nAc; i++) {
+      const ax = x0 + 2 + R() * (w - 4), az = z0 + 2 + R() * (d - 4);
+      if (o.mech && Math.abs(ax - mx) < w * o.mech / 2 + 1.5 && Math.abs(az - mz) < d * o.mech / 2 + 1.5) continue;
+      g.box('metal', ax - 0.7, y, az - 0.5, ax + 0.7, y + 1.0, az + 0.5, V(metal, R, 0.06), null, 1);
+      g.flat('wall', ax - 0.4, az - 0.35, ax + 0.4, az + 0.35, y + 1.02, mul(metal, 0.45));
+    }
+    if (o.cool && D.roofKit >= 1) { const cx = x0 + w * 0.22, cz = z1 - d * 0.25; g.cyl('metal', cx, y, cz, 1.7, 1.4, 3.2, 10, V(metal, R, 0.05)); g.cyl('metal', cx, y + 3.2, cz, 1.4, 1.4, 0.4, 10, mul(metal, 0.5)); }
+    if (o.tank) { const tx = x0 + w * 0.75, tz = z0 + d * 0.3; for (const [ox, oz] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) g.box('metal', tx + ox - 0.1, y, tz + oz - 0.1, tx + ox + 0.1, y + 2, tz + oz + 0.1, metal); g.cyl('metal', tx, y + 2, tz, 1.4, 1.4, 2.2, 12, V(c.P.walls ? col(c, 'walls') : metal, R, 0.02)); }
+    if (o.antenna) { const ax = x0 + w * 0.3, az = z0 + d * 0.3; g.beam('metal', [ax, y, az], [ax, y + o.antenna, az], 0.4, 0.4, metal); g.boxc('wall', ax, y + o.antenna, az, 0.6, 0.6, 0.6, CE.C('#a01010'), CE.C('#ff3020')); }
+    if (o.heli) { /* emergency helipad: dark pad, white edge and H (tall buildings in Tokyo carry one) */
+      const s = Math.min(w, d) * 0.62, hx = (o.heliX || 0), hz = (o.heliZ || 0), yy = y + 0.04, wh = c.P.mark;
+      g.flat('wall', hx - s / 2, hz - s / 2, hx + s / 2, hz + s / 2, yy, mul(c.P.asphalt, 0.95));
+      const e = 0.35; g.flat('wall', hx - s / 2 + 0.6, hz - s / 2 + 0.6, hx + s / 2 - 0.6, hz - s / 2 + 0.6 + e, yy + 0.01, wh); g.flat('wall', hx - s / 2 + 0.6, hz + s / 2 - 0.6 - e, hx + s / 2 - 0.6, hz + s / 2 - 0.6, yy + 0.01, wh);
+      g.flat('wall', hx - s / 2 + 0.6, hz - s / 2 + 0.6, hx - s / 2 + 0.6 + e, hz + s / 2 - 0.6, yy + 0.01, wh); g.flat('wall', hx + s / 2 - 0.6 - e, hz - s / 2 + 0.6, hx + s / 2 - 0.6, hz + s / 2 - 0.6, yy + 0.01, wh);
+      const hs = s * 0.32; g.flat('wall', hx - hs / 2, hz - hs / 2, hx - hs / 2 + hs * 0.18, hz + hs / 2, yy + 0.02, wh); g.flat('wall', hx + hs / 2 - hs * 0.18, hz - hs / 2, hx + hs / 2, hz + hs / 2, yy + 0.02, wh); g.flat('wall', hx - hs / 2, hz - hs * 0.09, hx + hs / 2, hz + hs * 0.09, yy + 0.02, wh);
+    }
+    if (o.garden) { const gw = w * 0.5, gd = d * 0.4; g.flat('green', -gw / 2, z0 + 1.5, gw / 2, z0 + 1.5 + gd, y + 0.05, CE.vary(c.P.grass, R, 0.05)); for (let i = 0; i < 4; i++) c.tree(-gw / 2 + 2 + R() * (gw - 4), y + 0.05, z0 + 2.5 + R() * (gd - 2), 0.45 + R() * 0.2); }
+  };
+
+  /* ---------- street-level parts ---------- */
+  A.canopy = function (g, c, x0, x1, y, depth, zFront, colr) { g.box('metal', x0, y, zFront, x1, y + 0.35, zFront + depth, colr || c.P.metal, null, 0); };
+  A.shopfront = function (g, c, x0, x1, zf, h, o) { /* glazed shop front, lit at night; mullions every 2 m */
+    const R = c.R; g.quad('glass', [x0, 0.25, zf + 0.05], [x1, 0.25, zf + 0.05], [x1, h, zf + 0.05], [x0, h, zf + 0.05], [0, 0, 1], V(o && o.glass || CE.mul(c.P.glass[0] || c.P.glass, 0.8), R, 0.05), lit(c, 1.3));
+    for (let x = x0 + 2; x < x1 - 0.5; x += 2) g.box('wall', x - 0.06, 0.25, zf, x + 0.06, h, zf + 0.12, c.P.frameDark, null, 1);
+  };
+  A.awning = function (g, c, x0, x1, y, zf, depth, colr) { const d = depth || 1.4; g.quad('wall', [x0, y, zf], [x1, y, zf], [x1, y - 0.7, zf + d], [x0, y - 0.7, zf + d], [0, 0.9, 0.44], colr); g.quad('wall', [x0, y - 0.7, zf + d], [x1, y - 0.7, zf + d], [x1, y - 1.0, zf + d], [x0, y - 1.0, zf + d], [0, 0, 1], CE.mul(colr, 0.85)); };
+  /* vertical blade sign perpendicular to the facade with stacked "characters" (Japanese signs read top to bottom) */
+  A.blade = function (g, c, x, y0, h, zf, colr, chars) {
+    if (c.R() > c.S.detail.signs) return;
+    const em = CE.mul(colr, 0.9), wc = CE.mix(colr, [1, 1, 1], 0.85);
+    g.box('wall', x - 0.25, y0, zf, x + 0.25, y0 + h, zf + 1.3, colr, em, 0);
+    const n = chars || Math.max(2, Math.floor(h / 1.6));
+    if (c.S.detail.mullStep === 1) for (let k = 0; k < n; k++) { const yy = y0 + h * (k + 0.2) / n; g.box('wall', x - 0.27, yy, zf + 0.3, x + 0.27, yy + h / n * 0.55, zf + 1.0, wc, CE.mul(wc, 1.1), 0); }
+  };
+  A.billboard = function (g, c, x0, x1, y, zc, colr) {
+    if (c.R() > c.S.detail.signs) return;
+    const h = Math.min(6, (x1 - x0) * 0.35), m = c.P.metal;
+    for (let x = x0 + 1; x <= x1 - 1; x += Math.max(2, (x1 - x0 - 2) / 3)) g.beam('metal', [x, y, zc + 0.6], [x, y + 1.2 + h, zc + 0.6], 0.25, 0.25, m);
+    g.box('wall', x0, y + 1.2, zc, x1, y + 1.2 + h, zc + 0.35, colr, CE.mul(colr, 0.8), 0);
+    g.box('wall', x0 + (x1 - x0) * 0.08, y + 1.2 + h * 0.25, zc - 0.05, x0 + (x1 - x0) * 0.62, y + 1.2 + h * 0.55, zc + 0.4, CE.mix(colr, [1, 1, 1], 0.8), CE.mix(colr, [1, 1, 1], 0.9), 0);
+  };
+  A.flagpoles = function (g, c, x, zf, n) { const m = c.P.metal; for (let i = 0; i < n; i++) { const xx = x + (i - (n - 1) / 2) * 2.4; g.beam('metal', [xx, 0, zf], [xx, 11, zf], 0.16, 0.16, m); g.box('wall', xx + 0.1, 8.8, zf - 0.03, xx + 2.0, 10.4, zf + 0.03, CE.pick(c.R, c.P.sign), null, 0); } };
+
+  /* =====================================================================
+     Building types. Each returns { h, kind } ; b = { w, d, floors, ... }
+     ===================================================================== */
+  const T = A.types = {};
+
+  /* 超高層オフィス — setback glass tower with lobby colonnade, crown and helipad */
+  T.tower = function (g, c, b) {
+    const R = c.R, P = c.P, glass = col(c, 'glass'), frame = V(P.frame, R, 0.06), stone = col(c, 'stone');
+    const tw = Math.max(16, Math.min(b.w - 8, b.w * (0.62 + R() * 0.16))), td = Math.max(16, Math.min(b.d - 10, b.d * (0.62 + R() * 0.14))), oz = -Math.min(4, (b.d - td) / 2 - 2);
+    const x0 = -tw / 2, x1 = tw / 2, z0 = oz - td / 2, z1 = oz + td / 2, lob = 7.5;
+    g.box('wall', x0 - 1.2, 0, z0 - 1.2, x1 + 1.2, 0.5, z1 + 1.2, stone, null, 1);
+    for (const f of Geo.faces(x0 + 1.4, x1 - 1.4, z0 + 1.4, z1 - 1.4)) g.rectF('glass', f, 0, f.len, 0.5, lob, 0, V(glass, R, 0.04), lit(c, 1.2));
+    for (const f of Geo.faces(x0, x1, z0, z1)) for (let u = 0; u <= f.len + 0.01; u += f.len / Math.max(2, Math.round(f.len / 6))) g.boxF('wall', f, Math.max(0, u - 0.45), Math.min(f.len, u + 0.45), 0.5, lob, -0.9, 0, stone, null, 1);
+    g.box('wall', x0 - 0.3, lob, z0 - 0.3, x1 + 0.3, lob + 1.2, z1 + 0.3, stone, null, 1);
+    A.canopy(g, c, -6, 6, 4.8, 4.5, z1, P.metal);
+    const n = b.floors, variant = b.variant != null ? b.variant : Math.floor(R() * 3), cuts = variant === 0 ? [0.55, 0.82] : variant === 1 ? [0.7] : [];
+    let y = lob + 1.2, done = 0, k = 1, lx0 = x0, lx1 = x1, lz0 = z0, lz1 = z1;
+    const o = { glass, frame, bay: 3, lit: 0.42, band: 0.2, roof: stone };
+    for (const cut of cuts.concat([1])) {
+      const m = Math.round(n * cut) - done; if (m <= 0) continue;
+      y = A.curtain(g, c, lx0, lx1, lz0, lz1, y, m, 4, o); done += m;
+      if (cut < 1) { /* terrace at the setback */
+        const ins = Math.min(lx1 - lx0, lz1 - lz0) * 0.09;
+        g.flat('green', lx0 + 0.5, lz0 + 0.5, lx1 - 0.5, lz1 - 0.5, y + 0.02, CE.vary(P.grass, R, 0.06));
+        for (let i = 0; i < 5; i++) c.tree(lx0 + 1 + R() * (lx1 - lx0 - 2), y, lz1 - 1 - R() * ins, 0.5 + R() * 0.2);
+        lx0 += ins; lx1 -= ins; lz0 += ins; lz1 -= ins; k++;
+      }
+    }
+    /* crown: louvred screen hiding the plant */
+    const ch = 7; g.box('wall', lx0 + 0.8, y, lz0 + 0.8, lx1 - 0.8, y + ch, lz1 - 0.8, V(P.roof, R, 0.04), null, 1);
+    if (c.S.detail.mullStep === 1) for (const f of Geo.faces(lx0 + 0.8, lx1 - 0.8, lz0 + 0.8, lz1 - 0.8)) for (let u = 0.8; u < f.len; u += 0.8) g.boxF('wall', f, u - 0.08, u + 0.08, y, y + ch, 0, 0.18, frame, null, 3);
+    A.roof(g, c, lx0 + 0.8, lx1 - 0.8, lz0 + 0.8, lz1 - 0.8, y + ch, { parapet: false, heli: y > 110, ac: 0, antenna: R() < 0.4 ? 10 : 0 });
+    g.box('wall', lx0 + 0.8, y + ch, lz0 + 0.8, lx1 - 0.8, y + ch + 0.3, lz1 - 0.8, V(P.roof, R, 0.04), null, 1);
+    return { h: y + ch, fp: [x0, x1, z0, z1] };
+  };
+
+  /* 大企業本社 — stone podium with atrium, glass tower, illuminated corporate crown */
+  T.hq = function (g, c, b) {
+    const R = c.R, P = c.P, stone = col(c, 'stone'), glass = col(c, 'glass'), frame = V(P.frame, R, 0.05);
+    const pw = b.w - 6, pd = b.d - 8, pz = -1, podF = 4, x0 = -pw / 2, x1 = pw / 2, z0 = pz - pd / 2, z1 = pz + pd / 2;
+    let y = A.grid(g, c, x0, x1, z0, z1, 0, podF, 4.6, { wall: stone, glass, frame: V(stone, R, 0.04), bay: 3.5, lit: 0.6, fin: 0.6 });
+    A.canopy(g, c, -9, 9, 5.2, 5, z1, P.metal);
+    g.quad('glass', [-7, 0.2, z1 + 0.06], [7, 0.2, z1 + 0.06], [7, 4.6, z1 + 0.06], [-7, 4.6, z1 + 0.06], [0, 0, 1], CE.mul(glass, 0.7), lit(c, 1.4));
+    g.box('wall', x0 - 0.4, y, z0 - 0.4, x1 + 0.4, y + 0.8, z1 + 0.4, frame, null, 1); y += 0.8;
+    g.flat('green', x0 + 1, z0 + 1, x1 - 1, z1 - 1, y + 0.02, CE.vary(P.grass, R, 0.05));
+    const tw = Math.min(pw * 0.62, 40), td = Math.min(pd * 0.62, 34), tz = pz - pd * 0.1;
+    const top = A.curtain(g, c, -tw / 2, tw / 2, tz - td / 2, tz + td / 2, y, b.floors, 4.1, { glass, frame, bay: 3, lit: 0.55, band: 0.22, roof: stone });
+    /* corporate crown with sign band (gold for the player's company) */
+    const signC = b.owned ? CE.C('#d4a63a') : CE.pick(R, P.sign), cz1 = tz + td / 2;
+    g.box('wall', -tw / 2 + 1, top, tz - td / 2 + 1, tw / 2 - 1, top + 8, tz + td / 2 - 1, V(P.roof, R, 0.04), null, 1);
+    g.box('wall', -tw * 0.3, top + 2.4, cz1 - 1.1, tw * 0.3, top + 5.6, cz1 - 0.6, signC, CE.mul(signC, 1.2), 0);
+    A.roof(g, c, -tw / 2 + 1, tw / 2 - 1, tz - td / 2 + 1, tz + td / 2 - 1, top + 8, { parapet: false, heli: top > 100, antenna: 12 });
+    for (let i = 0; i < 6; i++) c.tree(x0 + 3 + R() * (pw - 6), y, z0 + 2 + R() * 4, 0.5);
+    return { h: top + 8 };
+  };
+
+  /* 中層オフィス — ribbon or punched facade, ground-floor shop, roof plant */
+  T.office = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'walls'), glass = col(c, 'glass'), frame = V(P.frame, R, 0.05);
+    const w = b.w - 2, d = b.d - 3, z0 = -d / 2 - 0.5, z1 = d / 2 - 0.5, x0 = -w / 2, x1 = w / 2;
+    g.box('wall', x0, 0, z0, x1, 0.4, z1, CE.mul(wall, 0.85), null, 1);
+    g.box('wall', x0 + 0.6, 0.4, z0 + 0.6, x1 - 0.6, 5, z1 - 0.6, CE.mul(wall, 0.9), null, 1);
+    A.shopfront(g, c, x0 + 1, x1 - 1, z1 - 0.6, 4.4, { glass });
+    const v = b.variant != null ? b.variant : Math.floor(R() * 3);
+    let top;
+    if (v === 0) top = A.ribbon(g, c, x0, x1, z0, z1, 5, b.floors - 1, 3.9, { wall, glass, frame, bay: 3.2, lit: 0.45 });
+    else if (v === 1) top = A.punched(g, c, x0, x1, z0, z1, 5, b.floors - 1, 3.9, { wall, glass, frame, bay: 2.8, winW: 0.62, winH: 0.5, lit: 0.4, band: true });
+    else top = A.curtain(g, c, x0, x1, z0, z1, 5, b.floors - 1, 3.9, { glass, frame, bay: 2.4, lit: 0.45, band: 0.28, roof: wall });
+    g.box('wall', x0, 4.6, z0, x1, 5, z1, frame, null, 3);
+    A.roof(g, c, x0, x1, z0, z1, top, { mech: 0.3, ac: 6, cool: R() < 0.5, antenna: R() < 0.25 ? 6 : 0, frame: wall });
+    if (b.corner || R() < 0.35) A.blade(g, c, x1 - 1.2, 6, Math.min(14, b.floors * 2.5), z1, CE.pick(R, P.sign));
+    return { h: top + 1.1 };
+  };
+
+  /* 石造りの銀行 — rusticated base, giant-order columns, entablature, pediment, cornice, copper roof */
+  T.bank = function (g, c, b) {
+    const R = c.R, P = c.P, stone = col(c, 'stone'), glass = CE.mul(col(c, 'glass'), 0.7), dark = CE.mul(stone, 0.78);
+    const w = b.w - 4, d = b.d - 6, x0 = -w / 2, x1 = w / 2, z0 = -d / 2 - 1, z1 = d / 2 - 1, H = 16;
+    g.box('wall', x0 - 1, 0, z0 - 1, x1 + 1, 0.9, z1 + 1, dark, null, 1);
+    for (let i = 0; i < 3; i++) g.box('wall', -w * 0.3 - i * 0.6, 0, z1 + 1 + i * 0.6, w * 0.3 + i * 0.6, 0.9 - i * 0.3, z1 + 1.6 + i * 0.6, stone, null, 1);
+    A.punched(g, c, x0, x1, z0, z1, 0.9, 3, 4.6, { wall: stone, glass, frame: dark, bay: 4.2, winW: 0.42, winH: 0.58, lit: 0.35, lintel: true, faces: ['E', 'W', 'N'] });
+    for (let y = 1.4; y < 5; y += 0.7) g.box('wall', x0 - 0.06, y, z0 - 0.06, x1 + 0.06, y + 0.12, z1 + 0.06, dark, null, 3); /* rustication */
+    g.box('wall', x0, 0.9, z1 - 4, x1, H, z1, CE.mul(stone, 0.92), null, 1); /* portico recess wall */
+    const nc = Math.max(4, Math.round(w * 0.6 / 3.2)), span = w * 0.62;
+    for (let i = 0; i < nc; i++) { const x = -span / 2 + span * i / (nc - 1); g.cyl('wall', x, 0.9, z1 + 0.8, 0.75, 0.62, H - 2.4, 12, stone); g.boxc('wall', x, 0.9, z1 + 0.8, 1.9, 0.6, 1.9, stone); g.boxc('wall', x, H - 1.5, z1 + 0.8, 1.8, 0.6, 1.8, stone); }
+    g.quad('glass', [-span / 2, 1, z1 + 0.02], [span / 2, 1, z1 + 0.02], [span / 2, H - 3, z1 + 0.02], [-span / 2, H - 3, z1 + 0.02], [0, 0, 1], glass, lit(c, 0.8));
+    g.box('wall', -span / 2 - 1.6, H - 1, z1 - 0.5, span / 2 + 1.6, H + 1.4, z1 + 2, stone, null, 1); /* entablature */
+    g.gable('wall', -span / 2 - 1.6, z1 - 0.5, span / 2 + 1.6, z1 + 2, H + 1.4, 3.6, true, stone, CE.mul(stone, 0.95)); /* pediment */
+    g.box('wall', x0 - 0.8, H, z0 - 0.8, x1 + 0.8, H + 1.0, z1 - 0.5, stone, null, 1); /* cornice */
+    g.box('wall', x0 + 0.6, H + 1, z0 + 0.6, x1 - 0.6, H + 3, z1 - 1.5, CE.mul(stone, 0.96), null, 1); /* attic */
+    const cu = CE.C(c.S.id === 'A' ? '#cdd3c9' : c.S.id === 'C' ? '#6fbfa5' : '#6f9e8c'); /* patinated copper */
+    g.hip('metal', x0 + 1.4, z0 + 1.4, x1 - 1.4, z1 - 2.2, H + 3, Math.min(w, d) * 0.16, cu);
+    A.flagpoles(g, c, x1 - 3, z1 + 2.5, 1);
+    return { h: H + 3 + Math.min(w, d) * 0.16 };
+  };
+
+  /* 証券取引所 — granite block, glass drum hall with a ticker ring, flags */
+  T.exchange = function (g, c, b) {
+    const R = c.R, P = c.P, stone = col(c, 'stone'), glass = col(c, 'glass'), dark = CE.mul(stone, 0.8);
+    const w = b.w - 4, d = b.d - 6, x0 = -w / 2, x1 = w / 2, z0 = -d / 2 - 1, z1 = d / 2 - 1;
+    let top = A.grid(g, c, x0, x1, z0, z1, 0, 5, 4.8, { wall: stone, glass, frame: dark, bay: 3.6, lit: 0.5, fin: 0.7 });
+    A.roof(g, c, x0, x1, z0, z1, top, { mech: 0.3, ac: 6, frame: stone });
+    const r = Math.min(w, d) * 0.24, cx = x1 - r - 1.5, cz = z1 - r + 2.5;
+    g.cyl('glass', cx, 0, cz, r, r, 17, 24, V(glass, R, 0.03), lit(c, 1.2));
+    for (let y = 3; y < 17; y += 3.4) g.cyl('wall', cx, y, cz, r + 0.15, r + 0.15, 0.35, 24, dark, null, false);
+    const tick = CE.C('#14181c'); g.cyl('wall', cx, 11, cz, r + 0.35, r + 0.35, 1.4, 24, tick, CE.C('#3ec7ff'), false); /* stock ticker ring */
+    g.cyl('wall', cx, 17, cz, r + 0.6, r + 0.4, 0.8, 24, stone);
+    A.canopy(g, c, -8, 4, 5, 4, z1, P.metal);
+    A.flagpoles(g, c, -2, z1 + 4.5, 3);
+    return { h: top + 1.1 };
+  };
+
+  /* 商業ビル — decorative screen facade, shop front, sign blade, rooftop billboard; rounded-corner variant */
+  T.commercial = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'tile'), glass = col(c, 'glass'), frame = V(P.frame, R, 0.05), sc = CE.pick(R, P.sign);
+    const w = b.w - 1.5, d = b.d - 2, x0 = -w / 2, x1 = w / 2, z0 = -d / 2, z1 = d / 2, n = b.floors, fh = 4.2;
+    A.shopfront(g, c, x0 + 0.5, x1 - 0.5, z1, 4.6, { glass });
+    g.box('wall', x0, 0, z0, x1, 4.9, z1 - 0.3, CE.mul(wall, 0.8), null, 1);
+    const v = b.variant != null ? b.variant : Math.floor(R() * 3);
+    let top;
+    if (v === 0) { /* dense metal fins */ top = A.curtain(g, c, x0, x1, z0, z1, 4.9, n - 1, fh, { glass, frame: CE.mix(wall, frame, 0.3), bay: 1.2, lit: 0.6, band: 0.12, fin: 0.5, roof: wall }); }
+    else if (v === 1) { /* panelled screen with sparse windows */
+      top = A.punched(g, c, x0, x1, z0, z1, 4.9, n - 1, fh, { wall, glass, frame, bay: 2.2, winW: 0.3, winH: 0.75, lit: 0.6, sill: false });
+      for (let i = 0; i < n - 1; i += 2) g.box('wall', x0 - 0.12, 4.9 + i * fh, z0 - 0.12, x1 + 0.12, 4.9 + i * fh + 0.4, z1 + 0.12, sc, null, 3);
+    } else { /* rounded glass corner with a clock lantern */
+      top = A.punched(g, c, x0, x1 - 6, z0, z1, 4.9, n - 1, fh, { wall, glass, frame, bay: 2.6, winW: 0.5, winH: 0.6, lit: 0.55, band: true });
+      g.cyl('glass', x1 - 6, 4.9, z1 - 6, 6, 6, (n - 1) * fh, 16, V(glass, R, 0.04), lit(c));
+      for (let i = 0; i <= n - 1; i++) g.cyl('wall', x1 - 6, 4.9 + i * fh - 0.2, z1 - 6, 6.15, 6.15, 0.35, 16, frame, null, false);
+      g.cyl('wall', x1 - 6, top, z1 - 6, 3.2, 3.2, 5, 12, wall); g.cyl('glass', x1 - 6, top + 2, z1 - 6, 3.25, 3.25, 1.8, 12, CE.C('#f3f0e6'), CE.C('#fff4d6')); g.lathe('metal', x1 - 6, z1 - 6, [[3.4, top + 5], [2.2, top + 6.4], [0.2, top + 8.5]], 12, CE.mul(P.metal, 0.8));
+    }
+    A.awning(g, c, x0 + 1, x1 - 1, 4.8, z1, 1.2, sc);
+    A.blade(g, c, x0 + 1, 5.5, Math.min(18, (n - 1) * fh * 0.6), z1, CE.pick(R, P.sign));
+    A.roof(g, c, x0, x1, z0, z1, top, { mech: 0.25, ac: 4, frame: wall });
+    if (R() < 0.45) A.billboard(g, c, x0 + 1.5, x1 - 1.5, top, z0 + 3, CE.pick(R, P.sign));
+    return { h: top + 6 };
+  };
+
+  /* 百貨店 — wide, few windows, stone frame, tall banners, display windows, rooftop garden and shrine */
+  T.dept = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'stone'), glass = col(c, 'glass'), frame = CE.mul(wall, 0.82);
+    const w = b.w - 3, d = b.d - 4, x0 = -w / 2, x1 = w / 2, z0 = -d / 2, z1 = d / 2, n = b.floors, fh = 5;
+    g.box('wall', x0, 0, z0, x1, 0.5, z1, frame, null, 1);
+    A.shopfront(g, c, x0 + 1, x1 - 1, z1, 5.4, { glass });
+    g.box('wall', x0, 0.5, z0, x1, 5.8, z1 - 0.2, CE.mul(wall, 0.9), null, 1);
+    A.canopy(g, c, x0 + 0.5, x1 - 0.5, 5.6, 2.6, z1, CE.mul(P.metal, 0.9));
+    const top = A.punched(g, c, x0, x1, z0, z1, 5.8, n - 1, fh, { wall, glass, frame, bay: 6, winW: 0.22, winH: 0.6, lit: 0.6, band: true, sill: false });
+    for (let i = 0; i < 3; i++) { const x = x0 + w * (0.2 + i * 0.3), sc = CE.pick(R, P.sign); g.box('wall', x - 1.6, 8, z1, x + 1.6, top - 3, z1 + 0.35, sc, CE.mul(sc, 0.7), 0); }
+    g.box('wall', x0 - 0.7, top, z0 - 0.7, x1 + 0.7, top + 1.4, z1 + 0.7, frame, null, 1);
+    const yR = top + 1.4; g.flat('green', x0 + 2, z0 + 2, x1 - 2, z0 + d * 0.5, yR + 0.04, CE.vary(P.grass, R, 0.05));
+    for (let i = 0; i < 7; i++) c.tree(x0 + 3 + R() * (w - 6), yR, z0 + 3 + R() * (d * 0.45 - 3), 0.55);
+    /* small rooftop shrine: a Tokyo department-store tradition */
+    const red = CE.C(c.S.id === 'A' ? '#d9b3a6' : '#c8382a'); const sx = x1 - 6, sz = z1 - 6;
+    g.beam('wall', [sx - 1.4, yR, sz + 2], [sx - 1.4, yR + 3, sz + 2], 0.3, 0.3, red); g.beam('wall', [sx + 1.4, yR, sz + 2], [sx + 1.4, yR + 3, sz + 2], 0.3, 0.3, red); g.box('wall', sx - 2, yR + 2.6, sz + 1.8, sx + 2, yR + 3.0, sz + 2.2, red);
+    g.box('wall', sx - 1.2, yR, sz - 1.5, sx + 1.2, yR + 1.8, sz + 0.5, CE.C('#8c6a4f')); g.gable('metal', sx - 1.6, sz - 1.9, sx + 1.6, sz + 0.9, yR + 1.8, 1.1, true, CE.mul(P.metal, 0.6));
+    A.roof(g, c, x0 + 2, x1 - 2, z0 + d * 0.5, z1 - 2, yR, { parapet: false, mech: 0.3, ac: 5 });
+    return { h: yR + 4.2 };
+  };
+
+  /* ホテル — slab tower on a podium with porte-cochère and crown sign */
+  T.hotel = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'walls'), glass = col(c, 'glass'), frame = V(P.frame, R, 0.05), stone = col(c, 'stone');
+    const w = b.w - 4, d = b.d - 6, x0 = -w / 2, x1 = w / 2, z0 = -d / 2, z1 = d / 2;
+    let y = A.grid(g, c, x0, x1, z0, z1, 0, 3, 5, { wall: stone, glass, frame: CE.mul(stone, 0.85), bay: 4, lit: 0.8 });
+    /* porte-cochère: canopy on two columns over the drop-off */
+    g.box('metal', -8, 6, z1, 8, 6.6, z1 + 7, P.metal, null, 0); for (const x of [-7, 7]) g.cyl('wall', x, 0, z1 + 6.2, 0.45, 0.45, 6, 10, stone);
+    g.flat('wall', -8, z1, 8, z1 + 7, 0.06, CE.mul(P.plaza, 0.92));
+    const sw = w * 0.86, sd = Math.min(d * 0.5, 22), sz = z0 + d * 0.32;
+    const top = A.grid(g, c, -sw / 2, sw / 2, sz - sd / 2, sz + sd / 2, y, b.floors - 3, 3.3, { wall, glass, frame, bay: 3.6, lit: 0.55, fin: 0.35 });
+    const sc = CE.pick(R, P.signLit.length ? P.sign : P.sign);
+    g.box('wall', -sw / 2 + 1, top, sz - sd / 2 + 1, sw / 2 - 1, top + 6, sz + sd / 2 - 1, V(P.roof, R, 0.04), null, 1);
+    g.box('wall', -sw * 0.28, top + 1.2, sz + sd / 2 - 1.05, sw * 0.28, top + 4.4, sz + sd / 2 - 0.7, sc, CE.mul(sc, 1.2), 0);
+    A.roof(g, c, -sw / 2 + 1, sw / 2 - 1, sz - sd / 2 + 1, sz + sd / 2 - 1, top + 6, { parapet: false, heli: top > 100 });
+    A.roof(g, c, x0, x1, z0, z1, y, { mech: 0.15, ac: 4, garden: true, frame: stone });
+    return { h: top + 6 };
+  };
+
+  /* 高層マンション — tower with wrap-around balconies, entrance canopy, crown */
+  T.condo = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'walls'), glass = col(c, 'glass'), frame = V(P.frame, R, 0.05);
+    const s = Math.min(b.w - 8, b.d - 8, 34), x0 = -s / 2, x1 = s / 2, z0 = -s / 2 - 1, z1 = s / 2 - 1;
+    g.box('wall', x0 - 2, 0, z0 - 2, x1 + 2, 7, z1 + 2, CE.mul(wall, 0.88), null, 1);
+    A.shopfront(g, c, x0 - 1.5, x1 + 1.5, z1 + 2, 6, { glass });
+    A.canopy(g, c, -5, 5, 4.2, 3.5, z1 + 2, P.metal);
+    const top = A.balcony(g, c, x0, x1, z0, z1, 7, b.floors, 3.15, { wall, glass, rail: c.S.id === 'B' ? CE.mul(glass, 1.4) : CE.mul(wall, 0.96), railGlass: c.S.id === 'B', faces: ['S', 'E', 'N', 'W'], unit: 6.5, depth: 1.8, lit: 0.5 });
+    g.box('wall', x0 + 2, top, z0 + 2, x1 - 2, top + 5, z1 - 2, CE.mul(wall, 0.92), null, 1);
+    for (const f of Geo.faces(x0 + 2, x1 - 2, z0 + 2, z1 - 2)) for (let u = 1.2; u < f.len; u += 1.2) g.boxF('wall', f, u - 0.1, u + 0.1, top + 0.5, top + 5, 0, 0.3, frame, null, 3);
+    A.roof(g, c, x0 + 2, x1 - 2, z0 + 2, z1 - 2, top + 5, { parapet: false, heli: top > 100 });
+    return { h: top + 5 };
+  };
+
+  /* 中低層マンション — balconies to the street, open corridor and stair at the back, water tank */
+  T.apartment = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'walls'), glass = col(c, 'glass'), frame = V(P.frame, R, 0.05);
+    const w = b.w - 3, d = Math.min(b.d - 4, 13), x0 = -w / 2, x1 = w / 2, z0 = -d / 2, z1 = d / 2 - 1;
+    g.box('wall', x0 - 0.5, 0, z0 - 0.5, x1 + 0.5, 0.45, z1 + 0.5, CE.mul(wall, 0.8), null, 1);
+    const top = A.balcony(g, c, x0, x1, z0, z1, 0.45, b.floors, 2.95, { wall, glass, rail: CE.mul(wall, 0.94), faces: ['S'], unit: 5.4, depth: 1.3, lit: 0.55, from: 0 });
+    /* open corridor on the back with railing */
+    for (let i = 1; i < b.floors; i++) { const y = 0.45 + i * 2.95; g.box('wall', x0, y - 0.05, z0 - 1.3, x1, y + 0.2, z0, CE.mul(wall, 0.95), null, 1); g.box('wall', x0, y + 0.2, z0 - 1.3, x1, y + 1.1, z0 - 1.15, CE.mul(wall, 0.9), null, 1); }
+    g.box('wall', x1, 0, z0 - 1.3, x1 + 2.8, top + 1.5, z0 + 2.5, CE.mul(wall, 0.9), null, 1); /* stair core */
+    A.roof(g, c, x0, x1, z0, z1, top, { tank: true, ac: 2, frame: wall });
+    for (let i = 0; i < b.floors; i++) for (let j = 0; j < Math.floor(w / 5.4); j++) if (R() < 0.6) g.box('metal', x0 + j * 5.4 + 1, 0.45 + i * 2.95 + 0.2, z1 + 0.1, x0 + j * 5.4 + 1.8, 0.45 + i * 2.95 + 0.8, z1 + 0.4, V(c.P.metal, R, 0.05), null, 1); /* AC outdoor units */
+    return { h: top + 4 };
+  };
+
+  /* 戸建て住宅 — two storeys, pitched roof, block wall, parking space, garden tree */
+  T.house = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'walls'), glass = col(c, 'glass'), roof = col(c, 'roofHouse');
+    const lw = b.w, ld = b.d, w = Math.min(lw - 3, 10 + R() * 2), d = Math.min(ld - 4.5, 9 + R() * 2), ox = (lw - w) / 2 - 1.2 - R() * 0.6, x0 = ox - w / 2, x1 = ox + w / 2, z0 = -ld / 2 + 1.2, z1 = z0 + d;
+    const F = Geo.faces(x0, x1, z0, z1); g.box('wall', x0, 0, z0, x1, 5.8, z1, wall, null, 1);
+    for (const f of F) { const nb = Math.max(1, Math.floor(f.len / 3.2)); for (let fl = 0; fl < 2; fl++) for (let j = 0; j < nb; j++) { const u = (j + 0.5) * f.len / nb; g.rectF('glass', f, u - 0.65, u + 0.65, 0.9 + fl * 2.9, 2.1 + fl * 2.9 + (fl ? 0 : 0.2), 0.03, V(glass, R, 0.06), R() < 0.4 ? lit(c, 0.8) : null); } }
+    if (R() < 0.7) g.box('wall', x0 + 1, 2.9, z1, x0 + w * 0.6, 3.1, z1 + 1, CE.mul(wall, 0.92), null, 1), g.box('wall', x0 + 1, 3.1, z1 + 0.9, x0 + w * 0.6, 4.0, z1 + 1, CE.mul(wall, 0.9), null, 1);
+    if (R() < 0.6) g.gable('wall', x0 - 0.5, z0 - 0.5, x1 + 0.5, z1 + 0.5, 5.8, 2.4, w > d, roof, CE.mul(wall, 0.98));
+    else g.hip('wall', x0 - 0.5, z0 - 0.5, x1 + 0.5, z1 + 0.5, 5.8, 2.2, roof);
+    g.box('metal', x1 + 0.05, 0.2, z0 + 1, x1 + 0.45, 0.85, z0 + 1.8, c.P.metal, null, 1);
+    /* block wall around the lot, opening on the street side for the gate and parking */
+    const bw = CE.mul(P.walk, 0.95), hx = lw / 2 - 0.1, hz = ld / 2 - 0.1;
+    g.box('wall', -hx, 0, -hz, hx, 1.2, -hz + 0.15, bw, null, 1); g.box('wall', -hx, 0, -hz, -hx + 0.15, 1.2, hz, bw, null, 1); g.box('wall', hx - 0.15, 0, -hz, hx, 1.2, hz, bw, null, 1);
+    g.box('wall', x0, 0, hz - 0.15, x1, 1.2, hz, bw, null, 1);
+    g.flat('wall', -hx + 0.3, z1 + 0.5, x0 - 0.3, hz - 0.3, 0.05, CE.mul(P.walk, 0.85)); /* parking pad */
+    if (R() < 0.55) c.car(-hx + (x0 + hx) / 2, 0.05, (z1 + hz) / 2 + 0.5, Math.PI / 2);
+    c.tree(x1 + 0.8 > hx - 1 ? x0 + 1 : x1 + 0.8, 0, z1 + 1.2, 0.42 + R() * 0.12);
+    return { h: 8.2, fp: [x0, x1, z0, z1] };
+  };
+
+  /* 飲食店 — narrow two-storey restaurant with noren, lantern, awning and sign */
+  T.restaurant = function (g, c, b) {
+    const R = c.R, P = c.P, wall = CE.vary(c.S.id === 'A' ? P.walls[2] : CE.C(c.S.id === 'C' ? '#f2dcc2' : '#7a5a45'), R, 0.05), glass = col(c, 'glass');
+    const w = b.w - 1.4, d = b.d - 3, x0 = -w / 2, x1 = w / 2, z0 = -d / 2, z1 = d / 2;
+    g.box('wall', x0, 0, z0, x1, 7.2, z1, wall, null, 1);
+    g.quad('glass', [x0 + 0.8, 0.2, z1 + 0.04], [x1 - 0.8, 0.2, z1 + 0.04], [x1 - 0.8, 2.6, z1 + 0.04], [x0 + 0.8, 2.6, z1 + 0.04], [0, 0, 1], CE.mul(glass, 0.7), lit(c, 1.4));
+    const noren = CE.C(c.S.id === 'A' ? '#cfc6b8' : c.S.id === 'C' ? '#3d5a99' : '#1f2b46');
+    g.quad('wall', [-1.4, 1.6, z1 + 0.3], [1.4, 1.6, z1 + 0.3], [1.4, 2.5, z1 + 0.3], [-1.4, 2.5, z1 + 0.3], [0, 0, 1], noren);
+    A.awning(g, c, x0 + 0.3, x1 - 0.3, 3.4, z1, 1.0, CE.pick(R, P.sign));
+    g.rectF('glass', Geo.faces(x0, x1, z0, z1)[0], 0.8, w - 0.8, 4.2, 6.2, 0.03, glass, R() < 0.6 ? lit(c) : null);
+    const red = CE.C(c.S.id === 'A' ? '#e0c2b6' : '#d23a2c'); g.cyl('wall', x1 - 0.6, 2.0, z1 + 0.7, 0.32, 0.32, 0.8, 8, red, CE.mul(red, 1.4));
+    A.blade(g, c, x0 + 0.5, 3.5, 3.6, z1, CE.pick(R, P.sign), 3);
+    g.box('wall', x0 - 0.1, 7.2, z0 - 0.1, x1 + 0.1, 7.7, z1 + 0.1, CE.mul(wall, 0.85), null, 1);
+    A.roof(g, c, x0, x1, z0, z1, 7.7, { parapet: false, ac: 1 });
+    return { h: 7.7 };
+  };
+
+  /* コンビニ — one storey, glazed front, striped fascia, parking bays, pylon sign */
+  T.konbini = function (g, c, b) {
+    const R = c.R, P = c.P, wall = CE.C(c.S.id === 'C' ? '#ffffff' : '#ecebe6'), glass = col(c, 'glass');
+    const w = Math.min(b.w - 2, 18), d = Math.min(b.d - 9, 16), x0 = -w / 2, x1 = w / 2, z0 = -b.d / 2 + 1, z1 = z0 + d;
+    g.box('wall', x0, 0, z0, x1, 4.6, z1, wall, null, 1);
+    g.quad('glass', [x0 + 0.5, 0.15, z1 + 0.04], [x1 - 0.5, 0.15, z1 + 0.04], [x1 - 0.5, 3.0, z1 + 0.04], [x0 + 0.5, 3.0, z1 + 0.04], [0, 0, 1], CE.mul(glass, 0.8), lit(c, 1.8));
+    const s1 = CE.C(c.S.id === 'A' ? '#d8d2c4' : '#2e8b57'), s2 = CE.C(c.S.id === 'A' ? '#e4ddd0' : '#f08a24'), s3 = CE.C(c.S.id === 'A' ? '#cfd6d8' : '#2f6fb3');
+    g.box('wall', x0 - 0.1, 3.0, z1, x1 + 0.1, 3.4, z1 + 0.2, s1, CE.mul(s1, 0.9), 0); g.box('wall', x0 - 0.1, 3.4, z1, x1 + 0.1, 3.8, z1 + 0.2, s2, CE.mul(s2, 0.9), 0); g.box('wall', x0 - 0.1, 3.8, z1, x1 + 0.1, 4.2, z1 + 0.2, s3, CE.mul(s3, 0.9), 0);
+    A.roof(g, c, x0, x1, z0, z1, 4.6, { parapet: true, ac: 3, frame: wall });
+    const pz = z1 + 0.5, hz = b.d / 2 - 0.3;
+    g.flat('wall', x0, pz, x1, hz, 0.05, CE.mul(P.asphalt2, 1));
+    for (let x = x0 + 2.5; x < x1; x += 2.5) g.flat('wall', x - 0.06, pz + 0.3, x + 0.06, hz - 0.5, 0.06, P.mark);
+    for (let x = x0 + 1.25, i = 0; x < x1 - 1; x += 2.5, i++) if (R() < 0.45) c.car(x, 0.05, (pz + hz) / 2, 0);
+    g.beam('metal', [x1 + 0.6, 0, hz - 0.6], [x1 + 0.6, 6.5, hz - 0.6], 0.3, 0.3, P.metal); g.box('wall', x1 - 0.1, 5.2, hz - 0.8, x1 + 1.3, 7.2, hz - 0.4, wall, CE.mul(wall, 0.8), 0);
+    return { h: 4.6, fp: [x0, x1, z0, z1] };
+  };
+
+  /* 駅ビル (modern) — glass hall straddling the tracks, signage, bus canopy */
+  T.station = function (g, c, b) {
+    const R = c.R, P = c.P, glass = col(c, 'glass'), frame = V(P.frame, R, 0.05), wall = col(c, 'walls');
+    const w = b.w - 2, d = b.d - 2, x0 = -w / 2, x1 = w / 2, z0 = -d / 2, z1 = d / 2;
+    const top = A.curtain(g, c, x0, x1, z0, z1, 0, 3, 6.5, { glass, frame, bay: 3, lit: 0.85, band: 0.15, roof: wall });
+    const top2 = A.punched(g, c, x0 + 4, x1 - 4, z0 + 3, z1 - 3, top, Math.max(2, b.floors - 3), 4.5, { wall, glass, frame, bay: 3.5, winW: 0.5, winH: 0.4, lit: 0.6, band: true });
+    const sc = CE.pick(R, P.sign); g.box('wall', -w * 0.25, top - 4, z1 + 0.05, w * 0.25, top - 1.3, z1 + 0.45, sc, CE.mul(sc, 1.1), 0);
+    A.canopy(g, c, x0 + 2, x1 - 2, 4.4, 6, z1, P.metal);
+    A.roof(g, c, x0 + 4, x1 - 4, z0 + 3, z1 - 3, top2, { mech: 0.25, ac: 6, frame: wall });
+    return { h: top2 + 1 };
+  };
+
+  /* 倉庫 — long shed, corrugated cladding, loading docks with shutters, dock canopy */
+  T.warehouse = function (g, c, b) {
+    const R = c.R, P = c.P, wall = CE.vary(c.S.id === 'C' ? CE.pick(R, [CE.C('#9fc5e8'), CE.C('#f6d7a7'), CE.C('#d9e4ef')]) : col(c, 'walls'), R, 0.04), dark = CE.mul(wall, 0.82);
+    const w = b.w - 4, d = b.d - 8, x0 = -w / 2, x1 = w / 2, z0 = -d / 2 - 2, z1 = d / 2 - 2, H = 6 * Math.max(2, b.floors);
+    g.box('wall', x0, 0, z0, x1, H, z1, wall, null, 1);
+    if (c.S.detail.mullStep === 1) for (const f of Geo.faces(x0, x1, z0, z1)) for (let u = 0.6; u < f.len; u += 1.2) g.rectF('wall', f, u - 0.25, u + 0.25, 0.6, H - 0.4, 0.04, dark);
+    for (let i = 0; i < Math.max(1, b.floors - 1); i++) g.box('wall', x0 - 0.1, 6 * (i + 1) - 0.3, z0 - 0.1, x1 + 0.1, 6 * (i + 1), z1 + 0.1, dark, null, 3);
+    const nd = Math.max(2, Math.floor(w / 6)); for (let j = 0; j < nd; j++) { const x = x0 + (j + 0.5) * w / nd; g.quad('wall', [x - 1.8, 0.2, z1 + 0.05], [x + 1.8, 0.2, z1 + 0.05], [x + 1.8, 4.2, z1 + 0.05], [x - 1.8, 4.2, z1 + 0.05], [0, 0, 1], CE.mul(P.metal, 0.85)); }
+    g.box('metal', x0 + 1, 4.8, z1, x1 - 1, 5.2, z1 + 4.5, P.metal, null, 0);
+    g.box('wall', x0 + 2, H - 3.2, z1 + 0.05, x0 + Math.min(16, w * 0.4), H - 1.2, z1 + 0.3, CE.pick(R, P.sign), null, 0);
+    A.roof(g, c, x0, x1, z0, z1, H, { parapet: true, ac: 3, frame: dark });
+    g.flat('wall', x0, z1, x1, b.d / 2 - 0.4, 0.05, P.asphalt2);
+    if (R() < 0.8) c.car(x0 + w * 0.3, 0.05, z1 + 3.5, Math.PI / 2, 'truck');
+    return { h: H + 1.1 };
+  };
+
+  /* 工場 — sawtooth roofs, chimney with bands, tanks and pipe rack */
+  T.factory = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'walls'), roofC = CE.mul(P.metal, 0.95), glass = col(c, 'glass');
+    const w = b.w - 6, d = b.d - 10, x0 = -w / 2, x1 = w / 2, z0 = -b.d / 2 + 3, z1 = z0 + d, H = 9;
+    g.box('wall', x0, 0, z0, x1, H, z1, wall, null, 1);
+    const teeth = Math.max(3, Math.floor(w / 8)), tw = w / teeth;
+    for (let i = 0; i < teeth; i++) { const xa = x0 + i * tw, xb = xa + tw;
+      g.quad('metal', [xa, H, z0], [xa, H, z1], [xb, H + 4, z1], [xb, H + 4, z0], [-0.45, 0.89, 0], roofC);
+      g.quad('glass', [xb, H, z0], [xb, H + 4, z0], [xb, H + 4, z1], [xb, H, z1], [-1, 0, 0], V(glass, R, 0.03), lit(c, 0.6)); }
+    g.tri('wall', [x0, H, z1], [x0 + tw, H, z1], [x0 + tw, H + 4, z1], [0, 0, 1], wall);
+    for (let i = 1; i < teeth; i++) g.tri('wall', [x0 + i * tw, H, z1], [x0 + (i + 1) * tw, H, z1], [x0 + (i + 1) * tw, H + 4, z1], [0, 0, 1], wall);
+    const cx = x1 - 4, cz = z1 + 4.5, red = CE.C(c.S.id === 'A' ? '#ddc4bb' : '#c8372a'), white = CE.C('#f2f0ea');
+    for (let i = 0; i < 6; i++) g.cyl('wall', cx, i * 6, cz, 1.6 - i * 0.12, 1.6 - (i + 1) * 0.12, 6, 12, i % 2 ? white : red, null, i === 5);
+    for (let i = 0; i < 2; i++) g.cyl('metal', x0 + 4 + i * 6.5, 0, z1 + 5, 2.6, 2.6, 7, 14, V(P.metal, R, 0.05));
+    g.beam('metal', [x0 + 2, 6.5, z1 + 1.5], [x1 - 6, 6.5, z1 + 1.5], 0.5, 0.5, P.metal); g.beam('metal', [x0 + 2, 7.3, z1 + 1.5], [x1 - 6, 7.3, z1 + 1.5], 0.4, 0.4, CE.mul(P.metal, 0.8));
+    g.box('wall', x0 + 2, 0, z1, x0 + 10, 5, z1 + 0.05, CE.mul(P.metal, 0.8), null, 1);
+    return { h: 36 };
+  };
+
+  /* 公共施設 — civic slab with colonnade, louvres, flagpoles */
+  T.public = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'stone'), glass = col(c, 'glass'), frame = V(P.frame, R, 0.04);
+    const w = b.w - 6, d = b.d - 10, x0 = -w / 2, x1 = w / 2, z0 = -d / 2 - 2, z1 = d / 2 - 2;
+    g.box('wall', x0, 0, z0, x1, 0.6, z1 + 3, CE.mul(wall, 0.85), null, 1);
+    for (let x = x0 + 1.5; x <= x1 - 1.5; x += 4) g.cyl('wall', x, 0.6, z1 + 2.2, 0.45, 0.45, 5.4, 10, wall);
+    g.quad('glass', [x0 + 0.5, 0.6, z1 - 0.8], [x1 - 0.5, 0.6, z1 - 0.8], [x1 - 0.5, 6, z1 - 0.8], [x0 + 0.5, 6, z1 - 0.8], [0, 0, 1], glass, lit(c, 0.9));
+    g.box('wall', x0, 0.6, z0, x1, 6, z1 - 1, CE.mul(wall, 0.9), null, 1);
+    g.box('wall', x0 - 0.3, 6, z0 - 0.3, x1 + 0.3, 7, z1 + 3, wall, null, 1);
+    const top = A.ribbon(g, c, x0, x1, z0, z1, 7, Math.max(2, b.floors - 1), 4, { wall, glass, frame, bay: 1.6, lit: 0.5 });
+    A.roof(g, c, x0, x1, z0, z1, top, { mech: 0.25, ac: 5, antenna: 8, frame: wall });
+    A.flagpoles(g, c, 0, z1 + 6.5, 3);
+    return { h: top + 1.1 };
+  };
+
+  /* 大使館 — low pavilion in a walled garden, flag */
+  T.embassy = function (g, c, b) {
+    const R = c.R, P = c.P, wall = col(c, 'stone'), glass = col(c, 'glass');
+    const w = b.w * 0.55, d = b.d * 0.42, x0 = -w / 2, x1 = w / 2, z0 = -b.d / 2 + 4, z1 = z0 + d;
+    g.flat('green', -b.w / 2 + 1, -b.d / 2 + 1, b.w / 2 - 1, b.d / 2 - 1, 0.04, CE.vary(P.grass, R, 0.05));
+    A.punched(g, c, x0, x1, z0, z1, 0, 3, 4.2, { wall, glass, frame: CE.mul(wall, 0.85), bay: 3.2, winW: 0.5, winH: 0.65, lit: 0.4, lintel: true });
+    g.box('wall', x0 - 1, 12.6, z0 - 1, x1 + 1, 13.4, z1 + 1, CE.mul(wall, 0.92), null, 1);
+    g.hip('metal', x0, z0, x1, z1, 13.4, 3, CE.mul(P.metal, 0.75));
+    const hx = b.w / 2 - 0.5, hz = b.d / 2 - 0.5, fw = CE.mul(wall, 0.8);
+    g.box('wall', -hx, 0, -hz, hx, 2.2, -hz + 0.4, fw, null, 1); g.box('wall', -hx, 0, -hz, -hx + 0.4, 2.2, hz, fw, null, 1); g.box('wall', hx - 0.4, 0, -hz, hx, 2.2, hz, fw, null, 1);
+    g.box('wall', -hx, 0, hz - 0.4, -3, 2.2, hz, fw, null, 1); g.box('wall', 3, 0, hz - 0.4, hx, 2.2, hz, fw, null, 1);
+    A.flagpoles(g, c, 0, z1 + 4, 1);
+    for (let i = 0; i < 8; i++) c.tree(-hx + 2 + R() * (b.w - 5), 0, z1 + 2 + R() * (hz - z1 - 3), 0.6 + R() * 0.3);
+    return { h: 16.4 };
+  };
+
+  /* 寺社 — shrine: torii gate, worship hall with a curved hipped roof, stone path, trees */
+  T.shrine = function (g, c, b) {
+    const R = c.R, P = c.P, red = CE.C(c.S.id === 'A' ? '#dcb9ab' : c.S.id === 'C' ? '#ff5b36' : '#c33a28'), wood = CE.C(c.S.id === 'A' ? '#d8cfc0' : '#7a5b40'), roofC = CE.C(c.S.id === 'A' ? '#bfbab0' : c.S.id === 'C' ? '#5c6f8a' : '#3f4650');
+    g.flat('wall', -b.w / 2 + 0.5, -b.d / 2 + 0.5, b.w / 2 - 0.5, b.d / 2 - 0.5, 0.04, CE.mul(P.path, 0.95));
+    const tz = b.d / 2 - 2.5; for (const x of [-2.3, 2.3]) g.cyl('wall', x, 0, tz, 0.28, 0.24, 5, 10, red);
+    g.box('wall', -3.6, 4.4, tz - 0.35, 3.6, 4.9, tz + 0.35, red); g.box('wall', -4.2, 5.0, tz - 0.4, 4.2, 5.5, tz + 0.4, CE.mul(red, 0.4)); g.box('wall', -3, 3.6, tz - 0.2, 3, 3.9, tz + 0.2, red);
+    g.flat('wall', -1.2, -b.d / 2 + 6, 1.2, tz, 0.06, CE.mul(P.walk, 0.9));
+    const hz = -b.d / 2 + 3; g.box('wall', -4.5, 0, hz, 4.5, 0.8, hz + 7, CE.mul(P.walk, 0.8)); g.box('wall', -3.8, 0.8, hz + 0.6, 3.8, 4.2, hz + 6.4, wood);
+    g.hip('metal', -6, hz - 1.2, 6, hz + 8.2, 4.2, 3.2, roofC);
+    for (let i = 0; i < 10; i++) c.tree((R() < 0.5 ? -1 : 1) * (4 + R() * (b.w / 2 - 5)), 0, -b.d / 2 + 2 + R() * (b.d - 4), 0.7 + R() * 0.3);
+    return { h: 7.4 };
+  };
+
+  /* 立体駐車場 / coin parking: an open lot with bays and cars (keeps blocks from being solid) */
+  T.parking = function (g, c, b) {
+    const R = c.R, P = c.P; g.flat('wall', -b.w / 2 + 0.6, -b.d / 2 + 0.6, b.w / 2 - 0.6, b.d / 2 - 0.6, 0.05, P.asphalt2);
+    for (let x = -b.w / 2 + 3; x < b.w / 2 - 1; x += 2.5) { g.flat('wall', x - 0.06, -b.d / 2 + 1, x + 0.06, -b.d / 2 + 5.8, 0.07, P.mark); g.flat('wall', x - 0.06, b.d / 2 - 5.8, x + 0.06, b.d / 2 - 1, 0.07, P.mark); if (R() < 0.55) c.car(x - 1.25, 0.05, -b.d / 2 + 3.4, 0); if (R() < 0.55) c.car(x - 1.25, 0.05, b.d / 2 - 3.4, 0); }
+    g.box('metal', b.w / 2 - 2, 0, b.d / 2 - 1.2, b.w / 2 - 1.2, 1.4, b.d / 2 - 0.8, CE.C('#d6c34a'), null, 1);
+    return { h: 1.5 };
+  };
+})();

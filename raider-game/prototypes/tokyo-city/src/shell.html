@@ -1,0 +1,185 @@
+<title>東京 都市マップ試作</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: full-bleed map; thin frosted HUD at the edges only (city name/date + money top, camera rail right, actions bottom) */
+:root {
+  --glass: rgba(250, 249, 246, .82); --glass-2: rgba(255, 255, 255, .94); --line: rgba(30, 34, 40, .12);
+  --ink: #1d2127; --ink-2: #5b6270; --accent: #1f6f8b; --gold: #b8892a; --gold-2: #e2b341; --rival: #b54a3c; --ok: #2f8a5b;
+  --shadow: 0 6px 22px rgba(20, 24, 30, .14); --r: 14px;
+  --f-ui: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  --bg: #e9e8e3;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --glass: rgba(26, 30, 38, .78); --glass-2: rgba(34, 39, 48, .95); --line: rgba(255, 255, 255, .12); --ink: #eef1f5; --ink-2: #a8b0bd; --accent: #6cc3e0; --bg: #161a21; color-scheme: dark; } }
+:root[data-theme="dark"], :root[data-tod="night"] { --glass: rgba(22, 26, 34, .8); --glass-2: rgba(32, 37, 46, .95); --line: rgba(255, 255, 255, .12); --ink: #eef1f5; --ink-2: #a8b0bd; --accent: #6cc3e0; --bg: #161a21; color-scheme: dark; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--bg); }
+body { font: 14px/1.4 var(--f-ui); color: var(--ink); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+#app { position: fixed; inset: 0; overflow: hidden; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+#view:active { cursor: grabbing; }
+#vignette { position: absolute; inset: 0; pointer-events: none; }
+button { font: inherit; color: inherit; }
+.glass { background: var(--glass); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); border: 1px solid var(--line); box-shadow: var(--shadow); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* top bar */
+.top { position: absolute; left: 0; right: 0; top: 0; display: flex; gap: 8px; align-items: flex-start; padding: calc(env(safe-area-inset-top, 0px) + 10px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.top > * { pointer-events: auto; }
+.city { display: flex; flex-direction: column; padding: 7px 14px 8px; border-radius: var(--r); min-width: 0; }
+.city b { font-size: 19px; letter-spacing: .04em; font-weight: 700; line-height: 1.15; }
+.city span { font-size: 11.5px; color: var(--ink-2); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.money { margin-left: auto; display: flex; gap: 2px; border-radius: var(--r); padding: 6px 6px; }
+.money div { display: flex; flex-direction: column; align-items: flex-end; padding: 0 10px; }
+.money div + div { border-left: 1px solid var(--line); }
+.money span { font-size: 10.5px; color: var(--ink-2); letter-spacing: .08em; }
+.money b { font-size: 15.5px; font-variant-numeric: tabular-nums; letter-spacing: .01em; white-space: nowrap; }
+.ib { position: relative; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.ib svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ib i { position: absolute; top: 5px; right: 5px; min-width: 16px; height: 16px; border-radius: 8px; background: var(--rival); color: #fff; font: 700 10px/16px var(--f-ui); font-style: normal; text-align: center; }
+.ib[aria-pressed="false"] { opacity: .55; }
+
+/* camera rail */
+.cam { position: absolute; right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: 16px; }
+.cam .ib { box-shadow: none; border: 0; background: transparent; width: 42px; height: 42px; }
+.cam .ib:hover { background: var(--line); }
+.cam hr { width: 24px; border: 0; border-top: 1px solid var(--line); margin: 3px auto; }
+
+/* bottom bar */
+.bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: flex-end; padding: 0 max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 12px) max(16px, env(safe-area-inset-left, 0px)); pointer-events: none; }
+.bottom > * { pointer-events: auto; }
+.next { margin-left: auto; height: 52px; padding: 0 22px 0 20px; border-radius: 26px; border: 0; background: var(--ink); color: var(--bg); font-weight: 700; font-size: 15px; letter-spacing: .06em; display: flex; align-items: center; gap: 10px; box-shadow: var(--shadow); cursor: pointer; }
+.next svg { width: 16px; height: 16px; fill: currentColor; }
+.seg { display: flex; padding: 3px; border-radius: 13px; gap: 2px; }
+.seg button { min-width: 38px; height: 38px; border: 0; background: transparent; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 13px; color: var(--ink-2); }
+.seg button[aria-pressed="true"] { background: var(--glass-2); color: var(--ink); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.seg.tod button { min-width: 44px; font-weight: 600; font-size: 12px; }
+
+/* markers */
+#markers { position: absolute; inset: 0; pointer-events: none; }
+.mk { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; pointer-events: auto; cursor: pointer; will-change: transform; }
+.mk.hide { visibility: hidden; pointer-events: none; }
+.mk .pin { position: absolute; left: -17px; top: -44px; width: 34px; height: 34px; border-radius: 50% 50% 50% 4px; transform: rotate(-45deg); background: var(--glass-2); border: 1.5px solid var(--accent); display: grid; place-items: center; box-shadow: 0 3px 10px rgba(0, 0, 0, .22); transition: transform .15s; }
+.mk .pin svg { width: 17px; height: 17px; fill: var(--accent); transform: rotate(45deg); }
+.mk .pin::after { content: ""; position: absolute; inset: -6px; }
+.mk.owned .pin { background: var(--gold-2); border-color: #fff4d6; }
+.mk.owned .pin svg { fill: #3b2a06; }
+.mk.c-rival .pin { border-color: var(--rival); } .mk.c-rival .pin svg { fill: var(--rival); }
+.mk .lab { position: absolute; left: 22px; top: -46px; white-space: nowrap; font-size: 12.5px; font-weight: 700; padding: 4px 9px 5px; border-radius: 9px; background: var(--glass-2); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0, 0, 0, .14); display: none; text-align: left; line-height: 1.25; color: var(--ink); }
+.mk .lab small { display: block; font-size: 10.5px; font-weight: 500; color: var(--ink-2); }
+.mk.lbl .lab { display: block; }
+.mk.sel .pin { transform: rotate(-45deg) scale(1.18); border-width: 2.5px; }
+.mk.lm .lab { display: block; left: 0; top: -26px; transform: translateX(-50%); font-size: 11.5px; font-weight: 600; letter-spacing: .06em; padding: 2px 8px 3px; background: rgba(20, 24, 30, .62); color: #fff; border: 0; box-shadow: none; }
+
+/* facility panel: bottom sheet on phones, side card on wide screens */
+.panel { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); max-height: 58%; overflow: auto; border-radius: 20px; padding: 16px 18px 18px; transform: translateY(16px); opacity: 0; transition: transform .22s ease, opacity .22s ease; }
+.panel.open { transform: none; opacity: 1; }
+.panel.owned { border-color: rgba(226, 179, 65, .7); }
+.p-head { display: flex; align-items: flex-start; gap: 12px; }
+.p-cat { font-size: 11px; letter-spacing: .14em; color: var(--accent); font-weight: 700; }
+.panel.owned .p-cat { color: var(--gold); }
+.p-title { margin: 2px 0 0; font-size: 19px; line-height: 1.3; text-wrap: balance; }
+#panel-close { margin-left: auto; flex: none; }
+.p-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px 14px; margin: 14px 0 14px; }
+.p-rows div { min-width: 0; }
+.p-rows dt { font-size: 10.5px; color: var(--ink-2); letter-spacing: .08em; }
+.p-rows dd { margin: 1px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.p-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass-2); cursor: pointer; font-weight: 600; }
+.btn.primary { background: var(--ink); color: var(--bg); border-color: transparent; }
+@media (min-width: 760px) { .panel { left: auto; right: calc(max(16px, env(safe-area-inset-right, 0px)) + 62px); top: 84px; bottom: auto; width: 340px; max-height: calc(100% - 180px); } }
+
+/* sheets */
+.sheet { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); width: min(380px, calc(100% - 24px)); max-height: 70%; overflow: auto; border-radius: 20px; padding: 14px 16px 16px; }
+.sheet h3 { margin: 2px 0 10px; font-size: 15px; display: flex; align-items: center; }
+.sheet h3 .ib { margin-left: auto; width: 36px; height: 36px; border: 0; box-shadow: none; background: transparent; }
+.sheet .row { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+.sheet .row > span { width: 84px; font-size: 12px; color: var(--ink-2); }
+.sheet .seg { background: var(--line); }
+.sheet label.chk { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; }
+.sheet label.chk input { width: 20px; height: 20px; accent-color: var(--accent); }
+.note { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+.notes li { margin: 0 0 8px; line-height: 1.5; } .notes { padding-left: 18px; margin: 0; }
+.notes b { font-variant-numeric: tabular-nums; }
+.cities { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.cities span { font-size: 12px; padding: 7px 8px; border-radius: 9px; background: var(--line); color: var(--ink-2); text-align: center; }
+.cities span.on { background: var(--ink); color: var(--bg); font-weight: 700; }
+
+#toast { position: absolute; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 74px); transform: translateX(-50%) translateY(-6px); opacity: 0; transition: .2s; padding: 9px 16px; border-radius: 12px; font-size: 13px; font-weight: 600; max-width: calc(100% - 40px); text-align: center; background: var(--glass-2); border: 1px solid var(--line); box-shadow: var(--shadow); }
+#toast.show { opacity: 1; transform: translateX(-50%); }
+#fpsbox { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: calc(env(safe-area-inset-top, 0px) + 74px); font: 11px/1.3 ui-monospace, Menlo, monospace; padding: 4px 8px; border-radius: 8px; background: rgba(0, 0, 0, .55); color: #fff; }
+#loading { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: color-mix(in srgb, var(--bg) 70%, transparent); }
+#loading p { margin: 0; font-weight: 600; color: var(--ink-2); }
+.spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: sp 0.9s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 3s; } .panel, #toast { transition: none; } }
+#fatal { position: absolute; inset: 0; display: grid; place-content: center; padding: 24px max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); text-align: left; }
+#fatal > div { max-width: 520px; }
+#fatal h2 { margin: 0 0 10px; font-size: 19px; }
+#fatal p { margin: 0 0 12px; line-height: 1.7; color: var(--ink-2); word-break: break-word; }
+@media (max-width: 520px) { .money b { font-size: 14px; } .money div { padding: 0 8px; } .city b { font-size: 17px; } .seg.styles button { min-width: 34px; } .next { padding: 0 18px; } }
+@media (max-width: 380px) { .seg.tod { display: none; } }
+</style>
+<div id="app">
+  <canvas id="view" aria-label="東京の3D都市マップ。建物をタップすると機能が開きます"></canvas>
+  <div id="vignette"></div>
+  <div id="markers"></div>
+
+  <header class="top">
+    <div class="city glass"><b>東京</b><span id="date">2027年1月 第1週</span></div>
+    <div class="money glass" aria-label="資金"><div><span>現金</span><b id="cash">12.4億円</b></div><div><span>純資産</span><b id="nw">58.2億円</b></div></div>
+    <button id="bell" class="ib glass" type="button" aria-label="通知 3件"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg><i>3</i></button>
+  </header>
+
+  <nav class="cam glass" aria-label="カメラ">
+    <button id="zin" class="ib" type="button" aria-label="拡大"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zout" class="ib" type="button" aria-label="縮小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <hr>
+    <button id="rotl" class="ib" type="button" aria-label="左に回転"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 108-8H8M8 1v6h6" transform="translate(0 0)"/></svg></button>
+    <button id="rotr" class="ib" type="button" aria-label="右に回転"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-8-8h4M16 1v6h-6"/></svg></button>
+    <button id="tilt" class="ib" type="button" aria-label="カメラの角度を切り替え"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 18l7-12 7 12M12 6v12"/></svg></button>
+    <hr>
+    <button id="fit" class="ib" type="button" aria-label="全景を表示"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button id="reset" class="ib" type="button" aria-label="カメラ位置を戻す"><svg viewBox="0 0 24 24"><path d="M12 3l7 5v11h-5v-6h-4v6H5V8z"/></svg></button>
+    <button id="mkt" class="ib" type="button" aria-label="マーカーの表示を切り替え" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.4-6-11a6 6 0 0112 0c0 5.6-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></button>
+  </nav>
+
+  <footer class="bottom">
+    <button id="world" class="ib glass" type="button" aria-label="世界地図へ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></button>
+    <button id="gear" class="ib glass" type="button" aria-label="設定"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+    <div class="seg styles glass" role="group" aria-label="デザイン案"><button type="button" data-style="A" title="A 建築模型">A</button><button type="button" data-style="B" title="B セミリアル">B</button><button type="button" data-style="C" title="C スタイライズド">C</button></div>
+    <div class="seg tod glass" role="group" aria-label="時間帯"><button type="button" data-time="day">昼</button><button type="button" data-time="dusk">夕</button><button type="button" data-time="night">夜</button></div>
+    <button id="next" class="next" type="button">次の週<svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg></button>
+  </footer>
+
+  <section id="panel" class="panel glass" hidden aria-live="polite">
+    <div class="p-head"><div><div class="p-cat"></div><h2 class="p-title"></h2></div><button id="panel-close" class="ib" type="button" aria-label="閉じて地図に戻る"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <dl class="p-rows"></dl>
+    <div class="p-acts"></div>
+  </section>
+
+  <section id="settings" class="sheet glass" hidden>
+    <h3>表示の設定<button class="ib" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+    <div class="row"><span>デザイン</span><div class="seg"><button type="button" data-style="A">A 建築模型</button><button type="button" data-style="B">B セミリアル</button><button type="button" data-style="C">C スタイライズド</button></div></div>
+    <div class="row"><span>時間帯</span><div class="seg"><button type="button" data-time="day">昼</button><button type="button" data-time="dusk">夕方</button><button type="button" data-time="night">夜</button></div></div>
+    <div class="row"><span>施設名</span><div class="seg"><button type="button" data-labels="auto">自動</button><button type="button" data-labels="on">常に表示</button><button type="button" data-labels="off">隠す</button></div></div>
+    <div class="row"><span>描画品質</span><div class="seg"><button type="button" data-quality="auto">自動</button><button type="button" data-quality="high">高</button><button type="button" data-quality="low">低</button></div></div>
+    <label class="chk"><input type="checkbox" id="opt-markers"> マーカーを表示</label>
+    <label class="chk"><input type="checkbox" id="opt-anim"> 車・人・電車を動かす</label>
+    <label class="chk"><input type="checkbox" id="opt-fps"> 描画性能を表示</label>
+    <p class="note">ドラッグで移動、2本指でつまんで拡大・縮小、ひねって回転、2本指を上下でカメラ角度。建物をタップすると機能が開きます。</p>
+  </section>
+  <section id="notes" class="sheet glass" hidden>
+    <h3>通知<button class="ib" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+    <ul class="notes"><li>証券取引所：日経平均が前週比 <b>+1.2%</b>（試作の表示例）</li><li>銀行：融資枠の見直し期限まで <b>2週</b>（試作の表示例）</li><li>他社本社：大手町重工が決算を発表（試作の表示例）</li></ul>
+  </section>
+  <section id="worldsheet" class="sheet glass" hidden>
+    <h3>世界地図<button class="ib" type="button" data-close aria-label="閉じる"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h3>
+    <p class="note">本編では世界地図から26都市に移動します。この試作で作ってあるのは東京だけです。</p>
+    <div class="cities"><span class="on">東京</span><span>大阪</span><span>ニューヨーク</span><span>ロンドン</span><span>パリ</span><span>香港</span><span>シンガポール</span><span>上海</span><span>ドバイ</span></div>
+  </section>
+
+  <div id="toast" hidden role="status"></div>
+  <div id="fpsbox" hidden></div>
+  <div id="loading"><div class="spin"></div><p id="loading-msg">東京を生成しています</p></div>
+  <div id="fatal" hidden><div><h2 id="fatal-title">地図を表示できませんでした</h2><p id="fatal-detail"></p><p>iPhone / iPad では Safari で開いてください。ファイルで受け取った場合は「ファイル」アプリで長押し →「共有」→「Safari で開く」。プレビュー画面ではプログラムが動かないことがあります。</p><button id="fatal-retry" class="btn primary" type="button" hidden>再読み込み</button></div></div>
+  <noscript><div style="position:fixed;inset:0;display:grid;place-content:center;padding:24px;background:#e9e8e3;color:#1d2127;font:15px/1.7 system-ui">この地図は JavaScript で描画します。プレビューで表示されない場合は、Safari などのブラウザでファイルを開いてください。</div></noscript>
+</div>

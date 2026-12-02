@@ -1,0 +1,95 @@
+/* =====================================================================
+   City generation profile: TOKYO
+   Data only. A new city (New York, London, Paris, Hong Kong ...) is a new
+   profile file plus, if it needs them, its own regional asset file.
+   Coordinates in metres: +x east, +z south. The plan is a compressed,
+   re-composed Tokyo: districts keep their character and relative position.
+   ===================================================================== */
+'use strict';
+CE.PROFILES = CE.PROFILES || {};
+CE.PROFILES.tokyo = {
+  id: 'tokyo', name: '東京', seed: 1868,
+  view: { x0: -430, x1: 560, z0: -330, z1: 330 }, /* camera limits */
+  plan: { x0: -470, x1: 620, z0: -370, z1: 370 }, /* detailed area (raster) */
+  /* Tokyo Bay coastline: [z, x] points, water lies east of it */
+  coast: [[-2000, 335], [-370, 334], [-300, 326], [-230, 318], [-190, 314], [-130, 306], [-60, 300], [20, 293], [90, 286], [150, 276], [200, 268], [260, 262], [330, 256], [2000, 250]],
+  /* Nihonbashi / Kanda river: [x, z] centre line, width w; water drains into the bay */
+  river: { pts: [[-2000, -176], [-440, -174], [-330, -181], [-200, -178], [-60, -183], [60, -179], [170, -185], [260, -190], [340, -196], [900, -200]], w: 30, promenade: 7 },
+  /* Odaiba: a reclaimed island across the bay */
+  island: { x0: 434, x1: 640, z0: 120, z1: 340 },
+  /* roads: v = runs north-south at x, h = runs east-west at z; class sets the cross-section */
+  roads: [
+    { v: -380, a: -2000, b: 2000, cls: 'general', name: '山手通り' },
+    { v: -300, a: -100, b: 2000, cls: 'local' },
+    { v: -240, a: -2000, b: 2000, cls: 'arterial', name: '明治通り' },
+    { v: -110, a: -2000, b: 2000, cls: 'arterial', name: '日比谷通り' },
+    { v: -45, a: -140, b: 160, cls: 'local', name: '丸の内仲通り', boulevard: true },
+    { v: 60, a: -2000, b: 2000, cls: 'general', name: '昭和通り' },
+    { v: 110, a: -140, b: 130, cls: 'local' },
+    { v: 160, a: -2000, b: 2000, cls: 'arterial', name: '中央通り' },
+    { v: 225, a: -2000, b: 2000, cls: 'general', name: '海岸通り' },
+    { h: -300, a: -2000, b: 250, cls: 'local' },
+    { h: -235, a: -2000, b: 'coast', cls: 'general', name: '靖国通り' },
+    { h: -140, a: -2000, b: 'coast', cls: 'general', name: '首都高沿い' },
+    { h: -60, a: -2000, b: 'coast', cls: 'arterial', name: '永代通り' },
+    { h: -20, a: 24, b: 225, cls: 'local' },
+    { h: 40, a: -2000, b: 'coast', cls: 'arterial', name: '晴海通り' },
+    { h: 100, a: 24, b: 225, cls: 'local' },
+    { h: 100, a: -440, b: -240, cls: 'local' },
+    { h: 160, a: -2000, b: 'coast', cls: 'arterial', name: '桜田通り' },
+    { h: 225, a: -2000, b: -110, cls: 'arterial', name: '道玄坂', scramble: -240 },
+    { h: 225, a: 60, b: 'coast', cls: 'general' },
+    { h: 290, a: -2000, b: -110, cls: 'local' },
+    { h: 290, a: 60, b: 225, cls: 'local' },
+  ],
+  /* elevated railways (viaducts): x centre, deck height, livery */
+  rails: [
+    { id: 'A', x: 16, w: 16, deck: 9, band: 'trainBand', stations: [{ name: '東京駅', z0: -64, z1: 36, wide: true }] },
+    { id: 'B', x: -195, w: 15, deck: 9, band: 'trainBand2', stations: [{ name: '新宿駅', z0: -128, z1: -78 }, { name: '渋谷駅', z0: 178, z1: 208 }] },
+  ],
+  /* Metropolitan Expressway: over the river, then along the waterfront, onto Rainbow Bridge */
+  expressway: { y: 12, w: 15, route: [[-2000, 'river'], [246, 'river'], [246, 210], [262, 225]] },
+  bridge: { xa: 268, xb: 432, z: 225, deck: 26, t1: 302, t2: 398, H: 92 },
+  parks: [
+    { name: '日比谷公園', rect: [-185, -43, -127, 23], pond: [-160, -18, 9], fountain: [-150, 6] },
+    { name: '芝公園', rect: [-93, 177, 8, 345], trees: 1.2 },
+    { name: 'お台場海浜公園', rect: [440, 250, 600, 334], beach: true },
+    { name: '隅田公園', rect: [238, -292, 300, -248] },
+  ],
+  plazas: [{ name: '丸の内駅前広場', rect: [-39, -43, -30, 23] }],
+  /* districts: building mix (weights), lot sizes, floors */
+  districts: [
+    { id: 'shitamachi', name: '神田・下町', rect: [-2000, -2000, 160, -190], mix: { house: 5, apartment: 3, restaurant: 2.2, konbini: 0.9, office: 1.2, shrine: 0.35, parking: 0.6 }, lot: [9, 17], utility: true },
+    { id: 'oshiage', name: '押上', rect: [160, -2000, 2000, -190], mix: { apartment: 3, condo: 0.8, office: 1, house: 2, konbini: 0.8, restaurant: 1, parking: 0.4 }, lot: [12, 24], utility: true },
+    { id: 'shinjuku', name: '西新宿', rect: [-2000, -190, -188, 110], mix: { tower: 4, hotel: 1.6, commercial: 1.4, office: 2, condo: 0.4 }, lot: [30, 62] },
+    { id: 'shibuya', name: '渋谷', rect: [-2000, 110, -188, 2000], mix: { commercial: 4, office: 3, restaurant: 2, tower: 1.1, hotel: 0.5, konbini: 0.6 }, lot: [16, 34] },
+    { id: 'marunouchi', name: '丸の内・大手町', rect: [-188, -190, 8, 160], mix: { tower: 4, hq: 1.2, office: 1.6, bank: 0.7, public: 0.3 }, lot: [30, 62] },
+    { id: 'nihonbashi', name: '日本橋・兜町', rect: [8, -190, 236, 10], mix: { office: 4, bank: 1.6, commercial: 1.4, tower: 1, restaurant: 1, dept: 0.5 }, lot: [16, 40] },
+    { id: 'ginza', name: '銀座', rect: [8, 10, 236, 165], mix: { commercial: 5, dept: 1.4, restaurant: 2, office: 1.4, hotel: 0.6 }, lot: [14, 34] },
+    { id: 'minato', name: '芝・港区', rect: [-188, 160, 236, 2000], mix: { condo: 2, embassy: 1.2, office: 2, apartment: 2, house: 1.4, tower: 0.8, hotel: 0.5 }, lot: [16, 40] },
+    { id: 'bay', name: '湾岸', rect: [236, -190, 432, 2000], mix: { warehouse: 4, condo: 2, factory: 0.8, office: 0.8, parking: 0.4 }, lot: [28, 70] },
+    { id: 'odaiba', name: 'お台場', rect: [432, -2000, 2000, 2000], mix: { condo: 2, hotel: 1, commercial: 1, office: 1 }, lot: [30, 60] },
+  ],
+  /* Tokyo landmarks: built from CE.TOKYO_ASSETS; rect = reserved footprint; front = street side */
+  landmarks: [
+    { id: 'tokyoTower', name: '東京タワー', fn: 'tokyoTower', at: [-42, 252], rect: [-82, 212, -2, 292] },
+    { id: 'skytree', name: '東京スカイツリー', fn: 'skytree', at: [195, -270], rect: [178, -292, 213, -248] },
+    { id: 'tokyoStation', name: '東京駅', fn: 'tokyoStation', at: [-13, -10], rect: [-30, -42, 6, 22], front: 'W', facility: 'station' },
+    { id: 'tocho', name: '東京都庁', fn: 'tocho', at: [-338, -10], rect: [-368, -41, -307, 21], front: 'S' },
+  ],
+  /* the game's buildings: placed on the nearest suitable lot to `at` */
+  facilities: [
+    { id: 'hq', name: '自社本社', sub: 'キャピタリア・ホールディングス', cat: 'own', type: 'hq', at: [-75, -100], min: [40, 40], owned: true, fn: ['企業経営', '財務', '人事'] },
+    { id: 'bank', name: '銀行', sub: 'キャピタリア中央銀行 本店', cat: 'bank', type: 'bank', at: [70, -105], min: [26, 26], fn: ['融資', '借入金の管理'] },
+    { id: 'exchange', name: '証券取引所', sub: 'キャピタリア証券取引所', cat: 'exchange', type: 'exchange', at: [130, -110], min: [30, 30], fn: ['株式売買', '信用取引', '空売り'] },
+    { id: 'ib', name: '投資銀行', sub: '丸の内キャピタル証券', cat: 'ib', type: 'tower', at: [-75, 0], min: [34, 34], fn: ['M&A', 'IPO', '資金調達'] },
+    { id: 'pe', name: 'PEファンド', sub: '虎ノ門パートナーズ', cat: 'pe', type: 'office', at: [-150, 200], min: [20, 20], fn: ['LBO', '企業再生'] },
+    { id: 'vc', name: 'VCファンド', sub: '渋谷ベンチャーズ', cat: 'vc', type: 'office', at: [-290, 170], min: [16, 16], fn: ['スタートアップ投資'] },
+    { id: 're', name: '不動産会社', sub: '京橋エステート', cat: 're', type: 'office', at: [110, 70], min: [16, 16], fn: ['不動産投資', '物件管理'] },
+    { id: 'rival1', name: '他社本社', sub: '新宿ホールディングス', cat: 'rival', type: 'tower', at: [-330, 80], min: [34, 34], fn: ['企業情報', '買収'] },
+    { id: 'rival2', name: '他社本社', sub: '大手町重工', cat: 'rival', type: 'hq', at: [-40, 110], min: [38, 38], fn: ['企業情報', '買収'] },
+    { id: 'factory', name: '工場', sub: '芝浦工場', cat: 'factory', type: 'factory', at: [300, 60], min: [44, 40], fn: ['生産', '設備投資'] },
+    { id: 'home', name: '自宅', sub: 'あなたの自宅', cat: 'home', type: 'house', at: [200, 300], min: [12, 14], owned: true, fn: ['個人資産'] },
+    { id: 'news', name: '新聞社', sub: 'キャピタリア経済新聞', cat: 'news', type: 'public', at: [-70, -160], min: [32, 30], fn: ['経済ニュース'] },
+  ],
+};
