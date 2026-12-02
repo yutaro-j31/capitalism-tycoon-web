@@ -1,0 +1,129 @@
+{
+ "A": {
+  "load": 9801,
+  "stats": {
+   "lots": 793,
+   "buildings": 521,
+   "blocks": 51,
+   "trees": 3042,
+   "verts": 2104071,
+   "ms": 796
+  },
+  "counts": {
+   "cars": 568,
+   "parked": 443,
+   "people": 206,
+   "trees": 3042,
+   "lamps": 307,
+   "signals": 600
+  },
+  "check": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 2
+  },
+  "overview": {
+   "calls": 218,
+   "tris": 1425014
+  },
+  "errors": []
+ },
+ "B": {
+  "load": 16176,
+  "stats": {
+   "lots": 793,
+   "buildings": 521,
+   "blocks": 51,
+   "trees": 3042,
+   "verts": 2130411,
+   "ms": 857
+  },
+  "counts": {
+   "cars": 1024,
+   "parked": 443,
+   "people": 402,
+   "trees": 3042,
+   "lamps": 307,
+   "signals": 600
+  },
+  "check": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 2
+  },
+  "overview": {
+   "calls": 218,
+   "tris": 1911994
+  },
+  "errors": []
+ },
+ "C": {
+  "load": 5250,
+  "stats": {
+   "lots": 793,
+   "buildings": 521,
+   "blocks": 51,
+   "trees": 3042,
+   "verts": 1153431,
+   "ms": 541
+  },
+  "counts": {
+   "cars": 832,
+   "parked": 443,
+   "people": 265,
+   "trees": 3042,
+   "lamps": 307,
+   "signals": 600
+  },
+  "check": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 2
+  },
+  "overview": {
+   "calls": 218,
+   "tris": 658622
+  },
+  "errors": []
+ },
+ "B-dusk": {
+  "errors": []
+ },
+ "B-night": {
+  "errors": []
+ },
+ "interaction": {
+  "sel": true,
+  "panel": true,
+  "zoomed": false,
+  "restored": true,
+  "markersHidden": true,
+  "errors": []
+ },
+ "tap": {
+  "open": true,
+  "title": "高層マンション"
+ },
+ "input": {
+  "panMoved": true,
+  "wheelZoomed": true,
+  "rotated": true,
+  "pitch": 45
+ },
+ "swiftshaderFps": {
+  "frames": 7,
+  "secs": 6,
+  "perf": {
+   "fps": 1,
+   "ms": 983,
+   "dpr": 1,
+   "calls": 224,
+   "tris": 659504,
+   "gen": 592
+  }
+ },
+ "inputErrors": []
+}

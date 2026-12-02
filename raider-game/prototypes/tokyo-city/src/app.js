@@ -164,7 +164,7 @@
   function select(rec, focus) {
     if (!sel.prev) sel.prev = Object.assign({}, camS);
     highlight(rec);
-    if (focus !== false) { const [x0, , z0, x1, y1, z1] = rec.aabb; tweenTo({ tx: (x0 + x1) / 2 + fwd.x * y1 * 0.35 / Math.tan(camS.pitch), tz: (z0 + z1) / 2 + fwd.z * y1 * 0.35 / Math.tan(camS.pitch), span: CE.clamp(Math.max(x1 - x0, z1 - z0, y1) * 2.6, 90, 520) }, 650); }
+    if (focus !== false) { const [x0, , z0, x1, y1, z1] = rec.aabb; tweenTo({ tx: (x0 + x1) / 2 + fwd.x * y1 * 0.35 / Math.tan(camS.pitch), tz: (z0 + z1) / 2 + fwd.z * y1 * 0.35 / Math.tan(camS.pitch), span: CE.clamp(Math.max(x1 - x0, z1 - z0, y1) * 2.6, 170, 520) }, 650); }
     openPanel(rec);
   }
   function openPanel(rec) {
@@ -180,10 +180,10 @@
     p.querySelector('.p-rows').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     const acts = p.querySelector('.p-acts'); acts.innerHTML = '';
     (f ? f.fn : ['建物の情報']).forEach((fn, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (i === 0 ? ' primary' : ''); b.textContent = fn + (f ? 'を開く' : ''); b.addEventListener('click', () => { CityMap._emit(f ? f.id : rec.id, fn); toast(`試作：ここから本編の「${fn}」画面に接続します`); }); acts.appendChild(b); });
-    p.classList.toggle('owned', !!(f && f.owned)); p.hidden = false; requestAnimationFrame(() => p.classList.add('open'));
+    p.classList.toggle('owned', !!(f && f.owned)); p.hidden = false; $('#app').classList.add('panel-open'); requestAnimationFrame(() => p.classList.add('open'));
   }
   function closePanel() {
-    const p = $('#panel'); p.classList.remove('open'); setTimeout(() => { if (!p.classList.contains('open')) p.hidden = true; }, 220);
+    const p = $('#panel'); p.classList.remove('open'); $('#app').classList.remove('panel-open'); setTimeout(() => { if (!p.classList.contains('open')) p.hidden = true; }, 220);
     clearSelection(); if (sel.prev) { tweenTo(sel.prev, 600); sel.prev = null; } dirty = true;
   }
   $('#panel-close').addEventListener('click', closePanel);
@@ -236,7 +236,7 @@
   on('#fit', fitAll);
   on('#reset', () => { closePanelQuiet(); tweenTo(HOME, 700); });
   on('#mkt', () => { st.markers = !st.markers; persist(); syncSettings(); dirty = true; });
-  function closePanelQuiet() { const p = $('#panel'); p.classList.remove('open'); p.hidden = true; clearSelection(); sel.prev = null; }
+  function closePanelQuiet() { const p = $('#panel'); p.classList.remove('open'); $('#app').classList.remove('panel-open'); p.hidden = true; clearSelection(); sel.prev = null; }
   let week = 1; const dateTxt = () => `2027年1月 第${week}週`;
   on('#next', () => { week++; if (week > 4) week = 1; $('#date').textContent = dateTxt(); toast('1週進めました（試作：経済エンジンは未接続）'); CityMap._emit('nextWeek'); });
   on('#bell', () => toggleSheet('#notes'));

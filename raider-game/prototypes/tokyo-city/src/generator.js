@@ -76,7 +76,7 @@ CE.generate = function (profile, styleId, opts) {
   };
   const split = (x0, z0, x1, z1, dist, depth) => {
     const w = x1 - x0, d = z1 - z0, [mn, mx] = dist.lot;
-    if ((w <= mx && d <= mx) || depth > 9 || (w < mn * 2 && d < mn * 2)) { const f = fitLot(x0, z0, x1, z1); if (f) lots.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3], dist }); return; }
+    if ((w <= mx && d <= mx) || depth > 9 || (w < mn * 2 && d < mn * 2)) { const f = fitLot(x0, z0, x1, z1); if (f && !lots.some(o => f[0] < o.x1 && o.x0 < f[2] && f[1] < o.z1 && o.z0 < f[3])) lots.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3], dist }); return; } /* blocks with irregular outlines share bounding boxes: never let two lots overlap */
     const t = 0.38 + R() * 0.24;
     if (w >= d) { const xm = Math.round(x0 + w * t); split(x0, z0, xm, z1, dist, depth + 1); split(xm, z0, x1, z1, dist, depth + 1); }
     else { const zm = Math.round(z0 + d * t); split(x0, z0, x1, zm, dist, depth + 1); split(x0, zm, x1, z1, dist, depth + 1); }
@@ -363,6 +363,10 @@ CE.generate = function (profile, styleId, opts) {
       case 'warehouse': return 2 + (rr() < 0.4 ? 1 : 0);
       case 'public': return Math.round(4 + rr() * 3);
       case 'station': return 8;
+      case 'exchange': return 5;
+      case 'bank': return 4;
+      case 'embassy': return 3;
+      case 'konbini': case 'factory': return 1;
       default: return 2;
     }
   };
