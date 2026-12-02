@@ -2,7 +2,7 @@
 
 資本主義物語のホーム画面候補として作った、東京の3D都市マップです。ゲーム本体とは切り離した単独の試作で、経済エンジン・セーブ・各機能には触れていません。
 
-- 遊ぶファイル：`dist/tokyo-city.html`（Phase 2.5）（`python3 build.py` で作る単一ファイル。three.js を内蔵しているので通信なしで動く）
+- 遊ぶファイル：`dist/tokyo-city.html`（Phase 3。配布用の写しは `tokyo-city-v3.html`）（`python3 build.py` で作る単一ファイル。three.js を内蔵しているので通信なしで動く）
 - 画像：`shots/`（下の一覧）
 - 検証の記録：`shots/qa-report.json`
 
@@ -13,6 +13,247 @@
 3. 1本指でドラッグして移動、2本指でつまんで拡大・縮小、ひねって回転、2本指を上下に動かしてカメラ角度を変えます。建物をタップすると施設のパネルが開き、閉じるとタップ前のカメラ位置に戻ります。
 
 WebGL が使えない場合は、何も映らないままにはせず、原因と対処を画面に出します。
+
+## Phase 3（2026-12）：東京の景観の改善と、マップ主導型ナビゲーションの縦断試作
+
+この版の目的は、街の見た目を良くするだけでなく、「都市から経営の操作に入り、その結果が景観に出る」ことを、独立した試作の中で示すことです。
+
+- 遊ぶファイル：`tokyo-city-v3.html`（`dist/tokyo-city.html` の写し。v2.5 は上書きしていません）
+- 画像：`shots/v3/`
+- 検証の記録：`shots/v3/qa-report.json`
+- 設計資料：
+  - 本編機能と施設の対応表・遷移図：`docs/NAV-MAP.md`
+  - ID・API・出来事の仕様：`docs/ID-API.md`
+  - 都市プロファイルのスキーマと海外都市の計画：`docs/PROFILE-SCHEMA.md`
+
+### 基準版と参照した本編
+
+- **地図の基準**：Owner の決定どおり、Claude 版 `tokyo-city-v2.5.html` を基盤にしました。Muse 版のコードは取り込んでいません。
+- **本編**：リポジトリの `raider-game/index.html`（rev85b）が最新の正式版です。
+  - アップロードされた rev85 統合版との差分は1行だけです（組織図の見出しの絵文字を外した変更）。
+  - 本編は読み取り専用で参照し、画面・タブ・操作名・解放条件を調べました。本編のファイル、経済エンジン、セーブには一切手を入れていません。
+
+### 3A：東京の景観
+
+**Muse の指摘4点（v2.5 で再現してから直しました）**
+
+| 指摘 | v2.5 での再現 | 修正 |
+|---|---|---|
+| 縦画面で都市が小さな菱形になる | 再現した（390×844 の全景で、街が画面の一部に小さくまとまる） | 縦画面の全景では、都市の長い東西軸を画面の縦に合わせ、7地区が画面幅に収まるように変更。超高層の 91%（45棟中41棟）が画面内に入ることをテストで確認 |
+| 外縁のベージュ地面 | 再現した（計画範囲の外が、一様な地面に同じ箱が等間隔に並ぶだけ） | 外縁を、揺らぎのある街路網と街区に作り直した。街区の縁に建物が並び、住宅地は切妻屋根・庭木・緑地、市街地は中層の建物。遠くほど霞に溶ける。外縁の建物は約2,650棟 |
+| 単調な樹冠 | 再現した（同じ丸い樹冠の繰り返し） | 樹冠を3種類（丸・横に広いケヤキ型・房状）に増やし、位置から選ぶ。大きさ・色のばらつきも大きくした。冬枯れに見えた桜の色も直した |
+| 長大建築の窓UVの伸び | **再現しない**。全外壁 35,312 辺を調べ、1窓の幅は最大 4.5 m、1階の高さは最大 5 m で、伸びはなかった | 修正なし。今後も崩れないよう、自動テストで監視する |
+
+**そのほかの改善**
+
+- **屋根と外壁の材質を分けました。**
+  - 建物の上面は、屋根の材質（粗さ、細かな汚れの模様）になります。
+  - 遠景だけは描画コールを抑えるため、外壁と同じ材質にまとめています。
+- **地区の個性を足しました。**
+  - 新宿：新宿中央公園（池つき）を追加しました。
+  - 渋谷：駅の周りに歩行者デッキ（高さ 6.5 m）を3本足しました（立体交通）。
+  - 多摩：学校（教室棟・体育館・校庭とトラック・桜）を地域アセットとして追加しました。
+- **地域アセットを分けました。** `assets-japan.js` を作り、日本の建物様式が共通エンジンに混ざらないようにしました。
+- **所有者の看板**：企業が持つビルの屋上に、その会社の色の看板を付けました。買収されると、グループの色に変わります。
+- **維持したもの**：A/B/C の切り替え、昼・夕・夜、5つのランドマークの専用モデルと詳細度は、そのままです。
+
+### 3B：マップ主導型ナビゲーション（独立した試作）
+
+**導線**：世界地図 → 東京 → 建物・施設 → 機能画面 → 操作の結果が地図に出る → 戻る、を一続きで操作できます。
+
+**5系統は、すべて動きます。**
+
+| 系統 | 機能画面 |
+|---|---|
+| 本社 | 経営・財務・人事・組織・子会社・本社移転 |
+| 証券取引所 | 銘柄一覧・売買・保有資産 |
+| 銀行 | 借入・返済 |
+| 事業会社 | 企業詳細・株主・TOB |
+| 不動産 | 物件一覧・取得・売却・建て替え |
+
+PE・VC・工場・会社の経営は、入口とロック表示だけで、未接続と明示しています。対応表は `docs/NAV-MAP.md` にあります。
+
+**主画面**
+- 地図が主画面です。日付・現金・純資産・次の週・通知は、いつでも触れます。
+- 地図を経由しない近道も用意しました：検索（施設・企業・機能・地区）、お気に入り、通知・ニュースの「地図で見る」。
+
+**ロック**
+- 本編の段階（STAGES）と機能ごとの条件を写し、どの入口から開いても同じ判定を通します。
+- 経済側でも同じ確認をするので、意図を直接送っても迂回できません。
+
+**iPhone での見え方**
+- 機能画面は下部シートで表示し、選んだ建物はシートの上に見える位置へ寄せます。
+- 閉じる・戻るで、元のカメラ・ズーム・選択に戻ります。
+- 世界地図から入り直したときも、カメラを復元します。
+
+**数値**
+- すべて試作データ（`econ-mock.js`）で、画面に「試作データ」と表示しています。
+- 本編のデータとは混ぜていません。
+- 「次の週」は試作の模擬操作です。
+
+### 3C：経済との連携・都市プロファイル・回帰テスト
+
+**経済との連携**
+- 仕組み：地図は意図を送り、経済が判定して出来事を返し、地図がそれを反映します。
+- 失敗した操作は何も変えません。同じ出来事が2回届いても、1回だけ適用します。
+- 地図から現金・株・負債を直接変えることはありません。
+- 次の出来事を再現し、景観が変わることを確認しました：
+  - 企業買収（看板の色）
+  - 本社移転
+  - 出店・閉店
+  - 物件の取得・売却
+  - 建設中から完成
+  - 建て替え
+  - 空室
+- 詳細は `docs/ID-API.md` にあります。
+
+**都市プロファイル**
+- スキーマ（版1、必須項目、既定値）と検証関数（`profile-schema.js`）を作りました。
+- 地図は起動時にプロファイルを検証します。東京は、誤り0件・警告0件です。
+- 海外の先行3都市（ニューヨーク・ロンドン・香港）について、検証計画と工数の目安を書きました（制作は始めていません）。
+
+**レイアウト版**
+- 公園・デッキ・学校を足したため、敷地の分け方が変わりました。
+- そのため `layoutVersion` を `tokyo-L3.0` に上げました。古い状態は、座標をもとに自動で移行します。
+
+### 数値（B案・1280×800、同じカメラ条件）
+
+| 表示 | 修正前 v2.5 | 修正後 v3 | 目標 |
+|---|---|---|---|
+| 全景 | 208k・92コール | 248k・101コール | 30万以下・150コール以下 |
+| 中距離 | 266k・100コール | 285k・121コール | 30万以下・150コール以下 |
+| 最大ズーム | 288k・56コール | 311k・69コール | 50万以下・150コール以下 |
+| 新宿（超高層） | 432k・114コール | 472k・135コール | 50万以下・150コール以下 |
+| 多摩（外縁を含む） | 378k・96コール | 188k・98コール | 50万以下・150コール以下 |
+| 外縁（西） | 147k・75コール | 187k・87コール | —・150コール以下 |
+| 夜（span 300。中距離 span 260 より少し引いた視点） | 302k・107コール | 315k・130コール | 50万以下・150コール以下 |
+| ランドマーク近景（5つ） | — | 最大 321k・最大 144コール | 50万以下・150コール以下 |
+| 詳細度の切り替え直後（ズーム往復の最悪値） | 477k・124コール | 473k・140コール（新宿・span 387） | 50万以下 |
+| 撮影した全29視点（A/B/C・昼夕夜・7地区・外縁） | — | 最大 408k・最大 144コール | 全景・中距離30万以下、全体50万以下 |
+
+- **建物などの数**：
+  - 計画範囲内の建物は約1,050棟、敷地は約1,260区画です。
+  - ランドマークは5つ、建物の種類は28種類（共通27種と学校）です。
+  - 外縁には低詳細の建物が約2,650棟あります。
+- **容量**：`tokyo-city-v3.html` は約1.09 MB です（暫定の上限 4.5 MB 以下）。外部通信はありません。外部アセットは three.js r160（MIT ライセンス）だけで、ファイルに内蔵しています。
+- **計測環境**：開発環境のヘッドレスブラウザで、3D描画をCPUで代行させて測りました。三角形数と描画コールは端末によらない値です。**FPS・発熱・メモリは実機で未検証です。**
+- **実機検証モード**：設定 →「実機性能テスト」で、次の9つを順番に計測します。
+
+| テスト | 記録する値 |
+|---|---|
+| 操作中の8場面（全景・中距離・最大ズーム・連続移動・回転・ランドマーク・選択と解除・昼夜） | 平均FPS、1% low、最低FPS（1秒区間）、P95フレーム時間、三角形数、描画コール、geometry・texture の数 |
+| アイドル（操作なし） | 何回描画したか。描画抑制が効いているかの確認で、ヘッドレス環境では約0.5回/秒 |
+
+  - **1% low の定義**：フレーム時間の遅い方から上位1%の平均を、FPS に直した値です。
+  - **結果の受け渡し**：テキストか JSON でコピーできます。
+
+### テスト結果（成功／失敗／未検証）
+
+全64項目：成功 63、失敗 0、未検証 1（未検証は実機の計測です）。静的な検査ではなく、実際のブラウザ（ヘッドレス Chromium、CPUによる描画）で操作して確かめました。
+
+- 成功：determinism seed 7: two generations identical (parcels/buildings/facilities normalised)
+- 成功：interference seed 7: 0
+- 成功：determinism seed 1868: two generations identical (parcels/buildings/facilities normalised)
+- 成功：interference seed 1868: 0
+- 成功：determinism seed 424242: two generations identical (parcels/buildings/facilities normalised)
+- 成功：interference seed 424242: 0
+- 成功：seed changes the city (1868 vs 7 differ)
+- 成功：intentional bridges/viaducts recorded with heights
+- 成功：facade UV not stretched (window bay ≤ 6 m, floor ≤ 5 m)
+- 成功：gen no JS errors
+- 成功：no network requests (offline single file)
+- 未検証：iPhone / iPad on-device FPS, heat, memory
+- 成功：nav[desktop] hq: building→panel→function→back→close restores camera & selection
+- 成功：nav[desktop] exchange: building→panel→function→back→close restores camera & selection
+- 成功：nav[desktop] bank: building→panel→function→back→close restores camera & selection
+- 成功：nav[desktop] company: building→panel→function→back→close restores camera & selection
+- 成功：nav[desktop] realestate: building→panel→function→back→close restores camera & selection
+- 成功：nav[desktop] search → facility
+- 成功：nav[desktop] favourite listed in search
+- 成功：nav[desktop] notification → facility
+- 成功：nav[desktop] locked function via search shows the unlock condition (no bypass)
+- 成功：nav[desktop] intent sent directly is refused by the economy gate
+- 成功：nav[desktop] world map → (London not built: stays) → Tokyo, camera restored
+- 成功：nav[desktop] no JS errors
+- 成功：nav[iphone] hq: building→panel→function→back→close restores camera & selection
+- 成功：nav[iphone] exchange: building→panel→function→back→close restores camera & selection
+- 成功：nav[iphone] bank: building→panel→function→back→close restores camera & selection
+- 成功：nav[iphone] company: building→panel→function→back→close restores camera & selection
+- 成功：nav[iphone] realestate: building→panel→function→back→close restores camera & selection
+- 成功：nav[iphone] selected building stays visible above the bottom sheet
+- 成功：nav[iphone] search → facility
+- 成功：nav[iphone] favourite listed in search
+- 成功：nav[iphone] notification → facility
+- 成功：nav[iphone] locked function via search shows the unlock condition (no bypass)
+- 成功：nav[iphone] intent sent directly is refused by the economy gate
+- 成功：nav[iphone] world map → (London not built: stays) → Tokyo, camera restored
+- 成功：nav[iphone] no JS errors
+- 成功：econ: acquisition (TOB) → owner group, logo becomes the group sign
+- 成功：econ: property purchase → owner changes
+- 成功：econ: failed purchase changes nothing (map and cash)
+- 成功：econ: duplicate events are applied once
+- 成功：econ: store open / close
+- 成功：econ: HQ relocation
+- 成功：econ: construction → completion after 2 weeks (same parcel)
+- 成功：econ: sale → owner changes away from player
+- 成功：econ: state survives style / time / quality changes
+- 成功：econ: state survives city re-entry from the world map
+- 成功：econ: state survives WebGL context loss
+- 成功：test state isolated from normal play (separate storage key)
+- 成功：econ no JS errors
+- 成功：visual matrix rendered (A/B/C, day/dusk/night, overview/mid/max, 7 districts, 5 landmarks, edges)
+- 成功：budgets in every captured view (overview/mid ≤300k, all ≤500k, calls ≤150)
+- 成功：vis no JS errors
+- 成功：no horizontal overflow portrait-iphone
+- 成功：portrait overview frames the city (most towers on screen, not a small diamond)
+- 成功：no horizontal overflow landscape-iphone
+- 成功：no horizontal overflow ipad
+- 成功：resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries
+- 成功：res no JS errors
+- 成功：bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts
+- 成功：bench: idle test shows render suppression (few renders while idle)
+- 成功：bench: no estimated temperature / GPU memory
+- 成功：bench no JS errors
+- 成功：LOD切替のピーク ≤ 50万三角形（ズーム往復の最悪値・5地点）
+
+### 残っている課題
+
+- **実機で測っていません。** iPhone / iPad の FPS・発熱・メモリ・タッチの手触りは未検証です。
+- **本編とはまだ接続していません。** 機能画面は本編の画面を写したモックで、本編の `render*` 関数は呼んでいません。本編への統合は Owner の承認待ちです。
+- **未接続の機能**：PE・VC・工場・会社の経営は、入口とロックだけです。
+- **地形の見え方**：真上に近い角度では、高低差がまだ分かりにくいです。
+- **店舗の看板**：出店したときの看板は、引きの画面では小さく、目立ちません。
+- **ズーム途中の負荷**：詳細度が切り替わる途中のズームで、一時的に50万三角形に近づく場面があります（予算の仕組みで抑えています。数値は上の表）。
+- **未実装の項目**：通行方向（右側通行）の設定と、敷地の分割・統合の API は未実装です。
+
+### iPhone / iPad の実機での確認手順
+
+1. `tokyo-city-v3.html` を「ファイル」アプリに保存し、長押し →「共有」→「Safari で開く」で開きます。
+2. 縦・横の画面で全景を見ます。都市が画面いっぱいに収まり、外縁が自然につながっていることを確かめます。
+3. 自社本社のマーカーをタップ →「経営（グループ）」→「←」→「×」の順に操作し、元のカメラに戻ることを確かめます。
+4. 証券取引所 →「株式取引」→「10万株 買う」。上部の現金が減ることを確かめます。
+5. 他社本社（新宿ホールディングス）→「買収（TOB）」→「TOB を実行」。屋上の看板が金色に変わることを確かめます。
+6. 任意のビル →「取得」→「開発・建て替え」→「次の週」を2回押して、完成することを確かめます。
+7. 🔍 で「銀行」を検索して移動します。🔔 の「地図で見る」も試します。
+8. 設定 →「試作の段階：個人投資家」に切り替え、TOB に 🔒 と解放条件が出ることを確かめます。
+9. 設定 →「実機性能テスト」を実行し、「JSONでコピー」で結果を送ってください。
+10. アプリを切り替えて戻る、画面を回転する、の2つを試し、表示が崩れないことを確かめます。
+
+### Owner の判断が必要なこと
+
+1. この導線（地図を主画面にする、施設のパネルから機能画面に入る、下部シートで表示する）を本編の方向として採用するか。
+2. 施設と本編機能の対応表（`docs/NAV-MAP.md`）で、配置を変えたい機能があるか。たとえば、PE・VC の入口を本社の投資部門にするか、独立した建物にするか。
+3. 本編に統合するときに、地図の状態（所有・看板・建設中など）を本編のセーブに含めるか、地図専用のデータとして分けるか。
+4. 海外の先行都市の順番（ニューヨーク → 香港 → ロンドン を提案）。
+
+### 次の工程の提案（順序と依存関係）
+
+1. **東京の品質の確定**：実機の計測結果をもとに、詳細度の境目と予算を調整し、Owner の承認を得ます。
+2. **共通エンジンの固定**：プロファイルのスキーマを確定し、道路グラフの生成（ロンドン向け）、右側通行、急な地形を足します。（1 が前提）
+3. **経済連携**：本編の操作処理を、bridge の `request()` の向こう側に置く接続層を作ります。本編を改変せず、状態の写しと出来事を返す薄い層にします。（Owner の承認が前提。1 と並行できます）
+4. **海外の先行都市**：ニューヨーク → 香港 → ロンドン。1都市ずつ、共通エンジンを変えずにプロファイルだけで作れるかを確かめます。（2 が前提）
+5. **本編への統合**：地図を主画面にし、既存のタブは補助の導線として残します。（3・4 と Owner の承認が前提）
+6. **残りの都市の量産**：Owner の承認を得てから進めます。
 
 ## Phase 2.5（2026-12）：都市構造の再設計・チャンク単位のLOD・ID分離・本編接続API・実機検証モード
 

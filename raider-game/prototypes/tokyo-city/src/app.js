@@ -51,6 +51,7 @@
      across style switches, context loss and reloads (renderer is never the source of truth) */
   let CS = new CE.CityState(PROFILE);
   try { const j = JSON.parse(localStorage.getItem('cityproto-state' + CE.STORE) || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
+  const STATE_VIEW = { parcel: pid => CS.parcel(pid), logoOf: id => CS.logoOf(id) };
   const saveState = () => { try { localStorage.setItem('cityproto-state' + CE.STORE, JSON.stringify(CS)); } catch (e) { /* ignore */ } };
   const LODMODE = /[?&#]lod=global/.test(location.href) ? 'global' : 'chunk';
 
@@ -81,7 +82,7 @@
   let LOD = -1; const pvM = new THREE.Matrix4();
   const lodFor = span => { if (st.forceLod != null) return st.forceLod; const L = LOD < 0 ? 1 : LOD; if (L === 0) return span > 200 ? (span > 700 ? 2 : 1) : 0; if (L === 1) return span < 170 ? 0 : span > 700 ? 2 : 1; return span < 620 ? (span < 170 ? 0 : 1) : 2; };
   /* runtime objects (thousands of trees, cars, people) drop detail earlier than buildings do */
-  let RTL = -1; const rtLodFor = span => { if (st.forceLod != null) return st.forceLod; const L = RTL < 0 ? 1 : RTL; if (L === 0) return span > 200 ? (span > 470 ? 2 : 1) : 0; if (L === 1) return span < 170 ? 0 : span > 470 ? 2 : 1; return span < 420 ? (span < 170 ? 0 : 1) : 2; };
+  let RTL = -1; const rtLodFor = span => { if (st.forceLod != null) return st.forceLod; const L = RTL < 0 ? 1 : RTL; if (L === 0) return span > 200 ? (span > 410 ? 2 : 1) : 0; if (L === 1) return span < 170 ? 0 : span > 410 ? 2 : 1; return span < 370 ? (span < 170 ? 0 : 1) : 2; };
   const LM = { cur: new Map(), supShown: new Map(), budget: 440000, target: 470000, other: 0, step: 8, pending: false, stats: { tris: 0, groups: 0, L: [0, 0, 0], super: 0, demoted: 0 } };
   const corner = new THREE.Vector3();
   const boxOnScreen = (b, m) => { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (let k = 0; k < 8; k++) { corner.set(k & 1 ? b[3] : b[0], k & 2 ? b[4] : b[1], k & 4 ? b[5] : b[2]).applyMatrix4(pvM); if (corner.x < x0) x0 = corner.x; if (corner.x > x1) x1 = corner.x; if (corner.y < y0) y0 = corner.y; if (corner.y > y1) y1 = corner.y; } const k = 1 + (m || 0.05); return x1 > -k && x0 < k && y1 > -k && y0 < k ? Math.hypot((x0 + x1) / 2, (y0 + y1) / 2) : -1; };
@@ -179,7 +180,7 @@
     if (staleGL && sun.shadow.map) sun.shadow.map = null; staleGL = false;
     if (styleId === 'B') env = CE.makeEnv(renderer, '#9fb8cf', '#dfe7ec', '#6f6a62');
     const t0 = performance.now();
-    city = CE.generate(PROFILE, styleId, { envMap: env, renderer, state: CS }); LOD = -1; LM.cur.clear();
+    city = CE.generate(PROFILE, styleId, { envMap: env, renderer, state: STATE_VIEW }); /* a live view: CS can be replaced (reset / import) without regenerating */ LOD = -1; LM.cur.clear();
     const mig = CE.migrateState(CS, city, PROFILE); if (mig.moved || mig.unplaced.length) { city.rebuildParcels(Object.keys(CS.parcels)); saveState(); }
     for (const gr of city.groups.values()) gr.meshes.flat().forEach(m => city.root.add(m)); for (const sp of city.supers.values()) sp.meshes.forEach(m => city.root.add(m));
     resolveFacilities();
@@ -493,7 +494,7 @@
     },
     pickMode(fn) { hooks.pickMode = fn || null; $('#app').classList.toggle('picking', !!fn); },
     closePanel: () => closePanel(), closePanelQuiet: () => closePanelQuiet(),
-    camera: () => Object.assign({}, camS), setCamera(c, ms) { if (ms) tweenTo(c, ms); else { tw = null; Object.assign(camS, c); applyCam(); } },
+    camera: () => Object.assign({}, tw ? tw.to : camS), /* where the camera is going: leaving mid-tween restores the intended view */ setCamera(c, ms) { if (ms) tweenTo(c, ms); else { tw = null; Object.assign(camS, c); applyCam(); } },
     /* keep the selected building visible above a bottom sheet (phone) or beside a side sheet (wide screens) */
     frameSelection(mode) { if (!sel.rec) return; const [x0, , z0, x1, y1, z1] = sel.rec.aabb, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, span = CE.clamp(Math.max(x1 - x0, z1 - z0, y1) * 2.4, 170, 520), a = (canvas.clientWidth || 1) / (canvas.clientHeight || 1);
       const t = { tx: cx + fwd.x * y1 * 0.35 / Math.tan(camS.pitch), tz: cz + fwd.z * y1 * 0.35 / Math.tan(camS.pitch), span };

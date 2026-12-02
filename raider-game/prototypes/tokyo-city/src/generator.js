@@ -634,13 +634,13 @@ CE.generate = function (profile, styleId, opts) {
     for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < zs.length; j++) {
       const x0 = xs[i] + 4, x1 = xs[i + 1] - 4, z0 = zs[j] + 4, z1 = zs[j + 1] - 4, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
       if (inPlan(cx, cz, 30) || (x1 > pl.x0 - 10 && x0 < pl.x1 + 10 && z1 > pl.z0 - 10 && z0 < pl.z1 + 10)) continue;
-      const dist = Math.hypot(cx, cz), fade = CE.clamp((dist - 520) / 900, 0.12, 0.62), sub = districtAt(cx, cz), low = !!sub.res, tallW = cx < -300 && cx > -470 && cz < 120 && cz > -190;
+      const dist = Math.hypot(cx, cz), fade = CE.clamp((dist - 600) / 1100, 0.08, 0.42), sub = districtAt(cx, cz), low = !!sub.res, tallW = cx < -300 && cx > -470 && cz < 120 && cz > -190;
       const road = CE.mix(P.asphalt2, fogC, fade * 0.8); g.setTile(cx, cz);
       /* streets on the south and east edges of each block (together they make the grid) */
       for (const [a, b, c2, d2] of [[xs[i] - 3.5, zs[j + 1] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5], [xs[i + 1] - 3.5, zs[j] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5]]) { if (wet((a + c2) / 2, (b + d2) / 2) || wet(a, b) || wet(c2, d2) || (c2 > pl.x0 && a < pl.x1 && d2 > pl.z0 && b < pl.z1)) continue; g.flat('ground', a, b, c2, d2, 0.04, road); }
       if (wet(cx, cz) || wet(x0, z0) || wet(x1, z1) || wet(x0, z1) || wet(x1, z0)) continue;
       if (orr() < 0.07) { g.flat('green', x0, z0, x1, z1, 0.035, CE.mix(P.park, fogC, fade * 0.7)); for (let k = 0; k < 14; k++) gtree(x0 + 4 + orr() * (x1 - x0 - 8), 0.03, z0 + 4 + orr() * (z1 - z0 - 8), 0.7 + orr() * 0.5, orr() < 0.3 ? 'conifer' : 'park'); continue; }
-      g.flat('ground', x0, z0, x1, z1, 0.03, CE.mix(CE.vary(low ? CE.mix(P.site, P.grass, 0.25) : P.site, orr, 0.04), fogC, fade * 0.6));
+      g.flat('ground', x0, z0, x1, z1, 0.03, CE.mix(CE.vary(low ? CE.mix(P.site, P.grass, 0.5) : CE.mix(P.site, P.asphalt2, 0.25), orr, 0.05), fogC, fade * 0.5));
       const keep = CE.clamp(1.05 - dist / 2600, 0.45, 0.95);
       for (const side of [0, 1, 2, 3]) { /* lots along each edge, facing out */
         const horiz = side % 2 === 0, L = horiz ? x1 - x0 : z1 - z0; let t = 0;
@@ -651,14 +651,14 @@ CE.generate = function (profile, styleId, opts) {
           if (orr() > keep || nearRoad(bx, bz, Math.max(W, Dd) / 2 + 3) || wet(bx, bz)) continue;
           if (!horiz && (bz - Dd / 2 < z0 + 12 || bz + Dd / 2 > z1 - 12)) continue; /* corners belong to the horizontal edges */
           const h = low ? 4.5 + orr() * (orr() < 0.15 ? 14 : 5) : Math.max(6, (7 + orr() * 26) * (tallW ? 2.4 : 1) * CE.clamp(1.3 - dist / 1600, 0.35, 1.1));
-          const wallC = CE.mix(CE.vary(CE.pick(orr, P.walls), orr, 0.06), fogC, fade), kind = low && h < 12 ? 'house' : h > 40 ? CE.pick(orr, ['curtain', 'grid', 'ribbon']) : CE.pick(orr, ['punched', 'ribbon', 'balcony', 'punched', 'brick']);
-          const roofC = low && h < 12 ? CE.mix(CE.pick(orr, P.roofHouse), fogC, fade * 0.8) : CE.mix(CE.vary(P.roof, orr, 0.06), fogC, fade * 0.7);
+          const wallC = CE.mix(CE.vary(CE.pick(orr, P.walls), orr, 0.1), fogC, fade * 0.8), kind = low && h < 12 ? 'house' : h > 40 ? CE.pick(orr, ['curtain', 'grid', 'ribbon']) : CE.pick(orr, ['punched', 'ribbon', 'balcony', 'punched', 'brick']);
+          const roofC = low && h < 12 ? CE.mix(CE.vary(CE.pick(orr, P.roofHouse), orr, 0.12), fogC, fade * 0.5) : CE.mix(CE.vary(CE.mul(P.roof, 0.85), orr, 0.1), fogC, fade * 0.5);
           CE.ASSETS.tbox(g, { seed: (Math.abs(bx * 7 + bz * 13) | 0) + 11, lod: 2 }, bx - W / 2, bx + W / 2, bz - Dd / 2, bz + Dd / 2, 0, h, { kind, wall: wallC, glass: CE.mix(CE.pick(orr, P.glass), wallC, 0.35), fh: h > 40 ? 4 : kind === 'house' ? 2.9 : 3.2, bay: 3, lit: 0.3, roof: roofC });
           if (low && h < 12) g.gable('wall', bx - W / 2, bz - Dd / 2, bx + W / 2, bz + Dd / 2, h, 1.8, W > Dd, roofC, wallC); /* pitched roofs on the houses */
           nB++;
         }
       }
-      if (orr() < 0.5) gtree(cx + (orr() - 0.5) * 20, 0.03, cz + (orr() - 0.5) * 20, 0.8, 'park'); /* courtyard tree */
+      for (let k = 0, nT = low ? 5 : 2; k < nT; k++) gtree(cx + (orr() - 0.5) * (x1 - x0 - 30), 0.03, cz + (orr() - 0.5) * (z1 - z0 - 30), 0.75 + orr() * 0.4, orr() < 0.25 ? 'cherry' : 'park'); /* courtyard and garden trees */
     }
     out.outskirtsBuildings = nB;
   }

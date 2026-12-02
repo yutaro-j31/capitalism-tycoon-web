@@ -9,7 +9,7 @@
 'use strict';
 CE.PROFILES = CE.PROFILES || {};
 CE.PROFILES.tokyo = {
-  id: 'tokyo', name: '東京', seed: 1868, layoutVersion: 'tokyo-L2.5.1',
+  id: 'tokyo', name: '東京', seed: 1868, layoutVersion: 'tokyo-L3.0',
   view: { x0: -800, x1: 600, z0: -330, z1: 330 }, /* camera limits */
   core: { x0: -560, x1: 600, z0: -290, z1: 340 }, /* what the portrait overview frames: the seven core districts */
   plan: { x0: -860, x1: 650, z0: -370, z1: 370 }, /* detailed area (raster) */

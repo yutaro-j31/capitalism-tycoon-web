@@ -108,3 +108,80 @@
 - **移行処理**：古いレイアウト版の ID で保存された状態を読み込み、座標をもとに移行できること。
 
 結果は `shots/v25/qa-report.json` にあります。
+
+---
+
+# Phase 3 の追加：経済連携アダプター（bridge）と出来事（event）
+
+## 役割の分担
+
+```
+ [経済（正本）]  rev85 の処理（将来）／ econ-mock.js（いまの試作）
+      ▲ 意図（intent）               │ 出来事（events）と状態の写し（snapshot）
+      │                              ▼
+ [bridge = CE.EconAdapter]  request(intent) → { ok, error, events, applied }
+      ▲                              │ CityMap.applyEvents(events)
+      │ 操作要求                     ▼
+ [ナビゲーションUI]            [地図（描画）]  所有・看板・店舗・建設中・施設の位置
+```
+
+- 地図からは、現金・株・借入を直接変えません。地図が出すのは**意図**だけです。取引の確定・権限・資金の確認は経済側が行います。
+- **失敗したとき**（`ok: false`）は出来事を返さないので、景観も所有状態も変わりません。テストでは、資金不足の取得で地図と現金が変わらないことを確認しました。
+- **出来事は `eventId` で一度だけ適用します。** 同じ出来事が2回届いても、再読み込みの後でも、二重には適用しません（適用済みのIDは `CityState.applied` に保存）。
+
+## 意図（intent）
+
+| kind | 引数 | 経済側の確認（試作） | 返す出来事 |
+|---|---|---|---|
+| `buyStock` / `sellStock` | companyId, shares | 現金、保有株数 | `trade`、50%を超えたら `companyAcquired` |
+| `tob` | companyId | 「大株主」の段階、資金（プレミアム込み） | `trade`, `companyAcquired` |
+| `borrow` / `repay` | amount / loanId | 銀行が使える段階か、融資枠、現金 | `loan` / `repaid` |
+| `buyProperty` / `sellProperty` | parcelId, value / buyer | 不動産投資の段階（小物件は除く）、現金、保有 | `ownerChanged` |
+| `openStore` / `closeStore` | parcelId / facilityId | 「経営者」、創業済み、資金 | `storeOpened` / `storeClosed` |
+| `moveHQ` | parcelId | 創業済み、費用 | `hqMoved` |
+| `redevelop` | parcelId, type, floors | 「経営者」、自社の物件、資金 | `constructionStarted`（2週後に `constructionCompleted`） |
+| `setInvDept` | — | 「経営者」 | `deptOpened` |
+| `nextWeek` | — | （試作の模擬操作） | `week`、完成した建物の `constructionCompleted` |
+
+## 出来事（event）と地図の反映
+
+すべての出来事は `{ eventId, type, week, ... }` という形です。
+
+| type | 地図の変化 |
+|---|---|
+| `ownerChanged` { parcelId, to, from } | 所有者が変わる。屋上の看板が新しい所有者のロゴになる。自社は金、ライバルは赤のマーカー |
+| `companyAcquired` { entityId, parent } | 買収された会社が持つすべての建物の看板が、グループ（親会社）のロゴに変わる。ID は変わらない |
+| `companyReleased` { entityId } | 看板が元の会社のロゴに戻る |
+| `storeOpened` / `storeClosed` | 店先の看板と日よけが付く／シャッターが下りる。店舗マーカー |
+| `hqMoved` { parcelId } | 本社の facilityId `hq` が新しい建物に移る |
+| `constructionStarted` / `constructionCompleted` | 足場とクレーン（buildingId の世代が1つ増える）／完成した建物 |
+| `vacancyChanged` { parcelId, ratio } | テナント募集の垂れ幕、空室率バッジ |
+| `trade`, `loan`, `repaid`, `week`, `stageUp`, `deptOpened` | 地図は変わらない（上部の現金・純資産と通知だけを更新） |
+
+## 追加した CityMap API
+
+| 関数 | 内容 | 失敗時 |
+|---|---|---|
+| `applyEvents(events)` | 出来事を適用し、適用した eventId の一覧を返す | 不明な建物・施設を指す出来事は適用しない（記録もしない） |
+| `setEntityParent(entityId, parentId)` | 経済主体の親会社を設定し、看板を変える | 未知の entityId は `false` |
+| `getEntity(entityId)` | 経済主体（名前・ロゴ・親会社） | 未知なら `null` |
+| `pickMode(fn)` | 次のタップで選んだ建物を `fn` に渡す（本社の移転先選びなど） | `pickMode(null)` で取り消し |
+| `camera()` / `setCamera(cam, ms)` | カメラの読み取り・復元（世界地図からの再入場） | — |
+| `frameSelection('bottom' / 'side')` | シートに隠れない位置へ、選んだ建物を寄せる | 選択がなければ何もしない |
+| `selected` | 選択中の建物（IDつき） | なければ `null` |
+
+既存の API（`setOwner`, `moveFacility`, `openStore`, `closeStore`, `rebuild`, `setConstruction`, `setVacancy`, `focus`, `exportState`, `importState`, `resetState`, `onOpen`）は、引数も戻り値も Phase 2.5 のまま変えていません。
+
+## 状態の引き継ぎ（Phase 3 で確認したこと）
+
+次の操作の後も、所有・看板・店舗・施設の位置・建設中の状態がそのまま残ることを、自動テストで確認しました。
+
+- デザインの切り替え（A/B/C）
+- 時間帯の切り替え（昼・夕・夜）
+- 描画品質の切り替え
+- 世界地図から東京に入り直す
+- 描画コンテキストの喪失と復旧
+
+不具合を1件見つけて直しました。状態を「元に戻す」または「読み込む」と、生成側が古い状態オブジェクトを参照し続け、その後の出店が地図に出ませんでした。生成側に「常にいまの状態を見る窓（`STATE_VIEW`）」を渡すようにしています。
+
+テストの状態は、通常の遊びと別の保存キー（`-test`）に置きます。URL に `#qa` を付けた場合です。

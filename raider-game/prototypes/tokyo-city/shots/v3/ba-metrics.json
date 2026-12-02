@@ -1,0 +1,142 @@
+{
+ "before_v25": {
+  "overview": {
+   "tris": 208551,
+   "calls": 92
+  },
+  "mid": {
+   "tris": 266240,
+   "calls": 100
+  },
+  "max": {
+   "tris": 288862,
+   "calls": 56
+  },
+  "d-marunouchi": {
+   "tris": 306108,
+   "calls": 112
+  },
+  "d-nihonbashi": {
+   "tris": 276171,
+   "calls": 97
+  },
+  "d-ginza": {
+   "tris": 221390,
+   "calls": 79
+  },
+  "d-shibuya": {
+   "tris": 276300,
+   "calls": 102
+  },
+  "d-shinjuku": {
+   "tris": 432554,
+   "calls": 114
+  },
+  "d-bay": {
+   "tris": 199693,
+   "calls": 86
+  },
+  "d-tama": {
+   "tris": 378868,
+   "calls": 96
+  },
+  "edge-west": {
+   "tris": 147480,
+   "calls": 75
+  },
+  "edge-north": {
+   "tris": 143307,
+   "calls": 91
+  },
+  "t-dusk": {
+   "tris": 302062,
+   "calls": 106
+  },
+  "t-night": {
+   "tris": 302062,
+   "calls": 107
+  },
+  "t-day": {
+   "tris": 302062,
+   "calls": 107
+  },
+  "noui-overview": {
+   "tris": 208551,
+   "calls": 93
+  },
+  "portrait-overview": {
+   "tris": 167889,
+   "calls": 70
+  },
+  "portrait-noui": {
+   "tris": 167889,
+   "calls": 70
+  }
+ },
+ "after_v3": {
+  "overview": {
+   "tris": 248207,
+   "calls": 101
+  },
+  "mid": {
+   "tris": 285374,
+   "calls": 121
+  },
+  "max": {
+   "tris": 311386,
+   "calls": 69
+  },
+  "d-marunouchi": {
+   "tris": 322252,
+   "calls": 137
+  },
+  "d-nihonbashi": {
+   "tris": 290237,
+   "calls": 117
+  },
+  "d-ginza": {
+   "tris": 238392,
+   "calls": 99
+  },
+  "d-shibuya": {
+   "tris": 315366,
+   "calls": 123
+  },
+  "d-shinjuku": {
+   "tris": 472118,
+   "calls": 135
+  },
+  "d-bay": {
+   "tris": 93217,
+   "calls": 93
+  },
+  "d-tama": {
+   "tris": 188292,
+   "calls": 98
+  },
+  "edge-west": {
+   "tris": 187736,
+   "calls": 87
+  },
+  "edge-north": {
+   "tris": 165131,
+   "calls": 110
+  },
+  "t-dusk": {
+   "tris": 315806,
+   "calls": 129
+  },
+  "t-night": {
+   "tris": 315806,
+   "calls": 130
+  },
+  "t-day": {
+   "tris": 315806,
+   "calls": 130
+  },
+  "noui-overview": {
+   "tris": 248207,
+   "calls": 102
+  }
+ }
+}

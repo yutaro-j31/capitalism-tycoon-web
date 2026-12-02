@@ -405,7 +405,7 @@ CE.makeFacadeTextures = function (renderer) {
 };
 CE.makeFacadeMaterial = function (theme, tex, envMap, litHex) {
   const T = theme.mat, lam = theme.lambert, M = lam ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial, A = CE.ATLAS;
-  const p = { vertexColors: true, map: tex }; if (!lam) Object.assign(p, { roughness: T.wallR, metalness: 0, envMap: T.glassEnv > 0 ? envMap : null, envMapIntensity: T.glassEnv });
+  const p = { vertexColors: true, map: tex }; if (!lam) Object.assign(p, { roughness: T.wallR, metalness: 0, envMap: T.glassEnv > 0 ? (envMap || null) : null, envMapIntensity: T.glassEnv });
   const m = new M(p); if (theme.flat) m.flatShading = true;
   const lit = new THREE.Color(litHex || '#ffd9a1'), st = A.cell + A.pad * 2, W = st * A.cols, H = st * A.rows;
   m.onBeforeCompile = sh => {

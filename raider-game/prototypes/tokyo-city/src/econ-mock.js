@@ -32,7 +32,7 @@ CE.MockGame = class {
     this.R = CE.rng((seed || 2027) ^ 0x2545f491);
     const R = this.R;
     this.s = {
-      week: 1, year: 2027, month: 1, stage: 3, founded: true, cash: 80e8, loans: [], holdings: {}, props: {}, invDept: false,
+      week: 1, year: 2027, month: 1, stage: 3, founded: true, cash: 150e8, loans: [], holdings: {}, props: {}, invDept: false,
       companies: [
         { id: 'c1', name: '新宿ホールディングス', tk: '8001', ind: '不動産', entity: 'ent.rival.shinjuku', price: 2150, shares: 4.0e6, own: 0, logo: '#c0392b', mark: '新' },
         { id: 'c2', name: '大手町重工', tk: '7011', ind: '鉄鋼', entity: 'ent.rival.otemachi', price: 3480, shares: 3.1e8, own: 0, logo: '#2c3e50', mark: '大' },
