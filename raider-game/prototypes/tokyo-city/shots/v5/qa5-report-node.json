@@ -1,9 +1,9 @@
 {
  "section": "node",
- "when": "2026-12-03T05:21:56.080Z",
+ "when": "2026-12-03T06:27:08.613Z",
  "summary": {
-  "成功": 18,
-  "未実施": 2
+  "成功": 19,
+  "未実施": 1
  },
  "results": [
   {
@@ -586,7 +586,7 @@
    "name": "アダプタの処理時間（Node、1 スナップショット）",
    "status": "成功",
    "detail": {
-    "msPerRun": 0.65,
+    "msPerRun": 0.76,
     "bytes": 15011,
     "candidates": 60
    }
@@ -599,15 +599,24 @@
   },
   {
    "id": "B0-26",
-   "name": "qa4 / qa3 の回帰",
-   "status": "未実施",
-   "detail": "REG に qa4 と qa3 の結果がない"
+   "name": "qa4 / qa3 の回帰（失敗 0）",
+   "status": "成功",
+   "detail": {
+    "qa4": {
+     "成功": 34,
+     "未実施": 1
+    },
+    "qa3": {
+     "成功": 62,
+     "未検証": 1
+    }
+   }
   }
  ],
  "perf": {
-  "adapterAllSnapshotsMs": 150,
+  "adapterAllSnapshotsMs": 149,
   "snapshots": 39,
-  "adapterRunMs": 0.65,
+  "adapterRunMs": 0.76,
   "snapshotBytes": 15011,
   "candidates": 60,
   "areaDiff": [

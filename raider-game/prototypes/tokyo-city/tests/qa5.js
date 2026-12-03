@@ -216,7 +216,10 @@ async function browserTests() {
   if (SECTION === 'all' || SECTION === 'node') { const REG = process.env.REG; const rd = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
     const q4 = REG && rd(path.join(REG, 'qa-report.json')), q3 = REG && rd(path.join(REG, 'reg3', 'qa-report.json'));
     if (!q4 || !q3) T('B0-26', 'qa4 / qa3 の回帰', '未実施', 'REG に qa4 と qa3 の結果がない');
-    else { const cnt = r => (r.results || r.tests || []).reduce((m, x) => (m[x.status || x.result] = (m[x.status || x.result] || 0) + 1, m), {}); const c4 = cnt(q4), c3 = cnt(q3);
-      ok('B0-26', 'qa4 / qa3 の回帰（失敗 0）', !c4['失敗'] && !c3['失敗'] && !c3.failed && !c4.failed, { qa4: c4, qa3: c3 }); } }
+    else { /* both reports are objects keyed by test id ({id: {result}}); an empty count must not pass */
+      const rows = r => Array.isArray(r) ? r : Array.isArray(r.results) ? r.results : Object.values(r).filter(x => x && typeof x === 'object' && 'result' in x);
+      const cnt = r => rows(r).reduce((m, x) => (m[x.result || x.status] = (m[x.result || x.status] || 0) + 1, m), {}); const c4 = cnt(q4), c3 = cnt(q3);
+      const total = c => Object.values(c).reduce((a, b) => a + b, 0), bad = c => Object.keys(c).filter(k => /失敗|fail|FAIL|エラー/.test(k)).reduce((a, k) => a + c[k], 0);
+      ok('B0-26', 'qa4 / qa3 の回帰（失敗 0）', total(c4) > 0 && total(c3) > 0 && !bad(c4) && !bad(c3), { qa4: c4, qa3: c3 }); } }
   const c = results.reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {}); console.log('SUMMARY', JSON.stringify(c)); fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), summary: c, results, perf }, null, 1));
 })().catch(e => { console.error('FATAL', e); process.exit(1); });
