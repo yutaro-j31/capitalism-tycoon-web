@@ -37,7 +37,8 @@
   /* ---------- state ---------- */
   /* ?city=qa-ny / qa-hk / qa-ldn opens a small engine test area (not a real city build); default Tokyo */
   const CITYQ = (/[?&#]city=([a-z-]+)/.exec(location.href) || [])[1];
-  const PMIG = CE.migrateProfile(CE.PROFILES[CITYQ] || CE.PROFILES.tokyo), PROFILE = PMIG.profile;
+  const SEEDQ = +((/[?&#]seed=(\d+)/.exec(location.href) || [])[1] || 0); /* QA: determinism across seeds (the profile's own seed otherwise) */
+  const PMIG = CE.migrateProfile(CE.PROFILES[CITYQ] || CE.PROFILES.tokyo), PROFILE = SEEDQ ? Object.assign({}, PMIG.profile, { seed: SEEDQ }) : PMIG.profile;
   const PCHECK = CE.validateProfile(PROFILE); PCHECK.migration = { from: PMIG.from, to: PMIG.to, changes: PMIG.changes }; /* a city is data: check it before generating anything */
   if (!PCHECK.ok) { fatal('都市データ（プロファイル）に誤りがあります', PCHECK.errors.join(' / ')); return; }
   const st = { style: 'B', time: 'day', labels: 'auto', markers: true, anim: true, fps: false };
@@ -224,7 +225,7 @@
   function buildMarkers() {
     const host = $('#markers'); host.innerHTML = ''; markers = [];
     const add = (rec, kind, prio, extra) => {
-      const el = document.createElement('button'); el.type = 'button';
+      const el = document.createElement('button'); el.type = 'button'; if (rec.parcelId) el.dataset.pid = rec.parcelId;
       const f = rec.fac, cat = f ? f.cat : kind === 'prop' ? 'prop' : 'landmark';
       if (kind === 'land') { const ld = rec.land || { phase: 'none' }, ph = ld.phase, mine = ld.owner === 'ent.player', txt = LAND_PH[ph] || ph, pct = ph === 'build' || ph === 'halt' ? ` ${Math.round((ld.progress || 0) * 100)}%` : '';
         el.className = 'mk fac c-land ph-' + ph + (mine ? ' owned' : '') + ' small'; el.dataset.phase = ph;

@@ -185,3 +185,13 @@
 不具合を1件見つけて直しました。状態を「元に戻す」または「読み込む」と、生成側が古い状態オブジェクトを参照し続け、その後の出店が地図に出ませんでした。生成側に「常にいまの状態を見る窓（`STATE_VIEW`）」を渡すようにしています。
 
 テストの状態は、通常の遊びと別の保存キー（`-test`）に置きます。URL に `#qa` を付けた場合です。
+
+# Phase 4 の追加：土地・建設・分筆統合
+
+詳しくは `docs/LAND-LIFECYCLE.md`、経済とのつなぎ方は `docs/ECON-BRIDGE-PLAN.md`。
+
+- CityState は version 2：`topo`（分筆・統合のログ）、`links`、`groups`、`builds`（着工ごとの建物世代）、`gens`（区画ごとの最大世代）、`tseq`（新しい区画番号）を追加。v1 のセーブは読み込み時に補い、`stateMigrated` を記録します。
+- 区画 ID の意味は変えません。分筆・統合で生まれた区画は `<city>.<district>.t<n>`。退役した ID は `city.retired` に残り、再利用しません。
+- 更地の `buildingId` は `null`（記録の id は `P:<parcelId>`）。建物 ID は `B:<parcelId>:<gen>`。
+- 追加した API：`getParcel`、`getVacantParcels`、`canSplit`、`isAdjacent`、`previewPlan`、`clearPreview`、`preview`、`resync`、`landStages`、`rebuildStats`。
+- `applyEvents` は landState を区画ごとの `rev` で判定し、まとめて 1 回だけ描き直します（変わったチャンクだけ）。拒否したものは `done.rejected` に返します。

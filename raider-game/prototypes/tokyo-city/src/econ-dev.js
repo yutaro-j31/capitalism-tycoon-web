@@ -40,9 +40,11 @@
     for (const q of parcels || []) s.sites.push(this.siteGen(q));
   };
   P.siteGen = function (q) { /* rev85 siteGen with the map's parcel instead of a random area; zone is the parcel's zoning */
-    const h = H('tyo:site:' + q.parcelId), zone = q.zone || 'com', Z = ZONE[zone], risky = q.risky != null ? !!q.risky : (h >>> 13) % 100 < 12;
-    return { id: 'Ltyo' + q.parcelId.split('.').slice(1).join('_'), city: 'tyo', n: `東京${q.districtName || ''}の用地`, zone, area: Math.round(q.area), far: +(Z.far[0] + ((h >>> 9) % 10) / 10 * (Z.far[1] - Z.far[0])).toFixed(1),
-      pxm2: +(landYen('tyo', zone) / 1e8 * (risky ? .8 : 1) * (.85 + ((h >>> 17) % 30) / 100)).toFixed(6), risky, parcels: [q.parcelId], part: null };
+    const ct = q.city || 'tyo', cn = (CE.MOCK_CITIES || []).find(c => c.id === ct), h = H((ct === 'tyo' ? 'tyo' : ct) + ':site:' + q.parcelId), zone = q.zone || 'com', Z = ZONE[zone], risky = q.risky != null ? !!q.risky : (h >>> 13) % 100 < 12;
+    /* the site id carries the game city AND the map city (parcelId's first part), so two maps never share a site id */
+    const mapCity = q.parcelId.split('.')[0], tail = q.parcelId.split('.').slice(1).join('_');
+    return { id: 'L' + ct + (mapCity === 'tokyo' ? '' : '_' + mapCity.replace(/[^a-z0-9]/g, '')) + tail, city: ct, n: `${cn ? cn.n : ct}${q.districtName || ''}の用地`, zone, area: Math.round(q.area), far: +(Z.far[0] + ((h >>> 9) % 10) / 10 * (Z.far[1] - Z.far[0])).toFixed(1),
+      pxm2: +(landYen(ct, zone) / 1e8 * (risky ? .8 : 1) * (.85 + ((h >>> 17) % 30) / 100)).toFixed(6), risky, parcels: [q.parcelId], part: null };
   };
   P.sitePrice = function (st) { const g = this.s.devGame; return pxR(st.area * st.pxm2 * (1 + .04 * (g.gdp - 2.5))); };
   P.devCash = function () { return this.s.cash / 1e8; };

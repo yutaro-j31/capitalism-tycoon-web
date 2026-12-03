@@ -101,3 +101,29 @@
 いずれも、本編側の都市データ（`CITIES` の id）と地図の `cityId` を対応させる必要があります。地図は本編の都市一覧を読み取り専用で写しています（`CE.MOCK_CITIES`）。
 
 **量産の前提**：東京の品質確定と共通エンジンの固定を先に済ませ、そのうえで Owner の承認を得てから量産に入ります。
+
+# Phase 4 の追加：スキーマ version 2
+
+`CE.PROFILE_SCHEMA_VERSION = 2`。version 1 のプロファイルは `CE.migrateProfile(p)` が読み込み時に変換します（`{profile, from, to, changes}` を返し、画面の検証記録に残ります）。
+
+| 項目 | 内容 | 検証 |
+|---|---|---|
+| `gameCityId` | 本編 rev85 の都市 ID（`tyo` など）。`CE.CITY_ID_MAP`（`tokyo↔tyo`、`qa-ny↔nyc`、`qa-hk↔hkg`、`qa-ldn↔lon`）で明示的に対応 | 本編の 26 都市にあること、対応表と一致すること |
+| `style.drive` | `left` / `right`。車線の側、進行方向、停止線（交差点に入ってくる側）、カーブの車線、バス停（歩道側）に反映 | 2 値のどちらか |
+| `vacantSites` | 更地にする検証用区画：`{id, at:[x,z], district, zone, minArea, maxArea, pair?}`。`pair` は区画を 2 つに割って隣接ペアにする | 用途地域・地区・面積 |
+| `rotGrid` | 回転した格子：`{name, cx, cz, rot, len:[Lu,Lv], step:[su,sv], cls:[a,b]}` | 数値、間隔 ≥12 m、道路種別 |
+| `roadGraph` | 不規則な道路網：`{nodes:[[x,z]...], edges:[[i,j,cls,midpts?]...], names?}`。T 字路・十字路・行き止まりを数えて `graphJunctions` に出す | 辺の端点が節点にあること |
+| `terrain.features[].type = 'slope'` | 急斜面：`{h, base?, dir:[dx,dz], rect, feather}`。`dir` の向きに上る | h・dir・rect、高さ 0〜160 m |
+| `terrain.features[].type = 'terrace'` | 段地：`{h, step, dir, rect, feather, riser?}`。平らな段と短い急な立ち上がり。段の境に擁壁を自動で立てる（`retainingWalls`） | step > 0・rect |
+| `terrain.fineFrom` / `grassX` | 地形メッシュを細かくする開始位置、草地の色の帯（以前は東京の値を直書きしていた） | 任意 |
+
+## QA プロファイル（`?city=` で選ぶ。都市の本制作ではありません）
+
+東京の配置をそのまま使い、西側（多摩）だけ 1 つの機能に入れ替えています。建物は日本の素材のままで、NY・香港・ロンドンの街ではありません。
+
+| `?city=` | 確かめること | 主な値 |
+|---|---|---|
+| `qa-ny` | 右側通行、29° 回転した格子（大通り＋通り）、格子を斜めに横切る大通り | `drive:'right'`、`rotGrid`、斜めの曲線 |
+| `qa-hk` | 急斜面（30→140 m）と段地（6 m × 5 段）、擁壁、川を渡る橋（既存の川） | `slope` + `terrace` |
+| `qa-ldn` | 不規則な道路網（T 字路 3、十字路 2、行き止まり 3）、曲がった道 | `roadGraph` |
+

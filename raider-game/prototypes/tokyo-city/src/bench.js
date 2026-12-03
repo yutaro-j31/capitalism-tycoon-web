@@ -1,6 +1,6 @@
 /* =====================================================================
    On-device performance test (設定 > 実機性能テスト, or ?bench=1).
-   Runs 8 scripted scenes, forcing a render every frame, and records per
+   Runs 10 scripted scenes (Phase 4 adds a vacant-parcel focus and 10-20 concurrent projects), forcing a render every frame, and records per
    scene: average / lowest FPS, mean and 95th-percentile frame time,
    triangles, draw calls and the render resolution. Only values the
    browser actually reports are recorded: device temperature and GPU
@@ -17,9 +17,19 @@ CE.Bench = (function () {
     { id: 'rotate', name: 'カメラの連続回転', start: C => C.set({ tx: -60, tz: -30, span: 300, pitch: ISO }), tick: (C, t) => C.set({ yaw: PI / 4 + t * 0.9 }) },
     { id: 'landmark', name: 'ランドマークへのフォーカス', start: () => CityMap.focus('tokyoTower'), tick: (C, t, s) => { const k = Math.floor(t / 2.2) % 3; if (k !== s.k) { s.k = k; C.close(); CityMap.focus(['tokyoTower', 'tocho', 'skytree'][k]); } } },
     { id: 'select', name: '建物の選択と解除', start: C => C.set({ tx: -60, tz: -40, span: 300, yaw: PI / 4, pitch: ISO }), tick: (C, t, s) => { const k = Math.floor(t / 0.6); if (k !== s.k) { s.k = k; if (k % 2) C.close(); else CityMap.focus(['hq', 'bank', 'exchange', 'ib', 'news'][(k / 2) % 5]); } } },
+    /* Phase 4: land cases. The construction load runs on the prototype's mock economy and map state, which are saved first and restored afterwards */
+    { id: 'vacant', name: '更地の選択（Phase 4）', start: C => { const v = CityMap.getVacantParcels()[0]; if (v) CityMap.focus(v.parcelId); } },
+    { id: 'construct', name: '複数工事＋週ごとの更新（Phase 4・試作の経済）', start: C => { landLoad(); C.close(); C.set({ tx: -60, tz: -40, span: 900, yaw: PI / 4, pitch: ISO }); }, tick: (C, t, s) => { const k = Math.floor(t); if (k !== s.k) { s.k = k; const B = window.__bridge; if (B) B.request({ kind: 'nextWeek' }); } } },
     { id: 'idle', name: 'アイドル（操作なし・描画抑制あり）', idle: true, start: C => { C.close(); C.set({ tx: -60, tz: -40, span: 300, yaw: PI / 4, pitch: ISO }); } },
     { id: 'daynight', name: '昼夜の切り替え', start: C => C.set({ tx: -60, tz: -40, span: 300, yaw: PI / 4, pitch: ISO }), tick: (C, t, s) => { const k = Math.floor(t / 1.5) % 3; if (k !== s.k) { s.k = k; C.time(['day', 'dusk', 'night'][k]); } } },
   ];
+  let landKeep = null; /* map + mock economy before the construction load */
+  function landLoad() { const M = window.CityMap, G = window.__mock, B = window.__bridge; if (!M || !G || !B || landKeep) return; landKeep = { map: M.exportState(), econ: JSON.stringify(G.s) };
+    G.s.cash += 2000e8; if (!G.s.invDept) B.request({ kind: 'setInvDept' }); const kinds = { com: 'office', res: 'resi', ind: 'logi' };
+    for (const v of M.getVacantParcels()) { const st = G.siteByParcel(v.parcelId); if (st) B.request({ kind: 'devBuy', siteId: st.id, dd: false }); }
+    for (const v of M.getVacantParcels()) if (v.area >= 300 && M.canSplit(v.parcelId).ok) { const d = G.devByParcel(v.parcelId); if (d) B.request({ kind: 'qaSplit', devId: d.id, mapOk: true }); }
+    for (const v of M.getVacantParcels()) { const d = G.devByParcel(v.parcelId); if (d && d.st === 'land') B.request({ kind: 'devStart', devId: d.id, devKind: kinds[d.site.zone] || 'parking', grade: 'std', f: 1, how: 'hold' }); } }
+  async function landRestore() { if (!landKeep) return; const M = window.CityMap, G = window.__mock; G.s = JSON.parse(landKeep.econ); await M.importState(landKeep.map); await M.resync(G.landSnapshot()); landKeep = null; }
   const q = (a, p) => { if (!a.length) return 0; const b = a.slice().sort((x, y) => x - y); return b[Math.min(b.length - 1, Math.floor(p * b.length))]; };
   function device(C) {
     const gl = C.renderer.getContext(); let gpu = '取得不可（ブラウザが公開していません）';
@@ -51,9 +61,10 @@ CE.Bench = (function () {
       const span = (r.ts[r.ts.length - 1] - r.ts[0]) / 1000 || dur, gl = C.renderer.getContext();
       res.push({ id: T.id, name: T.name, frames: r.ft.length, avgFps: +(r.ft.length / span).toFixed(1), minFps, frameMs: +(r.ft.reduce((a, b) => a + b, 0) / r.ft.length).toFixed(1), p95Ms: +q(r.ft, 0.95).toFixed(1), low1Fps: (() => { const sorted = r.ft.slice().sort((a, b) => b - a), k = Math.max(1, Math.floor(sorted.length * 0.01)), m = sorted.slice(0, k).reduce((a, b) => a + b, 0) / k; return +(1000 / m).toFixed(1); })(), maxMs: +Math.max(...r.ft).toFixed(1), trisAvg: Math.round(r.tris.reduce((a, b) => a + b, 0) / r.tris.length), trisMax: Math.max(...r.tris), callsAvg: Math.round(r.calls.reduce((a, b) => a + b, 0) / r.calls.length), callsMax: Math.max(...r.calls), resolution: `${gl.drawingBufferWidth}x${gl.drawingBufferHeight}`, dpr: C.dpr, geometries: C.renderer.info.memory.geometries, textures: C.renderer.info.memory.textures });
     }
+    const projects = landKeep ? window.__mock.s.devp.filter(d => d.st === 'build' || d.st === 'done').length : 0; await landRestore();
     C.close(); C.time(keep.time); C.set(keep.cam); C.forceDirty = false; C.st.benchLock = false; C.st.anim = keep.anim; if (C.rt) C.rt.animate = keep.anim;
     const heap = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) + ' MB（JavaScript ヒープ。端末のメモリ使用量ではありません）' : '取得不可';
-    return { kind: 'tokyo-city-bench', version: '2.5', date: new Date().toISOString(), device: device(C), results: res, memory: { threeGeometries: C.renderer.info.memory.geometries, threeTextures: C.renderer.info.memory.textures, jsHeap: heap }, notMeasured: ['端末温度（ブラウザから取得できません）', 'GPUメモリ（ブラウザから取得できません）'], note: '各テスト5秒（開始0.8秒は除外）。操作中のテストは毎フレーム描画を強制し、描画解像度の自動調整は止めて計測。アイドルのテストは描画の強制をせず、5秒間に実際に描画したフレーム数を数える（描画抑制の確認）。1% low ＝ 遅い順に上位1%のフレーム時間の平均から求めたFPS。最低FPS ＝ 1秒ごとの区間で最も少ないフレーム数。' };
+    return { kind: 'tokyo-city-bench', version: '4.0', landProjects: projects, date: new Date().toISOString(), device: device(C), results: res, memory: { threeGeometries: C.renderer.info.memory.geometries, threeTextures: C.renderer.info.memory.textures, jsHeap: heap }, notMeasured: ['端末温度（ブラウザから取得できません）', 'GPUメモリ（ブラウザから取得できません）'], note: '各テスト5秒（開始0.8秒は除外）。操作中のテストは毎フレーム描画を強制し、描画解像度の自動調整は止めて計測。アイドルのテストは描画の強制をせず、5秒間に実際に描画したフレーム数を数える（描画抑制の確認）。1% low ＝ 遅い順に上位1%のフレーム時間の平均から求めたFPS。最低FPS ＝ 1秒ごとの区間で最も少ないフレーム数。' };
   }
   function toText(R) {
     const d = R.device, L = [`東京3D都市マップ 実機性能テスト（Phase ${R.version}）`, `日時: ${R.date}`, `端末: ${d.ua}`, `画面: ${d.screen} / 表示領域 ${d.viewport} / 端末DPR ${d.nativeDpr}`, `GPU: ${d.gpu} (${d.webgl})`, `デザイン: ${d.style}  LOD方式: ${d.lodMode}`, ''];

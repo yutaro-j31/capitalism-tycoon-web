@@ -20,10 +20,11 @@ app = '\n'.join(open(os.path.join(SRC, f), encoding='utf-8').read() for f in ORD
 for bad in ('</script', '<!--'):
     assert bad not in app, bad
 body = shell + '\n<script>/* three.js r160 — MIT License, Copyright 2010-2023 three.js authors */\n' + three + '\n</script>\n<script>\n' + app + '\n</script>\n'
-os.makedirs(os.path.join(HERE, 'dist'), exist_ok=True)
+DIST = os.environ.get('DIST') or os.path.join(HERE, 'dist')  # DIST=... builds elsewhere (tests running on dist/ are not disturbed)
+os.makedirs(DIST, exist_ok=True)
 full = ('<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">\n'
         '</head>\n<body>\n' + body + '</body>\n</html>\n')
-open(os.path.join(HERE, 'dist', 'tokyo-city.html'), 'w', encoding='utf-8').write(full)
-open(os.path.join(HERE, 'dist', 'tokyo-city.artifact.html'), 'w', encoding='utf-8').write(body)
+open(os.path.join(DIST, 'tokyo-city.html'), 'w', encoding='utf-8').write(full)
+open(os.path.join(DIST, 'tokyo-city.artifact.html'), 'w', encoding='utf-8').write(body)
 print('dist/tokyo-city.html', len(full.encode('utf-8')), 'bytes')
