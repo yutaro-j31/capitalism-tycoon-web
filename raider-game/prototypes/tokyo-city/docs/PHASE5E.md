@@ -206,8 +206,18 @@ seed 12345 の 1,040 週：試験の操作（通常の UI のボタン）は取�
 
 ## 9. Phase 6A（CityRegistry・複数都市・NY の隔離試作）
 
-<!-- PHASE6A -->
+**未着手です。** 指示書は Phase 6A を「Phase 5E の論理ゲートの通過後」に許可しています。今回の Phase 5E は、新しい試験（E01〜E09）はすべて成功ですが、5C/5D の回帰試験 qa5c の G301・G302・G324 が、Phase 5E の仕様の変更（優先帯を層より先・第 3 層）で期待どおりにならず「失敗」のままです（§6、`docs/OWNER-DECISIONS.md` の 6）。期待条件を変えるかは Owner の判断なので、**論理ゲートは通過していない**と扱い、Phase 6A には入りませんでした。
+
+Phase 6A に入るときの出発点（現コードの調査、未実装）：
+
+- 東京の固定：`src/econ-rev85-readonly.js` の `GAME_TO_MAP = { tyo: 'tokyo' }`、`bridge/patch-rev85.py` の `__mapc` の `CITY = 'tyo'`・`CANDS`（東京の候補を埋め込み）・`alloc[CITY]`・`cities[CITY]`、`window.__b5` の地図 iframe が東京の 1 つ
+- `S.map` は形としては都市ごと（`cities.<id>`・`alloc.<id>`）なので、保存の形を変えずに都市を足せる。旧セーブ（東京だけ）はそのまま読める見込み（N01 で確かめる）
+- NY の候補・profile はまだない（`docs/NY-SPEC-GAP.md`）。CityRegistry（`tyo↔tokyo`・`nyc↔newyork`、都市ごとの profile・候補・layoutVersion・用途の対応・seed・施設 ID）を作り、上の固定を registry 経由にするのが最初の作業
+- 規模の見積もり：20〜40 時間以上（共通化・複数都市のコーディネータ・NY の街の生成・試験 N01〜N09）
 
 ## 10. 次の工程の条件
 
-<!-- NEXT -->
+1. **Owner の判断（`docs/OWNER-DECISIONS.md` の Phase 5E 1〜6）**：とくに 6（qa5c G301・G302・G324 の期待条件）。判断が出るまで論理ゲートは保留
+2. **実機の確認（OD5CD-03、Owner 担当）**：`docs/NOT-VERIFIED.txt`。Phase 5E では容量不足の警告と書き出し・読み込みのボタンが増えたので、iPhone の Safari で「書き出す」がファイルとして保存できるかも見てください
+3. 1 のあと、Phase 6A（CityRegistry → 複数都市のコーディネータ → NY の隔離試作）。NY の正式品質の確定と、次の都市の制作は Owner の別承認（OD5CD-04）
+4. 正式統合は Phase 8。それまで本編の原本・main・配布版には入れない
