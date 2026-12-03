@@ -1,0 +1,27 @@
+{
+ "section": "game",
+ "when": "2026-12-03T05:22:02.648Z",
+ "summary": {
+  "成功": 1
+ },
+ "results": [
+  {
+   "id": "B0-22",
+   "name": "本編コピーの中でアダプタを動かしても、経済状態・乱数状態・セーブ文字列が変わらない（Math.random 呼び出し 0）",
+   "status": "成功",
+   "detail": {
+    "sameState": true,
+    "sameSave": true,
+    "sameRs": true,
+    "mathRandomCalls": 0,
+    "placed": 3,
+    "deterministic": true,
+    "week": 3,
+    "gameShaBefore": "6d7cb4064b664999",
+    "gameShaAfter": "6d7cb4064b664999",
+    "errors": []
+   }
+  }
+ ],
+ "perf": {}
+}

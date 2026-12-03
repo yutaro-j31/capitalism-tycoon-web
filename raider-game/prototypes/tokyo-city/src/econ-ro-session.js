@@ -55,7 +55,7 @@
       tableFor: snap => loadTables()[slotOf(snap)] || null,
       exportTable: () => self.view && self.view.ok ? JSON.stringify(self.view.alloc.table) : null,
     };
-    function fail(error, snap) { self.error = error; self.view = { ok: false, error }; M.resync({ landRev: 0, sites: [] }); /* the map shows nothing rather than a wrong picture */ return { ok: false, error, week: snap && snap.week }; }
+    function fail(error, snap) { self.error = error; self.view = { ok: false, error }; /* the map shows nothing rather than a wrong picture; the caller gets the answer only once the map is cleared */ return Promise.resolve(M.resync({ landRev: 0, sites: [] })).then(() => ({ ok: false, error, week: snap && snap.week })); }
     function apply(out, snap) {
       self.error = null; self.view = out; const m = out.model, P = new Map(out.alloc.placements.map(p => [p.key, p]));
       const parcelsOf = key => (P.get(key) || { parcels: [] }).parcels.concat(...((P.get(key) || {}).group || []).map(g => g.parcels));

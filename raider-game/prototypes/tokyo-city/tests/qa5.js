@@ -175,7 +175,7 @@ async function browserTests() {
   await p.evaluate(() => { document.getElementById('fs-close').click(); });
   /* B0-12 adjacent vs non-adjacent merge (t4): real timeline gives the non-adjacent group; a pre-seeded external table puts both sites on adjacent pool lots */
   const r12 = await p.evaluate(async () => { const G = window.__ro; await G.show('t4-merge', 3); const g = CityMap.getSiteParcels().filter(x => x.land && (x.land.phase === 'group' || x.group)); const nonAdj = { groups: g.length, parcels: g.map(x => x.parcelId) };
-    const cands = G.candidates(); const set = cands.find(c => c.kind === 'set' && c.zone === null && /tama/.test(c.id)); if (!set) return { nonAdj, adj: 'no adjacent set in the pool' };
+    const cands = G.candidates(); const DZ = CE.Rev85RO.DISTRICT_ZONE, set = cands.find(c => c.kind === 'set' && (c.zone === 'res' || (c.zone === null && DZ[c.district] && DZ[c.district].res != null))); if (!set) return { nonAdj, adj: 'no adjacent residential set in the candidates', sets: cands.filter(c => c.kind === 'set').map(c => c.id + ':' + c.district + ':' + c.zone) };
     const fx = window.CE_RO_FIXTURES['t4-merge'].snapshots; const R = CE.Rev85RO; const t0 = R.emptyTable('tokyo', CityMap.getCity().layoutVersion);
     t0.entries['site:Ltyo0'] = { cand: set.parcels[0], parcels: [set.parcels[0]], state: 'reserve', since: 0, last: 0 }; t0.entries['site:Ltyo1'] = { cand: set.parcels[1], parcels: [set.parcels[1]], state: 'reserve', since: 0, last: 0 };
     let table = t0, prev = null, out = null; for (let i = 0; i < fx.length; i++) { out = R.run(fx[i], cands, table, { prevSnap: prev }); table = out.alloc.table; prev = fx[i]; }

@@ -1,0 +1,22 @@
+{
+ "section": "browser",
+ "when": "2026-12-03T05:26:39.790Z",
+ "results": [
+  {
+   "id": "CAND",
+   "name": "開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画）",
+   "status": "成功",
+   "detail": {
+    "n": 60,
+    "kinds": {
+     "set": 3,
+     "pool-parking": 45,
+     "qa-site": 7,
+     "pool-construction": 5
+    },
+    "sameAsSavedFile": true
+   }
+  }
+ ],
+ "perf": {}
+}
