@@ -68,6 +68,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     'land.merge': { label: '用地の統合', ref: '不動産開発＞用地統合（devmerge: devMerge(aId, bId)）', inv: true, st: 'mock' },
     'land.dev': { roView: true, label: '開発案件の一覧', ref: '本社＞投資部＞不動産開発（devBox）', inv: true, st: 'mock' },
     'land.sell': { label: '建物を売却', ref: '本編の物件一覧＞売却（psell: 本社が持つ竣工物件だけ）', inv: true, st: 'bridge' },
+    'land.game': { label: '本編の開発画面で開く', ref: '本社 › 投資 › 不動産開発（devBox）／支配下の会社は 事業タブ（ctab ops）', st: 'bridge' }, /* 5D B4: bridge only */
     'land.qa': { label: '試作/QA ツール', ref: '本編にない機能（分筆・解体・任意売却・中断・早送り・詐欺の発生）', st: 'qa' },
   };
   const BY_CAT = { own: ['hq.grp', 'hq.inv', 'hq.acc', 'hq.hr', 'hq.board', 'hq.subs', 'hq.move'], exchange: ['ex.list', 'ex.trade', 'ex.port'], bank: ['bank.loan', 'bank.repay', 'co.detail'], ib: ['co.detail', 'co.holders', 'co.tob'], rival: ['co.detail', 'co.holders', 'co.tob', 'co.manage'],
@@ -85,9 +86,12 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   /* which company (mock) stands behind a building */
   const companyOf = rec => { if (!rec) return null; const e = rec.owner || (rec.fac && rec.fac.entity); return G.s.companies.find(c => c.entity === e) || null; };
   const LAND_FNS = { none: ['land.info', 'land.buy'], dd: ['land.info', 'land.progress', 'land.plan', 'land.qa'], land: ['land.plan', 'land.info', 'land.merge', 'land.qa'], build: ['land.progress', 'land.info', 'land.qa'], halt: ['land.progress', 'land.info', 'bank.loan', 'land.qa'], done: ['land.info', 'land.qa'], sold: ['land.info'], group: ['land.info'] };
-  const fnsFor = rec => { if (rec.lot && rec.lot.vacant) { const ld = landOf(rec); const ids = (LAND_FNS[ld.phase] || ['land.info']).slice(); if (CE.BRIDGE && ld.phase === 'done' && ld.propId && (G.s.props || []).some(q => q.id === ld.propId && q.own === 'P')) ids.push('land.sell'); return CE.ECON ? ids.filter(i => i !== 'land.qa').concat(ids.includes('land.dev') ? [] : ['land.dev']) : ids; } const f = rec.fac; let ids = f ? (BY_CAT[f.cat] || []).slice() : []; if (!f || !BY_CAT[f.cat]) { ids = ['re.detail', 're.buy', 're.sell', 're.dev']; if (companyOf(rec)) ids.unshift('co.detail', 'co.tob'); }
+  const fnsFor = rec => { if (rec.lot && rec.lot.vacant) { const ld = landOf(rec); const ids = (LAND_FNS[ld.phase] || ['land.info']).slice(); if (CE.BRIDGE && ld.phase === 'done' && ld.propId && (G.s.props || []).some(q => q.id === ld.propId && q.own === 'P')) ids.push('land.sell'); if (CE.BRIDGE) ids.push('land.game'); return CE.ECON ? ids.filter(i => i !== 'land.qa').concat(ids.includes('land.dev') ? [] : ['land.dev']) : ids; } const f = rec.fac; let ids = f ? (BY_CAT[f.cat] || []).slice() : []; if (!f || !BY_CAT[f.cat]) { ids = ['re.detail', 're.buy', 're.sell', 're.dev']; if (companyOf(rec)) ids.unshift('co.detail', 'co.tob'); }
     if (f && f.cat === 'own') { /* HQ building can also be developed */ } return [...new Set(ids)]; };
 
+  /* 5D B4: what the game needs to find the screen (rev85 ids only; a mock facility has none) */
+  const gameCtx = rec => { const ent = rec && (rec.owner || (rec.fac && rec.fac.entity)), m = /^rev85\.co:(.+)$/.exec(ent || ''), ld = rec && rec.lot && rec.lot.vacant ? landOf(rec) : null, lo = ld && ld.owner;
+    return { company: m ? m[1] : null, siteId: ld && ld.siteId ? String(ld.siteId).replace(/^site:/, '') : null, devId: ld && ld.devId != null ? ld.devId : null, propId: ld ? ld.propId || null : null, owner: !lo ? null : lo === 'ent.player' ? 'P' : (/^rev85\.co:(.+)$/.exec(lo) || [])[1] || null, parcelId: rec && rec.parcelId || null }; };
   /* ---------- panel actions (the facility sheet on the map) ---------- */
   function panelHook(rec, acts, panel) {
     acts.innerHTML = '';
@@ -103,6 +107,9 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
 
   /* ---------- function screen ---------- */
   function openFn(rec, id, tab) {
+    if (CE.BRIDGE && (!/^land\./.test(id) || id === 'land.game')) { /* 5D B4: the game's OWN screen (the game decides what is open or locked, and says why) */
+      const host = window.parent && window.parent !== window ? window.parent.__atlasNav : null;
+      if (host) { const r = host.go(id, gameCtx(rec)); nav.log.push('game:' + id + ':' + (r.ok ? r.used : (r.code || 'x'))); nav.lastGame = r; if (!r.ok && r.code === 'modal-open') toast(r.error); return r; } }
     const g = gate(id, { rec, company: companyOf(rec) });
     if (id === 'st.world' && g.ok) { showWorld(); return; }
     const box = $('#fs'); nav.fs = { rec, id, tab: tab || 0, locked: !g.ok, reason: g.reason }; nav.screen = 'fs'; nav.log.push('fn:' + id + (g.ok ? '' : ':locked'));

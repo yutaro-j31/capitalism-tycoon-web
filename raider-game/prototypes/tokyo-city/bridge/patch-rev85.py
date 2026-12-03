@@ -139,7 +139,7 @@ const __mapc = (() => {
   const MAX_BYTES = 2 * 1024 * 1024, HIST = 1000, PARCELS = new Set(CANDS.flatMap(c => c.parcels)), CAND_IDS = new Set(CANDS.map(c => c.id));
   const STATES = new Set(['reserve', 'occupy', 'retain', 'release', 'merged', 'quarantine', 'vanished']);
   const kindNames = Object.fromEntries(Object.entries(DEVK).map(([k, v]) => [k, v.n]));
-  let rt = null; const stats = { runs: 0, ms: 0, maxMs: 0, gaps: [], errors: [], persists: 0, persistMs: 0, maxPersistMs: 0, bytes: 0 };
+  let rt = null; const stats = { runs: 0, ms: 0, maxMs: 0, gaps: [], errors: [], persists: 0, persistMs: 0, maxPersistMs: 0, bytes: 0, syncT: [], persistT: [] }; /* syncT / persistT: the last 1,000 durations (ms), for p50 / p95 */
   const hex = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }; /* never S.rs, never Math.random */
   const newLineage = (parent) => ({ id: parent ? parent.id : hex(16), branch: hex(8), parent: parent ? parent.branch : null, created: { week: S ? S.week : 0, at: new Date().toISOString() } });
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -204,7 +204,7 @@ const __mapc = (() => {
     if (!gap && rt.cursor && now.rev < rt.cursor.rev) gap = 'reverse';
     if (!gap && rt.cursor && now.rev === rt.cursor.rev && rt.view && rt.view.week === S.week && rt.view.gen === now.gen) return rt.view; /* nothing new */
     const out = RO.run(snap, CANDS, rt.table, { prevSnap: gap ? null : rt.prev, confirmed: RO.mapConfirmed(got), kindNames, layoutVersion: LAYOUT });
-    const ms = performance.now() - t0; stats.runs++; stats.ms += ms; stats.maxMs = Math.max(stats.maxMs, ms);
+    const ms = performance.now() - t0; stats.runs++; stats.ms += ms; stats.maxMs = Math.max(stats.maxMs, ms); stats.syncT.push(ms); if (stats.syncT.length > 1000) stats.syncT.shift();
     if (gap) { stats.gaps.push({ week: S.week, gap, reason }); if (stats.gaps.length > 50) stats.gaps.shift(); }
     if (!out.ok) { stats.errors.push({ week: S.week, reason, error: out.error }); if (stats.errors.length > 50) stats.errors.shift(); return null; }
     rt.table = out.alloc.table; if (rt.table.history && rt.table.history.length > HIST) rt.table.history.splice(0, rt.table.history.length - HIST); /* OD5B-07: optional history, newest 1,000 */
@@ -220,16 +220,17 @@ const __mapc = (() => {
       alloc: Object.assign({}, keep.alloc || {}, { [CITY]: Object.assign({}, T, { history: (T.history || []).slice(-HIST) }) }), saved: { week: S.week, gen: __b2.cursor().gen } };
     const m = Object.assign({}, keep, known); delete m.evicted; /* unknown fields are kept as they were */
     S.map = m; rt.evicted = null;
-    const ms = performance.now() - t0; stats.persists++; stats.persistMs += ms; stats.maxPersistMs = Math.max(stats.maxPersistMs, ms); return true; }
+    const ms = performance.now() - t0; stats.persists++; stats.persistMs += ms; stats.maxPersistMs = Math.max(stats.maxPersistMs, ms); stats.persistT.push(ms); if (stats.persistT.length > 1000) stats.persistT.shift(); return true; }
   /* ---- B3: the write itself. Economy first: map history is trimmed, then the map is replaced by an explicit stub; the failure is never hidden ---- */
   let lastWrite = null;
   function write(key, obj) {
     const kind = e => !e ? null : (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014 || /quota/i.test(e.message || '')) ? 'quota' : (e.name === 'SecurityError' || /denied|refus|disabled/i.test(e.message || '')) ? 'refused' : 'error';
     const tries = [], attempt = (label) => { const t = JSON.stringify(obj); try { localStorage.setItem(key, t); tries.push({ label, ok: true, bytes: t.length }); return true; } catch (e) { tries.push({ label, ok: false, bytes: t.length, error: kind(e), message: String(e && e.message || e).slice(0, 120) }); return false; } };
     let ok = attempt('full');
-    if (!ok && obj.map && obj.map.alloc && obj.map.alloc[CITY] && (obj.map.alloc[CITY].history || []).length) { const h = obj.map.alloc[CITY].history; obj.map.alloc[CITY].history = []; ok = attempt('history-trimmed'); if (!ok) obj.map.alloc[CITY].history = h; }
+    const quota = () => tries[tries.length - 1].error === 'quota'; /* trimming / evicting only helps when storage is full; a refused write is not retried */
+    if (!ok && quota() && obj.map && obj.map.alloc && obj.map.alloc[CITY] && (obj.map.alloc[CITY].history || []).length) { const h = obj.map.alloc[CITY].history; obj.map.alloc[CITY].history = []; ok = attempt('history-trimmed'); if (!ok) obj.map.alloc[CITY].history = h; }
     let evicted = null;
-    if (!ok && obj.map && rt && rt.S === obj && rt.mode !== 'future' && rt.mode !== 'quarantined') { /* economy first: the map is replaced by an explicit stub; the full map stays in memory and can be exported */
+    if (!ok && quota() && obj.map && rt && rt.S === obj && rt.mode !== 'future' && rt.mode !== 'quarantined') { /* economy first: the map is replaced by an explicit stub; the full map stays in memory and can be exported */
       const full = obj.map; evicted = { week: obj.week, reason: tries[tries.length - 1].error, bytes: JSON.stringify(full).length };
       obj.map = { schemaVersion: SCHEMA, lineage: full.lineage, cities: full.cities, evicted, alloc: undefined };
       ok = attempt('economy-only'); rt.evicted = ok ? Object.assign({ full }, evicted) : null; if (!ok) obj.map = full; }
@@ -238,14 +239,15 @@ const __mapc = (() => {
     if (!ok) { const e = new Error('save failed: ' + tries.map(t => t.label + ':' + (t.ok ? 'ok' : t.error)).join(', ')); e.name = tries[tries.length - 1].error === 'quota' ? 'QuotaExceededError' : 'Error'; throw e; } /* the game's own warning shows; the map never reports success */
     return true; }
   /* read-only check: a full B0 recomputation (no previous snapshot, no events) from a COPY of the table gives the same placement as the incremental one */
-  function verify() { const v = sync('verify'); if (!v) return { ok: false, error: 'no-view' };
-    const t = rt.table ? clone(rt.table) : null, snap = RO.extract(v.snapAll.sub, Object.assign({ source: { kind: 'verify' } }, v.snapAll.meta));
+  /* scratch: recompute from NO table at all (what an old save / an evicted map would rebuild) */
+  function verify(scratch) { const v = sync('verify'); if (!v) return { ok: false, error: 'no-view' };
+    const t = rt.table && !scratch ? clone(rt.table) : null, snap = RO.extract(v.snapAll.sub, Object.assign({ source: { kind: 'verify' } }, v.snapAll.meta));
     const full = RO.run(snap, CANDS, t, { prevSnap: null, confirmed: [], kindNames, layoutVersion: LAYOUT });
     const sig = o => RO.stable(o.alloc.placements.map(p => [p.key, p.cand, p.state]).concat(o.alloc.held.map(h => [h.key, h.state])).concat(o.alloc.unplaced.map(u => [u.key, u.reason])));
     return { ok: full.ok, same: full.ok && sig(full) === sig(v.out), placed: v.out.alloc.placements.length }; }
   const status = () => !rt || rt.S !== S ? { mode: 'none' } : { mode: rt.mode, reason: rt.reason, lineage: rt.lineage, evicted: rt.evicted ? { week: rt.evicted.week, reason: rt.evicted.reason, bytes: rt.evicted.bytes } : null, lastWrite };
   return { sync, verify, persist, write, status, validate, noteError: (reason, e) => { stats.errors.push({ reason, error: String(e && e.message || e) }); if (stats.errors.length > 50) stats.errors.shift(); },
-    stats: () => Object.assign({}, stats, { avgMs: stats.runs ? stats.ms / stats.runs : 0, gaps: stats.gaps.slice(), errors: stats.errors.slice() }),
+    stats: () => Object.assign({}, stats, { avgMs: stats.runs ? stats.ms / stats.runs : 0, gaps: stats.gaps.slice(), errors: stats.errors.slice(), syncT: stats.syncT.slice(), persistT: stats.persistT.slice() }),
     table: () => rt && rt.S === S ? rt.table : null, cursor: () => rt && rt.S === S ? rt.cursor : null, layout: LAYOUT, candHash: RO.hash(CANDS),
     raw: () => rt && rt.S === S ? (rt.raw != null ? rt.raw : rt.evicted ? rt.evicted.full : null) : null,
     /* the player confirmed: the unreadable map data is replaced by one rebuilt from the economy (the original was offered for export first) */
@@ -261,33 +263,125 @@ window.__atlasMap = Object.freeze({
   view(reason) { const v = __mapcSync(reason || 'map'); if (!v) return { ok: false, error: S ? 'map-sync-failed' : 'no-game' }; return { ok: true, out: JSON.parse(JSON.stringify(v.out)), snapAll: JSON.parse(JSON.stringify(v.snapAll)), cursor: v.cursor, gap: v.gap, events: v.events, reason: v.reason, status: __mapc.status() }; },
   info: () => ({ layoutVersion: __mapc.layout, candHash: __mapc.candHash, cursor: __mapc.cursor(), stats: __mapc.stats(), status: __mapc.status() }),
   table: () => { const t = __mapc.table(); return t ? JSON.parse(JSON.stringify(t)) : null; },
-  verify: () => __mapc.verify(),
+  verify: scratch => __mapc.verify(!!scratch),
   validate: m => __mapc.validate(m),
-  status: () => __mapc.status(),
+  status: () => { __mapcSync('status'); return __mapc.status(); }, /* the status of THIS game object (synced first) */
   rawMap: () => { const r = __mapc.raw(); return r == null ? null : JSON.stringify(r); },
   regenerate: () => { const r = __mapc.regenerate(); if (r.ok) save(); return r; },
   exportBranch: () => __mapc.exportBranch(),
   qaCursor: c => __mapc.qaCursor(c),
 });
+/* ==== Phase 5D B4: the map opens the game's OWN screens. No screen is copied and no lock is bypassed:
+   every step is the game's own act(<button>, <dataset>) -- exactly what a tap on that button runs (act -> act0 -> save -> render),
+   and a screen counts as open only if the game itself shows its tab / sub-tab button (renderTabs, renderHQ, renderCompany). ==== */
+const __b4 = (() => {
+  const q = s => document.querySelector(s), tap = (a, ds) => act(a, { dataset: Object.assign({}, ds || {}), value: (ds || {}).v });
+  const shown = sel => { try { renderAll(true); } catch (e) { /* */ } return !!q(sel); };
+  const tabShown = v => { renderTabs(); return !!q('#tabs [data-act="tab"][data-v="' + v + '"]'); };
+  const coId = x => x && x.company && coById(x.company) ? x.company : null;
+  const NA = (reason, fallback) => ({ unavailable: reason, fallback });
+  const CTN = { info: '概要', trade: '売買', raid: '買収・提案', ceo: '経営', ops: '事業' }; /* renderCompany's sub-tabs */
+  /* the route table: map function -> the game's screen (docs/PHASE5D.md §2 has the code references) */
+  function resolve(id, x) {
+    const hq = v => preCo() ? NA('会社を創業していないため、本編に本社の画面がありません（本編の renderHQ は個人の画面を出します）', 'home.pres') : { label: '本社 › ' + ((HQ_TABS.find(t => t[0] === v) || [])[1] || v), steps: [['hqtab', { v }]], check: '[data-act="hqtab"][data-v="' + v + '"]' };
+    const co = ctab => { const c = coId(x); if (!x || !x.company) return NA('この建物は地図の試作の施設で、本編の企業と対応していません', 'ex.list'); if (!c) return NA('本編にこの企業がありません（上場廃止・消滅など）', 'ex.list');
+      return { label: '企業 ' + coById(c).name + ' › ' + (CTN[ctab] || ctab), steps: [['sel', { id: c }], ['ctab', { v: ctab }]], check: '[data-act="ctab"][data-v="' + ctab + '"]', lockFallback: ctab === 'info' ? null : 'co.detail', lockReason: ctab === 'ceo' ? '経営権がない（または「経営者」の段階前の）ため、本編に「経営」タブがありません' : ctab === 'ops' ? '本編に「事業」タブがありません' : ctab === 'raid' ? '本編のこの段階では買収タブがありません' : null }; };
+    const tab = (v, label, why, fb) => tabShown(v) ? { label, steps: [['back', {}], ['tab', { v }]], check: '#tabs [data-act="tab"][data-v="' + v + '"]' } : NA(why || '本編のタブにありません', fb || 'ex.list');
+    switch (id) {
+      case 'hq.grp': return hq('grp'); case 'hq.acc': return hq('acc'); case 'hq.hr': return hq('hr'); case 'hq.board': return hq('board'); case 'hq.move': return hq('floor'); case 'hq.inv': return hq('inv');
+      case 'hq.subs': case 'ex.port': case 're.list': return tab('port', '資産・企業群');
+      case 're.detail': case 're.sell': case 're.buy': { const r = tab('port', '資産 › 不動産'); if (r.steps) r.focus = x && x.propId ? '[data-id="' + x.propId + '"]' : null; return r; }
+      case 'ex.list': return tab('market', '市場（銘柄一覧）');
+      case 'st.world': return { label: '市場（都市の一覧）', steps: [['back', {}], ['tab', { v: 'market' }], ['city', { v: '' }]], check: '#tabs [data-act="tab"][data-v="market"]' };
+      case 'ex.trade': return co('trade'); case 'co.detail': case 'co.holders': return co('info'); case 'co.tob': return co('raid'); case 'co.manage': return co('ceo');
+      case 'bank.loan': case 'bank.repay': return tab('bank', '銀行', '本編の銀行タブはまだ出ていません（個人の段階では「大株主」から。renderTabs と同じ条件）', 'home.pres');
+      case 'pe.funds': case 'pe.deals': case 'pe.manage': case 'vc.deals': return tab('pe', '投資', '本編の投資タブは投資部門の机があるときだけです（peDesk）', preCo() ? 'home.pres' : 'hq.inv');
+      case 'news.list': return tab('news', 'ニュース');
+      case 'home.pres': return preCo() ? tab('pres', '個人') : hq('me');
+      case 'land.game': { /* a development site: the game's development list (devBox) of whoever acts on it */
+        const own = x && x.owner, cid = own && own !== 'P' && coById(own) ? own : null;
+        const focus = x && x.devId != null ? '[data-act^="dev"][data-id="' + x.devId + '"]' : x && x.siteId ? '[data-act="devbuy"][data-v="' + x.siteId + '"]' : null;
+        if (cid) { if (coById(cid).ctrl !== 'P') return { label: '企業 ' + coById(cid).name + ' › 情報', steps: [['sel', { id: cid }], ['ctab', { v: 'info' }]], check: '[data-act="ctab"][data-v="info"]', notice: '他社の案件です。本編では他社の開発画面は開けないため、その企業の詳細を開きました' };
+          return { label: '企業 ' + coById(cid).name + ' › 事業（開発）', steps: [['sel', { id: cid }], ['ctab', { v: 'ops' }]], devCity: 'tyo', check: '#devCity', focus, lockFallback: 'co.detail', lockReason: '経営権がないため、本編に「事業」タブがありません' }; }
+        if (preCo()) return NA('開発は会社の本社 › 投資部からです（会社を創業していません）', 'home.pres');
+        if (!deptsOn().includes('inv')) return NA('投資部がありません（本社 › フロアで設置すると開発の画面が出ます）', 'hq.move');
+        return { label: '本社 › 投資 › 不動産開発', steps: [['hqtab', { v: 'inv' }]], devCity: 'tyo', check: '#devCity', focus }; }
+      case 'fac.ops': case 'store.ops': return NA('この施設は地図の試作だけのもので、本編に対応する画面がありません', 'hq.grp');
+      default: if (/^short:/.test(id)) { const v = id.slice(6); return v === 'pres' && !preCo() ? hq(ui.hqTab || 'acc') : tab(v, ({ market: '市場', port: '資産', pres: '個人', bank: '銀行', pe: '投資', news: 'ニュース' })[v] || v, null, 'ex.list'); }
+        return NA('対応表にない機能です', 'ex.list'); }
+  }
+  const log = [];
+  function run(r) { for (const [a, ds] of r.steps) tap(a, ds);
+    if (r.devCity) { const d = q('#devCity'); if (d && d.value !== r.devCity) { d.value = r.devCity; d.dispatchEvent(new Event('input', { bubbles: true })); } } /* the same select (data-act-input="devcity") the player uses */
+    renderAll(true); return !r.check || !!q(r.check); }
+  function go(id, x) {
+    if (!S) return { ok: false, error: 'no-game' }; if (ui.sim) return { ok: false, error: 'sim' };
+    if (modalOpen()) return { ok: false, code: 'modal-open', error: '本編のお知らせ（ダイアログ）を閉じてから開いてください' };
+    let r = resolve(id, x), why = r.unavailable || null, used = id, opened = false;
+    for (let n = 0; n < 3 && r; n++) {
+      if (r.unavailable) { if (!r.fallback) break; used = r.fallback; r = resolve(r.fallback, x); continue; }
+      opened = run(r); if (opened) { why = why || r.notice || null; break; }
+      why = why || r.lockReason || '本編の画面にその項目がありません'; if (!r.lockFallback) break; used = r.lockFallback; r = resolve(r.lockFallback, x); }
+    let focused = false; if (opened && r && (r.focus || (x && x.devId != null))) { const d = x && x.devId != null ? (S.devp || []).find(p => p.id === +x.devId) : null; /* a project row (devBox .deal) is found by the site's own name when it has no buttons yet */
+      const el = (r.focus && q('#pbody ' + r.focus)) || (d ? [...document.querySelectorAll('#pbody .deal')].find(e => { const b = e.querySelector('.deal-h b'); return b && b.textContent === d.site.n; }) : null); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('b4focus'); setTimeout(() => el.classList.remove('b4focus'), 2400); focused = true; } }
+    const e = { id, used, label: r && r.label || null, opened, unavailable: why, focused, screen: { tab: ui.tab, hqTab: ui.hqTab, sel: ui.sel, ctab: ui.ctab, devCity: ui.devCity }, week: S.week };
+    log.push(e); if (log.length > 200) log.shift();
+    if (why) toast((opened ? '代わりに「' + (r.label || '') + '」を開きました：' : '開けませんでした：') + why, true);
+    if (window.__b5map && window.__b5map.toGame) window.__b5map.toGame(e);
+    return Object.assign({ ok: opened }, e); }
+  /* where the player was in the game when the map opened (restored by 「本編の画面に戻る」) */
+  let mark = null;
+  const markGame = () => { mark = { tab: ui.tab, hqTab: ui.hqTab, sel: ui.sel, ctab: ui.ctab, scroll: (q('#pbody') || {}).scrollTop || 0, y: window.scrollY }; return mark; };
+  const restoreGame = () => { if (!mark) return null; const p = q('#pbody'); if (p) p.scrollTop = mark.scroll; window.scrollTo(0, mark.y); return mark; };
+  return { go, resolve: (id, x) => { const r = resolve(id, x); return r.unavailable ? { unavailable: r.unavailable, fallback: r.fallback } : { label: r.label, steps: r.steps, check: r.check }; }, log: () => log.slice(), markGame, restoreGame, modalOpen: () => modalOpen() };
+})();
+window.__atlasNav = Object.freeze({ go: (id, x) => __b4.go(id, x), resolve: (id, x) => __b4.resolve(id, x), log: () => __b4.log(), markGame: () => __b4.markGame(), restoreGame: () => __b4.restoreGame(), modalOpen: () => __b4.modalOpen() });
+/* OD5B-03: a game dialog (the weekly report and the rest) is shown above the map, and the map is locked until it is closed */
+{ const om = openModal, cm = closeModal;
+  openModal = function () { const r = om.apply(this, arguments); try { window.__b5map && window.__b5map.modal(); } catch (e) { /* */ } return r; };
+  closeModal = function () { const r = cm.apply(this, arguments); try { window.__b5map && window.__b5map.modal(); } catch (e) { /* */ } return r; }; }
 """
 
 # the map overlay (outside the game's code): a button opens the map in a same-origin iframe; closing removes it
 OVERLAY = r"""
 <script>
-/* ==== Phase 5B isolated bridge copy: map overlay (the map talks to window.__atlasBridge) ==== */
-(() => { const tag = document.createElement('div'); tag.id = 'b5tag'; tag.textContent = '隔離コピー・Phase 5B 試作（本編の原本ではありません）';
+/* ==== Phase 5C/5D isolated bridge copy: map overlay (the map talks to window.__atlasBridge / __atlasMap / __atlasNav) ====
+   B4: going from the map to a game screen HIDES the map (the iframe, its camera and selection stay alive); 「🗺 地図に戻る」 shows it again.
+   「本編の画面に戻る」 hides it too and puts the game's scroll back where it was. 「地図を閉じる」 releases it (WebGL, memory).
+   OD5B-03: a game dialog is drawn above the map and the map is locked (inert) until the dialog is closed. */
+(() => { const tag = document.createElement('div'); tag.id = 'b5tag'; tag.textContent = '隔離コピー・Phase 5C/5D 試作（本編の原本ではありません）';
   tag.style.cssText = 'position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 4px);z-index:2147483000;background:#7a1f1f;color:#fff;font:600 11px system-ui;padding:3px 8px;border-radius:6px;pointer-events:none;opacity:.92';
   const btn = document.createElement('button'); btn.id = 'b5map'; btn.type = 'button'; btn.textContent = '🗺 地図で操作'; btn.setAttribute('aria-label', '東京の地図を開く（本編接続の試作）');
   btn.style.cssText = 'position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:2147483000;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#123c63;color:#fff;font:700 15px system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35)';
-  let ov = null, src = null;
-  function open() { if (ov) return; if (!src) { const b = atob(document.getElementById('b5mapsrc').textContent.trim()); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); src = new TextDecoder().decode(u); }
+  const css = document.createElement('style'); css.textContent = '#b5ov[hidden]{display:none!important}#b5ov.locked iframe{filter:brightness(.55)}#b5lock{position:absolute;inset:0;z-index:3;display:none;align-items:flex-start;justify-content:center;padding-top:calc(env(safe-area-inset-top) + 56px)}#b5ov.locked #b5lock{display:flex}#b5lock span{background:#102030;color:#fff;font:600 13px system-ui;padding:8px 12px;border-radius:8px}'
+    + '#b5bar{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 26px);z-index:2;display:flex;gap:6px;overflow-x:auto;padding:4px 8px;scrollbar-width:none}#b5bar button,#b5bar label{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(18,60,99,.92);color:#fff;font:600 13px system-ui;display:flex;align-items:center;gap:4px}#b5bar label{background:rgba(40,40,40,.85)}'
+    + '.b4focus{outline:3px solid #f2b84b!important;outline-offset:2px}';
+  let ov = null, src = null, lastFrom = null;
+  const SHORT = [['pres', '本社'], ['market', '市場'], ['port', '資産'], ['bank', '銀行'], ['pe', '投資'], ['news', 'ニュース']];
+  const mainKey = () => (window.__atlas ? window.__atlas.SAVE_KEY : 'b5') + '_mapmain'; /* a screen preference of this copy only (not the economy, not S.map) */
+  const isMain = () => { try { return localStorage.getItem(mainKey()) === '1'; } catch (e) { return false; } };
+  function build() { if (!src) { const b = atob(document.getElementById('b5mapsrc').textContent.trim()); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); src = new TextDecoder().decode(u); }
     ov = document.createElement('div'); ov.id = 'b5ov'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147483100;background:#0b1622';
     const f = document.createElement('iframe'); f.id = 'b5frame'; f.title = '東京の地図（本編接続の試作）'; f.style.cssText = 'border:0;width:100%;height:100%;display:block'; f.srcdoc = src;
-    const x = document.createElement('button'); x.id = 'b5close'; x.type = 'button'; x.textContent = '本編の画面に戻る'; x.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:2;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#fff;color:#123c63;font:700 14px system-ui;box-shadow:0 2px 10px rgba(0,0,0,.3)';
-    x.onclick = close; ov.append(f, x); document.body.appendChild(ov); btn.hidden = true; }
-  function close() { if (!ov) return; const f = ov.querySelector('iframe'); try { f.src = 'about:blank'; } catch (e) { /* */ } ov.remove(); ov = null; btn.hidden = false; }
-  btn.onclick = open; window.__b5map = { open, close, get frame() { return ov && ov.querySelector('iframe'); } };
-  const go = () => { document.body.append(tag, btn); }; if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
+    const bar = document.createElement('div'); bar.id = 'b5bar'; bar.setAttribute('aria-label', '本編の画面へのショートカット');
+    bar.innerHTML = SHORT.map(([v, l]) => '<button type="button" data-short="' + v + '">' + l + '</button>').join('') + '<label><input type="checkbox" id="b5main"' + (isMain() ? ' checked' : '') + '> 地図をメイン画面に</label>';
+    bar.addEventListener('click', e => { const b = e.target.closest('[data-short]'); if (b) window.__atlasNav.go('short:' + b.dataset.short, { from: 'shortcut' }); });
+    bar.querySelector('#b5main').addEventListener('change', e => { try { localStorage.setItem(mainKey(), e.target.checked ? '1' : '0'); } catch (x) { /* */ } });
+    const x = document.createElement('button'); x.id = 'b5close'; x.type = 'button'; x.textContent = '本編の画面に戻る'; x.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:2;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#f2b84b;color:#1b1b1b;font:700 14px system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35)';
+    x.onclick = () => toGame(null);
+    const q = document.createElement('button'); q.id = 'b5quit'; q.type = 'button'; q.textContent = '地図を閉じる'; q.setAttribute('aria-label', '地図を閉じてメモリを解放する'); q.style.cssText = 'position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:2;min-height:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(40,40,40,.85);color:#fff;font:600 12px system-ui';
+    q.onclick = close;
+    const lock = document.createElement('div'); lock.id = 'b5lock'; lock.innerHTML = '<span>本編のお知らせを閉じるまで、地図は操作できません</span>';
+    ov.append(f, bar, x, q, lock); document.body.appendChild(ov); }
+  function open() { if (!window.__atlasNav) return; if (!ov) { window.__atlasNav.markGame(); build(); } else if (ov.hidden) { window.__atlasNav.markGame(); ov.hidden = false; } btn.hidden = true; btn.textContent = '🗺 地図で操作'; modal(); }
+  /* B4: to a game screen, the map stays alive (camera / selection / the open panel are kept) */
+  function toGame(entry) { if (!ov) return; ov.hidden = true; lastFrom = entry; btn.hidden = false; btn.textContent = '🗺 地図に戻る'; btn.setAttribute('aria-label', '地図に戻る（カメラと選択はそのまま）'); if (!entry) window.__atlasNav.restoreGame(); }
+  function close() { if (!ov) return; const f = ov.querySelector('iframe'); try { f.src = 'about:blank'; } catch (e) { /* */ } ov.remove(); ov = null; btn.hidden = false; btn.textContent = '🗺 地図で操作'; btn.setAttribute('aria-label', '東京の地図を開く（本編接続の試作）'); }
+  /* OD5B-03: the dialog above the map, the map locked */
+  function modal() { const m = document.getElementById('modal'), on = !!(m && !m.hidden); if (m) m.style.zIndex = on && ov && !ov.hidden ? '2147483300' : ''; if (!ov) return; ov.classList.toggle('locked', on); ov.querySelector('iframe').inert = on; ov.querySelector('#b5bar').inert = on; }
+  btn.onclick = open; window.__b5map = { open, close, toGame, modal, get frame() { return ov && ov.querySelector('iframe'); }, get visible() { return !!(ov && !ov.hidden); }, get alive() { return !!ov; }, get lastFrom() { return lastFrom; }, isMain };
+  const go = () => { document.head.appendChild(css); document.body.append(tag, btn); if (isMain()) setTimeout(open, 0); /* the map as the main screen: opened after the game's own start */ };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
 </script>
 """
 
