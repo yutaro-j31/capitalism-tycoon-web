@@ -296,10 +296,16 @@
     /* a completed-and-sold building (how=sell) leaves no record in rev85; the table keeps it standing with no owner */
     for (const [key, v] of Object.entries(alloc.table.entries)) if (v.state === 'retain' && !alloc.placements.some(p => p.key === key) && v.lastBuild)
       sites.push({ siteId: key, parcels: v.parcels.slice(), phase: 'sold', listed: false, owner: null, buildingOwner: null, kind: v.lastBuild.kind, kindName: names[v.lastBuild.kind] || v.lastBuild.kind, gfa: v.lastBuild.gfa, progress: 1, buildKey: 'rev85:D' + v.devId, week: model.week, devId: v.devId, cause: 'rev85-sold-no-record' });
+    /* FIX-04/H08: a company that is gone (or a liquidation) leaves its construction site / building standing on the map: nothing is demolished on the
+       map's own authority. Drawn from the last state the game showed (a stopped site with no owner, or a building with no owner); the parcels stay blocked. */
+    for (const [key, v] of Object.entries(alloc.table.entries)) if (v.state === 'quarantine' && v.quarantine && /-building-stands$/.test(v.quarantine.reason || '') && !alloc.placements.some(p => p.key === key) && v.lastBuild) {
+      const lb = v.lastBuild, done = lb.phase === 'done';
+      sites.push({ siteId: key, parcels: v.parcels.slice(), phase: done ? 'sold' : 'halt', listed: false, owner: null, buildingOwner: null, kind: lb.kind, kindName: names[lb.kind] || lb.kind, gfa: lb.gfa,
+        progress: done ? 1 : (lb.progress != null ? lb.progress : 0), halt: 1, buildKey: 'rev85:D' + v.devId, week: model.week, devId: v.devId, cause: v.quarantine.reason, standing: true }); }
     return { landRev: model.week + 1, sites };
   }
   /* remember what a project was going to build, so a building sold at completion (no record left in rev85) can still be drawn */
-  function rememberBuilds(alloc) { for (const p of alloc.placements) { const e = p.entity, ent = alloc.table.entries[p.key]; if (ent && e.kind === 'project' && e.plan) ent.lastBuild = { kind: e.plan.kind, gfa: e.plan.gfa, how: e.plan.how }; } return alloc; }
+  function rememberBuilds(alloc) { for (const p of alloc.placements) { const e = p.entity, ent = alloc.table.entries[p.key]; if (!ent) continue; if (e.kind === 'project' && e.plan) ent.lastBuild = { kind: e.plan.kind, gfa: e.plan.gfa, how: e.plan.how, phase: e.phase, progress: e.progress }; else if (e.kind === 'building' && e.building) ent.lastBuild = { kind: e.building.kind, gfa: e.building.gfa, how: 'hold', phase: 'done', progress: 1 }; } return alloc; }
 
   /* ---------- 6. one call: snapshot (+ previous) -> everything the map needs ---------- */
   function run(snap, candidates, table, opts) {

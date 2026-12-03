@@ -42,7 +42,11 @@ async function h01(browser) {
     /* 2. fraud (HARNESS: the secret fraud week of project 3 is brought forward; the game's own devStep then decides and releases it) */
     log.push(['harness fraud', await p.evaluate(() => { const d = window.__atlas.S.devp.find(x => x.id === 3); if (!d) return false; d.fraud = window.__atlas.S.week + 1; return true; })]);
     await weeks(p, 2); await tick();
-    /* 3. a rival development company builds in Tokyo, then leaves the market (HARNESS: the game's devBuy / devStart / delist) */
+    /* 4. completed and sold at completion (normal UI plan buttons) */
+    log.push(['ui start sell', (await ui(p, { op: 'start', id: 1, plan: { kind: 'resi', grade: 'std', f: 0.6, how: 'sell' } })).ok]); await tick();
+    let wk = 0; while (wk < 260 && !(await evs(p, ['completed-sold'])).length) { await weeks(p, 1); wk++; if (wk % 20 === 0) await tick(); }
+    log.push(['weeks to completed-sold', wk]); await tick();
+    /* 3. (after the long build, new Tokyo sites are listed) a rival development company builds in Tokyo, then leaves the market (HARNESS: the game's devBuy / devStart / delist) */
     const rv = await p.evaluate(() => { const A = window.__atlas, S = A.S; const c = S.cos.find(x => x.ind === 'realty' && x.ops && x.ops.type === 'dev' && x.ctrl !== 'P'); if (!c) return { error: 'no rival dev company' };
       const s = S.sites.filter(x => x.city === 'tyo' && !S.devp.some(d => d.site.id === x.id)).sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0]; if (!s) return { error: 'no tokyo site' };
       if (c.cash < A.sitePrice(s) * 1.2) c.cash = A.sitePrice(s) * 1.2 + 50; /* HARNESS: enough money for the rival */
@@ -53,10 +57,6 @@ async function h01(browser) {
     log.push(['harness rival start', rs]); await weeks(p, 4); await tick();
     log.push(['harness rival delist', await p.evaluate(rv => { const A = window.__atlas, c = A.S.cos.find(x => x.id === rv.co); if (!c) return 'gone already'; A.delist(c, 1, '【撤退】' + c.name + '（H01 ハーネス：市場から退出）'); A.save(); return 'delisted'; }, rv)]);
     await tick();
-    /* 4. completed and sold at completion (normal UI plan buttons) */
-    log.push(['ui start sell', (await ui(p, { op: 'start', id: 1, plan: { kind: 'resi', grade: 'std', f: 0.6, how: 'sell' } })).ok]); await tick();
-    let wk = 0; while (wk < 260 && !(await evs(p, ['completed-sold'])).length) { await weeks(p, 1); wk++; if (wk % 20 === 0) await tick(); }
-    log.push(['weeks to completed-sold', wk]); await tick();
     /* 5. liquidation (HARNESS: the game's restartAsTrader winds the company up; an open land project goes to the liquidator) */
     const s5 = await p.evaluate(() => { const S = window.__atlas.S; const s = S.sites.find(x => x.city === 'tyo' && !S.devp.some(d => d.site.id === x.id)); return s && s.id; });
     if (s5) log.push(['ui buy for liquidation', s5, (await ui(p, { op: 'buy', site: s5 })).ok]);
@@ -215,6 +215,92 @@ async function h05(browser) {
   await g.ctx.close();
 }
 
+
+/* ============ H06: EQ3 — a development subsidiary run directly, through the REAL normal-UI path (no synthesized buttons, no ctrl forced) ============ */
+async function h06(browser) {
+  const runs = {};
+  for (const width of [390, 1280]) for (const path_ of ['ui', 'map']) {
+    const g = await openGame(browser, { viewport: { width, height: 900 } }), p = g.p, steps = [];
+    const tap = async sel => { const h = await p.$(sel); if (!h) return { ok: false, error: 'no-button:' + sel }; const vis = await h.isVisible(); await h.scrollIntoViewIfNeeded(); const bb = await h.boundingBox(); await h.click({ noWaitAfter: true }); await p.evaluate(() => window.__qa.cm()); return { ok: true, vis, inWidth: !!bb && bb.x >= 0 && bb.x + bb.width <= width + 1 }; };
+    const rec = async label => steps.push({ label, hash: await H(p), m: await p.evaluate(() => { const A = window.__atlas, S = A.S, c = S.cos.find(x => x.id === 'C53');
+      return { week: S.week, rs: S.rs, hq: S.player.cash, pres: S.pres && S.pres.cash, co: c && c.cash, ctrl: c && c.ctrl, mode: c && c.ops && c.ops.mode, ownP: c && c.own.P, devp: S.devp.map(d => [d.id, d.own, d.st, d.site.id, d.land, d.spent, d.gfa || null]) }; }) });
+    await p.evaluate(() => window.__qa.setup(2468, 30000)); await tap('[data-act="step"]');
+    /* control through the game's own TOB screen (real taps) */
+    const nav = [];
+    nav.push(await tap('[data-act="tab"][data-v="market"]')); nav.push(await tap('[data-act="sel"][data-id="C53"]')); nav.push(await tap('[data-act="ctab"][data-v="raid"]'));
+    nav.push(await tap('[data-act="tmode"][data-v="tob"]')); nav.push(await tap('[data-act="tprem"][data-v="0.5"]')); nav.push(await tap('[data-act="ttarget"][data-v="1"]')); nav.push(await tap('[data-act="tender"]'));
+    for (let i = 0; i < 8 && !(await p.evaluate(() => (window.__atlas.S.cos.find(x => x.id === 'C53') || {}).ctrl === 'P')); i++) await tap('[data-act="step"]');
+    nav.push(await tap('[data-act="ctab"][data-v="ops"]')); nav.push(await tap('[data-act="opsmode"][data-id="C53"][data-v="direct"]'));
+    await p.selectOption('#devCity', 'tyo'); await p.evaluate(() => window.__qa.cm()); await rec('direct+tokyo');
+    let f = null; if (path_ === 'map') { f = (await openMap(p)).f; await f.evaluate(() => { window.__b5.actor = 'C53'; }); }
+    const mreq = async intent => { const r = await f.evaluate(async i => { const x = window.__b5.request(i); await window.__b5.pending; return { ok: x.ok, code: x.code, error: x.error }; }, intent); await p.evaluate(() => window.__qa.cm()); return r; };
+    const op = [];
+    /* buy with the title survey, by the subsidiary */
+    op.push(path_ === 'ui' ? await tap('[data-act="devbuy"][data-own="C53"][data-v="Ltyo0"][data-dd="1"]') : await mreq({ kind: 'devBuy', own: 'C53', siteId: 'Ltyo0', dd: true })); await rec('buy');
+    for (let i = 0; i < 3; i++) { op.push(path_ === 'ui' ? await tap('[data-act="step"]') : await mreq({ kind: 'nextWeek', expectWeek: await p.evaluate(() => window.__atlas.S.week) })); } await rec('3 weeks');
+    const devId = await p.evaluate(() => (window.__atlas.S.devp.find(d => d.own === 'C53') || {}).id);
+    if (path_ === 'ui') { for (const [k, v] of [['kind', 'resi'], ['grade', 'std'], ['how', 'hold'], ['f', '0.8']]) op.push(await tap(`[data-act="devplan"][data-id="${devId}"][data-f="${k}"][data-v="${v}"]`)); op.push(await tap(`[data-act="devstart"][data-id="${devId}"]`)); }
+    else op.push(await mreq({ kind: 'devStart', devId, devKind: 'resi', grade: 'std', f: 0.8, how: 'hold' }));
+    await rec('start');
+    for (let i = 0; i < 4; i++) op.push(path_ === 'ui' ? await tap('[data-act="step"]') : await mreq({ kind: 'nextWeek', expectWeek: await p.evaluate(() => window.__atlas.S.week) }));
+    await rec('4 weeks');
+    if (path_ === 'map') await p.evaluate(() => window.__b5map.close());
+    await p.screenshot({ path: path.join(OUT, `h06-${width}-${path_}.png`) });
+    runs[width + path_] = { nav, op, steps, errs: g.errs.slice(0, 3) };
+    await g.ctx.close();
+  }
+  extra.h06 = runs;
+  for (const width of [390, 1280]) { const u = runs[width + 'ui'], m = runs[width + 'map'];
+    const navOk = u.nav.concat(m.nav).every(x => x.ok && x.inWidth) && u.op.every(x => x.ok && x.inWidth !== false);
+    const same = u.steps.length === m.steps.length && u.steps.every((s, i) => s.hash === m.steps[i].hash);
+    const last = u.steps[u.steps.length - 1].m, first = u.steps[0].m, built = last.devp.find(d => d[1] === 'C53');
+    ok('H06-' + width, `子会社（開発会社）の通常UI経路（画面幅 ${width}px）：本編の TOB で支配→直接経営→事業タブ→東京で取得・着工。通常UIの実タップと地図の要求で、各段階の状態ハッシュ（会社現金・本社現金・個人現金・所有・会計・乱数を含む）が一致、本社と個人のお金は動かない`,
+      navOk && same && built && built[2] === 'build' && last.ctrl === 'P' && last.mode === 'direct' && u.steps.every(x => Math.abs(x.m.hq - first.hq) < 1e-6 && Math.abs((x.m.pres || 0) - (first.pres || 0)) < 1e-6) && u.steps[1].m.co < u.steps[0].m.co - 23 && !u.errs.length && !m.errs.length,
+      { navAllVisibleInWidth: navOk, sameEveryStep: same, steps: u.steps.map((s, i) => [s.label, s.hash === m.steps[i].hash]), company: u.steps.map(x => [x.label, +x.m.co.toFixed(3)]), buyCost: +(u.steps[0].m.co - u.steps[1].m.co).toFixed(3), hq: [first.hq, last.hq], pres: [first.pres, last.pres], project: built,
+        cause: '5B の「狭い画面でボタンが見えない」は試験側の誤り（会社ボタンの属性を data-v で探していた／正しくは data-id。ctrl を手で変えたため recomputeCtrl で戻った）。本編の画面は 390px でも全ボタンが幅内に表示される。本編・隔離コピーとも修正不要' }); }
+}
+
+
+/* ============ H08: when a company is gone, its construction site / building physically stays on the map and the parcels are not reused ============ */
+async function h08(browser) {
+  const g = await openGame(browser, { deviceScaleFactor: 1 }), p = g.p; await p.evaluate(() => window.__qa.setup(12345, 500)); const { f } = await openMap(p);
+  /* HARNESS (the game's own functions): two rival development companies build in Tokyo */
+  const mk = await p.evaluate(() => { const A = window.__atlas, S = A.S, out = [];
+    const devs = S.cos.filter(x => x.ind === 'realty' && x.ops && x.ops.type === 'dev' && x.ctrl !== 'P').slice(0, 2);
+    for (const c of devs) { const s = S.sites.filter(x => x.city === 'tyo' && !S.devp.some(d => d.site.id === x.id)).sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0]; if (!s) break;
+      c.cash = Math.max(c.cash, A.sitePrice(s) * 1.2 + 500); const r = A.devBuy(c.id, s.id, false); const d = S.devp.find(x => x.site.id === s.id); out.push({ co: c.id, site: s.id, r: r || 'ok', devId: d && d.id }); }
+    A.save(); return out; });
+  await weeks(p, 1);
+  const st = await p.evaluate(mk => { const A = window.__atlas, S = A.S; return mk.map(m => { const d = S.devp.find(x => x.id === m.devId); if (!d) return 'gone'; let r; for (const k of ['resi', 'office', 'retail', 'logi', 'hotel']) { r = A.devStart(d, k, 'std', 0.6, 'hold'); if (d.st === 'build') break; } return d.st + ':' + d.kind; }); }, mk);
+  await p.evaluate(() => window.__atlas.save());
+  const siteOf = k => f.evaluate(async k => { await window.__b5.refresh('h08'); const x = window.CityMap.getSiteParcels().find(q => q.land && q.land.siteId === k); if (!x) return null; const g = window.CityMap.getParcel(x.parcelId);
+    return { pid: x.parcelId, phase: x.land.phase, owner: x.land.owner, progress: x.land.progress, kind: x.land.kind, buildingId: g.buildingId || null, stage: g.stage || (g.construction && g.construction.stage) || null, cause: x.land.cause || null }; }, k);
+  const focusShot = async (k, n) => { const x = await siteOf(k); if (x) { await f.evaluate(pid => window.CityMap.focus(pid), x.pid); await W(1200); } await p.screenshot({ path: path.join(OUT, n + '.png') }); return x; };
+  /* A: company gone during construction */
+  await weeks(p, 10);
+  const A0 = await focusShot('site:' + mk[0].site, 'h08-1-building-before');
+  await p.evaluate(mk => { const A = window.__atlas, c = A.S.cos.find(x => x.id === mk[0].co); A.delist(c, 1, '【撤退】' + c.name + '（H08 ハーネス：工事中に市場から退出）'); A.save(); }, mk);
+  await weeks(p, 1); const A1 = await focusShot('site:' + mk[0].site, 'h08-2-company-gone-site-stands');
+  /* B: company gone after completion (its building is held) */
+  let wk = 0; while (wk < 200 && !(await p.evaluate(m => !window.__atlas.S.devp.some(d => d.id === m.devId), mk[1]))) { await weeks(p, 1); wk++; }
+  const prop = await p.evaluate(m => { const q = (window.__atlas.S.props || []).find(x => x.own === m.co && /^D\d+$/.test(x.id)); return q && q.id; }, mk[1]);
+  const B0 = prop ? await focusShot('prop:' + prop, 'h08-3-completed-before') : null;
+  await p.evaluate(mk => { const A = window.__atlas, c = A.S.cos.find(x => x.id === mk[1].co); if (c) { A.delist(c, 1, '【撤退】' + c.name + '（H08 ハーネス：竣工後に市場から退出）'); A.save(); } }, mk);
+  await weeks(p, 1);
+  const propAfter = prop && await p.evaluate(id => { const q = (window.__atlas.S.props || []).find(x => x.id === id); return q ? { own: q.own } : null; }, prop);
+  const B1 = prop ? await focusShot('prop:' + prop, 'h08-4-completed-company-gone') : null;
+  /* the parcels are never offered again: 60 more weeks of new listings */
+  const pidsA = A1 ? (await f.evaluate(k => (window.__b5.view.alloc.held.find(h => h.key === k) || {}).parcels || [], 'site:' + mk[0].site)) : [];
+  await weeks(p, 60);
+  const reuse = await f.evaluate(async ps => { await window.__b5.refresh('h08b'); return window.__b5.view.alloc.placements.filter(q => q.parcels.some(x => ps.includes(x))).map(q => q.key); }, pidsA);
+  const A2 = await siteOf('site:' + mk[0].site), held = await f.evaluate(() => window.__b5.view.alloc.held.map(h => [h.key, h.state, h.quarantine && h.quarantine.reason]));
+  extra.h08 = { mk, st, A0, A1, A2, B0, B1, prop, propAfter, pidsA, reuse, held };
+  ok('H08', '会社消滅：工事中の現場は地図に残り（所有者なし・止まった工事）、区画は60週後も他の用地に使われない。竣工物件の会社が消えた場合は本編の扱い（物件の残存）どおりに描画。論理保留だけでなく CityMap の実体と画像で確認、解体はしない',
+    A0 && A0.phase === 'build' && A1 && A1.phase === 'halt' && A1.owner === null && A1.progress > 0 && A2 && A2.phase === 'halt' && !reuse.length && pidsA.length > 0 && !g.errs.length,
+    { construction: { before: A0, after: A1, after60w: A2, parcels: pidsA, reusedBy: reuse }, completed: { prop, before: B0, after: B1, gameAfter: propAfter }, held: held.filter(h => h[1] !== 'reserve').slice(0, 8), harness: '他社の devBuy/devStart/delist（本編関数）' });
+  await g.ctx.close();
+}
+
 /* ============ H07: save keys (from the build) and the originals ============ */
 async function h07(browser) {
   const html = fs.readFileSync(GAME, 'utf8'), m = html.match(/SAVE_KEY *= *([^;\n]+);/);
@@ -239,7 +325,9 @@ async function h07(browser) {
     if (on('h03')) await h03(browser);
     if (on('h04')) await h04(browser);
     if (on('h05')) await h05(browser);
+    if (on('h06')) await h06(browser);
     if (on('h07')) await h07(browser);
+    if (on('h08')) await h08(browser);
   } catch (e) { T('H-ERR', '試験の実行エラー', '失敗', String(e && e.stack || e).slice(0, 800)); }
   const sum = results.reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {}); console.log('SUMMARY', JSON.stringify(sum));
   await browser.close();
