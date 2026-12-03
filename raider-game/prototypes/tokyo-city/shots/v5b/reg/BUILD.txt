@@ -1,0 +1,6 @@
+final build 2026-12-03T07:43:44Z
+b632d1cfa7ac1854f1d3a921e9b6cb3b162cab293862652c4119448c5422cad9  dist/tokyo-city.html
+bf9de6d4a72a6f35dcdc535916e6f2313958083707a6e4e883c5b066c8067320  dist/atlas-rev85-bridge.html
+6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  ../../index.html
+31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683  /tmp/claude-0/-home-user-capitalism-tycoon-web/e3676483-adcf-503a-8846-c3b378ce7d96/scratchpad/p5b/rev85-attached.html
+git da56be49a45d084df5b1fda1faab7985b6a5710f
