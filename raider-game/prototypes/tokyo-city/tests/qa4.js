@@ -437,6 +437,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       const kinds = { com: 'office', res: 'resi', ind: 'logi' }; for (const v of M.getVacantParcels()) { const d = q.dev(v.parcelId); if (!d || d.st !== 'land') continue; const r = q.req({ kind: 'devStart', devId: d.id, devKind: kinds[d.site.zone] || 'parking', grade: 'std', f: 1, how: 'hold' }); if (r.ok) started.push(v.parcelId); }
       return { started: started.length, ms: Math.round(performance.now() - t0), rb: M.rebuildStats() }; });
     for (const v of views) bench.push(Object.assign(await measure('construction-' + load.started, v), { projects: load.started }));
+    /* LOD switching peak, measured the Phase 2.5 way (automatic LOD and budget, zoom in/out at 5 points, worst frame) */
+    const sweep = label => p.evaluate(label => { const C = window.__city; let worst = { tris: 0 };
+      for (const [tx, tz] of [[-60, -40], [-330, -40], [120, 60], [-650, 150], [480, -20]]) for (const dir of [1, -1]) { const spans = []; for (let s = 900; s >= 55; s *= 0.9) spans.push(s); if (dir < 0) spans.reverse();
+        for (const span of spans) { C.set({ tx, tz, span, yaw: Math.PI / 4, pitch: Math.atan(1 / Math.SQRT2) }); for (let f = 0; f < 4; f++) { C.render(); const R = C.renderer.info.render; if (R.triangles > worst.tris) worst = { label, view: 'lod-sweep', tris: R.triangles, calls: R.calls, span: Math.round(span), tx, tz }; } } }
+      return worst; }, label);
+    bench.push(await sweep('lod-peak-construction'));
     /* B3 continuous updates: 30 weeks with every project advancing */
     const cont = await p.evaluate(() => { const q = window.__qa, M = window.CityMap; const t = []; for (let i = 0; i < 30; i++) { const t0 = performance.now(); q.week(1); t.push(performance.now() - t0); } t.sort((a, b) => a - b); return { weeks: 30, medianMs: Math.round(t[15]), p95Ms: Math.round(t[28]), rb: M.rebuildStats() }; });
     for (const v of views) bench.push(await measure('continuous-30w', v));
@@ -444,11 +450,14 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const ff = await p.evaluate(() => { const q = window.__qa, G = window.__mock; let n = 0; while (G.s.devp.some(d => d.st === 'build') && n++ < 300) q.week(1); return { weeks: n, done: G.s.devp.filter(d => d.st === 'done').length }; });
     for (const v of views) bench.push(await measure('completed', v));
     /* B5 after split/merge (already in the load); LOD peak: force near LOD everywhere */
-    await p.evaluate(() => window.__city.lod(0)); bench.push(await measure('lod-peak-near', 'mid')); await p.evaluate(() => window.__city.lod(null));
+    bench.push(await sweep('lod-peak-completed'));
+    /* reference only: LOD 0 forced everywhere (a debug override; the app never does this in normal play) */
+    await p.evaluate(() => window.__city.lod(0)); const forced = await measure('forced-lod0-reference', 'mid'); await p.evaluate(() => window.__city.lod(null));
     const f1 = await shot(p, 'PERF-01', null, { cam: { tx: -60, tz: -40, span: 900 }, hidePanel: true });
-    const budget = r => (r.view === 'max' || r.label === 'lod-peak-near' ? r.tris <= 500000 : r.tris <= 300000) && r.calls <= 150;
+    const near = r => r.view === 'max' || r.view === 'lod-sweep' || r.label === 'vacant-selected'; /* the focus camera (span 170) is closer than the max view */
+    const budget = r => (near(r) ? r.tris <= 500000 : r.tris <= 300000) && r.calls <= 150;
     const over = bench.filter(r => !budget(r));
-    T('PERF-01', '既存都市＋新築＋複数工事', ['同じカメラ（overview/mid/max）で：基準・更地選択・' + load.started + ' 件同時工事・30 週連続更新・全竣工・LOD 最大', '三角形数・描画呼び出し・チャンク再構築時間を記録（SwiftShader のフレーム時間は参考値）'], '同条件で描画負荷を測定、予算超過を明記（≤300k / 近景 ≤500k、≤150 draw calls）', over.length === 0 && load.started >= 10, { bench, overBudget: over, load, continuous: cont, fastForward: ff, budget: 'overview/mid ≤300k tris, near/LOD peak ≤500k, ≤150 calls' }, [f1]);
+    T('PERF-01', '既存都市＋新築＋複数工事', ['同じカメラ（overview/mid/max）で：基準・更地選択・' + load.started + ' 件同時工事・30 週連続更新・全竣工・LOD 切替のピーク（自動 LOD でズーム往復・5 地点、工事中と竣工後）・参考：LOD 0 強制', '三角形数・描画呼び出し・チャンク再構築時間を記録（SwiftShader のフレーム時間は参考値）'], '同条件で描画負荷を測定、予算超過を明記（≤300k / 近景 ≤500k、≤150 draw calls）', over.length === 0 && load.started >= 10, { bench, overBudget: over, forcedLod0Reference: forced, load, continuous: cont, fastForward: ff, budget: 'overview/mid ≤300k tris, near/LOD peak ≤500k, ≤150 calls' }, [f1]);
     T('PERF-02', '実機iPhone/iPad', ['実機での計測'], '測れる場合のみ実測。未実施なら未承認のまま', null, '実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照');
     T('PERF-errors', 'perf: JS エラーなし', [], 'コンソールエラー 0', errs.length === 0, errs.slice(0, 5));
     await ctx.close();

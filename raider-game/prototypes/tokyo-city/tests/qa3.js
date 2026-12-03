@@ -158,7 +158,8 @@ const ok=(k,v,d)=>{rep[k]={result:v===null?'未検証':v?'成功':'失敗',detai
   const {ctx,p,errs}=await open('style=B');
   const r=await p.evaluate(async()=>{const R=await CE.Bench.run({dur:1.2,warm:0.3});return {R,txt:CE.Bench.toText(R)};});
   const act=r.R.results.filter(x=>!x.idle),idle=r.R.results.find(x=>x.idle);
-  ok('bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts',act.length===8&&act.every(x=>x.frames>0&&x.low1Fps>0&&x.p95Ms>0&&x.trisMax>0&&x.callsMax>0&&x.geometries>0),act.map(x=>x.name+':'+x.avgFps+'/'+x.low1Fps));
+  const P3=['全景表示','中距離表示','最大ズーム','都市内の連続移動','カメラの連続回転','ランドマークへのフォーカス','建物の選択と解除','昼夜の切り替え']; /* Phase 4 added 2 cases (vacant / construction); the 8 Phase 3 cases must all still be there */
+  ok('bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts',P3.every(n=>act.some(x=>x.name===n))&&act.length>=8&&act.every(x=>x.frames>0&&x.low1Fps>0&&x.p95Ms>0&&x.trisMax>0&&x.callsMax>0&&x.geometries>0),act.map(x=>x.name+':'+x.avgFps+'/'+x.low1Fps));
   ok('bench: idle test shows render suppression (few renders while idle)',!!idle&&idle.rendersPerSec<2,idle);
   ok('bench: no estimated temperature / GPU memory',r.R.notMeasured.length===2&&/温度/.test(r.txt));
   fs.writeFileSync(OUT+'bench-headless-sample.txt',r.txt+'\n\n(注) 開発環境のヘッドレスブラウザ（CPU描画）での動作確認。実機のFPSではありません。\n');
