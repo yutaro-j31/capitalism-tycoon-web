@@ -24,7 +24,7 @@ const W = ms => new Promise(r => setTimeout(r, ms));
 const PAGE_LIB = `window.__qa = (() => {
   const A = () => window.__atlas, $ = s => document.querySelector(s);
   /* fields that are not part of the economy: the screen and time-of-day only (listed in the report) */
-  const EXCL = ${JSON.stringify(['ui'])};
+  const EXCL = ${JSON.stringify(['ui', 'map'])}; /* 5C: S.map (the map's own namespace, B3) is compared separately as its projection */
   function stable(v) { if (v === null || typeof v !== 'object') return JSON.stringify(v === undefined ? null : v); if (Array.isArray(v)) return '[' + v.map(stable).join(',') + ']'; return '{' + Object.keys(v).sort().filter(k => v[k] !== undefined && typeof v[k] !== 'function').map(k => JSON.stringify(k) + ':' + stable(v[k])).join(',') + '}'; }
   function fnv(s) { let h1 = 0x811c9dc5, h2 = 0x01000193 ^ 0x5bd1e995; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822519) >>> 0; } return (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0'); }
   function parts() { const S = A().S, o = {}; for (const k of Object.keys(S).sort()) if (!EXCL.includes(k)) o[k] = fnv(stable(S[k])); return o; }
@@ -238,8 +238,8 @@ async function acceptTests(browser, runs) {
   const shot = async n => { await p.screenshot({ path: path.join(OUT, n + '.png') }); };
   extra.mapInit = r0;
   /* A05b: every candidate parcel is a vacant lot on the map (no road / water / facility), with road frontage */
-  { const r = await f.evaluate(() => { const c = CityMap.getDevCandidates(), bad = [], types = {}; for (const x of c) for (const q of x.parcels) { const g = CityMap.getParcel(q); if (!g || g.retired || g.parcelId !== q) bad.push(q + ':not-a-lot'); else { if (g.facilityId) bad.push(q + ':facility'); if (g.landOwner || g.buildingOwner) bad.push(q + ':owned'); types[g.vacant ? 'vacant' : g.type] = (types[g.vacant ? 'vacant' : g.type] || 0) + 1; } } return { n: c.length, parcels: new Set(c.flatMap(x => x.parcels)).size, bad, types, noFront: c.filter(x => !(x.frontage > 0)).map(x => x.id) }; });
-    ok('A05b', '候補の区画はすべて地図上の敷地（道路・水面ではない）で、施設・所有者のある建物ではなく、道路に面している（更地と再開発プールの低利用地）', r.n === 60 && !r.bad.length && !r.noFront.length, r); }
+  { const r = await f.evaluate(() => { const c = CityMap.getDevCandidates(), bad = [], types = {}; for (const x of c) for (const q of x.parcels) { const g = CityMap.getParcel(q); if (!g || g.retired || g.parcelId !== q) bad.push(q + ':not-a-lot'); else { if (g.facilityId) bad.push(q + ':facility'); if (g.landOwner || g.buildingOwner) bad.push(q + ':owned'); types[g.vacant ? 'vacant' : g.type] = (types[g.vacant ? 'vacant' : g.type] || 0) + 1; } } return { n: c.length, tier1: c.filter(x => !x.tier).length, tier2: c.filter(x => x.tier === 2).length, parcels: new Set(c.flatMap(x => x.parcels)).size, bad, types, noFront: c.filter(x => !(x.frontage > 0)).map(x => x.id) }; });
+    ok('A05b', '候補の区画はすべて地図上の敷地（道路・水面ではない）で、施設・所有者のある建物ではなく、道路に面している（更地と再開発プールの低利用地。5C：第1層60件は不変、第2層＝低利用の大区画と3区画以上の連結を追加）', r.n === r.tier1 + r.tier2 && r.tier1 === 60 && r.tier2 > 0 && !r.bad.length && !r.noFront.length, r); }
   /* B101: acquisition through real taps on the map, with and without the title survey */
   let b101;
   { const h0 = await H(); const pid0 = await tapParcel('site:Ltyo0'); const okFn = pid0 && await openFnBtn('land.buy'); await shot('b101-buy-screen');

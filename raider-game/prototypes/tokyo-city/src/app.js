@@ -590,6 +590,14 @@
       for (const l of base) list.push({ id: l.id, parcels: [l.id], area: Math.round(l.w * l.d), frontage: +l.w.toFixed(1), depth: +l.d.toFixed(1), district: did(l), zone: l.siteKey ? l.zone : null, heightCap: cap(l), kind: l.siteKey ? 'qa-site' : 'pool-' + l.type });
       for (let i = 0; i < base.length; i++) for (let j = i + 1; j < base.length; j++) { const a = base[i], b = base[j]; if (!!a.siteKey !== !!b.siteKey || did(a) !== did(b) || (a.siteKey && a.zone !== b.zone) || !city.adjacent(a.id, b.id)) continue;
         const [x, y] = a.id < b.id ? [a, b] : [b, a]; list.push({ id: 'set:' + x.id + '+' + y.id, parcels: [x.id, y.id], area: Math.round(x.w * x.d + y.w * y.d), frontage: +(x.w + y.w).toFixed(1), depth: +Math.min(x.d, y.d).toFixed(1), district: did(x), zone: x.siteKey ? x.zone : null, heightCap: cap(x), kind: 'set' }); }
+      /* Phase 5C OD5B-04, tier 2 (fallback only): large low-use lots (>= 1,200 m²) and rows of 3-8 side-by-side low-use lots
+         (>= 450 m², one district, one street, aspect <= 8). Their parcels never overlap a tier-1 candidate, so a tier-1 placement can never change. */
+      const low = city.lots.filter(l => !l.origin && l.pool2), aspect = (w, d) => Math.max(w, d) / Math.max(1, Math.min(w, d));
+      for (const l of low) if (l.w * l.d >= 1200 && aspect(l.w, l.d) <= 8) list.push({ id: l.id, parcels: [l.id], area: Math.round(l.w * l.d), frontage: +l.w.toFixed(1), depth: +l.d.toFixed(1), district: did(l), zone: null, heightCap: cap(l), kind: 'pool2-' + l.type, tier: 2 });
+      const right = l => { const c = Math.cos(l.rot), sn = Math.sin(l.rot); return low.filter(q => q.districtId === l.districtId && city.adjacent(l.id, q.id) && ((q.cx - l.cx) * c - (q.cz - l.cz) * sn) > 0).sort((a, b) => a.id < b.id ? -1 : 1)[0] || null; };
+      for (const l of low) { const row = [l]; let w = l.w, a = l.w * l.d;
+        for (let n = 2; n <= 8; n++) { const q = right(row[row.length - 1]); if (!q || row.includes(q)) break; row.push(q); w += q.w; a += q.w * q.d; const d = Math.min(...row.map(x => x.d));
+          if (n >= 3 && a >= 450 && aspect(w, d) <= 8) { const ids = row.map(x => x.id); list.push({ id: 'chain:' + ids.join('+'), parcels: ids, area: Math.round(a), frontage: +w.toFixed(1), depth: +d.toFixed(1), district: did(l), zone: null, heightCap: Math.min(...row.map(x => cap(x) || 1e9)) === 1e9 ? null : Math.min(...row.map(x => cap(x) || 1e9)), kind: 'chain', tier: 2 }); } } }
       list.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0); devCands = { layout: PROFILE.layoutVersion, list }; return JSON.parse(JSON.stringify(list));
     },
     /* owners known only to the read-only bridge (rev85 companies): names for the panels, never saved */

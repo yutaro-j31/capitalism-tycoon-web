@@ -145,7 +145,7 @@ async function browserTests() {
   const cl = await p.evaluate(() => { const a = CityMap.getDevCandidates(), b = CityMap.getDevCandidates(); return { a, same: JSON.stringify(a) === JSON.stringify(b), layout: CityMap.getCity().layoutVersion }; });
   fs.mkdirSync(path.dirname(CANDS), { recursive: true }); const prevC = fs.existsSync(CANDS) ? JSON.parse(fs.readFileSync(CANDS, 'utf8')) : null;
   fs.writeFileSync(CANDS, JSON.stringify({ provenance: 'CityMap.getDevCandidates() from the built map (layout ' + cl.layout + ')', layoutVersion: cl.layout, candidates: cl.a }, null, 1));
-  T('CAND', '開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画）', cl.same && (!prevC || JSON.stringify(prevC.candidates) === JSON.stringify(cl.a)) ? '成功' : '失敗', { n: cl.a.length, kinds: cl.a.reduce((m, c) => (m[c.kind] = (m[c.kind] || 0) + 1, m), {}), sameAsSavedFile: prevC ? JSON.stringify(prevC.candidates) === JSON.stringify(cl.a) : 'first write' });
+  T('CAND', '開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画）', cl.same && (!prevC || JSON.stringify(prevC.candidates.filter(c => !c.tier)) === JSON.stringify(cl.a.filter(c => !c.tier))) && cl.a.filter(c => c.tier === 2).every(c => !cl.a.some(t => !t.tier && t.parcels.some(q => c.parcels.includes(q)))) ? /* 5C OD5B-04: tier 1 unchanged, tier 2 never overlaps it */ '成功' : '失敗', { n: cl.a.length, kinds: cl.a.reduce((m, c) => (m[c.kind] = (m[c.kind] || 0) + 1, m), {}), sameAsSavedFile: prevC ? JSON.stringify(prevC.candidates) === JSON.stringify(cl.a) : 'first write' });
   await p.evaluate(() => CityMap.setCamera && CityMap.fit && CityMap.fit());
   await shot(p, 'B0-RO-overview');
   /* B0-19 badge / QA not leaking / storage isolation */

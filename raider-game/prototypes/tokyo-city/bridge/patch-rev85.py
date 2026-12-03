@@ -128,22 +128,78 @@ window.__atlasBridge = (() => {
     info: () => ({ version: VERSION, isolatedCopy: true, saveKey: SAVE_KEY, week: S ? S.week : null, cursor: __b2.cursor() }), uiState: () => ({ tab: ui.tab, hqTab: ui.hqTab, modal: modalOpen() }) });
 })();
 
-/* ==== Phase 5C FIX-01: the map coordinator lives in the GAME page, not in the map iframe ====
+/* ==== Phase 5C FIX-01 + B3: the map coordinator lives in the GAME page, not in the map iframe ====
    It digests B2's confirmed events at the game's own commit points (after each week, and in stamp() before every save/export),
    whether the map is open, closed, never opened, or its WebGL failed. The iframe only reads the projection (window.__atlasMap.view()).
-   It never writes the economy, never draws a random number and is skipped while the game runs a trial copy (ui.sim). */
+   B3: the allocation table is written to S.map inside stamp() (after the economy settled, before the checksum and the JSON), so the
+   economy and the map are always saved in the same generation. It never writes the economy, never draws an economic random number
+   (the lineage id uses crypto.getRandomValues) and is skipped while the game runs a trial copy (ui.sim). */
 const __mapc = (() => {
-  const RO = window.__Rev85RO, CANDS = __MAPC_CANDS.candidates, LAYOUT = __MAPC_CANDS.layoutVersion;
+  const RO = window.__Rev85RO, CANDS = __MAPC_CANDS.candidates, LAYOUT = __MAPC_CANDS.layoutVersion, CITY = 'tyo', SCHEMA = 1;
+  const MAX_BYTES = 2 * 1024 * 1024, HIST = 1000, PARCELS = new Set(CANDS.flatMap(c => c.parcels)), CAND_IDS = new Set(CANDS.map(c => c.id));
+  const STATES = new Set(['reserve', 'occupy', 'retain', 'release', 'merged', 'quarantine', 'vanished']);
   const kindNames = Object.fromEntries(Object.entries(DEVK).map(([k, v]) => [k, v.n]));
-  let rt = null; const stats = { runs: 0, ms: 0, maxMs: 0, gaps: [], errors: [] };
-  const fresh = () => ({ S, cursor: null, prev: null, table: null, view: null, lastReason: null });
+  let rt = null; const stats = { runs: 0, ms: 0, maxMs: 0, gaps: [], errors: [], persists: 0, persistMs: 0, maxPersistMs: 0, bytes: 0 };
+  const hex = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }; /* never S.rs, never Math.random */
+  const newLineage = (parent) => ({ id: parent ? parent.id : hex(16), branch: hex(8), parent: parent ? parent.branch : null, created: { week: S ? S.week : 0, at: new Date().toISOString() } });
+  const clone = o => JSON.parse(JSON.stringify(o));
+  /* ---- B3 warning strip (game page, outside the iframe): what happened to the map data and what the player can do. Never hidden by the map. ---- */
+  function warn(kind) {
+    const MSG = { evicted: '容量不足のため、地図データを外して経済データだけをセーブしました（経済・会計は保存済み）。地図は次のセーブで経済から作り直します。今の地図データは書き出して保管できます。',
+      quarantined: '地図データが壊れているため読み込みを止め、元のデータはそのまま保管しています（経済は正常に読み込み済み）。書き出してから、経済から作り直せます。',
+      future: 'このセーブの地図データは新しい版で作られています。上書きしないよう、地図データには書き込みません（経済は正常に読み込み済み）。' };
+    let el = document.getElementById('b5warn'); if (!kind) { if (el) el.hidden = true; return; }
+    if (!el) { el = document.createElement('div'); el.id = 'b5warn'; el.setAttribute('role', 'alert'); el.style.cssText = 'position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:2147483000;background:#3a2a06;color:#ffe9b0;border:1px solid #f2b84b;border-radius:10px;padding:10px 12px;font:13px/1.5 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.4)'; document.body.appendChild(el); }
+    el.hidden = false; el.dataset.kind = kind;
+    el.innerHTML = '<div>' + MSG[kind] + '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">' + '<button type="button" data-w="export" style="min-height:44px;padding:0 14px">地図データを書き出す</button>' + (kind === 'quarantined' || kind === 'future' ? '<button type="button" data-w="regen" style="min-height:44px;padding:0 14px">経済から作り直す…</button>' : '') + '<button type="button" data-w="close" style="min-height:44px;padding:0 14px">閉じる</button></div>';
+    el.onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w;
+      if (w === 'close') el.hidden = true;
+      if (w === 'export') { const t = window.__atlasMap.rawMap() || JSON.stringify(S && S.map || null); try { const a = document.createElement('a'); a.href = window.URL.createObjectURL(new Blob([t], { type: 'application/json' })); a.download = 'map-data-week' + (S ? S.week : 0) + '.json'; document.body.appendChild(a); a.click(); a.remove(); } catch (x) { /* */ } stats.exports = (stats.exports || 0) + 1; }
+      if (w === 'regen' && confirm('壊れた（または新しい版の）地図データを捨てて、経済から作り直します。先に書き出しましたか？')) { window.__atlasMap.regenerate(); el.hidden = true; } };
+  }
+  /* ---- B3 validation: the map namespace is checked on its own; the economy's checksum is untouched ---- */
+  function validate(m) {
+    if (!m || typeof m !== 'object' || Array.isArray(m)) return 'not-an-object';
+    if (!Number.isInteger(m.schemaVersion) || m.schemaVersion < 1) return 'schema-version';
+    if (m.schemaVersion > SCHEMA) return 'future-version';
+    let bytes = 0; try { bytes = JSON.stringify(m).length; } catch (e) { return 'not-serializable'; } if (bytes > MAX_BYTES) return 'too-large';
+    const L = m.lineage; if (!L || !/^[0-9a-f]{32}$/.test(L.id) || !/^[0-9a-f]{16}$/.test(L.branch) || !(L.parent == null || /^[0-9a-f]{16}$/.test(L.parent))) return 'lineage';
+    const c = m.cities && m.cities[CITY]; if (!c || typeof c.layoutVersion !== 'string') return 'cities';
+    if (m.evicted) { if (typeof m.evicted !== 'object' || m.alloc != null) return 'evicted-stub'; return null; } /* an economy-first save: the map was left out on purpose (rebuilt from the economy) */
+    const T = m.alloc && m.alloc[CITY]; if (!T || typeof T !== 'object' || !T.entries || typeof T.entries !== 'object' || Array.isArray(T.entries)) return 'alloc';
+    if (T.devLinks && typeof T.devLinks !== 'object') return 'devLinks'; if (T.history && !Array.isArray(T.history)) return 'history';
+    const used = new Map();
+    for (const [k, e] of Object.entries(T.entries)) {
+      if (!/^(site|prop):[^\s]{1,64}$/.test(k)) return 'entry-key:' + k.slice(0, 40);
+      if (!e || typeof e !== 'object' || !STATES.has(e.state)) return 'entry-state:' + k;
+      if (!Array.isArray(e.parcels) || !e.parcels.length || e.parcels.length > 12 || e.parcels.some(p => typeof p !== 'string' || p.length > 64)) return 'entry-parcels:' + k;
+      if (c.layoutVersion === LAYOUT && e.parcels.some(p => !PARCELS.has(p))) return 'unknown-parcel:' + k;
+      if (e.cand != null && typeof e.cand !== 'string') return 'entry-cand:' + k;
+      for (const f of ['last', 'devId']) if (e[f] != null && !Number.isFinite(e[f])) return 'entry-number:' + k + '.' + f;
+      if (e.into != null && !T.entries[e.into]) return 'dangling-into:' + k;
+      if (e.state !== 'release' && e.state !== 'merged' && !e.conflict) for (const p of e.parcels) { if (used.has(p)) return 'duplicate-parcel:' + p; used.set(p, k); }
+    }
+    for (const k of Object.keys(T.entries)) { const seen = new Set(); let x = k; while (x && T.entries[x] && T.entries[x].into) { if (seen.has(x)) return 'merge-cycle:' + k; seen.add(x); x = T.entries[x].into; } }
+    return null; }
+  /* ---- what a fresh game object brings: a saved map, an old save without one, or something we must not overwrite ---- */
+  function fresh() {
+    const m = S && S.map, base = { S, cursor: null, prev: null, table: null, view: null, lastReason: null, lineage: null, mode: 'new', reason: null, saved: null, evicted: null, raw: null };
+    if (m === undefined) { base.lineage = newLineage(null); base.mode = S && S.week > 0 ? 'rebuilt-old-save' : 'new'; return base; } /* an old save (no S.map) is rebuilt deterministically from the economy; the lineage is made once */
+    const bad = validate(m);
+    if (bad === 'future-version') { base.mode = 'future'; base.reason = 'S.map schemaVersion ' + m.schemaVersion + ' (this copy knows ' + SCHEMA + ')'; base.raw = m; return base; }
+    if (bad) { base.mode = 'quarantined'; base.reason = bad; base.raw = m; base.lineage = m && m.lineage && /^[0-9a-f]{32}$/.test(m.lineage.id || '') ? clone(m.lineage) : null; return base; }
+    base.lineage = clone(m.lineage); base.evicted = m.evicted || null;
+    if (m.cities[CITY].layoutVersion !== LAYOUT) { base.mode = 'migrated'; base.reason = 'layout ' + m.cities[CITY].layoutVersion + ' -> ' + LAYOUT; } else base.mode = m.evicted ? 'rebuilt-after-evict' : 'restored';
+    base.table = m.evicted ? null : clone(m.alloc[CITY]); /* an evicted (economy-first) save carries no map: rebuilt from the economy, never mixed with an older map */
+    if (base.table) base.table.layoutVersion = LAYOUT; /* anchors are kept; an anchor that is not on this layout becomes unplaced with its reason (RO: anchor-missing) */
+    return base; }
   function sync(reason) {
     if (!S || ui.sim || !RO) return null;
-    if (!rt || rt.S !== S) rt = fresh(); /* another game object (new game / load / import): nothing from the previous one is reused */
+    if (!rt || rt.S !== S) { rt = fresh(); warn(rt.mode === 'quarantined' || rt.mode === 'future' ? rt.mode : null); } /* another game object (new game / load / import): nothing from the previous one is reused */
     const t0 = performance.now(), snapAll = window.__atlasBridge.snapshot(), now = snapAll.cursor;
     const snap = RO.extract(snapAll.sub, Object.assign({ source: { kind: 'game-coordinator', reason } }, snapAll.meta));
     let gap = null, got = [];
-    if (!rt.cursor) gap = 'first'; else if (rt.cursor.epoch !== now.epoch) gap = 'epoch';
+    if (!rt.cursor) gap = rt.table ? 'load' : 'first'; else if (rt.cursor.epoch !== now.epoch) gap = 'epoch';
     else { const g = __b2.since(rt.cursor.epoch, rt.cursor.rev); if (g.ok) got = g.events; else gap = g.gap || 'unknown'; }
     if (!gap && rt.cursor && now.rev < rt.cursor.rev) gap = 'reverse';
     if (!gap && rt.cursor && now.rev === rt.cursor.rev && rt.view && rt.view.week === S.week && rt.view.gen === now.gen) return rt.view; /* nothing new */
@@ -151,27 +207,66 @@ const __mapc = (() => {
     const ms = performance.now() - t0; stats.runs++; stats.ms += ms; stats.maxMs = Math.max(stats.maxMs, ms);
     if (gap) { stats.gaps.push({ week: S.week, gap, reason }); if (stats.gaps.length > 50) stats.gaps.shift(); }
     if (!out.ok) { stats.errors.push({ week: S.week, reason, error: out.error }); if (stats.errors.length > 50) stats.errors.shift(); return null; }
-    rt.table = out.alloc.table; rt.prev = snap; rt.cursor = now; rt.lastReason = reason;
+    rt.table = out.alloc.table; if (rt.table.history && rt.table.history.length > HIST) rt.table.history.splice(0, rt.table.history.length - HIST); /* OD5B-07: optional history, newest 1,000 */
+    rt.prev = snap; rt.cursor = now; rt.lastReason = reason;
     rt.view = { out, snapAll, week: S.week, gen: now.gen, cursor: now, gap, events: got.length, reason };
     return rt.view; }
+  /* ---- B3: write S.map (inside stamp, after sync, before finSig) ---- */
+  function persist() {
+    if (!S || ui.sim || !rt || rt.S !== S) return false;
+    if (rt.mode === 'future' || rt.mode === 'quarantined') return false; /* never overwrite what we cannot read: the original stays in the save until the player chooses */
+    const t0 = performance.now(), T = rt.table ? rt.table : RO.emptyTable('tokyo', LAYOUT), keep = S.map && typeof S.map === 'object' ? S.map : {};
+    const known = { schemaVersion: SCHEMA, lineage: rt.lineage, cities: Object.assign({}, keep.cities || {}, { [CITY]: { layoutVersion: LAYOUT, candHash: RO.hash(CANDS) } }),
+      alloc: Object.assign({}, keep.alloc || {}, { [CITY]: Object.assign({}, T, { history: (T.history || []).slice(-HIST) }) }), saved: { week: S.week, gen: __b2.cursor().gen } };
+    const m = Object.assign({}, keep, known); delete m.evicted; /* unknown fields are kept as they were */
+    S.map = m; rt.evicted = null;
+    const ms = performance.now() - t0; stats.persists++; stats.persistMs += ms; stats.maxPersistMs = Math.max(stats.maxPersistMs, ms); return true; }
+  /* ---- B3: the write itself. Economy first: map history is trimmed, then the map is replaced by an explicit stub; the failure is never hidden ---- */
+  let lastWrite = null;
+  function write(key, obj) {
+    const kind = e => !e ? null : (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014 || /quota/i.test(e.message || '')) ? 'quota' : (e.name === 'SecurityError' || /denied|refus|disabled/i.test(e.message || '')) ? 'refused' : 'error';
+    const tries = [], attempt = (label) => { const t = JSON.stringify(obj); try { localStorage.setItem(key, t); tries.push({ label, ok: true, bytes: t.length }); return true; } catch (e) { tries.push({ label, ok: false, bytes: t.length, error: kind(e), message: String(e && e.message || e).slice(0, 120) }); return false; } };
+    let ok = attempt('full');
+    if (!ok && obj.map && obj.map.alloc && obj.map.alloc[CITY] && (obj.map.alloc[CITY].history || []).length) { const h = obj.map.alloc[CITY].history; obj.map.alloc[CITY].history = []; ok = attempt('history-trimmed'); if (!ok) obj.map.alloc[CITY].history = h; }
+    let evicted = null;
+    if (!ok && obj.map && rt && rt.S === obj && rt.mode !== 'future' && rt.mode !== 'quarantined') { /* economy first: the map is replaced by an explicit stub; the full map stays in memory and can be exported */
+      const full = obj.map; evicted = { week: obj.week, reason: tries[tries.length - 1].error, bytes: JSON.stringify(full).length };
+      obj.map = { schemaVersion: SCHEMA, lineage: full.lineage, cities: full.cities, evicted, alloc: undefined };
+      ok = attempt('economy-only'); rt.evicted = ok ? Object.assign({ full }, evicted) : null; if (!ok) obj.map = full; }
+    if (ok && evicted) warn('evicted'); else if (ok && rt && rt.S === obj && rt.mode !== 'quarantined' && rt.mode !== 'future') { const el = document.getElementById('b5warn'); if (el && el.dataset.kind === 'evicted') warn(null); }
+    lastWrite = { at: new Date().toISOString(), week: obj.week, ok, tries, evicted: !!(ok && evicted) };
+    if (!ok) { const e = new Error('save failed: ' + tries.map(t => t.label + ':' + (t.ok ? 'ok' : t.error)).join(', ')); e.name = tries[tries.length - 1].error === 'quota' ? 'QuotaExceededError' : 'Error'; throw e; } /* the game's own warning shows; the map never reports success */
+    return true; }
   /* read-only check: a full B0 recomputation (no previous snapshot, no events) from a COPY of the table gives the same placement as the incremental one */
   function verify() { const v = sync('verify'); if (!v) return { ok: false, error: 'no-view' };
-    const t = rt.table ? JSON.parse(JSON.stringify(rt.table)) : null, snap = RO.extract(v.snapAll.sub, Object.assign({ source: { kind: 'verify' } }, v.snapAll.meta));
+    const t = rt.table ? clone(rt.table) : null, snap = RO.extract(v.snapAll.sub, Object.assign({ source: { kind: 'verify' } }, v.snapAll.meta));
     const full = RO.run(snap, CANDS, t, { prevSnap: null, confirmed: [], kindNames, layoutVersion: LAYOUT });
     const sig = o => RO.stable(o.alloc.placements.map(p => [p.key, p.cand, p.state]).concat(o.alloc.held.map(h => [h.key, h.state])).concat(o.alloc.unplaced.map(u => [u.key, u.reason])));
     return { ok: full.ok, same: full.ok && sig(full) === sig(v.out), placed: v.out.alloc.placements.length }; }
-  return { sync, verify, noteError: (reason, e) => { stats.errors.push({ reason, error: String(e && e.message || e) }); if (stats.errors.length > 50) stats.errors.shift(); },
+  const status = () => !rt || rt.S !== S ? { mode: 'none' } : { mode: rt.mode, reason: rt.reason, lineage: rt.lineage, evicted: rt.evicted ? { week: rt.evicted.week, reason: rt.evicted.reason, bytes: rt.evicted.bytes } : null, lastWrite };
+  return { sync, verify, persist, write, status, validate, noteError: (reason, e) => { stats.errors.push({ reason, error: String(e && e.message || e) }); if (stats.errors.length > 50) stats.errors.shift(); },
     stats: () => Object.assign({}, stats, { avgMs: stats.runs ? stats.ms / stats.runs : 0, gaps: stats.gaps.slice(), errors: stats.errors.slice() }),
     table: () => rt && rt.S === S ? rt.table : null, cursor: () => rt && rt.S === S ? rt.cursor : null, layout: LAYOUT, candHash: RO.hash(CANDS),
+    raw: () => rt && rt.S === S ? (rt.raw != null ? rt.raw : rt.evicted ? rt.evicted.full : null) : null,
+    /* the player confirmed: the unreadable map data is replaced by one rebuilt from the economy (the original was offered for export first) */
+    regenerate() { if (!rt || rt.S !== S || (rt.mode !== 'quarantined' && rt.mode !== 'future')) return { ok: false, error: 'nothing-to-regenerate' }; const old = rt.mode; rt.mode = 'regenerated'; rt.reason = 'from ' + old; rt.raw = null; rt.table = null; rt.cursor = null; if (!rt.lineage) rt.lineage = newLineage(null); sync('regenerate'); return { ok: true }; },
+    /* an explicit copy as ANOTHER game: same lineage id, a new branch whose parent is this one. The current game is not changed. */
+    exportBranch() { const o = JSON.parse(exportText()); if (!o.map || !o.map.lineage) return { ok: false, error: 'no-map' }; const L = o.map.lineage; o.map.lineage = newLineage(L); return { ok: true, text: JSON.stringify(o), lineage: o.map.lineage }; },
     qaCursor: c => { if (rt && rt.S === S) rt.cursor = Object.assign({}, c); } /* QA only (B205): pretend the coordinator last saw another cursor */ };
 })();
 function __mapcSync(reason) { try { return __mapc.sync(reason); } catch (e) { try { __mapc.noteError(reason, e); } catch (e2) { /* */ } return null; } } /* never breaks a save or a week */
+function __mapcPersist() { try { return __mapc.persist(); } catch (e) { try { __mapc.noteError('persist', e); } catch (e2) { /* */ } return false; } } /* a map failure never blocks the economy's save */
 window.__atlasMap = Object.freeze({
   /* the map's read-only projection: a deep copy, so the iframe can never change the coordinator's state */
-  view(reason) { const v = __mapcSync(reason || 'map'); if (!v) return { ok: false, error: S ? 'map-sync-failed' : 'no-game' }; return { ok: true, out: JSON.parse(JSON.stringify(v.out)), snapAll: JSON.parse(JSON.stringify(v.snapAll)), cursor: v.cursor, gap: v.gap, events: v.events, reason: v.reason }; },
-  info: () => ({ layoutVersion: __mapc.layout, candHash: __mapc.candHash, cursor: __mapc.cursor(), stats: __mapc.stats() }),
+  view(reason) { const v = __mapcSync(reason || 'map'); if (!v) return { ok: false, error: S ? 'map-sync-failed' : 'no-game' }; return { ok: true, out: JSON.parse(JSON.stringify(v.out)), snapAll: JSON.parse(JSON.stringify(v.snapAll)), cursor: v.cursor, gap: v.gap, events: v.events, reason: v.reason, status: __mapc.status() }; },
+  info: () => ({ layoutVersion: __mapc.layout, candHash: __mapc.candHash, cursor: __mapc.cursor(), stats: __mapc.stats(), status: __mapc.status() }),
   table: () => { const t = __mapc.table(); return t ? JSON.parse(JSON.stringify(t)) : null; },
   verify: () => __mapc.verify(),
+  validate: m => __mapc.validate(m),
+  status: () => __mapc.status(),
+  rawMap: () => { const r = __mapc.raw(); return r == null ? null : JSON.stringify(r); },
+  regenerate: () => { const r = __mapc.regenerate(); if (r.ok) save(); return r; },
+  exportBranch: () => __mapc.exportBranch(),
   qaCursor: c => __mapc.qaCursor(c),
 });
 """
@@ -211,7 +306,9 @@ PATCHES = [
      "function devBox(k, can){ sitesEnsure();", "function devBox(k, can){ __b2.within('render', sitesEnsure);"),
     ('context: the purge run when the game is saved', "function stamp(){ devPurge();", "function stamp(){ __b2.within('save', devPurge);"),
     ('the map coordinator digests confirmed events inside stamp(), before the checksum and the JSON (the map state and the economy are written in the same generation)',
-     "S.chk = finSig(S); return S; } /* written into every save and export.", "__mapcSync('save'); S.chk = finSig(S); return S; } /* written into every save and export."),
+     "S.chk = finSig(S); return S; } /* written into every save and export.", "__mapcSync('save'); __mapcPersist(); S.chk = finSig(S); return S; } /* written into every save and export."),
+    ('B3: the save is written economy-first (map history trimmed, then the map replaced by an explicit stub); a failure still reaches the game\'s own warning',
+     "try { localStorage.setItem(SAVE_KEY, JSON.stringify(stamp())); if (saveFailed)", "try { __mapc.write(SAVE_KEY, stamp()); if (saveFailed)"),
     ('toasts are copied for the bridge result (the message the player would read)',
      "function toast(msg, bad){ if (ui.sim) return;", "function toast(msg, bad){ if (ui.sim) return; __b2.toast(msg, bad);"),
     ('hook: a site is listed (replenishment)',

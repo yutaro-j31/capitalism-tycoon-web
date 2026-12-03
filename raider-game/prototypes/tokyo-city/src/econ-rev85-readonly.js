@@ -252,7 +252,8 @@
       const site = e.site || (e.building ? { zone: zoneOfKind(e.building.kind), area: e.building.landArea, far: 0 } : null);
       if (!site || !site.zone || !site.area) { unplaced.push({ key, reason: 'no-site-data', detail: 'a building with no recorded site (seen first after completion)', entity: brief(e) }); continue; }
       let best = null, nZone = 0, nFree = 0, nHard = 0;
-      for (const c of cands) {
+      /* OD5B-04: tier 2 (low-use lots and rows of lots) is looked at only when no tier-1 candidate fits this entity */
+      for (const tier of [1, 2]) { if (best) break; for (const c of cands) { if ((c.tier || 1) !== tier) continue;
         if (zoneRank(c, site.zone) == null) continue; nZone++;
         if (c.parcels.some(q => used.has(q))) continue; nFree++;
         const s = score(c, site);
@@ -260,9 +261,9 @@
         if (s.ratio > tol || s.ratio < 1 / tol) continue;
         const k = best ? cmpScore(s, best.s) : -1;
         if (!best || k < 0 || (k === 0 && c.id < best.c.id)) best = { c, s };
-      }
+      } }
       if (!best) { unplaced.push({ key, reason: !nZone ? 'no-zone-candidate' : !nFree ? 'pool-exhausted' : nHard === nFree ? 'no-road-or-shape' : 'area-out-of-tolerance', detail: `${ZONE_N[site.zone] || site.zone} ${Math.round(site.area)}m²: ${nZone} compatible, ${nFree} free, ${nHard} fail road/shape, tolerance 1/${tol}–${tol}x`, entity: brief(e) }); continue; }
-      const ent = { cand: best.c.id, parcels: best.c.parcels.slice(), band: best.s.band ? 'outside-preferred' : 'preferred', state: stateFor(e), since: model.week, last: model.week, devId: e.econ.devId != null ? e.econ.devId : null, propId: e.econ.propId || null, fromBuilding: e.kind === 'building' && !e.siteKey ? true : undefined };
+      const ent = { cand: best.c.id, ...(best.c.tier === 2 ? { tier: 2 } : {}), parcels: best.c.parcels.slice(), band: best.s.band ? 'outside-preferred' : 'preferred', state: stateFor(e), since: model.week, last: model.week, devId: e.econ.devId != null ? e.econ.devId : null, propId: e.econ.propId || null, fromBuilding: e.kind === 'building' && !e.siteKey ? true : undefined };
       if (T.entries[key]) T.history.push({ week: model.week, key, from: 'release', to: ent.state, cause: 'reassigned' });
       T.entries[key] = ent; block(key, ent); placements.push(place(key, e, best.c, ent));
     }

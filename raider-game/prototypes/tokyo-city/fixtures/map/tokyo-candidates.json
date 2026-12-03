@@ -3,6 +3,241 @@
  "layoutVersion": "tokyo-L4.0",
  "candidates": [
   {
+   "id": "chain:tokyo.tama.p0107+tokyo.tama.p0108+tokyo.tama.p0109",
+   "parcels": [
+    "tokyo.tama.p0107",
+    "tokyo.tama.p0108",
+    "tokyo.tama.p0109"
+   ],
+   "area": 555,
+   "frontage": 37,
+   "depth": 15,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0128+tokyo.tama.p0129+tokyo.tama.p0130",
+   "parcels": [
+    "tokyo.tama.p0128",
+    "tokyo.tama.p0129",
+    "tokyo.tama.p0130"
+   ],
+   "area": 703,
+   "frontage": 37,
+   "depth": 19,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+   "parcels": [
+    "tokyo.tama.p0315",
+    "tokyo.tama.p0314",
+    "tokyo.tama.p0313"
+   ],
+   "area": 612,
+   "frontage": 51,
+   "depth": 12,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314",
+   "parcels": [
+    "tokyo.tama.p0316",
+    "tokyo.tama.p0315",
+    "tokyo.tama.p0314"
+   ],
+   "area": 624,
+   "frontage": 52,
+   "depth": 12,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+   "parcels": [
+    "tokyo.tama.p0316",
+    "tokyo.tama.p0315",
+    "tokyo.tama.p0314",
+    "tokyo.tama.p0313"
+   ],
+   "area": 792,
+   "frontage": 66,
+   "depth": 12,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436",
+   "parcels": [
+    "tokyo.tama.p0434",
+    "tokyo.tama.p0435",
+    "tokyo.tama.p0436"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+   "parcels": [
+    "tokyo.tama.p0434",
+    "tokyo.tama.p0435",
+    "tokyo.tama.p0436",
+    "tokyo.tama.p0437"
+   ],
+   "area": 605,
+   "frontage": 55,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+   "parcels": [
+    "tokyo.tama.p0434",
+    "tokyo.tama.p0435",
+    "tokyo.tama.p0436",
+    "tokyo.tama.p0437",
+    "tokyo.tama.p0438"
+   ],
+   "area": 726,
+   "frontage": 66,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+   "parcels": [
+    "tokyo.tama.p0434",
+    "tokyo.tama.p0435",
+    "tokyo.tama.p0436",
+    "tokyo.tama.p0437",
+    "tokyo.tama.p0438",
+    "tokyo.tama.p0439"
+   ],
+   "area": 891,
+   "frontage": 81,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+   "parcels": [
+    "tokyo.tama.p0435",
+    "tokyo.tama.p0436",
+    "tokyo.tama.p0437"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+   "parcels": [
+    "tokyo.tama.p0435",
+    "tokyo.tama.p0436",
+    "tokyo.tama.p0437",
+    "tokyo.tama.p0438"
+   ],
+   "area": 594,
+   "frontage": 54,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+   "parcels": [
+    "tokyo.tama.p0435",
+    "tokyo.tama.p0436",
+    "tokyo.tama.p0437",
+    "tokyo.tama.p0438",
+    "tokyo.tama.p0439"
+   ],
+   "area": 759,
+   "frontage": 69,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+   "parcels": [
+    "tokyo.tama.p0436",
+    "tokyo.tama.p0437",
+    "tokyo.tama.p0438",
+    "tokyo.tama.p0439"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:tokyo.tama.p0458+tokyo.tama.p0459+tokyo.tama.p0460",
+   "parcels": [
+    "tokyo.tama.p0458",
+    "tokyo.tama.p0459",
+    "tokyo.tama.p0460"
+   ],
+   "area": 720,
+   "frontage": 40,
+   "depth": 18,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
    "id": "set:tokyo.bay.p0063+tokyo.bay.p0064",
    "parcels": [
     "tokyo.bay.p0063",
@@ -97,6 +332,34 @@
    "kind": "pool-parking"
   },
   {
+   "id": "tokyo.bay.p0009",
+   "parcels": [
+    "tokyo.bay.p0009"
+   ],
+   "area": 1610,
+   "frontage": 46,
+   "depth": 35,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "tokyo.bay.p0013",
+   "parcels": [
+    "tokyo.bay.p0013"
+   ],
+   "area": 2964,
+   "frontage": 57,
+   "depth": 52,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
    "id": "tokyo.bay.p0018",
    "parcels": [
     "tokyo.bay.p0018"
@@ -136,6 +399,20 @@
    "kind": "pool-parking"
   },
   {
+   "id": "tokyo.bay.p0025",
+   "parcels": [
+    "tokyo.bay.p0025"
+   ],
+   "area": 2107,
+   "frontage": 49,
+   "depth": 43,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
    "id": "tokyo.bay.p0027",
    "parcels": [
     "tokyo.bay.p0027"
@@ -147,6 +424,48 @@
    "zone": "ind",
    "heightCap": 180,
    "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.bay.p0030",
+   "parcels": [
+    "tokyo.bay.p0030"
+   ],
+   "area": 1242,
+   "frontage": 46,
+   "depth": 27,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "tokyo.bay.p0035",
+   "parcels": [
+    "tokyo.bay.p0035"
+   ],
+   "area": 2091,
+   "frontage": 41,
+   "depth": 51,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "tokyo.bay.p0039",
+   "parcels": [
+    "tokyo.bay.p0039"
+   ],
+   "area": 1665,
+   "frontage": 37,
+   "depth": 45,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "tokyo.bay.p0040",
@@ -448,6 +767,20 @@
    "kind": "pool-construction"
   },
   {
+   "id": "tokyo.shinjuku.p0024",
+   "parcels": [
+    "tokyo.shinjuku.p0024"
+   ],
+   "area": 1305,
+   "frontage": 45,
+   "depth": 29,
+   "district": "shinjuku",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
    "id": "tokyo.shitamachi.p0095",
    "parcels": [
     "tokyo.shitamachi.p0095"
@@ -630,6 +963,34 @@
    "kind": "pool-parking"
   },
   {
+   "id": "tokyo.tama.p0272",
+   "parcels": [
+    "tokyo.tama.p0272"
+   ],
+   "area": 1287,
+   "frontage": 33,
+   "depth": 39,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "tokyo.tama.p0273",
+   "parcels": [
+    "tokyo.tama.p0273"
+   ],
+   "area": 1332,
+   "frontage": 37,
+   "depth": 36,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
    "id": "tokyo.tama.p0283",
    "parcels": [
     "tokyo.tama.p0283"
@@ -654,6 +1015,20 @@
    "zone": null,
    "heightCap": 45,
    "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0351",
+   "parcels": [
+    "tokyo.tama.p0351"
+   ],
+   "area": 4092,
+   "frontage": 66,
+   "depth": 62,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool2-apartment",
+   "tier": 2
   },
   {
    "id": "tokyo.tama.p0352",
@@ -706,6 +1081,20 @@
    "zone": null,
    "heightCap": 45,
    "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0411",
+   "parcels": [
+    "tokyo.tama.p0411"
+   ],
+   "area": 4012,
+   "frontage": 68,
+   "depth": 59,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool2-apartment",
+   "tier": 2
   },
   {
    "id": "tokyo.tama.p0443",
