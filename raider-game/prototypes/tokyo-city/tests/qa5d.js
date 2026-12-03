@@ -34,7 +34,7 @@ async function mapTap(p, f, fac, fn) {
     const t = document.elementFromPoint(x, y); return { inView: x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight, hits: !!t && b.contains(t), w: r.width, h: r.height }; }, fn);
   if (!hit.inView || !hit.hits) return { ok: false, error: 'not-tappable:' + fac + ':' + fn, hit };
   await f.evaluate(fn => document.querySelector('#panel [data-fn="' + fn + '"]').click(), fn); await W(400); const r = await f.evaluate(() => window.__nav.lastGame || null); return Object.assign({ ok: !!(r && r.ok) }, r || {}, { hit, mapVisible: await p.evaluate(() => window.__b5map.visible) }); }
-async function backToMap(p) { await p.click('#b5map'); await W(300); return p.evaluate(() => window.__b5map.visible); }
+async function backToMap(p) { if (await p.evaluate(() => window.__b5map.visible)) return false; /* the tap never left the map */ await p.click('#b5map', { timeout: 10000 }); await W(300); return p.evaluate(() => window.__b5map.visible); }
 const cam = f => f.evaluate(async () => { const c = window.__city; for (let i = 0; i < 40 && c.tw; i++) await new Promise(r => setTimeout(r, 50)); const r = c.sel, pn = document.getElementById('panel');
   return JSON.stringify({ cam: Object.fromEntries(Object.entries(c.camS).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), sel: r ? (r.fac ? r.fac.id : r.id) : null, panel: pn ? !pn.hidden && pn.className : null }); });
 /* the normal-UI path: the game's own buttons */
@@ -154,7 +154,7 @@ async function g411(browser) {
         /* the overlay's own strips never cover the map: the iframe lies strictly between them */ overlap: (() => { const fr = document.getElementById('b5frame').getBoundingClientRect(), t = document.getElementById('b5top').getBoundingClientRect(), bt = document.getElementById('b5bot').getBoundingClientRect(); return fr.top < t.bottom - 0.5 || fr.bottom > bt.top + 0.5; })(), frameH: Math.round(document.getElementById('b5frame').getBoundingClientRect().height) }; });
     await p.screenshot({ path: path.join(OUT, 'g411-' + name.split(' ')[0] + '-' + w + 'x' + h + '.png') });
     const t = await mapTap(p, f, 'hq', 'hq.acc'), back = await backToMap(p);
-    rows.push(Object.assign({ name, kind: '合成（ヘッドレス Chromium のエミュレーション）', route: t.ok, back }, m)); await g.ctx.close();
+    rows.push(Object.assign({ name, kind: '合成（ヘッドレス Chromium のエミュレーション）', route: t.ok, routeErr: t.ok ? undefined : (t.error || t.code), hit: t.hit, back }, m)); await g.ctx.close();
   }
   extra.g411 = rows;
   ok('G406', '縦画面・片手・セーフエリア（合成）：390×844 と 375×667 で地図の操作ボタンはすべて 44px 以上・画面内（下端の 2 つは片手の届く下側の帯、上下の帯はセーフエリア env() 込み、帯は地図の操作部に重ならない）、横スクロールなし', rows.slice(0, 2).every(r => !r.small.length && !r.out.length && !r.hScroll && r.safeArea && !r.overlap), rows.slice(0, 2));

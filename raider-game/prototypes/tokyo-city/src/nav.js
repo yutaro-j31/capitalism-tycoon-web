@@ -96,9 +96,12 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   function panelHook(rec, acts, panel) {
     acts.innerHTML = '';
     const ids = fnsFor(rec), ctx = { rec, company: companyOf(rec) };
-    ids.forEach((id, i) => { const g = gate(id, ctx), f = F[id], b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (i === 0 && g.ok ? ' primary' : '') + (g.ok ? '' : ' locked'); b.dataset.fn = id;
-      b.innerHTML = (g.ok ? '' : '<span class="lk" aria-hidden="true">🔒</span>') + esc(f.label) + (f.st === 'none' ? '<small>未接続</small>' : '');
-      b.setAttribute('aria-label', f.label + (g.ok ? '' : '（ロック中：' + g.reason + '）'));
+    const host = CE.BRIDGE && window.parent && window.parent !== window ? window.parent.__atlasNav : null;
+    ids.forEach((id, i) => { const toGame = host && (!/^land\./.test(id) || id === 'land.game'); /* 5D: the game decides open/locked when the button is pressed; the map's prototype gate must not show a 🔒 the game would not */
+      let g = toGame ? { ok: true } : gate(id, ctx), alt = null; if (toGame) try { const r = host.resolve(id, gameCtx(rec)); if (r && r.unavailable) alt = r.unavailable; } catch (e) { /* the game decides on press */ }
+      const f = F[id], b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (i === 0 && g.ok ? ' primary' : '') + (g.ok ? '' : ' locked'); b.dataset.fn = id;
+      b.innerHTML = (g.ok ? '' : '<span class="lk" aria-hidden="true">🔒</span>') + esc(f.label) + (f.st === 'none' && !toGame ? '<small>未接続</small>' : '') + (alt ? '<small>本編の代わりの画面</small>' : '');
+      b.setAttribute('aria-label', f.label + (g.ok ? '' : '（ロック中：' + g.reason + '）') + (alt ? '（' + alt + '。本編の代わりの画面を開きます）' : ''));
       b.addEventListener('click', () => openFn(rec, id)); acts.appendChild(b); });
     const key = rec.parcelId || rec.id, star = document.createElement('button'); star.type = 'button'; star.className = 'btn fav' + (fav.has(key) ? ' on' : ''); star.textContent = fav.has(key) ? '★ お気に入り' : '☆ お気に入り';
     star.addEventListener('click', () => { if (fav.has(key)) fav.delete(key); else fav.add(key); saveFav(); star.classList.toggle('on', fav.has(key)); star.textContent = fav.has(key) ? '★ お気に入り' : '☆ お気に入り'; }); acts.appendChild(star);
