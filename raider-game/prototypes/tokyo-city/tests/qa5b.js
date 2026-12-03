@@ -224,12 +224,164 @@ function nodeTests() {
       Object.assign(r, { gitClean, bridgeManifest: r.bridgeManifest && { gameSha256: r.bridgeManifest.gameSha256, outSha256: r.bridgeManifest.outSha256, mapSha256: r.bridgeManifest.mapSha256 } })); }
 }
 
+
+/* ================= accept: B1 (map -> game) and B2 (events) inside the map iframe ================= */
+async function acceptTests(browser, runs) {
+  const g = await openGame(browser), p = g.p;
+  await p.evaluate(() => window.__qa.setup(12345, 500));
+  const { f, r: r0 } = await openMap(p);
+  const H = () => p.evaluate(() => window.__qa.hash()), E = () => p.evaluate(() => window.__qa.econ());
+  const tapParcel = async siteKey => { const pid = await f.evaluate(k => { const x = CityMap.getSiteParcels().find(q => q.land && q.land.siteId === k); return x && x.parcelId; }, siteKey); if (!pid) return null; await f.evaluate(pid => CityMap.focus(pid), pid); await W(900); return pid; };
+  const openFnBtn = async fn => { const b = await f.$('#panel [data-fn="' + fn + '"]'); if (!b) return false; await b.click(); await W(350); return true; };
+  const fsClose = async () => { await f.evaluate(() => { const c = document.getElementById('fs-close'); if (c && !document.getElementById('fs').hidden) c.click(); }); await W(200); };
+  const settle = async () => { await f.evaluate(() => window.__b5.pending); await p.evaluate(() => window.__qa.cm()); };
+  const shot = async n => { await p.screenshot({ path: path.join(OUT, n + '.png') }); };
+  extra.mapInit = r0;
+  /* A05b: every candidate parcel is a vacant lot on the map (no road / water / facility), with road frontage */
+  { const r = await f.evaluate(() => { const c = CityMap.getDevCandidates(), bad = [], types = {}; for (const x of c) for (const q of x.parcels) { const g = CityMap.getParcel(q); if (!g || g.retired || g.parcelId !== q) bad.push(q + ':not-a-lot'); else { if (g.facilityId) bad.push(q + ':facility'); if (g.landOwner || g.buildingOwner) bad.push(q + ':owned'); types[g.vacant ? 'vacant' : g.type] = (types[g.vacant ? 'vacant' : g.type] || 0) + 1; } } return { n: c.length, parcels: new Set(c.flatMap(x => x.parcels)).size, bad, types, noFront: c.filter(x => !(x.frontage > 0)).map(x => x.id) }; });
+    ok('A05b', '候補の区画はすべて地図上の敷地（道路・水面ではない）で、施設・所有者のある建物ではなく、道路に面している（更地と再開発プールの低利用地）', r.n === 60 && !r.bad.length && !r.noFront.length, r); }
+  /* B101: acquisition through real taps on the map, with and without the title survey */
+  let b101;
+  { const h0 = await H(); const pid0 = await tapParcel('site:Ltyo0'); const okFn = pid0 && await openFnBtn('land.buy'); await shot('b101-buy-screen');
+    if (okFn) { await f.click('#fs [data-a="ldbuy"][data-v="dd"]'); await W(400); await settle(); }
+    await fsClose(); const pid1 = await tapParcel('site:Ltyo1'); if (pid1 && await openFnBtn('land.buy')) { await f.click('#fs [data-a="ldbuy"][data-v=""]'); await W(400); await settle(); }
+    const e = await E(), land0 = await f.evaluate(pid => (CityMap.getParcel(pid) || {}).land, pid0);
+    b101 = { taps: [!!pid0, !!pid1], devp: e.devp, mapPhase: land0 && land0.phase, owner: land0 && land0.owner, changed: h0 !== await H() };
+    ok('B101', '地図のタップで用地取得（権利調査あり／なし）：本編の devbuy と同じ処理で取得され、地図は本編の状態から描き直される（通常UIとの状態一致は B206-EQ1）', e.devp.some(d => d[3] === 'Ltyo0' && d[2] === 'dd') && e.devp.some(d => d[3] === 'Ltyo1' && d[2] === 'land') && land0 && land0.phase === 'dd' && land0.owner === 'ent.player', b101);
+    await fsClose(); }
+  /* weeks pass from the map (B109 counts them) */
+  const weekReq = () => f.evaluate(async () => { const G = window.__b5, x = window.__bridge.request({ kind: 'nextWeek', expectWeek: G.s.week }); await G.pending; return { ok: x.ok, code: x.code, dup: x.duplicate }; });
+  { const w0 = (await E()).week; const a = await weekReq(); await p.evaluate(() => window.__qa.cm()); const w1 = (await E()).week; const dbl = await f.evaluate(async () => { const G = window.__b5, i = { kind: 'nextWeek', expectWeek: G.s.week }, x = window.__bridge.request(i), y = window.__bridge.request(i); await G.pending; return [x.ok, y.ok, y.duplicate]; });
+    await p.evaluate(() => window.__qa.cm()); const w2 = (await E()).week;
+    const stale = await f.evaluate(async () => { const G = window.__b5, x = window.__bridge.request({ kind: 'nextWeek', expectWeek: G.s.week - 1 }); await G.pending; return { ok: x.ok, code: x.code }; }); await p.evaluate(() => window.__qa.cm()); const w3 = (await E()).week;
+    ok('B109', '地図の「1週進める」1回で本編の週が1回だけ進む（二重タップは1回、古い週の表示からの要求は拒否）', a.ok && w1 === w0 + 1 && dbl[0] && dbl[2] === true && w2 === w1 + 1 && !stale.ok && stale.code === 'week-mismatch' && w3 === w2, { w0, w1, w2, w3, doubleTap: dbl, stale });
+    await weekReq(); await p.evaluate(() => window.__qa.cm()); }
+  /* B102: plan / preview / cancel leave the economy unchanged */
+  { const h0 = await H(), e0 = await E(); const pid = await tapParcel('site:Ltyo0'); const okFn = pid && await openFnBtn('land.plan');
+    let prev = null; if (okFn) { await f.selectOption('#fs select[data-a="plf"]', '0.6'); await W(300); await f.selectOption('#fs select[data-a="plkind"]', { index: 1 }); await W(300); prev = await f.evaluate(() => ({ txt: document.querySelector('#fs .kv') && document.querySelector('#fs .kv').innerText.slice(0, 200), fit: !!document.querySelector('#fs .fit'), opts: [...document.querySelectorAll('#fs select[data-a="plf"] option')].map(o => o.value) })); await shot('b102-plan-preview'); await f.click('#fs [data-a="plcancel"]'); await W(300); }
+    const h1 = await H(), e1 = await E();
+    ok('B102', '計画・プレビュー・取消で本編の状態は変わらない（容積の選択肢は本編と同じ 90%既定・60・80・100%）', okFn && h0 === h1 && e0.rs === e1.rs && prev && prev.fit && prev.opts.join() === '0.9,0.6,0.8,1', { okFn, sameHash: h0 === h1, rs: [e0.rs, e1.rs], preview: prev }); await fsClose(); }
+  /* B104: merge through the map (non-adjacent -> group); fee and cash match the game's devMerge */
+  { const e0 = await E(); const pid = await tapParcel('site:Ltyo0'); const okFn = pid && await openFnBtn('land.merge'); await shot('b104-merge-screen');
+    let r = null; if (okFn) { const b = await f.$('#fs [data-a="ldmerge"]'); if (b) { await b.click(); await W(400); await settle(); } }
+    const e1 = await E(), ev = await p.evaluate(() => { const B = window.__atlasBridge, c = B.cursor(), g = B.events(c.epoch, 0); return g.ok ? g.events.filter(e => e.type === 'merged') : []; });
+    const m = ev[ev.length - 1], fee = m && m.fee, dcash = e0.cash - e1.cash;
+    const grp = await f.evaluate(() => { const ps = CityMap.getSiteParcels().filter(q => q.land && (q.land.siteId === 'site:Ltyo0' || q.land.phase === 'group')); return ps.map(q => ({ pid: q.parcelId, phase: q.land.phase, group: q.group || (CityMap.getParcel(q.parcelId) || {}).group || null })); });
+    r = { merged: m && { devId: m.devId, absorbedId: m.absorbedId, fee, area: m.area }, cashDelta: +dcash.toFixed(6), devp: e1.devp, map: grp };
+    ok('B104', '地図から統合：本編 devmerge の条件・手数料（土地代の1%）・資金の動きがそのまま、非隣接の用地は地図でグループ表示（1区画にしない）', okFn && m && Math.abs(dcash - fee) < 1e-9 && e1.devp.length === e0.devp.length - 1 && grp.some(x => x.phase === 'group'), r);
+    await fsClose(); }
+  /* B103 + B108: refusals change nothing (neither the game nor the map picture) */
+  const landSig = () => f.evaluate(() => CE.Rev85RO.stable(window.__b5.view && window.__b5.view.land));
+  { const h0 = await H(), l0 = await landSig();
+    const rs = await f.evaluate(async () => { const B = window.__bridge, G = window.__b5, out = {};
+      out.badId = B.request({ kind: 'devStart', devId: 999, devKind: 'resi', grade: 'std', f: 0.9, how: 'hold' }); await G.pending;
+      out.badPlan = B.request({ kind: 'devStart', devId: 1, devKind: 'logi', grade: 'std', f: 0.9, how: 'hold' }); await G.pending; /* a use the zone does not allow */
+      out.badF = B.request({ kind: 'devStart', devId: 1, devKind: 'resi', grade: 'std', f: 0.75, how: 'hold' }); await G.pending; /* the mock's old 75% is not a game choice */
+      out.qa = B.request({ kind: 'qaFraud', devId: 1 }); await G.pending;
+      return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, { ok: v.ok, code: v.code, error: v.error }])); });
+    await p.evaluate(() => window.__qa.cm());
+    const h1 = await H(), l1 = await landSig();
+    ok('B103', '着工の拒否：存在しない案件・用途地域に合わない用途・本編にない容積・QA 操作は本編も地図も変えない（資金不足は B103b）', Object.values(rs).every(x => !x.ok) && h0 === h1, Object.assign({ sameHash: h0 === h1 }, rs));
+    ok('B108', '失敗した要求の後、地図の絵（土地スナップショット）は本編と同じまま：地図だけが先に変わることはない', h0 === h1 && l0 === l1, { sameGame: h0 === h1, sameMap: l0 === l1, uiCompare: 'B206-EQ2 で、通常UIの失敗（資金不足の取得）と地図の失敗が同じ状態ハッシュ（act の後処理も同じ）' }); }
+  /* B107: double tap, stale revision, stale target, a re-entrant request while the game is inside an action */
+  { const e0 = await E();
+    const r = await p.evaluate(() => { const B = window.__atlasBridge, out = {}; const site = window.__atlas.S.sites.find(s => s.city === 'tyo' && !window.__atlas.S.devp.some(d => d.site.id === s.id)) || window.__atlas.S.sites.find(s => !window.__atlas.S.devp.some(d => d.site.id === s.id));
+      const c = B.cursor(); out.first = B.request({ reqId: 'dbl-1', expect: c, kind: 'devBuy', own: 'P', siteId: site.id, dd: false }); out.second = B.request({ reqId: 'dbl-1', expect: c, kind: 'devBuy', own: 'P', siteId: site.id, dd: false });
+      out.staleRev = B.request({ reqId: 'stale-1', expect: c, kind: 'devBuy', own: 'P', siteId: site.id, dd: false });
+      out.staleTarget = B.request({ reqId: 'gone-1', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: site.id, dd: false });
+      /* re-entrancy: the game saves inside act's finally; a request made from there must be refused as busy */
+      const st = Storage.prototype.setItem; let inner = null; Storage.prototype.setItem = function (k, v) { if (!inner) inner = B.request({ reqId: 'inner-1', expect: B.cursor(), kind: 'step', expectWeek: window.__atlas.S.week }); return st.call(this, k, v); };
+      try { out.outer = B.request({ reqId: 'outer-1', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: 'nope', dd: false }); const s2 = window.__atlas.S.sites.find(s => !window.__atlas.S.devp.some(d => d.site.id === s.id)); if (s2) out.outer2 = B.request({ reqId: 'outer-2', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: s2.id, dd: false }); } finally { Storage.prototype.setItem = st; }
+      out.inner = inner; const pick = x => x && { ok: x.ok, code: x.code, dup: !!x.duplicate };
+      return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, pick(v)])); });
+    await f.evaluate(() => window.__b5.refresh('test')); await p.evaluate(() => window.__qa.cm()); const e1 = await E();
+    ok('B107', '二重タップ（同じ要求ID）は1回だけ実行、古い rev・消えた対象は拒否、本編の処理中に来た要求は busy で拒否（直列化）', r.first.ok && r.second.dup && r.second.ok && r.staleRev.code === 'stale-revision' && !r.staleTarget.ok && r.inner && r.inner.code === 'busy' && e1.devp.length === e0.devp.length + 1 + (r.outer2 && r.outer2.ok ? 1 : 0), Object.assign({ devp: [e0.devp.length, e1.devp.length] }, r)); }
+  /* B106: who may act, and whose money moves */
+  { const r = await p.evaluate(async () => { const A = window.__atlas, S = A.S, B = window.__atlasBridge, fr = document.getElementById('b5frame').contentWindow, out = {};
+      const site = () => S.sites.find(s => !S.devp.some(d => d.site.id === s.id) && s.city !== 'tyo') || S.sites.find(s => !S.devp.some(d => d.site.id === s.id));
+      out.U = B.request({ reqId: 'u-1', expect: B.cursor(), kind: 'devBuy', own: 'U', siteId: (site() || {}).id, dd: false });
+      const rival = S.cos.find(c => c.ind === 'realty' && c.ctrl !== 'P'); out.rival = B.request({ reqId: 'rv-1', expect: B.cursor(), kind: 'devBuy', own: rival.id, siteId: (site() || {}).id, dd: false });
+      const nondev = S.cos.find(c => c.ind !== 'realty'); out.nondev = B.request({ reqId: 'nd-1', expect: B.cursor(), kind: 'devBuy', own: nondev.id, siteId: (site() || {}).id, dd: false });
+      /* HARNESS H5: an existing development company is put under direct control just for this request (rev85 recomputes control on the next action) */
+      const co = rival; co.ctrl = 'P'; co.ops.mode = 'direct'; const s = S.sites.filter(x => !S.devp.some(d => d.site.id === x.id) && A.sitePrice(x) * 1.01 < co.cash).sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0];
+      if (!s) return { skipped: 'no site the company can afford', coCash: co.cash };
+      const pcH = S.player.cash; window.__qa.both({ op: 'tab', v: 'pres', hq: 'inv' }); const settleDelta = S.player.cash - pcH; /* the game's own post-processing after control changed (harness), before measuring */
+      const pc0 = S.player.cash, cc0 = co.cash, px = A.sitePrice(s);
+      out.company = B.request({ reqId: 'co-1', expect: B.cursor(), kind: 'devBuy', own: co.id, siteId: s.id, dd: false }); await fr.__b5.refresh('test');
+      const pd = S.devp.find(d => d.site.id === s.id);
+      const pick = x => ({ ok: x.ok, code: x.code, error: x.error });
+      return { settleDelta, U: pick(out.U), rival: pick(out.rival), nondev: pick(out.nondev), company: pick(out.company), owner: pd && pd.own, coId: co.id, headOfficeCashDelta: S.player.cash - pc0, companyCashDelta: co.cash - cc0, price: px, actors: B.actors().map(a => a.id + (a.why ? '(×)' : '')) }; });
+    ok('B106', '主体の権限と資金の分離：個人口座(U)・他社・開発会社でない会社は拒否、直接経営の開発会社は会社の資金で取得し本社の現金は動かない（会社の支配はハーネス H5）', !r.skipped && !r.U.ok && !r.rival.ok && !r.nondev.ok && r.company.ok && r.owner === r.coId && Math.abs(r.headOfficeCashDelta) < 1e-9 && r.companyCashDelta < 0, r); }
+  /* B110: a render failure after a successful request never re-runs the game action */
+  { const e0 = await E();
+    const r = await f.evaluate(async () => { const G = window.__b5, M = window.CityMap, orig = M.resync; let threw = 0; M.resync = function () { if (!threw) { threw++; throw new Error('render failure (test)'); } return orig.apply(this, arguments); };
+      const A = window.parent.__atlas, s = A.S.sites.find(x => x.city === 'tyo' && !A.S.devp.some(d => d.site.id === x.id)) || A.S.sites.find(x => !A.S.devp.some(d => d.site.id === x.id)); if (!s) { M.resync = orig; return { skipped: 'no free site' }; }
+      const i = { kind: 'devBuy', siteId: s.id, dd: false }; let x, y, err = null; try { x = window.__bridge.request(i); await G.pending.catch(e => { err = String(e); }); } catch (e) { err = String(e); }
+      y = window.__bridge.request(i); await G.pending.catch(() => {}); M.resync = orig; await G.refresh('after-test');
+      return { first: x && { ok: x.ok, reqId: x.reqId }, again: y && { ok: y.ok, dup: y.duplicate, reqId: y.reqId }, renderErrors: G.renderErrors.length, threw, err, site: s.id, ran: G.requests.slice(-2).map(q => q.reqId + ':' + q.ok + (q.duplicate ? ':dup' : '')) }; });
+    const e1 = await E();
+    ok('B110', '成功の後に地図の描画が失敗しても、本編の操作は再実行されない（同じ要求は重複として返る・描画の失敗は記録して例外にしない）', r.first && r.first.ok && !r.err && r.renderErrors === 1 && r.threw === 1 && r.again && r.again.dup && e1.devp.length === e0.devp.length + 1, Object.assign({ devp: [e0.devp.length, e1.devp.length] }, r)); }
+  /* B203: replenishment at render vs at the week; reading and redrawing consume no game RNG */
+  /* weeks with the game screen NOT on the development page (保有 tab): rev85 then replenishes in the week itself */
+  await p.evaluate(() => window.__qa.both({ op: 'tab', v: 'port' }));
+  for (let i = 0; i < 30; i++) { await weekReq(); await p.evaluate(() => window.__qa.cm()); }
+  await p.evaluate(() => window.__qa.both({ op: 'tab', v: 'pres', hq: 'inv' }));
+  { const r = await p.evaluate(async () => { const A = window.__atlas, B = window.__atlasBridge, Q = window.__qa, fr = document.getElementById('b5frame').contentWindow, h0 = Q.hash(), rs0 = A.S.rs;
+      let mr = 0; const M0 = Math.random; Math.random = function () { mr++; return M0.apply(this, arguments); };
+      try { B.snapshot(); B.preview(1, 'resi', 'std', 0.9); B.actors(); B.events(B.cursor().epoch, 0); await fr.__b5.refresh('rng-test'); } finally { Math.random = M0; }
+      const c = B.cursor(), g = B.events(c.epoch, 0), sl = g.ok ? g.events.filter(e => e.type === 'site-listed') : [];
+      return { sameHash: Q.hash() === h0, sameRs: A.S.rs === rs0, mathRandomInParent: mr, listed: sl.reduce((m, e) => (m[e.ctx] = (m[e.ctx] || 0) + 1, m), {}) }; });
+    ok('B203', '用地の補充は「画面描画（render）」と「週（step）」を区別して記録、読み取り・プレビュー・地図の描き直しは本編の乱数（S.rs）も状態も変えない', r.sameHash && r.sameRs && r.listed.render > 0 && r.listed.step > 0, Object.assign(r, { note: 'rev85 は開発画面（devBox）を描くたびに sitesEnsure を呼ぶ：初回は画面を開いたときに補充される（本編の既存挙動・変えていない）' })); }
+  /* B202 + B205: event order, duplicates, reverse, gaps; full resync equals the incremental result */
+  { const r = await f.evaluate(async () => { const G = window.__b5, H = G.host, c = H.cursor(), all = H.events(c.epoch, 0).events, out = {};
+      out.n = all.length; out.revOk = all.every((e, i) => i === 0 || e.rev === all[i - 1].rev + 1); const byW = {}; for (const e of all) byW[e.week] = (byW[e.week] || 0) + 1; out.maxSameWeek = Math.max(...Object.values(byW));
+      const sig = () => CE.Rev85RO.stable(G.view.alloc.placements.map(p => [p.key, p.cand, p.state]).concat(G.view.alloc.held.map(h => [h.key, h.state])));
+      const s0 = sig(), log0 = G.log.length; await G.refresh('dup'); out.dupNoNewLog = G.log.length === log0 && sig() === s0;
+      out.future = H.events(c.epoch, c.rev + 5); out.oldEpoch = H.events(c.epoch - 1, 0); out.ahead = H.events(c.epoch, c.rev);
+      G.cursor = { epoch: c.epoch, rev: c.rev + 50 }; const rr = await G.refresh('reverse'); out.reverseGap = rr.gap; out.reverseSame = sig() === s0;
+      G.cursor = { epoch: -1, rev: 0 }; const rg = await G.refresh('gap'); out.gap = rg.gap; out.resyncSame = sig() === s0; out.resyncs = G.resyncs.map(x => x.gap);
+      out.future = { ok: out.future.ok, n: out.future.events && out.future.events.length, gap: out.future.gap }; out.oldEpoch = { ok: out.oldEpoch.ok, gap: out.oldEpoch.gap }; out.ahead = { ok: out.ahead.ok, n: out.ahead.events && out.ahead.events.length };
+      return out; });
+    ok('B202', 'イベントの rev は欠番なく単調増加、同じ週に複数のイベント、再読込で重複しない、古い世代・先の rev は空または欠落として返る', r.revOk && r.maxSameWeek > 1 && r.dupNoNewLog && r.oldEpoch.ok === false && r.oldEpoch.gap === 'epoch' && r.ahead.n === 0, r);
+    ok('B205', '欠落（世代違い）・逆行を検出したら B0 と同じ全体再同期を行い、差分で積み上げた結果と同じ配置になる', r.gap === 'epoch' && r.resyncSame && r.reverseGap === 'reverse' && r.reverseSame, { gap: r.gap, reverse: r.reverseGap, sameAfterResync: r.resyncSame, resyncs: r.resyncs, truncation: 'ログの上限（4,000件）を超えた場合の truncated は C01 の長期実行で確認' }); }
+  /* C02: a site in a city without a map — the economy action is not lost, it is listed as unplaced */
+  { const r = await p.evaluate(async () => { const A = window.__atlas, B = window.__atlasBridge, fr = document.getElementById('b5frame').contentWindow, s = A.S.sites.find(x => x.city !== 'tyo' && !A.S.devp.some(d => d.site.id === x.id));
+      const x = B.request({ reqId: 'far-1', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: s.id, dd: true }); await fr.__b5.refresh('c02');
+      const v = fr.__b5.view, u = v.alloc.unplaced.find(q => q.key === 'site:' + s.id), cities = B.snapshot().cities;
+      return { site: s.id, city: s.city, ok: x.ok, inGame: A.S.devp.some(d => d.site.id === s.id), unplaced: u && u.reason, cities: cities.length, cityIds: cities.map(c => c.id), inboxLine: fr.__bridge.snapshot().inbox.slice(-1)[0] }; });
+    ok('C02', '地図未制作の都市（26都市中25）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る', r.ok && r.inGame && r.unplaced === 'city-not-built' && r.cities === 26 && r.cityIds.filter(c => R.GAME_TO_MAP[c]).length === 1, Object.assign(r, { built: r.cityIds.filter(c => R.GAME_TO_MAP[c]), unbuilt: r.cityIds.filter(c => !R.GAME_TO_MAP[c]).length })); }
+  await shot('accept-end');
+  /* B103b: not enough money, naturally (a new game with 30 億 — also a new epoch: the map must resync, never mix games) */
+  { const s0 = await p.evaluate(() => window.__qa.setup(12345, 30));
+    const r = await f.evaluate(async () => { const G = window.__b5, B = window.__bridge, out = {}; const first = await G.refresh('after-load'); out.loadGap = first.gap;
+      out.buy = B.request({ kind: 'devBuy', siteId: 'Ltyo0', dd: false }); await G.pending; return { loadGap: out.loadGap, buy: { ok: out.buy.ok, code: out.buy.code }, week: G.s.week, placed: G.view.alloc.placements.map(q => q.key) }; });
+    const e0 = await E(), h0 = await H();
+    const st = await f.evaluate(async () => { const G = window.__b5, x = window.__bridge.request({ kind: 'devStart', devId: 1, devKind: 'resi', grade: 'std', f: 0.9, how: 'hold' }); await G.pending; return { ok: x.ok, code: x.code, error: x.error }; });
+    await p.evaluate(() => window.__qa.cm()); const e1 = await E(), h1 = await H(), parts = await p.evaluate(() => window.__qa.parts());
+    ok('B103b', '資金不足の着工は本編の文言で拒否され、案件・現金・乱数・週は変わらない（新しいゲームの読み込みでは地図が全体再同期）', r.loadGap === 'epoch' && r.buy.ok && !st.ok && /資金/.test(st.error || '') && JSON.stringify(e0) === JSON.stringify(e1),
+      { load: r, start: st, sameEcon: JSON.stringify(e0) === JSON.stringify(e1), sameHash: h0 === h1, note: h0 === h1 ? '' : '本編の act の後処理（帳簿の確認値など）が通常UIと同じく動く。通常UIとの一致は B206-EQ2 の失敗手順で確認' }); }
+  /* B201 / B204 from the equivalence runs (map path): the confirmed event chain, natural rivals vs harness */
+  if (runs && runs.EQ1 && runs.EQ2) {
+    const ev1 = runs.EQ1.m.end.ev, ev2 = runs.EQ2.m.end.ev, chain = (ev, id) => [...new Set(ev.filter(e => e.devId === id && e.own === 'P' || (e.propId === 'D' + id)).map(e => e.type))];
+    const c1 = chain(ev1, 1), c3 = chain(ev1, 3), c2 = chain(ev2, 1);
+    ok('B201', '確定イベントの流れ：取得→権利調査完了→統合→着工→工事→竣工保有→売却（EQ1）、着工→資金不足で中断→再開（EQ2）、竣工時売却（EQ1 案件3）', ['acquired', 'dd-done', 'merged', 'started', 'progress', 'completed-hold', 'prop-sold'].every(t => c1.includes(t)) && ['halted', 'resumed'].every(t => c2.includes(t)) && (c3.includes('completed-sold') || c3.includes('fraud')),
+      { eq1_project1: c1, eq1_project3: c3, eq2_project1: c2 });
+    const rivals = ev1.filter(e => e.own && e.own !== 'P'), tyo = rivals.filter(e => e.city === 'tyo' || (e.siteId && /^Ltyo/.test(e.siteId)));
+    const kinds = [...new Set(rivals.map(e => e.type))], gone = ev1.concat(ev2).filter(e => e.type === 'company-gone');
+    T('B204', '複数案件・他社・統合・会社消滅：自然発生とハーネスを分けて記録', tyo.length ? '成功' : '未確認', { naturalRivalEvents: rivals.length, naturalRivalTokyo: tyo.length, rivalKinds: kinds, ownProjects: [...new Set(ev1.filter(e => e.own === 'P' && e.devId).map(e => e.devId))], merge: ev1.filter(e => e.type === 'merged').length, companyGoneNatural: gone.length, companyGoneNote: gone.length ? '' : '会社消滅は今回の実行では自然に起きていない（未確認）。消えたときの区画の扱いは A08（確定／推定・用地段階／着工後）で確認', harness: ['H1 新規ゲーム', 'H2 投資部', 'H3 ダイアログを閉じる', 'H4 同じ画面', 'H5 会社の支配（B106 のみ）', 'H6 画面にないボタンの挿入（EQ3・未使用）'] });
+  } else { T('B201', '確定イベントの流れ', '未実施', 'equiv の結果がない'); T('B204', '複数案件・他社・統合・会社消滅', '未実施', 'equiv の結果がない'); }
+  extra.acceptErrors = g.errs.slice(0, 10);
+  ok('B1-ERR', '受け入れ試験中に本編・地図のページエラーなし', !g.errs.length, g.errs.slice(0, 5));
+  await g.ctx.close();
+}
+
 module.exports = { PAGE_LIB, SCEN, openGame, openMap, mapOp, expand };
 if (require.main === module) (async () => {
   const { chromium } = require('playwright'); const browser = await chromium.launch();
   try {
     if (SECTION === 'all' || SECTION === 'node') nodeTests();
-    if (SECTION === 'all' || SECTION === 'equiv') extra.runs = Object.keys(await equivTests(browser));
+    let runs = null; if (SECTION === 'all' || SECTION === 'equiv') { runs = await equivTests(browser); extra.runs = Object.keys(runs); }
+    if (SECTION === 'all' || SECTION === 'accept') await acceptTests(browser, runs);
   } catch (e) { T('RUN', 'テストの実行', '失敗', String(e && e.stack || e).slice(0, 1500)); }
   await browser.close();
   const cnt = results.reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {}); console.log('SUMMARY', JSON.stringify(cnt));

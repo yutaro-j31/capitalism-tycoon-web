@@ -13,7 +13,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   return {
     snapshot: () => game.snapshot(),
     gate: fn => game.gate(fn),
-    request(intent) { const r = game.request(intent); if (!r.ok) return { ok: false, error: r.error, events: [], applied: [] }; const applied = window.CityMap.applyEvents(r.events); try { window.dispatchEvent(new CustomEvent('econ-changed')); } catch (e) { /* old browsers */ } return { ok: true, events: r.events, applied }; },
+    request(intent) { const r = game.request(intent), x = { code: r.code || null, duplicate: !!r.duplicate, reqId: r.reqId || null }; /* the bridge session's request id / duplicate flag pass through */ if (!r.ok) return Object.assign({ ok: false, error: r.error, events: [], applied: [] }, x); const applied = window.CityMap.applyEvents(r.events); try { window.dispatchEvent(new CustomEvent('econ-changed')); } catch (e) { /* old browsers */ } return Object.assign({ ok: true, events: r.events, applied }, x); },
     replay(events) { return window.CityMap.applyEvents(events); }, /* for tests: deliver the same events again */
   };
 };

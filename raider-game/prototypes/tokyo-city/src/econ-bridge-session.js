@@ -42,7 +42,7 @@
     const base = CE.RoSession(M, {}), kindNames = Object.fromEntries(Object.entries((CE.DEV_RULES || {}).DEVK || {}).map(([k, v]) => [k, v.n]));
     let seq = 0, last = null; const nonce = Date.now().toString(36); /* request ids: UI-only, never part of the simulation */
     const self = Object.assign(base, {
-      ro: false, bridge: true, host, actor: 'P', cursor: null, log: [], resyncs: [], requests: [], origin: 'bridge',
+      ro: false, bridge: true, host, actor: 'P', cursor: null, log: [], resyncs: [], requests: [], renderErrors: [], origin: 'bridge',
       onRefresh: null,
       info: () => host ? host.info() : null,
       actors: () => { try { return host.actors(); } catch (e) { return []; } },
@@ -72,7 +72,8 @@
         let out; try { out = R().run(snap, self.candidates(), mem.tables[slot] || null, { prevSnap: prev, confirmed: conf, kindNames, layoutVersion: M.getCity().layoutVersion }); } catch (e) { return base._fail('adapter: ' + e.message, snap); }
         if (!out.ok) return base._fail(out.error, snap);
         mem.tables[slot] = out.alloc.table; mem.prev[slot] = snap; mem.cursors[slot] = now; self.cursor = now; self.slot = slot;
-        const p = base._apply(out, snap).then(r => Object.assign(r, { gap, confirmed: conf.length, events: got.length, cursor: now }));
+        let p; try { p = base._apply(out, snap); } catch (e) { self.renderErrors.push({ at: now, reason, error: String(e && e.message || e) }); return Promise.resolve({ ok: false, error: 'render: ' + (e && e.message || e), gap, cursor: now }); } /* a drawing failure is reported, never thrown back into the request */
+        p = Promise.resolve(p).then(r => Object.assign(r, { gap, confirmed: conf.length, events: got.length, cursor: now }), e => { self.renderErrors.push({ at: now, reason, error: String(e && e.message || e) }); return { ok: false, error: 'render: ' + (e && e.message || e), gap, cursor: now }; });
         return p.then(r => { try { if (self.onRefresh) self.onRefresh(r); } catch (e) { /* a render error never re-runs the request */ } return r; });
       },
       /* B1: one map intent -> one host request. A failed request changes nothing on the map except a redraw from the game. */
@@ -92,7 +93,7 @@
         else if (intent.kind === 'nextWeek') Object.assign(r, { kind: 'step', expectWeek: intent.expectWeek != null ? intent.expectWeek : self.s.week }); /* the week the player SAW: a tap on a stale button cannot advance twice */
         let res; try { res = host.request(r); } catch (e) { res = { ok: false, error: 'host: ' + e.message, code: 'exception' }; }
         self.requests.push({ reqId, kind: r.kind, ok: !!res.ok, code: res.code || null, duplicate: !!res.duplicate, week: self.s.week }); if (self.requests.length > 200) self.requests.shift();
-        self.pending = self.refresh('after:' + r.kind + (res.ok ? '' : ':' + (res.code || 'fail'))); /* redraw from the game either way: the map never moves on its own */
+        try { self.pending = self.refresh('after:' + r.kind + (res.ok ? '' : ':' + (res.code || 'fail'))); } catch (e) { self.renderErrors.push({ reason: 'refresh', error: String(e && e.message || e) }); self.pending = Promise.resolve({ ok: false, error: 'render' }); } /* redraw from the game either way: the map never moves on its own */
         return { ok: !!res.ok, error: res.ok ? null : (MSG[res.code] || res.error || '本編で変化がありませんでした'), code: res.code || null, duplicate: !!res.duplicate, reqId, events: [], hostEvents: res.events || [], applied: [] };
       },
     });
