@@ -11,6 +11,12 @@ CE.STORE = /[?&#](qa|navtest)\b/.test(typeof location !== 'undefined' ? location
    It keeps its own storage keys (…-ro) so it can never touch the mock map's save or settings. */
 CE.RO = /[?&#]econ=rev85ro\b/.test(typeof location !== 'undefined' ? location.href : '');
 if (CE.RO) CE.STORE += '-ro';
+/* Phase 5B: the map runs inside an isolated COPY of rev85 (same-origin iframe) and acts through window.parent.__atlasBridge (B1),
+   reading confirmed game events from its log (B2). ?econ=rev85bridge forces the mode (a test can then provide window.__atlasBridgeHost). */
+CE.bridgeHost = () => { try { if (typeof window === 'undefined') return null; if (window.__atlasBridgeHost) return window.__atlasBridgeHost; return window.parent && window.parent !== window && window.parent.__atlasBridge ? window.parent.__atlasBridge : null; } catch (e) { return null; } };
+CE.BRIDGE = !CE.RO && (/[?&#]econ=rev85bridge\b/.test(typeof location !== 'undefined' ? location.href : '') || !!CE.bridgeHost());
+if (CE.BRIDGE) CE.STORE += '-bridge';
+CE.ECON = CE.RO || CE.BRIDGE; /* the picture comes from rev85, not from the mock economy */
 
 /* ---------- deterministic RNG (map only; never the economy's RNG) ---------- */
 CE.rng = function (seed) {

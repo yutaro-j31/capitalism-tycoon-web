@@ -54,9 +54,9 @@
      across style switches, context loss and reloads (renderer is never the source of truth) */
   let CS = new CE.CityState(PROFILE), devCands = null;
   /* the read-only bridge (CE.RO) never loads or writes the mock map's saved state: its picture is rebuilt from the game snapshot */
-  if (!CE.RO) try { const j = JSON.parse(localStorage.getItem('cityproto-state' + CE.STORE) || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
+  if (!CE.ECON) try { const j = JSON.parse(localStorage.getItem('cityproto-state' + CE.STORE) || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
   const STATE_VIEW = { parcel: pid => CS.parcel(pid), logoOf: id => CS.logoOf(id), topo: () => CS.topo || [] };
-  const saveState = () => { if (CE.RO) return; try { localStorage.setItem('cityproto-state' + CE.STORE, JSON.stringify(CS)); } catch (e) { /* ignore */ } };
+  const saveState = () => { if (CE.ECON) return; try { localStorage.setItem('cityproto-state' + CE.STORE, JSON.stringify(CS)); } catch (e) { /* ignore */ } };
   const LODMODE = /[?&#]lod=global/.test(location.href) ? 'global' : 'chunk';
 
   /* ---------- camera ---------- */
@@ -243,7 +243,7 @@
       host.appendChild(el); markers.push({ el, rec, kind, prio, v: new THREE.Vector3(...rec.top) });
     };
     for (const { rec } of FAC) add(rec, 'fac', rec.fac.owned ? 3 : 2);
-    for (const r of city.buildings) if (!r.fac && (r.vacant || (r.lot && r.lot.vacant)) && !(CE.RO && !r.land)) add(r, 'land', 2); /* read-only: only parcels that carry a rev85 site get a land marker */
+    for (const r of city.buildings) if (!r.fac && (r.vacant || (r.lot && r.lot.vacant)) && !(CE.ECON && !r.land)) add(r, 'land', 2); /* read-only: only parcels that carry a rev85 site get a land marker */
     for (const r of city.buildings) if (!r.fac && !(r.lot && r.lot.vacant) && (r.owner && (ownedBySelf(r.owner) || relOf(r.owner) === 'rival') || r.status || r.vacancy > 0 || r.store)) add(r, 'prop', ownedBySelf(r.owner) ? 2.5 : 1.5);
     for (const r of city.landmarks) if (!r.fac && r.kind === 'landmark') add(r, 'landmark', 1);
   }
@@ -313,7 +313,7 @@
     if (rec.store) rows.push(['店舗', rec.store.brand + (rec.store.open === false ? '（閉店）' : '（営業中）')]);
     if (rec.lot && rec.lot.vacant) { const ld = rec.land || { phase: 'none' }, ph = ld.phase, ZN = { com: '商業地', res: '住宅地', ind: '工業地' };
       rows.length = 0; rows.push(['状態', `<span class="lstate ph-${ph}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON['l-' + ph] || ICON['l-none']}</svg>${LAND_PH[ph] || ph}${ph === 'build' || ph === 'halt' ? `（${STAGE_TXT[ld.stage] || ''}・${Math.round((ld.progress || 0) * 100)}%）` : ''}</span>`]);
-      rows.push(['都市・地区', `${PROFILE.name}・${rec.district}`]); rows.push(['用途地域', ZN[ld.zone || rec.zone] || '—']); rows.push(['面積', CE.RO && ld.area && ld.area !== rec.area ? `経済 ${ld.area.toLocaleString()} m²（変えない）／地図 ${rec.area.toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）` : `${(ld.area || rec.area).toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）`]);
+      rows.push(['都市・地区', `${PROFILE.name}・${rec.district}`]); rows.push(['用途地域', ZN[ld.zone || rec.zone] || '—']); rows.push(['面積', CE.ECON && ld.area && ld.area !== rec.area ? `経済 ${ld.area.toLocaleString()} m²（変えない）／地図 ${rec.area.toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）` : `${(ld.area || rec.area).toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）`]);
       if (ld.far) rows.push(['容積率', Math.round(ld.far * 100) + '%（経済側の値）']);
       const owner = ld.owner ? (CS.entities[ld.owner] ? CS.entities[ld.owner].name : ld.owner) : '—（売り出し' + (ld.listed !== false && ph === 'none' ? '中' : 'なし') + '）'; rows.push(['土地の所有', owner]);
       if (ph === 'done' || ph === 'sold') rows.push(['建物の所有', ld.buildingOwner ? (CS.entities[ld.buildingOwner] || {}).name || ld.buildingOwner : '—']);
@@ -593,7 +593,7 @@
       list.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0); devCands = { layout: PROFILE.layoutVersion, list }; return JSON.parse(JSON.stringify(list));
     },
     /* owners known only to the read-only bridge (rev85 companies): names for the panels, never saved */
-    setRoEntities(list) { if (!CE.RO) return false; for (const e of list || []) CS.entities[e.id] = Object.assign({}, CS.entities[e.id] || {}, { name: e.name, rel: e.rel }); return true; },
+    setRoEntities(list) { if (!CE.ECON) return false; for (const e of list || []) CS.entities[e.id] = Object.assign({}, CS.entities[e.id] || {}, { name: e.name, rel: e.rel }); return true; },
     isAdjacent: (a, b) => !!city && city.adjacent(pidOf(a) || a, pidOf(b) || b),
     previewPlan: (id, plan) => previewPlan(id, plan), clearPreview: () => clearPreview(), get preview() { return PV.pid ? { parcelId: PV.pid, fit: PV.fit } : null; },
     resync: snap => resyncLand(snap),

@@ -61,19 +61,20 @@
       const parcelsOf = key => (P.get(key) || { parcels: [] }).parcels.concat(...((P.get(key) || {}).group || []).map(g => g.parcels));
       self.s.week = m.week; self.s.cash = (m.player.cash || 0) * 1e8; self.s.stage = m.stage || 1; self.s.invDept = !!m.unlock.inv;
       self.s.sites = m.entities.filter(e => e.kind === 'listing').map(e => Object.assign({}, e.site, { parcels: parcelsOf(e.key), quote: e.quote, key: e.key }));
-      self.s.devp = m.entities.filter(e => e.kind === 'project').map(e => ({ id: e.econ.devId, own: e.owner.id, ownerRole: e.owner.role, ownerName: e.owner.name, st: e.phase === 'halt' ? 'build' : e.phase, phase: e.phase, site: Object.assign({}, e.site, { parcels: parcelsOf(e.key) }), kind: e.plan && e.plan.kind, spent: e.spent, cost: e.plan ? e.plan.cost : 0, done: e.schedule ? e.schedule.done : null, halt: e.halt, key: e.key, merged: e.merged }));
+      self.s.devp = m.entities.filter(e => e.kind === 'project').map(e => ({ id: e.econ.devId, own: e.owner.id, ownerRole: e.owner.role, ownerName: e.owner.name, st: e.phase === 'halt' ? 'build' : e.phase, phase: e.phase, site: Object.assign({}, e.site, { parcels: parcelsOf(e.key) }), kind: e.plan && e.plan.kind, spent: e.spent, cost: e.plan ? e.plan.cost : 0, done: e.schedule ? e.schedule.done : null, halt: e.halt, key: e.key, merged: e.merged, land: e.land }));
       self.s.props = m.entities.filter(e => e.kind === 'building').map(e => ({ id: e.econ.propId, own: e.owner.id, ownerRole: e.owner.role, name: e.building.name, kind: e.building.kind, key: out.alloc.placements.find(p => p.entity === e) ? out.alloc.placements.find(p => p.entity === e).key : e.key, parcels: parcelsOf((out.alloc.placements.find(p => p.entity === e) || {}).key) }));
       const ents = [{ id: 'ent.player', name: (snap.company || '自社') + '（本社・本編）', rel: 'self' }].concat((snap.cos || []).map(c => ({ id: R().ownerEntity({ id: c.id, role: c.ctrl === 'P' ? 'controlled' : 'other' }), name: c.name || c.id, rel: c.ctrl === 'P' ? 'self.sub' : 'rival' })));
       M.setRoEntities(ents);
       const r = M.resync(out.land);
       return Promise.resolve(r).then(x => ({ ok: true, week: m.week, placed: out.alloc.placements.length, unplaced: out.alloc.unplaced.length, rejected: (x && x.rejected) || [], inputHash: m.inputHash }));
     }
+    self._apply = apply; self._fail = fail; /* shared with the B1/B2 bridge session (econ-bridge-session.js) */
     return self;
   };
   function roInbox(v) { const u = v.alloc.unplaced, other = u.filter(x => x.reason === 'city-not-built' || x.reason === 'other-map-city'), here = u.filter(x => !other.includes(x));
     return here.map(x => ({ t: `地図に置けない：${x.entity && x.entity.name || x.key}（${REASON[x.reason] || x.reason}）`, parcelHint: '' })).concat(other.length ? [{ t: `地図未制作の都市の用地・案件 ${other.length} 件（開発案件の一覧で確認できます）`, parcelHint: '' }] : []); }
-  const REASON = { 'city-not-built': '地図未制作の都市', 'other-map-city': '別の都市の地図', 'no-zone-candidate': '用途地域に合う候補なし', 'pool-exhausted': '候補が埋まっている', 'area-out-of-tolerance': '面積の差が許容外', 'anchor-conflict': '保存位置が重なる', 'anchor-missing': '保存位置が地図にない', 'no-site-data': '用地の記録なし' };
-  const EV = { acquired: '用地取得', 'listing-gone': '売り出しが消えた', 'completed-hold': '竣工・保有', 'completed-sold': '竣工・売却（買い手の記録なし）', 'completed-sold-or-other': '竣工前に消えた', merged: '用地統合', fraud: '地面師詐欺', 'company-gone': '所有会社の消滅', gone: '消えた（理由不明）', 'prop-gone': '物件の記録が消えた', 'sold-after-completion': '竣工後の売却（sellProp）', 'owner-changed': '所有者の変更', 'site-changed': '用地が変わった' };
+  const REASON = { 'city-not-built': '地図未制作の都市', 'other-map-city': '別の都市の地図', 'no-zone-candidate': '用途地域に合う候補なし', 'pool-exhausted': '候補が埋まっている', 'area-out-of-tolerance': '面積の差が許容外', 'anchor-conflict': '保存位置が重なる', 'anchor-missing': '保存位置が地図にない', 'no-site-data': '用地の記録なし', 'no-road-or-shape': '道路に面した・形の合う候補なし' };
+  const EV = { acquired: '用地取得', 'listing-gone': '売り出しが消えた', 'completed-hold': '竣工・保有', 'completed-sold': '竣工・売却（買い手の記録なし）', 'completed-sold-or-other': '竣工前に消えた', merged: '用地統合', fraud: '地面師詐欺', 'company-gone': '所有会社の消滅', gone: '消えた（理由不明）', 'prop-gone': '物件の記録が消えた', 'sold-after-completion': '竣工後の売却（sellProp）', 'owner-changed': '所有者の変更', 'site-changed': '用地が変わった', liquidated: '清算', 'company-gone-build': '所有会社の消滅（建物は残る）' };
   const CONF = { confirmed: '確定', inferred: '推定', unknown: '不明' };
-  CE.RO_TEXT = { RO_MSG, REASON, EV, CONF };
+  CE.RO_TEXT = { RO_MSG, REASON, EV, CONF, inbox: roInbox };
 })();

@@ -15,7 +15,7 @@
    ===================================================================== */
 'use strict';
 (function (root) {
-  const VERSION = 'b0-1';
+  const VERSION = 'b0-2';
   const SCHEMA = 'rev85ro/1';
   /* explicit city-ID table (never guessed from names). Only Tokyo has a map. */
   const GAME_TO_MAP = { tyo: 'tokyo' }, MAP_TO_GAME = { tokyo: 'tyo' };
@@ -28,7 +28,9 @@
   };
   /* B0 proposal: the drawn area may be from 1/4 to 4x the economy's area. Outside that the entity is unplaced.
      The economy's area, price, FAR and schedule are never changed (only reported beside the drawing). */
-  const DEFAULT_TOL = 4;
+  const DEFAULT_TOL = 4;          /* OD5-01: absolute area range 1/4-4x */
+  const PREF_BAND = 2;            /* OD5-01: preferred band 1/2-2x (wins over district rank) */
+  const MAX_ASPECT = 6;           /* OD5-01 hard shape limit (long side / short side) */
 
   /* ---------- helpers ---------- */
   const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -175,8 +177,30 @@
     const rank = zoneRank(c, site.zone), ratio = c.area / Math.max(1, site.area), areaFit = Math.abs(Math.log(ratio));
     const floors = c.heightCap ? Math.max(1, Math.floor((c.heightCap - 6) / 4)) : 60, farCap = floors * 0.6, farPen = site.far > farCap ? (site.far - farCap) / site.far : 0;
     const aspect = Math.max(c.frontage, c.depth) / Math.max(1, Math.min(c.frontage, c.depth)), shapePen = Math.max(0, aspect - 3) * 0.1, frontPen = c.frontage < 10 ? (10 - c.frontage) * 0.05 : 0;
-    return { rank, ratio, total: rank * 100 + areaFit * 10 + farPen * 5 + shapePen + frontPen };
+    /* OD5-01 order (lexicographic, written down in docs/LAND-ALLOCATION-B02.md):
+       1 hard constraints (checked by the caller)  2 inside the preferred band 1/2-2x  3 district rank  4 |ln ratio|
+       5 FAR shortfall + shape + frontage  6 candidate id (caller) -- so a closer area beats a better district rank only across the band edge */
+    const band = ratio <= PREF_BAND && ratio >= 1 / PREF_BAND ? 0 : 1;
+    return { rank, ratio, aspect, band, areaFit, soft: farPen * 5 + shapePen + frontPen, key: [band, rank, areaFit, farPen * 5 + shapePen + frontPen], total: band * 1e4 + rank * 100 + areaFit * 10 + farPen * 5 + shapePen + frontPen };
   }
+  const cmpScore = (a, b) => { for (let i = 0; i < a.key.length; i++) { const d = a.key[i] - b.key[i]; if (Math.abs(d) > 1e-12) return d; } return 0; };
+  /* OD5-05: an event only RELEASES parcels when the game confirmed it (B2 hook) AND the current state agrees (the entity is gone).
+     Inferred / unknown causes put the entry in quarantine: parcels stay blocked, never released by a timer. */
+  const QUAR_STATES = new Set(['quarantine', 'vanished']);
+  function decideGone(ent, v) {
+    if (!v) return { st: 'quarantine', reason: 'unknown' };
+    if (v.what === 'merged') return { st: 'merged' };
+    if (v.what === 'completed-sold') return { st: 'retain' };
+    const conf = v.confidence === 'confirmed';
+    if (v.what === 'fraud') return conf ? { st: 'release' } : { st: 'quarantine', reason: 'fraud-inferred' };
+    if (v.what === 'company-gone' || v.what === 'liquidated') {
+      if (!conf) return { st: 'quarantine', reason: v.what + '-inferred' };
+      /* the company is gone, but a started building is not demolished by that alone */
+      return v.st === 'land' || v.st === 'dd' ? { st: 'release' } : { st: 'quarantine', reason: v.what + '-building-stands' };
+    }
+    return { st: 'quarantine', reason: v.what || 'unknown' };
+  }
+  const pickEvent = list => list.find(v => v.confidence === 'confirmed') || list[0] || null;
   function allocate(model, candidates, table, opts) {
     opts = opts || {}; const tol = num(opts.tolerance, DEFAULT_TOL), mapCity = opts.mapCity || 'tokyo', gameCity = MAP_TO_GAME[mapCity];
     const T = table ? clone(table) : emptyTable(mapCity, opts.layoutVersion);
@@ -197,24 +221,27 @@
       const ent = T.entries[key], e = present.get(key);
       if (!e) continue;
       const c = byId.get(ent.cand), clash = ent.parcels.find(q => used.has(q));
+      if (ent.state === 'release' && (!c || clash)) continue; /* released earlier and its parcels are gone: placed afresh in (c) */
+      if (ent.state === 'release' || QUAR_STATES.has(ent.state) || ent.state === 'merged') T.history.push({ week: model.week, key, from: ent.state, to: stateFor(e), cause: 'reappeared' });
       if (!c || clash || c.parcels.join('+') !== ent.parcels.join('+')) { unplaced.push({ key, reason: !c ? 'anchor-missing' : 'anchor-conflict', detail: !c ? 'saved candidate ' + ent.cand + ' is not on this layout' : clash ? 'parcel ' + clash + ' already used by ' + used.get(clash) : 'parcels differ from the saved ones', entity: brief(e), saved: clone(ent) }); ent.conflict = true; continue; }
-      delete ent.conflict; ent.state = stateFor(e); ent.last = model.week; if (e.econ.devId != null) ent.devId = e.econ.devId; if (e.econ.propId) ent.propId = e.econ.propId; block(key, ent); placements.push(place(key, e, c, ent));
+      delete ent.conflict; delete ent.quarantine; delete ent.into; ent.state = stateFor(e); ent.last = model.week; if (e.econ.devId != null) ent.devId = e.econ.devId; if (e.econ.propId) ent.propId = e.econ.propId; block(key, ent); placements.push(place(key, e, c, ent));
     }
     /* (b) table entries whose entity is gone: decide what the parcels do */
-    const evByKey = new Map(events.map(v => [v.key, v]));
+    const evLists = new Map(); for (const v of events) { if (!evLists.has(v.key)) evLists.set(v.key, []); evLists.get(v.key).push(v); }
+    const evByKey = new Map([...evLists].map(([k, l]) => [k, pickEvent(l)]));
     for (const key of Object.keys(T.entries).sort(cmpKey)) {
       const ent = T.entries[key]; if (present.has(key) || ent.conflict) continue;
       if (['release'].includes(ent.state)) continue;
       const v = evByKey.get(key);
-      let st = ent.state;
-      if (ent.state === 'merged' || ent.state === 'retain' || ent.state === 'vanished') { /* stays as it was */ }
-      else if (v && v.what === 'merged') st = 'merged';
-      else if (v && (v.what === 'completed-sold')) st = 'retain';
-      else if (v && (v.what === 'fraud' || v.what === 'company-gone')) st = 'release';
-      else if (ent.state === 'reserve' && v && v.what === 'listing-gone') st = 'vanished';
-      else st = 'vanished';
+      let st = ent.state, d = null;
+      if (ent.state === 'merged' || ent.state === 'retain') { /* stays as it was */ }
+      else if (QUAR_STATES.has(ent.state)) { if (v && v.confidence === 'confirmed') { d = decideGone(ent, v); st = d.st; } else st = 'quarantine'; } /* only a later CONFIRMED event moves it out */
+      else { d = decideGone(ent, v); st = d.st; }
       if (st !== ent.state) T.history.push({ week: model.week, key, from: ent.state, to: st, cause: v ? v.what + '/' + v.confidence : 'unknown' });
-      ent.state = st; ent.cause = v ? { what: v.what, confidence: v.confidence } : ent.cause || { what: 'unknown', confidence: 'unknown' };
+      if (v) ent.cause = { what: v.what, confidence: v.confidence }; else if (!ent.cause) ent.cause = { what: 'unknown', confidence: 'unknown' };
+      if (st === 'quarantine' && (!ent.quarantine || ent.state !== 'quarantine')) ent.quarantine = { reason: (d && d.reason) || (ent.quarantine && ent.quarantine.reason) || 'unknown', lastConfirmedWeek: ent.last, econId: ent.devId != null ? 'dev:' + ent.devId : ent.propId ? 'prop:' + ent.propId : key, parcels: ent.parcels.slice(), since: model.week };
+      if (st !== 'quarantine') delete ent.quarantine;
+      ent.state = st;
       if (st === 'merged' && v) ent.into = v.into;
       if (st !== 'release') for (const q of ent.parcels) if (!used.has(q)) used.set(q, key);
     }
@@ -224,22 +251,28 @@
       if (e.city !== gameCity) { unplaced.push({ key, reason: GAME_TO_MAP[e.city] ? 'other-map-city' : 'city-not-built', detail: 'rev85 city ' + e.city + (GAME_TO_MAP[e.city] ? '' : ' has no map yet'), entity: brief(e) }); continue; }
       const site = e.site || (e.building ? { zone: zoneOfKind(e.building.kind), area: e.building.landArea, far: 0 } : null);
       if (!site || !site.zone || !site.area) { unplaced.push({ key, reason: 'no-site-data', detail: 'a building with no recorded site (seen first after completion)', entity: brief(e) }); continue; }
-      let best = null, nZone = 0, nFree = 0;
+      let best = null, nZone = 0, nFree = 0, nHard = 0;
       for (const c of cands) {
         if (zoneRank(c, site.zone) == null) continue; nZone++;
         if (c.parcels.some(q => used.has(q))) continue; nFree++;
-        const s = score(c, site); if (s.ratio > tol || s.ratio < 1 / tol) continue;
-        if (!best || s.total < best.s.total - 1e-12 || (Math.abs(s.total - best.s.total) <= 1e-12 && c.id < best.c.id)) best = { c, s };
+        const s = score(c, site);
+        if (!(c.frontage > 0) || s.aspect > MAX_ASPECT) { nHard++; continue; } /* hard: road access and shape */
+        if (s.ratio > tol || s.ratio < 1 / tol) continue;
+        const k = best ? cmpScore(s, best.s) : -1;
+        if (!best || k < 0 || (k === 0 && c.id < best.c.id)) best = { c, s };
       }
-      if (!best) { unplaced.push({ key, reason: !nZone ? 'no-zone-candidate' : !nFree ? 'pool-exhausted' : 'area-out-of-tolerance', detail: `${ZONE_N[site.zone] || site.zone} ${Math.round(site.area)}m²: ${nZone} compatible, ${nFree} free, tolerance 1/${tol}–${tol}x`, entity: brief(e) }); continue; }
-      const ent = { cand: best.c.id, parcels: best.c.parcels.slice(), state: stateFor(e), since: model.week, last: model.week, devId: e.econ.devId != null ? e.econ.devId : null, propId: e.econ.propId || null, fromBuilding: e.kind === 'building' && !e.siteKey ? true : undefined };
+      if (!best) { unplaced.push({ key, reason: !nZone ? 'no-zone-candidate' : !nFree ? 'pool-exhausted' : nHard === nFree ? 'no-road-or-shape' : 'area-out-of-tolerance', detail: `${ZONE_N[site.zone] || site.zone} ${Math.round(site.area)}m²: ${nZone} compatible, ${nFree} free, ${nHard} fail road/shape, tolerance 1/${tol}–${tol}x`, entity: brief(e) }); continue; }
+      const ent = { cand: best.c.id, parcels: best.c.parcels.slice(), band: best.s.band ? 'outside-preferred' : 'preferred', state: stateFor(e), since: model.week, last: model.week, devId: e.econ.devId != null ? e.econ.devId : null, propId: e.econ.propId || null, fromBuilding: e.kind === 'building' && !e.siteKey ? true : undefined };
       if (T.entries[key]) T.history.push({ week: model.week, key, from: 'release', to: ent.state, cause: 'reassigned' });
       T.entries[key] = ent; block(key, ent); placements.push(place(key, e, best.c, ent));
     }
-    for (const p of placements) { const c = byId.get(p.cand); const ea = p.econArea; stats.push({ key: p.key, cand: p.cand, econArea: ea, drawnArea: c.area, ratio: ea ? +(c.area / ea).toFixed(3) : null }); }
+    for (const p of placements) { const c = byId.get(p.cand); const ea = p.econArea; stats.push({ key: p.key, cand: p.cand, econArea: ea, drawnArea: c.area, ratio: ea ? +(c.area / ea).toFixed(3) : null, inBand: ea ? c.area / ea <= PREF_BAND && c.area / ea >= 1 / PREF_BAND : null }); }
     /* groups: a project that absorbed others keeps their parcels as one group (no land is invented between them) */
-    for (const p of placements) { const g = Object.entries(T.entries).filter(([, v]) => v.state === 'merged' && v.into === p.key).map(([k, v]) => ({ key: k, parcels: v.parcels })); if (g.length) p.group = g; }
-    const held = Object.entries(T.entries).filter(([k, v]) => !present.has(k) && !v.conflict).map(([k, v]) => ({ key: k, state: v.state, cause: v.cause || null, parcels: v.parcels.slice(), into: v.into || null }));
+    /* transitive (OD5-02): C merged into B, then B into A -> A's group has B and C. Each merged entry belongs to exactly one root, so no parcel is counted twice. */
+    const rootOf = k => { const seen = new Set(); let x = k; while (T.entries[x] && T.entries[x].state === 'merged' && T.entries[x].into && !seen.has(x)) { seen.add(x); x = T.entries[x].into; } return x; };
+    const byRoot = new Map(); for (const k of Object.keys(T.entries).sort(cmpKey)) { const v = T.entries[k]; if (v.state !== 'merged') continue; const r = rootOf(k); if (!byRoot.has(r)) byRoot.set(r, []); byRoot.get(r).push({ key: k, parcels: v.parcels.slice() }); }
+    for (const p of placements) { const g = byRoot.get(p.key); if (g && g.length) p.group = g; }
+    const held = Object.entries(T.entries).filter(([k, v]) => !present.has(k) && !v.conflict).map(([k, v]) => ({ key: k, state: v.state, cause: v.cause || null, parcels: v.parcels.slice(), into: v.into || null, root: v.state === 'merged' ? rootOf(k) : null, quarantine: v.quarantine ? clone(v.quarantine) : null }));
     return { ok: true, table: T, placements, unplaced, held, stats, tolerance: tol };
   }
   const zoneOfKind = k => ({ office: 'com', retail: 'com', hotel: 'com', tower: 'com', mixed: 'com', lab: 'com', medical: 'com', arena: 'com', resi: 'res', apt: 'res', house: 'res', care: 'res', logi: 'ind', factory: 'ind', dc: 'ind', solar: 'ind' })[k] || null;
@@ -271,13 +304,14 @@
   /* ---------- 6. one call: snapshot (+ previous) -> everything the map needs ---------- */
   function run(snap, candidates, table, opts) {
     opts = opts || {}; const model = normalize(snap, opts); if (!model.ok) return { ok: false, error: model.error, model, table: table || null };
-    const events = opts.prevSnap ? (diff(opts.prevSnap, snap).events || []) : [];
+    /* inferred events from the snapshot diff, plus CONFIRMED events from the game (B2 hooks, mapped by the bridge session); a confirmed one wins for the same key */
+    const events = (opts.prevSnap ? (diff(opts.prevSnap, snap).events || []) : []).concat(opts.confirmed || []);
     const alloc = rememberBuilds(allocate(model, candidates, table, Object.assign({}, opts, { events })));
     if (!alloc.ok) return { ok: false, error: alloc.error, model, table: table || null };
     return { ok: true, model, events, alloc, land: landSnapshot(model, alloc, opts.kindNames) };
   }
 
-  const API = { VERSION, SCHEMA, GAME_TO_MAP, MAP_TO_GAME, DISTRICT_ZONE, DEFAULT_TOL, stable, hash, extract, normalize, diff, allocate, landSnapshot, run, emptyTable, zoneOfKind, ownerEntity: OWNER_ENT };
+  const API = { VERSION, SCHEMA, GAME_TO_MAP, MAP_TO_GAME, DISTRICT_ZONE, DEFAULT_TOL, PREF_BAND, MAX_ASPECT, decideGone, stable, hash, extract, normalize, diff, allocate, landSnapshot, run, emptyTable, zoneOfKind, ownerEntity: OWNER_ENT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof CE !== 'undefined') CE.Rev85RO = API; /* the map's namespace is a top-level const, not a window property */
   if (root) root.__Rev85RO = API;
