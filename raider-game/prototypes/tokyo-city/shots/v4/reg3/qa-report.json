@@ -519,8 +519,8 @@
    "calls": 115
   },
   "edge-west": {
-   "tris": 187984,
-   "calls": 99
+   "tris": 186760,
+   "calls": 95
   },
   "edge-north": {
    "tris": 166149,
@@ -590,7 +590,7 @@
    "geo": 130,
    "tex": 4,
    "prog": 13,
-   "heapMB": 166
+   "heapMB": 167
   }
  },
  "resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries": {
@@ -618,7 +618,7 @@
     "geo": 130,
     "tex": 4,
     "prog": 13,
-    "heapMB": 166
+    "heapMB": 167
    }
   }
  },
@@ -629,15 +629,15 @@
  "bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts": {
   "result": "成功",
   "detail": [
-   "全景表示:1.9/0.9",
-   "中距離表示:1.6/0.8",
-   "最大ズーム:2.7/1.3",
-   "都市内の連続移動:2.1/0.8",
-   "カメラの連続回転:1.6/0.8",
-   "ランドマークへのフォーカス:2/1",
-   "建物の選択と解除:2.3/1",
-   "更地の選択（Phase 4）:2.6/1.6",
-   "複数工事＋週ごとの更新（Phase 4・試作の経済）:2.4/1.1",
+   "全景表示:1.9/0.8",
+   "中距離表示:1.7/0.8",
+   "最大ズーム:2.5/1.2",
+   "都市内の連続移動:2/0.8",
+   "カメラの連続回転:1.5/0.8",
+   "ランドマークへのフォーカス:2.2/1",
+   "建物の選択と解除:2.4/1",
+   "更地の選択（Phase 4）:2.6/1.5",
+   "複数工事＋週ごとの更新（Phase 4・試作の経済）:2.6/1.2",
    "昼夜の切り替え:1.6/0.8"
   ]
  },
@@ -648,9 +648,9 @@
    "name": "アイドル（操作なし・描画抑制あり）",
    "idle": true,
    "renderedFrames": 2,
-   "seconds": 2.1,
-   "rendersPerSec": 0.97,
-   "geometries": 318,
+   "seconds": 2,
+   "rendersPerSec": 0.99,
+   "geometries": 317,
    "textures": 3
   }
  },

@@ -1165,7 +1165,7 @@
      "tex": 4,
      "prog": 14,
      "markers": 24,
-     "heapMB": 205
+     "heapMB": 195
     },
     {
      "bid": "B:tokyo.marunouchi.p0010:4",
@@ -1173,7 +1173,7 @@
      "tex": 4,
      "prog": 14,
      "markers": 24,
-     "heapMB": 202
+     "heapMB": 187
     },
     {
      "bid": "B:tokyo.marunouchi.p0010:5",
@@ -1181,7 +1181,7 @@
      "tex": 4,
      "prog": 14,
      "markers": 24,
-     "heapMB": 219
+     "heapMB": 202
     },
     {
      "bid": "B:tokyo.marunouchi.p0010:6",
@@ -1189,7 +1189,7 @@
      "tex": 4,
      "prog": 14,
      "markers": 24,
-     "heapMB": 224
+     "heapMB": 192
     },
     {
      "bid": "B:tokyo.marunouchi.p0010:7",
@@ -1205,7 +1205,7 @@
      "tex": 4,
      "prog": 14,
      "markers": 24,
-     "heapMB": 180
+     "heapMB": 178
     }
    ],
    "uniqueGens": true,
@@ -1213,12 +1213,12 @@
    "rebuild": {
     "refreshes": 234,
     "chunks": 275,
-    "ms": 10558.499999999534,
-    "maxMs": 215.79999999981374,
+    "ms": 10508.000000005588,
+    "maxMs": 263.1000000014901,
     "last": {
      "chunks": 1,
      "supers": 1,
-     "ms": 28,
+     "ms": 35.3,
      "parcels": 1
     },
     "topo": 2
@@ -1434,8 +1434,7 @@
     "len": 141410
    }
   },
-  "shots": [],
-  "run": "再実行（eng 節・同じビルド）"
+  "shots": []
  },
  "ENG-02": {
   "id": "ENG-02",
@@ -1484,8 +1483,7 @@
     }
    ]
   },
-  "shots": [],
-  "run": "再実行（eng 節・同じビルド）"
+  "shots": []
  },
  "ENG-03": {
   "id": "ENG-03",
@@ -1633,8 +1631,7 @@
    "ENG-03-qa-hk-area.jpg",
    "ENG-03-qa-ldn.jpg",
    "ENG-03-qa-ldn-area.jpg"
-  ],
-  "run": "再実行（eng 節・同じビルド）"
+  ]
  },
  "ENG-04": {
   "id": "ENG-04",
@@ -1653,8 +1650,7 @@
     "iPhone / iPad on-device FPS, heat, memory"
    ]
   },
-  "shots": [],
-  "run": "再実行（eng 節・同じビルド）"
+  "shots": []
  },
  "ENG-errors": {
   "id": "ENG-errors",
@@ -1663,8 +1659,7 @@
   "expected": "コンソールエラー 0",
   "result": "成功",
   "actual": [],
-  "shots": [],
-  "run": "再実行（eng 節・同じビルド）"
+  "shots": []
  },
  "NAV-01": {
   "id": "NAV-01",
@@ -1760,10 +1755,10 @@
     "tapAfterCancel": true,
     "landMarkerHit": {
      "pin": [
-      47,
-      47
+      40,
+      40
      ],
-     "hitSpan": 73,
+     "hitSpan": 63,
      "min44": true
     },
     "sheet": {
@@ -1827,215 +1822,5 @@
    "IX-landscape.jpg",
    "IX-nowebgl.jpg"
   ]
- },
- "PERF-01": {
-  "id": "PERF-01",
-  "title": "既存都市＋新築＋複数工事",
-  "steps": [
-   "同じカメラ（overview/mid/max）で：基準・更地選択・11 件同時工事・30 週連続更新・全竣工・LOD 切替のピーク（自動 LOD でズーム往復・5 地点、工事中と竣工後）・参考：LOD 0 強制",
-   "三角形数・描画呼び出し・チャンク再構築時間を記録（SwiftShader のフレーム時間は参考値）"
-  ],
-  "expected": "同条件で描画負荷を測定、予算超過を明記（≤300k / 近景 ≤500k、≤150 draw calls）",
-  "result": "成功",
-  "actual": {
-   "bench": [
-    {
-     "label": "baseline",
-     "view": "overview",
-     "tris": 248309,
-     "calls": 106,
-     "msPerFrameSW": 1.8
-    },
-    {
-     "label": "baseline",
-     "view": "mid",
-     "tris": 288290,
-     "calls": 123,
-     "msPerFrameSW": 1.8
-    },
-    {
-     "label": "baseline",
-     "view": "max",
-     "tris": 309860,
-     "calls": 70,
-     "msPerFrameSW": 0.9
-    },
-    {
-     "label": "vacant-selected",
-     "view": null,
-     "tris": 414094,
-     "calls": 104,
-     "msPerFrameSW": 1.2
-    },
-    {
-     "label": "construction-11",
-     "view": "overview",
-     "tris": 249035,
-     "calls": 109,
-     "msPerFrameSW": 0.4,
-     "projects": 11
-    },
-    {
-     "label": "construction-11",
-     "view": "mid",
-     "tris": 288866,
-     "calls": 126,
-     "msPerFrameSW": 0.6,
-     "projects": 11
-    },
-    {
-     "label": "construction-11",
-     "view": "max",
-     "tris": 309336,
-     "calls": 73,
-     "msPerFrameSW": 2.7,
-     "projects": 11
-    },
-    {
-     "label": "lod-peak-construction",
-     "view": "lod-sweep",
-     "tris": 475528,
-     "calls": 146,
-     "span": 387,
-     "tx": -330,
-     "tz": -40
-    },
-    {
-     "label": "continuous-30w",
-     "view": "overview",
-     "tris": 250005,
-     "calls": 109,
-     "msPerFrameSW": 0.5
-    },
-    {
-     "label": "continuous-30w",
-     "view": "mid",
-     "tris": 289902,
-     "calls": 126,
-     "msPerFrameSW": 0.6
-    },
-    {
-     "label": "continuous-30w",
-     "view": "max",
-     "tris": 311176,
-     "calls": 73,
-     "msPerFrameSW": 0.7
-    },
-    {
-     "label": "completed",
-     "view": "overview",
-     "tris": 249033,
-     "calls": 109,
-     "msPerFrameSW": 0.6
-    },
-    {
-     "label": "completed",
-     "view": "mid",
-     "tris": 288766,
-     "calls": 126,
-     "msPerFrameSW": 0.5
-    },
-    {
-     "label": "completed",
-     "view": "max",
-     "tris": 313856,
-     "calls": 73,
-     "msPerFrameSW": 0.8
-    },
-    {
-     "label": "lod-peak-completed",
-     "view": "lod-sweep",
-     "tris": 475570,
-     "calls": 146,
-     "span": 387,
-     "tx": -330,
-     "tz": -40
-    }
-   ],
-   "overBudget": [],
-   "forcedLod0Reference": {
-    "label": "forced-lod0-reference",
-    "view": "mid",
-    "tris": 760405,
-    "calls": 130,
-    "msPerFrameSW": 1.7
-   },
-   "load": {
-    "started": 11,
-    "ms": 986,
-    "rb": {
-     "refreshes": 23,
-     "chunks": 28,
-     "ms": 937.5000000018626,
-     "maxMs": 147.70000000018626,
-     "last": {
-      "chunks": 1,
-      "supers": 1,
-      "ms": 25.1,
-      "parcels": 1
-     },
-     "topo": 4
-    }
-   },
-   "continuous": {
-    "weeks": 30,
-    "medianMs": 67,
-    "p95Ms": 128,
-    "rb": {
-     "refreshes": 49,
-     "chunks": 82,
-     "ms": 2733.500000005588,
-     "maxMs": 161.1000000005588,
-     "last": {
-      "chunks": 1,
-      "supers": 1,
-      "ms": 36.9,
-      "parcels": 2
-     },
-     "topo": 4
-    }
-   },
-   "fastForward": {
-    "weeks": 57,
-    "done": 11
-   },
-   "budget": "overview/mid ≤300k tris, near/LOD peak ≤500k, ≤150 calls"
-  },
-  "shots": [
-   "PERF-01.jpg"
-  ],
-  "run": "再実行（perf 節・同じビルド）"
- },
- "PERF-02": {
-  "id": "PERF-02",
-  "title": "実機iPhone/iPad",
-  "steps": [
-   "実機での計測"
-  ],
-  "expected": "測れる場合のみ実測。未実施なら未承認のまま",
-  "result": "未実施",
-  "actual": "実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照",
-  "shots": [],
-  "run": "再実行（perf 節・同じビルド）"
- },
- "PERF-errors": {
-  "id": "PERF-errors",
-  "title": "perf: JS エラーなし",
-  "steps": [],
-  "expected": "コンソールエラー 0",
-  "result": "成功",
-  "actual": [],
-  "shots": [],
-  "run": "再実行（perf 節・同じビルド）"
- },
- "NET": {
-  "id": "NET",
-  "title": "ネットワーク要求なし（オフライン単一ファイル）",
-  "steps": [],
-  "expected": "外部要求 0",
-  "result": "成功",
-  "actual": [],
-  "shots": [],
-  "run": "再実行（perf 節・同じビルド）"
  }
 }
