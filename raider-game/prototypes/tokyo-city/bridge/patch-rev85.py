@@ -292,7 +292,7 @@ const __mapc = (() => {
     raw: () => rt && rt.S === S ? (rt.raw != null ? rt.raw : rt.evicted ? rt.evicted.full : null) : null,
     /* the player confirmed: the unreadable map data is replaced by one rebuilt from the economy (the original was offered for export first) */
     /* Phase 5E: the record the player keeps (same shape as the recovery copy); and taking one back, only into the generation it belongs to */
-    recoveryText() { if (!rt || rt.S !== S) return null; const full = rt.evicted ? rt.evicted.full : rt.mode === 'degraded' ? null : S.map && S.map.alloc ? S.map : null; if (!full) return null;
+    recoveryText() { if (!rt || rt.S !== S || rt.mode === 'quarantined' || rt.mode === 'future') return null; /* data we cannot read is exported exactly as it is (rawMap), never re-wrapped */ const full = rt.evicted ? rt.evicted.full : rt.mode === 'degraded' ? null : S.map && S.map.alloc ? S.map : null; if (!full) return null;
       const week = rt.evicted ? rt.evicted.week : S.week; return JSON.stringify({ kind: 'atlas-map-recovery', v: 1, lineage: full.lineage, week, gen: full.saved ? full.saved.gen : null, mapHash: RO.hash(full), map: full }); },
     importRecovery(text) { if (!rt || rt.S !== S) return { ok: false, error: 'no-game' }; if (rt.mode !== 'degraded') return { ok: false, error: 'not-degraded' };
       let o = null; try { o = JSON.parse(text); } catch (e) { return { ok: false, error: 'not-json' }; }

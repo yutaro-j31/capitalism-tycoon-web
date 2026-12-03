@@ -63,7 +63,7 @@ async function g301(browser) {
     await save(p); const s1 = await stored(p); await weeks(p, 1); await save(p); const s2 = await stored(p);
     ok('G301', '旧セーブ（S.map なし・原本 rev85 で作成）を読み込むと経済はそのまま、地図は経済から決定的に再構築（同じ操作をした本作と現存の配置・未配置理由が同じ）、系統IDは一度だけ作られる',
       !had && !err && st0.mode === 'rebuilt-old-save' && live(pl) === live(refPl) && oH === refH && s1.map && s2.map && s1.map.lineage.id === s2.map.lineage.id && s1.map.lineage.branch === s2.map.lineage.branch,
-      { originalHasMap: had, importError: err, mode: st0.mode, sameLivePlacement: live(pl) === live(refPl), sameEconomy: oH === refH, lineageStable: s1.map && s2.map && s1.map.lineage.id === s2.map.lineage.id, placed: pl.placed.length, heldOnlyInIncremental: refPl.held.filter(h => !pl.held.some(x => x[0] === h[0])), note: '統合済みなど過去の保留記録は旧セーブに無いため再構築されない（現存の配置・未配置は一致）' });
+      { originalHasMap: had, importError: err, mode: st0.mode, sameLivePlacement: live(pl) === live(refPl), sameEconomy: oH === refH, lineageStable: s1.map && s2.map && s1.map.lineage.id === s2.map.lineage.id, placed: pl.placed.length, liveRebuilt: JSON.parse(live(pl)), liveIncremental: JSON.parse(live(refPl)), heldOnlyInIncremental: refPl.held.filter(h => !pl.held.some(x => x[0] === h[0])), note: '統合済みなど過去の保留記録は旧セーブに無いため再構築されない（現存の配置・未配置は一致）' });
     await g.ctx.close();
   }
   { const o = JSON.parse(await exportText(ref.p)); delete o.map; const g = await openGame(browser), p = g.p; const err = await importText(p, JSON.stringify(o)); const st = await status(p), pl = await placements(p); await save(p); const s = await stored(p);

@@ -1,0 +1,391 @@
+{
+ "section": "save",
+ "when": "2026-12-03T22:24:02.261Z",
+ "adapter": "b0-3",
+ "results": [
+  {
+   "id": "E06",
+   "name": "容量超過：経済は保存し、地図は同じ世代の控え（別キー）へ。連続3回・タブを閉じて再起動で地図全体（全予約・統合の系譜・保留・建物の世代・履歴・lineage・未知の項目）が戻る。空きが戻れば本体に全体を書き控えを消す。控えも書けないときは「保存できていない」と警告し、次の起動は縮退状態（仮の地図をセーブに書かない）。別世代・別系統の記録は拒否、同じ世代の記録だけ受け入れる",
+   "status": "成功",
+   "detail": {
+    "built": {
+     "buys": 15,
+     "merges": 2,
+     "starts": 13
+    },
+    "states": {
+     "merged": 2,
+     "retain": 3,
+     "occupy": 10
+    },
+    "historyLen": 5,
+    "multi": [
+     {
+      "week": 161,
+      "economy": "saved",
+      "map": "recovery-copy",
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:ok",
+       "economy-only:ok"
+      ],
+      "stub": true,
+      "stubWeek": 161,
+      "recWeek": 161,
+      "hashMatch": true,
+      "warn": "evicted"
+     },
+     {
+      "week": 162,
+      "economy": "saved",
+      "map": "recovery-copy",
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:ok",
+       "economy-only:ok"
+      ],
+      "stub": true,
+      "stubWeek": 162,
+      "recWeek": 162,
+      "hashMatch": true,
+      "warn": "evicted"
+     },
+     {
+      "week": 163,
+      "economy": "saved",
+      "map": "recovery-copy",
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:ok",
+       "economy-only:ok"
+      ],
+      "stub": true,
+      "stubWeek": 163,
+      "recWeek": 163,
+      "hashMatch": true,
+      "warn": "evicted"
+     }
+    ],
+    "reopen": {
+     "mode": "restored-from-recovery",
+     "recovered": {
+      "week": 163,
+      "from": "recovery-copy"
+     },
+     "tableSame": true,
+     "errs": []
+    },
+    "recover": {
+     "map": "full",
+     "fullInSave": true,
+     "recKeyGone": true,
+     "unknownKept": true,
+     "coreSame": true,
+     "warn": null,
+     "bakUntouchedByMap": true
+    },
+    "lost": {
+     "economy": "saved",
+     "map": "lost",
+     "tries": [
+      "full:quota",
+      "history-trimmed:quota",
+      "recovery-copy:quota",
+      "economy-only:ok"
+     ],
+     "warn": "evicted-lost",
+     "exportable": true
+    },
+    "degraded": {
+     "mode": "degraded",
+     "reason": "map-not-saved",
+     "warn": "degraded",
+     "stubKept": true,
+     "economySaved": "saved",
+     "mapWrite": "kept-stub",
+     "viewWorks": true
+    },
+    "importRec": {
+     "older": {
+      "ok": false,
+      "error": "other-generation (recovery week 163, save week 164)"
+     },
+     "otherLineage": {
+      "ok": false,
+      "error": "other-lineage"
+     },
+     "accepted": {
+      "ok": true,
+      "week": 164
+     },
+     "mode": "restored-from-recovery",
+     "fullSavedAgain": true,
+     "tableSame": true,
+     "tableDiff": [],
+     "warn": null,
+     "verify": true
+    },
+    "backup": {
+     "bakUnchangedDuringEvictions": true,
+     "note": "the game writes _bak only at boot (its own rule); the map never writes it",
+     "bakNowValid": true,
+     "bakChangedSinceStart": true
+    }
+   }
+  },
+  {
+   "id": "E07",
+   "name": "同期失敗の注入：経済は保存され（取引・乱数・会計は対照と同一）、地図の保存印は最後に確定した世代のまま（今週として書かない）で未同期を記録、再読み込みは restored-stale で経済から追いつき、次の正常なセーブで印が戻る",
+   "status": "成功",
+   "detail": {
+    "control": {
+     "saved": {
+      "week": 41,
+      "gen": 65
+     },
+     "econ": {
+      "h": "af7f9ac0c5feafcf",
+      "week": 41,
+      "rs": 481561777
+     }
+    },
+    "injected": {
+     "saved": {
+      "week": 40,
+      "gen": 64,
+      "stale": {
+       "week": 41,
+       "gen": 65
+      }
+     },
+     "econ": {
+      "h": "af7f9ac0c5feafcf",
+      "week": 41,
+      "rs": 481561777
+     },
+     "reload": {
+      "mode": "restored-stale",
+      "reason": "saved while the map was not synced (week 41); the table is the last confirmed one (week 40)",
+      "verify": true,
+      "nextSaveClean": true,
+      "errs": []
+     }
+    }
+   }
+  },
+  {
+   "id": "E08",
+   "name": "旧セーブ：Phase 5C/5D 版で作ったセーブを読むと restored（区画の割当・全エントリ・lineage が同一、第3層の追加で既存は動かない）。5C/5D の退避印（ハッシュなし）は自動で作り直さず縮退状態",
+   "status": "成功",
+   "detail": {
+    "prevBridge": "atlas-rev85-bridge.html",
+    "prevSha": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
+    "importOld": null,
+    "modeOld": "restored",
+    "samePlacements": true,
+    "entriesSame": true,
+    "lineageKept": true,
+    "importStub": null,
+    "modeStub": "degraded",
+    "stubReason": "map-not-saved"
+   }
+  }
+ ],
+ "extra": {
+  "e06": {
+   "built": {
+    "buys": 15,
+    "merges": 2,
+    "starts": 13
+   },
+   "states": {
+    "merged": 2,
+    "retain": 3,
+    "occupy": 10
+   },
+   "historyLen": 5,
+   "multi": [
+    {
+     "week": 161,
+     "economy": "saved",
+     "map": "recovery-copy",
+     "tries": [
+      "full:quota",
+      "history-trimmed:quota",
+      "recovery-copy:ok",
+      "economy-only:ok"
+     ],
+     "stub": true,
+     "stubWeek": 161,
+     "recWeek": 161,
+     "hashMatch": true,
+     "warn": "evicted"
+    },
+    {
+     "week": 162,
+     "economy": "saved",
+     "map": "recovery-copy",
+     "tries": [
+      "full:quota",
+      "history-trimmed:quota",
+      "recovery-copy:ok",
+      "economy-only:ok"
+     ],
+     "stub": true,
+     "stubWeek": 162,
+     "recWeek": 162,
+     "hashMatch": true,
+     "warn": "evicted"
+    },
+    {
+     "week": 163,
+     "economy": "saved",
+     "map": "recovery-copy",
+     "tries": [
+      "full:quota",
+      "history-trimmed:quota",
+      "recovery-copy:ok",
+      "economy-only:ok"
+     ],
+     "stub": true,
+     "stubWeek": 163,
+     "recWeek": 163,
+     "hashMatch": true,
+     "warn": "evicted"
+    }
+   ],
+   "reopen": {
+    "mode": "restored-from-recovery",
+    "recovered": {
+     "week": 163,
+     "from": "recovery-copy"
+    },
+    "tableSame": true,
+    "errs": []
+   },
+   "recover": {
+    "map": "full",
+    "fullInSave": true,
+    "recKeyGone": true,
+    "unknownKept": true,
+    "coreSame": true,
+    "warn": null,
+    "bakUntouchedByMap": true
+   },
+   "lost": {
+    "economy": "saved",
+    "map": "lost",
+    "tries": [
+     "full:quota",
+     "history-trimmed:quota",
+     "recovery-copy:quota",
+     "economy-only:ok"
+    ],
+    "warn": "evicted-lost",
+    "exportable": true
+   },
+   "degraded": {
+    "mode": "degraded",
+    "reason": "map-not-saved",
+    "warn": "degraded",
+    "stubKept": true,
+    "economySaved": "saved",
+    "mapWrite": "kept-stub",
+    "viewWorks": true
+   },
+   "importRec": {
+    "older": {
+     "ok": false,
+     "error": "other-generation (recovery week 163, save week 164)"
+    },
+    "otherLineage": {
+     "ok": false,
+     "error": "other-lineage"
+    },
+    "accepted": {
+     "ok": true,
+     "week": 164
+    },
+    "mode": "restored-from-recovery",
+    "fullSavedAgain": true,
+    "tableSame": true,
+    "tableDiff": [],
+    "warn": null,
+    "verify": true
+   },
+   "backup": {
+    "bakUnchangedDuringEvictions": true,
+    "note": "the game writes _bak only at boot (its own rule); the map never writes it",
+    "bakNowValid": true,
+    "bakChangedSinceStart": true
+   }
+  },
+  "e07": {
+   "control": {
+    "before": {
+     "week": 40,
+     "gen": 64
+    },
+    "saved": {
+     "week": 41,
+     "gen": 65
+    },
+    "syncOk": true,
+    "lastWrite": "saved",
+    "econ": {
+     "h": "af7f9ac0c5feafcf",
+     "week": 41,
+     "rs": 481561777
+    },
+    "errs": [],
+    "reload": null,
+    "errorsNoted": null
+   },
+   "injected": {
+    "before": {
+     "week": 40,
+     "gen": 64
+    },
+    "saved": {
+     "week": 40,
+     "gen": 64,
+     "stale": {
+      "week": 41,
+      "gen": 65
+     }
+    },
+    "syncOk": true,
+    "lastWrite": "saved",
+    "econ": {
+     "h": "af7f9ac0c5feafcf",
+     "week": 41,
+     "rs": 481561777
+    },
+    "errs": [],
+    "reload": {
+     "mode": "restored-stale",
+     "reason": "saved while the map was not synced (week 41); the table is the last confirmed one (week 40)",
+     "verify": true,
+     "nextSaveClean": true,
+     "errs": []
+    },
+    "errorsNoted": null
+   }
+  },
+  "e08": {
+   "prevBridge": "atlas-rev85-bridge.html",
+   "prevSha": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
+   "importOld": null,
+   "modeOld": "restored",
+   "samePlacements": true,
+   "entriesSame": true,
+   "lineageKept": true,
+   "importStub": null,
+   "modeStub": "degraded",
+   "stubReason": "map-not-saved"
+  }
+ }
+}
