@@ -130,9 +130,10 @@ async function g404(browser) {
   const st = await screen(p); await p.screenshot({ path: path.join(OUT, 'g404-unplaced-in-game.png') });
   ok('G404', '地図に置けないもの（他都市・候補なし）も、地図の一覧の「本編で開く」から本編の開発画面（その都市）で開け、行が強調される', !!(r && r.ok && r.focused && st.devCity && st.devCity !== 'tyo'), { key, route: r && { used: r.used, label: r.label, focused: r.focused }, devCity: st.devCity });
   /* G405: a city without a map: the station (都市間移動) opens the game's city list; the map's own world screen says 未制作 */
-  await p.click('#b5map'); await W(300); const t = await mapTap(p, f, 'station', 'st.world'); const st2 = await screen(p);
+  await p.click('#b5map'); await W(300); const listKept = await f.evaluate(() => !!(window.__nav.fs && !document.getElementById('fs').hidden)); /* back on the map, the list the player came from is still open */
+  await f.click('#fs-close'); await W(400); const t = await mapTap(p, f, 'station', 'st.world'); const st2 = await screen(p);
   await p.click('#b5map'); await W(300); const world = await f.evaluate(async () => { document.querySelector('#world') && document.querySelector('#world').click(); await new Promise(r => setTimeout(r, 500)); const c = document.querySelector('#worldmap [data-city]:not([data-city="tyo"])'); return c ? c.textContent.slice(0, 40) + ' | ' + (c.getAttribute('aria-label') || '') : null; });
-  ok('G405', '地図のない都市：東京駅「都市間移動」は本編の市場（都市の一覧）を開く。地図側の世界地図では未制作の都市として表示（経済には触れない）', t.ok && st2.tab === 'market' && !!world, { route: [t.ok, t.label], screen: st2, worldCity: world });
+  ok('G405', '地図のない都市：東京駅「都市間移動」は本編の市場（都市の一覧）を開く。地図側の世界地図では未制作の都市として表示（経済には触れない）', t.ok && st2.tab === 'market' && !!world, { listKeptOnReturn: listKept, route: [t.ok, t.label], screen: st2, worldCity: world });
   await g.ctx.close();
 }
 
