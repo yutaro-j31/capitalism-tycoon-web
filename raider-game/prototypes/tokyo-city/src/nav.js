@@ -291,7 +291,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     if (cos.length) out.push(`<p class="lbl">企業</p>` + cos.map(c => `<button class="row" data-go="co:${c.id}"><span>${esc(c.name)}</span><small>${c.tk}</small></button>`).join(''));
     const fns = Object.entries(F).filter(([, f]) => qq && f.label.includes(qq));
     if (fns.length) out.push(`<p class="lbl">機能</p>` + fns.map(([id, f]) => { const g = gate(id); return `<button class="row" data-go="fn:${id}"><span>${g.ok ? '' : '🔒 '}${esc(f.label)}</span><small>${STATUS[f.st]}</small></button>`; }).join(''));
-    const P = PH(), lands = window.CityMap.getVacantParcels().filter(g => !qq || '更地用地開発工事'.includes(qq) || (P[(g.land || { phase: 'none' }).phase] || '').includes(qq) || g.parcelId.includes(qq) || dname(g.districtId).includes(qq));
+    const P = PH(), lands = window.CityMap.getSiteParcels().filter(g => !qq || '更地用地開発工事'.includes(qq) || (P[(g.land || { phase: 'none' }).phase] || '').includes(qq) || g.parcelId.includes(qq) || dname(g.districtId).includes(qq));
     if (lands.length) out.push(`<p class="lbl">更地・開発用地</p>` + lands.map(g => { const ph = (g.land || { phase: 'none' }).phase; return `<button class="row" data-go="pid:${g.parcelId}"><span>${esc(g.vacant ? '更地' : (g.land && g.land.kindName) || '開発用地')}<small> ${esc(P[ph] || ph)}・${FM.grp(g.area)}m²</small></span><small>${esc(dname(g.districtId))}</small></button>`; }).join(''));
     const ds = window.CityMap.getCity().districts.filter(d => d.core && (!qq || d.name.includes(qq)));
     if (ds.length) out.push(`<p class="lbl">地区</p>` + ds.map(d => `<button class="row" data-go="dist:${d.districtId.split(':')[1]}"><span>${esc(d.name)}</span><small>${esc(d.role)}</small></button>`).join(''));
@@ -337,7 +337,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     M.hooks.panel = panelHook; M.hooks.onWeek = () => { const r = B.request({ kind: 'nextWeek' }); const done = r.events.filter(e => e.type === 'constructionCompleted').length; toast(`1週進めました（試作の模擬操作）${done ? `・建物が ${done} 棟完成` : ''}`); hud(); if (nav.fs) renderFn(); };
     M.hooks.bell = bell; M.hooks.world = showWorld; M.hooks.afterRefresh = () => { if (nav.fs && nav.fs.rec.parcelId) { const n = window.__city.gen.recByParcel(nav.fs.rec.parcelId); if (n) nav.fs.rec = n; } };
     /* the mock economy's sites stand on the map's verification parcels (told once; the economy owns them from then on) */
-    G.devInit(M.getVacantParcels().map(q => ({ parcelId: q.parcelId, city: (CE.PROFILES[M.cityId()] || {}).gameCityId || 'tyo', area: q.area, zone: q.zone, districtName: (dname(q.districtId) || '').split('・')[0] })));
+    G.devInit(M.getSiteParcels().map(q => ({ parcelId: q.parcelId, city: (CE.PROFILES[M.cityId()] || {}).gameCityId || 'tyo', area: q.area, zone: q.zone, districtName: (dname(q.districtId) || '').split('・')[0] })));
     M.resync(G.landSnapshot());
     buildWorld(); hud();
     $('#fs').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && b.tagName !== 'SELECT') act(b.dataset.a, b.dataset.v); });

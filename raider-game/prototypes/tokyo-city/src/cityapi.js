@@ -50,7 +50,8 @@ CE.migrateState = function (state, city, profile) {
   const parcels = {}, unplaced = []; let moved = 0;
   for (const [pid, p] of Object.entries(state.parcels)) { const l = find(p.anchor); if (!l) { unplaced.push({ parcelId: pid, data: p }); continue; } if (l.id !== pid) moved++; parcels[l.id] = Object.assign(parcels[l.id] || {}, p, { anchor: { x: l.cx, z: l.cz }, migratedFrom: pid }); }
   for (const f of Object.values(state.facilities)) { const l = find(f.anchor); if (l) { f.parcelId = l.id; f.anchor = { x: l.cx, z: l.cz }; } else unplaced.push({ facility: f }); }
-  state.parcels = parcels; state.note('migrate', { from: state.layoutVersion, to: profile.layoutVersion, moved, unplaced: unplaced.length }); state.layoutVersion = profile.layoutVersion;
+  state.parcels = parcels; if (unplaced.length) state.unplaced = (state.unplaced || []).concat(unplaced.map(u => Object.assign({ from: state.layoutVersion }, u))); /* kept (not drawn, not assigned to a wrong parcel) so a later layout or the economy can resolve them */
+  state.note('migrate', { from: state.layoutVersion, to: profile.layoutVersion, moved, unplaced: unplaced.length }); state.layoutVersion = profile.layoutVersion;
   return { moved, unplaced };
 };
 /* dummy scenario used by the prototype's "demo events" button and by the tests */

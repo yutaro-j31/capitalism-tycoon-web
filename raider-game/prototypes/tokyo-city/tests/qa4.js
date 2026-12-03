@@ -41,7 +41,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   const helpers = async p => p.evaluate(() => {
     const M = window.CityMap, G = window.__mock, B = window.__bridge, C = window.__city;
     const H = window.__qa = {
-      byQa: q => { const v = M.getVacantParcels().find(x => x.qaSite === q); return v && v.parcelId; },
+      byQa: q => { const v = M.getSiteParcels().find(x => x.qaSite === q); return v && v.parcelId; },
       P: id => M.getParcel(id), phase: id => { const g = M.getParcel(id); return g && g.land ? g.land.phase : null; },
       site: pid => G.siteByParcel(pid), /* the economy keeps the ORIGINAL parcel ids after a merge / split; the map knows the devId */
       dev: pid => { const g = M.getParcel(pid), id = g && g.land ? g.land.devId : null; return (id != null && G.s.devp && G.s.devp.find(d => d.id === id)) || G.devByParcel(pid); },
@@ -229,7 +229,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
         const devs = G.s.devp.map(d => ({ id: d.id, site: d.site.id, own: d.own, st: d.st })); out.devs = devs; out.uniqueDev = new Set(devs.map(d => d.id)).size === devs.length; out.uniqueSite = new Set(devs.map(d => d.site)).size === devs.length;
         const bids = C.gen.buildings.filter(b => b.buildingId).map(b => b.buildingId); out.uniqueBid = new Set(bids).size === bids.length; out.allCorporate = devs.every(d => d.own === 'P');
         const home = M.findFacilities({ cat: 'home' })[0]; out.home = home && { entity: home.entity || (home.f && home.f.entity), owner: M.getBuilding(home.parcelId || (home.rec && home.rec.parcelId)) && M.getBuilding(home.parcelId || home.rec.parcelId).owner };
-        out.devOwners = [...new Set(M.getVacantParcels().map(v => v.landOwner).filter(Boolean))];
+        out.devOwners = [...new Set(M.getVacantParcels().map(v => v.landOwner).filter(Boolean))]; out.vacantOwned = M.getVacantParcels().filter(v => v.landOwner).map(v => ({ id: v.id || v.parcelId, owner: v.landOwner, phase: v.land && v.land.phase, bid: v.buildingId, type: v.type }));
         /* a second map city: site ids must not collide (qa-hk parcels map to 'hkg') */
         const fake = G.siteGen({ parcelId: 'qa-hk.tama.p0283', city: 'hkg', area: 440, zone: 'res' }), tok = G.siteGen({ parcelId: 'tokyo.tama.p0283', city: 'tyo', area: 440, zone: 'res' }); out.crossCity = [fake.id, tok.id];
         return out; }, ids);
@@ -254,7 +254,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
         if (d && d.st === 'land') lost = G.request({ kind: 'devStart', devId: d.id, devKind: 'office', grade: 'std', f: 1, how: 'hold' }); else if (st) lost = G.request({ kind: 'devBuy', siteId: st.id, dd: false });
         out.lostOk = lost && lost.ok; out.mapBefore = q.phase(tgt); out.econNow = q.dev(tgt) && q.dev(tgt).st;
         const rs = await M.resync(G.landSnapshot()); out.resync = { ok: rs.ok, rejected: rs.rejected && rs.rejected.length }; out.mapAfter = q.phase(tgt);
-        const ms0 = q.mapState(); const ra = M.applyEvents(lost.events); out.retry = { acked: ra.length, rejected: (ra.rejected || []).length, note: '古い rev は受理済みとして記録し、状態は変えない' }; out.retryMapSame = ms0 === q.mapState(); out.mapAfterRetry = q.phase(tgt); return out; }, ids);
+        const st0 = M.exportState(); const ra = M.applyEvents(lost.events); const st1 = M.exportState(); out.retryChangedKeys = Object.keys(st1).filter(k => JSON.stringify(st0[k]) !== JSON.stringify(st1[k])); /* 'applied' (received eventIds) is expected to grow */ out.retry = { acked: ra.length, rejected: (ra.rejected || []).length, note: '古い rev は受理済みとして記録し、状態は変えない' }; out.retryMapSame = out.retryChangedKeys.every(k => k === 'applied'); out.mapAfterRetry = q.phase(tgt); return out; }, ids);
       T('LAND-23', '地図イベント適用失敗・再同期', ['未知の区画への landState を配送（拒否）', '経済だけを進めてイベントを落とす', 'landSnapshot で resync、落としたイベントを後から再送'], '経済正本を巻き戻さず、再送・snapshot復元で整合', r.rejected.length === 1 && r.econSame && r.lostOk && r.mapBefore !== r.mapAfter && r.resync.ok && r.retryMapSame && r.retry.rejected === 0 && r.mapAfterRetry === r.mapAfter, r);
     }
     /* LAND-11: style, time, LOD, re-entry keep state and placement */
@@ -291,9 +291,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     /* LAND-21: old saves */
     {
       const r = await p.evaluate(async () => { const M = window.CityMap, q = window.__qa, C = window.__city, out = {};
-        const anyB = C.gen.buildings.find(b => b.buildingId && !b.vacant && !b.fac);
-        const v1 = { v: 1, cityId: 'tokyo', layoutVersion: 'tokyo-L3.0', seq: 3, parcels: { [anyB.parcelId]: { owner: 'ent.rival.shinjuku', anchor: [anyB.aabb[0], anyB.aabb[2]] }, 'tokyo.ghost.p9999': { owner: 'ent.player', anchor: [9999, 9999] } }, facilities: {}, entities: {}, applied: {}, log: [] };
-        const r1 = await M.importState(v1); const st = M.exportState(); out.v1 = { migratedNote: (st.log || []).some(l => l.t === 'stateMigrated' || l.type === 'stateMigrated' || JSON.stringify(l).includes('stateMigrated')), v: st.v, ghostKept: !!st.parcels['tokyo.ghost.p9999'], ghostRendered: !!q.P('tokyo.ghost.p9999'), ownerApplied: (M.getBuilding(anyB.parcelId) || {}).owner };
+        const anyB = C.gen.buildings.find(b => b.buildingId && !b.vacant && !b.fac && !b.owner && !(M.getBuilding(b.parcelId) || {}).owner); const ax = (anyB.aabb[0] + anyB.aabb[3]) / 2, az = (anyB.aabb[2] + anyB.aabb[5]) / 2; /* Phase 3 saved anchors as {x,z} */
+        const v1 = { v: 1, cityId: 'tokyo', layoutVersion: 'tokyo-L3.0', seq: 3, parcels: { [anyB.parcelId]: { owner: 'ent.rival.shinjuku', anchor: { x: ax, z: az } }, 'tokyo.ghost.p9999': { owner: 'ent.player', anchor: { x: 9999, z: 9999 } } }, facilities: {}, entities: {}, applied: {}, log: [] };
+        const r1 = await M.importState(v1); const st = M.exportState(); out.v1 = { migratedNote: (st.history || []).some(l => l.kind === 'stateMigrated'), layoutNote: (st.history || []).some(l => l.kind === 'migrate'), v: st.v, ownerBefore: anyB.owner || null, ghostKept: !!st.parcels['tokyo.ghost.p9999'] || (st.unplaced || []).some(u => u.parcelId === 'tokyo.ghost.p9999'), unplaced: (st.unplaced || []).map(u => u.parcelId), ghostRendered: !!q.P('tokyo.ghost.p9999'), ownerApplied: (M.getBuilding(anyB.parcelId) || {}).owner };
         const r2 = await M.importState({}); out.empty = { buildings: C.gen.buildings.length, vacant: M.getVacantParcels().length }; const r3 = await M.importState({ cityId: 'osaka' }); out.otherCity = { vacant: M.getVacantParcels().length }; return out; });
       T('LAND-21', '保存した旧版地図からの移行', ['Phase 3 形式（v1）の CityState を読み込み：既知区画の所有と、存在しない区画を含む', '地図差分のない旧セーブ（空）と別都市のセーブ'], '不明・曖昧な参照は保持し、誤った敷地に割り当てない', r.v1.migratedNote && r.v1.v === 2 && r.v1.ghostKept && !r.v1.ghostRendered && r.v1.ownerApplied === 'ent.rival.shinjuku' && r.empty.vacant > 0 && r.otherCity.vacant > 0, r);
     }

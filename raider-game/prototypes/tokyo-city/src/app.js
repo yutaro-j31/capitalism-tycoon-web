@@ -574,7 +574,8 @@
     getBuildings(q) { return this.getParcels(q).filter(b => b.buildingId); }, /* a vacant parcel has no building (buildingId null) */
     /* Phase 4: one parcel with its land state, owners and links (also answers for a retired parcel: its successors) */
     getParcel: id => getParcel(id),
-    getVacantParcels: () => city ? city.lots.filter(l => l.vacant).map(l => getParcel(l.id)) : [],
+    getSiteParcels: () => city ? city.lots.filter(l => l.vacant).map(l => getParcel(l.id)).filter(g => g && !g.retired) : [], /* every verification site, whatever its state (vacant, building, built) */
+    getVacantParcels: () => city ? city.lots.filter(l => l.vacant).map(l => getParcel(l.id)).filter(g => g && !g.retired && !g.buildingId) : [], /* l.vacant marks a verification site; only those with no building right now are vacant */
     canSplit(id) { const pid = pidOf(id) || id; if (!city) return { ok: false, error: 'no-city' }; const e = city.topoCheck({ op: 'split', pid, ids: ['#chk1', '#chk2'] }); return { ok: !e, error: e || null }; },
     isAdjacent: (a, b) => !!city && city.adjacent(pidOf(a) || a, pidOf(b) || b),
     previewPlan: (id, plan) => previewPlan(id, plan), clearPreview: () => clearPreview(), get preview() { return PV.pid ? { parcelId: PV.pid, fit: PV.fit } : null; },

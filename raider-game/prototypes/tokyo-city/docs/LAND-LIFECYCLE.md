@@ -48,7 +48,8 @@
 | 建物 | `B:<parcelId>:<gen>` | 竣工後は物件 `D<devId>` | 更地は `buildingId = null`。新しく建つたびに世代 gen が増え、退役した ID は再利用しない |
 
 - `CityMap.getParcel(id)`：区画の状態・所有者・`land`（経済の状態の写し）・`links`・`group`・`origin`（分筆/統合の親）を返す。退役した区画は `{retired:true, successors:[...]}`。
-- `CityMap.getBuildings()` は建物のある区画だけ、`getVacantParcels()` は更地だけを返す。
+- 旧版の地図セーブ（v1、レイアウト版が違う）は区画のアンカー点で新しい区画に移します。どの区画にも当てはまらないものは `CityState.unplaced` に残し、描画も別の区画への割り当てもしません（LAND-21）。
+- `CityMap.getBuildings()` は建物のある区画だけ、`getVacantParcels()` はいま建物のない更地だけ、`getSiteParcels()` は検証用地すべて（更地・工事中・竣工後）を返す。
 
 ## 3. 分筆・統合（トポロジー）
 
@@ -73,7 +74,8 @@
 | API | 内容 |
 |---|---|
 | `getParcel(id)` | 区画 1 つ（上記） |
-| `getVacantParcels()` | 更地の一覧 |
+| `getVacantParcels()` | いま建物のない更地の一覧 |
+| `getSiteParcels()` | 検証用地すべて（状態を問わない）。NAV の用地一覧が使う |
 | `canSplit(id)` / `isAdjacent(a,b)` | 地図側の判定（経済の判定ではない） |
 | `previewPlan(id, {kind, gfa})` / `clearPreview()` | 半透明のゴーストと適合判定（fit: ok / adjusted / capped、階数）。状態は変えない |
 | `resync(snapshot)` | 経済の正本で揃える |
