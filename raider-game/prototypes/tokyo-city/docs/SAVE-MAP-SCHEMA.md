@@ -1,9 +1,9 @@
-# S.map：地図の保存データ（Phase 5C・B3、隔離コピーのみ）
+# S.map：地図の保存データ（Phase 5C・B3、Phase 5E で容量不足時の保全を追加。隔離コピーのみ）
 
 本編のセーブ（`stamp()` が作る JSON）の中に、地図専用の名前空間 `S.map` を置きます。**経済の正本は複製しません**（所有者・現金・借入・工事の進み具合・面積・価格は本編の `S` だけにあり、地図はそこから毎回計算します）。
 
 - 実装：`bridge/patch-rev85.py` の `__mapc`（本編のページで動くコーディネータ。地図の iframe ではありません）
-- 試験：`tests/qa5c.js`（G301〜G324）、`tests/qa5h.js` の H07（保存キー）
+- 試験：`tests/qa5c.js`（G301〜G324）、`tests/qa5h.js` の H07（保存キー）、`tests/qa5e.js save`（E06〜E08：容量不足・同期失敗・旧セーブ）
 - 対象は隔離コピー `dist/atlas-rev85-bridge.html` だけです。原本の rev85・main・配布版・Capitalism Tycoon Web には書きません。
 
 ## 1. 保存キー（実装から取得。H07 で照合）
@@ -16,6 +16,7 @@
 | `atlas_capital_save_v1__phase5cd_bridge_copy_bak` | 本編のバックアップ（起動時に正常なセーブを写す。本編の `boot()` の既存の仕組み） | 本編 |
 | `atlas_capital_save_v1__phase5cd_bridge_copy_n` | 本編のセーブ回数カウンタ | 本編 |
 | `atlas_capital_save_v1__phase5cd_bridge_copy_broken` | 読めなかったセーブの退避（本編の既存の仕組み） | 本編 |
+| `atlas_capital_save_v1__phase5cd_bridge_copy_maprec` | **Phase 5E**：容量不足で地図をセーブ本体から外したときの、**同じ世代の地図の控え**（`{kind:'atlas-map-recovery', v:1, lineage, week, gen, mapHash, map}`）。次に地図ごと完全に保存できたときに消す | `__mapc.write` |
 | `atlas_capital_save_v1__phase5cd_bridge_copy_mapmain` | 「地図をメイン画面に」の設定（`1` / なし）。端末ごとの表示設定 | 隔離コピーのオーバーレイ（5D） |
 | `cityproto<STORE>` | 地図の表示設定（スタイル・時刻・ラベル・マーカー・アニメ） | 地図 iframe |
 | `cityproto-fav<STORE>` | 地図のお気に入り施設 | 地図 iframe |
@@ -38,7 +39,7 @@
       "devLinks": { "3": "site:Ltyo0" },
       "history":  [ /* 任意の表示用履歴。新しい 1,000 件まで */ ]
   } },
-  "saved": { "week": 41, "gen": 7 }
+  "saved": { "week": 41, "gen": 7 /* , "stale": { "week": 42, "gen": 9 }  Phase 5E：同期に失敗したまま保存したときだけ */ }
   /* 知らないフィールドは、読んだときのまま残して書き戻します */
 }
 ```
@@ -53,7 +54,8 @@
 | `state: 'quarantine'` / `'vanished'` ＋ `quarantine{reason, lastConfirmedWeek, econId}` | 理由が確定できない消失、会社消滅で建物が立っているもの。推測で解放しない。後の**確定**イベントだけが動かす | いいえ |
 | `state: 'merged'` ＋ `into` | 統合で吸収された用地と吸収先 | いいえ |
 | `alloc.<id>.history` | 表示用の任意の履歴。上限 1,000 件（OD5B-07）。容量不足では最初にここを削る | いいえ |
-| `saved` | 書いた週と B2 の世代（診断用） | いいえ |
+| `saved` | 割り当て表が最後に同期できた週と B2 の世代。**Phase 5E**：その保存の直前の同期が失敗していたら、`week`/`gen` は最後に同期できた時点のままにし、`stale: {week, gen}` に保存した時点を書く（古い表を今週の表として扱わない） | いいえ |
+| `evicted` | 容量不足の保存のときだけ（`alloc` の代わり）：`{week, gen, reason:'quota', bytes, mapHash, recovery:'copy'\|'none'}`。`mapHash` は控えと照合するための、外した地図全体のハッシュ | いいえ |
 
 **保存しないもの**：B2 の生ログ、カーソル（`epoch` / `rev`）、要求キャッシュ（`reqId`）、カメラ、描画品質、3D の物体。カーソルと epoch は実行時だけのもので、読み込み後は必ず本編の今の状態から全体を同期し直します（`gap: 'load'`）。
 
@@ -76,22 +78,29 @@
 | `S.map` がある・版が分かる | `restored`：保存した割り当て表を使い、今の経済と照合して続ける |
 | `S.map` がない（旧 rev85 のセーブ） | `rebuilt-old-save`：経済から決定的に割り当て直す（同じ経済なら同じ結果。G301/G302）。lineage はこのとき 1 回だけ作る |
 | `layoutVersion` が違う | `migrated`：アンカー（区画の中心点）で移行。合わないものは理由つき未配置 |
-| 前回が容量不足の退避保存だった | `rebuilt-after-evict`：古い地図と混ぜず、経済から作り直す |
+| 前回が容量不足の退避保存だった・控えが同じ世代 | **Phase 5E** `restored-from-recovery`：`_maprec` の控えが lineage（id・branch）・週・`mapHash` のすべてで印と一致したときだけ、その地図を全部戻す（予約・統合の系譜・保留・過去の割り当て・未知のフィールドも）。次の完全な保存で控えを消す |
+| 前回が容量不足の退避保存だった・控えがない／別の世代 | **Phase 5E** `degraded`（縮退）：別の世代の地図は混ぜない。地図は経済から仮に組み立てて表示するが、**セーブには書かず**、印（`evicted`）をそのまま残す。警告を出し、本人が「地図データを読み込む」（書き出した控えのファイル。同じ世代のときだけ受け付ける）か「経済から作り直す」（確認つき、失われたものは戻らないと明記）を選ぶまで待つ。Phase 5C/5D の `rebuilt-after-evict`（黙って作り直し）は廃止 |
+| 前回の保存のときに同期が失敗していた（`saved.stale`） | **Phase 5E** `restored-stale`：最後に同期できた表として読み、今の経済から同期し直す |
 | `schemaVersion` が新しい | `future`：経済は普通に読み込む。地図データは**書き換えず**、セーブにそのまま残す。警告を出す |
 | 壊れている（型・サイズ 2MB 超・ID・参照・重複・循環・未知の区画など） | `quarantined`：経済は普通に読み込む。元の地図データはセーブに残したまま。警告を出し、書き出し（エクスポート）と、本人が確認したときだけ作り直し（`regenerated`） |
 
 検証（`__atlasMap.validate`）は経済のチェックサムとは別に行います：`schemaVersion`、`lineage` の形、`cities`、`entries` のキー（`site:` / `prop:` ＋ 空白なし 64 文字まで）と状態、区画の数と文字列、同じレイアウトなら区画が実在するか、有限の数値、`into` の参照先、区画の重複、統合の循環、全体のサイズ。
 
-## 5. 失敗したとき（G313/G320）
+## 5. 失敗したとき（G313/G320、Phase 5E の E06/E07）
 
 | 失敗 | 動き |
 |---|---|
-| 容量超過（QuotaExceededError） | ①そのまま → ②任意の履歴だけを外して再試行 → ③地図を、lineage と cities と `evicted`（週・理由・大きさ）だけの明示的な印に置き換えて、経済を優先して保存。③のときは画面下に警告を出し、地図データ全体はメモリに残して書き出せる。正常なバックアップ `_bak` は壊さない |
+| 容量超過（QuotaExceededError） | ①そのまま → ②任意の履歴だけを外して再試行 → ③**Phase 5E**：地図全体を控えのキー `_maprec` に先に書き、セーブ本体の地図を `evicted` の印（lineage・cities・週・世代・`mapHash`・控えの有無）に置き換えて経済を優先して保存。メモリの `S.map` は全体のまま（次の保存でまた全体を試す）。警告「別の保存場所に控えを書いた」。正常なバックアップ `_bak` は壊さない |
+| ③で控えも書けない | 経済だけを保存し、警告は「地図データは**保存できていません**。書き出してください」（書き出しボタン。メモリの地図全体を控えの形で書き出す）。`lastWrite.map = 'lost'`。この状態でページを閉じて開き直すと `degraded` |
+| ③で経済も書けない | 何も保存されないので、書いた控えも消す（成立しなかった保存の控えを残さない）。本編の「保存に失敗」の警告 |
 | 書き込みの拒否（SecurityError など） | 削ったり外したりして再試行はしない（容量の問題ではないため）。例外をそのまま本編に返し、本編の「保存に失敗」の警告を出す |
+| 同期の失敗（`__mapcSync('save')` の例外） | **Phase 5E**：経済の保存は止めない。`__mapcPersist()` は直前の表を書くが、`saved` を今週にせず `stale` を付ける（§2）。次の同期が成功すれば普通に戻る |
 | バックアップの失敗 | 本編の既存の処理のまま。地図は関与しない（試験では別々に確認） |
 
 - 地図が「保存できた」と表示することはありません。保存の成否は本編の表示だけです。
-- **取引の成立と保存の成立は別です**。地図からの操作の結果（B1）は「取引成立」を返し、保存の結果は `__atlasMap.status().lastWrite`（`ok`・各試行の `label` と `error`）に別に出ます。
+- **経済の保存と地図の保存は別に報告します**（Phase 5E）：`__atlasMap.status().lastWrite` の `economy`（`saved` / `not-saved`）と `map`（`full` / `recovery-copy` / `lost` / `kept-stub` / `not-written` / `none`）。`status()` には `recovery`・`recovered`・`syncOk`・`synced` も出ます。
+- **取引の成立と保存の成立は別です**。地図からの操作の結果（B1）は「取引成立」を返し、保存の結果は `lastWrite` に別に出ます。
+- 合成の試験です：容量の上限は `localStorage.setItem` を試験で差し替えて作っています。実機の Safari の上限・自動削除は未確認（`docs/NOT-VERIFIED.txt`）。
 
 ## 6. ログの保持（OD5B-07）
 

@@ -222,8 +222,113 @@ async function saveSection(browser) {
         !e1 && st1.mode === 'restored' && rows.samePlacements && rows.entriesSame && rows.lineageKept && !e2 && st2.mode === 'degraded', rows); } }
 }
 
+/* ============ E04 / E05: long runs. The developer is the SAME as qa5c G322 (normal UI buttons: every 4 weeks buy the cheapest Tokyo site it can
+   afford, start every surveyed plot; sell at completion on most weeks, hold on every 8th). E05 adds land assembly (non-adjacent merge, the
+   game's own button) and keeps going to 1,040 weeks. Rival companies develop, sell and disappear on their own (natural, not harness). ============ */
+const DEV_STEP = `(n, merge) => { const A = window.__atlas, Q = window.__qa, out = { saveMs: [], buys: 0, starts: 0, merges: 0 };
+  for (let i = 0; i < n; i++) { const S = A.S;
+    if (S.week % 4 === 0) { const free = S.sites.filter(s => s.city === 'tyo').sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0];
+      if (free && A.sitePrice(free) * 1.3 < S.player.cash && Q.ui({ op: 'buy', site: free.id, dd: true }).ok) out.buys++;
+      if (merge) { const land = S.devp.filter(d => d.own === 'P' && d.st === 'land' && S.week >= d.ready && d.site.city === 'tyo');
+        for (let x = 0; x < land.length && !out.m1; x++) for (let y = x + 1; y < land.length; y++) if (land[x].site.zone === land[y].site.zone && Q.ui({ op: 'merge', a: land[x].id, b: land[y].id }).ok) { out.merges++; out.m1 = 1; break; } delete out.m1; }
+      for (const d of S.devp.filter(d => d.own === 'P' && d.st === 'land')) { const kind = d.site.zone === 'com' ? 'office' : d.site.zone === 'ind' ? 'logi' : 'resi'; if (Q.ui({ op: 'start', id: d.id, plan: { kind, grade: 'std', f: 0.9, how: S.week % 8 ? 'sell' : 'hold' } }).ok) out.starts++; } }
+    const x = Q.ui({ op: 'step' }); if (!x.ok) return { error: 'week ' + S.week + ': ' + x.error };
+    const t = performance.now(); A.save(); out.saveMs.push(performance.now() - t); }
+  return out; }`;
+const CHECK = `() => { const A = window.__atlas, M = window.__atlasMap, v = M.view('qa5e-long'); if (!v.ok) return { error: v.error }; const a = v.out.alloc, ents = v.out.model.entities.filter(e => e.city === 'tyo');
+  const zoneOf = e => e.site ? e.site.zone : ({ office: 'com', retail: 'com', hotel: 'com', resi: 'res', condo: 'res', logi: 'ind', factory: 'ind' })[e.building && e.building.kind] || '?';
+  const areaOf = e => e.site ? e.site.area : e.building ? e.building.landArea : null, placed = new Map(a.placements.map(q => [q.key, q])), z = {};
+  for (const e of ents) { const k = e.siteKey || e.key, zz = zoneOf(e), r = z[zz] || (z[zz] = { n: 0, placed: 0 }); r.n++; if (placed.has(k)) r.placed++; }
+  const used = new Map(), dup = []; for (const q of a.placements) for (const x of q.parcels.concat(...(q.group || []).map(g => g.parcels))) { if (used.has(x)) dup.push(x); used.set(x, q.key); }
+  const T = a.table, present = new Set(a.placements.map(q => q.key).concat(a.unplaced.map(u => u.key))), leak = Object.entries(T.entries).filter(([k, e]) => !present.has(k) && (e.state === 'reserve' || e.state === 'occupy') && !e.conflict).map(([k]) => k);
+  const st = {}; for (const e of Object.values(T.entries)) st[e.state] = (st[e.state] || 0) + 1; const tiers = {}; for (const q of a.placements) { const t = (T.entries[q.key] || {}).tier || 1; tiers[t] = (tiers[t] || 0) + 1; }
+  const ratios = (a.stats || []).filter(s => s.ratio != null).map(s => s.ratio).sort((x, y) => x - y), inBand = (a.stats || []).filter(s => s.inBand).length;
+  const text = localStorage.getItem(A.SAVE_KEY), o = JSON.parse(text), info = M.info(), s = info.stats, pc = (arr, q) => { const w = arr.slice().sort((x, y) => x - y); return w.length ? +w[Math.min(w.length - 1, Math.floor(w.length * q))].toFixed(2) : null; };
+  return { week: A.S.week, adapter: v.out.adapter, tokyo: ents.length, placed: a.placements.filter(q => ents.some(e => (e.siteKey || e.key) === q.key)).length, byZone: z,
+    unplaced: a.unplaced.filter(u => u.reason !== 'city-not-built' && u.reason !== 'other-map-city').map(u => ({ key: u.key, reason: u.reason, zone: u.entity && u.entity.zone, area: u.entity && Math.round(u.entity.area || 0), kind: u.entity && u.entity.kind })),
+    duplicates: dup.length, leak, states: st, tiers, ratio: { n: ratios.length, min: ratios[0], p50: pc(ratios, 0.5), max: ratios[ratios.length - 1], inBand, outBand: ratios.length - inBand },
+    usedParcels: [...used.keys()], heldParcels: a.held.flatMap(h => h.parcels),
+    saveBytes: text.length, mapBytes: o.map ? JSON.stringify(o.map).length : 0, mapMode: o.map && o.map.evicted ? 'evicted' : 'full', historyLen: o.map && o.map.alloc ? (o.map.alloc.tyo.history || []).length : null,
+    syncMs: { p50: pc(s.syncT, 0.5), p95: pc(s.syncT, 0.95) }, persistMs: { p50: pc(s.persistT, 0.5), p95: pc(s.persistT, 0.95) }, mapErrors: s.errors.length, verify: M.verify().same, verifyScratch: M.verify(true).same, mode: M.status().mode,
+    econHash: window.__qa.hash() }; }`;
+async function longRun(browser, game, seed, weeksN, checks, merge) {
+  /* qa5b's openGame reads GAME once when it is loaded, so the file is opened here (same viewport, same page library): `before` must really be the old build */
+  const { PAGE_LIB } = require('./qa5b.js'), ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), g = { ctx, p, errs: [] };
+  p.on('pageerror', e => g.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') g.errs.push('console:' + m.text()); });
+  await p.goto('file://' + game, { timeout: 180000 }); await p.waitForFunction(() => window.__atlasBridge && window.__atlas && window.__atlas.S, null, { timeout: 180000 }); await p.evaluate(PAGE_LIB); await p.evaluate(s => window.__qa.setup(s, 3000), seed);
+  const rows = [], saveMs = [], t0 = Date.now(), tot = { buys: 0, starts: 0, merges: 0 };
+  for (let w = 0; w < weeksN;) { const n = Math.min(26, weeksN - w);
+    const r = await p.evaluate(`(${DEV_STEP})(${n}, ${!!merge})`); if (r.error) { rows.push({ error: r.error }); break; }
+    saveMs.push(...r.saveMs); tot.buys += r.buys; tot.starts += r.starts; tot.merges += r.merges; w += n;
+    if (checks.includes(w)) rows.push(await p.evaluate(`(${CHECK})()`)); }
+  const pc = (arr, q) => { const z = arr.slice().sort((x, y) => x - y); return z.length ? +z[Math.min(z.length - 1, Math.floor(z.length * q))].toFixed(2) : null; };
+  const out = { seed, weeks: weeksN, merge: !!merge, game: path.basename(path.dirname(game)) + '/' + path.basename(game), gameSha: sha(game), rows, ops: tot, saveMs: { p50: pc(saveMs, 0.5), p95: pc(saveMs, 0.95) }, ms: Date.now() - t0, jsErrors: g.errs.slice(0, 5) };
+  await g.ctx.close(); return out; }
+function capacity(row) { /* free candidates per use after the run, from the candidate list and the parcels in use or held */
+  const busy = new Set(row.usedParcels.concat(row.heldParcels)), DZ = R.DISTRICT_ZONE, out = {};
+  for (const c of CANDS.candidates) { if (c.parcels.some(q => busy.has(q))) continue; const zs = c.zone ? [c.zone] : Object.keys(DZ[c.district] || {}); for (const z of zs) { const k = z + ':t' + (c.tier || 1); out[k] = out[k] || { n: 0, big: 0 }; out[k].n++; if (c.area >= 3500) out[k].big++; } }
+  return out; }
+async function longSection(browser) {
+  const SEEDS = (process.env.SEEDS || '777,2468,9001,12345,31337').split(',').map(Number), WEEKS = +(process.env.WEEKS || 520), CHK = [52, 156, 520].filter(w => w <= WEEKS);
+  const prevB = process.env.PREV_BRIDGE && fs.existsSync(process.env.PREV_BRIDGE) ? path.resolve(process.env.PREV_BRIDGE) : null;
+  const res = { after: {}, before: {}, e05: {} }; extra.long = res;
+  const flush = () => fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), adapter: R.VERSION, results, extra }, null, 1));
+  for (const seed of SEEDS) {
+    res.after[seed] = await longRun(browser, GAME, seed, WEEKS, CHK, false); for (const r of res.after[seed].rows) if (!r.error) { r.capacity = capacity(r); delete r.usedParcels; delete r.heldParcels; }
+    console.log('E04 after seed', seed, JSON.stringify(res.after[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.after[seed].ms + 'ms'); flush();
+    if (prevB && !process.env.SKIP_BEFORE) { res.before[seed] = await longRun(browser, prevB, seed, WEEKS, CHK, false); for (const r of res.before[seed].rows) { delete r.usedParcels; delete r.heldParcels; }
+      console.log('E04 before seed', seed, JSON.stringify(res.before[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.before[seed].ms + 'ms'); flush(); } }
+  const rowsA = Object.values(res.after).flatMap(a => a.rows), at520 = Object.values(res.after).map(a => a.rows.find(r => r.week === 520)).filter(Boolean);
+  const bad = rowsA.filter(r => r.error || r.duplicates || r.leak.length || r.mapErrors || !r.verify);
+  const econSame = Object.keys(res.before).every(sd => res.before[sd].rows.every((r, i) => res.after[sd].rows[i] && r.econHash === res.after[sd].rows[i].econHash));
+  const rate = r => r.tokyo ? r.placed / r.tokyo : 1, worst = at520.length ? Math.min(...at520.map(rate)) : null;
+  ok('E04', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週、G322 と同じ操作）：東京の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・地図のエラー 0、増分＝全体再計算、経済状態は旧版（Phase 5C/5D の隔離コピー）と同一`,
+    !bad.length && at520.length === SEEDS.length && rowsA.every(r => rate(r) >= 0.9) && (!Object.keys(res.before).length || econSame) && Object.values(res.after).every(a => !a.jsErrors.length),
+    { perSeed: Object.fromEntries(Object.entries(res.after).map(([sd, a]) => [sd, a.rows.map(r => ({ week: r.week, tokyo: r.tokyo, placed: r.placed, rate: +rate(r).toFixed(3), byZone: r.byZone, unplaced: r.unplaced, tiers: r.tiers }))])),
+      before: Object.fromEntries(Object.entries(res.before).map(([sd, a]) => [sd, a.rows.map(r => [r.week, r.tokyo, r.placed])])), worst520: worst, econSameAsBefore: Object.keys(res.before).length ? econSame : 'not run', bad: bad.length });
+  /* E05: 1,040 weeks with land assembly, on two seeds (time budget), every 52 weeks a check */
+  const LONG = +(process.env.LONG_WEEKS || 1040), S5 = (process.env.SEEDS5 || '12345,777').split(',').map(Number), CH5 = [52, 156, 520, 780, 1040].filter(w => w <= LONG);
+  for (const seed of S5) { res.e05[seed] = await longRun(browser, GAME, seed, LONG, CH5, true); for (const r of res.e05[seed].rows) if (!r.error) { r.capacity = capacity(r); delete r.usedParcels; delete r.heldParcels; }
+    console.log('E05 seed', seed, JSON.stringify(res.e05[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.e05[seed].ms + 'ms'); flush(); }
+  const r5 = Object.values(res.e05).flatMap(a => a.rows), bad5 = r5.filter(r => r.error || r.duplicates || r.leak.length || r.mapErrors || !r.verify || (r.historyLen || 0) > 1000);
+  T('E05', `${LONG} 週（${S5.length} seed、統合あり）：区画の二重使用・予約リーク・地図のエラー 0、増分＝全体、履歴 1,000 件以内。配置率・用途別の大規模用地の空き・売却/統合/会社消滅の件数を記録（配置率の合否は E04 で判定、ここは測定）`,
+    bad5.length || r5.some(r => r.error) || Object.values(res.e05).some(a => a.jsErrors.length) ? '失敗' : '成功',
+    Object.fromEntries(Object.entries(res.e05).map(([sd, a]) => [sd, { ops: a.ops, rows: a.rows.map(r => ({ week: r.week, tokyo: r.tokyo, placed: r.placed, rate: r.tokyo ? +(r.placed / r.tokyo).toFixed(3) : null, byZone: r.byZone, states: r.states, unplaced: r.unplaced.map(u => u.zone + ':' + u.area + ':' + u.reason), freeBig: Object.fromEntries(Object.entries(r.capacity || {}).map(([k, v]) => [k, v.big])) })) }])));
+}
+
+/* ============ E09: the Tokyo look, render cost and the existing lots/landmarks, the map before Phase 5E (PREV_MAP, the 5C/5D tokyo-city.html)
+   and after, same cameras. Screenshots into shots/v5e. Budget numbers are SwiftShader counts (triangles/draw calls), not device FPS. ============ */
+async function lookSection(browser) {
+  const prev = process.env.PREV_MAP && fs.existsSync(process.env.PREV_MAP) ? path.resolve(process.env.PREV_MAP) : null, now = path.join(ROOT, 'dist/tokyo-city.html');
+  if (!prev) { T('E09', '東京の景観・描画の負荷・既存の区画とランドマーク（Phase 5E の前後、同じカメラ）', '未実施', { reason: 'PREV_MAP（Phase 5C/5D の dist/tokyo-city.html）がない' }); return; }
+  const SHOTS = path.resolve(process.env.SHOTS || path.join(ROOT, 'shots/v5e'));
+  const views = { overview: null, mid: null, max: null, north: { tx: -700, tz: -470, span: 520 }, west: { tx: -900, tz: 120, span: 600 }, south: { tx: -300, tz: 520, span: 700 }, bay: { tx: 200, tz: -520, span: 420 } };
+  const one = async (html, tag) => { const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    await p.goto('file://' + html); await p.waitForFunction(() => window.__city && window.__city.ready, null, { timeout: 600000 });
+    const data = await p.evaluate(() => { const g = window.__city.gen, r6 = v => Math.round(v * 1e3) / 1e3;
+      return { lots: g.lots.map(l => ({ id: l.id, x: r6(l.x), z: r6(l.z), w: r6(l.w), d: r6(l.d), type: l.type, zone: l.zone || null, pool3: !!l.pool3 })), landmarks: g.landmarks.map(l => ({ id: l.id, name: l.name, kind: l.kind, aabb: (l.aabb || []).map(r6) })),
+        buildings: g.buildings.length, trees: g.trees.length, cars: g.cars.length }; });
+    const perf = {};
+    for (const [n, v] of Object.entries(views)) { await p.evaluate(([n, v]) => { const c = window.__city; if (v) c.set(v); else c.view(n); }, [n, v]); await W(1200);
+      perf[n] = await p.evaluate(() => { const c = window.__city; c.render(); c.render(); const R = c.renderer.info.render; return { tris: R.triangles, calls: R.calls }; });
+      await p.screenshot({ path: path.join(SHOTS, 'e09-' + tag + '-' + n + '.jpg'), type: 'jpeg', quality: 80 }); }
+    await ctx.close(); return { data, perf, errs }; };
+  const B = await one(prev, 'before'), A = await one(now, 'after');
+  const key = l => stable(l), bMap = new Map(B.data.lots.map(l => [l.id, key(l)])), changed = [], gone = [];
+  for (const [id, k] of bMap) { const a = A.data.lots.find(l => l.id === id); if (!a) gone.push(id); else if (key(a) !== k) changed.push(id); }
+  const added = A.data.lots.filter(l => !bMap.has(l.id)), lmSame = stable(B.data.landmarks) === stable(A.data.landmarks);
+  const budget = n => n === 'max' ? 500000 : 300000, over = Object.entries(A.perf).filter(([n, r]) => r.tris > budget(n) * 1.0 + 0 || r.calls > 150 * 1.5).map(([n, r]) => n + ':' + r.tris + '/' + r.calls);
+  ok('E09', '東京の景観・描画の負荷・既存の区画とランドマーク：既存の区画（ID・位置・大きさ・種類）とランドマークは前後で同一、追加は第 3 層の予備用地だけ、ページのエラー 0。三角形数は全景・中距離 30 万・最接近 50 万以内、描画呼び出しを記録（SwiftShader の数値。実機の FPS ではない）。前後の同じカメラの画像を保存',
+    !gone.length && !changed.length && added.every(l => l.pool3) && lmSame && !A.errs.length && !over.length,
+    { lotsBefore: B.data.lots.length, lotsAfter: A.data.lots.length, added: added.length, addedNotReserve: added.filter(l => !l.pool3).map(l => l.id), gone, changed: changed.slice(0, 10), landmarksSame: lmSame, landmarks: A.data.landmarks.length,
+      buildings: [B.data.buildings, A.data.buildings], trees: [B.data.trees, A.data.trees], cars: [B.data.cars, A.data.cars], perf: Object.fromEntries(Object.keys(views).map(n => [n, { before: B.perf[n], after: A.perf[n] }])), over, errs: A.errs.concat(B.errs).slice(0, 5),
+      shots: 'shots/v5e/e09-{before,after}-{' + Object.keys(views).join(',') + '}.jpg' });
+}
+
 (async () => {
   if (on('alloc')) allocSection();
+  if (on('long')) { const { chromium } = require('playwright'); const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); try { await longSection(browser); } finally { await browser.close(); } }
+  if (on('look')) { const { chromium } = require('playwright'); const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); try { await lookSection(browser); } finally { await browser.close(); } }
   if (on('save')) { const { chromium } = require('playwright'); const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); try { await saveSection(browser); } finally { await browser.close(); } }
   const n = r => results.filter(x => x.status === r).length;
   console.log(`\n${results.length} checks: 成功 ${n('成功')}, 失敗 ${n('失敗')}, 未実施 ${n('未実施')}  -> ${repFile}`);
