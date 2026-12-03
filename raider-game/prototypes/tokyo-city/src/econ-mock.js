@@ -64,7 +64,9 @@ CE.MockGame = class {
   holdVal() { return this.s.companies.reduce((a, c) => a + c.own * c.price, 0); }
   propVal() { return Object.values(this.s.props).reduce((a, p) => a + p.value, 0); }
   debt() { return this.s.loans.reduce((a, l) => a + l.left, 0); }
-  nw() { return this.s.cash + this.holdVal() + this.propVal() - this.debt(); }
+  /* rev85 devValue('P'): land and work in progress at cost (rev85 removes finished projects from S.devp; the mock keeps them for the map, so done/sold are excluded here) */
+  devBook() { return (this.s.devp || []).filter(p => p.own === 'P' && !['done', 'sold', 'gone'].includes(p.st)).reduce((a, p) => a + ((p.land || 0) + (p.spent || 0)) * 1e8, 0); }
+  nw() { return this.s.cash + this.holdVal() + this.propVal() + this.devBook() - this.debt(); }
   limit() { return Math.max(0, this.nw() * 0.25); }
   snapshot() { const s = this.s; return { mock: true, date: `${s.year}年${s.month}月 第${((s.week - 1) % 4) + 1}週`, week: s.week, cash: s.cash, nw: this.nw(), stage: s.stage, stageName: CE.MOCK_STAGES[s.stage].n, founded: s.founded, debt: this.debt(), limit: this.limit(), holdings: s.companies.filter(c => c.own > 0).map(c => ({ id: c.id, name: c.name, n: c.own, value: c.own * c.price })), props: Object.values(s.props), loans: s.loans.slice(), news: s.news.slice(-12).reverse(), inbox: s.inbox.slice() }; }
   ev(type, data) { return Object.assign({ eventId: 'mock-' + (++this.s.seq), week: this.s.week }, data, { type }); } /* the event type always wins over a data field */

@@ -13,7 +13,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   return {
     snapshot: () => game.snapshot(),
     gate: fn => game.gate(fn),
-    request(intent) { const r = game.request(intent); if (!r.ok) return { ok: false, error: r.error, events: [], applied: [] }; const applied = window.CityMap.applyEvents(r.events); return { ok: true, events: r.events, applied }; },
+    request(intent) { const r = game.request(intent); if (!r.ok) return { ok: false, error: r.error, events: [], applied: [] }; const applied = window.CityMap.applyEvents(r.events); try { window.dispatchEvent(new CustomEvent('econ-changed')); } catch (e) { /* old browsers */ } return { ok: true, events: r.events, applied }; },
     replay(events) { return window.CityMap.applyEvents(events); }, /* for tests: deliver the same events again */
   };
 };
@@ -339,7 +339,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     /* the mock economy's sites stand on the map's verification parcels (told once; the economy owns them from then on) */
     G.devInit(M.getSiteParcels().map(q => ({ parcelId: q.parcelId, city: (CE.PROFILES[M.cityId()] || {}).gameCityId || 'tyo', area: q.area, zone: q.zone, districtName: (dname(q.districtId) || '').split('・')[0] })));
     M.resync(G.landSnapshot());
-    buildWorld(); hud();
+    buildWorld(); hud(); window.addEventListener('econ-changed', () => hud()); /* any accepted intent (UI, bench, tests) refreshes the HUD */
     $('#fs').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && b.tagName !== 'SELECT') act(b.dataset.a, b.dataset.v); });
     $('#fs').addEventListener('change', e => { const sEl = e.target.closest('select[data-a]'); if (!sEl || !nav.fs) return; const pl = planOf(nav.fs), v = sEl.value; if (sEl.dataset.a === 'plkind') pl.kind = v; else if (sEl.dataset.a === 'plgrade') pl.grade = v; else if (sEl.dataset.a === 'plf') pl.f = +v; else if (sEl.dataset.a === 'plhow') pl.how = v; renderFn(); });
     $('#fs-back').addEventListener('click', () => closeFn(false)); $('#fs-close').addEventListener('click', () => closeFn(true));
