@@ -67,6 +67,19 @@ CE.PROFILES.tokyo = {
     { id: 'r33', cell: [5, 20], half: 'w', front: 'N', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 D（西）' },
     { id: 'r34', cell: [5, 20], half: 'e', front: 'N', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 D（東）' },
     { id: 'r35', cell: [9, 21], front: 'N', zone: 'com', look: 'parking', name: '多摩南・商業予備地 D' },
+    /* Phase 5E, second step (measured need: at 780-1,040 weeks the sold buildings that stay on the map (retain) hold the first 35; E05). One ring further out in Tama */
+    { id: 'r36', cell: [2, 8], front: 'E', zone: 'ind', look: 'yard', name: '多摩北西・工業団地 G' },
+    { id: 'r37', cell: [2, 10], front: 'E', zone: 'ind', look: 'yard', name: '多摩北西・工業団地 H' },
+    { id: 'r38', cell: [2, 14], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 K' },
+    { id: 'r39', cell: [2, 15], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 L' },
+    { id: 'r40', cell: [2, 18], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 M' },
+    { id: 'r41', cell: [2, 19], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 N' },
+    { id: 'r42', cell: [2, 20], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 O' },
+    { id: 'r43', cell: [2, 21], front: 'E', zone: 'res', look: 'construction', name: '多摩南西・住宅予備地 P' },
+    { id: 'r44', cell: [3, 21], front: 'N', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 E' },
+    { id: 'r45', cell: [4, 21], front: 'N', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 F' },
+    { id: 'r46', cell: [5, 21], front: 'N', zone: 'com', look: 'parking', name: '多摩南・商業予備地 E' },
+    { id: 'r47', cell: [6, 21], front: 'N', zone: 'com', look: 'parking', name: '多摩南・商業予備地 F' },
   ],
   view: { x0: -800, x1: 600, z0: -330, z1: 330 }, /* camera limits */
   core: { x0: -560, x1: 600, z0: -290, z1: 340 }, /* what the portrait overview frames: the seven core districts */

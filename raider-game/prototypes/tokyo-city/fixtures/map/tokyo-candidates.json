@@ -1,5 +1,5 @@
 {
- "provenance": "CityMap.getDevCandidates() from the built map (layout tokyo-L4.0); Phase 5E adds tier 3 (reserve sites); tiers 1-2 are byte-identical to the Phase 5C/5D list",
+ "provenance": "CityMap.getDevCandidates() from the built map (layout tokyo-L4.0); Phase 5E adds tier 3 (47 reserve sites); tiers 1-2 are byte-identical to the Phase 5C/5D list",
  "layoutVersion": "tokyo-L4.0",
  "candSet": "tokyo-C3",
  "candSetPrev": {
@@ -1665,6 +1665,174 @@
    ],
    "area": 8702,
    "frontage": 95.2,
+   "depth": 91.4,
+   "district": "tama",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r36",
+   "parcels": [
+    "tokyo.tama.r36"
+   ],
+   "area": 8584,
+   "frontage": 92,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "ind",
+   "heightCap": 45,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r37",
+   "parcels": [
+    "tokyo.tama.r37"
+   ],
+   "area": 8387,
+   "frontage": 89.8,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "ind",
+   "heightCap": 45,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r38",
+   "parcels": [
+    "tokyo.tama.r38"
+   ],
+   "area": 8732,
+   "frontage": 93.5,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r39",
+   "parcels": [
+    "tokyo.tama.r39"
+   ],
+   "area": 7812,
+   "frontage": 83.7,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r40",
+   "parcels": [
+    "tokyo.tama.r40"
+   ],
+   "area": 6478,
+   "frontage": 69.4,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r41",
+   "parcels": [
+    "tokyo.tama.r41"
+   ],
+   "area": 8264,
+   "frontage": 88.5,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r42",
+   "parcels": [
+    "tokyo.tama.r42"
+   ],
+   "area": 9213,
+   "frontage": 98.7,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r43",
+   "parcels": [
+    "tokyo.tama.r43"
+   ],
+   "area": 8533,
+   "frontage": 91.4,
+   "depth": 93.3,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r44",
+   "parcels": [
+    "tokyo.tama.r44"
+   ],
+   "area": 8210,
+   "frontage": 89.8,
+   "depth": 91.4,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r45",
+   "parcels": [
+    "tokyo.tama.r45"
+   ],
+   "area": 6681,
+   "frontage": 73.1,
+   "depth": 91.4,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r46",
+   "parcels": [
+    "tokyo.tama.r46"
+   ],
+   "area": 8231,
+   "frontage": 90.1,
+   "depth": 91.4,
+   "district": "tama",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "tokyo.tama.r47",
+   "parcels": [
+    "tokyo.tama.r47"
+   ],
+   "area": 9902,
+   "frontage": 108.3,
    "depth": 91.4,
    "district": "tama",
    "zone": "com",

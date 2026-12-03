@@ -1,6 +1,6 @@
 {
  "section": "alloc",
- "when": "2026-12-03T21:03:48.615Z",
+ "when": "2026-12-03T21:32:10.921Z",
  "adapter": "b0-3",
  "results": [
   {
@@ -28,7 +28,7 @@
    "detail": {
     "placed": 40,
     "unplaced": 0,
-    "hash": "3e5170c8cd180bce"
+    "hash": "116cdf04b1c6cd5d"
    }
   },
   {
@@ -40,7 +40,7 @@
     "tier12Identical": true,
     "tier1": 60,
     "tier2": 25,
-    "tier3": 35,
+    "tier3": 47,
     "t3disjoint": true,
     "moved": [],
     "lost": [],
@@ -160,17 +160,17 @@
     },
     {
      "sites": 55,
-     "placed": 51,
-     "rate": 0.927,
-     "smallOnT3": 2,
-     "unplaced": 4
+     "placed": 55,
+     "rate": 1,
+     "smallOnT3": 4,
+     "unplaced": 0
     },
     {
      "sites": 60,
-     "placed": 53,
-     "rate": 0.883,
-     "smallOnT3": 2,
-     "unplaced": 7
+     "placed": 60,
+     "rate": 1,
+     "smallOnT3": 4,
+     "unplaced": 0
     }
    ]
   }
@@ -232,7 +232,19 @@
      "tokyo.tama.r31:res:8865",
      "tokyo.tama.r32:res:7214",
      "tokyo.tama.r34:res:4296",
-     "tokyo.tama.r35:com:8702"
+     "tokyo.tama.r35:com:8702",
+     "tokyo.tama.r36:ind:8584",
+     "tokyo.tama.r37:ind:8387",
+     "tokyo.tama.r38:res:8732",
+     "tokyo.tama.r39:res:7812",
+     "tokyo.tama.r40:res:6478",
+     "tokyo.tama.r41:res:8264",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r43:res:8533",
+     "tokyo.tama.r44:res:8210",
+     "tokyo.tama.r45:res:6681",
+     "tokyo.tama.r46:com:8231",
+     "tokyo.tama.r47:com:9902"
     ]
    },
    {
@@ -267,7 +279,9 @@
      "tokyo.bay.r02:ind:3216",
      "tokyo.tama.r06:ind:9962",
      "tokyo.tama.r07:ind:8281",
+     "tokyo.tama.r11:com:8428",
      "tokyo.tama.r12:com:9396",
+     "tokyo.tama.r13:res:6567",
      "tokyo.tama.r17:res:6471",
      "tokyo.tama.r18:res:7972",
      "tokyo.tama.r19:res:9590",
@@ -279,7 +293,17 @@
      "tokyo.tama.r30:res:7952",
      "tokyo.tama.r31:res:8865",
      "tokyo.tama.r32:res:7214",
-     "tokyo.tama.r35:com:8702"
+     "tokyo.tama.r35:com:8702",
+     "tokyo.tama.r36:ind:8584",
+     "tokyo.tama.r37:ind:8387",
+     "tokyo.tama.r38:res:8732",
+     "tokyo.tama.r39:res:7812",
+     "tokyo.tama.r40:res:6478",
+     "tokyo.tama.r41:res:8264",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r43:res:8533",
+     "tokyo.tama.r44:res:8210",
+     "tokyo.tama.r47:com:9902"
     ]
    },
    {
@@ -309,27 +333,39 @@
     "unplaced": [],
     "smallSitesOnTier3": [
      "site:Ltyo6(3193)@tokyo.minato.r08",
-     "site:Ltyo39(3063)@tokyo.tama.r27"
+     "site:Ltyo39(3063)@tokyo.tama.r30"
     ],
     "freeTier3": [
      "tokyo.tama.r06:ind:9962",
      "tokyo.tama.r12:com:9396",
+     "tokyo.tama.r18:res:7972",
      "tokyo.tama.r19:res:9590",
      "tokyo.tama.r23:ind:8755",
      "tokyo.tama.r25:com:10692",
-     "tokyo.tama.r31:res:8865"
+     "tokyo.tama.r26:res:8069",
+     "tokyo.tama.r27:res:8401",
+     "tokyo.tama.r31:res:8865",
+     "tokyo.tama.r35:com:8702",
+     "tokyo.tama.r36:ind:8584",
+     "tokyo.tama.r37:ind:8387",
+     "tokyo.tama.r38:res:8732",
+     "tokyo.tama.r41:res:8264",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r43:res:8533",
+     "tokyo.tama.r44:res:8210",
+     "tokyo.tama.r47:com:9902"
     ]
    },
    {
     "sites": 55,
-    "placed": 51,
-    "rate": 0.927,
+    "placed": 55,
+    "rate": 1,
     "byZone": {
      "res": {
       "n": 28,
-      "placed": 25,
+      "placed": 28,
       "big": 20,
-      "bigPlaced": 17
+      "bigPlaced": 20
      },
      "com": {
       "n": 13,
@@ -339,35 +375,38 @@
      },
      "ind": {
       "n": 14,
-      "placed": 13,
+      "placed": 14,
       "big": 11,
-      "bigPlaced": 10
+      "bigPlaced": 11
      }
     },
-    "unplaced": [
-     "site:Ltyo45:area-out-of-tolerance:6808:res",
-     "site:Ltyo49:area-out-of-tolerance:5998:res",
-     "site:Ltyo53:area-out-of-tolerance:5654:res",
-     "site:Ltyo54:area-out-of-tolerance:6349:ind"
-    ],
+    "unplaced": [],
     "smallSitesOnTier3": [
      "site:Ltyo6(3193)@tokyo.minato.r08",
-     "site:Ltyo39(3063)@tokyo.tama.r27"
+     "site:Ltyo39(3063)@tokyo.tama.r30",
+     "site:Ltyo48(2796)@tokyo.tama.r41",
+     "site:Ltyo52(2857)@tokyo.tama.r43"
     ],
     "freeTier3": [
-     "tokyo.tama.r25:com:10692"
+     "tokyo.tama.r06:ind:9962",
+     "tokyo.tama.r12:com:9396",
+     "tokyo.tama.r19:res:9590",
+     "tokyo.tama.r25:com:10692",
+     "tokyo.tama.r31:res:8865",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r47:com:9902"
     ]
    },
    {
     "sites": 60,
-    "placed": 53,
-    "rate": 0.883,
+    "placed": 60,
+    "rate": 1,
     "byZone": {
      "res": {
       "n": 30,
-      "placed": 25,
+      "placed": 30,
       "big": 22,
-      "bigPlaced": 17
+      "bigPlaced": 22
      },
      "com": {
       "n": 15,
@@ -377,25 +416,23 @@
      },
      "ind": {
       "n": 15,
-      "placed": 13,
+      "placed": 15,
       "big": 12,
-      "bigPlaced": 10
+      "bigPlaced": 12
      }
     },
-    "unplaced": [
-     "site:Ltyo45:area-out-of-tolerance:6808:res",
-     "site:Ltyo49:area-out-of-tolerance:5998:res",
-     "site:Ltyo53:area-out-of-tolerance:5654:res",
-     "site:Ltyo54:area-out-of-tolerance:6349:ind",
-     "site:Ltyo56:area-out-of-tolerance:6754:res",
-     "site:Ltyo57:area-out-of-tolerance:3552:res",
-     "site:Ltyo58:area-out-of-tolerance:7159:ind"
-    ],
+    "unplaced": [],
     "smallSitesOnTier3": [
      "site:Ltyo6(3193)@tokyo.minato.r08",
-     "site:Ltyo39(3063)@tokyo.tama.r27"
+     "site:Ltyo39(3063)@tokyo.tama.r30",
+     "site:Ltyo48(2796)@tokyo.tama.r41",
+     "site:Ltyo52(2857)@tokyo.tama.r43"
     ],
-    "freeTier3": []
+    "freeTier3": [
+     "tokyo.tama.r19:res:9590",
+     "tokyo.tama.r25:com:10692",
+     "tokyo.tama.r47:com:9902"
+    ]
    }
   ]
  }

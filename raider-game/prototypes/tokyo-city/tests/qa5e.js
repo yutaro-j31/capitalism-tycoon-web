@@ -225,13 +225,14 @@ async function saveSection(browser) {
 /* ============ E04 / E05: long runs. The developer is the SAME as qa5c G322 (normal UI buttons: every 4 weeks buy the cheapest Tokyo site it can
    afford, start every surveyed plot; sell at completion on most weeks, hold on every 8th). E05 adds land assembly (non-adjacent merge, the
    game's own button) and keeps going to 1,040 weeks. Rival companies develop, sell and disappear on their own (natural, not harness). ============ */
-const DEV_STEP = `(n, merge) => { const A = window.__atlas, Q = window.__qa, out = { saveMs: [], buys: 0, starts: 0, merges: 0 };
+const DEV_STEP = `(n, merge) => { const A = window.__atlas, Q = window.__qa, out = { saveMs: [], buys: 0, starts: 0, merges: 0, mergeErr: null };
   for (let i = 0; i < n; i++) { const S = A.S;
     if (S.week % 4 === 0) { const free = S.sites.filter(s => s.city === 'tyo').sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0];
       if (free && A.sitePrice(free) * 1.3 < S.player.cash && Q.ui({ op: 'buy', site: free.id, dd: true }).ok) out.buys++;
       if (merge) { const land = S.devp.filter(d => d.own === 'P' && d.st === 'land' && S.week >= d.ready && d.site.city === 'tyo');
-        for (let x = 0; x < land.length && !out.m1; x++) for (let y = x + 1; y < land.length; y++) if (land[x].site.zone === land[y].site.zone && Q.ui({ op: 'merge', a: land[x].id, b: land[y].id }).ok) { out.merges++; out.m1 = 1; break; } delete out.m1; }
-      for (const d of S.devp.filter(d => d.own === 'P' && d.st === 'land')) { const kind = d.site.zone === 'com' ? 'office' : d.site.zone === 'ind' ? 'logi' : 'resi'; if (Q.ui({ op: 'start', id: d.id, plan: { kind, grade: 'std', f: 0.9, how: S.week % 8 ? 'sell' : 'hold' } }).ok) out.starts++; } }
+        let done = false; for (let x = 0; x < land.length && !done; x++) for (let y = x + 1; y < land.length; y++) if (land[x].site.zone === land[y].site.zone) { const m = Q.ui({ op: 'merge', a: land[x].id, b: land[y].id }); if (m.ok) { out.merges++; done = true; break; } else out.mergeErr = m.error; } }
+      /* E05: for the first 16 weeks of every year the surveyed plots are held, so that two of one use can be assembled (non-adjacent merge) */
+      if (!merge || S.week % 52 >= 16) for (const d of S.devp.filter(d => d.own === 'P' && d.st === 'land')) { const kind = d.site.zone === 'com' ? 'office' : d.site.zone === 'ind' ? 'logi' : 'resi'; if (Q.ui({ op: 'start', id: d.id, plan: { kind, grade: 'std', f: 0.9, how: S.week % 8 ? 'sell' : 'hold' } }).ok) out.starts++; } }
     const x = Q.ui({ op: 'step' }); if (!x.ok) return { error: 'week ' + S.week + ': ' + x.error };
     const t = performance.now(); A.save(); out.saveMs.push(performance.now() - t); }
   return out; }`;
@@ -259,7 +260,10 @@ async function longRun(browser, game, seed, weeksN, checks, merge) {
   const rows = [], saveMs = [], t0 = Date.now(), tot = { buys: 0, starts: 0, merges: 0 };
   for (let w = 0; w < weeksN;) { const n = Math.min(26, weeksN - w);
     const r = await p.evaluate(`(${DEV_STEP})(${n}, ${!!merge})`); if (r.error) { rows.push({ error: r.error }); break; }
-    saveMs.push(...r.saveMs); tot.buys += r.buys; tot.starts += r.starts; tot.merges += r.merges; w += n;
+    if (merge) { /* E05: the confirmed events of these weeks by type (B2 log; the log keeps 52 weeks, a chunk is 26), to count sales, merges and company exits as they happen in the game (natural) */
+      const ev = await p.evaluate(from => { const B = window.__atlasBridge, c = B.cursor(), g = B.events(c.epoch, from || 0), n = {}; for (const e of (g.ok ? g.events : [])) n[e.type] = (n[e.type] || 0) + 1; return { n, rev: c.rev, truncated: !!(g.ok && g.truncated) }; }, tot.rev || 0);
+      tot.events = tot.events || {}; for (const [k, v] of Object.entries(ev.n)) tot.events[k] = (tot.events[k] || 0) + v; tot.rev = ev.rev; if (ev.truncated) tot.truncated = (tot.truncated || 0) + 1; }
+    saveMs.push(...r.saveMs); tot.buys += r.buys; tot.starts += r.starts; tot.merges += r.merges; if (r.mergeErr) tot.mergeErr = r.mergeErr; w += n;
     if (checks.includes(w)) rows.push(await p.evaluate(`(${CHECK})()`)); }
   const pc = (arr, q) => { const z = arr.slice().sort((x, y) => x - y); return z.length ? +z[Math.min(z.length - 1, Math.floor(z.length * q))].toFixed(2) : null; };
   const out = { seed, weeks: weeksN, merge: !!merge, game: path.basename(path.dirname(game)) + '/' + path.basename(game), gameSha: sha(game), rows, ops: tot, saveMs: { p50: pc(saveMs, 0.5), p95: pc(saveMs, 0.95) }, ms: Date.now() - t0, jsErrors: g.errs.slice(0, 5) };
