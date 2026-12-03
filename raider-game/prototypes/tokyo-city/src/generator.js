@@ -19,7 +19,7 @@ CE.ROAD = {
 CE.LU.LOT = 10;
 CE.CHUNK = 200; CE.SUPER = 3; /* LOD chunk size (m) and how many chunks a far-LOD super-chunk merges per side */
 /* the size of the detail that LOD 0 adds, per building type (m): drives the projected-size LOD choice */
-CE.FEATURE = { school: 3.2, house: 2.2, restaurant: 2.2, shrine: 2.0, konbini: 2.6, zakkyo: 2.6, apartment: 2.8, historic: 2.6, bank: 3.0, embassy: 3.0, commercial: 3.2, court: 3.2, office: 3.4, terrace: 3.4, public: 3.4, exchange: 3.4, condo: 3.4, dept: 3.6, hotel: 3.6, station: 3.6, construction: 3.5, devsite: 3.5, vacant: 3.4, tower: 4.0, hq: 4.0, curved: 4.0, twin: 4.0, complex: 4.0, warehouse: 4.5, factory: 4.5, yard: 4.5, parking: 5, green: 5 };
+CE.FEATURE = { school: 3.2, house: 2.2, restaurant: 2.2, shrine: 2.0, konbini: 2.6, zakkyo: 2.6, apartment: 2.8, historic: 2.6, bank: 3.0, embassy: 3.0, commercial: 3.2, court: 3.2, office: 3.4, terrace: 3.4, public: 3.4, exchange: 3.4, condo: 3.4, dept: 3.6, hotel: 3.6, station: 3.6, construction: 3.5, devsite: 3.5, vacant: 3.4, tower: 4.0, hq: 4.0, curved: 4.0, twin: 4.0, complex: 4.0, warehouse: 4.5, factory: 4.5, yard: 4.5, parking: 5, green: 5, reserve: 2.0 };
 
 CE.generate = function (profile, styleId, opts) {
   opts = opts || {};
@@ -909,7 +909,7 @@ CE.generate = function (profile, styleId, opts) {
     else for (const l of gr.lots) { const rec = emitLot(l, Gs, bag); if (rec) built.push(rec); }
     const ms = Gs.map((G, i) => { const list = G.build(mats, i === 2 ? castFar : cast); list.forEach(m => { m.userData.group = gr.key; m.userData.lod = i; }); return list; });
     let x0 = 1e9, z0 = 1e9, x1 = -1e9, z1 = -1e9, y0 = 1e9, y1 = 0; for (const r of built) { x0 = Math.min(x0, r.aabb[0]); y0 = Math.min(y0, r.aabb[1]); z0 = Math.min(z0, r.aabb[2]); x1 = Math.max(x1, r.aabb[3]); y1 = Math.max(y1, r.aabb[4]); z1 = Math.max(z1, r.aabb[5]); }
-    const fs = gr.kind === 'landmark' ? (gr.lm.lodFeature || 3) : (() => { const v = built.map(r => CE.FEATURE[r.kind] || 3.4).sort((a, b) => a - b); return v.length ? v[v.length >> 1] : 3.4; })();
+    const fs = gr.kind === 'landmark' ? (gr.lm.lodFeature || 3) : (() => { const v = built.map(r => r.lot && r.lot.pool3 && !r.lot.vacant ? CE.FEATURE.reserve : CE.FEATURE[r.kind] || 3.4).sort((a, b) => a - b); /* Phase 5E: an untouched reserve site is open land: it goes to the far level early (draw calls, qa3 budgets) */ return v.length ? v[v.length >> 1] : 3.4; })();
     gr.meshes = ms; gr.tris = ms.map(list => list.reduce((s, m) => s + m.userData.tris, 0)); gr.bbox = [x0, y0, z0, x1, y1, z1]; gr.feature = fs; gr.trees = bag.trees; gr.cars = bag.cars; gr.recs = built;
     return gr;
   };
