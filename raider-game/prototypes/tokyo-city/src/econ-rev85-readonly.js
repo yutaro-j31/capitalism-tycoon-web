@@ -30,7 +30,7 @@
      The economy's area, price, FAR and schedule are never changed (only reported beside the drawing). */
   const DEFAULT_TOL = 4;          /* OD5-01: absolute area range 1/4-4x */
   const PREF_BAND = 2;            /* OD5-01: preferred band 1/2-2x (wins over district rank) */
-  const MAX_ASPECT = 6;           /* OD5-01 hard shape limit (long side / short side) */
+  const MAX_ASPECT = 8;           /* OD5-01 hard shape limit (long side / short side): the 6 m deep bay lots (8:1) stay usable; the 96x6 m two-lot strips (16:1) do not */
 
   /* ---------- helpers ---------- */
   const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);

@@ -81,7 +81,7 @@
         if (intent.kind === 'devPlan') { const q = host ? host.preview(intent.devId, intent.devKind, intent.grade, intent.f) : { ok: false, error: '未接続' }; return q.ok ? { ok: true, plan: q, events: [] } : { ok: false, error: q.error, events: [] }; } /* pure preview: nothing changes */
         if (!KIND_TO_REQ[intent.kind]) return { ok: false, error: 'この操作は本編接続（試作）では地図から行えません', events: [] };
         if (!host) return { ok: false, error: '本編（隔離コピー）に接続していません', events: [] };
-        const sig = JSON.stringify(intent), t = Date.now();
+        const sig = JSON.stringify(intent), t = Date.now(); /* nextWeek carries the shown week, so two deliberate weeks differ; a double tap on the same screen does not */
         const reqId = last && last.sig === sig && t - last.t < 600 ? last.reqId : 'map:' + nonce + ':' + (++seq); /* a double tap reuses the id: the host answers it from its cache */
         last = { sig, t, reqId };
         const r = { reqId, expect: self.cursor ? { epoch: self.cursor.epoch, rev: self.cursor.rev } : null };
@@ -89,7 +89,7 @@
         else if (intent.kind === 'devStart') Object.assign(r, { kind: 'devStart', devId: intent.devId, plan: { kind: intent.devKind, grade: intent.grade, f: intent.f, how: intent.how } });
         else if (intent.kind === 'devMerge') Object.assign(r, { kind: 'devMerge', devId: intent.devId, otherId: intent.otherId });
         else if (intent.kind === 'propSell') Object.assign(r, { kind: 'propSell', propId: intent.propId });
-        else if (intent.kind === 'nextWeek') Object.assign(r, { kind: 'step', expectWeek: self.s.week });
+        else if (intent.kind === 'nextWeek') Object.assign(r, { kind: 'step', expectWeek: intent.expectWeek != null ? intent.expectWeek : self.s.week }); /* the week the player SAW: a tap on a stale button cannot advance twice */
         let res; try { res = host.request(r); } catch (e) { res = { ok: false, error: 'host: ' + e.message, code: 'exception' }; }
         self.requests.push({ reqId, kind: r.kind, ok: !!res.ok, code: res.code || null, duplicate: !!res.duplicate, week: self.s.week }); if (self.requests.length > 200) self.requests.shift();
         self.pending = self.refresh('after:' + r.kind + (res.ok ? '' : ':' + (res.code || 'fail'))); /* redraw from the game either way: the map never moves on its own */
