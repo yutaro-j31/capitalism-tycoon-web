@@ -1,6 +1,6 @@
 {
  "section": "look",
- "when": "2026-12-03T22:11:12.107Z",
+ "when": "2026-12-03T22:49:09.082Z",
  "adapter": "b0-3",
  "results": [
   {
@@ -45,13 +45,13 @@
        "calls": 123
       },
       "after": {
-       "tris": 289876,
+       "tris": 289666,
        "calls": 123
       }
      },
      "max": {
       "before": {
-       "tris": 309750,
+       "tris": 309640,
        "calls": 70
       },
       "after": {
@@ -61,11 +61,11 @@
      },
      "north": {
       "before": {
-       "tris": 204462,
+       "tris": 204512,
        "calls": 103
       },
       "after": {
-       "tris": 188808,
+       "tris": 188818,
        "calls": 106
       }
      },
@@ -75,7 +75,7 @@
        "calls": 100
       },
       "after": {
-       "tris": 212406,
+       "tris": 212386,
        "calls": 136
       }
      },
@@ -85,7 +85,7 @@
        "calls": 103
       },
       "after": {
-       "tris": 214604,
+       "tris": 214584,
        "calls": 132
       }
      },
@@ -95,7 +95,7 @@
        "calls": 83
       },
       "after": {
-       "tris": 91789,
+       "tris": 91779,
        "calls": 67
       }
      }
