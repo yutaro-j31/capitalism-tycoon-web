@@ -28,7 +28,8 @@ async function mapTap(p, f, fac, fn) {
   const b = await f.$('#panel [data-fn="' + fn + '"]'); if (!b) return { ok: false, error: 'no-button:' + fac + ':' + fn };
   await b.click(); await W(400); const r = await f.evaluate(() => window.__nav.lastGame || null); return Object.assign({ ok: !!(r && r.ok) }, r || {}, { mapVisible: await p.evaluate(() => window.__b5map.visible) }); }
 async function backToMap(p) { await p.click('#b5map'); await W(300); return p.evaluate(() => window.__b5map.visible); }
-const cam = f => f.evaluate(() => { const c = window.__city; return JSON.stringify({ cam: c.camS, sel: c.sel && c.sel.rec ? c.sel.rec.parcelId || c.sel.rec.id : null }); });
+const cam = f => f.evaluate(async () => { const c = window.__city; for (let i = 0; i < 40 && c.tw; i++) await new Promise(r => setTimeout(r, 50)); const r = c.sel, pn = document.getElementById('panel');
+  return JSON.stringify({ cam: Object.fromEntries(Object.entries(c.camS).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), sel: r ? (r.fac ? r.fac.id : r.id) : null, panel: pn ? !pn.hidden && pn.className : null }); });
 /* the normal-UI path: the game's own buttons */
 async function normal(p, route) { return p.evaluate(r => { const Q = window.__qa, c = s => Q.click(s);
   for (const [a, ds] of r) { const sel = a === 'sel' ? '[data-act="sel"][data-id="' + ds.id + '"]' : '[data-act="' + a + '"][data-v="' + ds.v + '"]'; const x = c(sel); if (!x.ok) return x; } return { ok: true }; }, route); }
@@ -74,8 +75,9 @@ async function g402(browser) {
   const out = {};
   /* an individual (before founding): no head office, no bank yet */
   { const g = await openGame(browser), p = g.p; await p.evaluate(() => { window.__atlas.newGame(4242, 'normal', '', '', 'trader', false); window.__qa.cm(); });
-    const tabs = await p.evaluate(() => [...document.querySelectorAll('#tabs [data-act="tab"]')].map(b => b.dataset.v));
-    const r1 = await p.evaluate(() => window.__atlasNav.go('hq.acc', {})), r2 = await p.evaluate(() => window.__atlasNav.go('bank.loan', {})), r3 = await p.evaluate(() => window.__atlasNav.go('land.game', { siteId: 'Ltyo0' })), r4 = await p.evaluate(() => window.__atlasNav.go('pe.funds', {}));
+    const r1 = await p.evaluate(() => window.__atlasNav.go('hq.acc', {}));
+    const tabs = await p.evaluate(() => [...document.querySelectorAll('#tabs [data-act="tab"]')].map(b => b.dataset.v)); /* after a game render (the tab bar is redrawn by render) */
+    const r2 = await p.evaluate(() => window.__atlasNav.go('bank.loan', {})), r3 = await p.evaluate(() => window.__atlasNav.go('land.game', { siteId: 'Ltyo0' })), r4 = await p.evaluate(() => window.__atlasNav.go('pe.funds', {}));
     out.individual = { tabs, hq: [r1.ok, r1.used, r1.unavailable], bank: [r2.ok, r2.used, r2.unavailable, tabs.includes('bank')], land: [r3.ok, r3.used, r3.unavailable], pe: [r4.ok, r4.used, r4.unavailable, tabs.includes('pe')] };
     await g.ctx.close(); }
   /* a company: another company's management tab without control; a mock facility with no rev85 company */
@@ -92,22 +94,29 @@ async function g402(browser) {
 /* ============ G403 / G412: back keeps the map's camera and selection and the game's scroll; 20+ round trips ============ */
 async function g403(browser) {
   const g = await openGame(browser), p = g.p; await setupCo(p); await ui(p, { op: 'buy', site: 'Ltyo0', dd: true });
-  await p.evaluate(() => { window.__qa.both({ op: 'tab', v: 'port' }); const b = document.getElementById('pbody'); b.scrollTop = 240; });
-  const gameScroll = await p.evaluate(() => document.getElementById('pbody').scrollTop);
+  const bodyY = () => p.evaluate(() => document.body.scrollTop); /* the game scrolls <body> (html = viewport height) */
+  await p.evaluate(() => { window.__qa.both({ op: 'tab', v: 'market' }); document.body.scrollTop = 600; });
+  const gameScroll = await bodyY(), s0 = await screen(p);
   const { f } = await openMap(p); await f.evaluate(() => window.CityMap.focus('exchange')); await W(900); const c0 = await cam(f);
-  const t = await mapTap(p, f, 'exchange', 'ex.list'); const back = await backToMap(p); const c1 = await cam(f);
-  /* 「本編の画面に戻る」 puts the game where it was (screen and scroll) */
-  await p.click('#b5close'); await W(200); const s1 = await screen(p), sc1 = await p.evaluate(() => document.getElementById('pbody').scrollTop);
-  ok('G403', '戻る：地図から本編へ行って「地図に戻る」でカメラと選択がそのまま（iframe は生きたまま）、「本編の画面に戻る」で本編の画面とスクロールが元の位置', t.ok && back && c0 === c1 && sc1 === gameScroll,
-    { opened: t.ok, mapBack: back, cameraSame: c0 === c1, gameScroll: [gameScroll, sc1], screen: s1 });
-  /* G412: 24 round trips over 8 routes; one iframe; no errors; the economy does not move unless the game itself would (a screen open is not an economic action) */
-  const seq = [['hq', 'hq.grp'], ['exchange', 'ex.list'], ['bank', 'bank.loan'], ['news', 'news.list'], ['hq', 'hq.acc'], ['home', 'home.pres'], ['exchange', 'ex.port'], ['pe', 'pe.funds']];
-  await p.click('#b5map'); await W(300); const h0 = await H(p), errs0 = g.errs.length, rt = [];
-  for (let i = 0; i < 24; i++) { const [fac, fn] = seq[i % seq.length]; const a = await mapTap(p, f, fac, fn); const b = await backToMap(p); rt.push(a.ok && b); }
-  const frames = await p.evaluate(() => document.querySelectorAll('#b5frame').length), ovs = await p.evaluate(() => document.querySelectorAll('#b5ov').length), h1 = await H(p);
-  extra.g412 = { trips: rt.length, ok: rt.filter(Boolean).length, frames, overlays: ovs, errors: g.errs.slice(errs0), sameEconomy: h0 === h1 };
-  ok('G412', '往復 24 回（8 経路 × 3）：すべて開いて戻れる、iframe とオーバーレイは常に 1 つ、エラーなし、画面を開くだけでは経済は変わらない', rt.every(Boolean) && frames === 1 && ovs === 1 && g.errs.length === errs0 && h0 === h1, extra.g412);
+  /* (a) map -> the game's screen -> 「地図に戻る」: the map is the same live iframe, camera and selection unchanged */
+  await f.click('#panel [data-fn="ex.list"]'); await W(400); const t = await f.evaluate(() => window.__nav.lastGame || {}); const back = await backToMap(p); const c1 = await cam(f);
+  /* (b) 「本編の画面に戻る」 with no destination: the game's screen and its scroll are where they were when the map was opened */
+  await p.evaluate(() => { document.body.scrollTop = 0; }); /* the map covers the page; a stray scroll underneath must not leak */
+  await p.click('#b5close'); await W(200); const s1 = await screen(p), sc1 = await bodyY();
+  ok('G403', '戻る：地図から本編へ行って「地図に戻る」でカメラと選択がそのまま（iframe は生きたまま）、「本編の画面に戻る」で本編の画面とスクロール位置が地図を開いた時のまま', t.ok && back && c0 === c1 && gameScroll > 0 && sc1 === gameScroll && s1.tab === s0.tab,
+    { opened: t.ok, mapBack: back, cameraSame: c0 === c1, camera: c0, gameScroll: [gameScroll, sc1], screen: [s0.tab, s1.tab] });
   await g.ctx.close();
+  /* G412: 24 round trips over 8 routes. The SAME 24 screen opens are done with the game's own buttons on a second copy; the economy must match
+     (the game's renderers lazily create a few records on first draw, e.g. player.ownHist on the HQ screen and econ.ic on the market screen,
+     so "no change at all" is not the game's behaviour; the requirement is that the map adds nothing of its own). */
+  const seq = [['hq', 'hq.grp'], ['exchange', 'ex.list'], ['bank', 'bank.loan'], ['news', 'news.list'], ['hq', 'hq.acc'], ['home', 'home.pres'], ['exchange', 'ex.port'], ['pe', 'pe.funds']];
+  const a = await openGame(browser), bN = await openGame(browser); for (const x of [a, bN]) await setupCo(x.p);
+  const fa = (await openMap(a.p)).f, ha0 = await H(a.p), hb0 = await H(bN.p), rt = [], byFn = Object.fromEntries(ROUTES.map(r => [r.fn, r.normal]));
+  for (let i = 0; i < 24; i++) { const [fac, fn] = seq[i % seq.length]; const x = await mapTap(a.p, fa, fac, fn); const y = await backToMap(a.p); const n = await normal(bN.p, byFn[fn]); rt.push(!!(x.ok && y && n.ok)); }
+  const frames = await a.p.evaluate(() => document.querySelectorAll('#b5frame').length), ovs = await a.p.evaluate(() => document.querySelectorAll('#b5ov').length), ha1 = await H(a.p), hb1 = await H(bN.p);
+  extra.g412 = { trips: rt.length, ok: rt.filter(Boolean).length, frames, overlays: ovs, errors: a.errs, startSame: ha0 === hb0, endSame: ha1 === hb1, gameRenderInit: ha0 !== ha1 };
+  ok('G412', '往復 24 回（8 経路 × 3）：すべて開いて戻れる、iframe とオーバーレイは常に 1 つ、エラーなし、経済は同じ 24 回を本編のボタンで開いた場合と一致（地図が足すものはない）', rt.every(Boolean) && frames === 1 && ovs === 1 && !a.errs.length && ha0 === hb0 && ha1 === hb1, extra.g412);
+  await a.ctx.close(); await bN.ctx.close();
 }
 
 /* ============ G404 / G405: unplaced entities and cities without a map are still reachable in the game's own lists ============ */

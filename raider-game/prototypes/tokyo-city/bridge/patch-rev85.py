@@ -331,8 +331,9 @@ const __b4 = (() => {
     return Object.assign({ ok: opened }, e); }
   /* where the player was in the game when the map opened (restored by 「本編の画面に戻る」) */
   let mark = null;
-  const markGame = () => { mark = { tab: ui.tab, hqTab: ui.hqTab, sel: ui.sel, ctab: ui.ctab, scroll: (q('#pbody') || {}).scrollTop || 0, y: window.scrollY }; return mark; };
-  const restoreGame = () => { if (!mark) return null; const p = q('#pbody'); if (p) p.scrollTop = mark.scroll; window.scrollTo(0, mark.y); return mark; };
+  /* the game scrolls <body> (html is the viewport height), so the position is body.scrollTop; the others are kept for other layouts */
+  const markGame = () => { const se = document.scrollingElement; mark = { tab: ui.tab, hqTab: ui.hqTab, sel: ui.sel, ctab: ui.ctab, scroll: (q('#pbody') || {}).scrollTop || 0, body: document.body.scrollTop, doc: se ? se.scrollTop : 0, y: window.scrollY }; return mark; };
+  const restoreGame = () => { if (!mark) return null; const p = q('#pbody'), se = document.scrollingElement; if (p) p.scrollTop = mark.scroll; document.body.scrollTop = mark.body; if (se) se.scrollTop = mark.doc; window.scrollTo(0, mark.y); return mark; };
   return { go, resolve: (id, x) => { const r = resolve(id, x); return r.unavailable ? { unavailable: r.unavailable, fallback: r.fallback } : { label: r.label, steps: r.steps, check: r.check }; }, log: () => log.slice(), markGame, restoreGame, modalOpen: () => modalOpen() };
 })();
 window.__atlasNav = Object.freeze({ go: (id, x) => __b4.go(id, x), resolve: (id, x) => __b4.resolve(id, x), log: () => __b4.log(), markGame: () => __b4.markGame(), restoreGame: () => __b4.restoreGame(), modalOpen: () => __b4.modalOpen() });
