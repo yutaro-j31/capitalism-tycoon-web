@@ -1,6 +1,6 @@
 {
  "section": "long",
- "when": "2026-12-03T21:30:48.208Z",
+ "when": "2026-12-03T21:45:07.283Z",
  "adapter": "b0-3",
  "results": [
   {
@@ -504,20 +504,35 @@
    "detail": {
     "777": {
      "ops": {
-      "buys": 69,
-      "starts": 78,
-      "merges": 0
+      "buys": 66,
+      "starts": 63,
+      "merges": 4,
+      "events": {
+       "site-listed": 167,
+       "acquired": 106,
+       "week-end": 1040,
+       "dd-done": 66,
+       "merged": 4,
+       "started": 102,
+       "progress": 9585,
+       "completed-sold": 60,
+       "completed-hold": 31,
+       "halted": 694,
+       "resumed": 119,
+       "prop-sold": 7
+      },
+      "rev": 11981
      },
      "rows": [
       {
        "week": 52,
-       "tokyo": 6,
-       "placed": 6,
+       "tokyo": 5,
+       "placed": 5,
        "rate": 1,
        "byZone": {
         "res": {
-         "n": 4,
-         "placed": 4
+         "n": 3,
+         "placed": 3
         },
         "com": {
          "n": 1,
@@ -529,7 +544,44 @@
         }
        },
        "states": {
-        "occupy": 6
+        "merged": 1,
+        "occupy": 5
+       },
+       "unplaced": [],
+       "freeBig": {
+        "res:t2": 1,
+        "com:t2": 1,
+        "ind:t1": 0,
+        "com:t1": 0,
+        "res:t1": 0,
+        "ind:t2": 0,
+        "ind:t3": 10,
+        "com:t3": 9,
+        "res:t3": 23
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 7,
+         "placed": 7
+        },
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        }
+       },
+       "states": {
+        "merged": 1,
+        "occupy": 14
        },
        "unplaced": [],
        "freeBig": {
@@ -540,68 +592,34 @@
         "res:t1": 0,
         "ind:t2": 0,
         "ind:t3": 8,
-        "com:t3": 7,
-        "res:t3": 15
-       }
-      },
-      {
-       "week": 156,
-       "tokyo": 14,
-       "placed": 14,
-       "rate": 1,
-       "byZone": {
-        "com": {
-         "n": 3,
-         "placed": 3
-        },
-        "ind": {
-         "n": 4,
-         "placed": 4
-        },
-        "res": {
-         "n": 7,
-         "placed": 7
-        }
-       },
-       "states": {
-        "occupy": 14,
-        "retain": 1
-       },
-       "unplaced": [],
-       "freeBig": {
-        "res:t2": 1,
-        "com:t2": 1,
-        "ind:t1": 0,
-        "com:t1": 0,
-        "res:t1": 0,
-        "ind:t2": 0,
-        "ind:t3": 6,
-        "com:t3": 6,
-        "res:t3": 13
+        "com:t3": 8,
+        "res:t3": 21
        }
       },
       {
        "week": 520,
-       "tokyo": 28,
-       "placed": 28,
+       "tokyo": 27,
+       "placed": 27,
        "rate": 1,
        "byZone": {
         "res": {
-         "n": 18,
-         "placed": 18
+         "n": 15,
+         "placed": 15
         },
         "com": {
-         "n": 7,
-         "placed": 7
+         "n": 8,
+         "placed": 8
         },
         "ind": {
-         "n": 3,
-         "placed": 3
+         "n": 4,
+         "placed": 4
         }
        },
        "states": {
-        "occupy": 28,
-        "retain": 17
+        "merged": 4,
+        "occupy": 26,
+        "retain": 14,
+        "reserve": 1
        },
        "unplaced": [],
        "freeBig": {
@@ -611,85 +629,76 @@
         "com:t1": 0,
         "res:t1": 0,
         "ind:t2": 0,
-        "ind:t3": 1,
-        "com:t3": 2
+        "ind:t3": 3,
+        "com:t3": 4,
+        "res:t3": 8
        }
       },
       {
        "week": 780,
-       "tokyo": 37,
-       "placed": 29,
-       "rate": 0.784,
+       "tokyo": 35,
+       "placed": 35,
+       "rate": 1,
        "byZone": {
+        "com": {
+         "n": 12,
+         "placed": 12
+        },
         "res": {
-         "n": 21,
+         "n": 16,
          "placed": 16
         },
-        "com": {
-         "n": 10,
-         "placed": 10
-        },
         "ind": {
-         "n": 6,
-         "placed": 3
+         "n": 7,
+         "placed": 7
         }
        },
        "states": {
-        "occupy": 27,
-        "retain": 25,
-        "reserve": 2
+        "merged": 4,
+        "occupy": 31,
+        "retain": 23,
+        "reserve": 3
        },
-       "unplaced": [
-        "res:5998:area-out-of-tolerance",
-        "res:5654:area-out-of-tolerance",
-        "ind:6349:area-out-of-tolerance",
-        "res:6754:area-out-of-tolerance",
-        "res:3552:area-out-of-tolerance",
-        "ind:7159:area-out-of-tolerance",
-        "ind:5423:area-out-of-tolerance",
-        "null:6808:area-out-of-tolerance"
-       ],
+       "unplaced": [],
        "freeBig": {
         "res:t2": 0,
         "com:t2": 0,
         "ind:t1": 0,
         "com:t1": 0,
         "res:t1": 0,
-        "ind:t2": 0
+        "ind:t2": 0,
+        "res:t3": 1,
+        "com:t3": 2
        }
       },
       {
        "week": 1040,
-       "tokyo": 38,
-       "placed": 30,
-       "rate": 0.789,
+       "tokyo": 37,
+       "placed": 35,
+       "rate": 0.946,
        "byZone": {
         "com": {
-         "n": 11,
-         "placed": 10
+         "n": 12,
+         "placed": 12
         },
         "res": {
-         "n": 21,
-         "placed": 16
+         "n": 18,
+         "placed": 17
         },
         "ind": {
-         "n": 6,
-         "placed": 4
+         "n": 7,
+         "placed": 6
         }
        },
        "states": {
-        "occupy": 30,
-        "retain": 27
+        "merged": 4,
+        "occupy": 33,
+        "retain": 26,
+        "reserve": 1
        },
        "unplaced": [
-        "res:5828:area-out-of-tolerance",
         "ind:6232:area-out-of-tolerance",
-        "res:3435:area-out-of-tolerance",
-        "res:6637:area-out-of-tolerance",
-        "com:6602:area-out-of-tolerance",
-        "null:6808:area-out-of-tolerance",
-        "null:6754:area-out-of-tolerance",
-        "null:7159:area-out-of-tolerance"
+        "res:3435:area-out-of-tolerance"
        ],
        "freeBig": {
         "res:t2": 0,
@@ -697,27 +706,43 @@
         "ind:t1": 0,
         "com:t1": 0,
         "res:t1": 0,
-        "ind:t2": 0
+        "ind:t2": 0,
+        "com:t3": 2
        }
       }
      ]
     },
     "12345": {
      "ops": {
-      "buys": 72,
-      "starts": 92,
-      "merges": 0
+      "buys": 67,
+      "starts": 90,
+      "merges": 5,
+      "events": {
+       "site-listed": 194,
+       "acquired": 130,
+       "week-end": 1040,
+       "dd-done": 67,
+       "merged": 5,
+       "started": 124,
+       "progress": 11292,
+       "completed-sold": 92,
+       "completed-hold": 25,
+       "prop-sold": 11,
+       "halted": 2037,
+       "resumed": 238
+      },
+      "rev": 15255
      },
      "rows": [
       {
        "week": 52,
-       "tokyo": 6,
-       "placed": 6,
+       "tokyo": 5,
+       "placed": 5,
        "rate": 1,
        "byZone": {
         "res": {
-         "n": 4,
-         "placed": 4
+         "n": 3,
+         "placed": 3
         },
         "com": {
          "n": 1,
@@ -729,7 +754,44 @@
         }
        },
        "states": {
-        "occupy": 6
+        "merged": 1,
+        "occupy": 5
+       },
+       "unplaced": [],
+       "freeBig": {
+        "res:t2": 1,
+        "com:t2": 1,
+        "ind:t1": 0,
+        "com:t1": 0,
+        "res:t1": 0,
+        "ind:t2": 0,
+        "ind:t3": 10,
+        "com:t3": 9,
+        "res:t3": 23
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 7,
+         "placed": 7
+        },
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        }
+       },
+       "states": {
+        "merged": 1,
+        "occupy": 14
        },
        "unplaced": [],
        "freeBig": {
@@ -740,68 +802,33 @@
         "res:t1": 0,
         "ind:t2": 0,
         "ind:t3": 8,
-        "com:t3": 7,
-        "res:t3": 15
-       }
-      },
-      {
-       "week": 156,
-       "tokyo": 14,
-       "placed": 14,
-       "rate": 1,
-       "byZone": {
-        "com": {
-         "n": 3,
-         "placed": 3
-        },
-        "ind": {
-         "n": 4,
-         "placed": 4
-        },
-        "res": {
-         "n": 7,
-         "placed": 7
-        }
-       },
-       "states": {
-        "occupy": 14,
-        "retain": 1
-       },
-       "unplaced": [],
-       "freeBig": {
-        "res:t2": 1,
-        "com:t2": 1,
-        "ind:t1": 0,
-        "com:t1": 0,
-        "res:t1": 0,
-        "ind:t2": 0,
-        "ind:t3": 6,
-        "com:t3": 6,
-        "res:t3": 13
+        "com:t3": 8,
+        "res:t3": 21
        }
       },
       {
        "week": 520,
-       "tokyo": 28,
-       "placed": 28,
+       "tokyo": 27,
+       "placed": 27,
        "rate": 1,
        "byZone": {
         "res": {
-         "n": 18,
-         "placed": 18
+         "n": 15,
+         "placed": 15
         },
         "com": {
-         "n": 7,
-         "placed": 7
+         "n": 8,
+         "placed": 8
         },
         "ind": {
-         "n": 3,
-         "placed": 3
+         "n": 4,
+         "placed": 4
         }
        },
        "states": {
-        "occupy": 28,
-        "retain": 17
+        "merged": 4,
+        "occupy": 27,
+        "retain": 14
        },
        "unplaced": [],
        "freeBig": {
@@ -811,41 +838,75 @@
         "com:t1": 0,
         "res:t1": 0,
         "ind:t2": 0,
-        "ind:t3": 1,
-        "com:t3": 2
+        "ind:t3": 3,
+        "com:t3": 4,
+        "res:t3": 8
        }
       },
       {
        "week": 780,
-       "tokyo": 35,
-       "placed": 29,
-       "rate": 0.829,
+       "tokyo": 36,
+       "placed": 36,
+       "rate": 1,
        "byZone": {
         "com": {
-         "n": 10,
-         "placed": 10
-        },
-        "ind": {
-         "n": 6,
-         "placed": 3
+         "n": 11,
+         "placed": 11
         },
         "res": {
-         "n": 19,
-         "placed": 16
+         "n": 18,
+         "placed": 18
+        },
+        "ind": {
+         "n": 7,
+         "placed": 7
         }
        },
        "states": {
-        "occupy": 27,
-        "retain": 25,
-        "reserve": 2
+        "merged": 4,
+        "occupy": 32,
+        "retain": 21,
+        "reserve": 3
+       },
+       "unplaced": [],
+       "freeBig": {
+        "res:t2": 0,
+        "com:t2": 0,
+        "ind:t1": 0,
+        "com:t1": 0,
+        "res:t1": 0,
+        "ind:t2": 0,
+        "res:t3": 1,
+        "com:t3": 2
+       }
+      },
+      {
+       "week": 1040,
+       "tokyo": 31,
+       "placed": 29,
+       "rate": 0.935,
+       "byZone": {
+        "com": {
+         "n": 11,
+         "placed": 11
+        },
+        "res": {
+         "n": 14,
+         "placed": 13
+        },
+        "ind": {
+         "n": 6,
+         "placed": 5
+        }
+       },
+       "states": {
+        "merged": 5,
+        "occupy": 28,
+        "retain": 31
        },
        "unplaced": [
-        "ind:6349:area-out-of-tolerance",
-        "res:6754:area-out-of-tolerance",
-        "res:3552:area-out-of-tolerance",
-        "ind:7159:area-out-of-tolerance",
-        "ind:5423:area-out-of-tolerance",
-        "null:6808:area-out-of-tolerance"
+        "ind:6232:area-out-of-tolerance",
+        "res:3435:area-out-of-tolerance"
        ],
        "freeBig": {
         "res:t2": 0,
@@ -853,49 +914,8 @@
         "ind:t1": 0,
         "com:t1": 0,
         "res:t1": 0,
-        "ind:t2": 0
-       }
-      },
-      {
-       "week": 1040,
-       "tokyo": 40,
-       "placed": 31,
-       "rate": 0.775,
-       "byZone": {
-        "com": {
-         "n": 11,
-         "placed": 10
-        },
-        "res": {
-         "n": 24,
-         "placed": 16
-        },
-        "ind": {
-         "n": 5,
-         "placed": 5
-        }
-       },
-       "states": {
-        "occupy": 31,
-        "retain": 27
-       },
-       "unplaced": [
-        "res:5828:area-out-of-tolerance",
-        "res:3435:area-out-of-tolerance",
-        "res:6637:area-out-of-tolerance",
-        "com:6602:area-out-of-tolerance",
-        "res:3822:area-out-of-tolerance",
-        "res:6619:area-out-of-tolerance",
-        "null:6808:area-out-of-tolerance",
-        "null:6754:area-out-of-tolerance",
-        "null:3552:area-out-of-tolerance"
-       ],
-       "freeBig": {
-        "res:t2": 0,
-        "com:t2": 0,
-        "ind:t1": 0,
-        "com:t1": 0,
-        "res:t1": 0
+        "ind:t2": 0,
+        "com:t3": 2
        }
       }
      ]
@@ -911,7 +931,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "9f55b74e7c9305ee2208c7d6e6521f301f664bb9b2b111454089b06feb3dcdee",
+     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
      "rows": [
       {
        "week": 52,
@@ -955,11 +975,11 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1.1,
-        "p95": 2
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.5
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
@@ -992,16 +1012,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 9,
-         "big": 8
+         "n": 11,
+         "big": 10
         },
         "com:t3": {
-         "n": 7,
-         "big": 7
+         "n": 9,
+         "big": 9
         },
         "res:t3": {
-         "n": 15,
-         "big": 15
+         "n": 23,
+         "big": 23
         }
        }
       },
@@ -1048,12 +1068,12 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 2.1
+        "p50": 1.3,
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.5
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
@@ -1086,16 +1106,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 7,
-         "big": 6
+         "n": 9,
+         "big": 8
         },
         "com:t3": {
-         "n": 6,
-         "big": 6
+         "n": 8,
+         "big": 8
         },
         "res:t3": {
-         "n": 13,
-         "big": 13
+         "n": 21,
+         "big": 21
         }
        }
       },
@@ -1132,18 +1152,18 @@
        "ratio": {
         "n": 28,
         "min": 0.505,
-        "p50": 1.01,
-        "max": 2.743,
-        "inBand": 24,
-        "outBand": 4
+        "p50": 1,
+        "max": 2.596,
+        "inBand": 26,
+        "outBand": 2
        },
-       "saveBytes": 899426,
-       "mapBytes": 16035,
+       "saveBytes": 899410,
+       "mapBytes": 16019,
        "mapMode": "full",
        "historyLen": 17,
        "syncMs": {
-        "p50": 1.5,
-        "p95": 2.5
+        "p50": 1.4,
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.3,
@@ -1180,12 +1200,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 1,
-         "big": 1
+         "n": 3,
+         "big": 3
         },
         "com:t3": {
-         "n": 2,
-         "big": 2
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
         }
        }
       }
@@ -1196,10 +1220,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.3,
-      "p95": 19.5
+      "p50": 12.4,
+      "p95": 18.6
      },
-     "ms": 52269,
+     "ms": 50380,
      "jsErrors": []
     },
     "2468": {
@@ -1207,7 +1231,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "9f55b74e7c9305ee2208c7d6e6521f301f664bb9b2b111454089b06feb3dcdee",
+     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
      "rows": [
       {
        "week": 52,
@@ -1250,12 +1274,12 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1,
-        "p95": 1.7
+        "p50": 1.3,
+        "p95": 2.8
        },
        "persistMs": {
-        "p50": 0.3,
-        "p95": 0.5
+        "p50": 0.4,
+        "p95": 0.7
        },
        "mapErrors": 0,
        "verify": true,
@@ -1288,16 +1312,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 9,
-         "big": 8
+         "n": 11,
+         "big": 10
         },
         "com:t3": {
-         "n": 7,
-         "big": 7
+         "n": 9,
+         "big": 9
         },
         "res:t3": {
-         "n": 15,
-         "big": 15
+         "n": 23,
+         "big": 23
         }
        }
       },
@@ -1344,12 +1368,12 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 1.9
+        "p50": 1.3,
+        "p95": 2.7
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.5
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
@@ -1382,16 +1406,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 7,
-         "big": 6
+         "n": 9,
+         "big": 8
         },
         "com:t3": {
-         "n": 6,
-         "big": 6
+         "n": 8,
+         "big": 8
         },
         "res:t3": {
-         "n": 13,
-         "big": 13
+         "n": 21,
+         "big": 21
         }
        }
       },
@@ -1428,22 +1452,22 @@
        "ratio": {
         "n": 28,
         "min": 0.505,
-        "p50": 1.01,
-        "max": 2.743,
-        "inBand": 24,
-        "outBand": 4
+        "p50": 1,
+        "max": 2.596,
+        "inBand": 26,
+        "outBand": 2
        },
-       "saveBytes": 936034,
-       "mapBytes": 15869,
+       "saveBytes": 936018,
+       "mapBytes": 15853,
        "mapMode": "full",
        "historyLen": 17,
        "syncMs": {
         "p50": 1.4,
-        "p95": 2.2
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.4
+        "p95": 0.5
        },
        "mapErrors": 0,
        "verify": true,
@@ -1476,12 +1500,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 1,
-         "big": 1
+         "n": 3,
+         "big": 3
         },
         "com:t3": {
-         "n": 2,
-         "big": 2
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
         }
        }
       }
@@ -1492,10 +1520,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 11.8,
-      "p95": 19
+      "p50": 12.7,
+      "p95": 16.9
      },
-     "ms": 48619,
+     "ms": 50120,
      "jsErrors": []
     },
     "9001": {
@@ -1503,7 +1531,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "9f55b74e7c9305ee2208c7d6e6521f301f664bb9b2b111454089b06feb3dcdee",
+     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
      "rows": [
       {
        "week": 52,
@@ -1546,11 +1574,11 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1.1,
-        "p95": 2.3
+        "p50": 1.3,
+        "p95": 2.2
        },
        "persistMs": {
-        "p50": 0.3,
+        "p50": 0.4,
         "p95": 0.6
        },
        "mapErrors": 0,
@@ -1584,16 +1612,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 9,
-         "big": 8
+         "n": 11,
+         "big": 10
         },
         "com:t3": {
-         "n": 7,
-         "big": 7
+         "n": 9,
+         "big": 9
         },
         "res:t3": {
-         "n": 15,
-         "big": 15
+         "n": 23,
+         "big": 23
         }
        }
       },
@@ -1640,8 +1668,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 2.3
+        "p50": 1.3,
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.3,
@@ -1678,16 +1706,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 7,
-         "big": 6
+         "n": 9,
+         "big": 8
         },
         "com:t3": {
-         "n": 6,
-         "big": 6
+         "n": 8,
+         "big": 8
         },
         "res:t3": {
-         "n": 13,
-         "big": 13
+         "n": 21,
+         "big": 21
         }
        }
       },
@@ -1724,18 +1752,18 @@
        "ratio": {
         "n": 28,
         "min": 0.505,
-        "p50": 1.01,
-        "max": 2.743,
-        "inBand": 24,
-        "outBand": 4
+        "p50": 1,
+        "max": 2.596,
+        "inBand": 26,
+        "outBand": 2
        },
-       "saveBytes": 956833,
-       "mapBytes": 15908,
+       "saveBytes": 956817,
+       "mapBytes": 15892,
        "mapMode": "full",
        "historyLen": 17,
        "syncMs": {
-        "p50": 1.5,
-        "p95": 2.5
+        "p50": 1.4,
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
@@ -1772,12 +1800,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 1,
-         "big": 1
+         "n": 3,
+         "big": 3
         },
         "com:t3": {
-         "n": 2,
-         "big": 2
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
         }
        }
       }
@@ -1788,10 +1820,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.6,
-      "p95": 20.3
+      "p50": 12.2,
+      "p95": 17.4
      },
-     "ms": 54240,
+     "ms": 50458,
      "jsErrors": []
     },
     "12345": {
@@ -1799,7 +1831,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "9f55b74e7c9305ee2208c7d6e6521f301f664bb9b2b111454089b06feb3dcdee",
+     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
      "rows": [
       {
        "week": 52,
@@ -1842,12 +1874,12 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 2.3
+        "p50": 1,
+        "p95": 1.8
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.7
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
@@ -1880,16 +1912,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 9,
-         "big": 8
+         "n": 11,
+         "big": 10
         },
         "com:t3": {
-         "n": 7,
-         "big": 7
+         "n": 9,
+         "big": 9
         },
         "res:t3": {
-         "n": 15,
-         "big": 15
+         "n": 23,
+         "big": 23
         }
        }
       },
@@ -1936,8 +1968,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 2.2
+        "p50": 1.1,
+        "p95": 1.8
        },
        "persistMs": {
         "p50": 0.3,
@@ -1974,16 +2006,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 7,
-         "big": 6
+         "n": 9,
+         "big": 8
         },
         "com:t3": {
-         "n": 6,
-         "big": 6
+         "n": 8,
+         "big": 8
         },
         "res:t3": {
-         "n": 13,
-         "big": 13
+         "n": 21,
+         "big": 21
         }
        }
       },
@@ -2020,18 +2052,18 @@
        "ratio": {
         "n": 28,
         "min": 0.505,
-        "p50": 1.01,
-        "max": 2.743,
-        "inBand": 24,
-        "outBand": 4
+        "p50": 1,
+        "max": 2.596,
+        "inBand": 26,
+        "outBand": 2
        },
-       "saveBytes": 967258,
-       "mapBytes": 16141,
+       "saveBytes": 967242,
+       "mapBytes": 16125,
        "mapMode": "full",
        "historyLen": 17,
        "syncMs": {
         "p50": 1.5,
-        "p95": 2.5
+        "p95": 2.6
        },
        "persistMs": {
         "p50": 0.3,
@@ -2068,12 +2100,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 1,
-         "big": 1
+         "n": 3,
+         "big": 3
         },
         "com:t3": {
-         "n": 2,
-         "big": 2
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
         }
        }
       }
@@ -2085,9 +2121,9 @@
      },
      "saveMs": {
       "p50": 13.5,
-      "p95": 21.1
+      "p95": 20
      },
-     "ms": 55045,
+     "ms": 53693,
      "jsErrors": []
     },
     "31337": {
@@ -2095,7 +2131,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "9f55b74e7c9305ee2208c7d6e6521f301f664bb9b2b111454089b06feb3dcdee",
+     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
      "rows": [
       {
        "week": 52,
@@ -2138,7 +2174,7 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1,
+        "p50": 1.1,
         "p95": 1.9
        },
        "persistMs": {
@@ -2176,16 +2212,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 9,
-         "big": 8
+         "n": 11,
+         "big": 10
         },
         "com:t3": {
-         "n": 7,
-         "big": 7
+         "n": 9,
+         "big": 9
         },
         "res:t3": {
-         "n": 15,
-         "big": 15
+         "n": 23,
+         "big": 23
         }
        }
       },
@@ -2232,8 +2268,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 2.3
+        "p50": 1.1,
+        "p95": 1.7
        },
        "persistMs": {
         "p50": 0.3,
@@ -2270,16 +2306,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 7,
-         "big": 6
+         "n": 9,
+         "big": 8
         },
         "com:t3": {
-         "n": 6,
-         "big": 6
+         "n": 8,
+         "big": 8
         },
         "res:t3": {
-         "n": 13,
-         "big": 13
+         "n": 21,
+         "big": 21
         }
        }
       },
@@ -2316,18 +2352,18 @@
        "ratio": {
         "n": 28,
         "min": 0.505,
-        "p50": 1.01,
-        "max": 2.743,
-        "inBand": 24,
-        "outBand": 4
+        "p50": 1,
+        "max": 2.596,
+        "inBand": 26,
+        "outBand": 2
        },
-       "saveBytes": 952592,
-       "mapBytes": 15799,
+       "saveBytes": 952576,
+       "mapBytes": 15783,
        "mapMode": "full",
        "historyLen": 17,
        "syncMs": {
         "p50": 1.4,
-        "p95": 2.3
+        "p95": 2
        },
        "persistMs": {
         "p50": 0.3,
@@ -2364,12 +2400,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 1,
-         "big": 1
+         "n": 3,
+         "big": 3
         },
         "com:t3": {
-         "n": 2,
-         "big": 2
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
         }
        }
       }
@@ -2380,10 +2420,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 13,
-      "p95": 20.5
+      "p50": 12.8,
+      "p95": 18.4
      },
-     "ms": 52631,
+     "ms": 50249,
      "jsErrors": []
     }
    },
@@ -2499,7 +2539,7 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.2,
+        "p50": 1.3,
         "p95": 2.3
        },
        "persistMs": {
@@ -2680,10 +2720,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 11.9,
-      "p95": 19.3
+      "p50": 12.6,
+      "p95": 20.3
      },
-     "ms": 51667,
+     "ms": 53890,
      "jsErrors": []
     },
     "2468": {
@@ -2735,7 +2775,7 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1,
-        "p95": 1.8
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.2,
@@ -2798,11 +2838,11 @@
        "historyLen": 1,
        "syncMs": {
         "p50": 1.1,
-        "p95": 2.2
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.4
+        "p95": 0.3
        },
        "mapErrors": 0,
        "verify": true,
@@ -2959,7 +2999,7 @@
        "historyLen": 14,
        "syncMs": {
         "p50": 1.4,
-        "p95": 2.6
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.2,
@@ -2978,10 +3018,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 11.9,
-      "p95": 18.9
+      "p50": 11.7,
+      "p95": 18.1
      },
-     "ms": 49288,
+     "ms": 48511,
      "jsErrors": []
     },
     "9001": {
@@ -3032,8 +3072,8 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 1.9
+        "p50": 1.1,
+        "p95": 1.7
        },
        "persistMs": {
         "p50": 0.2,
@@ -3096,11 +3136,11 @@
        "historyLen": 1,
        "syncMs": {
         "p50": 1.2,
-        "p95": 2.7
+        "p95": 2
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.4
+        "p95": 0.3
        },
        "mapErrors": 0,
        "verify": true,
@@ -3256,12 +3296,12 @@
        "mapMode": "full",
        "historyLen": 14,
        "syncMs": {
-        "p50": 1.6,
-        "p95": 2.9
+        "p50": 1.4,
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.4
+        "p95": 0.3
        },
        "mapErrors": 0,
        "verify": true,
@@ -3276,10 +3316,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 14.1,
-      "p95": 20.9
+      "p50": 12.1,
+      "p95": 18.3
      },
-     "ms": 56336,
+     "ms": 49635,
      "jsErrors": []
     },
     "12345": {
@@ -3330,12 +3370,12 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 3.1
+        "p50": 1.2,
+        "p95": 1.8
        },
        "persistMs": {
-        "p50": 0.2,
-        "p95": 0.5
+        "p50": 0.3,
+        "p95": 0.4
        },
        "mapErrors": 0,
        "verify": true,
@@ -3393,8 +3433,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.4,
-        "p95": 2.3
+        "p50": 1.2,
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.2,
@@ -3554,12 +3594,12 @@
        "mapMode": "full",
        "historyLen": 14,
        "syncMs": {
-        "p50": 1.6,
-        "p95": 2.8
+        "p50": 1.4,
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.4
+        "p95": 0.3
        },
        "mapErrors": 0,
        "verify": true,
@@ -3574,10 +3614,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 14.7,
-      "p95": 22.3
+      "p50": 12.5,
+      "p95": 18
      },
-     "ms": 58179,
+     "ms": 50229,
      "jsErrors": []
     },
     "31337": {
@@ -3629,7 +3669,7 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1,
-        "p95": 2.1
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.2,
@@ -3691,12 +3731,12 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.2
+        "p50": 1.1,
+        "p95": 1.8
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.4
+        "p95": 0.3
        },
        "mapErrors": 0,
        "verify": true,
@@ -3852,12 +3892,12 @@
        "mapMode": "full",
        "historyLen": 14,
        "syncMs": {
-        "p50": 1.5,
-        "p95": 2.4
+        "p50": 1.4,
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.4
+        "p95": 0.3
        },
        "mapErrors": 0,
        "verify": true,
@@ -3872,10 +3912,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 13.1,
-      "p95": 19.3
+      "p50": 12,
+      "p95": 17.4
      },
-     "ms": 53879,
+     "ms": 48813,
      "jsErrors": []
     }
    },
@@ -3885,16 +3925,16 @@
      "weeks": 1040,
      "merge": true,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "9f55b74e7c9305ee2208c7d6e6521f301f664bb9b2b111454089b06feb3dcdee",
+     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
      "rows": [
       {
        "week": 52,
-       "tokyo": 6,
-       "placed": 6,
+       "tokyo": 5,
+       "placed": 5,
        "byZone": {
         "res": {
-         "n": 4,
-         "placed": 4
+         "n": 3,
+         "placed": 3
         },
         "com": {
          "n": 1,
@@ -3909,37 +3949,38 @@
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 6
+        "merged": 1,
+        "occupy": 5
        },
        "tiers": {
         "2": 2,
-        "3": 4
+        "3": 3
        },
        "ratio": {
-        "n": 6,
-        "min": 0.828,
+        "n": 5,
+        "min": 0.221,
         "p50": 1.01,
         "max": 1.115,
-        "inBand": 6,
-        "outBand": 0
+        "inBand": 4,
+        "outBand": 1
        },
-       "saveBytes": 566040,
-       "mapBytes": 2070,
+       "saveBytes": 565830,
+       "mapBytes": 2130,
        "mapMode": "full",
-       "historyLen": 0,
+       "historyLen": 1,
        "syncMs": {
         "p50": 1.1,
-        "p95": 2.6
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.5
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
-       "verifyScratch": true,
+       "verifyScratch": false,
        "mode": "new",
-       "econHash": "6f1158b919c9dbc6",
+       "econHash": "c422e5e69616592d",
        "capacity": {
         "res:t2": {
          "n": 16,
@@ -3966,16 +4007,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 9,
-         "big": 8
+         "n": 11,
+         "big": 10
         },
         "com:t3": {
-         "n": 7,
-         "big": 7
+         "n": 9,
+         "big": 9
         },
         "res:t3": {
-         "n": 15,
-         "big": 15
+         "n": 23,
+         "big": 23
         }
        }
       },
@@ -3984,6 +4025,10 @@
        "tokyo": 14,
        "placed": 14,
        "byZone": {
+        "res": {
+         "n": 7,
+         "placed": 7
+        },
         "com": {
          "n": 3,
          "placed": 3
@@ -3991,39 +4036,35 @@
         "ind": {
          "n": 4,
          "placed": 4
-        },
-        "res": {
-         "n": 7,
-         "placed": 7
         }
        },
        "unplaced": [],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 14,
-        "retain": 1
+        "merged": 1,
+        "occupy": 14
        },
        "tiers": {
         "1": 2,
-        "2": 3,
-        "3": 9
+        "2": 4,
+        "3": 8
        },
        "ratio": {
         "n": 14,
-        "min": 0.533,
+        "min": 0.221,
         "p50": 1,
         "max": 1.181,
-        "inBand": 14,
-        "outBand": 0
+        "inBand": 13,
+        "outBand": 1
        },
-       "saveBytes": 774719,
-       "mapBytes": 4720,
+       "saveBytes": 774849,
+       "mapBytes": 4643,
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
         "p50": 1.2,
-        "p95": 2.6
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.3,
@@ -4033,7 +4074,7 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "7fa41dff6a910cbe",
+       "econHash": "d764448c971077c5",
        "capacity": {
         "res:t2": {
          "n": 15,
@@ -4060,64 +4101,66 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 7,
-         "big": 6
+         "n": 9,
+         "big": 8
         },
         "com:t3": {
-         "n": 6,
-         "big": 6
+         "n": 8,
+         "big": 8
         },
         "res:t3": {
-         "n": 13,
-         "big": 13
+         "n": 21,
+         "big": 21
         }
        }
       },
       {
        "week": 520,
-       "tokyo": 28,
-       "placed": 28,
+       "tokyo": 27,
+       "placed": 27,
        "byZone": {
         "res": {
-         "n": 18,
-         "placed": 18
+         "n": 15,
+         "placed": 15
         },
         "com": {
-         "n": 7,
-         "placed": 7
+         "n": 8,
+         "placed": 8
         },
         "ind": {
-         "n": 3,
-         "placed": 3
+         "n": 4,
+         "placed": 4
         }
        },
        "unplaced": [],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 28,
-        "retain": 17
+        "merged": 4,
+        "occupy": 26,
+        "retain": 14,
+        "reserve": 1
        },
        "tiers": {
         "1": 3,
-        "2": 5,
-        "3": 20
+        "2": 6,
+        "3": 18
        },
        "ratio": {
-        "n": 28,
-        "min": 0.505,
-        "p50": 1.01,
-        "max": 2.743,
+        "n": 27,
+        "min": 0.09,
+        "p50": 1,
+        "max": 2.238,
         "inBand": 24,
-        "outBand": 4
+        "outBand": 3
        },
-       "saveBytes": 899426,
-       "mapBytes": 16035,
+       "saveBytes": 847956,
+       "mapBytes": 15628,
        "mapMode": "full",
-       "historyLen": 17,
+       "historyLen": 18,
        "syncMs": {
-        "p50": 1.4,
-        "p95": 2.6
+        "p50": 1.3,
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.3,
@@ -4127,7 +4170,7 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "6b5d3be46ed7e007",
+       "econHash": "df39aa370cb11f40",
        "capacity": {
         "res:t2": {
          "n": 6,
@@ -4154,118 +4197,66 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 1,
-         "big": 1
+         "n": 3,
+         "big": 3
         },
         "com:t3": {
-         "n": 2,
-         "big": 2
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
         }
        }
       },
       {
        "week": 780,
-       "tokyo": 37,
-       "placed": 29,
+       "tokyo": 35,
+       "placed": 35,
        "byZone": {
+        "com": {
+         "n": 12,
+         "placed": 12
+        },
         "res": {
-         "n": 21,
+         "n": 16,
          "placed": 16
         },
-        "com": {
-         "n": 10,
-         "placed": 10
-        },
         "ind": {
-         "n": 6,
-         "placed": 3
+         "n": 7,
+         "placed": 7
         }
        },
-       "unplaced": [
-        {
-         "key": "site:Ltyo49",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 5998,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo53",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 5654,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo54",
-         "reason": "area-out-of-tolerance",
-         "zone": "ind",
-         "area": 6349,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo56",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 6754,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo57",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 3552,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo58",
-         "reason": "area-out-of-tolerance",
-         "zone": "ind",
-         "area": 7159,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo61",
-         "reason": "area-out-of-tolerance",
-         "zone": "ind",
-         "area": 5423,
-         "kind": "listing"
-        },
-        {
-         "key": "site:Ltyo45",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 6808,
-         "kind": "building"
-        }
-       ],
+       "unplaced": [],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 27,
-        "retain": 25,
-        "reserve": 2
+        "merged": 4,
+        "occupy": 31,
+        "retain": 23,
+        "reserve": 3
        },
        "tiers": {
         "1": 4,
         "2": 8,
-        "3": 17
+        "3": 23
        },
        "ratio": {
-        "n": 29,
-        "min": 0.252,
-        "p50": 1,
-        "max": 2.072,
-        "inBand": 24,
-        "outBand": 5
+        "n": 35,
+        "min": 0.221,
+        "p50": 1.01,
+        "max": 2.987,
+        "inBand": 31,
+        "outBand": 4
        },
-       "saveBytes": 1014946,
-       "mapBytes": 19894,
+       "saveBytes": 1023524,
+       "mapBytes": 21169,
        "mapMode": "full",
-       "historyLen": 25,
+       "historyLen": 26,
        "syncMs": {
-        "p50": 1.6,
-        "p95": 2.9
+        "p50": 1.5,
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.3,
@@ -4275,14 +4266,14 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "fe24584c47589b3f",
+       "econHash": "52409e14a2e2e58f",
        "capacity": {
         "res:t2": {
-         "n": 2,
+         "n": 6,
          "big": 0
         },
         "com:t2": {
-         "n": 3,
+         "n": 7,
          "big": 0
         },
         "ind:t1": {
@@ -4300,35 +4291,36 @@
         "ind:t2": {
          "n": 1,
          "big": 0
+        },
+        "res:t3": {
+         "n": 1,
+         "big": 1
+        },
+        "com:t3": {
+         "n": 2,
+         "big": 2
         }
        }
       },
       {
        "week": 1040,
-       "tokyo": 38,
-       "placed": 30,
+       "tokyo": 37,
+       "placed": 35,
        "byZone": {
         "com": {
-         "n": 11,
-         "placed": 10
+         "n": 12,
+         "placed": 12
         },
         "res": {
-         "n": 21,
-         "placed": 16
+         "n": 18,
+         "placed": 17
         },
         "ind": {
-         "n": 6,
-         "placed": 4
+         "n": 7,
+         "placed": 6
         }
        },
        "unplaced": [
-        {
-         "key": "site:Ltyo63",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 5828,
-         "kind": "project"
-        },
         {
          "key": "site:Ltyo65",
          "reason": "area-out-of-tolerance",
@@ -4342,69 +4334,36 @@
          "zone": "res",
          "area": 3435,
          "kind": "project"
-        },
-        {
-         "key": "site:Ltyo67",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 6637,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo68",
-         "reason": "area-out-of-tolerance",
-         "zone": "com",
-         "area": 6602,
-         "kind": "listing"
-        },
-        {
-         "key": "site:Ltyo45",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 6808,
-         "kind": "building"
-        },
-        {
-         "key": "site:Ltyo56",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 6754,
-         "kind": "building"
-        },
-        {
-         "key": "site:Ltyo58",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 7159,
-         "kind": "building"
         }
        ],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 30,
-        "retain": 27
+        "merged": 4,
+        "occupy": 33,
+        "retain": 26,
+        "reserve": 1
        },
        "tiers": {
-        "1": 6,
+        "1": 5,
         "2": 8,
-        "3": 16
+        "3": 22
        },
        "ratio": {
-        "n": 30,
-        "min": 0.252,
-        "p50": 0.98,
-        "max": 2.072,
-        "inBand": 23,
-        "outBand": 7
+        "n": 35,
+        "min": 0.221,
+        "p50": 1,
+        "max": 2.987,
+        "inBand": 29,
+        "outBand": 6
        },
-       "saveBytes": 1069871,
-       "mapBytes": 21797,
+       "saveBytes": 979542,
+       "mapBytes": 23052,
        "mapMode": "full",
-       "historyLen": 27,
+       "historyLen": 29,
        "syncMs": {
-        "p50": 1.8,
-        "p95": 3
+        "p50": 1.6,
+        "p95": 2.4
        },
        "persistMs": {
         "p50": 0.3,
@@ -4414,18 +4373,18 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "0615d17805257c3b",
+       "econHash": "a9738bcbf43c4198",
        "capacity": {
         "res:t2": {
-         "n": 1,
+         "n": 3,
          "big": 0
         },
         "com:t2": {
-         "n": 2,
+         "n": 4,
          "big": 0
         },
         "ind:t1": {
-         "n": 12,
+         "n": 13,
          "big": 0
         },
         "com:t1": {
@@ -4439,20 +4398,39 @@
         "ind:t2": {
          "n": 1,
          "big": 0
+        },
+        "com:t3": {
+         "n": 2,
+         "big": 2
         }
        }
       }
      ],
      "ops": {
-      "buys": 69,
-      "starts": 78,
-      "merges": 0
+      "buys": 66,
+      "starts": 63,
+      "merges": 4,
+      "events": {
+       "site-listed": 167,
+       "acquired": 106,
+       "week-end": 1040,
+       "dd-done": 66,
+       "merged": 4,
+       "started": 102,
+       "progress": 9585,
+       "completed-sold": 60,
+       "completed-hold": 31,
+       "halted": 694,
+       "resumed": 119,
+       "prop-sold": 7
+      },
+      "rev": 11981
      },
      "saveMs": {
-      "p50": 13.7,
-      "p95": 21.4
+      "p50": 12.4,
+      "p95": 17.6
      },
-     "ms": 111409,
+     "ms": 94506,
      "jsErrors": []
     },
     "12345": {
@@ -4460,16 +4438,16 @@
      "weeks": 1040,
      "merge": true,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "9f55b74e7c9305ee2208c7d6e6521f301f664bb9b2b111454089b06feb3dcdee",
+     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
      "rows": [
       {
        "week": 52,
-       "tokyo": 6,
-       "placed": 6,
+       "tokyo": 5,
+       "placed": 5,
        "byZone": {
         "res": {
-         "n": 4,
-         "placed": 4
+         "n": 3,
+         "placed": 3
         },
         "com": {
          "n": 1,
@@ -4484,37 +4462,38 @@
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 6
+        "merged": 1,
+        "occupy": 5
        },
        "tiers": {
         "2": 2,
-        "3": 4
+        "3": 3
        },
        "ratio": {
-        "n": 6,
-        "min": 0.828,
+        "n": 5,
+        "min": 0.221,
         "p50": 1.01,
         "max": 1.115,
-        "inBand": 6,
-        "outBand": 0
+        "inBand": 4,
+        "outBand": 1
        },
-       "saveBytes": 562946,
-       "mapBytes": 2106,
+       "saveBytes": 562625,
+       "mapBytes": 2164,
        "mapMode": "full",
-       "historyLen": 0,
+       "historyLen": 1,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.6
+        "p50": 1.2,
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.7
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
-       "verifyScratch": true,
+       "verifyScratch": false,
        "mode": "new",
-       "econHash": "3bb7b4daea69858b",
+       "econHash": "ce13e72a10573c77",
        "capacity": {
         "res:t2": {
          "n": 16,
@@ -4541,16 +4520,16 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 9,
-         "big": 8
+         "n": 11,
+         "big": 10
         },
         "com:t3": {
-         "n": 7,
-         "big": 7
+         "n": 9,
+         "big": 9
         },
         "res:t3": {
-         "n": 15,
-         "big": 15
+         "n": 23,
+         "big": 23
         }
        }
       },
@@ -4559,6 +4538,10 @@
        "tokyo": 14,
        "placed": 14,
        "byZone": {
+        "res": {
+         "n": 7,
+         "placed": 7
+        },
         "com": {
          "n": 3,
          "placed": 3
@@ -4566,39 +4549,35 @@
         "ind": {
          "n": 4,
          "placed": 4
-        },
-        "res": {
-         "n": 7,
-         "placed": 7
         }
        },
        "unplaced": [],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 14,
-        "retain": 1
+        "merged": 1,
+        "occupy": 14
        },
        "tiers": {
         "1": 2,
-        "2": 3,
-        "3": 9
+        "2": 4,
+        "3": 8
        },
        "ratio": {
         "n": 14,
-        "min": 0.533,
+        "min": 0.221,
         "p50": 1,
         "max": 1.181,
-        "inBand": 14,
-        "outBand": 0
+        "inBand": 13,
+        "outBand": 1
        },
-       "saveBytes": 856908,
-       "mapBytes": 4703,
+       "saveBytes": 856905,
+       "mapBytes": 4626,
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
         "p50": 1.2,
-        "p95": 2.4
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
@@ -4608,7 +4587,7 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "0fcc27cac51362db",
+       "econHash": "50eecc1ad393fe1b",
        "capacity": {
         "res:t2": {
          "n": 15,
@@ -4635,64 +4614,65 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 7,
-         "big": 6
+         "n": 9,
+         "big": 8
         },
         "com:t3": {
-         "n": 6,
-         "big": 6
+         "n": 8,
+         "big": 8
         },
         "res:t3": {
-         "n": 13,
-         "big": 13
+         "n": 21,
+         "big": 21
         }
        }
       },
       {
        "week": 520,
-       "tokyo": 28,
-       "placed": 28,
+       "tokyo": 27,
+       "placed": 27,
        "byZone": {
         "res": {
-         "n": 18,
-         "placed": 18
+         "n": 15,
+         "placed": 15
         },
         "com": {
-         "n": 7,
-         "placed": 7
+         "n": 8,
+         "placed": 8
         },
         "ind": {
-         "n": 3,
-         "placed": 3
+         "n": 4,
+         "placed": 4
         }
        },
        "unplaced": [],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 28,
-        "retain": 17
+        "merged": 4,
+        "occupy": 27,
+        "retain": 14
        },
        "tiers": {
         "1": 3,
-        "2": 5,
-        "3": 20
+        "2": 6,
+        "3": 18
        },
        "ratio": {
-        "n": 28,
-        "min": 0.505,
-        "p50": 1.01,
-        "max": 2.743,
+        "n": 27,
+        "min": 0.09,
+        "p50": 1,
+        "max": 2.238,
         "inBand": 24,
-        "outBand": 4
+        "outBand": 3
        },
-       "saveBytes": 967258,
-       "mapBytes": 16141,
+       "saveBytes": 978808,
+       "mapBytes": 15980,
        "mapMode": "full",
-       "historyLen": 17,
+       "historyLen": 18,
        "syncMs": {
-        "p50": 1.5,
-        "p95": 2.4
+        "p50": 1.4,
+        "p95": 2.5
        },
        "persistMs": {
         "p50": 0.3,
@@ -4702,7 +4682,7 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "14df9e2e8cbb9c1f",
+       "econHash": "a0d633e6d9380037",
        "capacity": {
         "res:t2": {
          "n": 6,
@@ -4729,101 +4709,63 @@
          "big": 0
         },
         "ind:t3": {
-         "n": 1,
-         "big": 1
+         "n": 3,
+         "big": 3
         },
         "com:t3": {
-         "n": 2,
-         "big": 2
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
         }
        }
       },
       {
        "week": 780,
-       "tokyo": 35,
-       "placed": 29,
+       "tokyo": 36,
+       "placed": 36,
        "byZone": {
         "com": {
-         "n": 10,
-         "placed": 10
-        },
-        "ind": {
-         "n": 6,
-         "placed": 3
+         "n": 11,
+         "placed": 11
         },
         "res": {
-         "n": 19,
-         "placed": 16
+         "n": 18,
+         "placed": 18
+        },
+        "ind": {
+         "n": 7,
+         "placed": 7
         }
        },
-       "unplaced": [
-        {
-         "key": "site:Ltyo54",
-         "reason": "area-out-of-tolerance",
-         "zone": "ind",
-         "area": 6349,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo56",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 6754,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo57",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 3552,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo58",
-         "reason": "area-out-of-tolerance",
-         "zone": "ind",
-         "area": 7159,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo61",
-         "reason": "area-out-of-tolerance",
-         "zone": "ind",
-         "area": 5423,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo45",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 6808,
-         "kind": "building"
-        }
-       ],
+       "unplaced": [],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 27,
-        "retain": 25,
-        "reserve": 2
+        "merged": 4,
+        "occupy": 32,
+        "retain": 21,
+        "reserve": 3
        },
        "tiers": {
-        "1": 4,
-        "2": 8,
-        "3": 17
+        "1": 3,
+        "2": 7,
+        "3": 26
        },
        "ratio": {
-        "n": 29,
-        "min": 0.252,
-        "p50": 1,
-        "max": 2.072,
-        "inBand": 24,
+        "n": 36,
+        "min": 0.221,
+        "p50": 1.05,
+        "max": 2.987,
+        "inBand": 31,
         "outBand": 5
        },
-       "saveBytes": 1040095,
-       "mapBytes": 20347,
+       "saveBytes": 1035305,
+       "mapBytes": 20900,
        "mapMode": "full",
-       "historyLen": 25,
+       "historyLen": 24,
        "syncMs": {
         "p50": 1.6,
         "p95": 2.6
@@ -4836,14 +4778,14 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "e359fef86b651157",
+       "econHash": "fdbcf196c53ae849",
        "capacity": {
         "res:t2": {
-         "n": 2,
+         "n": 6,
          "big": 0
         },
         "com:t2": {
-         "n": 3,
+         "n": 8,
          "big": 0
         },
         "ind:t1": {
@@ -4861,33 +4803,41 @@
         "ind:t2": {
          "n": 1,
          "big": 0
+        },
+        "res:t3": {
+         "n": 1,
+         "big": 1
+        },
+        "com:t3": {
+         "n": 2,
+         "big": 2
         }
        }
       },
       {
        "week": 1040,
-       "tokyo": 40,
-       "placed": 31,
+       "tokyo": 31,
+       "placed": 29,
        "byZone": {
         "com": {
          "n": 11,
-         "placed": 10
+         "placed": 11
         },
         "res": {
-         "n": 24,
-         "placed": 16
+         "n": 14,
+         "placed": 13
         },
         "ind": {
-         "n": 5,
+         "n": 6,
          "placed": 5
         }
        },
        "unplaced": [
         {
-         "key": "site:Ltyo63",
+         "key": "site:Ltyo65",
          "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 5828,
+         "zone": "ind",
+         "area": 6232,
          "kind": "project"
         },
         {
@@ -4896,83 +4846,35 @@
          "zone": "res",
          "area": 3435,
          "kind": "project"
-        },
-        {
-         "key": "site:Ltyo67",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 6637,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo68",
-         "reason": "area-out-of-tolerance",
-         "zone": "com",
-         "area": 6602,
-         "kind": "listing"
-        },
-        {
-         "key": "site:Ltyo70",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 3822,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo71",
-         "reason": "area-out-of-tolerance",
-         "zone": "res",
-         "area": 6619,
-         "kind": "project"
-        },
-        {
-         "key": "site:Ltyo45",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 6808,
-         "kind": "building"
-        },
-        {
-         "key": "site:Ltyo56",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 6754,
-         "kind": "building"
-        },
-        {
-         "key": "site:Ltyo57",
-         "reason": "area-out-of-tolerance",
-         "zone": null,
-         "area": 3552,
-         "kind": "building"
         }
        ],
        "duplicates": 0,
        "leak": [],
        "states": {
-        "occupy": 31,
-        "retain": 27
+        "merged": 5,
+        "occupy": 28,
+        "retain": 31
        },
        "tiers": {
-        "1": 6,
-        "2": 9,
-        "3": 16
+        "1": 4,
+        "2": 7,
+        "3": 18
        },
        "ratio": {
-        "n": 31,
-        "min": 0.252,
-        "p50": 0.97,
-        "max": 2.072,
-        "inBand": 23,
-        "outBand": 8
+        "n": 29,
+        "min": 0.221,
+        "p50": 1,
+        "max": 2.987,
+        "inBand": 25,
+        "outBand": 4
        },
-       "saveBytes": 1115873,
-       "mapBytes": 22570,
+       "saveBytes": 1117336,
+       "mapBytes": 24562,
        "mapMode": "full",
-       "historyLen": 27,
+       "historyLen": 35,
        "syncMs": {
-        "p50": 1.9,
-        "p95": 3.1
+        "p50": 1.8,
+        "p95": 2.7
        },
        "persistMs": {
         "p50": 0.3,
@@ -4982,18 +4884,18 @@
        "verify": true,
        "verifyScratch": false,
        "mode": "new",
-       "econHash": "fb47e7bfd29af738",
+       "econHash": "1bdc122819bad99b",
        "capacity": {
         "res:t2": {
-         "n": 1,
+         "n": 3,
          "big": 0
         },
         "com:t2": {
-         "n": 1,
+         "n": 4,
          "big": 0
         },
         "ind:t1": {
-         "n": 12,
+         "n": 13,
          "big": 0
         },
         "com:t1": {
@@ -5003,20 +4905,43 @@
         "res:t1": {
          "n": 25,
          "big": 0
+        },
+        "ind:t2": {
+         "n": 1,
+         "big": 0
+        },
+        "com:t3": {
+         "n": 2,
+         "big": 2
         }
        }
       }
      ],
      "ops": {
-      "buys": 72,
-      "starts": 92,
-      "merges": 0
+      "buys": 67,
+      "starts": 90,
+      "merges": 5,
+      "events": {
+       "site-listed": 194,
+       "acquired": 130,
+       "week-end": 1040,
+       "dd-done": 67,
+       "merged": 5,
+       "started": 124,
+       "progress": 11292,
+       "completed-sold": 92,
+       "completed-hold": 25,
+       "prop-sold": 11,
+       "halted": 2037,
+       "resumed": 238
+      },
+      "rev": 15255
      },
      "saveMs": {
-      "p50": 15.4,
-      "p95": 23.3
+      "p50": 14.3,
+      "p95": 20.2
      },
-     "ms": 118100,
+     "ms": 111302,
      "jsErrors": []
     }
    }

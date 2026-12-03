@@ -272,12 +272,15 @@
       if (T.entries[key]) T.history.push({ week: model.week, key, from: 'release', to: ent.state, cause: 'reassigned' });
       T.entries[key] = ent; block(key, ent); placements.push(place(key, e, best.c, ent));
     }
-    for (const p of placements) { const c = byId.get(p.cand); const ea = p.econArea; stats.push({ key: p.key, cand: p.cand, econArea: ea, drawnArea: c.area, ratio: ea ? +(c.area / ea).toFixed(3) : null, inBand: ea ? c.area / ea <= PREF_BAND && c.area / ea >= 1 / PREF_BAND : null }); }
     /* groups: a project that absorbed others keeps their parcels as one group (no land is invented between them) */
     /* transitive (OD5-02): C merged into B, then B into A -> A's group has B and C. Each merged entry belongs to exactly one root, so no parcel is counted twice. */
     const rootOf = k => { const seen = new Set(); let x = k; while (T.entries[x] && T.entries[x].state === 'merged' && T.entries[x].into && !seen.has(x)) { seen.add(x); x = T.entries[x].into; } return x; };
     const byRoot = new Map(); for (const k of Object.keys(T.entries).sort(cmpKey)) { const v = T.entries[k]; if (v.state !== 'merged') continue; const r = rootOf(k); if (!byRoot.has(r)) byRoot.set(r, []); byRoot.get(r).push({ key: k, parcels: v.parcels.slice() }); }
     for (const p of placements) { const g = byRoot.get(p.key); if (g && g.length) p.group = g; }
+    /* diagnostics only (no effect on where anything goes). Phase 5E: a project that absorbed others is drawn on its own lot plus the group's lots,
+       so its drawn area includes them (before, only its own lot was counted and a merged project looked far below the band) */
+    for (const p of placements) { const c = byId.get(p.cand), ea = p.econArea, ga = (p.group || []).reduce((s, g) => { const e = T.entries[g.key], gc = e && byId.get(e.cand); return s + (gc ? gc.area : 0); }, 0), da = c.area + ga;
+      stats.push({ key: p.key, cand: p.cand, econArea: ea, drawnArea: da, ...(ga ? { ownArea: c.area, groupArea: ga } : {}), ratio: ea ? +(da / ea).toFixed(3) : null, inBand: ea ? da / ea <= PREF_BAND && da / ea >= 1 / PREF_BAND : null }); }
     const held = Object.entries(T.entries).filter(([k, v]) => !present.has(k) && !v.conflict).map(([k, v]) => ({ key: k, state: v.state, cause: v.cause || null, parcels: v.parcels.slice(), into: v.into || null, root: v.state === 'merged' ? rootOf(k) : null, quarantine: v.quarantine ? clone(v.quarantine) : null }));
     return { ok: true, table: T, placements, unplaced, held, stats, tolerance: tol };
   }
