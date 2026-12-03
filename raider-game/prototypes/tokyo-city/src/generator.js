@@ -328,6 +328,16 @@ CE.generate = function (profile, styleId, opts) {
     for (let x = -1400; x <= 1000; x += 96) gx.push(x + (orr0() - 0.5) * 24); for (let z = -1400; z <= 1400; z += 96) gz.push(z + (orr0() - 0.5) * 24);
     const longR = roads.filter(r => r.a <= -1400 || r.b >= 1400); /* the arterials that run on through the outskirts */
     const wetR = (x, z) => water(x, z) || Math.abs(z - riverZ(x)) < RW + 10;
+    /* null when the rectangle is dry land clear of the arterials that run on through the outskirts and of the rails */
+    const rsvCheck = (x0, z0, x1, z1) => {
+      for (let a = 0; a <= 8; a++) for (let b = 0; b <= 8; b++) if (wetR(x0 + (x1 - x0) * a / 8, z0 + (z1 - z0) * b / 8)) return { error: 'water' };
+      const crossR = longR.find(r => { const m = r.tot + 4; return r.axis === 'v' ? r.at > x0 - m && r.at < x1 + m && Math.max(r.a, z0) < Math.min(r.b, z1) : r.at > z0 - m && r.at < z1 + m && Math.max(r.a, x0) < Math.min(r.b, x1); });
+      if (crossR) return { error: 'road', road: crossR.name || crossR.axis + crossR.at };
+      const crossRail = (profile.rails || []).find(rl => rl.x > x0 - rl.w / 2 - 6 && rl.x < x1 + rl.w / 2 + 6);
+      if (crossRail) return { error: 'rail', rail: crossRail.id };
+      if (x1 > pl.x0 - 10 && x0 < pl.x1 + 10 && z1 > pl.z0 - 10 && z0 < pl.z1 + 10) return { error: 'in-plan' };
+      return null; };
+    out.reserveCheck = rsvCheck; out.reserveGrid = { xs: gx.slice(), zs: gz.slice() };
     for (const v of profile.reserveSites) {
       const [i, j] = v.cell; if (!(i >= 0 && j >= 0 && i + 1 < gx.length && j + 1 < gz.length)) { out.reserveErrors.push({ id: v.id, error: 'cell-outside-grid' }); continue; }
       let x0 = gx[i] + 4, x1 = gx[i + 1] - 4, z0 = gz[j] + 4, z1 = gz[j + 1] - 4; const cell = [x0, z0, x1, z1];
@@ -335,12 +345,7 @@ CE.generate = function (profile, styleId, opts) {
       /* the outskirts streets run on the south and east edges of every cell (and so on the north / west edges of a cell from its neighbours) */
       const g4 = 1.5; /* a 3 m gap between two halves (fence line), never a road */
       if (v.half === 'w') x1 = (x0 + x1) / 2 - g4; else if (v.half === 'e') x0 = (x0 + x1) / 2 + g4; else if (v.half === 'n') z1 = (z0 + z1) / 2 - g4; else if (v.half === 's') z0 = (z0 + z1) / 2 + g4;
-      let wetHit = false; for (let a = 0; a <= 8; a++) for (let b = 0; b <= 8; b++) if (wetR(x0 + (x1 - x0) * a / 8, z0 + (z1 - z0) * b / 8)) wetHit = true;
-      if (wetHit) { out.reserveErrors.push({ id: v.id, error: 'water' }); continue; }
-      const crossR = longR.find(r => { const m = r.tot + 4; return r.axis === 'v' ? r.at > x0 - m && r.at < x1 + m && Math.max(r.a, z0) < Math.min(r.b, z1) : r.at > z0 - m && r.at < z1 + m && Math.max(r.a, x0) < Math.min(r.b, x1); });
-      if (crossR) { out.reserveErrors.push({ id: v.id, error: 'road', road: crossR.name || crossR.axis + crossR.at }); continue; }
-      const crossRail = (profile.rails || []).find(rl => rl.x > x0 - rl.w / 2 - 6 && rl.x < x1 + rl.w / 2 + 6);
-      if (crossRail) { out.reserveErrors.push({ id: v.id, error: 'rail', rail: crossRail.id }); continue; }
+      const bad = rsvCheck(x0, z0, x1, z1); if (bad) { out.reserveErrors.push(Object.assign({ id: v.id }, bad)); continue; }
       const front = v.front || 'S', cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, dist = districtAt(cx, cz), did = dist.parent || dist.id;
       const rl = CE.rng(seed ^ CE.hash('reserve:' + v.id)), sbz = dist.setback || { front: [0, 0], side: [0, 0], rear: [0, 0] }, pick = q => q[0] + rl() * (q[1] - q[0]);
       const l = { x0, z0, x1, z1, cx, cz, front, rot: ({ S: 0, N: Math.PI, E: Math.PI / 2, W: -Math.PI / 2 })[front], corner: false, poly: [[x0, z0], [x1, z0], [x1, z1], [x0, z1]],
@@ -348,7 +353,7 @@ CE.generate = function (profile, styleId, opts) {
         type: v.look || 'yard', floors: 2, districtId: did, id: profile.id + '.' + did + '.' + v.id, pool3: true, reserve: v.id, zone: v.zone, reserveName: v.name || null, cell: cell, half: v.half || null };
       [l.w, l.d] = (front === 'E' || front === 'W') ? [z1 - z0, x1 - x0] : [x1 - x0, z1 - z0]; l.frontage = l.w;
       if (lots.some(q => q.id === l.id)) { out.reserveErrors.push({ id: v.id, error: 'duplicate-id' }); continue; }
-      lots.push(l); out.reserveCells.set(i + ',' + j, (out.reserveCells.get(i + ',' + j) || []).concat(v.id));
+      lots.push(l); out.reserveCells.set(i + ',' + j, (out.reserveCells.get(i + ',' + j) || []).concat({ id: v.id, x0, z0, x1, z1 }));
     }
   }
   /* footprint, terrain base and chunk per lot */
@@ -768,7 +773,8 @@ CE.generate = function (profile, styleId, opts) {
     let nB = 0;
     for (let i = 0; i + 1 < xs.length; i++) for (let j = 0; j + 1 < zs.length; j++) {
       const x0 = xs[i] + 4, x1 = xs[i + 1] - 4, z0 = zs[j] + 4, z1 = zs[j + 1] - 4, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
-      const rsv = out.reserveCells.has(i + ',' + j), NOP = () => null; /* Phase 5E: a reserve cell draws its ground and streets but no backdrop buildings or trees (the random stream is consumed exactly as before) */
+      const rsvL = out.reserveCells.get(i + ',' + j) || null, rsv = !!rsvL, NOP = () => null; /* Phase 5E: in a cell with a reserve site, backdrop buildings and trees that would stand on the site are left out (the random stream is consumed exactly as before) */
+      const onRsv = (x, z, hw, hd) => !!rsvL && rsvL.some(q => x + hw > q.x0 - 2 && x - hw < q.x1 + 2 && z + hd > q.z0 - 2 && z - hd < q.z1 + 2);
       const cellRec = { i, j, rsv, x0, z0, x1, z1, plan: !!(inPlan(cx, cz, 30) || (x1 > pl.x0 - 10 && x0 < pl.x1 + 10 && z1 > pl.z0 - 10 && z0 < pl.z1 + 10)), wet: !!(wet(cx, cz) || wet(x0, z0) || wet(x1, z1) || wet(x0, z1) || wet(x1, z0)), district: districtAt(cx, cz).id, near: !!nearRoad(cx, cz, 0) }; (out.outCells = out.outCells || []).push(cellRec);
       if (inPlan(cx, cz, 30) || (x1 > pl.x0 - 10 && x0 < pl.x1 + 10 && z1 > pl.z0 - 10 && z0 < pl.z1 + 10)) continue;
       const dist = Math.hypot(cx, cz), fade = CE.clamp((dist - 600) / 1100, 0.08, 0.42), sub = districtAt(cx, cz), low = !!sub.res, tallW = cx < -300 && cx > -470 && cz < 120 && cz > -190;
@@ -776,7 +782,7 @@ CE.generate = function (profile, styleId, opts) {
       /* streets on the south and east edges of each block (together they make the grid) */
       for (const [a, b, c2, d2] of [[xs[i] - 3.5, zs[j + 1] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5], [xs[i + 1] - 3.5, zs[j] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5]]) { if (wet((a + c2) / 2, (b + d2) / 2) || wet(a, b) || wet(c2, d2) || (c2 > pl.x0 && a < pl.x1 && d2 > pl.z0 && b < pl.z1)) continue; g.flat('ground', a, b, c2, d2, 0.04, road); }
       if (wet(cx, cz) || wet(x0, z0) || wet(x1, z1) || wet(x0, z1) || wet(x1, z0)) continue;
-      if (orr() < 0.07) { cellRec.park = true; if (rsv) out.reserveErrors.push({ id: out.reserveCells.get(i + ',' + j).join('+'), error: 'park-cell' }); g.flat('green', x0, z0, x1, z1, 0.035, CE.mix(P.park, fogC, fade * 0.7)); for (let k = 0; k < 14; k++) gtree(x0 + 4 + orr() * (x1 - x0 - 8), 0.03, z0 + 4 + orr() * (z1 - z0 - 8), 0.7 + orr() * 0.5, orr() < 0.3 ? 'conifer' : 'park'); continue; }
+      if (orr() < 0.07) { cellRec.park = true; if (rsv) out.reserveErrors.push({ id: rsvL.map(q => q.id).join('+'), error: 'park-cell' }); g.flat('green', x0, z0, x1, z1, 0.035, CE.mix(P.park, fogC, fade * 0.7)); for (let k = 0; k < 14; k++) gtree(x0 + 4 + orr() * (x1 - x0 - 8), 0.03, z0 + 4 + orr() * (z1 - z0 - 8), 0.7 + orr() * 0.5, orr() < 0.3 ? 'conifer' : 'park'); continue; }
       g.flat('ground', x0, z0, x1, z1, 0.03, CE.mix(CE.vary(low ? CE.mix(P.site, P.grass, 0.5) : CE.mix(P.site, P.asphalt2, 0.25), orr, 0.05), fogC, fade * 0.5));
       const keep = CE.clamp(1.05 - dist / 2600, 0.45, 0.95);
       for (const side of [0, 1, 2, 3]) { /* lots along each edge, facing out */
@@ -790,12 +796,12 @@ CE.generate = function (profile, styleId, opts) {
           const h = low ? 4.5 + orr() * (orr() < 0.15 ? 14 : 5) : Math.max(6, (7 + orr() * 26) * (tallW ? 2.4 : 1) * CE.clamp(1.3 - dist / 1600, 0.35, 1.1));
           const wallC = CE.mix(CE.vary(CE.pick(orr, P.walls), orr, 0.1), fogC, fade * 0.8), kind = low && h < 12 ? 'house' : h > 40 ? CE.pick(orr, ['curtain', 'grid', 'ribbon']) : CE.pick(orr, ['punched', 'ribbon', 'balcony', 'punched', 'brick']);
           const roofC = low && h < 12 ? CE.mix(CE.vary(CE.pick(orr, P.roofHouse), orr, 0.12), fogC, fade * 0.5) : CE.mix(CE.vary(CE.mul(P.roof, 0.85), orr, 0.1), fogC, fade * 0.5);
-          (rsv ? NOP : CE.ASSETS.tbox)(g, { seed: (Math.abs(bx * 7 + bz * 13) | 0) + 11, lod: 2 }, bx - W / 2, bx + W / 2, bz - Dd / 2, bz + Dd / 2, 0, h, { kind, wall: wallC, glass: CE.mix(CE.pick(orr, P.glass), wallC, 0.35), fh: h > 40 ? 4 : kind === 'house' ? 2.9 : 3.2, bay: 3, lit: 0.3, roof: roofC });
-          if (low && h < 12 && !rsv) g.gable('wall', bx - W / 2, bz - Dd / 2, bx + W / 2, bz + Dd / 2, h, 1.8, W > Dd, roofC, wallC); /* pitched roofs on the houses */
-          if (!rsv) nB++;
+          const skipB = onRsv(bx, bz, W / 2, Dd / 2); (skipB ? NOP : CE.ASSETS.tbox)(g, { seed: (Math.abs(bx * 7 + bz * 13) | 0) + 11, lod: 2 }, bx - W / 2, bx + W / 2, bz - Dd / 2, bz + Dd / 2, 0, h, { kind, wall: wallC, glass: CE.mix(CE.pick(orr, P.glass), wallC, 0.35), fh: h > 40 ? 4 : kind === 'house' ? 2.9 : 3.2, bay: 3, lit: 0.3, roof: roofC });
+          if (low && h < 12 && !skipB) g.gable('wall', bx - W / 2, bz - Dd / 2, bx + W / 2, bz + Dd / 2, h, 1.8, W > Dd, roofC, wallC); /* pitched roofs on the houses */
+          if (!skipB) nB++;
         }
       }
-      for (let k = 0, nT = low ? 5 : 2; k < nT; k++) (rsv ? NOP : gtree)(cx + (orr() - 0.5) * (x1 - x0 - 30), 0.03, cz + (orr() - 0.5) * (z1 - z0 - 30), 0.75 + orr() * 0.4, orr() < 0.25 ? 'cherry' : 'park'); /* courtyard and garden trees */
+      for (let k = 0, nT = low ? 5 : 2; k < nT; k++) (rsv ? (x, y, z, ...r) => onRsv(x, z, 3, 3) ? null : gtree(x, y, z, ...r) : gtree)(cx + (orr() - 0.5) * (x1 - x0 - 30), 0.03, cz + (orr() - 0.5) * (z1 - z0 - 30), 0.75 + orr() * 0.4, orr() < 0.25 ? 'cherry' : 'park'); /* courtyard and garden trees */
     }
     out.outskirtsBuildings = nB;
   }

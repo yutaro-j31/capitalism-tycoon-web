@@ -23,6 +23,35 @@ CE.PROFILES.tokyo = {
     { id: 'qa-pair', at: [-600, 260], district: 'tama', zone: 'res', minArea: 500, maxArea: 2600, pair: true },
     { id: 'qa-bay', at: [540, -40], district: 'bay', zone: 'ind', minArea: 1200, maxArea: 9000 },
   ],
+  /* Phase 5E OD5CD-01, tier 3: reserve sites (予備区画) for large rev85 sites. Each is a whole block of the outskirts street grid
+     just outside the detailed plan (cell = [column, row] of that grid; half = one side of a block cut along its street).
+     zone fixes the use like a verification site; look is what stands there until the economy uses it. Data only:
+     the generator checks every site against water, arterials, rails, parks and the plan, and drops one that fails. */
+  reserveSites: [
+    /* industrial (ind): the bay strip north of the plan (half blocks: the other half is crossed by 海岸通り) and the Tama industrial parks */
+    { id: 'r01', cell: [17, 8], half: 'e', front: 'S', zone: 'ind', look: 'yard', name: '湾岸北・物流予備地' },
+    { id: 'r02', cell: [17, 9], half: 'e', front: 'S', zone: 'ind', look: 'yard', name: '湾岸北・倉庫予備地' },
+    { id: 'r03', cell: [6, 9], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・工業団地 A' },
+    { id: 'r04', cell: [5, 9], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・工業団地 B' },
+    { id: 'r05', cell: [9, 9], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・物流団地' },
+    { id: 'r06', cell: [6, 8], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・工業団地 C' },
+    { id: 'r07', cell: [5, 8], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・工業団地 D' },
+    /* commercial (com): half blocks south of 芝・港区 and north of 神田, and roadside retail blocks in south Tama */
+    { id: 'r08', cell: [15, 19], half: 'e', front: 'S', zone: 'com', look: 'parking', name: '芝浦・再開発予備地 A' },
+    { id: 'r09', cell: [15, 20], half: 'e', front: 'N', zone: 'com', look: 'parking', name: '芝浦・再開発予備地 B' },
+    { id: 'r10', cell: [15, 8], half: 'e', front: 'S', zone: 'com', look: 'parking', name: '神田北・再開発予備地' },
+    { id: 'r11', cell: [9, 19], front: 'S', zone: 'com', look: 'parking', name: '多摩南・商業予備地 A' },
+    { id: 'r12', cell: [9, 20], front: 'N', zone: 'com', look: 'parking', name: '多摩南・商業予備地 B' },
+    /* residential (res): Tama west and south */
+    { id: 'r13', cell: [4, 10], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 A' },
+    { id: 'r14', cell: [4, 14], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 B' },
+    { id: 'r15', cell: [4, 15], front: 'E', zone: 'res', look: 'construction', name: '多摩西・団地予備地' },
+    { id: 'r16', cell: [4, 18], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 C' },
+    { id: 'r17', cell: [4, 19], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 D' },
+    { id: 'r18', cell: [5, 19], front: 'S', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 A' },
+    { id: 'r19', cell: [6, 19], front: 'S', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 B' },
+    { id: 'r20', cell: [4, 9], front: 'S', zone: 'res', look: 'construction', name: '多摩北・住宅予備地' },
+  ],
   view: { x0: -800, x1: 600, z0: -330, z1: 330 }, /* camera limits */
   core: { x0: -560, x1: 600, z0: -290, z1: 340 }, /* what the portrait overview frames: the seven core districts */
   plan: { x0: -860, x1: 650, z0: -370, z1: 370 }, /* detailed area (raster) */

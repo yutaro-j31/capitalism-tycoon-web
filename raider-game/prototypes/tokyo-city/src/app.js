@@ -46,7 +46,7 @@
   if (/[?&#]style=([ABC])/.test(location.href)) st.style = RegExp.$1;
   if (/[?&#]time=(day|dusk|night)/.test(location.href)) st.time = RegExp.$1;
   const persist = () => { try { localStorage.setItem('cityproto' + CE.STORE, JSON.stringify({ style: st.style, time: st.time, labels: st.labels, markers: st.markers, anim: st.anim })); } catch (e) { /* ignore */ } };
-  const V = PROFILE.view;
+  let V = PROFILE.view; /* Phase 5E: widened after generation so the camera can reach the reserve sites (the profile's view is unchanged) */
   const camS = { tx: -40, tz: -20, yaw: Math.PI / 4, pitch: Math.atan(1 / Math.SQRT2), span: 620 };
   const HOME = Object.assign({}, camS);
   let city = null, rt = null, env = null, dirty = true;
@@ -185,6 +185,7 @@
     if (styleId === 'B') env = CE.makeEnv(renderer, '#9fb8cf', '#dfe7ec', '#6f6a62');
     const t0 = performance.now();
     city = CE.generate(PROFILE, styleId, { envMap: env, renderer, state: STATE_VIEW }); /* a live view: CS can be replaced (reset / import) without regenerating */ LOD = -1; LM.cur.clear();
+    { const rs = city.lots.filter(l => l.reserve); V = rs.length ? { x0: Math.min(PROFILE.view.x0, ...rs.map(l => l.cx)), x1: Math.max(PROFILE.view.x1, ...rs.map(l => l.cx)), z0: Math.min(PROFILE.view.z0, ...rs.map(l => l.cz)), z1: Math.max(PROFILE.view.z1, ...rs.map(l => l.cz)) } : PROFILE.view; }
     const mig = CE.migrateState(CS, city, PROFILE); if (mig.moved || mig.unplaced.length) { city.rebuildParcels(Object.keys(CS.parcels)); saveState(); }
     for (const gr of city.groups.values()) gr.meshes.flat().forEach(m => city.root.add(m)); for (const sp of city.supers.values()) sp.meshes.forEach(m => city.root.add(m));
     resolveFacilities();
@@ -598,6 +599,9 @@
       for (const l of low) { const row = [l]; let w = l.w, a = l.w * l.d;
         for (let n = 2; n <= 8; n++) { const q = right(row[row.length - 1]); if (!q || row.includes(q)) break; row.push(q); w += q.w; a += q.w * q.d; const d = Math.min(...row.map(x => x.d));
           if (n >= 3 && a >= 450 && aspect(w, d) <= 8) { const ids = row.map(x => x.id); list.push({ id: 'chain:' + ids.join('+'), parcels: ids, area: Math.round(a), frontage: +w.toFixed(1), depth: +d.toFixed(1), district: did(l), zone: null, heightCap: Math.min(...row.map(x => cap(x) || 1e9)) === 1e9 ? null : Math.min(...row.map(x => cap(x) || 1e9)), kind: 'chain', tier: 2 }); } } }
+      /* Phase 5E OD5CD-01, tier 3: the reserve sites (予備区画) just outside the plan, one parcel each, with the use fixed by the profile.
+         Their parcels are new lots that no tier-1 / tier-2 candidate touches, so the earlier tiers (IDs and parcels) are unchanged. */
+      for (const l of city.lots) if (l.reserve && !l.origin) list.push({ id: l.id, parcels: [l.id], area: Math.round(l.w * l.d), frontage: +l.w.toFixed(1), depth: +l.d.toFixed(1), district: did(l), zone: l.zone, heightCap: cap(l), kind: 'reserve-' + l.type, tier: 3 });
       list.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0); devCands = { layout: PROFILE.layoutVersion, list }; return JSON.parse(JSON.stringify(list));
     },
     /* owners known only to the read-only bridge (rev85 companies): names for the panels, never saved */
