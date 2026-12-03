@@ -861,7 +861,15 @@ CE.generate = function (profile, styleId, opts) {
     for (let L = 0; L < 3; L++) {
       const G = Gs[L]; G.frame(l.cx, l.cz, l.rot, l.base); G.translate(0, 0, l.off); G.ao = true; G.aoY = l.base;
       if (found) G.box('wall', -l.bw / 2 - 0.4, l.hmin - l.base - 0.3, -l.bd / 2 - 0.4, l.bw / 2 + 0.4, 0.06, l.bd / 2 + 0.4, CE.mul(P.bank, 0.92), null, 1); /* retaining plinth on slopes */
-      const r = fn(G, ctxFor(sb, L, G, bag), b) || { h: 10 }; if (!res) res = r;
+      let r;
+      if (l.pool3 && !l.vacant && md.type === l.type) { /* Phase 5E: an untouched reserve site (up to 10,000 m²). Yard / parking / hoarding are drawn per metre, so over the whole
+           site they cost ten normal lots (E09). The whole site is graded land with a rope fence (the vacant-lot model); the site's look stands in one corner
+           (at most 40 x 32 m, the back left, away from the street), drawn with the site's own random stream as before */
+        const cxV = ctxFor(sb ^ 0x9e3779b9, L, G, bag); CE.ASSETS.types.vacant(G, cxV, b);
+        const w2 = Math.min(b.w - 4, 40), d2 = Math.min(b.d - 4, 32), dx = -(b.w - w2) / 2 + 2, dz = -(b.d - d2) / 2 + 2;
+        G.translate(dx, 0, dz); r = fn(G, ctxFor(sb, L, G, bag), Object.assign({}, b, { w: w2, d: d2, lot: { w: w2, d: d2, off: 0 } })) || { h: 10 }; G.translate(-dx, 0, -dz); }
+      else r = fn(G, ctxFor(sb, L, G, bag), b) || { h: 10 };
+      if (!res) res = r;
       if (L < 2 && ov) overlays(G, L, l, ov, r);
       if (logo && r.h > 9 && md.type !== 'construction' && md.type !== 'devsite') { /* the owner's sign on the roof edge, facing the street (changes with ownership / acquisition) */
         const c = CE.C(logo.color), sw = Math.min(l.bw * 0.62, 16), zz = l.bd / 2 - 1.2;
