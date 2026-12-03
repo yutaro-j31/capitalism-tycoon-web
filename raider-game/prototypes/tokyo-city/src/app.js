@@ -173,7 +173,7 @@
   const hooks = { panel: null, pickMode: null, afterRefresh: null, onWeek: null };
   const sel = { rec: null, box: null, ring: null, prev: null }; let occDirty = false, occT = 0;
   async function build(styleId) {
-    const ld = $('#loading'); ld.hidden = false; $('#loading-msg').textContent = `東京を生成しています（${CE.STYLES[styleId].name}）`;
+    const ld = $('#loading'); ld.hidden = false; $('#loading-msg').textContent = `${PROFILE.name}を生成しています（${CE.STYLES[styleId].name}）`;
     await new Promise(r => setTimeout(r, 30));
     if (rt) { if (staleGL) scene.remove(rt.group); else rt.dispose(); rt = null; }
     if (city) { scene.remove(city.root); if (!staleGL) CE.disposeTree(city.root); city = null; }
@@ -645,6 +645,6 @@
     render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } for (let k = 0; k < 3; k++) { while (LM.pending) updateLOD(); renderer.render(scene, cam); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE !== 'chunk' || st.forceLod != null || LM.stats.tris + LM.other <= LM.target + 8000 || LM.stats.tris <= 70000) break; updateLOD(); } placeMarkers(); }, ready: false,
   };
   /* boot */
-  $('#date').textContent = dateTxt(); syncSettings();
+  $('#date').textContent = dateTxt(); syncSettings(); if (PROFILE.id !== 'tokyo') $('#cityname').textContent = PROFILE.name;
   build(st.style).then(() => { resize(); if (portrait()) { Object.assign(camS, overviewCam()); Object.assign(HOME, camS); applyCam(); } requestAnimationFrame(frame); window.__cityReady = true; }).catch(e => fatal('都市の生成に失敗しました', String(e && e.stack || e)));
 })();

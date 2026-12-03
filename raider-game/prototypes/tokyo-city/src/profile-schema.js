@@ -14,7 +14,7 @@ CE.PROFILE_SCHEMA_VERSION = 2;
 CE.CITY_ID_MAP = { tokyo: 'tyo', 'qa-ny': 'nyc', 'qa-hk': 'hkg', 'qa-ldn': 'lon' };
 CE.PROFILE_SCHEMA = {
   required: ['id', 'name', 'seed', 'layoutVersion', 'plan', 'view', 'coast', 'river', 'roads', 'districts', 'facilities', 'entities'],
-  defaults: { schema: 2, gameCityId: null, vacantSites: [], roadGraph: null, curves: [], islands: [], canals: [], parks: [], plazas: [], decks: [], rails: [], ports: [], landmarks: [], terrain: null, expressway: null, bridge: null, shotengai: null, palace: null, core: null,
+  defaults: { schema: 2, gameCityId: null, vacantSites: [], roadGraph: null, rotGrid: [], curves: [], islands: [], canals: [], parks: [], plazas: [], decks: [], rails: [], ports: [], landmarks: [], terrain: null, expressway: null, bridge: null, shotengai: null, palace: null, core: null,
     style: { regional: 'japan', drive: 'left' } },
   district: { required: ['id', 'name', 'area', 'mix', 'lot', 'height'], defaults: { setback: { front: [0, 0], side: [0, 0], rear: [0, 0] }, yard: 'none', roads: {}, green: { street: 'street', density: 1 }, blend: 30, res: false, utility: false } },
   roadClasses: ['arterial', 'general', 'local', 'alley'],
@@ -62,6 +62,7 @@ CE.validateProfile = function (p) {
     if (!(Array.isArray(v.at) && v.at.length === 2 && v.at.every(num))) E.push(`更地 ${v.id} の at が不正`); else if (p.plan && (v.at[0] < p.plan.x0 || v.at[0] > p.plan.x1 || v.at[1] < p.plan.z0 || v.at[1] > p.plan.z1)) E.push(`更地 ${v.id} が plan の外`);
     if (v.district && !ids.has(v.district)) E.push(`更地 ${v.id} の地区 ${v.district} がない`); if (v.minArea != null && v.maxArea != null && !(v.minArea < v.maxArea)) E.push(`更地 ${v.id} の面積範囲が不正`); }
   if ((p.vacantSites || []).length && (p.vacantSites.length < 1 || p.vacantSites.length > 12)) W.push('更地の数は検証用に 4〜8 件程度を推奨');
+  for (const gq of p.rotGrid || []) { const ok2 = a => Array.isArray(a) && a.length === 2 && a.every(num); if (!(num(gq.cx) && num(gq.cz) && num(gq.rot) && ok2(gq.len) && ok2(gq.step) && gq.step.every(v => v >= 12) && Array.isArray(gq.cls) && gq.cls.every(c => S.roadClasses.includes(c)))) E.push(`回転グリッド ${gq.name || ''} には cx・cz・rot・len[2]・step[2](≥12m)・cls[2] が必要`); }
   if (p.roadGraph) { const g = p.roadGraph, nn = (g.nodes || []).length; if (!nn || !Array.isArray(g.edges)) E.push('roadGraph には nodes と edges が必要'); for (const e of g.edges || []) { if (!(e[0] >= 0 && e[0] < nn && e[1] >= 0 && e[1] < nn && e[0] !== e[1])) E.push(`roadGraph の辺 ${JSON.stringify(e)} が不正`); if (e[2] && !S.roadClasses.includes(e[2])) E.push(`roadGraph の辺の cls ${e[2]} は不明`); } }
   return { ok: E.length === 0, errors: E, warnings: W };
 };

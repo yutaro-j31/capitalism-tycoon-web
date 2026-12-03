@@ -70,7 +70,16 @@ CE.generate = function (profile, styleId, opts) {
   const rasterRoad = (r, only) => { if (r.sw > 0) { const a = rrect(r, -r.tot, -r.half), b = rrect(r, r.half, r.tot); ras.fill(a[0], a[1], a[2], a[3], LU.WALK, only); ras.fill(b[0], b[1], b[2], b[3], LU.WALK, only); } const c = rrect(r, -r.half, r.half); ras.fill(c[0], c[1], c[2], c[3], LU.ROAD, only ? only.concat([LU.WALK, LU.ROAD]) : null); };
   for (const r of roads) rasterRoad(r);
   /* diagonal and curved roads (polylines): carriageway over everything but water, sidewalks over free land */
-  const curves = (profile.curves || []).map(cv => { const d = CE.ROAD[cv.cls]; let pts = cv.pts; if (cv.fn) { pts = []; for (let x = cv.fn.x0; x <= cv.fn.x1 + 0.1; x += 10) pts.push([x, cv.fn.z + cv.fn.amp * Math.sin((x - cv.fn.x0) / cv.fn.len)]); }
+  /* road shapes beyond the axis grid (schema v2): a rotated grid (rotGrid) and an irregular road graph (roadGraph: nodes + edges,
+     T-junctions where an edge ends on another). Both become polyline roads, so lots, sidewalks and lanes come from the same code. */
+  const DRIVE = (profile.style && profile.style.drive) === 'right' ? -1 : 1; out.drive = DRIVE > 0 ? 'left' : 'right'; /* +1: keep left (Japan, UK, HK) */
+  const extraCurves = [];
+  for (const gq of profile.rotGrid || []) { const c = Math.cos(gq.rot), sn = Math.sin(gq.rot), P2 = (u, v) => [gq.cx + u * c - v * sn, gq.cz + u * sn + v * c], [Lu, Lv] = gq.len, [su, sv] = gq.step;
+    for (let v = -Lv / 2; v <= Lv / 2 + 0.1; v += sv) extraCurves.push({ name: `${gq.name || 'grid'} 通り ${Math.round(v)}`, cls: gq.cls[0], pts: [P2(-Lu / 2, v), P2(Lu / 2, v)], grid: true });
+    for (let u = -Lu / 2; u <= Lu / 2 + 0.1; u += su) extraCurves.push({ name: `${gq.name || 'grid'} 横 ${Math.round(u)}`, cls: gq.cls[1], pts: [P2(u, -Lv / 2), P2(u, Lv / 2)], grid: true }); }
+  if (profile.roadGraph) { const G2 = profile.roadGraph; G2.edges.forEach((e, i) => extraCurves.push({ name: (G2.names && G2.names[i]) || `道 ${i + 1}`, cls: e[2] || 'local', pts: [G2.nodes[e[0]]].concat(e[3] || [], [G2.nodes[e[1]]]), graph: true }));
+    const deg = G2.nodes.map(() => 0); for (const e of G2.edges) { deg[e[0]]++; deg[e[1]]++; } out.graphJunctions = { T: deg.filter(d => d === 3).length, X: deg.filter(d => d >= 4).length, ends: deg.filter(d => d === 1).length }; }
+  const curves = (profile.curves || []).concat(extraCurves).map(cv => { const d = CE.ROAD[cv.cls]; let pts = cv.pts; if (cv.fn) { pts = []; for (let x = cv.fn.x0; x <= cv.fn.x1 + 0.1; x += 10) pts.push([x, cv.fn.z + cv.fn.amp * Math.sin((x - cv.fn.x0) / cv.fn.len)]); }
     const dense = []; for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let k = 0; k < n; k++) dense.push([CE.lerp(a[0], b[0], k / n), CE.lerp(a[1], b[1], k / n)]); } dense.push(pts[pts.length - 1]);
     return Object.assign({ tot: d.cw / 2 + d.sw, half: d.cw / 2, dense }, d, cv, { pts }); });
   const segD = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz || 1, t = CE.clamp(((x - a[0]) * dx + (z - a[1]) * dz) / L2, 0, 1); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t); };
@@ -364,11 +373,11 @@ CE.generate = function (profile, styleId, opts) {
   for (const isl of islands) { const ip = [], r = 22; for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, q = Math.floor(i / 16) % 4; const cx = q === 0 || q === 3 ? isl.x1 - r : isl.x0 + r, cz = q < 2 ? isl.z1 - r : isl.z0 + r; ip.push([cx + Math.cos(a) * r, cz + Math.sin(a) * r]); } addShape(ip, P.ground); }
   /* terrain mesh: rows of cells; flat runs merge into one quad, slopes stay finely tessellated; tiled for culling */
   if (Ter) {
-    const [tx0, tz0, tx1, tz1] = Ter.rect, xs = []; for (let x = tx0; x < -480; x += 16) xs.push(x); for (let x = -480; x < tx1; x += 8) xs.push(x); xs.push(tx1);
+    const [tx0, tz0, tx1, tz1] = Ter.rect, xs = []; const fineFrom = Ter.spec.fineFrom != null ? Ter.spec.fineFrom : tx0; for (let x = tx0; x < fineFrom; x += 16) xs.push(x); for (let x = fineFrom; x < tx1; x += 8) xs.push(x); xs.push(tx1);
     const zs = []; for (let z = tz0; z < tz1; z += 8) zs.push(z); zs.push(tz1);
     const tiles = new Map(), tileOf = (x, z) => Math.floor(x / 240) + ',' + Math.floor(z / 240);
     const nrm = (x, z) => { const gx = H(x + 0.8, z) - H(x - 0.8, z), gz = H(x, z + 0.8) - H(x, z - 0.8), l = Math.hypot(gx / 1.6, 1, gz / 1.6); return [-gx / 1.6 / l, 1 / l, -gz / 1.6 / l]; };
-    const col = (x, z) => { const h = H(x, z), t = h > 0 ? 0.9 + Math.min(0.16, h * 0.006) : 1; return CE.mul(CE.mix(P.ground, P.grass, 0.22 * CE.smooth(-470, -560, x)), t); };
+    const col = (x, z) => { const h = H(x, z), t = h > 0 ? 0.9 + Math.min(0.16, h * 0.006) : 1; return CE.mul(CE.mix(P.ground, P.grass, Ter.spec.grassX ? 0.22 * CE.smooth(Ter.spec.grassX[0], Ter.spec.grassX[1], x) : 0), t); };
     for (let j = 0; j + 1 < zs.length; j++) {
       const za = zs[j], zb = zs[j + 1];
       let i = 0;
@@ -434,7 +443,7 @@ CE.generate = function (profile, styleId, opts) {
       if (e - s > 40) for (let q = s + 18; q < e - 10; q += 26) { if (r.axis === 'v') g.box('wall', r.at - r.tot + 1, WL - 0.4, q - 1.2, r.at + r.tot - 1, -1.4, q + 1.2, CE.mul(P.bank, 0.92), null, 1); else g.box('wall', q - 1.2, WL - 0.4, r.at - r.tot + 1, q + 1.2, -1.4, r.at + r.tot - 1, CE.mul(P.bank, 0.92), null, 1); }
       s = e;
     }
-    /* markings, crosswalks, stop lines (left-hand traffic: the incoming half is on the driver's left) */
+    /* markings, crosswalks, stop lines (the incoming half follows style.drive) */
     if (D.markings <= 0 || r.pedestrian) continue;
     const segs = []; cur = a; for (const x of xs) { const c0 = x.at - x.c.tot - (x.i.signal ? 6.5 : 1), c1 = x.at + x.c.tot + (x.i.signal ? 6.5 : 1); if (c0 > cur) segs.push([cur, c0]); cur = Math.max(cur, c1); } if (cur < b) segs.push([cur, b]);
     const M = P.mark;
@@ -456,7 +465,7 @@ CE.generate = function (profile, styleId, opts) {
         if ((dir < 0 && lo < r.a) || (dir > 0 && hi > r.b)) continue;
         for (let o = -r.half + 0.6; o < r.half - 0.5; o += 0.9) rq(r, o, o + 0.45, lo, hi, Ylane + 0.012, 'mark', M);
         const s0 = x.at + dir * (x.c.tot + 6.2), sl = [Math.min(s0, s0 + dir * 0.45), Math.max(s0, s0 + dir * 0.45)];
-        const incoming = (r.axis === 'v') ? (dir < 0 ? 1 : -1) : (dir < 0 ? -1 : 1);
+        const incoming = DRIVE * ((r.axis === 'v') ? (dir < 0 ? 1 : -1) : (dir < 0 ? -1 : 1)); /* the stop line spans the lanes that arrive at the junction (left half in left-hand traffic) */
         rq(r, incoming > 0 ? r.median / 2 : -r.half + 0.3, incoming > 0 ? r.half - 0.3 : -r.median / 2, sl[0], sl[1], Ylane + 0.012, 'mark', M);
       }
     }
@@ -512,6 +521,41 @@ CE.generate = function (profile, styleId, opts) {
       if (r.cls === 'arterial' && D.mullStep === 1) for (let s = s0 + 2; s < s1 - 2; s += 30) { const L = Math.min(18, s1 - 2 - s); const gx = r.axis === 'v' ? r.at + sg * (r.half + 0.35) : s, gz = r.axis === 'v' ? s : r.at + sg * (r.half + 0.35); if (!inPlan(gx, gz, -2)) continue; g.setTile(gx, gz); if (r.axis === 'v') g.box('furn', gx - 0.06, Ywalk + 0.5, s, gx + 0.06, Ywalk + 0.8, s + L, CE.C('#f2f2ee'), null, 0); else g.box('furn', s, Ywalk + 0.5, gz - 0.06, s + L, Ywalk + 0.8, gz + 0.06, CE.C('#f2f2ee'), null, 0); }
     }
   }
+  /* bus stops on the kerb of the travel direction (left kerb in left-hand traffic, right kerb in right-hand): one per direction per main road */
+  out.busStops = [];
+  for (const r of roads) {
+    if (r.proc || r.pedestrian || !r.walkIvals || !(r.cls === 'arterial' || r.cls === 'general')) continue;
+    const lo = r.axis === 'v' ? pl.z0 + 8 : pl.x0 + 8, hi = r.axis === 'v' ? pl.z1 - 8 : pl.x1 - 8;
+    const iv = r.walkIvals.map(([a, b]) => [Math.max(a, lo), Math.min(b, hi)]).filter(([a, b]) => b - a > 40).sort((p, q) => (q[1] - q[0]) - (p[1] - p[0]))[0]; if (!iv) continue;
+    for (const dir of [1, -1]) {
+      const side = DRIVE * (r.axis === 'v' ? (dir > 0 ? 1 : -1) : (dir > 0 ? -1 : 1)), off = r.half + Math.min(r.sw - 0.6, 1.6);
+      let x = 0, z = 0, ok = false;
+      for (const f of [0.62, 0.45, 0.78, 0.3, 0.9]) { const sAt = dir > 0 ? iv[0] + (iv[1] - iv[0]) * f : iv[1] - (iv[1] - iv[0]) * f; x = r.axis === 'v' ? r.at + side * off : sAt; z = r.axis === 'v' ? sAt : r.at + side * off; if (inPlan(x, z, -6) && ras.get(x, z) === LU.WALK && (r.axis === 'v' ? ras.get(x, z - 3) === LU.WALK && ras.get(x, z + 3) === LU.WALK : ras.get(x - 3, z) === LU.WALK && ras.get(x + 3, z) === LU.WALK)) { ok = true; break; } }
+      if (!ok) continue;
+      const yaw = r.axis === 'v' ? (side > 0 ? -Math.PI / 2 : Math.PI / 2) : (side > 0 ? Math.PI : 0), y0 = Ywalk; g.setTile(x, z); g.push(); g.frame(x, z, yaw, y0); /* base geometry drapes: y is relative to the ground */
+      g.box('furn', -2.2, 2.4, -0.2, 2.2, 2.55, 1.3, CE.mul(metal, 0.9), null, 0); for (const px of [-2, 2]) g.box('furn', px - 0.06, 0, 1.1, px + 0.06, 2.4, 1.2, metal, null, 1);
+      g.box('glass', -2, 0.3, 1.15, 2, 2.3, 1.2, CE.C('#a9c6d6'), null, 0); g.box('furn', -1.4, 0.45, 0.6, 1.4, 0.55, 1.0, CE.C('#7b6a55'), null, 1);
+      g.box('furn', 2.6, 0, -0.1, 2.72, 2.6, 0.02, metal, null, 1); g.box('furn', 2.3, 2.2, -0.12, 3.0, 2.9, 0.04, CE.C('#2f6fb3'), null, 0); g.pop();
+      out.busStops.push({ road: r.id, cls: r.cls, axis: r.axis, dir, side, x: +x.toFixed(1), z: +z.toFixed(1) });
+    }
+  }
+  /* retaining walls along terrace risers (stepped lots): runs of 4 m segments, broken at roads / rail / water */
+  out.retainingWalls = { runs: 0, segs: 0, len: 0 };
+  if (Ter && Ter.risers && Ter.risers.length) g.terrain = null; /* walls use absolute heights */
+  if (Ter && Ter.risers) for (const rs of Ter.risers) {
+    const f = rs.f, [x0, z0, x1, z1] = f.rect, along = Math.abs(f._d[0]) > Math.abs(f._d[1]) ? 'z' : 'x', sg = along === 'z' ? Math.sign(f._d[0]) : Math.sign(f._d[1]);
+    const pos = sg * rs.at, a0 = along === 'x' ? x0 : z0, a1 = along === 'x' ? x1 : z1; let open = false;
+    const feA = Array.isArray(f._fe) ? (along === 'x' ? f._fe[0] : f._fe[1]) : f._fe; for (let s0 = a0 + feA * 0.5; s0 + 4 <= a1 - feA * 0.5; s0 += 4) {
+      const xm = along === 'x' ? s0 + 2 : pos, zm = along === 'x' ? pos : s0 + 2, v = ras.get(xm, zm);
+      if (!inPlan(xm, zm, -2) || v === LU.ROAD || v === LU.WALK || v === LU.RAIL || v === LU.WATER) { open = false; continue; }
+      const lo = H(xm - f._d[0] * 2, zm - f._d[1] * 2), hi = H(xm + f._d[0] * 2, zm + f._d[1] * 2); if (hi - lo < 0.6) { open = false; continue; }
+      g.setTile(xm, zm); const c = CE.mul(P.bank, 0.85);
+      if (along === 'x') g.box('wall', s0, lo - 0.4, pos - 0.35 * sg - 0.2, s0 + 4, hi + 0.5, pos - 0.35 * sg + 0.2, c, null, 1);
+      else g.box('wall', pos - 0.35 * sg - 0.2, lo - 0.4, s0, pos - 0.35 * sg + 0.2, hi + 0.5, s0 + 4, c, null, 1);
+      if (!open) out.retainingWalls.runs++; open = true; out.retainingWalls.segs++; out.retainingWalls.len += 4;
+    }
+  }
+  g.terrain = Ter;
   /* traffic signals: Japanese horizontal three-lamp heads on mast arms */
   const lampDefs = [];
   for (const i of inter) {
@@ -848,7 +892,7 @@ CE.generate = function (profile, styleId, opts) {
     const lo = Math.max(r.a, (r.axis === 'v' ? pl.z0 : pl.x0) - 80), hi = Math.min(r.b, (r.axis === 'v' ? pl.z1 : pl.x1) + 80);
     const stops = crossOf(r).filter(x => x.i.signal);
     for (const dir of [1, -1]) for (let k = 0; k < r.lanes; k++) {
-      const off = r.median / 2 + (k + 0.5) * r.laneW, side = r.axis === 'v' ? (dir > 0 ? 1 : -1) : (dir > 0 ? -1 : 1);
+      const off = r.median / 2 + (k + 0.5) * r.laneW, side = DRIVE * (r.axis === 'v' ? (dir > 0 ? 1 : -1) : (dir > 0 ? -1 : 1));
       out.lanes.push({ road: r, axis: r.axis, at: r.at + side * off, a: lo, b: hi, dir, y: Ylane, stops: stops.map(x => ({ s: dir > 0 ? (x.at - x.c.tot - 6.6) - lo : hi - (x.at + x.c.tot + 6.6), i: x.i })).filter(q => q.s > 0).sort((p, q) => p.s - q.s), len: hi - lo, cls: r.cls });
     }
   }
@@ -856,13 +900,13 @@ CE.generate = function (profile, styleId, opts) {
     const poly = exPts.concat([[br.xb + 40, br.deck + 1.4, br.z]]);
     for (const dir of [1, -1]) for (const o of [1.9, 5.3]) {
       const src = dir > 0 ? poly : poly.slice().reverse(), pts = [];
-      for (let i = 0; i < src.length; i++) { const a = src[Math.max(0, i - 1)], b = src[Math.min(src.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], L = Math.hypot(dx, dz) || 1; pts.push([src[i][0] + dz / L * o, src[i][1] + 0.05, src[i][2] - dx / L * o]); }
+      for (let i = 0; i < src.length; i++) { const a = src[Math.max(0, i - 1)], b = src[Math.min(src.length - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], L = Math.hypot(dx, dz) || 1; pts.push([src[i][0] + dz / L * o * DRIVE, src[i][1] + 0.05, src[i][2] - dx / L * o * DRIVE]); }
       const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]));
       out.lanes.push({ poly: pts, cum, len: cum[cum.length - 1], stops: [], cls: 'express', dir });
     }
   }
   for (const cv of curves) for (const dir of [1, -1]) for (let k = 0; k < cv.lanes; k++) {
-    const o = cv.median / 2 + (k + 0.5) * cv.laneW, src = dir > 0 ? cv.dense : cv.dense.slice().reverse(), pts = [];
+    const o = DRIVE * (cv.median / 2 + (k + 0.5) * cv.laneW), src = dir > 0 ? cv.dense : cv.dense.slice().reverse(), pts = [];
     for (let i = 0; i < src.length; i++) { const a = src[Math.max(0, i - 1)], b = src[Math.min(src.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1, x = src[i][0] + dz / L * o, z = src[i][1] - dx / L * o; pts.push([x, Ylane + H(x, z), z]); }
     const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]));
     out.lanes.push({ poly: pts, cum, len: cum[cum.length - 1], stops: [], cls: cv.cls, dir });

@@ -436,10 +436,26 @@ CE.makeTerrain = function (spec) {
   const [rx0, rz0, rx1, rz1] = spec.rect, sm = CE.smooth;
   const band = (v, q) => (q[0] === q[1] ? 1 : sm(q[0], q[1], v)) * (q.length > 2 ? 1 - sm(q[2], q[3], v) : 1);
   const F = spec.features.map(f => Object.assign({}, f));
+  /* slope / terrace: a ramp rising along dir across rect (HK-style hillside), feathered to 0 at the rect edges;
+     terrace quantises it into flat steps joined by short steep risers (retaining walls are drawn by the generator) */
+  for (const f of F) if (f.type === 'slope' || f.type === 'terrace') {
+    const [x0, z0, x1, z1] = f.rect, d = f.dir || [0, 1], L = Math.hypot(d[0], d[1]) || 1; f._d = [d[0] / L, d[1] / L];
+    const dots = [[x0, z0], [x1, z0], [x0, z1], [x1, z1]].map(([x, z]) => x * f._d[0] + z * f._d[1]); f._lo = Math.min(...dots); f._hi = Math.max(...dots);
+    f._fe = f.feather || 24; if (f.type === 'terrace') { f._n = Math.max(1, Math.round(f.h / f.step)); f._run = (f._hi - f._lo) / f._n; f._riser = f.riser || 1.2; }
+  }
+  const ramp = (f, x, z) => {
+    const [x0, z0, x1, z1] = f.rect; if (x <= x0 || x >= x1 || z <= z0 || z >= z1) return 0;
+    const [fx, fz] = Array.isArray(f._fe) ? f._fe : [f._fe, f._fe], m = sm(x0, x0 + fx, x) * (1 - sm(x1 - fx, x1, x)) * sm(z0, z0 + fz, z) * (1 - sm(z1 - fz, z1, z)); if (m <= 0) return 0;
+    const t = Math.min(1, Math.max(0, (x * f._d[0] + z * f._d[1] - f._lo) / (f._hi - f._lo)));
+    if (f.type === 'slope') return ((f.base || 0) + f.h * t) * m;
+    const fr = t * f._n, q = Math.min(f._n - 1, Math.floor(fr)), r = fr - q, rr = sm(1 - f._riser / f._run, 1, r);
+    return f.step * (q + rr) * m;
+  };
   const h = (x, z) => {
     if (x <= rx0 || x >= rx1 || z <= rz0 || z >= rz1) return 0;
     let y = 0;
     for (const f of F) {
+      if (f.type === 'slope' || f.type === 'terrace') { const v = ramp(f, x, z); y += v; continue; }
       const m = band(x, f.x) * band(z, f.z); if (m <= 0) continue;
       if (f.type === 'band') y += f.h * m;
       else { let w = f.base; for (const [wx, wz, ph, k] of f.waves) w += f.amp * k * Math.sin(x / wx + ph) * Math.cos(z / wz - ph * 0.7); y += Math.max(0, w) * m; }
@@ -453,5 +469,7 @@ CE.makeTerrain = function (spec) {
     for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) if (h(x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * j / n) > 0) return true;
     return false;
   };
-  return { rect: spec.rect, step: spec.step || 8, h, inside: (x, z) => x > rx0 && x < rx1 && z > rz0 && z < rz1, overlaps, spec };
+  /* terrace risers: the step lines (in world space) where retaining walls stand */
+  const risers = []; for (const f of F) if (f.type === 'terrace') for (let q = 1; q < f._n; q++) risers.push({ f, at: f._lo + q * f._run, k: q, h: f.step });
+  return { rect: spec.rect, step: spec.step || 8, h, risers, inside: (x, z) => x > rx0 && x < rx1 && z > rz0 && z < rz1, overlaps, spec };
 };
