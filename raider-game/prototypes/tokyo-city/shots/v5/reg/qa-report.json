@@ -1,0 +1,246 @@
+{
+ "LAND-01": {
+  "id": "LAND-01",
+  "title": "建物のない売却可能な敷地をタップ",
+  "steps": [
+   "7 区画の更地を CityMap.focus で選択し、パネル表示を確認",
+   "丸の内の更地マーカーを画面上でクリック"
+  ],
+  "expected": "敷地情報を表示し、buildingId=null でもエラーにならない",
+  "result": "成功",
+  "actual": {
+   "parcels": [
+    {
+     "pid": "tokyo.marunouchi.p0010",
+     "focus": true,
+     "sel": "tokyo.marunouchi.p0010",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.ginza.p0077",
+     "focus": true,
+     "sel": "tokyo.ginza.p0077",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.shitamachi.p0165",
+     "focus": true,
+     "sel": "tokyo.shitamachi.p0165",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.tama.p0283",
+     "focus": true,
+     "sel": "tokyo.tama.p0283",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.tama.p0485",
+     "focus": true,
+     "sel": "tokyo.tama.p0485",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.tama.p0484",
+     "focus": true,
+     "sel": "tokyo.tama.p0484",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.bay.p0027",
+     "focus": true,
+     "sel": "tokyo.bay.p0027",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    }
+   ],
+   "tap": {
+    "parcelId": "tokyo.marunouchi.p0010",
+    "buildingId": null
+   },
+   "errors": []
+  },
+  "shots": [
+   "LAND-01.jpg"
+  ]
+ },
+ "LAND-02": {
+  "id": "LAND-02",
+  "title": "道路・公園・水域・非売却地",
+  "steps": [
+   "既存ビル区画・存在しない用地 ID で devBuy / devStart / 分筆を要求",
+   "既存ビルのパネルに用地機能が出ないことを確認",
+   "道路・水域・公園セルはラスタ上で区画ではない"
+  ],
+  "expected": "誤って取得/着工できない",
+  "result": "成功",
+  "actual": {
+   "pidB": "tokyo.nihonbashi.p0036",
+   "tries": {
+    "building": null,
+    "buyNoSite": false,
+    "buyBuildingAsSite": false,
+    "startNoDev": false,
+    "splitBuilding": false,
+    "splitErr": "not-vacant"
+   },
+   "kinds": {
+    "road": [
+     -800,
+     -297
+    ],
+    "water": [
+     -800,
+     -176
+    ],
+    "park": [
+     -800,
+     -143
+    ]
+   },
+   "fnsOnBuilding": [
+    "re.detail",
+    "re.buy",
+    "re.sell",
+    "re.dev"
+   ],
+   "landFnsOnBuilding": [],
+   "unchanged": true,
+   "cash": true
+  },
+  "shots": []
+ },
+ "LAND-03": {
+  "id": "LAND-03",
+  "title": "更地取得・権利調査",
+  "steps": [
+   "投資部門を置く",
+   "丸の内の更地を権利調査つきで取得",
+   "調査中に着工を要求",
+   "2 週進める"
+  ],
+  "expected": "経済判定成功後のみ所有表示を変更、調査中は着工不可",
+  "result": "成功",
+  "actual": {
+   "phaseBeforeBuy": "none",
+   "buy": {
+    "ok": true,
+    "applied": 1,
+    "phase": "dd",
+    "owner": "ent.player",
+    "paid": 32.81
+   },
+   "startDuringDD": {
+    "ok": false,
+    "error": "権利調査中です",
+    "mapSame": true
+   },
+   "planDuringDDfns": [
+    "land.info",
+    "land.progress",
+    "land.plan:locked",
+    "land.qa"
+   ],
+   "after2w": "land",
+   "devId": 1
+  },
+  "shots": [
+   "LAND-03.jpg"
+  ]
+ },
+ "LAND-04": {
+  "id": "LAND-04",
+  "title": "資金不足・ロック・用途違反",
+  "steps": [
+   "投資部門なしで取得（ロック）",
+   "モックの現金を 0.5億 に設定して取得（資金不足、テスト後に戻す）",
+   "商業地に賃貸マンションで着工（用途違反）"
+  ],
+  "expected": "経済/地図とも変更なし、理由を表示",
+  "result": "成功",
+  "actual": {
+   "lock": {
+    "ok": false,
+    "error": "投資部と不動産の機能が必要です（本社に投資部門を置き、「大株主」の段階で不動産が解放されます）",
+    "mapSame": true,
+    "cashSame": true,
+    "econSame": true,
+    "phase": "none"
+   },
+   "cash": {
+    "ok": false,
+    "error": "資金が足りません（32.8億円）",
+    "mapSame": true,
+    "cashSame": true,
+    "phase": "none"
+   },
+   "use": {
+    "ok": false,
+    "error": "商業地には建てられません",
+    "mapSame": true,
+    "cashSame": true
+   }
+  },
+  "shots": []
+ },
+ "LAND-05": {
+  "id": "LAND-05",
+  "title": "建設プレビュー→取消",
+  "steps": [
+   "devPlan（純関数）で計画を取得",
+   "previewPlan でゴーストと適合判定を表示",
+   "clearPreview で取消"
+  ],
+  "expected": "恒久的な差分なし",
+  "result": "成功",
+  "actual": {
+   "plan": {
+    "gfa": 11827,
+    "cost": 65.05,
+    "weeks": 123
+   },
+   "fit": {
+    "ok": true,
+    "capped": false,
+    "typeAdjusted": false,
+    "wantType": "office",
+    "type": "office",
+    "floors": 10,
+    "rawFloors": 10,
+    "heightCap": 200,
+    "footprint": 1344,
+    "h": 42
+   },
+   "shown": true,
+   "after": {
+    "cleared": true,
+    "mapSame": true,
+    "econSame": true,
+    "sceneSame": true
+   }
+  },
+  "shots": [
+   "LAND-05.jpg"
+  ]
+ }
+}
