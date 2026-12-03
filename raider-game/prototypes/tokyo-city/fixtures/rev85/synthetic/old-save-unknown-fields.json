@@ -1,0 +1,1239 @@
+{
+ "provenance": {
+  "kind": "SYNTHETIC",
+  "from": "t3-halt-resume #2 (real)",
+  "edits": "removed schema/siteW/siteK/devSeq/quotes/unlock/adapter and devp haltNeed/haltW/merged; added futureField and devp[0].unknownFlag"
+ },
+ "snapshot": {
+  "source": {
+   "game": "raider-game/index.html",
+   "sha256": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+   "copy": true,
+   "capturedBy": "tests/harness/capture-rev85.js",
+   "browser": "153.0.8010.12",
+   "kind": "real",
+   "timeline": "t3-halt-resume",
+   "step": 2,
+   "label": "halt week 30 (halt=2)",
+   "harnessEdits": [],
+   "fullStateHash": "97d1e8a935a8e04c",
+   "rs": -1948786697
+  },
+  "week": 30,
+  "seed": 4242,
+  "fmt": 7,
+  "stage": 1,
+  "company": "テスト開発",
+  "player": {
+   "cash": 0.24843750000000664,
+   "freeCash": 0.24843750000000664
+  },
+  "cos": [
+   {
+    "id": "C1",
+    "name": "Brightwater Bancorp",
+    "ctrl": null,
+    "dev": false,
+    "city": "nyc"
+   },
+   {
+    "id": "C2",
+    "name": "Orchard Devices",
+    "ctrl": null,
+    "dev": false,
+    "city": "nyc"
+   },
+   {
+    "id": "C3",
+    "name": "Castleton Stores",
+    "ctrl": null,
+    "dev": false,
+    "city": "nyc"
+   },
+   {
+    "id": "C4",
+    "name": "Lakeshore Steelworks",
+    "ctrl": null,
+    "dev": false,
+    "city": "chi"
+   },
+   {
+    "id": "C5",
+    "name": "Prairie Table Foods",
+    "ctrl": null,
+    "dev": false,
+    "city": "chi"
+   },
+   {
+    "id": "C6",
+    "name": "Windgate Airways",
+    "ctrl": null,
+    "dev": false,
+    "city": "chi"
+   },
+   {
+    "id": "C7",
+    "name": "Searchlight Labs",
+    "ctrl": null,
+    "dev": false,
+    "city": "sfo"
+   },
+   {
+    "id": "C8",
+    "name": "Helix Bayworks",
+    "ctrl": null,
+    "dev": false,
+    "city": "sfo"
+   },
+   {
+    "id": "C9",
+    "name": "Voltaic Motors",
+    "ctrl": null,
+    "dev": false,
+    "city": "sfo"
+   },
+   {
+    "id": "C10",
+    "name": "Northbank Financial",
+    "ctrl": null,
+    "dev": false,
+    "city": "tor"
+   },
+   {
+    "id": "C11",
+    "name": "Maplestone Energy",
+    "ctrl": null,
+    "dev": false,
+    "city": "tor"
+   },
+   {
+    "id": "C12",
+    "name": "Mesa Telecom",
+    "ctrl": null,
+    "dev": false,
+    "city": "mex"
+   },
+   {
+    "id": "C13",
+    "name": "Plaza Grande Retail",
+    "ctrl": null,
+    "dev": false,
+    "city": "mex"
+   },
+   {
+    "id": "C14",
+    "name": "Paulista Energia",
+    "ctrl": null,
+    "dev": false,
+    "city": "sao"
+   },
+   {
+    "id": "C16",
+    "name": "Río Plata Shipping",
+    "ctrl": null,
+    "dev": false,
+    "city": "bue"
+   },
+   {
+    "id": "C17",
+    "name": "Thamesgate Capital",
+    "ctrl": null,
+    "dev": false,
+    "city": "lon"
+   },
+   {
+    "id": "C18",
+    "name": "Albion Therapeutics",
+    "ctrl": null,
+    "dev": false,
+    "city": "lon"
+   },
+   {
+    "id": "C19",
+    "name": "Kestrel Telecom",
+    "ctrl": null,
+    "dev": false,
+    "city": "lon"
+   },
+   {
+    "id": "C20",
+    "name": "Maison Lumière",
+    "ctrl": null,
+    "dev": false,
+    "city": "par"
+   },
+   {
+    "id": "C21",
+    "name": "Aéro Céleste",
+    "ctrl": null,
+    "dev": false,
+    "city": "par"
+   },
+   {
+    "id": "C22",
+    "name": "Rheinwerk Motoren",
+    "ctrl": null,
+    "dev": false,
+    "city": "fra"
+   },
+   {
+    "id": "C23",
+    "name": "Mainstadt Bank",
+    "ctrl": null,
+    "dev": false,
+    "city": "fra"
+   },
+   {
+    "id": "C24",
+    "name": "Alpenhof Pharma",
+    "ctrl": null,
+    "dev": false,
+    "city": "zur"
+   },
+   {
+    "id": "C25",
+    "name": "Glacierline Assurance",
+    "ctrl": null,
+    "dev": false,
+    "city": "zur"
+   },
+   {
+    "id": "C26",
+    "name": "Nordvik Shipping",
+    "ctrl": null,
+    "dev": false,
+    "city": "sto"
+   },
+   {
+    "id": "C27",
+    "name": "Fjällsoft",
+    "ctrl": null,
+    "dev": false,
+    "city": "sto"
+   },
+   {
+    "id": "C28",
+    "name": "Dune Petroleum",
+    "ctrl": null,
+    "dev": false,
+    "city": "dxb"
+   },
+   {
+    "id": "C29",
+    "name": "Falcon Gulf Air",
+    "ctrl": null,
+    "dev": false,
+    "city": "dxb"
+   },
+   {
+    "id": "C30",
+    "name": "Oasis Towers Realty",
+    "ctrl": null,
+    "dev": true,
+    "city": "dxb"
+   },
+   {
+    "id": "C31",
+    "name": "Delta Wave Telecom",
+    "ctrl": null,
+    "dev": false,
+    "city": "los"
+   },
+   {
+    "id": "C32",
+    "name": "Highveld Steel & Ore",
+    "ctrl": null,
+    "dev": false,
+    "city": "jnb"
+   },
+   {
+    "id": "C33",
+    "name": "Saffron Infotech",
+    "ctrl": null,
+    "dev": false,
+    "city": "bom"
+   },
+   {
+    "id": "C34",
+    "name": "Monsoon Pharma",
+    "ctrl": null,
+    "dev": false,
+    "city": "bom"
+   },
+   {
+    "id": "C35",
+    "name": "Strait Line Shipping",
+    "ctrl": null,
+    "dev": false,
+    "city": "sin"
+   },
+   {
+    "id": "C36",
+    "name": "Lion Gate Realty",
+    "ctrl": null,
+    "dev": true,
+    "city": "sin"
+   },
+   {
+    "id": "C37",
+    "name": "Victoria Ridge Holdings",
+    "ctrl": null,
+    "dev": true,
+    "city": "hkg"
+   },
+   {
+    "id": "C38",
+    "name": "Pearl Estuary Bank",
+    "ctrl": null,
+    "dev": false,
+    "city": "hkg"
+   },
+   {
+    "id": "C39",
+    "name": "Huangpu Motor Works",
+    "ctrl": null,
+    "dev": false,
+    "city": "sha"
+   },
+   {
+    "id": "C40",
+    "name": "Eastern Bund Steel",
+    "ctrl": null,
+    "dev": false,
+    "city": "sha"
+   },
+   {
+    "id": "C41",
+    "name": "Hanbit Electronics",
+    "ctrl": null,
+    "dev": false,
+    "city": "sel"
+   },
+   {
+    "id": "C42",
+    "name": "Han Riverside Shipbuilding",
+    "ctrl": null,
+    "dev": false,
+    "city": "sel"
+   },
+   {
+    "id": "C43",
+    "name": "Harbourline Telecom",
+    "ctrl": null,
+    "dev": false,
+    "city": "syd"
+   },
+   {
+    "id": "C44",
+    "name": "Outback Ore & Energy",
+    "ctrl": null,
+    "dev": false,
+    "city": "syd"
+   },
+   {
+    "id": "C45",
+    "name": "三つ葉フィナンシャル",
+    "ctrl": null,
+    "dev": false,
+    "city": "tyo"
+   },
+   {
+    "id": "C46",
+    "name": "豊永自動車",
+    "ctrl": null,
+    "dev": false,
+    "city": "tyo"
+   },
+   {
+    "id": "C47",
+    "name": "味ノ匠",
+    "ctrl": null,
+    "dev": false,
+    "city": "tyo"
+   },
+   {
+    "id": "C48",
+    "name": "富嶽システムズ",
+    "ctrl": null,
+    "dev": false,
+    "city": "tyo"
+   },
+   {
+    "id": "C49",
+    "name": "ソラバンク",
+    "ctrl": null,
+    "dev": false,
+    "city": "tyo"
+   },
+   {
+    "id": "C50",
+    "name": "ファストクロス",
+    "ctrl": null,
+    "dev": false,
+    "city": "tyo"
+   },
+   {
+    "id": "C51",
+    "name": "大和製鉄",
+    "ctrl": null,
+    "dev": false,
+    "city": "osa"
+   },
+   {
+    "id": "C52",
+    "name": "道修薬品",
+    "ctrl": null,
+    "dev": false,
+    "city": "osa"
+   },
+   {
+    "id": "C53",
+    "name": "梅北地所",
+    "ctrl": null,
+    "dev": true,
+    "city": "osa"
+   },
+   {
+    "id": "C54",
+    "name": "金鯱モーターズ",
+    "ctrl": null,
+    "dev": false,
+    "city": "ngo"
+   },
+   {
+    "id": "C55",
+    "name": "伊勢湾汽船",
+    "ctrl": null,
+    "dev": false,
+    "city": "ngo"
+   },
+   {
+    "id": "C56",
+    "name": "大空航空",
+    "ctrl": null,
+    "dev": false,
+    "city": "fuk"
+   },
+   {
+    "id": "C57",
+    "name": "那珂川フーズ",
+    "ctrl": null,
+    "dev": false,
+    "city": "fuk"
+   },
+   {
+    "id": "C58",
+    "name": "日の出石油",
+    "ctrl": null,
+    "dev": false,
+    "city": "spk"
+   },
+   {
+    "id": "C59",
+    "name": "しらかば銀行",
+    "ctrl": null,
+    "dev": false,
+    "city": "spk"
+   },
+   {
+    "id": "C60",
+    "name": "Cobalt Ridge Mining",
+    "ctrl": null,
+    "dev": false,
+    "city": "jnb"
+   },
+   {
+    "id": "C61",
+    "name": "Tasmanロジスティクス",
+    "ctrl": null,
+    "dev": false,
+    "city": "sto"
+   },
+   {
+    "id": "C62",
+    "name": "Nordicファーマ",
+    "ctrl": null,
+    "dev": false,
+    "city": "sin"
+   }
+  ],
+  "sites": [
+   {
+    "id": "Lnyc0",
+    "city": "nyc",
+    "k": 0,
+    "n": "ニューヨーク一丁目の用地",
+    "zone": "com",
+    "area": 2414,
+    "far": 8,
+    "pxm2": 0.037542,
+    "risky": false
+   },
+   {
+    "id": "Lnyc1",
+    "city": "nyc",
+    "k": 1,
+    "n": "ニューヨーク東の用地",
+    "zone": "ind",
+    "area": 5616,
+    "far": 1.9,
+    "pxm2": 0.006087,
+    "risky": false
+   },
+   {
+    "id": "Lnyc2",
+    "city": "nyc",
+    "k": 2,
+    "n": "ニューヨーク二丁目の用地",
+    "zone": "res",
+    "area": 2818,
+    "far": 2.6,
+    "pxm2": 0.007708,
+    "risky": false
+   },
+   {
+    "id": "Ltor0",
+    "city": "tor",
+    "k": 0,
+    "n": "トロント港南の用地",
+    "zone": "res",
+    "area": 1048,
+    "far": 3,
+    "pxm2": 0.004045,
+    "risky": false
+   },
+   {
+    "id": "Ltor1",
+    "city": "tor",
+    "k": 1,
+    "n": "トロント東の用地",
+    "zone": "res",
+    "area": 1445,
+    "far": 3.2,
+    "pxm2": 0.00374,
+    "risky": false
+   },
+   {
+    "id": "Lchi0",
+    "city": "chi",
+    "k": 0,
+    "n": "シカゴ西の用地",
+    "zone": "com",
+    "area": 6773,
+    "far": 8.8,
+    "pxm2": 0.011606,
+    "risky": false
+   },
+   {
+    "id": "Lchi1",
+    "city": "chi",
+    "k": 1,
+    "n": "シカゴ港南の用地",
+    "zone": "ind",
+    "area": 3975,
+    "far": 2.1,
+    "pxm2": 0.00188,
+    "risky": false
+   },
+   {
+    "id": "Lchi2",
+    "city": "chi",
+    "k": 2,
+    "n": "シカゴ中央の用地",
+    "zone": "res",
+    "area": 7178,
+    "far": 2.8,
+    "pxm2": 0.002379,
+    "risky": false
+   },
+   {
+    "id": "Lsfo0",
+    "city": "sfo",
+    "k": 0,
+    "n": "サンフランシスコ港南の用地",
+    "zone": "com",
+    "area": 7477,
+    "far": 6.8,
+    "pxm2": 0.030328,
+    "risky": false
+   },
+   {
+    "id": "Lsfo1",
+    "city": "sfo",
+    "k": 1,
+    "n": "サンフランシスコ西の用地",
+    "zone": "ind",
+    "area": 4679,
+    "far": 1.5,
+    "pxm2": 0.004844,
+    "risky": false
+   },
+   {
+    "id": "Lsfo2",
+    "city": "sfo",
+    "k": 2,
+    "n": "サンフランシスコ北口の用地",
+    "zone": "res",
+    "area": 1881,
+    "far": 3.8,
+    "pxm2": 0.004528,
+    "risky": false
+   },
+   {
+    "id": "Lmex0",
+    "city": "mex",
+    "k": 0,
+    "n": "メキシコシティ湾岸の用地",
+    "zone": "com",
+    "area": 418,
+    "far": 6,
+    "pxm2": 0.006846,
+    "risky": false
+   },
+   {
+    "id": "Lmex1",
+    "city": "mex",
+    "k": 1,
+    "n": "メキシコシティ二丁目の用地",
+    "zone": "ind",
+    "area": 1620,
+    "far": 2.4,
+    "pxm2": 0.001102,
+    "risky": false
+   },
+   {
+    "id": "Lsao0",
+    "city": "sao",
+    "k": 0,
+    "n": "サンパウロ中央の用地",
+    "zone": "res",
+    "area": 460,
+    "far": 2,
+    "pxm2": 0.001175,
+    "risky": false
+   },
+   {
+    "id": "Lsao1",
+    "city": "sao",
+    "k": 1,
+    "n": "サンパウロ港南の用地",
+    "zone": "res",
+    "area": 857,
+    "far": 2.4,
+    "pxm2": 0.00108,
+    "risky": false
+   },
+   {
+    "id": "Lbue0",
+    "city": "bue",
+    "k": 0,
+    "n": "ブエノスアイレス一丁目の用地",
+    "zone": "res",
+    "area": 755,
+    "far": 3,
+    "pxm2": 0.001109,
+    "risky": true
+   },
+   {
+    "id": "Lbue1",
+    "city": "bue",
+    "k": 1,
+    "n": "ブエノスアイレス東の用地",
+    "zone": "res",
+    "area": 1958,
+    "far": 2.8,
+    "pxm2": 0.001107,
+    "risky": false
+   },
+   {
+    "id": "Llon0",
+    "city": "lon",
+    "k": 0,
+    "n": "ロンドン湾岸の用地",
+    "zone": "res",
+    "area": 3837,
+    "far": 3,
+    "pxm2": 0.006848,
+    "risky": false
+   },
+   {
+    "id": "Llon1",
+    "city": "lon",
+    "k": 1,
+    "n": "ロンドン中央の用地",
+    "zone": "res",
+    "area": 6635,
+    "far": 3.2,
+    "pxm2": 0.00862,
+    "risky": false
+   },
+   {
+    "id": "Llon2",
+    "city": "lon",
+    "k": 2,
+    "n": "ロンドン北口の用地",
+    "zone": "ind",
+    "area": 6344,
+    "far": 2,
+    "pxm2": 0.007393,
+    "risky": false
+   },
+   {
+    "id": "Lpar0",
+    "city": "par",
+    "k": 0,
+    "n": "パリ東の用地",
+    "zone": "ind",
+    "area": 7024,
+    "far": 1.8,
+    "pxm2": 0.005032,
+    "risky": false
+   },
+   {
+    "id": "Lpar1",
+    "city": "par",
+    "k": 1,
+    "n": "パリ一丁目の用地",
+    "zone": "com",
+    "area": 3822,
+    "far": 8,
+    "pxm2": 0.031263,
+    "risky": false
+   },
+   {
+    "id": "Lpar2",
+    "city": "par",
+    "k": 2,
+    "n": "パリ西の用地",
+    "zone": "res",
+    "area": 7429,
+    "far": 2.2,
+    "pxm2": 0.005054,
+    "risky": false
+   },
+   {
+    "id": "Lfra0",
+    "city": "fra",
+    "k": 0,
+    "n": "フランクフルト北口の用地",
+    "zone": "ind",
+    "area": 6745,
+    "far": 2.3,
+    "pxm2": 0.003076,
+    "risky": false
+   },
+   {
+    "id": "Lfra1",
+    "city": "fra",
+    "k": 1,
+    "n": "フランクフルト西の用地",
+    "zone": "com",
+    "area": 3543,
+    "far": 9.6,
+    "pxm2": 0.018992,
+    "risky": false
+   },
+   {
+    "id": "Lfra2",
+    "city": "fra",
+    "k": 2,
+    "n": "フランクフルト湾岸の用地",
+    "zone": "res",
+    "area": 7150,
+    "far": 3,
+    "pxm2": 0.003358,
+    "risky": true
+   },
+   {
+    "id": "Lzur0",
+    "city": "zur",
+    "k": 0,
+    "n": "チューリッヒ西の用地",
+    "zone": "res",
+    "area": 6790,
+    "far": 3.2,
+    "pxm2": 0.009179,
+    "risky": false
+   },
+   {
+    "id": "Lzur1",
+    "city": "zur",
+    "k": 1,
+    "n": "チューリッヒ港南の用地",
+    "zone": "res",
+    "area": 3588,
+    "far": 3.4,
+    "pxm2": 0.011473,
+    "risky": false
+   },
+   {
+    "id": "Lzur2",
+    "city": "zur",
+    "k": 2,
+    "n": "チューリッヒ東の用地",
+    "zone": "ind",
+    "area": 6385,
+    "far": 2.3,
+    "pxm2": 0.009124,
+    "risky": false
+   },
+   {
+    "id": "Lsto0",
+    "city": "sto",
+    "k": 0,
+    "n": "ストックホルム中央の用地",
+    "zone": "res",
+    "area": 428,
+    "far": 2,
+    "pxm2": 0.003619,
+    "risky": true
+   },
+   {
+    "id": "Lsto1",
+    "city": "sto",
+    "k": 1,
+    "n": "ストックホルム北口の用地",
+    "zone": "res",
+    "area": 1631,
+    "far": 3.8,
+    "pxm2": 0.004897,
+    "risky": false
+   },
+   {
+    "id": "Ldxb0",
+    "city": "dxb",
+    "k": 0,
+    "n": "ドバイ西の用地",
+    "zone": "com",
+    "area": 6167,
+    "far": 8.8,
+    "pxm2": 0.012983,
+    "risky": true
+   },
+   {
+    "id": "Ldxb1",
+    "city": "dxb",
+    "k": 1,
+    "n": "ドバイ北口の用地",
+    "zone": "ind",
+    "area": 3369,
+    "far": 2.1,
+    "pxm2": 0.002626,
+    "risky": false
+   },
+   {
+    "id": "Ldxb2",
+    "city": "dxb",
+    "k": 2,
+    "n": "ドバイ中央の用地",
+    "zone": "res",
+    "area": 6571,
+    "far": 3,
+    "pxm2": 0.00332,
+    "risky": false
+   },
+   {
+    "id": "Llos0",
+    "city": "los",
+    "k": 0,
+    "n": "ラゴス西の用地",
+    "zone": "com",
+    "area": 1066,
+    "far": 6,
+    "pxm2": 0.004417,
+    "risky": false
+   },
+   {
+    "id": "Llos1",
+    "city": "los",
+    "k": 1,
+    "n": "ラゴス北口の用地",
+    "zone": "ind",
+    "area": 668,
+    "far": 2.4,
+    "pxm2": 0.000713,
+    "risky": false
+   },
+   {
+    "id": "Ljnb0",
+    "city": "jnb",
+    "k": 0,
+    "n": "ヨハネスブルグ一丁目の用地",
+    "zone": "com",
+    "area": 944,
+    "far": 9.2,
+    "pxm2": 0.002188,
+    "risky": false
+   },
+   {
+    "id": "Ljnb1",
+    "city": "jnb",
+    "k": 1,
+    "n": "ヨハネスブルグ湾岸の用地",
+    "zone": "ind",
+    "area": 546,
+    "far": 2.2,
+    "pxm2": 0.000353,
+    "risky": false
+   },
+   {
+    "id": "Lbom0",
+    "city": "bom",
+    "k": 0,
+    "n": "ムンバイ東の用地",
+    "zone": "com",
+    "area": 1863,
+    "far": 6.8,
+    "pxm2": 0.015311,
+    "risky": false
+   },
+   {
+    "id": "Lbom1",
+    "city": "bom",
+    "k": 1,
+    "n": "ムンバイ港南の用地",
+    "zone": "ind",
+    "area": 1465,
+    "far": 1.6,
+    "pxm2": 0.002444,
+    "risky": false
+   },
+   {
+    "id": "Lsin0",
+    "city": "sin",
+    "k": 0,
+    "n": "シンガポール港南の用地",
+    "zone": "com",
+    "area": 4726,
+    "far": 8.4,
+    "pxm2": 0.049982,
+    "risky": false
+   },
+   {
+    "id": "Lsin1",
+    "city": "sin",
+    "k": 1,
+    "n": "シンガポール中央の用地",
+    "zone": "ind",
+    "area": 1928,
+    "far": 2,
+    "pxm2": 0.008018,
+    "risky": false
+   },
+   {
+    "id": "Lsin2",
+    "city": "sin",
+    "k": 2,
+    "n": "シンガポール北口の用地",
+    "zone": "res",
+    "area": 5131,
+    "far": 2.8,
+    "pxm2": 0.010062,
+    "risky": false
+   },
+   {
+    "id": "Lhkg0",
+    "city": "hkg",
+    "k": 0,
+    "n": "香港北口の用地",
+    "zone": "com",
+    "area": 1723,
+    "far": 9.6,
+    "pxm2": 0.050932,
+    "risky": true
+   },
+   {
+    "id": "Lhkg1",
+    "city": "hkg",
+    "k": 1,
+    "n": "香港一丁目の用地",
+    "zone": "ind",
+    "area": 4925,
+    "far": 2.3,
+    "pxm2": 0.01019,
+    "risky": false
+   },
+   {
+    "id": "Lhkg2",
+    "city": "hkg",
+    "k": 2,
+    "n": "香港湾岸の用地",
+    "zone": "res",
+    "area": 2127,
+    "far": 3.4,
+    "pxm2": 0.009461,
+    "risky": false
+   },
+   {
+    "id": "Lsha0",
+    "city": "sha",
+    "k": 0,
+    "n": "上海東の用地",
+    "zone": "com",
+    "area": 4466,
+    "far": 6.4,
+    "pxm2": 0.03445,
+    "risky": false
+   },
+   {
+    "id": "Lsha1",
+    "city": "sha",
+    "k": 1,
+    "n": "上海港南の用地",
+    "zone": "ind",
+    "area": 1668,
+    "far": 1.5,
+    "pxm2": 0.004065,
+    "risky": false
+   },
+   {
+    "id": "Lsha2",
+    "city": "sha",
+    "k": 2,
+    "n": "上海西の用地",
+    "zone": "res",
+    "area": 4871,
+    "far": 3.6,
+    "pxm2": 0.005181,
+    "risky": false
+   },
+   {
+    "id": "Lsel0",
+    "city": "sel",
+    "k": 0,
+    "n": "ソウル湾岸の用地",
+    "zone": "res",
+    "area": 5086,
+    "far": 3.8,
+    "pxm2": 0.008535,
+    "risky": false
+   },
+   {
+    "id": "Lsel1",
+    "city": "sel",
+    "k": 1,
+    "n": "ソウル二丁目の用地",
+    "zone": "res",
+    "area": 2288,
+    "far": 3.6,
+    "pxm2": 0.009311,
+    "risky": false
+   },
+   {
+    "id": "Lsel2",
+    "city": "sel",
+    "k": 2,
+    "n": "ソウル北口の用地",
+    "zone": "com",
+    "area": 4681,
+    "far": 6.8,
+    "pxm2": 0.057252,
+    "risky": false
+   },
+   {
+    "id": "Lsyd0",
+    "city": "syd",
+    "k": 0,
+    "n": "シドニー東の用地",
+    "zone": "res",
+    "area": 3457,
+    "far": 3.2,
+    "pxm2": 0.005177,
+    "risky": false
+   },
+   {
+    "id": "Lsyd1",
+    "city": "syd",
+    "k": 1,
+    "n": "シドニー港南の用地",
+    "zone": "res",
+    "area": 6660,
+    "far": 3,
+    "pxm2": 0.004151,
+    "risky": false
+   },
+   {
+    "id": "Lsyd2",
+    "city": "syd",
+    "k": 2,
+    "n": "シドニー湾岸の用地",
+    "zone": "com",
+    "area": 3053,
+    "far": 9.6,
+    "pxm2": 0.025641,
+    "risky": false
+   },
+   {
+    "id": "Ltyo1",
+    "city": "tyo",
+    "k": 1,
+    "n": "東京中央の用地",
+    "zone": "res",
+    "area": 1609,
+    "far": 3,
+    "pxm2": 0.004011,
+    "risky": false
+   },
+   {
+    "id": "Ltyo2",
+    "city": "tyo",
+    "k": 2,
+    "n": "東京二丁目の用地",
+    "zone": "com",
+    "area": 4002,
+    "far": 9.6,
+    "pxm2": 0.019865,
+    "risky": true
+   },
+   {
+    "id": "Losa0",
+    "city": "osa",
+    "k": 0,
+    "n": "大阪二丁目の用地",
+    "zone": "res",
+    "area": 3216,
+    "far": 3.6,
+    "pxm2": 0.002256,
+    "risky": true
+   },
+   {
+    "id": "Losa1",
+    "city": "osa",
+    "k": 1,
+    "n": "大阪湾岸の用地",
+    "zone": "res",
+    "area": 6013,
+    "far": 3.8,
+    "pxm2": 0.00258,
+    "risky": false
+   },
+   {
+    "id": "Losa2",
+    "city": "osa",
+    "k": 2,
+    "n": "大阪中央の用地",
+    "zone": "ind",
+    "area": 2811,
+    "far": 1.5,
+    "pxm2": 0.001901,
+    "risky": true
+   },
+   {
+    "id": "Lngo0",
+    "city": "ngo",
+    "k": 0,
+    "n": "名古屋一丁目の用地",
+    "zone": "res",
+    "area": 624,
+    "far": 2.6,
+    "pxm2": 0.002162,
+    "risky": false
+   },
+   {
+    "id": "Lngo1",
+    "city": "ngo",
+    "k": 1,
+    "n": "名古屋湾岸の用地",
+    "zone": "res",
+    "area": 1827,
+    "far": 2.4,
+    "pxm2": 0.002346,
+    "risky": false
+   },
+   {
+    "id": "Lfuk0",
+    "city": "fuk",
+    "k": 0,
+    "n": "福岡一丁目の用地",
+    "zone": "com",
+    "area": 1008,
+    "far": 9.6,
+    "pxm2": 0.00954,
+    "risky": false
+   },
+   {
+    "id": "Lfuk1",
+    "city": "fuk",
+    "k": 1,
+    "n": "福岡湾岸の用地",
+    "zone": "ind",
+    "area": 610,
+    "far": 2.3,
+    "pxm2": 0.001368,
+    "risky": false
+   },
+   {
+    "id": "Lspk0",
+    "city": "spk",
+    "k": 0,
+    "n": "札幌北口の用地",
+    "zone": "res",
+    "area": 1118,
+    "far": 2.2,
+    "pxm2": 0.00132,
+    "risky": false
+   },
+   {
+    "id": "Lspk1",
+    "city": "spk",
+    "k": 1,
+    "n": "札幌一丁目の用地",
+    "zone": "res",
+    "area": 721,
+    "far": 2,
+    "pxm2": 0.001056,
+    "risky": false
+   },
+   {
+    "id": "Ltyo3",
+    "city": "tyo",
+    "k": 3,
+    "n": "東京西の用地",
+    "zone": "ind",
+    "area": 7204,
+    "far": 2.2,
+    "pxm2": 0.004,
+    "risky": false
+   }
+  ],
+  "devp": [
+   {
+    "id": 1,
+    "own": "P",
+    "site": {
+     "id": "Ltyo0",
+     "city": "tyo",
+     "k": 0,
+     "n": "東京港南の用地",
+     "zone": "res",
+     "area": 4407,
+     "far": 3.2,
+     "pxm2": 0.005037,
+     "risky": false
+    },
+    "land": 20.62,
+    "spent": 11.661562499999995,
+    "st": "build",
+    "w": 0,
+    "ready": 0,
+    "fraud": null,
+    "kind": "resi",
+    "grade": "std",
+    "gfa": 12692,
+    "cost": 53.31,
+    "w0": 0,
+    "done": 130,
+    "wks": 128,
+    "how": "hold",
+    "pre": 0,
+    "opm": null,
+    "halt": 2,
+    "unknownFlag": true
+   }
+  ],
+  "props": [],
+  "futureField": {
+   "x": 1
+  }
+ }
+}

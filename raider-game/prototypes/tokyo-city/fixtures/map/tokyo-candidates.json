@@ -1,0 +1,789 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout tokyo-L4.0)",
+ "layoutVersion": "tokyo-L4.0",
+ "candidates": [
+  {
+   "id": "set:tokyo.bay.p0063+tokyo.bay.p0064",
+   "parcels": [
+    "tokyo.bay.p0063",
+    "tokyo.bay.p0064"
+   ],
+   "area": 576,
+   "frontage": 96,
+   "depth": 6,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "set"
+  },
+  {
+   "id": "set:tokyo.bay.p0064+tokyo.bay.p0065",
+   "parcels": [
+    "tokyo.bay.p0064",
+    "tokyo.bay.p0065"
+   ],
+   "area": 570,
+   "frontage": 95,
+   "depth": 6,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "set"
+  },
+  {
+   "id": "set:tokyo.tama.p0484+tokyo.tama.p0485",
+   "parcels": [
+    "tokyo.tama.p0484",
+    "tokyo.tama.p0485"
+   ],
+   "area": 630,
+   "frontage": 30,
+   "depth": 21,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "tokyo.bay.p0001",
+   "parcels": [
+    "tokyo.bay.p0001"
+   ],
+   "area": 2214,
+   "frontage": 54,
+   "depth": 41,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0003",
+   "parcels": [
+    "tokyo.bay.p0003"
+   ],
+   "area": 900,
+   "frontage": 36,
+   "depth": 25,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0005",
+   "parcels": [
+    "tokyo.bay.p0005"
+   ],
+   "area": 286,
+   "frontage": 11,
+   "depth": 26,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0006",
+   "parcels": [
+    "tokyo.bay.p0006"
+   ],
+   "area": 612,
+   "frontage": 34,
+   "depth": 18,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0018",
+   "parcels": [
+    "tokyo.bay.p0018"
+   ],
+   "area": 1102,
+   "frontage": 38,
+   "depth": 29,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0021",
+   "parcels": [
+    "tokyo.bay.p0021"
+   ],
+   "area": 1150,
+   "frontage": 46,
+   "depth": 25,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0023",
+   "parcels": [
+    "tokyo.bay.p0023"
+   ],
+   "area": 697,
+   "frontage": 41,
+   "depth": 17,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0027",
+   "parcels": [
+    "tokyo.bay.p0027"
+   ],
+   "area": 1288,
+   "frontage": 46,
+   "depth": 28,
+   "district": "bay",
+   "zone": "ind",
+   "heightCap": 180,
+   "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.bay.p0040",
+   "parcels": [
+    "tokyo.bay.p0040"
+   ],
+   "area": 1443,
+   "frontage": 39,
+   "depth": 37,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "tokyo.bay.p0062",
+   "parcels": [
+    "tokyo.bay.p0062"
+   ],
+   "area": 726,
+   "frontage": 66,
+   "depth": 11,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0063",
+   "parcels": [
+    "tokyo.bay.p0063"
+   ],
+   "area": 288,
+   "frontage": 48,
+   "depth": 6,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0064",
+   "parcels": [
+    "tokyo.bay.p0064"
+   ],
+   "area": 288,
+   "frontage": 48,
+   "depth": 6,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.bay.p0065",
+   "parcels": [
+    "tokyo.bay.p0065"
+   ],
+   "area": 282,
+   "frontage": 47,
+   "depth": 6,
+   "district": "bay",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.ginza.p0012",
+   "parcels": [
+    "tokyo.ginza.p0012"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "ginza",
+   "zone": null,
+   "heightCap": 56,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.ginza.p0013",
+   "parcels": [
+    "tokyo.ginza.p0013"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "ginza",
+   "zone": null,
+   "heightCap": 56,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.ginza.p0029",
+   "parcels": [
+    "tokyo.ginza.p0029"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "ginza",
+   "zone": null,
+   "heightCap": 56,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.ginza.p0038",
+   "parcels": [
+    "tokyo.ginza.p0038"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "ginza",
+   "zone": null,
+   "heightCap": 56,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.ginza.p0040",
+   "parcels": [
+    "tokyo.ginza.p0040"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "ginza",
+   "zone": null,
+   "heightCap": 56,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.ginza.p0061",
+   "parcels": [
+    "tokyo.ginza.p0061"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "ginza",
+   "zone": null,
+   "heightCap": 56,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.ginza.p0077",
+   "parcels": [
+    "tokyo.ginza.p0077"
+   ],
+   "area": 612,
+   "frontage": 36,
+   "depth": 17,
+   "district": "ginza",
+   "zone": "com",
+   "heightCap": 180,
+   "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.marunouchi.p0002",
+   "parcels": [
+    "tokyo.marunouchi.p0002"
+   ],
+   "area": 2478,
+   "frontage": 42,
+   "depth": 59,
+   "district": "marunouchi",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "tokyo.marunouchi.p0010",
+   "parcels": [
+    "tokyo.marunouchi.p0010"
+   ],
+   "area": 1344,
+   "frontage": 32,
+   "depth": 42,
+   "district": "marunouchi",
+   "zone": "com",
+   "heightCap": 200,
+   "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.marunouchi.p0012",
+   "parcels": [
+    "tokyo.marunouchi.p0012"
+   ],
+   "area": 630,
+   "frontage": 42,
+   "depth": 15,
+   "district": "marunouchi",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.minato.p0009",
+   "parcels": [
+    "tokyo.minato.p0009"
+   ],
+   "area": 816,
+   "frontage": 34,
+   "depth": 24,
+   "district": "minato",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "tokyo.shibuya.p0017",
+   "parcels": [
+    "tokyo.shibuya.p0017"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "shibuya",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.shibuya.p0027",
+   "parcels": [
+    "tokyo.shibuya.p0027"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "shibuya",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.shibuya.p0069",
+   "parcels": [
+    "tokyo.shibuya.p0069"
+   ],
+   "area": 528,
+   "frontage": 22,
+   "depth": 24,
+   "district": "shibuya",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.shibuya.p0076",
+   "parcels": [
+    "tokyo.shibuya.p0076"
+   ],
+   "area": 460,
+   "frontage": 23,
+   "depth": 20,
+   "district": "shibuya",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.shinjuku.p0012",
+   "parcels": [
+    "tokyo.shinjuku.p0012"
+   ],
+   "area": 748,
+   "frontage": 34,
+   "depth": 22,
+   "district": "shinjuku",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "tokyo.shinjuku.p0014",
+   "parcels": [
+    "tokyo.shinjuku.p0014"
+   ],
+   "area": 612,
+   "frontage": 36,
+   "depth": 17,
+   "district": "shinjuku",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.shinjuku.p0023",
+   "parcels": [
+    "tokyo.shinjuku.p0023"
+   ],
+   "area": 950,
+   "frontage": 38,
+   "depth": 25,
+   "district": "shinjuku",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "tokyo.shitamachi.p0095",
+   "parcels": [
+    "tokyo.shitamachi.p0095"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "shitamachi",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.shitamachi.p0165",
+   "parcels": [
+    "tokyo.shitamachi.p0165"
+   ],
+   "area": 224,
+   "frontage": 16,
+   "depth": 14,
+   "district": "shitamachi",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.shitamachi.p0260",
+   "parcels": [
+    "tokyo.shitamachi.p0260"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "shitamachi",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0020",
+   "parcels": [
+    "tokyo.tama.p0020"
+   ],
+   "area": 180,
+   "frontage": 15,
+   "depth": 12,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0037",
+   "parcels": [
+    "tokyo.tama.p0037"
+   ],
+   "area": 336,
+   "frontage": 21,
+   "depth": 16,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0072",
+   "parcels": [
+    "tokyo.tama.p0072"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0075",
+   "parcels": [
+    "tokyo.tama.p0075"
+   ],
+   "area": 225,
+   "frontage": 15,
+   "depth": 15,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0089",
+   "parcels": [
+    "tokyo.tama.p0089"
+   ],
+   "area": 255,
+   "frontage": 17,
+   "depth": 15,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0095",
+   "parcels": [
+    "tokyo.tama.p0095"
+   ],
+   "area": 315,
+   "frontage": 21,
+   "depth": 15,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0096",
+   "parcels": [
+    "tokyo.tama.p0096"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0123",
+   "parcels": [
+    "tokyo.tama.p0123"
+   ],
+   "area": 156,
+   "frontage": 13,
+   "depth": 12,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0161",
+   "parcels": [
+    "tokyo.tama.p0161"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0193",
+   "parcels": [
+    "tokyo.tama.p0193"
+   ],
+   "area": 462,
+   "frontage": 33,
+   "depth": 14,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0249",
+   "parcels": [
+    "tokyo.tama.p0249"
+   ],
+   "area": 440,
+   "frontage": 22,
+   "depth": 20,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0283",
+   "parcels": [
+    "tokyo.tama.p0283"
+   ],
+   "area": 440,
+   "frontage": 22,
+   "depth": 20,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.tama.p0334",
+   "parcels": [
+    "tokyo.tama.p0334"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0352",
+   "parcels": [
+    "tokyo.tama.p0352"
+   ],
+   "area": 605,
+   "frontage": 55,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0353",
+   "parcels": [
+    "tokyo.tama.p0353"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0378",
+   "parcels": [
+    "tokyo.tama.p0378"
+   ],
+   "area": 2516,
+   "frontage": 37,
+   "depth": 68,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0407",
+   "parcels": [
+    "tokyo.tama.p0407"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0443",
+   "parcels": [
+    "tokyo.tama.p0443"
+   ],
+   "area": 154,
+   "frontage": 14,
+   "depth": 11,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0454",
+   "parcels": [
+    "tokyo.tama.p0454"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0477",
+   "parcels": [
+    "tokyo.tama.p0477"
+   ],
+   "area": 361,
+   "frontage": 19,
+   "depth": 19,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "tokyo.tama.p0484",
+   "parcels": [
+    "tokyo.tama.p0484"
+   ],
+   "area": 315,
+   "frontage": 15,
+   "depth": 21,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.tama.p0485",
+   "parcels": [
+    "tokyo.tama.p0485"
+   ],
+   "area": 315,
+   "frontage": 15,
+   "depth": 21,
+   "district": "tama",
+   "zone": "res",
+   "heightCap": 45,
+   "kind": "qa-site"
+  },
+  {
+   "id": "tokyo.tama.p0491",
+   "parcels": [
+    "tokyo.tama.p0491"
+   ],
+   "area": 225,
+   "frontage": 15,
+   "depth": 15,
+   "district": "tama",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  }
+ ]
+}

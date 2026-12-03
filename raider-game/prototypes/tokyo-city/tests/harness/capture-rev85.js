@@ -77,8 +77,9 @@ const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('
       tl.notes.push('rival devBuy ' + jp.id + ' ' + rs.id + ' -> ' + (A.devBuy(jp.id, rs.id, true) || 'ok')); cap(tl, 'other company acquired a Tokyo site', e0);
       step(2); const rv = A.S.devp.find(x => x.own === jp.id); if (rv) tl.notes.push('rival devStart -> ' + (A.devStart(rv, kindsOf(rv.site.zone), 'std', .9, 'hold') || 'ok')); step(1); cap(tl, 'other company building', e0);
       if (rv) { const c = A.S.cos.find(x => x.id === rv.own); A.S.cos = A.S.cos.filter(x => x !== c); const e = e0.concat(['S.cos: removed ' + rv.own + ' (stands for a company that vanished: merged, delisted or liquidated)']); step(1); cap(tl, 'after the owner company vanished', e); }
-      const co = A.S.cos.find(x => x.ctrl !== 'P' && !A.S.devp.some(y => y.own === x.id)); co.ctrl = 'P'; co.cash = (co.cash || 0) + 300; const e2 = ['S.cos[' + co.id + '].ctrl = "P" and cash += 300 (stands for a company the player controls)'];
-      step(26); const s = tyo()[0] || A.S.sites[0]; tl.notes.push('devBuy ' + co.id + ' ' + (s && s.id) + ' -> ' + (s ? (A.devBuy(co.id, s.id, true) || 'ok') : 'no site')); cap(tl, 'controlled company acquired a site', e2);
+      step(26); /* control is recomputed by the game every week (recomputeCtrl), so the edit is made right before the capture, with no week in between */
+      const co = A.S.cos.find(x => x.ctrl !== 'P' && !A.S.devp.some(y => y.own === x.id)); co.ctrl = 'P'; co.cash = (co.cash || 0) + 300; const e2 = ['S.cos[' + co.id + '].ctrl = "P" and cash += 300 right before this capture (stands for a company the player controls; the game would recompute control at the next week)'];
+      const s = tyo()[0] || A.S.sites[0]; tl.notes.push('devBuy ' + co.id + ' ' + (s && s.id) + ' -> ' + (s ? (A.devBuy(co.id, s.id, true) || 'ok') : 'no site')); cap(tl, 'controlled company acquired a site', e2);
       if (s) { tl.notes.push('player devBuy another -> ' + ((tyo()[0] && A.devBuy('P', tyo()[0].id, true)) || 'ok/none')); cap(tl, 'player and controlled company both hold land', e2); }
     }
     return out;
