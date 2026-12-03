@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-03T08:55:07.656Z",
+ "when": "2026-12-03T08:55:19.398Z",
  "game": "atlas-rev85-bridge.html",
  "results": [
   {
@@ -161,6 +161,19 @@
      "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  ../../index.html",
      "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683  /tmp/claude-0/-home-user-capitalism-tycoon-web/e3676483-adcf-503a-8846-c3b378ce7d96/scratchpad/p5b/rev85-attached.html",
      "git da56be49a45d084df5b1fda1faab7985b6a5710f"
+    ]
+   }
+  },
+  {
+   "id": "B206a",
+   "name": "対照の前提：通常UI経路を2回（別コンテキスト）実行して状態ハッシュが全手順で一致（非決定的な項目がない）",
+   "status": "成功",
+   "detail": {
+    "steps": 87,
+    "differingSteps": 0,
+    "differingFields": [],
+    "excluded": [
+     "ui（画面の状態：タブ・選択・表示設定。経済ではない）"
     ]
    }
   }
