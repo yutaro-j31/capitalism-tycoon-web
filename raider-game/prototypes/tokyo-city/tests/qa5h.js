@@ -308,7 +308,7 @@ async function h07(browser) {
   await p.evaluate(() => window.__atlas.save());
   const keys = await p.evaluate(() => ({ SAVE_KEY: window.__atlas.SAVE_KEY, ls: Object.keys(localStorage).sort(), bridge: window.__atlasBridge.info().saveKey }));
   const fr = await p.evaluate(() => { try { return Object.keys(document.getElementById('b5frame').contentWindow.localStorage).sort(); } catch (e) { return 'n/a: ' + e.message; } });
-  const doc = fs.readFileSync(path.join(ROOT, 'docs/PHASE5B.md'), 'utf8'), keyInDoc = doc.includes(keys.SAVE_KEY);
+  const rd = f => { try { return fs.readFileSync(path.join(ROOT, f), 'utf8'); } catch (e) { return ''; } }, keyInDoc = rd('docs/PHASE5B.md').includes(keys.SAVE_KEY) && rd('docs/SAVE-MAP-SCHEMA.md').includes(keys.SAVE_KEY) && keys.ls.filter(k => !/^cityproto/.test(k)).every(k => rd('docs/SAVE-MAP-SCHEMA.md').includes(k)); /* every key the build wrote is listed */
   const repo = path.resolve(ROOT, '../../index.html'), repoSha = sha(repo), att = process.env.REV85 ? sha(process.env.REV85) : null;
   extra.h07 = { keys, iframeKeys: fr, decl: m && m[1], keyInDoc, repoSha, attachedSha: att };
   ok('H07', '保存キーは実装から取得して文書と一致（隔離コピー専用・実セーブ名と別）、原本（リポジトリ rev85・添付 rev85）のハッシュは不変',

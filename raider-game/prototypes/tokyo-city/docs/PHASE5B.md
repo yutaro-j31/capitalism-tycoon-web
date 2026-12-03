@@ -15,8 +15,8 @@
 
 - 対象と参照の差は、実際に比べた結果、見出しの絵文字 1 か所だけでした（以前の資料と同じ）。**対象は添付版** と宣言し、隔離コピーは添付版から作ります。パッチ スクリプトは上の 2 つの sha256 以外を受け付けません。
 - 隔離コピーの作り方：`python3 bridge/patch-rev85.py <添付 rev85> dist/tokyo-city.html dist/atlas-rev85-bridge.html`（26 か所の完全一致の置換。1 か所でも一致しなければ止まります）。
-- セーブ キーは `SAVE_KEY + '__phase5b_bridge_copy'`（Phase 5B の配布物。Phase 5C/5D の版は `SAVE_KEY + '__phase5cd_bridge_copy'`）に変えてあり、本物のセーブ（とそのバックアップ `_bak`・カウンタ `_n`・破損退避 `_broken`）には書きません。**訂正（Phase 5C FIX-03）：** この節は以前 `-p5b-bridge` と書いていましたが、実装の接尾辞は `__phase5b_bridge_copy` でした。キーの一覧は実装から取得して `docs/SAVE-MAP-SCHEMA.md` に載せます（試験 H07）。
-- **復旧方法：** 原本は読み取るだけなので、復旧は不要です。隔離コピーを消すには `dist/atlas-rev85-bridge.html` を削除し、ブラウザの `localStorage` から `__phase5b_bridge_copy`（5C/5D 版は `__phase5cd_bridge_copy`）を含むキー（後ろに `_bak`・`_n`・`_broken` が付くものも）と地図の `cityproto-*-bridge` キーを消すだけです。リポジトリの状態は `git revert` で Phase 5B のコミットを戻せます（下の §12）。
+- セーブ キーは `SAVE_KEY + '__phase5b_bridge_copy'`（Phase 5B の配布物。Phase 5C/5D の版は `SAVE_KEY + '__phase5cd_bridge_copy'`、通常版では `atlas_capital_save_v1__phase5cd_bridge_copy`）に変えてあり、本物のセーブ（とそのバックアップ `_bak`・カウンタ `_n`・破損退避 `_broken`）には書きません。**訂正（Phase 5C FIX-03）：** この節は以前 `-p5b-bridge` と書いていましたが、実装の接尾辞は `__phase5b_bridge_copy` でした。キーの一覧は実装から取得して `docs/SAVE-MAP-SCHEMA.md` に載せます（試験 H07）。
+- **復旧方法：** 原本は読み取るだけなので、復旧は不要です。隔離コピーを消すには `dist/atlas-rev85-bridge.html` を削除し、ブラウザの `localStorage` から `__phase5b_bridge_copy`（5C/5D 版は `__phase5cd_bridge_copy`）を含むキー（後ろに `_bak`・`_n`・`_broken` が付くものも）と地図の `cityproto` で始まる表示設定のキーを消すだけです。リポジトリの状態は `git revert` で Phase 5B のコミットを戻せます（下の §12）。
 
 ## 2. 全体の形
 
