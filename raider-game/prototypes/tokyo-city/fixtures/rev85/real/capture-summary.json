@@ -1,0 +1,109 @@
+{
+ "gameShaBefore": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+ "gameShaAfter": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+ "unchanged": true,
+ "errors": [],
+ "timelines": {
+  "t1-hold-psell": {
+   "snaps": 16,
+   "labels": [
+    "week0 listed",
+    "acquired with due diligence (dd)",
+    "dd done -> land",
+    "construction started (how=hold)",
+    "week 13",
+    "week 26",
+    "after replenishment window (siteW+26)",
+    "week 39",
+    "week 52",
+    "week 65",
+    "week 78",
+    "week 91",
+    "week 104",
+    "week 117",
+    "completed",
+    "after sellProp (psell)"
+   ],
+   "notes": [
+    "devBuy P Ltyo0 dd -> ok",
+    "devStart resi hold -> ok",
+    "completed: D1 own=P",
+    "sellProp(D) net=78.5"
+   ]
+  },
+  "t2-condo-sell": {
+   "snaps": 3,
+   "labels": [
+    "acquired without dd",
+    "construction started (how=sell)",
+    "after completion (sold)"
+   ],
+   "notes": [
+    "devBuy P Ltyo0 -> ok",
+    "devStart condo -> ok",
+    "project gone at week 128 ; props D1 exists=false ; last done=128"
+   ]
+  },
+  "t3-halt-resume": {
+   "snaps": 6,
+   "labels": [
+    "started",
+    "halt week 29 (halt=1)",
+    "halt week 30 (halt=2)",
+    "halt week 31 (halt=3)",
+    "resumed (paid week after halt)",
+    "running again 4 weeks later"
+   ],
+   "notes": [
+    "cash chosen so that land + 20% start + ~3 weeks of work can be paid: 32.53",
+    "devBuy -> ok",
+    "devStart -> ok"
+   ]
+  },
+  "t4-merge": {
+   "snaps": 4,
+   "labels": [
+    "before",
+    "both acquired (dd)",
+    "both land",
+    "after devMerge"
+   ],
+   "notes": [
+    "devBuy Ltyo0 -> ok",
+    "devBuy Ltyo1 -> ok",
+    "devMerge(1,2) -> ok"
+   ]
+  },
+  "t5-fraud": {
+   "snaps": 2,
+   "labels": [
+    "acquired (fraud scheduled at week 5, hidden from the player)",
+    "after the fraud week (project gone)"
+   ],
+   "notes": [
+    "seed search at week 0 (hrnd is seed+week+key; legal dept off): {\"sd\":99,\"id\":\"Ltyo2\",\"risky\":true}",
+    "devBuy no dd -> ok"
+   ]
+  },
+  "t6-rivals-corporate": {
+   "snaps": 8,
+   "labels": [
+    "week0",
+    "week 13",
+    "week 26",
+    "other company acquired a Tokyo site",
+    "other company building",
+    "after the owner company vanished",
+    "controlled company acquired a site",
+    "player and controlled company both hold land"
+   ],
+   "notes": [
+    "developer companies in this game: 4 (rev85 rival developers act by themselves only when they exist)",
+    "rival devBuy C55 Ltyo0 -> ok",
+    "rival devStart -> ok",
+    "devBuy C1 Ltyo1 -> ok",
+    "player devBuy another -> ok/none"
+   ]
+  }
+ }
+}

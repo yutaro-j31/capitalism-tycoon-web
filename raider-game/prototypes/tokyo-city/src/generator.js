@@ -303,6 +303,10 @@ CE.generate = function (profile, styleId, opts) {
   const idOrder = lots.slice().sort((a, b) => (a.dist.parent || a.dist.id).localeCompare(b.dist.parent || b.dist.id) || Math.round(a.cz / 10) - Math.round(b.cz / 10) || a.cx - b.cx);
   const perD = {};
   for (const l of idOrder) { const did = l.dist.parent || l.dist.id; perD[did] = (perD[did] || 0) + 1; l.districtId = did; l.id = `${profile.id}.${did}.p${String(perD[did]).padStart(4, '0')}`; }
+  /* Phase 5 B0: development pool. Surface car parks and lots under construction (no facility, not rotated or L-shaped,
+     at least 8 m of street frontage and 150 m²) can stand for a rev85 site. They keep their normal look until the economy
+     puts land on them (read-only bridge); the mock never does, so the mock map is unchanged. */
+  for (const l of lots) l.pool = !l.vacant && (l.type === 'parking' || l.type === 'construction') && !l.fac && !l.rotated && !l.ext && l.w >= 8 && l.w * l.d >= 150;
   /* footprint, terrain base and chunk per lot */
   const finishLot = l => {
     const [bw, bd] = bdims(l, l.type); l.bw = Math.max(4, bw); l.bd = Math.max(4, bd); l.off = (l.sb.rear - l.sb.front) / 2;
@@ -321,8 +325,8 @@ CE.generate = function (profile, styleId, opts) {
   /* local frame of a lot: x along the street; two lots are adjacent when they share a full side edge */
   const adjacent = (a, b) => { if (Math.abs(Math.atan2(Math.sin(a.rot - b.rot), Math.cos(a.rot - b.rot))) > 1e-3 || Math.abs(a.d - b.d) > 0.6) return false; const c = Math.cos(a.rot), sn = Math.sin(a.rot), dx = b.cx - a.cx, dz = b.cz - a.cz, lx = dx * c - dz * sn, lz = dx * sn + dz * c; return Math.abs(lz) < 0.6 && Math.abs(Math.abs(lx) - (a.w + b.w) / 2) < 0.6; };
   const topoCheck = op => {
-    if (op.op === 'split') { const l = lots.find(q => q.id === op.pid); if (!l) return 'unknown-parcel'; if (!l.vacant) return 'not-vacant'; if (l.w / 2 < MIN_SPLIT.w || l.w * l.d / 2 < MIN_SPLIT.area) return 'below-minimum'; if (!op.ids || op.ids.length !== 2 || op.ids.some(i => lots.some(q => q.id === i) || out.retired[i])) return 'bad-ids'; return null; }
-    if (op.op === 'merge') { const ls = op.pids.map(id => lots.find(q => q.id === id)); if (ls.some(q => !q)) return 'unknown-parcel'; if (ls.some(q => !q.vacant)) return 'not-vacant'; if (!adjacent(ls[0], ls[1])) return 'not-adjacent'; if (!op.id || lots.some(q => q.id === op.id) || out.retired[op.id]) return 'bad-ids'; return null; }
+    if (op.op === 'split') { const l = lots.find(q => q.id === op.pid); if (!l) return 'unknown-parcel'; if (!l.vacant && !l.pool) return 'not-vacant'; if (l.w / 2 < MIN_SPLIT.w || l.w * l.d / 2 < MIN_SPLIT.area) return 'below-minimum'; if (!op.ids || op.ids.length !== 2 || op.ids.some(i => lots.some(q => q.id === i) || out.retired[i])) return 'bad-ids'; return null; }
+    if (op.op === 'merge') { const ls = op.pids.map(id => lots.find(q => q.id === id)); if (ls.some(q => !q)) return 'unknown-parcel'; if (ls.some(q => !q.vacant && !q.pool)) return 'not-vacant'; if (!adjacent(ls[0], ls[1])) return 'not-adjacent'; if (!op.id || lots.some(q => q.id === op.id) || out.retired[op.id]) return 'bad-ids'; return null; }
     return 'unknown-op';
   };
   out.topoCheck = topoCheck; out.adjacent = (pa, pb) => { const a = lots.find(q => q.id === pa), b = lots.find(q => q.id === pb); return !!(a && b && adjacent(a, b)); };
@@ -796,7 +800,8 @@ CE.generate = function (profile, styleId, opts) {
     const type = ov && ov.status === 'construction' ? 'construction' : (ov && ov.type) || l.type, floors = (ov && ov.floors) || l.floors; return { type, floors, planned: (ov && ov.type) || l.type, modelId: `${type}@${styleId}:${((seed ^ CE.hash('b' + l.id)) >>> 0).toString(36)}:f${floors}` }; };
   const recs = new Map(); /* parcelId -> building record (replaced on rebuild) */
   const emitLot = (l, Gs, bag) => {
-    const ov = ST(l.id), md = modelOf(l, ov), fn = CE.ASSETS.types[md.type]; if (!fn) return null;
+    const ov0 = ST(l.id); if (l.pool) { const ld0 = landOf(ov0); l.vacant = !!(ld0 && (ld0.listed || (ld0.phase && ld0.phase !== 'none'))); }
+    const ov = ov0, md = modelOf(l, ov), fn = CE.ASSETS.types[md.type]; if (!fn) return null;
     const ld = landOf(ov);
     const b = { w: l.bw, d: l.bd, floors: md.floors, owned: !!(l.fac && l.fac.entity === 'ent.player'), corner: l.corner, shop: l.shop, res: l.res, shape: l.shape, lot: { w: l.w, d: l.d, off: l.off }, land: ld, plan: md.planned, planFloors: md.floors, progress: ld ? ld.progress || 0 : 0, halt: !!(ld && ld.phase === 'halt'), planFn: md.type === 'devsite' ? CE.ASSETS.types[md.planned] : null };
     const sb = (seed ^ CE.hash('b' + l.id + (l.vacant && ld && ld.gen ? ':' + ld.gen : ''))) >>> 0, found = l.base - l.hmin > 0.2, owner0 = (ov && ov.owner !== undefined) ? ov.owner : (l.fac ? l.fac.entity : null), logo = state && state.logoOf ? state.logoOf(owner0) : null;
@@ -814,7 +819,7 @@ CE.generate = function (profile, styleId, opts) {
       G.ao = false; G.aoY = 0; G.identity();
     }
     const fe = l.fac ? l.fac.entity : null, gen = l.vacant ? (ld && ld.gen) || 0 : ((ov && ov.gen) || 1), bid = l.vacant && (!ld || !['build', 'halt', 'done', 'sold'].includes(ld.phase)) ? null : 'B:' + l.id + ':' + gen;
-    const rec = { id: bid || ('P:' + l.id), buildingId: bid, vacant: !!l.vacant && !bid, siteKey: l.siteKey || null, zone: l.zone || null, area: Math.round(l.w * l.d), lotW: +l.w.toFixed(1), lotD: +l.d.toFixed(1), land: ld ? Object.assign({}, ld) : null, proj: md.proj || null, parcelId: l.id, districtId: l.districtId, subAreaId: l.dist.parent ? l.dist.id : null, modelId: md.modelId, kind: md.type, planned: md.planned, name: CE.TYPE_NAMES[md.type] || md.type, district: (DBY[l.districtId] || l.dist).name, floors: md.floors, h: res.h, base: l.base,
+    const rec = { id: bid || ('P:' + l.id), buildingId: bid, vacant: !!l.vacant && !bid, siteKey: l.siteKey || null, pool: !!l.pool, zone: l.zone || null, area: Math.round(l.w * l.d), lotW: +l.w.toFixed(1), lotD: +l.d.toFixed(1), land: ld ? Object.assign({}, ld) : null, proj: md.proj || null, parcelId: l.id, districtId: l.districtId, subAreaId: l.dist.parent ? l.dist.id : null, modelId: md.modelId, kind: md.type, planned: md.planned, name: CE.TYPE_NAMES[md.type] || md.type, district: (DBY[l.districtId] || l.dist).name, floors: md.floors, h: res.h, base: l.base,
       owner: (ov && ov.owner !== undefined) ? ov.owner : fe, status: (ov && ov.status) || null, vacancy: (ov && ov.vacancy) || 0, store: (ov && ov.store) || null,
       aabb: [l.x0, Math.min(l.hmin, l.base), l.z0, l.x1, l.base + res.h, l.z1], obb: { cx: l.cx, cz: l.cz, rot: l.rot, w: l.w, d: l.d }, top: [l.cx, l.base + res.h + 4, l.cz], fac: null, lot: l };
     recs.set(l.id, rec); return rec;

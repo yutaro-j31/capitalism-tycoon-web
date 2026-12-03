@@ -137,6 +137,17 @@ button { font: inherit; color: inherit; }
 .mk.c-land.ph-build .pin, .mk.c-land.ph-done .pin { border-style: solid; }
 .mk.c-land.ph-halt .pin { border-color: #c0392b; border-style: solid; } .mk.c-land.ph-halt .pin svg { fill: #c0392b; } .mk.c-land.ph-halt .bdg { background: #c0392b; color: #fff; }
 .mk.c-land.ph-sold .pin { border-color: #6b7280; } .mk.c-land.ph-sold .pin svg { fill: #6b7280; }
+/* P1 (Phase 5): status chips readable from afar — each phase has its own text, icon and colour */
+.mk.c-land .bdg { background: #2f6fb3; color: #fff; } .mk.c-land.ph-dd .bdg { background: #b8650f; color: #fff; } .mk.c-land.ph-land .bdg { background: #1f5f99; color: #fff; }
+.mk.c-land.ph-build .bdg { background: #f2c94c; color: #2a2205; } .mk.c-land.ph-done .bdg { background: #1f7a5a; color: #fff; } .mk.c-land.ph-sold .bdg { background: #6b7280; color: #fff; }
+.mk.c-land.far .bdg { font-size: 11.5px; padding: 3px 6px; top: -19px; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.mk.c-land.ph-halt.far .bdg { outline: 2px solid #fff; }
+.modebadge { display: inline-block; margin-left: 8px; font: 700 10.5px/1.2 system-ui; padding: 2px 6px; border-radius: 6px; vertical-align: middle; }
+.modebadge.m-mock { background: #fff3cd; color: #6b4e00; border: 1px dashed #b38600; }
+.modebadge.m-ro { background: #123d6b; color: #fff; border: 1px solid #0b2747; }
+.ro-only { display: none; } html.ro .ro-only { display: block; } html.ro .mock-only { display: none !important; }
+.rolist .orow small { color: var(--ink-2); } .roerr { color: #c0392b; font-weight: 700; }
+.idtab { width: 100%; border-collapse: collapse; font-size: 11.5px; } .idtab td { border-top: 1px solid var(--line); padding: 3px 4px; vertical-align: top; word-break: break-all; }
 .mk.c-land .bdg { background: #fff; color: #1d2a3a; border: 1px solid rgba(0,0,0,.25); }
 .lstate { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
 .lstate svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
@@ -190,7 +201,7 @@ button { font: inherit; color: inherit; }
   <div id="markers"></div>
 
   <header class="top">
-    <div class="city glass"><b id="cityname">東京</b><span id="date">2027年1月 第1週</span></div>
+    <div class="city glass"><b id="cityname">東京</b><span id="date">2027年1月 第1週</span><span id="modebadge" class="modebadge m-mock" role="status">試作（モック）</span></div>
     <div class="money glass" aria-label="資金"><div><span>現金</span><b id="cash">12.4億円</b></div><div><span>純資産</span><b id="nw">58.2億円</b></div></div>
     <button id="searchbtn" class="ib glass" type="button" aria-label="検索・お気に入り"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
     <button id="bell" class="ib glass" type="button" aria-label="通知 3件"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15zM10 20a2 2 0 004 0"/></svg><i>3</i></button>
@@ -233,8 +244,16 @@ button { font: inherit; color: inherit; }
     <label class="chk"><input type="checkbox" id="opt-anim"> 車・人・電車を動かす</label>
     <label class="chk"><input type="checkbox" id="opt-fps"> 描画性能を表示</label>
     <div class="row"><span>検証</span><div class="seg"><button type="button" id="bench-run">実機性能テスト（約65秒）</button></div></div>
-    <div class="row"><span>試作の段階</span><div class="seg"><button type="button" data-stage="0">創業前</button><button type="button" data-stage="1">個人投資家</button><button type="button" data-stage="2">大株主</button><button type="button" data-stage="3" aria-pressed="true">経営者</button><button type="button" data-stage="4">財閥</button></div></div>
-    <div class="row"><span>本編接続の試作</span><div class="seg"><button type="button" id="demo-ev">ダミーイベントを1つ実行</button><button type="button" id="demo-reset">元に戻す</button></div></div>
+    <div class="row mock-only"><span>本編データ</span><div class="seg"><button type="button" id="ro-open">本編 rev85 を読み取り専用で開く</button></div></div>
+    <div class="ro-only" id="ro-box"><p class="lbl">本編 rev85・読み取り専用（B0）</p>
+      <div class="row"><span>記録</span><div class="seg"><select id="ro-tl" aria-label="スナップショットの記録"></select></div></div>
+      <div class="row"><span>移動</span><div class="seg"><button type="button" id="ro-prev">前の記録</button><button type="button" id="ro-next">次の記録</button></div></div>
+      <p class="note" id="ro-status"></p>
+      <textarea id="ro-json" rows="3" style="width:100%" aria-label="本編のスナップショット（JSON）を貼り付け" placeholder="本編のスナップショット（JSON）を貼り付け"></textarea>
+      <div class="row"><span>読み込み</span><div class="seg"><button type="button" id="ro-load">貼り付けた JSON を表示</button><button type="button" id="ro-export">割り当て表を書き出す</button><button type="button" id="ro-close">モックに戻る</button></div></div>
+      <p class="note">本編の週は進めません。「次の記録」は本編のコピーで記録したスナップショットの次を表示するだけです。経済の操作と試作/QA ツールは使えません。</p></div>
+    <div class="row mock-only"><span>試作の段階</span><div class="seg"><button type="button" data-stage="0">創業前</button><button type="button" data-stage="1">個人投資家</button><button type="button" data-stage="2">大株主</button><button type="button" data-stage="3" aria-pressed="true">経営者</button><button type="button" data-stage="4">財閥</button></div></div>
+    <div class="row mock-only"><span>本編接続の試作</span><div class="seg"><button type="button" id="demo-ev">ダミーイベントを1つ実行</button><button type="button" id="demo-reset">元に戻す</button></div></div>
     <p class="note">ドラッグで移動、2本指でつまんで拡大・縮小、ひねって回転、2本指を上下でカメラ角度。建物をタップすると機能が開きます。</p>
   </section>
   <section id="notes" class="sheet glass" hidden>

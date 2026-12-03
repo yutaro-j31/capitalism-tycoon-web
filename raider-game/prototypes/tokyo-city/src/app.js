@@ -52,10 +52,11 @@
   let city = null, rt = null, env = null, dirty = true;
   /* the economy-facing state: owned by the game in production; here it lives beside the map and is kept
      across style switches, context loss and reloads (renderer is never the source of truth) */
-  let CS = new CE.CityState(PROFILE);
-  try { const j = JSON.parse(localStorage.getItem('cityproto-state' + CE.STORE) || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
+  let CS = new CE.CityState(PROFILE), devCands = null;
+  /* the read-only bridge (CE.RO) never loads or writes the mock map's saved state: its picture is rebuilt from the game snapshot */
+  if (!CE.RO) try { const j = JSON.parse(localStorage.getItem('cityproto-state' + CE.STORE) || 'null'); if (j && !/[?&#]fresh/.test(location.href)) CS = CE.CityState.from(j, PROFILE); } catch (e) { /* storage blocked */ }
   const STATE_VIEW = { parcel: pid => CS.parcel(pid), logoOf: id => CS.logoOf(id), topo: () => CS.topo || [] };
-  const saveState = () => { try { localStorage.setItem('cityproto-state' + CE.STORE, JSON.stringify(CS)); } catch (e) { /* ignore */ } };
+  const saveState = () => { if (CE.RO) return; try { localStorage.setItem('cityproto-state' + CE.STORE, JSON.stringify(CS)); } catch (e) { /* ignore */ } };
   const LODMODE = /[?&#]lod=global/.test(location.href) ? 'global' : 'chunk';
 
   /* ---------- camera ---------- */
@@ -231,8 +232,8 @@
         el.className = 'mk fac c-land ph-' + ph + (mine ? ' owned' : '') + ' small'; el.dataset.phase = ph;
         const title = rec.vacant ? '更地（検証用地）' : (ld.kindName || rec.name), sub = txt + pct + (ld.stage ? '・' + STAGE_TXT[ld.stage] : '');
         el.setAttribute('aria-label', `${title}：${sub}`);
-        el.innerHTML = `<span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON['l-' + ph] || ICON['l-none']}</svg><i class="bdg">${txt.split('・')[0]}${pct}</i></span><span class="lab">${title}<small>${sub}</small></span>`;
-        el.addEventListener('click', e => { e.stopPropagation(); select(rec, true); }); host.appendChild(el); markers.push({ el, rec, kind: 'prop', prio: mine ? 2.6 : 1.6, v: new THREE.Vector3(...rec.top) }); return; }
+        el.innerHTML = `<span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON['l-' + ph] || ICON['l-none']}</svg><i class="bdg">${landChip(ld)}</i></span><span class="lab">${title}<small>${sub}</small></span>`;
+        el.addEventListener('click', e => { e.stopPropagation(); select(rec, true); }); host.appendChild(el); markers.push({ el, rec, kind: 'prop', land: true, prio: (mine ? 2.6 : 1.6) + (ph === 'halt' ? 0.5 : 0), v: new THREE.Vector3(...rec.top) }); return; }
       el.className = 'mk ' + (kind === 'landmark' ? 'lm' : 'fac') + ' c-' + cat + ((f && f.owned) || (kind === 'prop' && ownedBySelf(rec.owner)) ? ' owned' : '') + (kind === 'prop' && relOf(rec.owner) === 'rival' ? ' c-rival' : '') + (kind === 'prop' ? ' small' : '');
       const badge = rec.status === 'construction' ? '<i class="bdg">建設中</i>' : rec.vacancy > 0 ? `<i class="bdg">空室${Math.round(rec.vacancy * 100)}%</i>` : rec.store && rec.store.open === false ? '<i class="bdg">閉店</i>' : '';
       const title = f ? f.name : kind === 'prop' ? (ownedBySelf(rec.owner) ? '自社の不動産' : (CS.entities[rec.owner] || {}).name || '他社の不動産') : rec.name, sub = f ? (f.sub || '') : kind === 'prop' ? rec.name : '';
@@ -242,7 +243,7 @@
       host.appendChild(el); markers.push({ el, rec, kind, prio, v: new THREE.Vector3(...rec.top) });
     };
     for (const { rec } of FAC) add(rec, 'fac', rec.fac.owned ? 3 : 2);
-    for (const r of city.buildings) if (!r.fac && (r.vacant || (r.lot && r.lot.vacant))) add(r, 'land', 2);
+    for (const r of city.buildings) if (!r.fac && (r.vacant || (r.lot && r.lot.vacant)) && !(CE.RO && !r.land)) add(r, 'land', 2); /* read-only: only parcels that carry a rev85 site get a land marker */
     for (const r of city.buildings) if (!r.fac && !(r.lot && r.lot.vacant) && (r.owner && (ownedBySelf(r.owner) || relOf(r.owner) === 'rival') || r.status || r.vacancy > 0 || r.store)) add(r, 'prop', ownedBySelf(r.owner) ? 2.5 : 1.5);
     for (const r of city.landmarks) if (!r.fac && r.kind === 'landmark') add(r, 'landmark', 1);
   }
@@ -257,7 +258,8 @@
       let vis = show && x > -40 && x < w + 40 && y > -40 && y < h + 40 && !(zoomFar && m.kind === 'landmark');
       if (m.kind === 'landmark' && camS.span > 760) vis = false;
       const isSel = m.rec === sel.rec, lab = isSel || labelsOn || m.kind === 'landmark';
-      const small = m.kind === 'prop' && !isSel; if (small && camS.span > 520 && !lab) vis = vis && camS.span < 700;
+      const small = m.kind === 'prop' && !isSel; if (small && !m.land && camS.span > 520 && !lab) vis = vis && camS.span < 700;
+      if (m.land) { m.el.classList.toggle('far', camS.span > 520 && !isSel); if (camS.span > 1700) vis = false; } /* P1: development status stays readable from afar (text chip, not colour alone) */
       const bw = m.kind === 'landmark' ? 110 : lab ? 150 : small ? 28 : 36, bh = lab ? 46 : small ? 30 : 36;
       const box = [x - (m.kind === 'landmark' ? bw / 2 : 18), y - bh, x - (m.kind === 'landmark' ? bw / 2 : 18) + bw, y];
       if (vis && !isSel && (y - bh < hud.top || y > h - hud.bottom)) vis = false; /* never under the HUD bars */
@@ -477,6 +479,8 @@
      already shows is ignored (never a roll-back); an unknown parcel is rejected and NOT marked applied (so a
      retry after the map catches up works); topology (split / merge) is derived from the economy's site record
      and logged in CS.topo with fresh parcel IDs (never reused). See docs/LAND-LIFECYCLE.md. */
+  /* short status text on the land marker (text + colour + icon, so it never relies on colour alone) */
+  const landChip = ld => { const ph = ld.phase, pct = Math.round((ld.progress || 0) * 100); return ({ none: ld.listed ? '売出中' : '更地', dd: '調査中', land: '保有地', build: '建設中 ' + pct + '%', halt: '⛔中断 ' + pct + '%', done: '✓完成', sold: '売却済', group: 'グループ' })[ph] || ph; };
   const LAND_PH = { none: '未取得', dd: '権利調査中', land: '保有・着工可能', build: '建設中', halt: '工事中断', done: '完成・保有（賃貸）', sold: '完成・売却済み', group: '統合（非隣接・グループ）' };
   const STAGE_TXT = { found: '整地・基礎', frame: '躯体', finish: '仕上げ' };
   const stageOf = p => p < 0.25 ? 'found' : p < 0.7 ? 'frame' : 'finish';
@@ -577,6 +581,19 @@
     getSiteParcels: () => city ? city.lots.filter(l => l.vacant).map(l => getParcel(l.id)).filter(g => g && !g.retired) : [], /* every verification site, whatever its state (vacant, building, built) */
     getVacantParcels: () => city ? city.lots.filter(l => l.vacant).map(l => getParcel(l.id)).filter(g => g && !g.retired && !g.buildingId) : [], /* l.vacant marks a verification site; only those with no building right now are vacant */
     canSplit(id) { const pid = pidOf(id) || id; if (!city) return { ok: false, error: 'no-city' }; const e = city.topoCheck({ op: 'split', pid, ids: ['#chk1', '#chk2'] }); return { ok: !e, error: e || null }; },
+    /* Phase 5 B0: where a rev85 site may stand. Verification sites (fixed zoning) + the development pool (car parks and lots
+       under construction) + adjacent pairs of pool lots (one site drawn on two neighbouring lots). Computed once from the
+       layout as generated, before any split / merge, so the list (and every candidate ID) is the same on every run. */
+    getDevCandidates() {
+      if (!city) return []; if (devCands && devCands.layout === PROFILE.layoutVersion) return JSON.parse(JSON.stringify(devCands.list));
+      const base = city.lots.filter(l => !l.origin && (l.siteKey || l.pool)), list = [], did = l => l.districtId, cap = l => (l.zd.height && l.zd.height.cap) || null;
+      for (const l of base) list.push({ id: l.id, parcels: [l.id], area: Math.round(l.w * l.d), frontage: +l.w.toFixed(1), depth: +l.d.toFixed(1), district: did(l), zone: l.siteKey ? l.zone : null, heightCap: cap(l), kind: l.siteKey ? 'qa-site' : 'pool-' + l.type });
+      for (let i = 0; i < base.length; i++) for (let j = i + 1; j < base.length; j++) { const a = base[i], b = base[j]; if (!!a.siteKey !== !!b.siteKey || did(a) !== did(b) || (a.siteKey && a.zone !== b.zone) || !city.adjacent(a.id, b.id)) continue;
+        const [x, y] = a.id < b.id ? [a, b] : [b, a]; list.push({ id: 'set:' + x.id + '+' + y.id, parcels: [x.id, y.id], area: Math.round(x.w * x.d + y.w * y.d), frontage: +(x.w + y.w).toFixed(1), depth: +Math.min(x.d, y.d).toFixed(1), district: did(x), zone: x.siteKey ? x.zone : null, heightCap: cap(x), kind: 'set' }); }
+      list.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0); devCands = { layout: PROFILE.layoutVersion, list }; return JSON.parse(JSON.stringify(list));
+    },
+    /* owners known only to the read-only bridge (rev85 companies): names for the panels, never saved */
+    setRoEntities(list) { if (!CE.RO) return false; for (const e of list || []) CS.entities[e.id] = Object.assign({}, CS.entities[e.id] || {}, { name: e.name, rel: e.rel }); return true; },
     isAdjacent: (a, b) => !!city && city.adjacent(pidOf(a) || a, pidOf(b) || b),
     previewPlan: (id, plan) => previewPlan(id, plan), clearPreview: () => clearPreview(), get preview() { return PV.pid ? { parcelId: PV.pid, fit: PV.fit } : null; },
     resync: snap => resyncLand(snap),

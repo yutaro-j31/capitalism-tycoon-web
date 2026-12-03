@@ -11,12 +11,21 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 SRC = os.path.join(HERE, 'src')
-ORDER = ['engine.js', 'styles.js', 'assets-common.js', 'assets-japan.js', 'assets-tokyo.js', 'profile-tokyo.js', 'districts-tokyo.js', 'profiles-qa.js', 'profile-schema.js', 'generator.js', 'runtime.js', 'cityapi.js', 'econ-mock.js', 'econ-dev.js', 'app.js', 'nav.js', 'bench.js']
+ORDER = ['engine.js', 'styles.js', 'assets-common.js', 'assets-japan.js', 'assets-tokyo.js', 'profile-tokyo.js', 'districts-tokyo.js', 'profiles-qa.js', 'profile-schema.js', 'generator.js', 'runtime.js', 'cityapi.js', 'econ-mock.js', 'econ-dev.js', 'econ-rev85-readonly.js', 'econ-ro-session.js', 'app.js', 'nav.js', 'bench.js']
 
 three = open(os.path.join(ROOT, 'assets', 'vendor', 'three-r160.min.js'), encoding='utf-8').read()
 three = three.replace('console.warn(\'Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation\'),', 'void 0,', 1)
 shell = open(os.path.join(SRC, 'shell.html'), encoding='utf-8').read()
 app = '\n'.join(open(os.path.join(SRC, f), encoding='utf-8').read() for f in ORDER)
+# Phase 5 B0: the REAL rev85 snapshot timelines (captured from a copy of the game) ride along for ?econ=rev85ro.
+# They are data only (compact JSON); the adapter reads them and never writes anywhere.
+import json, glob
+FIX = os.path.join(HERE, 'fixtures', 'rev85', 'real')
+fx = {}
+for f in sorted(glob.glob(os.path.join(FIX, 't*.json'))):
+    fx[os.path.splitext(os.path.basename(f))[0]] = json.load(open(f, encoding='utf-8'))
+fxjs = 'window.CE_RO_FIXTURES = ' + json.dumps(fx, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + ';'
+app = fxjs + '\n' + app
 for bad in ('</script', '<!--'):
     assert bad not in app, bad
 body = shell + '\n<script>/* three.js r160 — MIT License, Copyright 2010-2023 three.js authors */\n' + three + '\n</script>\n<script>\n' + app + '\n</script>\n'

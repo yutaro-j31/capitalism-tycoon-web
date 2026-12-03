@@ -7,6 +7,10 @@
 const CE = {};
 /* storage namespace: a QA/test run never touches the normal play state (?qa or ?navtest in the URL) */
 CE.STORE = /[?&#](qa|navtest)\b/.test(typeof location !== 'undefined' ? location.href : '') ? '-test' : '';
+/* Phase 5 B0: ?econ=rev85ro (or #econ=rev85ro) opens the map on a READ-ONLY rev85 snapshot instead of the mock.
+   It keeps its own storage keys (…-ro) so it can never touch the mock map's save or settings. */
+CE.RO = /[?&#]econ=rev85ro\b/.test(typeof location !== 'undefined' ? location.href : '');
+if (CE.RO) CE.STORE += '-ro';
 
 /* ---------- deterministic RNG (map only; never the economy's RNG) ---------- */
 CE.rng = function (seed) {

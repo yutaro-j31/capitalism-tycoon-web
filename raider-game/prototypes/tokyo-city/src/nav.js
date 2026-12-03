@@ -60,13 +60,13 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     'store.ops': { label: '店舗の運営', ref: '事業運営（ops）', st: 'mock' },
     /* Phase 4: land and development (rev85: 本社＞投資部＞不動産開発 devBox). PE/VC are reached through the HQ investment department first */
     'hq.inv': { label: '投資部門', ref: '本社タブ＞投資部（deptOn("inv")・peDesk・devBox）', needCo: true, st: 'mock' },
-    'land.info': { label: '用地の情報', ref: '不動産開発＞用地一覧（devBox: S.sites / S.devp）', st: 'mock' },
+    'land.info': { roView: true, label: '用地の情報', ref: '不動産開発＞用地一覧（devBox: S.sites / S.devp）', st: 'mock' },
     'land.buy': { label: '用地を取得', ref: '不動産開発＞取得（devbuy: devBuy(k, siteId, dd)）', inv: true, st: 'mock' },
     'land.plan': { label: '計画・プレビュー', ref: '不動産開発＞計画（devPlan）', inv: true, st: 'mock' },
     'land.start': { label: '着工', ref: '不動産開発＞着工（devstart: devStart）', inv: true, st: 'mock' },
-    'land.progress': { label: '工事の進捗', ref: '不動産開発＞進行中の案件（devBox / devStep）', inv: true, st: 'mock' },
+    'land.progress': { roView: true, label: '工事の進捗', ref: '不動産開発＞進行中の案件（devBox / devStep）', inv: true, st: 'mock' },
     'land.merge': { label: '用地の統合', ref: '不動産開発＞用地統合（devmerge: devMerge(aId, bId)）', inv: true, st: 'mock' },
-    'land.dev': { label: '開発案件の一覧', ref: '本社＞投資部＞不動産開発（devBox）', inv: true, st: 'mock' },
+    'land.dev': { roView: true, label: '開発案件の一覧', ref: '本社＞投資部＞不動産開発（devBox）', inv: true, st: 'mock' },
     'land.qa': { label: '試作/QA ツール', ref: '本編にない機能（分筆・解体・任意売却・中断・早送り・詐欺の発生）', st: 'qa' },
   };
   const BY_CAT = { own: ['hq.grp', 'hq.inv', 'hq.acc', 'hq.hr', 'hq.board', 'hq.subs', 'hq.move'], exchange: ['ex.list', 'ex.trade', 'ex.port'], bank: ['bank.loan', 'bank.repay', 'co.detail'], ib: ['co.detail', 'co.holders', 'co.tob'], rival: ['co.detail', 'co.holders', 'co.tob', 'co.manage'],
@@ -84,7 +84,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   /* which company (mock) stands behind a building */
   const companyOf = rec => { if (!rec) return null; const e = rec.owner || (rec.fac && rec.fac.entity); return G.s.companies.find(c => c.entity === e) || null; };
   const LAND_FNS = { none: ['land.info', 'land.buy'], dd: ['land.info', 'land.progress', 'land.plan', 'land.qa'], land: ['land.plan', 'land.info', 'land.merge', 'land.qa'], build: ['land.progress', 'land.info', 'land.qa'], halt: ['land.progress', 'land.info', 'bank.loan', 'land.qa'], done: ['land.info', 'land.qa'], sold: ['land.info'], group: ['land.info'] };
-  const fnsFor = rec => { if (rec.lot && rec.lot.vacant) { const ld = landOf(rec); return (LAND_FNS[ld.phase] || ['land.info']).slice(); } const f = rec.fac; let ids = f ? (BY_CAT[f.cat] || []).slice() : []; if (!f || !BY_CAT[f.cat]) { ids = ['re.detail', 're.buy', 're.sell', 're.dev']; if (companyOf(rec)) ids.unshift('co.detail', 'co.tob'); }
+  const fnsFor = rec => { if (rec.lot && rec.lot.vacant) { const ld = landOf(rec); const ids = (LAND_FNS[ld.phase] || ['land.info']).slice(); return CE.RO ? ids.filter(i => i !== 'land.qa').concat(ids.includes('land.dev') ? [] : ['land.dev']) : ids; } const f = rec.fac; let ids = f ? (BY_CAT[f.cat] || []).slice() : []; if (!f || !BY_CAT[f.cat]) { ids = ['re.detail', 're.buy', 're.sell', 're.dev']; if (companyOf(rec)) ids.unshift('co.detail', 'co.tob'); }
     if (f && f.cat === 'own') { /* HQ building can also be developed */ } return [...new Set(ids)]; };
 
   /* ---------- panel actions (the facility sheet on the map) ---------- */
@@ -97,7 +97,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
       b.addEventListener('click', () => openFn(rec, id)); acts.appendChild(b); });
     const key = rec.parcelId || rec.id, star = document.createElement('button'); star.type = 'button'; star.className = 'btn fav' + (fav.has(key) ? ' on' : ''); star.textContent = fav.has(key) ? '★ お気に入り' : '☆ お気に入り';
     star.addEventListener('click', () => { if (fav.has(key)) fav.delete(key); else fav.add(key); saveFav(); star.classList.toggle('on', fav.has(key)); star.textContent = fav.has(key) ? '★ お気に入り' : '☆ お気に入り'; }); acts.appendChild(star);
-    let note = panel.querySelector('.p-mock'); if (!note) { note = document.createElement('p'); note.className = 'p-mock'; panel.appendChild(note); } note.textContent = '数値は試作データです（本編のデータではありません）';
+    let note = panel.querySelector('.p-mock'); if (!note) { note = document.createElement('p'); note.className = 'p-mock'; panel.appendChild(note); } note.textContent = CE.RO ? '本編 rev85 のスナップショット（読み取り専用）の値です。操作は本編の画面で行います' : '数値は試作データです（本編のデータではありません）';
   }
 
   /* ---------- function screen ---------- */
@@ -172,11 +172,37 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   }
   function devList() {
     const sites = (G.s.sites || []), devs = (G.s.devp || []), P = PH();
-    const row = (pid, txt, sub) => `<div class="orow"><span>${txt}<br><small>${sub}</small></span><button class="btn sm" data-a="gopid" data-v="${esc(pid)}">地図</button></div>`;
+    const row = (pid, txt, sub) => `<div class="orow"><span>${txt}<br><small>${sub}</small></span>${pid ? `<button class="btn sm" data-a="gopid" data-v="${esc(pid)}">地図</button>` : '<small>地図に位置なし</small>'}</div>`;
+    if (CE.RO) return roList(row);
     return `<p class="lbl">売り出し中の用地（試作）</p>${sites.map(x => row(x.parcels[0], `${esc(x.n)}・${ZN[x.zone]}・${FM.grp(x.area)}m²`, `${oku(G.sitePrice(x))}・容積率${Math.round(x.far * 100)}%${x.risky ? '・相場より安い（権利関係に注意）' : ''}`)).join('') || '<p class="note">売り出し中の用地はありません。</p>'}
       <p class="lbl">保有・開発中</p>${devs.map(d => { const g = window.CityMap.getParcel(d.site.parcels[0]) || {}, ld = g.land || {}; return row(d.site.parcels[0], `${esc(d.site.n)}・${P[ld.phase] || d.st}`, `${d.kind ? esc(CE.DEV_RULES.DEVK[d.kind].n) + '・' : ''}${FM.grp(d.site.area)}m²${d.st === 'build' ? `・${Math.round(d.spent / d.cost * 100)}%・竣工予定 第${d.done}週` : ''}`); }).join('') || '<p class="note">まだありません。</p>'}`;
   }
   const planOf = st => st.plan || (st.plan = { kind: null, grade: 'std', f: 1, how: 'hold' });
+  /* ---------- read-only (B0) views ---------- */
+  const ROLE = { player: '自社（本社）', controlled: '支配下の会社', other: '他社', none: '—', missing: '所有者の記録なし' };
+  const ownerTxt = o => (ROLE[o.role] || o.role) + (o.role === 'other' || o.role === 'controlled' ? '：' + esc(o.name || o.id) : '');
+  function roList(row) {
+    const v = G.view; if (!v || !v.ok) return `<p class="roerr">スナップショットを表示できません（${esc(G.error || '未読み込み')}）。間違った絵を出さないよう、地図には何も描いていません。</p>`;
+    const P = PH(), T = CE.RO_TEXT, al = v.alloc, cand = new Map(G.candidates().map(c => [c.id, c]));
+    const line = e => { const p = al.placements.find(q => q.entity === e), name = e.site ? e.site.n : e.building.name, area = e.site ? e.site.area : e.building.landArea, c = p && cand.get(p.cand);
+      return row(p && p.parcels[0], `${esc(name)}・${esc(P[e.phase] || e.phase)}`, `${ownerTxt(e.owner)}・${ZN[e.site ? e.site.zone : ''] || ''} 経済 ${FM.grp(area || 0)}m²${c ? `／地図 ${FM.grp(c.area)}m²（${(c.area / Math.max(1, area)).toFixed(2)}倍）` : ''}${e.kind === 'project' && e.plan ? `・${Math.round(e.progress * 100)}%・竣工予定 第${e.schedule.done}週` : ''}${e.halt && e.halt.now ? '・<b>工事中断</b>' : ''}`); };
+    const sec = (t, list) => `<p class="lbl">${t}（${list.length}）</p>` + (list.join('') || '<p class="note">ありません。</p>');
+    const ents = v.model.entities;
+    return `<div class="rolist">${sec('売り出し中の用地（本編）', ents.filter(e => e.kind === 'listing').map(line))}${sec('取得済み・開発中（本編 S.devp）', ents.filter(e => e.kind === 'project').map(line))}${sec('竣工した建物（本編 S.props の D 物件）', ents.filter(e => e.kind === 'building').map(line))}
+      ${sec('地図に置けないもの（unplaced：データは消さずに保持）', al.unplaced.map(u => row(null, `${esc((u.entity && u.entity.name) || u.key)}・${esc(T.REASON[u.reason] || u.reason)}`, `${esc(u.key)}・${esc(u.detail || '')}${u.entity ? '・' + esc(ROLE[u.entity.owner] || '') : ''}`)))}
+      ${sec('記録から消えたもの（理由と地図の扱い）', al.held.map(h => row(h.state === 'release' ? null : h.parcels[0], `${esc(h.key)}・${esc({ retain: '建物は残す（所有者不明）', merged: '統合先のグループ', vanished: '理由不明：区画は保留', release: '区画を解放' }[h.state] || h.state)}`, h.cause ? `${esc(T.EV[h.cause.what] || h.cause.what)}（${esc(T.CONF[h.cause.confidence] || h.cause.confidence)}）` : '')))}</div>`;
+  }
+  function roInfo(rec, g, ld) {
+    const v = G.view; if (!v || !v.ok) return '';
+    const p = v.alloc.placements.find(q => q.parcels.includes(rec.parcelId) || (g.origin && [].concat(g.origin).some(o => q.parcels.includes(o)))); if (!p) return '<p class="note">この区画には本編の用地は割り当てられていません。</p>';
+    const e = p.entity, c = G.candidates().find(x => x.id === p.cand) || {}, area = e.site ? e.site.area : e.building.landArea, src = (G.timeline && window.CE_RO_FIXTURES[G.timeline] && window.CE_RO_FIXTURES[G.timeline].snapshots[G.index].source) || {};
+    const rows = [['経済キー', p.key], ['siteId', e.econ.siteId || '—（竣工後の物件）'], ['devId', e.econ.devId != null ? e.econ.devId : '—'], ['propId', e.econ.propId || (e.econ.devId != null ? 'D' + e.econ.devId + '（竣工・保有時）' : '—')], ['候補 / parcelId', p.cand + ' / ' + p.parcels.join(' + ')], ['buildingId', g.buildingId || '—'],
+      ['所有', ownerTxt(e.owner)], ['面積', `経済 ${FM.grp(area || 0)}m²（変えない）／地図 ${FM.grp(c.area || 0)}m²・${(c.area / Math.max(1, area)).toFixed(2)}倍`]];
+    if (e.kind === 'project') rows.push(['本編の状態', `st=${e.phase === 'halt' ? 'build（中断中）' : e.phase}`], ['工事中断', e.halt.now ? `中断中（今週の支払い ${e.halt.need != null ? e.halt.need.toFixed(2) + '億' : '—'}・第${e.halt.lastWeek}週から）` : e.halt.weeksTotal ? `いまは進行中（過去の中断 ${e.halt.weeksTotal}週：累計で、現在の判定には使わない）` : 'なし']);
+    if (e.plan) rows.push(['延床', `経済 ${FM.grp(e.plan.gfa || 0)}m²（地図は高さ上限で階数を調整することがある）`], ['工期', `第${e.schedule.w0}週着工・第${e.schedule.done}週竣工予定（${e.schedule.weeks}週）`]);
+    rows.push(['記録', `${esc(src.kind || G.origin || '')}・${esc(src.timeline || '')} #${src.step != null ? src.step : ''}「${esc(src.label || '')}」`]);
+    return `<p class="lbl">本編 rev85 との対応（読み取り専用）</p><table class="idtab">${rows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${typeof b === 'string' && /<b>|：/.test(b) ? b : esc(b)}</td></tr>`).join('')}</table>`;
+  }
   function landScreen(st, rec) {
     const g = window.CityMap.getParcel(rec.parcelId) || {}, ld = g.land || { phase: 'none', listed: true }, P = PH(), dev = G.devByParcel ? (ld.devId != null ? (G.s.devp || []).find(d => d.id === ld.devId) : G.devByParcel(rec.parcelId)) : null, site = G.siteByParcel ? G.siteByParcel(rec.parcelId) : null;
     const head = `<div class="kv"><div><span>状態</span><b>${esc(P[ld.phase] || ld.phase)}${ld.stage ? '（' + { found: '整地・基礎', frame: '躯体', finish: '仕上げ' }[ld.stage] + '）' : ''}</b></div><div><span>用途地域</span><b>${ZN[ld.zone || g.zone] || '—'}</b></div><div><span>面積</span><b>${FM.grp(ld.area || g.area)} m²</b></div><div><span>容積率</span><b>${ld.far ? Math.round(ld.far * 100) + '%' : site ? Math.round(site.far * 100) + '%' : '—'}</b></div></div>`;
@@ -229,6 +255,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
           ${ld.phase === 'dd' || ld.phase === 'land' || ld.phase === 'build' ? '<button class="btn" data-a="qafraud">地面師詐欺を発生させる</button>' : ''}</div>
           <p class="lbl">早送り（同じルールで複数週を進める。完成を強制するものではありません）</p><div class="btnrow">${[4, 13, 52].map(n => `<button class="btn" data-a="qaff" data-v="${n}">${n}週進める</button>`).join('')}</div></div>`; break; }
     }
+    if (CE.RO) { h = h.replace(/<button[^>]*data-a="(week|ldbuy|ldstart|ldmerge|plcancel|gofn|qa[a-z]*)"[^>]*>[\s\S]*?<\/button>/g, ''); if (st.id === 'land.info' || st.id === 'land.progress') h += roInfo(rec, g, ld); }
     if (st.id !== 'land.plan' && st.id !== 'land.start') window.CityMap.clearPreview();
     return h;
   }
@@ -275,7 +302,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   const facOfEntity = e => { const f = window.CityMap.findFacilities({ entityId: e })[0]; return f ? f.facilityId : null; };
 
   /* ---------- HUD from the snapshot ---------- */
-  function hud() { const S = B.snapshot(); M.setHud({ date: S.date, cash: CE.yen(S.cash), nw: CE.yen(S.nw) }); const n = S.inbox.length, bell = $('#bell'); bell.querySelector('i').textContent = n; bell.setAttribute('aria-label', `通知 ${n}件`); const sb = $('#stagechip'); if (sb) sb.textContent = S.stageName; }
+  function hud() { const S = B.snapshot(); M.setHud({ date: S.date, cash: CE.yen(S.cash), nw: S.nw == null ? '—（本編で表示）' : CE.yen(S.nw) }); const n = S.inbox.length, bell = $('#bell'); bell.querySelector('i').textContent = n; bell.setAttribute('aria-label', `通知 ${n}件`); const sb = $('#stagechip'); if (sb) sb.textContent = S.stageName; }
 
   /* ---------- notifications, search, favourites ---------- */
   function sheet(id, html) { document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; }); const s = $(id); s.querySelector('.sbody').innerHTML = html; s.hidden = false; }
@@ -331,14 +358,35 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   function hideWorld(quiet) { const w = $('#worldmap'); w.classList.remove('open'); setTimeout(() => { if (!w.classList.contains('open')) w.hidden = true; }, 300); nav.screen = 'city'; nav.log.push('city'); if (!quiet && nav.worldCam) M.setCamera(nav.worldCam); }
   function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; } hideWorld(false); }
 
+  /* ---------- read-only session controls ---------- */
+  const RO_DEFAULT = ['t1-hold-psell', 5];
+  function roStatus(r) { const el = $('#ro-status'); if (!el) return; const v = G.view; el.innerHTML = !v || !v.ok ? `<span class="roerr">表示できません：${esc(G.error)}</span>` : `${esc(G.timeline || '読み込んだ JSON')} ${G.timeline ? `#${G.index + 1}/${(window.CE_RO_FIXTURES[G.timeline] || { snapshots: [] }).snapshots.length}` : ''}・本編 第${v.model.week}週・地図に配置 ${v.alloc.placements.length}・置けない ${v.alloc.unplaced.length}・入力ハッシュ ${v.model.inputHash}`; }
+  function roShow(p) { return Promise.resolve(p).then(r => { hud(); roStatus(r); const sel = $('#ro-tl'); if (sel && G.timeline) sel.value = G.timeline; if (nav.fs) renderFn(); return r; }); }
+  function roStep(d) { const r = d > 0 ? G.next() : G.prev(); toast('本編の週は進めません：記録済みスナップショットの' + (d > 0 ? '次' : '前') + 'を表示'); return roShow(r); }
+  function roInit() {
+    const sel = $('#ro-tl'); if (sel) { sel.innerHTML = G.timelines().map(t => `<option value="${esc(t.id)}">${esc(t.id)}（${t.n}件・${esc(t.label)}）</option>`).join(''); sel.addEventListener('change', () => roShow(G.show(sel.value, 0))); }
+    const on = (id, f) => { const el = $(id); if (el) el.addEventListener('click', f); };
+    on('#ro-prev', () => roStep(-1)); on('#ro-next', () => roStep(1));
+    on('#ro-load', () => roShow(G.loadJSON($('#ro-json').value)).then(r => toast(r && r.ok ? '貼り付けたスナップショットを表示しました' : '読み込めません：' + (r && r.error))));
+    on('#ro-export', () => { const t = G.exportTable(); if (t) { $('#ro-json').value = t; toast('割り当て表を下の欄に書き出しました（本編のセーブには入りません）'); } });
+    on('#ro-close', () => { location.replace(location.href.split('#')[0].replace(/[?&]econ=rev85ro/, '') + '#'); location.reload(); });
+    const nx = $('#next'); if (nx) nx.firstChild.textContent = '次の記録';
+    const fx = window.CE_RO_FIXTURES || {}, first = fx[RO_DEFAULT[0]] ? RO_DEFAULT : [Object.keys(fx)[0], 0];
+    let r0; try { r0 = first[0] ? G.show(first[0], first[1]) : { ok: false, error: 'no-fixtures' }; } catch (e) { G.error = 'adapter: ' + e.message; G.view = { ok: false, error: G.error }; r0 = { ok: false, error: G.error }; }
+    window.__roReady = roShow(r0).catch(e => ({ ok: false, error: String(e) }));
+  }
+
   /* ---------- wiring ---------- */
   ready().then(() => {
-    M = window.CityMap; G = new CE.MockGame(2027); B = CE.EconAdapter(G); window.__mock = G; window.__bridge = B;
-    M.hooks.panel = panelHook; M.hooks.onWeek = () => { const r = B.request({ kind: 'nextWeek' }); const done = r.events.filter(e => e.type === 'constructionCompleted').length; toast(`1週進めました（試作の模擬操作）${done ? `・建物が ${done} 棟完成` : ''}`); hud(); if (nav.fs) renderFn(); };
+    M = window.CityMap;
+    if (CE.RO) { G = CE.RoSession(M, window.CE_RO_FIXTURES || {}); B = CE.EconAdapter(G); window.__ro = G; window.__bridge = B; document.documentElement.classList.add('ro'); }
+    else { G = new CE.MockGame(2027); B = CE.EconAdapter(G); window.__mock = G; window.__bridge = B; }
+    const badge = $('#modebadge'); if (badge) { badge.className = 'modebadge ' + (CE.RO ? 'm-ro' : 'm-mock'); badge.textContent = CE.RO ? '本編 rev85・読み取り専用' : '試作（モック）'; }
+    M.hooks.panel = panelHook; M.hooks.onWeek = CE.RO ? () => roStep(1) : () => { const r = B.request({ kind: 'nextWeek' }); const done = r.events.filter(e => e.type === 'constructionCompleted').length; toast(`1週進めました（試作の模擬操作）${done ? `・建物が ${done} 棟完成` : ''}`); hud(); if (nav.fs) renderFn(); };
     M.hooks.bell = bell; M.hooks.world = showWorld; M.hooks.afterRefresh = () => { if (nav.fs && nav.fs.rec.parcelId) { const n = window.__city.gen.recByParcel(nav.fs.rec.parcelId); if (n) nav.fs.rec = n; } };
     /* the mock economy's sites stand on the map's verification parcels (told once; the economy owns them from then on) */
-    G.devInit(M.getSiteParcels().map(q => ({ parcelId: q.parcelId, city: (CE.PROFILES[M.cityId()] || {}).gameCityId || 'tyo', area: q.area, zone: q.zone, districtName: (dname(q.districtId) || '').split('・')[0] })));
-    M.resync(G.landSnapshot());
+    if (CE.RO) roInit(); else G.devInit(M.getSiteParcels().map(q => ({ parcelId: q.parcelId, city: (CE.PROFILES[M.cityId()] || {}).gameCityId || 'tyo', area: q.area, zone: q.zone, districtName: (dname(q.districtId) || '').split('・')[0] })));
+    if (!CE.RO) M.resync(G.landSnapshot());
     buildWorld(); hud(); window.addEventListener('econ-changed', () => hud()); /* any accepted intent (UI, bench, tests) refreshes the HUD */
     $('#fs').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && b.tagName !== 'SELECT') act(b.dataset.a, b.dataset.v); });
     $('#fs').addEventListener('change', e => { const sEl = e.target.closest('select[data-a]'); if (!sEl || !nav.fs) return; const pl = planOf(nav.fs), v = sEl.value; if (sEl.dataset.a === 'plkind') pl.kind = v; else if (sEl.dataset.a === 'plgrade') pl.grade = v; else if (sEl.dataset.a === 'plf') pl.f = +v; else if (sEl.dataset.a === 'plhow') pl.how = v; renderFn(); });
@@ -351,6 +399,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     document.querySelector('.city').addEventListener('click', showWorld);
     window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (M.hooks.pickMode) { M.pickMode(null); toast('移転先の選択をやめました'); } else if (nav.fs) closeFn(false); else if (nav.screen === 'world') enterCity('tyo'); } });
     document.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.stage; G.s.founded = v !== '0'; G.s.stage = Math.max(1, +v); hud(); document.querySelectorAll('[data-stage]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast(`試作の段階：${G.s.founded ? CE.MOCK_STAGES[G.s.stage].n : '創業前（個人投資家）'}`); }));
+    const ro = $('#ro-open'); if (ro) ro.addEventListener('click', () => { location.replace(location.href.split('#')[0].replace(/[?&]econ=rev85ro/, '') + '#econ=rev85ro'); location.reload(); });
     if (isTest) window.__navReady = true;
   });
   CE.NAV = { F, BY_CAT, STATUS };
