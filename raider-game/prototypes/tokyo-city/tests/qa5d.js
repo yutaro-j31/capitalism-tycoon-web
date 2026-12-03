@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(process.env.OUT || path.join(ROOT, 'shots/v5d')); fs.mkdirSync(OUT, { recursive: true });
 process.env.GAME = process.env.GAME || path.join(ROOT, 'dist/atlas-rev85-bridge.html');
 const GAME = path.resolve(process.env.GAME);
-const { openGame, openMap } = require('./qa5b.js');
+const { openGame, openMap, PAGE_LIB } = require('./qa5b.js');
 const SECTION = process.argv[2] || 'all', W = ms => new Promise(r => setTimeout(r, ms));
 const results = [], extra = {}, repFile = path.join(OUT, 'qa5d-report' + (SECTION === 'all' ? '' : '-' + SECTION) + '.json');
 function sha(f) { try { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); } catch (e) { return null; } }
@@ -142,14 +142,15 @@ async function g411(browser) {
   for (const [name, w, h, touch] of VPS) {
     const g = await openGame(browser, { viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch && w < 900 }), p = g.p; await setupCo(p); const { f } = await openMap(p); await W(800);
     const m = await p.evaluate(() => { const vw = innerWidth, vh = innerHeight, els = [...document.querySelectorAll('#b5bar button, #b5bar label, #b5close, #b5quit')].map(e => { const r = e.getBoundingClientRect(); return { id: e.id || e.dataset.short || e.tagName, w: Math.round(r.width), h: Math.round(r.height), inX: r.left >= -1 && r.right <= vw + 1 || e.closest('#b5bar'), inY: r.top >= 0 && r.bottom <= vh }; });
-      return { vw, vh, small: els.filter(e => e.h < 44 || e.w < 44).map(e => e.id), out: els.filter(e => !e.inX || !e.inY).map(e => e.id), hScroll: document.documentElement.scrollWidth > vw + 1, safeArea: [...document.querySelectorAll('#b5close, #b5quit')].every(e => /env\(safe-area-inset-bottom\)/.test(e.style.bottom)) }; });
+      return { vw, vh, small: els.filter(e => e.h < 44 || e.w < 44).map(e => e.id), out: els.filter(e => !e.inX || !e.inY).map(e => e.id), hScroll: document.documentElement.scrollWidth > vw + 1, safeArea: [...document.styleSheets].some(sh => { try { return [...sh.cssRules].some(r => /#b5bot/.test(r.selectorText || '') && /safe-area-inset-bottom/.test(r.cssText)) && [...sh.cssRules].some(r => /#b5top/.test(r.selectorText || '') && /safe-area-inset-top/.test(r.cssText)); } catch (e) { return false; } }),
+        /* the overlay's own strips never cover the map: the iframe lies strictly between them */ overlap: (() => { const fr = document.getElementById('b5frame').getBoundingClientRect(), t = document.getElementById('b5top').getBoundingClientRect(), bt = document.getElementById('b5bot').getBoundingClientRect(); return fr.top < t.bottom - 0.5 || fr.bottom > bt.top + 0.5; })(), frameH: Math.round(document.getElementById('b5frame').getBoundingClientRect().height) }; });
     await p.screenshot({ path: path.join(OUT, 'g411-' + name.split(' ')[0] + '-' + w + 'x' + h + '.png') });
     const t = await mapTap(p, f, 'hq', 'hq.acc'), back = await backToMap(p);
     rows.push(Object.assign({ name, kind: '合成（ヘッドレス Chromium のエミュレーション）', route: t.ok, back }, m)); await g.ctx.close();
   }
   extra.g411 = rows;
-  ok('G406', '縦画面・片手・セーフエリア（合成）：390×844 と 375×667 で地図の操作ボタンはすべて 44px 以上・画面内（下端の 2 つは片手の届く下側、セーフエリア env() 込み）、横スクロールなし', rows.slice(0, 2).every(r => !r.small.length && !r.out.length && !r.hScroll && r.safeArea), rows.slice(0, 2));
-  ok('G411', '画面サイズ 5 種（iPhone 390×844・SE 375×667・iPad 820×1180・PC 1280×800・横向き 844×390、すべて合成。実機ではない）で、地図 → 本編 → 地図 が動き、ボタンは 44px 以上で画面内', rows.every(r => r.route && r.back && !r.small.length && !r.out.length && !r.hScroll), rows);
+  ok('G406', '縦画面・片手・セーフエリア（合成）：390×844 と 375×667 で地図の操作ボタンはすべて 44px 以上・画面内（下端の 2 つは片手の届く下側の帯、上下の帯はセーフエリア env() 込み、帯は地図の操作部に重ならない）、横スクロールなし', rows.slice(0, 2).every(r => !r.small.length && !r.out.length && !r.hScroll && r.safeArea && !r.overlap), rows.slice(0, 2));
+  ok('G411', '画面サイズ 5 種（iPhone 390×844・SE 375×667・iPad 820×1180・PC 1280×800・横向き 844×390、すべて合成。実機ではない）で、地図 → 本編 → 地図 が動き、ボタンは 44px 以上で画面内', rows.every(r => r.route && r.back && !r.small.length && !r.out.length && !r.hScroll && !r.overlap), rows);
 }
 
 /* ============ G408: a game dialog is shown above the map and the map is locked until it is closed ============ */
@@ -177,9 +178,13 @@ async function g410(browser) {
   for (const v of ['pres', 'market', 'port', 'bank', 'pe', 'news']) { await p.click('#b5bar [data-short="' + v + '"]'); await W(300); const s = await screen(p), r = await p.evaluate(() => window.__atlasNav.log().slice(-1)[0]); const shown = await p.evaluate(v => !!document.querySelector('#tabs [data-act="tab"][data-v="' + v + '"]'), v);
     rows.push({ v, tab: s.tab, opened: r.opened, unavailable: r.unavailable, gameShowsTab: shown, sameAsGameTab: s.tab === v || !!r.unavailable }); await p.click('#b5map'); await W(200); }
   /* the map as the main screen: a preference of this copy; after a reload the map opens by itself, unticked it does not */
-  await p.check('#b5main'); await p.reload(); await p.waitForFunction(() => window.__atlas && window.__atlas.S); await W(1500); const mainOn = await p.evaluate(() => !!window.__b5map.visible);
-  await p.uncheck('#b5main'); await p.reload(); await p.waitForFunction(() => window.__atlas && window.__atlas.S); await W(1500); const mainOff = await p.evaluate(() => !!window.__b5map.visible);
-  extra.g410 = { rows, mainOn, mainOff };
+  /* after a reload the game shows its own start dialog (「続きから」); the map stays locked behind it until the player continues (OD5B-03) */
+  const reload = async () => { await p.reload(); await p.waitForFunction(() => window.__atlas && window.__atlas.S); await p.evaluate(PAGE_LIB); await W(1500);
+    const locked = await p.evaluate(() => { const ov = document.getElementById('b5ov'); return !!(ov && !ov.hidden && ov.classList.contains('locked')); });
+    const c = await p.$('[data-act="continue"]'); if (c) { await c.click(); await W(800); } return locked; };
+  await p.check('#b5main'); const lockedOnStart = await reload(); const mainOn = await p.evaluate(() => !!window.__b5map.visible);
+  if (mainOn) await p.click('#b5close'); await W(200); await p.uncheck('#b5main'); await reload(); const mainOff = await p.evaluate(() => !!window.__b5map.visible);
+  extra.g410 = { rows, mainOn, mainOff, lockedOnStart };
   ok('G410', 'ショートカット（本社・市場・資産・銀行・投資・ニュース）は本編のタブを開き、出ていないタブは理由つきで代わりの画面。「地図をメイン画面に」を入れると再読み込み後に地図が先に開き、外すと開かない',
     rows.every(r => r.sameAsGameTab && (r.opened || r.unavailable)) && rows.filter(r => r.gameShowsTab).every(r => r.tab === r.v) && mainOn && !mainOff, extra.g410);
   await g.ctx.close();
@@ -187,19 +192,20 @@ async function g410(browser) {
 
 /* ============ G413: the development screen's sitesEnsure (OD5B-02 keeps it): through the map = through the normal taps ============ */
 async function g413(browser) {
-  const run = async viaMap => { const g = await openGame(browser), p = g.p; await setupCo(p); await p.evaluate(() => window.__qa.both({ op: 'tab', v: 'port' }));
-    /* buy every Tokyo site so the development screen has to list new ones (siteW / siteK) when it is drawn */
-    await p.evaluate(() => { const S = window.__atlas.S; S.player.cash += 5000; /* HARNESS: money for the purchases */ });
-    await p.evaluate(() => { window.__qa.both({ op: 'tab', v: 'pres', hq: 'inv' }); const S = window.__atlas.S; for (const s of S.sites.filter(x => x.city === 'tyo').slice()) window.__qa.ui({ op: 'buy', site: s.id }); window.__qa.both({ op: 'tab', v: 'port' }); });
-    const n0 = await p.evaluate(() => window.__atlas.S.sites.filter(x => x.city === 'tyo').length), c0 = await p.evaluate(() => window.__atlasBridge.cursor());
-    let f = null; if (viaMap) { f = (await openMap(p)).f; await mapTap(p, f, 'hq', 'hq.inv'); } else await p.evaluate(() => window.__qa.both({ op: 'tab', v: 'pres', hq: 'inv' }));
-    const n1 = await p.evaluate(() => window.__atlas.S.sites.filter(x => x.city === 'tyo').length), ev = await p.evaluate(c => { const g = window.__atlasBridge.events(c.epoch, c.rev); return g.ok ? g.events.filter(e => e.type === 'site-listed').map(e => [e.type, e.ctx && e.ctx.reason || e.ctx || null]) : g; }, c0);
-    let drawn = null; if (f) { await backToMap(p); drawn = await f.evaluate(async () => { await window.__b5.refresh('g413'); return window.__b5.view.model.entities.filter(e => e.kind === 'listing' && e.city === 'tyo').length; }); }
-    const h = await H(p); await g.ctx.close(); return { n0, n1, events: ev, hash: h, drawn }; };
+  /* the development screen (devBox) and the weekly devStep both call sitesEnsure. The render-time listing therefore shows when the screen is
+     drawn before any week has run: a new game whose 本社 › 投資 has not been opened yet. The same new game is opened once through the map
+     and once through the normal taps. */
+  const run = async viaMap => { const g = await openGame(browser), p = g.p;
+    await p.evaluate(() => { const A = window.__atlas, Q = window.__qa; A.newGame(12345, 'normal', 'テスト開発', '', 'std', true, { cash: 500 }); A.hqInit(); A.S.dept.inv.on = true; Q.cm(); Q.click('[data-act="tab"][data-v="market"]'); Q.cm(); });
+    const before = await p.evaluate(() => ({ sites: (window.__atlas.S.sites || []).length, tyo: (window.__atlas.S.sites || []).filter(x => x.city === 'tyo').length, cur: window.__atlasBridge.cursor() }));
+    let f = null; if (viaMap) { f = (await openMap(p)).f; await mapTap(p, f, 'hq', 'hq.inv'); } else await p.evaluate(() => { window.__qa.click('[data-act="tab"][data-v="pres"]'); window.__qa.click('[data-act="hqtab"][data-v="inv"]'); window.__qa.cm(); });
+    const after = await p.evaluate(c => { const S = window.__atlas.S, g = window.__atlasBridge.events(c.epoch, c.rev); return { sites: S.sites.length, tyo: S.sites.filter(x => x.city === 'tyo').length, ids: S.sites.filter(x => x.city === 'tyo').map(x => x.id), rs: S.rs, listed: g.ok ? g.events.filter(e => e.type === 'site-listed').length : 'gap:' + g.gap }; }, before.cur);
+    let drawn = null; if (f) { await backToMap(p); drawn = await f.evaluate(async () => { await window.__b5.refresh('g413'); return window.__b5.view.model.entities.filter(e => e.kind === 'listing' && e.city === 'tyo').map(e => e.id || e.key); }); }
+    const h = await H(p); await g.ctx.close(); return { before: { sites: before.sites, tyo: before.tyo }, after, hash: h, drawn }; };
   const a = await run(true), b = await run(false);
   extra.g413 = { map: a, normal: b };
-  ok('G413', 'sitesEnsure（OD5B-02 で維持）：地図から開発画面を開くと、通常のタップと同じく本編が用地を補充し、経済ハッシュは同一、補充は確定イベント（site-listed）として記録され、地図に戻ると描かれる',
-    a.n1 > a.n0 && a.n1 === b.n1 && a.hash === b.hash && Array.isArray(a.events) && a.events.length === a.n1 - a.n0 && a.drawn === a.n1, extra.g413);
+  ok('G413', 'sitesEnsure（OD5B-02 で維持）：週を進める前の新しいゲームで、地図から開発画面を開くと通常のタップと同じく本編が用地を一覧に出し（同じ用地・同じ乱数・同じ経済ハッシュ）、それが確定イベント site-listed として記録され、地図に戻ると東京の用地が描かれる',
+    a.after.sites > a.before.sites && a.after.sites === b.after.sites && JSON.stringify(a.after.ids) === JSON.stringify(b.after.ids) && a.after.rs === b.after.rs && a.hash === b.hash && a.after.listed === a.after.sites - a.before.sites && Array.isArray(a.drawn) && a.drawn.length === a.after.tyo, extra.g413);
 }
 
 (async () => {

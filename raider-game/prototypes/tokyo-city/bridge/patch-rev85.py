@@ -354,8 +354,9 @@ OVERLAY = r"""
   tag.style.cssText = 'position:fixed;left:8px;top:calc(env(safe-area-inset-top) + 4px);z-index:2147483000;background:#7a1f1f;color:#fff;font:600 11px system-ui;padding:3px 8px;border-radius:6px;pointer-events:none;opacity:.92';
   const btn = document.createElement('button'); btn.id = 'b5map'; btn.type = 'button'; btn.textContent = '🗺 地図で操作'; btn.setAttribute('aria-label', '東京の地図を開く（本編接続の試作）');
   btn.style.cssText = 'position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:2147483000;min-height:44px;padding:0 16px;border-radius:22px;border:0;background:#123c63;color:#fff;font:700 15px system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35)';
-  const css = document.createElement('style'); css.textContent = '#b5ov[hidden]{display:none!important}#b5ov.locked iframe{filter:brightness(.55)}#b5lock{position:absolute;inset:0;z-index:3;display:none;align-items:flex-start;justify-content:center;padding-top:calc(env(safe-area-inset-top) + 56px)}#b5ov.locked #b5lock{display:flex}#b5lock span{background:#102030;color:#fff;font:600 13px system-ui;padding:8px 12px;border-radius:8px}'
-    + '#b5bar{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 26px);z-index:2;display:flex;gap:6px;overflow-x:auto;padding:4px 8px;scrollbar-width:none}#b5bar button,#b5bar label{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(18,60,99,.92);color:#fff;font:600 13px system-ui;display:flex;align-items:center;gap:4px}#b5bar label{background:rgba(40,40,40,.85)}'
+  const css = document.createElement('style'); css.textContent = '#b5ov[hidden]{display:none!important}#b5ov.locked iframe{filter:brightness(.55)}#b5lock{position:absolute;inset:0;z-index:3;display:none;align-items:flex-start;justify-content:center;padding-top:calc(env(safe-area-inset-top) + 72px)}#b5ov.locked #b5lock{display:flex}#b5lock span{background:#102030;color:#fff;font:600 13px system-ui;padding:8px 12px;border-radius:8px}'
+    + '#b5ov{display:flex;flex-direction:column}#b5top{flex:0 0 auto;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:#0b1622}#b5top small{display:block;color:#f6c7c7;font:600 10px system-ui;padding:3px 10px 0}#b5frame{flex:1 1 auto;min-height:0}#b5bot{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px calc(8px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));background:#0b1622}'
+    + '#b5bar{display:flex;gap:6px;overflow-x:auto;padding:4px 8px 6px;scrollbar-width:none}#b5bar button,#b5bar label{flex:0 0 auto;min-height:44px;min-width:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(18,60,99,.92);color:#fff;font:600 13px system-ui;display:flex;align-items:center;gap:4px}#b5bar label{background:rgba(40,40,40,.85)}'
     + '.b4focus{outline:3px solid #f2b84b!important;outline-offset:2px}';
   let ov = null, src = null, lastFrom = null;
   const SHORT = [['pres', '本社'], ['market', '市場'], ['port', '資産'], ['bank', '銀行'], ['pe', '投資'], ['news', 'ニュース']];
@@ -363,23 +364,27 @@ OVERLAY = r"""
   const isMain = () => { try { return localStorage.getItem(mainKey()) === '1'; } catch (e) { return false; } };
   function build() { if (!src) { const b = atob(document.getElementById('b5mapsrc').textContent.trim()); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); src = new TextDecoder().decode(u); }
     ov = document.createElement('div'); ov.id = 'b5ov'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147483100;background:#0b1622';
-    const f = document.createElement('iframe'); f.id = 'b5frame'; f.title = '東京の地図（本編接続の試作）'; f.style.cssText = 'border:0;width:100%;height:100%;display:block'; f.srcdoc = src;
+    const f = document.createElement('iframe'); f.id = 'b5frame'; f.title = '東京の地図（本編接続の試作）'; f.style.cssText = 'border:0;width:100%;display:block'; /* between the two strips: the overlay never covers the map's own controls */ f.srcdoc = src;
     const bar = document.createElement('div'); bar.id = 'b5bar'; bar.setAttribute('aria-label', '本編の画面へのショートカット');
     bar.innerHTML = SHORT.map(([v, l]) => '<button type="button" data-short="' + v + '">' + l + '</button>').join('') + '<label><input type="checkbox" id="b5main"' + (isMain() ? ' checked' : '') + '> 地図をメイン画面に</label>';
     bar.addEventListener('click', e => { const b = e.target.closest('[data-short]'); if (b) window.__atlasNav.go('short:' + b.dataset.short, { from: 'shortcut' }); });
     bar.querySelector('#b5main').addEventListener('change', e => { try { localStorage.setItem(mainKey(), e.target.checked ? '1' : '0'); } catch (x) { /* */ } });
-    const x = document.createElement('button'); x.id = 'b5close'; x.type = 'button'; x.textContent = '本編の画面に戻る'; x.style.cssText = 'position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:2;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#f2b84b;color:#1b1b1b;font:700 14px system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35)';
+    const x = document.createElement('button'); x.id = 'b5close'; x.type = 'button'; x.textContent = '本編の画面に戻る'; x.style.cssText = 'min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#f2b84b;color:#1b1b1b;font:700 14px system-ui;box-shadow:0 4px 14px rgba(0,0,0,.35)';
     x.onclick = () => toGame(null);
-    const q = document.createElement('button'); q.id = 'b5quit'; q.type = 'button'; q.textContent = '地図を閉じる'; q.setAttribute('aria-label', '地図を閉じてメモリを解放する'); q.style.cssText = 'position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:2;min-height:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(40,40,40,.85);color:#fff;font:600 12px system-ui';
+    const q = document.createElement('button'); q.id = 'b5quit'; q.type = 'button'; q.textContent = '地図を閉じる'; q.setAttribute('aria-label', '地図を閉じてメモリを解放する'); q.style.cssText = 'min-height:44px;padding:0 12px;border-radius:22px;border:0;background:rgba(40,40,40,.85);color:#fff;font:600 12px system-ui';
     q.onclick = close;
     const lock = document.createElement('div'); lock.id = 'b5lock'; lock.innerHTML = '<span>本編のお知らせを閉じるまで、地図は操作できません</span>';
-    ov.append(f, bar, x, q, lock); document.body.appendChild(ov); }
+    const top = document.createElement('div'); top.id = 'b5top'; top.innerHTML = '<small>隔離コピー・Phase 5C/5D 試作（本編の原本ではありません）</small>'; top.appendChild(bar);
+    const bot = document.createElement('div'); bot.id = 'b5bot'; bot.append(x, q);
+    ov.append(top, f, bot, lock); document.body.appendChild(ov); }
   function open() { if (!window.__atlasNav) return; if (!ov) { window.__atlasNav.markGame(); build(); } else if (ov.hidden) { window.__atlasNav.markGame(); ov.hidden = false; } btn.hidden = true; btn.textContent = '🗺 地図で操作'; modal(); }
   /* B4: to a game screen, the map stays alive (camera / selection / the open panel are kept) */
   function toGame(entry) { if (!ov) return; ov.hidden = true; lastFrom = entry; btn.hidden = false; btn.textContent = '🗺 地図に戻る'; btn.setAttribute('aria-label', '地図に戻る（カメラと選択はそのまま）'); if (!entry) window.__atlasNav.restoreGame(); }
   function close() { if (!ov) return; const f = ov.querySelector('iframe'); try { f.src = 'about:blank'; } catch (e) { /* */ } ov.remove(); ov = null; btn.hidden = false; btn.textContent = '🗺 地図で操作'; btn.setAttribute('aria-label', '東京の地図を開く（本編接続の試作）'); }
   /* OD5B-03: the dialog above the map, the map locked */
   function modal() { const m = document.getElementById('modal'), on = !!(m && !m.hidden); if (m) m.style.zIndex = on && ov && !ov.hidden ? '2147483300' : ''; if (!ov) return; ov.classList.toggle('locked', on); ov.querySelector('iframe').inert = on; ov.querySelector('#b5bar').inert = on; }
+  /* every way the game shows or hides its dialog (openModal/closeModal, or code that sets #modal.hidden directly) re-evaluates the lock */
+  { const m = document.getElementById('modal'); if (m) new MutationObserver(() => modal()).observe(m, { attributes: true, attributeFilter: ['hidden'] }); }
   btn.onclick = open; window.__b5map = { open, close, toGame, modal, get frame() { return ov && ov.querySelector('iframe'); }, get visible() { return !!(ov && !ov.hidden); }, get alive() { return !!ov; }, get lastFrom() { return lastFrom; }, isMain };
   const go = () => { document.head.appendChild(css); document.body.append(tag, btn); if (isMain()) setTimeout(open, 0); /* the map as the main screen: opened after the game's own start */ };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
