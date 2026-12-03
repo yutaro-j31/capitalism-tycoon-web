@@ -108,14 +108,21 @@ async function equivTests(browser) {
     const s0 = await p.evaluate(([s, c]) => window.__qa.setup(s, c), [sc.seed, sc.cash]);
     let f = null; if (kind === 'map') ({ f } = await openMap(p));
     let ops = expand(sc.ops); const trace = [{ op: 'setup', hash: s0.hash, econ: s0.econ }];
+    /* OD5B-07: the game keeps only the last 52 weeks of events, so the chain is read after every step (never all at once at the end) */
+    const evAcc = [], evGaps = []; let evRev = 0, evEpoch = null;
+    const pull = async () => { const g = await p.evaluate(([r, ep]) => { const c = window.__atlasBridge.cursor(); if (ep !== null && ep !== c.epoch) r = 0; const x = window.__atlasBridge.events(c.epoch, r);
+      return { c, ev: x.ok ? x.events.map(e => ({ type: e.type, ctx: e.ctx, week: e.week, rev: e.rev, own: e.own, devId: e.devId, siteId: e.siteId, city: e.city, via: e.via, propId: e.propId })) : null, gap: x.ok ? null : (x.gap || x.code || 'x') }; }, [evRev, evEpoch]);
+      if (g.ev) evAcc.push(...g.ev); else evGaps.push({ at: evRev, gap: g.gap }); evRev = g.c.rev; evEpoch = g.c.epoch; };
+    await pull();
     for (const op of ops) {
       let r;
       if (op.op === 'tab' || op.op === 'cash' || op.op === 'devco' || op.op === 'conav') { r = await p.evaluate(o => window.__qa.both(o), op); if (op.op === 'devco') extra.EQ3 = r; }
       else if (op.own === '@co') { const o = Object.assign({}, op, { own: await p.evaluate(() => window.__qaCo) }); r = kind === 'ui' ? await p.evaluate(o => window.__qa.ui(o), o) : await mapOp(p, f, o); }
       else r = kind === 'ui' ? await p.evaluate(o => window.__qa.ui(o), op) : await mapOp(p, f, op);
       trace.push({ op: op.op + (op.site ? ':' + op.site : op.id ? ':' + op.id : op.prop ? ':' + op.prop : ''), r, hash: await p.evaluate(() => window.__qa.hash()) });
+      await pull();
     }
-    const end = await p.evaluate(() => ({ econ: window.__qa.econ(), parts: window.__qa.parts(), log: window.__atlasBridge.logStats(), ev: (() => { const c = window.__atlasBridge.cursor(), g = window.__atlasBridge.events(c.epoch, 0); return g.ok ? g.events.map(e => ({ type: e.type, ctx: e.ctx, week: e.week, rev: e.rev, own: e.own, devId: e.devId, siteId: e.siteId, city: e.city, via: e.via, propId: e.propId })) : g; })() }));
+    const end = await p.evaluate(() => ({ econ: window.__qa.econ(), parts: window.__qa.parts(), log: window.__atlasBridge.logStats() })); end.ev = evAcc; end.evGaps = evGaps;
     let mapEnd = null; if (f) mapEnd = await f.evaluate(() => ({ placed: window.__b5.view && window.__b5.view.ok ? window.__b5.view.alloc.placements.map(q => q.key + '@' + q.cand + ':' + q.state) : null, unplaced: window.__b5.view && window.__b5.view.ok ? window.__b5.view.alloc.unplaced.map(u => u.key + ':' + u.reason) : null, requests: window.__b5.requests.length, resyncs: window.__b5.resyncs, err: window.__b5.error }));
     if (kind === 'map') { const shot = path.join(OUT, `eq-${name}-map.png`); await p.screenshot({ path: shot }); }
     await g.ctx.close();
@@ -367,7 +374,7 @@ async function acceptTests(browser, runs) {
   if (runs && runs.EQ1 && runs.EQ2) {
     const ev1 = runs.EQ1.m.end.ev, ev2 = runs.EQ2.m.end.ev, chain = (ev, id) => [...new Set(ev.filter(e => e.devId === id && e.own === 'P' || (e.propId === 'D' + id)).map(e => e.type))];
     const c1 = chain(ev1, 1), c3 = chain(ev1, 3), c2 = chain(ev2, 1);
-    ok('B201', '確定イベントの流れ：取得→権利調査完了→統合→着工→工事→竣工保有→売却（EQ1）、着工→資金不足で中断→再開（EQ2）、竣工時売却（EQ1 案件3）', ['acquired', 'dd-done', 'merged', 'started', 'progress', 'completed-hold', 'prop-sold'].every(t => c1.includes(t)) && ['halted', 'resumed'].every(t => c2.includes(t)) && (c3.includes('completed-sold') || c3.includes('fraud')),
+    ok('B201', '確定イベントの流れ：取得→権利調査完了→統合→着工→工事→竣工保有→売却（EQ1）、着工→資金不足で中断→再開（EQ2）、竣工時売却（EQ1 案件3）', !runs.EQ1.m.end.evGaps.length && !runs.EQ2.m.end.evGaps.length && ['acquired', 'dd-done', 'merged', 'started', 'progress', 'completed-hold', 'prop-sold'].every(t => c1.includes(t)) && ['halted', 'resumed'].every(t => c2.includes(t)) && (c3.includes('completed-sold') || c3.includes('fraud')),
       { eq1_project1: c1, eq1_project3: c3, eq2_project1: c2 });
     const rivals = ev1.filter(e => e.own && e.own !== 'P'), tyo = rivals.filter(e => e.city === 'tyo' || (e.siteId && /^Ltyo/.test(e.siteId)));
     const kinds = [...new Set(rivals.map(e => e.type))], gone = ev1.concat(ev2).filter(e => e.type === 'company-gone');

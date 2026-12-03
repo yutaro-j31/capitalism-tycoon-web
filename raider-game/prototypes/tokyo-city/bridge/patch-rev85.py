@@ -38,7 +38,7 @@ const __b2 = (() => { let MAX = 10000; const WEEKS = 52, log = [], ctx = []; let
   return Object.freeze({
     hk(type, d) { try { if (!sync()) return; const e = Object.assign({ rev: ++rev, epoch, week: lastS.week, type, ctx: ctx.length ? ctx[ctx.length - 1] : 'other', op: ctx.length ? op : 0 }, d);
       log.push(e); if (log.length > MAX || (log[0].week < lastS.week - WEEKS)) prune(); } catch (e) { /* observing must never break the game */ } },
-    within(c, fn) { if (!ctx.length) { op++; if (c === 'step' || c.startsWith('act:')) { sync(); gen++; } } ctx.push(c); try { return fn(); } finally { ctx.pop(); } },
+    within(c, fn) { const top = !ctx.length && (c === 'step' || c.startsWith('act:')); if (!ctx.length) { op++; if (top) { sync(); gen++; } } ctx.push(c); try { return fn(); } finally { ctx.pop(); if (top && !ctx.length) try { if (window.__b5notify) window.__b5notify(); } catch (e) { /* observing must never break the game */ } } },
     depth: () => ctx.length,
     cursor() { sync(); return { epoch, rev, gen }; }, /* gen: top-level actions and weeks since the game was loaded (any of them may change what a panel showed, even without a property event) */
     since(ep, r) { sync(); if (ep !== epoch) return { ok: false, gap: 'epoch', epoch, rev };
@@ -377,7 +377,7 @@ OVERLAY = r"""
     const top = document.createElement('div'); top.id = 'b5top'; top.innerHTML = '<small>隔離コピー・Phase 5C/5D 試作（本編の原本ではありません）</small>'; top.appendChild(bar);
     const bot = document.createElement('div'); bot.id = 'b5bot'; bot.append(x, q);
     ov.append(top, f, bot, lock); document.body.appendChild(ov); }
-  function open() { if (!window.__atlasNav) return; if (!ov) { window.__atlasNav.markGame(); build(); } else if (ov.hidden) { window.__atlasNav.markGame(); ov.hidden = false; } btn.hidden = true; btn.textContent = '🗺 地図で操作'; modal(); }
+  function open() { if (!window.__atlasNav) return; if (!ov) { window.__atlasNav.markGame(); build(); } else if (ov.hidden) { window.__atlasNav.markGame(); ov.hidden = false; window.__b5notify(); } btn.hidden = true; btn.textContent = '🗺 地図で操作'; modal(); }
   /* B4: to a game screen, the map stays alive (camera / selection / the open panel are kept) */
   function toGame(entry) { if (!ov) return; ov.hidden = true; lastFrom = entry; btn.hidden = false; btn.textContent = '🗺 地図に戻る'; btn.setAttribute('aria-label', '地図に戻る（カメラと選択はそのまま）'); if (!entry) window.__atlasNav.restoreGame(); }
   function close() { if (!ov) return; const f = ov.querySelector('iframe'); try { f.src = 'about:blank'; } catch (e) { /* */ } ov.remove(); ov = null; btn.hidden = false; btn.textContent = '🗺 地図で操作'; btn.setAttribute('aria-label', '東京の地図を開く（本編接続の試作）'); }
@@ -385,6 +385,11 @@ OVERLAY = r"""
   function modal() { const m = document.getElementById('modal'), on = !!(m && !m.hidden); if (m) m.style.zIndex = on && ov && !ov.hidden ? '2147483300' : ''; if (!ov) return; ov.classList.toggle('locked', on); ov.querySelector('iframe').inert = on; ov.querySelector('#b5bar').inert = on; }
   /* every way the game shows or hides its dialog (openModal/closeModal, or code that sets #modal.hidden directly) re-evaluates the lock */
   { const m = document.getElementById('modal'); if (m) new MutationObserver(() => modal()).observe(m, { attributes: true, attributeFilter: ['hidden'] }); }
+  /* 5D: a game action (a tab, a trade, a week) moves the B2 generation; while the map is showing, its panel is brought up to date
+     right after the action, so the next map tap carries the current state (a request from an older screen is still refused) */
+  let noted = false; window.__b5notify = () => { if (noted || !ov || ov.hidden) return; noted = true; queueMicrotask(() => { noted = false; try {
+    const w = ov && ov.querySelector('iframe').contentWindow, se = w && w.__b5, cur = window.__atlasBridge.cursor(), mc = se && se.cursor;
+    if (se && se.refresh && !(mc && mc.epoch === cur.epoch && mc.rev === cur.rev && mc.gen === cur.gen)) se.pending = se.refresh('game-change'); } catch (e) { /* the map is still loading */ } }); };
   btn.onclick = open; window.__b5map = { open, close, toGame, modal, get frame() { return ov && ov.querySelector('iframe'); }, get visible() { return !!(ov && !ov.hidden); }, get alive() { return !!ov; }, get lastFrom() { return lastFrom; }, isMain };
   const go = () => { document.head.appendChild(css); document.body.append(tag, btn); if (isMain()) setTimeout(open, 0); /* the map as the main screen: opened after the game's own start */ };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
