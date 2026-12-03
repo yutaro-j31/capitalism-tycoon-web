@@ -375,13 +375,94 @@ async function acceptTests(browser, runs) {
   await g.ctx.close();
 }
 
+
+/* ================= capacity: C01 (5 seeds x 52/156/520 weeks) and C03 (drawing load) ================= */
+async function capacityTests(browser) {
+  const SEEDS = (process.env.SEEDS || '12345,2468,777,31337,9001').split(',').map(Number), WEEKS = +(process.env.WEEKS || 520), CHK = [52, 156, 520].filter(w => w <= WEEKS);
+  const all = {}; let perfDone = false;
+  for (const seed of SEEDS) {
+    const g = await openGame(browser), p = g.p; await p.evaluate(s => window.__qa.setup(s, 300), seed);
+    await p.evaluate(() => window.__qa.both({ op: 'tab', v: 'port' })); /* the game screen is not on the development page: replenishment happens in the week */
+    const { f } = await openMap(p); const rows = []; const t0 = Date.now();
+    await f.evaluate(() => { window.__cap = { anchors: {}, changes: [], refreshMs: [], botLog: [] }; });
+    for (let w = 0; w < WEEKS;) {
+      const n = Math.min(52, WEEKS - w);
+      const r = await f.evaluate(async n => { const G = window.__b5, B = window.__bridge, P = window.parent, C = window.__cap, A = P.__atlas;
+        for (let i = 0; i < n; i++) {
+          /* a simple head-office player (through the same map adapter): every 13 weeks buy the cheapest Tokyo site it can afford with the survey, start any surveyed land */
+          if (G.s.week % 13 === 0) { const S = A.S, free = S.sites.filter(s => s.city === 'tyo').sort((a, b) => P.__atlas.sitePrice(a) - P.__atlas.sitePrice(b))[0];
+            if (free && P.__atlas.sitePrice(free) * 1.3 < S.player.cash) { const x = B.request({ kind: 'devBuy', siteId: free.id, dd: true }); await G.pending; P.__qa.cm(); C.botLog.push('buy:' + free.id + ':' + x.ok); }
+            for (const d of S.devp.filter(d => d.own === 'P' && d.st === 'land')) { const kind = d.site.zone === 'com' ? 'office' : d.site.zone === 'ind' ? 'logi' : 'resi'; const x = B.request({ kind: 'devStart', devId: d.id, devKind: kind, grade: 'std', f: 0.9, how: 'sell' }); await G.pending; P.__qa.cm(); C.botLog.push('start:' + d.id + ':' + x.ok); } }
+          const t = performance.now(); const x = B.request({ kind: 'nextWeek', expectWeek: G.s.week }); await G.pending; C.refreshMs.push(performance.now() - t); P.__qa.cm();
+          if (!x.ok) return { error: 'week ' + G.s.week + ': ' + (x.code || x.error) };
+          const v = G.view; if (!v || !v.ok) return { error: 'view: ' + G.error };
+          for (const q of v.alloc.placements) { const prev = C.anchors[q.key]; if (prev && prev !== q.cand) C.changes.push({ w: G.s.week, key: q.key, from: prev, to: q.cand }); C.anchors[q.key] = q.cand; }
+          for (const [k, e] of Object.entries(v.alloc.table.entries)) if (e.state === 'release') delete C.anchors[k]; /* a released key may be placed afresh later */
+        }
+        return { week: G.s.week }; }, n);
+      if (r.error) { rows.push({ error: r.error }); break; }
+      w += n;
+      if (CHK.includes(w)) rows.push(await f.evaluate(() => { const G = window.__b5, v = G.view, al = v.alloc, C = window.__cap, H = G.host, c = H.cursor(), ev = H.events(c.epoch, 0), st = H.logStats();
+        const used = new Map(), dup = []; for (const q of al.placements) for (const x of q.parcels.concat(...(q.group || []).map(g => g.parcels))) { if (used.has(x)) dup.push(x); used.set(x, q.key); } for (const h of al.held) if (!['release', 'merged'].includes(h.state)) for (const x of h.parcels) { if (used.has(x)) dup.push(x); used.set(x, h.key); }
+        const present = new Set(v.model.entities.map(e => e.siteKey || e.key)), leak = Object.entries(al.table.entries).filter(([k, e]) => ['reserve', 'occupy'].includes(e.state) && !present.has(k) && !e.conflict).map(([k]) => k);
+        const tokyo = v.model.entities.filter(e => e.city === 'tyo'), reasons = {}; for (const u of al.unplaced) reasons[u.reason] = (reasons[u.reason] || 0) + 1;
+        const states = {}; for (const e of Object.values(al.table.entries)) states[e.state] = (states[e.state] || 0) + 1;
+        const ms = C.refreshMs.slice().sort((a, b) => a - b);
+        return { week: G.s.week, tokyoEntities: tokyo.length, placed: al.placements.length, unplaced: al.unplaced.length, unplacedTokyo: al.unplaced.filter(u => u.reason !== 'city-not-built').map(u => u.key + ':' + u.reason), reasons, conflicts: reasons['anchor-conflict'] || 0, duplicates: dup.length, assignmentChanges: C.changes.length, leaks: leak.length, states,
+          tableEntries: Object.keys(al.table.entries).length, history: al.table.history.length, tableBytes: JSON.stringify(al.table).length, b2: st, b2Truncated: ev.ok ? false : ev.gap, sessionLog: G.log.length, resyncs: G.resyncs.map(x => x.gap), requests: G.requests.length, renderErrors: G.renderErrors.length,
+          weekMs: { p50: +ms[Math.floor(ms.length / 2)].toFixed(1), p95: +ms[Math.floor(ms.length * 0.95)].toFixed(1) }, bot: C.botLog.slice(-6), usedParcels: used.size }; }));
+    }
+    all[seed] = { rows, ms: Date.now() - t0, errors: g.errs.slice(0, 5) };
+    console.log('C01 seed', seed, JSON.stringify(rows[rows.length - 1]).slice(0, 600));
+    if (!perfDone && rows.length && !rows[rows.length - 1].error) { perfDone = true;
+      /* C03: drawing load with this end state (many projects / buildings): overview, mid and a close view; headless Chromium (SwiftShader / CPU) — a reference only, NOT an iPhone measurement */
+      const perf = await f.evaluate(async () => { const M = window.CityMap, C = window.__city, out = {}; const draw = () => { C.forceDirty && C.forceDirty(); C.render && C.render(); const i = C.renderer.info.render; return { tris: i.triangles, calls: i.calls }; };
+        M.fit && M.fit(); await new Promise(r => setTimeout(r, 700)); out.overview = draw();
+        const g = M.getSiteParcels().find(q => q.land && (q.land.phase === 'build' || q.land.phase === 'done')) || M.getSiteParcels()[0]; M.focus(g.parcelId); await new Promise(r => setTimeout(r, 1200)); out.close = draw();
+        M.fit && M.fit(); await new Promise(r => setTimeout(r, 700)); if (C.camera && C.camera.zoom) { C.camera.zoom *= 2.2; C.camera.updateProjectionMatrix(); } await new Promise(r => setTimeout(r, 700)); out.mid = draw();
+        const peak = { tris: Math.max(out.overview.tris, out.mid.tris, out.close.tris), calls: Math.max(out.overview.calls, out.mid.calls, out.close.calls) };
+        const t = []; for (let i = 0; i < 20; i++) { const a = performance.now(); draw(); t.push(performance.now() - a); } t.sort((a, b) => a - b);
+        out.building = M.getSiteParcels().filter(q => q.land && (q.land.phase === 'build' || q.land.phase === 'halt')).length; out.done = M.getSiteParcels().filter(q => q.land && (q.land.phase === 'done' || q.land.phase === 'sold')).length;
+        out.peak = peak; out.frameMs = { p50: +t[10].toFixed(1), max: +t[19].toFixed(1) }; out.ua = navigator.userAgent; out.renderer = (() => { try { const gl = C.renderer.getContext(), d = gl.getExtension('WEBGL_debug_renderer_info'); return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { return '?'; } })();
+        return out; });
+      await p.screenshot({ path: path.join(OUT, 'c03-seed' + seed + '-w' + WEEKS + '.png') });
+      extra.perf = perf;
+      ok('C03', '工事・竣工が多い状態での描画量（全体・中間・近景）が予算内：三角形 30万（全体/中間）・50万（ピーク）・描画呼び出し150（ヘッドレス Chromium の参考値。iPhone の FPS ではない）', perf.overview.tris <= 300000 && perf.mid.tris <= 300000 && perf.peak.tris <= 500000 && perf.peak.calls <= 150, perf);
+    }
+    await g.ctx.close();
+  }
+  extra.capacity = all;
+  const last = Object.values(all).map(a => a.rows[a.rows.length - 1] || {}), allRows = Object.values(all).flatMap(a => a.rows);
+  const bad = allRows.filter(r => r.error || r.duplicates || r.conflicts || r.assignmentChanges || r.leaks || r.renderErrors);
+  ok('C01', `長期容量：${SEEDS.length} seed × ${CHK.join('/')}週、区画の二重使用・保存位置の衝突・既存配置の移動・予約のリーク・描画エラーがない（未配置は理由つき）`, !bad.length && last.length === SEEDS.length && last.every(r => r.week === WEEKS),
+    { seeds: SEEDS, end: last.map(r => ({ week: r.week, tokyo: r.tokyoEntities, placed: r.placed, unplacedTokyo: r.unplacedTokyo && r.unplacedTokyo.length, reasons: r.reasons, states: r.states, history: r.history, tableBytes: r.tableBytes, b2: r.b2, truncated: r.b2Truncated, weekMs: r.weekMs })), problems: bad.slice(0, 5) });
+  T('C04', '実機（iPhone / iPad）での確認', '未実施', '実機の計測結果を受け取っていないため。手順は docs/PHASE5B.md の「実機ベンチ手順」');
+}
+
+
+/* A02: the regression suites were run on THIS build (REG/BUILD.txt holds the build's sha256, written before the runs) */
+function regressionCheck() {
+  const REG = process.env.REG; const rd = f => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch (e) { return null; } };
+  if (!REG) { T('A02', '最終同一ビルドでの qa3 / qa4 / qa5 回帰', '未実施', 'REG（回帰結果のフォルダ）が渡されていない'); return; }
+  const rows = r => !r ? [] : Array.isArray(r) ? r : Array.isArray(r.results) ? r.results : Object.values(r).filter(x => x && typeof x === 'object' && ('result' in x || 'status' in x));
+  const cnt = r => rows(r).reduce((m, x) => (m[x.result || x.status] = (m[x.result || x.status] || 0) + 1, m), {});
+  const q3 = rd(path.join(REG, 'reg3', 'qa-report.json')), q4 = rd(path.join(REG, 'qa-report.json')), q5 = rd(path.join(REG, 'qa5', 'qa5-report.json'));
+  const build = fs.existsSync(path.join(REG, 'BUILD.txt')) ? fs.readFileSync(path.join(REG, 'BUILD.txt'), 'utf8') : '', mapSha = sha(path.join(ROOT, 'dist/tokyo-city.html')), gameSha = sha(GAME);
+  const c = { qa3: cnt(q3), qa4: cnt(q4), qa5: cnt(q5) }, total = x => Object.values(x).reduce((a, b) => a + b, 0), bad = x => Object.keys(x).filter(k => /失敗|fail|FAIL|エラー/.test(k)).reduce((a, k) => a + x[k], 0);
+  const same = build.includes(mapSha) && build.includes(gameSha);
+  ok('A02', '最終同一ビルド（地図 HTML と隔離コピーの sha256 が一致）で qa3 / qa4 / qa5 を再実行：件数 0 なし・失敗 0（未実施・未検証は件数を明示）', same && total(c.qa3) > 0 && total(c.qa4) > 0 && total(c.qa5) > 0 && !bad(c.qa3) && !bad(c.qa4) && !bad(c.qa5),
+    { counts: c, sameBuild: same, mapSha: mapSha.slice(0, 16), gameSha: gameSha.slice(0, 16), buildTxt: build.trim().split('\n') });
+}
+
 module.exports = { PAGE_LIB, SCEN, openGame, openMap, mapOp, expand };
 if (require.main === module) (async () => {
   const { chromium } = require('playwright'); const browser = await chromium.launch();
   try {
     if (SECTION === 'all' || SECTION === 'node') nodeTests();
+    if (SECTION === 'all' || SECTION === 'node') regressionCheck();
     let runs = null; if (SECTION === 'all' || SECTION === 'equiv') { runs = await equivTests(browser); extra.runs = Object.keys(runs); }
     if (SECTION === 'all' || SECTION === 'accept') await acceptTests(browser, runs);
+    if (SECTION === 'all' || SECTION === 'capacity') await capacityTests(browser);
   } catch (e) { T('RUN', 'テストの実行', '失敗', String(e && e.stack || e).slice(0, 1500)); }
   await browser.close();
   const cnt = results.reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {}); console.log('SUMMARY', JSON.stringify(cnt));
