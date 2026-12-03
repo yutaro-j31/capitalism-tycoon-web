@@ -42,7 +42,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const H = window.__qa = {
       byQa: q => { const v = M.getVacantParcels().find(x => x.qaSite === q); return v && v.parcelId; },
       P: id => M.getParcel(id), phase: id => { const g = M.getParcel(id); return g && g.land ? g.land.phase : null; },
-      site: pid => G.siteByParcel(pid), dev: pid => G.devByParcel(pid),
+      site: pid => G.siteByParcel(pid), /* the economy keeps the ORIGINAL parcel ids after a merge / split; the map knows the devId */
+      dev: pid => { const g = M.getParcel(pid), id = g && g.land ? g.land.devId : null; return (id != null && G.s.devp && G.s.devp.find(d => d.id === id)) || G.devByParcel(pid); },
       req: I => B.request(I), week: n => { const ev = []; for (let i = 0; i < (n || 1); i++) ev.push(...(B.request({ kind: 'nextWeek' }).events || [])); return ev; },
       mapState: () => JSON.stringify(M.exportState()), econ: () => JSON.stringify(G.s), cash: () => G.s.cash,
       lot: pid => C.gen.lots.find(l => l.id === pid), rec: pid => C.gen.recByParcel(pid),
@@ -104,10 +105,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     {
       const r = await p.evaluate(async ids => { const q = window.__qa, M = window.CityMap, G = window.__mock, C = window.__city; const d = q.dev(ids.fin); const s0 = q.mapState(), e0 = q.econ(), n0 = C.gen.root.children.length;
         const pl = G.request({ kind: 'devPlan', devId: d.id, devKind: 'office', grade: 'std', f: 1 }); const pv = M.previewPlan(ids.fin, { kind: 'office', gfa: pl.plan.gfa }); const shown = !!M.preview;
-        return { plan: { gfa: pl.plan.gfa, cost: pl.plan.cost, weeks: pl.plan.weeks }, fit: pv && pv.fit, shown, s0, e0, n0 }; }, ids);
+        return { plan: { gfa: pl.plan.gfa, cost: pl.plan.cost, weeks: pl.plan.weeks }, fit: pv, shown, s0, e0, n0 }; }, ids);
       const f = await shot(p, 'LAND-05', ids.fin);
       const r2 = await p.evaluate(([ids, r]) => { const q = window.__qa, M = window.CityMap, C = window.__city; M.clearPreview(); return { cleared: !M.preview, mapSame: r.s0 === q.mapState(), econSame: r.e0 === q.econ(), sceneSame: r.n0 === C.gen.root.children.length }; }, [ids, r]);
-      T('LAND-05', '建設プレビュー→取消', ['devPlan（純関数）で計画を取得', 'previewPlan でゴーストと適合判定を表示', 'clearPreview で取消'], '恒久的な差分なし', r.shown && !!r.fit && r2.cleared && r2.mapSame && r2.econSame && r2.sceneSame, { plan: r.plan, fit: r.fit, after: r2 }, [f]);
+      T('LAND-05', '建設プレビュー→取消', ['devPlan（純関数）で計画を取得', 'previewPlan でゴーストと適合判定を表示', 'clearPreview で取消'], '恒久的な差分なし', r.shown && !!r.fit && r2.cleared && r2.mapSame && r2.econSame && r2.sceneSame, { plan: r.plan, fit: r.fit, shown: r.shown, after: r2 }, [f]);
     }
     /* LAND-06 / 07 / 08 / 12 / 18: three uses on three sites, weekly progress, a cash-shortage halt and resume */
     {
@@ -115,7 +116,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
         G.s.cash += 400e8; out.topUp = 'モックの現金に +400億（テスト用。複数案件を同時に走らせるため）';
         for (const k of ['kanda', 'bay']) { const r = q.req({ kind: 'devBuy', siteId: q.site(ids[k]).id, dd: false }); out['buy_' + k] = r.ok || r.error; }
         const plans = { fin: ['office', 'hold'], kanda: ['retail', 'sell'], bay: ['logi', 'hold'] }; out.fit = {}; out.start = {};
-        for (const [k, [kind, how]] of Object.entries(plans)) { const d = q.dev(ids[k]); const pl = G.request({ kind: 'devPlan', devId: d.id, devKind: kind, grade: 'std', f: 1 }); if (!pl.ok) { out.start[k] = pl.error; continue; } const pv = M.previewPlan(ids[k], { kind, gfa: pl.plan.gfa }); out.fit[k] = pv && pv.fit; M.clearPreview(); const s = q.req({ kind: 'devStart', devId: d.id, devKind: kind, grade: 'std', f: 1, how }); out.start[k] = s.ok || s.error; out[k + 'Weeks'] = pl.plan.weeks; }
+        for (const [k, [kind, how]] of Object.entries(plans)) { const d = q.dev(ids[k]); const pl = G.request({ kind: 'devPlan', devId: d.id, devKind: kind, grade: 'std', f: 1 }); if (!pl.ok) { out.start[k] = pl.error; continue; } const pv = M.previewPlan(ids[k], { kind, gfa: pl.plan.gfa }); out.fit[k] = pv; M.clearPreview(); const s = q.req({ kind: 'devStart', devId: d.id, devKind: kind, grade: 'std', f: 1, how }); out.start[k] = s.ok || s.error; out[k + 'Weeks'] = pl.plan.weeks; }
         return out; }, ids);
       console.log('setup', JSON.stringify(setup));
       const stages = { fin: [], bay: [], kanda: [] }, shots7 = [], seen = new Set(); let halt = null, w = 0;
@@ -135,7 +136,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       const mapEcon = Object.values(fin).every(x => (x.phase === 'done' && x.econ === 'done') || (x.phase === 'sold' && x.econ === 'sold'));
       T('LAND-06', '更地から3種類以上の許容用途を着工・竣工', ['丸の内=オフィス(保有)、神田=商業施設(竣工時売却)、湾岸=物流倉庫(保有) を devPlan→previewPlan→devStart', '通常の週送り（nextWeek）で竣工まで進める'], '敷地に収まり、地図と経済モックの状態が一致', mapEcon && Object.values(fin).every(x => x.fit && x.fit.ok) && Object.values(setup.start).every(v => v === true), { setup, final: fin, weeks: w });
       const mono = k => { let last = -1, okk = true; for (const s of stages[k]) { if (s.phase !== 'build') continue; if (s.prog < last - 1e-9) okk = false; last = s.prog; } return okk; };
-      const stageOk = k => stages[k].filter(s => s.phase === 'build').every(s => s.stage === (s.prog < 0.25 ? 'found' : s.prog < 0.7 ? 'frame' : 'finish') && s.model === 'devsite');
+      const stageOk = k => stages[k].filter(s => s.phase === 'build').every(s => s.stage === (s.prog < 0.25 ? 'found' : s.prog < 0.7 ? 'frame' : 'finish') && s.type === 'devsite' && /^devsite@/.test(s.model));
       T('LAND-07', '工事段階の更新', ['週ごとに丸の内・湾岸・神田の進捗・段階・モデルを記録', '各段階で画像を撮影'], '基礎・躯体・仕上げ・完成等が週次状態と一致', ['fin', 'bay', 'kanda'].every(k => mono(k) && stageOk(k)) && ['found', 'frame', 'finish', 'done'].every(k => seen.has(k)), { seen: [...seen], samplesFin: stages.fin.filter((_, i) => i % 12 === 0).map(s => [s.phase, s.stage, s.prog && +s.prog.toFixed(3)]) }, shots7);
       const h = halt; const haltOk = h && h.during.every(x => x.phase === 'halt' && Math.abs(x.prog - h.before.prog) < 1e-9) && h.during[2].done === h.before.done + 3 && h.after.phase === 'build' && h.after.prog > h.before.prog;
       T('LAND-08', '資金不足の工事中断→再開', ['着工 6 週目にモックの現金を 0 にして 3 週進める', '現金を戻して 1 週進める'], '進捗停止・予定変更・再開、勝手に完成しない', !!haltOk, h, h ? [h.shot] : []);
@@ -214,7 +215,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       const r = await p.evaluate(ids => { const q = window.__qa, M = window.CityMap, C = window.__city, out = {}; out.check = q.check();
         const l = q.lot(ids.kanda); out.narrow = { area: Math.round(l.w * l.d), w: +l.w.toFixed(1), d: +l.d.toFixed(1), built: q.P(ids.kanda).type, fit: q.fits(ids.kanda) };
         const res = q.lot(ids.merged) || {}; out.slope = { parcel: ids.merged, groundRange: +(res.base - res.hmin || 0).toFixed(2) };
-        out.tooBig = (() => { const v = M.previewPlan(ids.child2, { kind: 'office', gfa: 999999 }); M.clearPreview(); return v && v.fit; })();
+        out.tooBig = (() => { const v = M.previewPlan(ids.child2, { kind: 'office', gfa: 999999 }); M.clearPreview(); return v; })();
         return out; }, ids);
       T('LAND-17', '斜面・水際・鉄道・狭小敷地', ['全工事後に干渉チェック（道路・水域・鉄道・重なり）', '神田の狭小地（約 224m²）の竣工物を確認', '多摩の傾斜地の統合地', '過大な延床をプレビュー'], '衝突ゼロまたは適切な拒否、立体交差を誤検出しない', Object.values(r.check).every(v => v === 0) && r.narrow.fit && r.narrow.fit.ok && r.tooBig && (r.tooBig.capped || r.tooBig.adjusted || r.tooBig.ok === false), r);
     }
