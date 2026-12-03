@@ -197,7 +197,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     const sec = (t, list) => `<p class="lbl">${t}（${list.length}）</p>` + (list.join('') || '<p class="note">ありません。</p>');
     const ents = v.model.entities;
     return `<div class="rolist">${sec('売り出し中の用地（本編）', ents.filter(e => e.kind === 'listing').map(line))}${sec('取得済み・開発中（本編 S.devp）', ents.filter(e => e.kind === 'project').map(line))}${sec('竣工した建物（本編 S.props の D 物件）', ents.filter(e => e.kind === 'building').map(line))}
-      ${sec('地図に置けないもの（unplaced：データは消さずに保持）', al.unplaced.map(u => row(null, `${esc((u.entity && u.entity.name) || u.key)}・${esc(T.REASON[u.reason] || u.reason)}`, `${esc(u.key)}・${esc(u.detail || '')}${u.entity ? '・' + esc(ROLE[u.entity.owner] || '') : ''}`)))}
+      ${sec('地図に置けないもの（unplaced：データは消さずに保持）', al.unplaced.map(u => row(null, `${esc((u.entity && u.entity.name) || u.key)}・${esc(T.REASON[u.reason] || u.reason)}`, `${esc(u.key)}・${esc(u.detail || '')}${u.entity ? '・' + esc(ROLE[u.entity.owner] || '') : ''}${CE.BRIDGE ? ` <button type="button" class="btn sm" data-a="gameopen" data-v="${esc(u.key)}">本編で開く</button>` : ''}`)))}
       ${sec('記録から消えたもの（理由と地図の扱い）', al.held.map(h => row(h.state === 'release' ? null : h.parcels[0], `${esc(h.key)}・${esc({ retain: '建物は残す（所有者不明）', merged: '統合先のグループ', vanished: '理由不明：区画は保留', quarantine: '隔離：区画は保留（確定イベントまで解放しない）', release: '区画を解放（確定イベント）' }[h.state] || h.state)}${h.quarantine ? '・' + esc(h.quarantine.reason) + '・最終確認 第' + esc(h.quarantine.lastConfirmedWeek) + '週・' + esc(h.quarantine.econId) : ''}`, h.cause ? `${esc(T.EV[h.cause.what] || h.cause.what)}（${esc(T.CONF[h.cause.confidence] || h.cause.confidence)}）` : '')))}</div>`;
   }
   function roInfo(rec, g, ld) {
@@ -280,6 +280,10 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   /* the record for a parcel now: after a split / merge the parcel ID retires and its successor is shown */
   const recNow = pid => { const gen = window.__city.gen; let n = gen.recByParcel(pid); if (n && gen.lots.some(l => l.id === pid)) return n; const g = window.CityMap.getParcel(pid); if (g && g.retired && g.successors.length) { n = gen.recByParcel(g.successors[0]); if (n) window.CityMap.focus(n.parcelId); } return n; };
   function act(a, v) {
+    if (a === 'gameopen' && CE.BRIDGE) { /* 5D B4 (G404/G405): an entity the map cannot place (another city, no room) is still reachable in the game's own list */
+      const e = G.view && G.view.model && G.view.model.entities.find(x => x.key === v), host = window.parent && window.parent !== window ? window.parent.__atlasNav : null; if (!e || !host) return;
+      const o = e.owner || {}, r = host.go('land.game', { siteId: e.econ.siteId || null, devId: e.econ.devId != null ? e.econ.devId : null, propId: e.econ.propId || null, city: e.city, owner: o.role === 'player' ? 'P' : o.id || null });
+      nav.log.push('game:unplaced:' + v + ':' + (r.ok ? r.used : r.code || 'x')); nav.lastGame = r; if (!r.ok && r.code === 'modal-open') toast(r.error); return; }
     const st = nav.fs, rec = st && st.rec, co = companyOf(rec);
     switch (a) {
       case 'trade': st.id = 'ex.trade'; st.company = v; renderFn(); break;

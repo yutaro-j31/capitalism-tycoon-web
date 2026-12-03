@@ -302,10 +302,10 @@ const __b4 = (() => {
         const own = x && x.owner, cid = own && own !== 'P' && coById(own) ? own : null;
         const focus = x && x.devId != null ? '[data-act^="dev"][data-id="' + x.devId + '"]' : x && x.siteId ? '[data-act="devbuy"][data-v="' + x.siteId + '"]' : null;
         if (cid) { if (coById(cid).ctrl !== 'P') return { label: '企業 ' + coById(cid).name + ' › 情報', steps: [['sel', { id: cid }], ['ctab', { v: 'info' }]], check: '[data-act="ctab"][data-v="info"]', notice: '他社の案件です。本編では他社の開発画面は開けないため、その企業の詳細を開きました' };
-          return { label: '企業 ' + coById(cid).name + ' › 事業（開発）', steps: [['sel', { id: cid }], ['ctab', { v: 'ops' }]], devCity: 'tyo', check: '#devCity', focus, lockFallback: 'co.detail', lockReason: '経営権がないため、本編に「事業」タブがありません' }; }
+          return { label: '企業 ' + coById(cid).name + ' › 事業（開発）', steps: [['sel', { id: cid }], ['ctab', { v: 'ops' }]], devCity: x && x.city && CITY[x.city] ? x.city : 'tyo', check: '#devCity', focus, lockFallback: 'co.detail', lockReason: '経営権がないため、本編に「事業」タブがありません' }; }
         if (preCo()) return NA('開発は会社の本社 › 投資部からです（会社を創業していません）', 'home.pres');
         if (!deptsOn().includes('inv')) return NA('投資部がありません（本社 › フロアで設置すると開発の画面が出ます）', 'hq.move');
-        return { label: '本社 › 投資 › 不動産開発', steps: [['hqtab', { v: 'inv' }]], devCity: 'tyo', check: '#devCity', focus }; }
+        return { label: '本社 › 投資 › 不動産開発', steps: [['hqtab', { v: 'inv' }]], devCity: x && x.city && CITY[x.city] ? x.city : 'tyo', check: '#devCity', focus }; }
       case 'fac.ops': case 'store.ops': return NA('この施設は地図の試作だけのもので、本編に対応する画面がありません', 'hq.grp');
       default: if (/^short:/.test(id)) { const v = id.slice(6); return v === 'pres' && !preCo() ? hq(ui.hqTab || 'acc') : tab(v, ({ market: '市場', port: '資産', pres: '個人', bank: '銀行', pe: '投資', news: 'ニュース' })[v] || v, null, 'ex.list'); }
         return NA('対応表にない機能です', 'ex.list'); }
