@@ -15,7 +15,7 @@
    ===================================================================== */
 'use strict';
 (function (root) {
-  const VERSION = 'b0-2';
+  const VERSION = 'b0-3'; /* b0-3 (Phase 5E): one pass over all tiers, preferred band before tier */
   const SCHEMA = 'rev85ro/1';
   /* explicit city-ID table (never guessed from names). Only Tokyo has a map. */
   const GAME_TO_MAP = { tyo: 'tokyo' }, MAP_TO_GAME = { tokyo: 'tyo' };
@@ -183,6 +183,8 @@
     const band = ratio <= PREF_BAND && ratio >= 1 / PREF_BAND ? 0 : 1;
     return { rank, ratio, aspect, band, areaFit, soft: farPen * 5 + shapePen + frontPen, key: [band, rank, areaFit, farPen * 5 + shapePen + frontPen], total: band * 1e4 + rank * 100 + areaFit * 10 + farPen * 5 + shapePen + frontPen };
   }
+  /* a candidate's tier: 1 when absent, otherwise a positive integer (tier 3 = Phase 5E reserve sites; a future tier 4 needs no code change). Anything else is ignored. */
+  const tierOf = c => c.tier == null ? 1 : Number.isInteger(c.tier) && c.tier >= 1 ? c.tier : null;
   const cmpScore = (a, b) => { for (let i = 0; i < a.key.length; i++) { const d = a.key[i] - b.key[i]; if (Math.abs(d) > 1e-12) return d; } return 0; };
   /* OD5-05: an event only RELEASES parcels when the game confirmed it (B2 hook) AND the current state agrees (the entity is gone).
      Inferred / unknown causes put the entry in quarantine: parcels stay blocked, never released by a timer. */
@@ -251,19 +253,22 @@
       if (e.city !== gameCity) { unplaced.push({ key, reason: GAME_TO_MAP[e.city] ? 'other-map-city' : 'city-not-built', detail: 'rev85 city ' + e.city + (GAME_TO_MAP[e.city] ? '' : ' has no map yet'), entity: brief(e) }); continue; }
       const site = e.site || (e.building ? { zone: zoneOfKind(e.building.kind), area: e.building.landArea, far: 0 } : null);
       if (!site || !site.zone || !site.area) { unplaced.push({ key, reason: 'no-site-data', detail: 'a building with no recorded site (seen first after completion)', entity: brief(e) }); continue; }
-      let best = null, nZone = 0, nFree = 0, nHard = 0;
-      /* OD5B-04: tier 2 (low-use lots and rows of lots) is looked at only when no tier-1 candidate fits this entity */
-      for (const tier of [1, 2]) { if (best) break; for (const c of cands) { if ((c.tier || 1) !== tier) continue;
+      let best = null, nZone = 0, nFree = 0, nHard = 0, nTier = 0;
+      /* Phase 5E (fixes OD5B-04's tier loop, which let ANY tier-1 fit win over a tier-2 fit inside the preferred band, and never
+         looked at tier 3+): every tier is searched in one pass, whatever the order of the list. Hard constraints first (zone, free
+         parcels, road access, shape, absolute band), then the OD5-01 order -- preferred band, district rank, |ln ratio|, FAR + shape +
+         frontage -- and only then the tier (a lower tier wins a tie), then the candidate id. */
+      for (const c of cands) { const tier = tierOf(c); if (tier == null) { nTier++; continue; }
         if (zoneRank(c, site.zone) == null) continue; nZone++;
         if (c.parcels.some(q => used.has(q))) continue; nFree++;
-        const s = score(c, site);
+        const s = score(c, site); s.key.push(tier);
         if (!(c.frontage > 0) || s.aspect > MAX_ASPECT) { nHard++; continue; } /* hard: road access and shape */
         if (s.ratio > tol || s.ratio < 1 / tol) continue;
         const k = best ? cmpScore(s, best.s) : -1;
-        if (!best || k < 0 || (k === 0 && c.id < best.c.id)) best = { c, s };
-      } }
-      if (!best) { unplaced.push({ key, reason: !nZone ? 'no-zone-candidate' : !nFree ? 'pool-exhausted' : nHard === nFree ? 'no-road-or-shape' : 'area-out-of-tolerance', detail: `${ZONE_N[site.zone] || site.zone} ${Math.round(site.area)}m²: ${nZone} compatible, ${nFree} free, ${nHard} fail road/shape, tolerance 1/${tol}–${tol}x`, entity: brief(e) }); continue; }
-      const ent = { cand: best.c.id, ...(best.c.tier === 2 ? { tier: 2 } : {}), parcels: best.c.parcels.slice(), band: best.s.band ? 'outside-preferred' : 'preferred', state: stateFor(e), since: model.week, last: model.week, devId: e.econ.devId != null ? e.econ.devId : null, propId: e.econ.propId || null, fromBuilding: e.kind === 'building' && !e.siteKey ? true : undefined };
+        if (!best || k < 0 || (k === 0 && c.id < best.c.id)) best = { c, s, tier };
+      }
+      if (!best) { unplaced.push({ key, reason: !nZone ? 'no-zone-candidate' : !nFree ? 'pool-exhausted' : nHard === nFree ? 'no-road-or-shape' : 'area-out-of-tolerance', detail: `${ZONE_N[site.zone] || site.zone} ${Math.round(site.area)}m²: ${nZone} compatible, ${nFree} free, ${nHard} fail road/shape, tolerance 1/${tol}–${tol}x` + (nTier ? `, ${nTier} with an invalid tier ignored` : ''), entity: brief(e) }); continue; }
+      const ent = { cand: best.c.id, ...(best.tier > 1 ? { tier: best.tier } : {}), parcels: best.c.parcels.slice(), band: best.s.band ? 'outside-preferred' : 'preferred', state: stateFor(e), since: model.week, last: model.week, devId: e.econ.devId != null ? e.econ.devId : null, propId: e.econ.propId || null, fromBuilding: e.kind === 'building' && !e.siteKey ? true : undefined };
       if (T.entries[key]) T.history.push({ week: model.week, key, from: 'release', to: ent.state, cause: 'reassigned' });
       T.entries[key] = ent; block(key, ent); placements.push(place(key, e, best.c, ent));
     }

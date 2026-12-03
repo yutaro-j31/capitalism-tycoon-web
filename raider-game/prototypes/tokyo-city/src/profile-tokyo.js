@@ -51,6 +51,22 @@ CE.PROFILES.tokyo = {
     { id: 'r18', cell: [5, 19], front: 'S', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 A' },
     { id: 'r19', cell: [6, 19], front: 'S', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 B' },
     { id: 'r20', cell: [4, 9], front: 'S', zone: 'res', look: 'construction', name: '多摩北・住宅予備地' },
+    /* second ring (added after the worst-case exhaustion check of tests/qa5e.js E02d: 20 sites run out near the 40th Tokyo site) */
+    { id: 'r21', cell: [3, 8], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・工業団地 E' },
+    { id: 'r22', cell: [4, 8], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・工業団地 F' },
+    { id: 'r23', cell: [9, 8], front: 'S', zone: 'ind', look: 'yard', name: '多摩北・物流団地 B' },
+    { id: 'r24', cell: [3, 9], front: 'S', zone: 'com', look: 'parking', name: '多摩北・商業予備地' },
+    { id: 'r25', cell: [6, 20], front: 'N', zone: 'com', look: 'parking', name: '多摩南・商業予備地 C' },
+    { id: 'r26', cell: [3, 10], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 E' },
+    { id: 'r27', cell: [3, 14], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 F' },
+    { id: 'r28', cell: [3, 15], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 G' },
+    { id: 'r29', cell: [3, 18], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 H' },
+    { id: 'r30', cell: [3, 19], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 I' },
+    { id: 'r31', cell: [3, 20], front: 'E', zone: 'res', look: 'construction', name: '多摩西・住宅予備地 J' },
+    { id: 'r32', cell: [4, 20], front: 'N', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 C' },
+    { id: 'r33', cell: [5, 20], half: 'w', front: 'N', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 D（西）' },
+    { id: 'r34', cell: [5, 20], half: 'e', front: 'N', zone: 'res', look: 'construction', name: '多摩南・住宅予備地 D（東）' },
+    { id: 'r35', cell: [9, 21], front: 'N', zone: 'com', look: 'parking', name: '多摩南・商業予備地 D' },
   ],
   view: { x0: -800, x1: 600, z0: -330, z1: 330 }, /* camera limits */
   core: { x0: -560, x1: 600, z0: -290, z1: 340 }, /* what the portrait overview frames: the seven core districts */
