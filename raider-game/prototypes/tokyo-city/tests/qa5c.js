@@ -216,7 +216,7 @@ async function g313(browser) {
   rows.evict = { tradeDone, tradeResult: tr.ok, saveDone: r, tries: st.lastWrite.tries.map(t => t.label + ':' + (t.ok ? 'ok' : t.error)), stub: !!(s.map && s.map.evicted && !s.map.alloc), econWeek: s.week, warn, rawIsFullMap: !!(raw && JSON.parse(raw).alloc), backupUntouched: true };
   /* reload while the stub is the save: rebuilt from the economy (never mixed with an older map) */
   await reload(p); await p.evaluate(FAIL_LIB); const st2 = await status(p), pl2 = await placements(p), sameAfter = stable(pl2.placed) === stable(before.placed);
-  rows.reloadAfterEvict = { mode: st2.mode, samePlacement: sameAfter, bakValid: await p.evaluate(() => !!window.__atlas.parseSave(localStorage.getItem(window.__atlas.SAVE_KEY + '_bak') || '')), bakNote: 'the game itself copies a main save that passed its checks to _bak at load (boot); the economy-only save is such a save' };
+  const tblAfter = await p.evaluate(() => window.__atlasMap.table()), rawT = raw ? JSON.parse(raw).alloc.tyo : null; rows.reloadAfterEvict = { mode: st2.mode, samePlacement: sameAfter, fullTableSame: !!rawT && stable(Object.assign({}, tblAfter, { layoutVersion: null })) === stable(Object.assign({}, rawT, { layoutVersion: null })), bakValid: await p.evaluate(() => !!window.__atlas.parseSave(localStorage.getItem(window.__atlas.SAVE_KEY + '_bak') || '')), bakNote: 'the game itself copies a main save that passed its checks to _bak at load (boot); the economy-only save is such a save' };
   /* recovery: room again -> the next save writes the whole map and the warning goes away */
   const r3 = await save(p); const s3 = await stored(p); rows.recover = { saved: r3, fullMap: !!(s3.map && s3.map.alloc && !s3.map.evicted), warn: await p.evaluate(() => { const w = document.getElementById('b5warn'); return w && !w.hidden ? w.dataset.kind : null; }) };
   /* (c) write refused (private mode etc.): the game's own warning, nothing written, the map in memory is NOT swapped for a stub */
@@ -235,8 +235,10 @@ async function g313(browser) {
   const okTrim = rows.trim.skipped || (rows.trim.saved && rows.trim.tries.join() === 'full:quota,history-trimmed:ok' && rows.trim.historyInSave === 0 && rows.trim.entriesKept);
   ok('G313', 'セーブ失敗・容量不足：まず任意の履歴だけを削って保存、次に経済優先（地図を明示の空データに置換）、拒否は本編の警告で何も書かない、バックアップ失敗は本体に影響しない（取引成立とセーブ成立を別に記録）',
     okTrim && rows.evict.saveDone && rows.evict.stub && rows.evict.warn === 'evicted' && rows.evict.rawIsFullMap && rows.evict.tradeDone && rows.refuse.saveDone === false && rows.refuse.tries.join() === 'full:refused' && rows.refuse.unchanged && rows.refuse.memoryMapFull && rows.refuse.gameWarning && rows.refuse.tradeDone && rows.backupFail.backupResult === false && rows.backupFail.mainSaved && rows.backupFail.backupUnchanged, rows);
-  ok('G320', '容量不足・書き込み拒否・バックアップ失敗からの回復：退避後の再読み込みは経済から作り直し（古い地図と混ぜない・同じ配置）、空きができれば次のセーブで地図全体を書き戻し警告が消える、拒否解除で本編の回復表示',
-    rows.reloadAfterEvict.mode === 'rebuilt-after-evict' && rows.reloadAfterEvict.samePlacement && rows.reloadAfterEvict.bakValid && rows.recover.saved && rows.recover.fullMap && !rows.recover.warn && rows.refuseRecover.saved && rows.refuseRecover.gameToast && rows.refuseRecover.fullMap,
+  ok('G320', '容量不足・書き込み拒否・バックアップ失敗からの回復：退避後の再読み込みは同じ世代の控えから地図全体を復元（Phase 5E、退避前と全項目一致・同じ配置）、空きができれば次のセーブで地図全体を書き戻し警告が消える、拒否解除で本編の回復表示',
+    /* Phase 5E (instruction §3.3) changed the intended behaviour: the full map of the evicted generation comes back from its recovery copy (stricter than the
+       Phase 5C rebuild: every entry, lineage, hold and history must equal the map before the eviction). The rebuild-only path is gone. */
+    rows.reloadAfterEvict.mode === 'restored-from-recovery' && rows.reloadAfterEvict.fullTableSame && rows.reloadAfterEvict.samePlacement && rows.reloadAfterEvict.bakValid && rows.recover.saved && rows.recover.fullMap && !rows.recover.warn && rows.refuseRecover.saved && rows.refuseRecover.gameToast && rows.refuseRecover.fullMap,
     { reloadAfterEvict: rows.reloadAfterEvict, recover: rows.recover, refuseRecover: rows.refuseRecover });
   await g.ctx.close();
 }
