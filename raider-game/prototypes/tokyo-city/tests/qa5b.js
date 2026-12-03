@@ -338,12 +338,15 @@ async function acceptTests(browser, runs) {
       const sig = () => CE.Rev85RO.stable(G.view.alloc.placements.map(p => [p.key, p.cand, p.state]).concat(G.view.alloc.held.map(h => [h.key, h.state])));
       const s0 = sig(), log0 = G.log.length; await G.refresh('dup'); out.dupNoNewLog = G.log.length === log0 && sig() === s0;
       out.future = H.events(c.epoch, c.rev + 5); out.oldEpoch = H.events(c.epoch - 1, 0); out.ahead = H.events(c.epoch, c.rev);
-      G.cursor = { epoch: c.epoch, rev: c.rev + 50 }; const rr = await G.refresh('reverse'); out.reverseGap = rr.gap; out.reverseSame = sig() === s0;
-      G.cursor = { epoch: -1, rev: 0 }; const rg = await G.refresh('gap'); out.gap = rg.gap; out.resyncSame = sig() === s0; out.resyncs = G.resyncs.map(x => x.gap);
+      /* FIX-01: gaps are detected by the game-side coordinator (window.__atlasMap), which the map only reads. QA-only qaCursor makes it believe it last saw another cursor. */
+      const AM = window.parent.__atlasMap, cc = AM.info().cursor;
+      AM.qaCursor({ epoch: cc.epoch, rev: cc.rev + 50, gen: cc.gen }); const rr = await G.refresh('reverse'); out.reverseGap = rr.gap; out.reverseSame = sig() === s0;
+      AM.qaCursor({ epoch: -1, rev: 0, gen: 0 }); const rg = await G.refresh('gap'); out.gap = rg.gap; out.resyncSame = sig() === s0; out.resyncs = G.resyncs.map(x => x.gap);
+      out.verify = AM.verify(); out.coordGaps = AM.info().stats.gaps.slice(-3).map(x => x.gap);
       out.future = { ok: out.future.ok, n: out.future.events && out.future.events.length, gap: out.future.gap }; out.oldEpoch = { ok: out.oldEpoch.ok, gap: out.oldEpoch.gap }; out.ahead = { ok: out.ahead.ok, n: out.ahead.events && out.ahead.events.length };
       return out; });
     ok('B202', 'イベントの rev は欠番なく単調増加、同じ週に複数のイベント、再読込で重複しない、古い世代・先の rev は空または欠落として返る', r.revOk && r.maxSameWeek > 1 && r.dupNoNewLog && r.oldEpoch.ok === false && r.oldEpoch.gap === 'epoch' && r.ahead.n === 0, r);
-    ok('B205', '欠落（世代違い）・逆行を検出したら B0 と同じ全体再同期を行い、差分で積み上げた結果と同じ配置になる', r.gap === 'epoch' && r.resyncSame && r.reverseGap === 'reverse' && r.reverseSame, { gap: r.gap, reverse: r.reverseGap, sameAfterResync: r.resyncSame, resyncs: r.resyncs, truncation: 'ログの上限（4,000件）を超えた場合の truncated は C01 の長期実行で確認' }); }
+    ok('B205', '欠落（世代違い）・逆行を検出したら B0 と同じ全体再同期を行い、差分で積み上げた結果と同じ配置になる', r.gap === 'epoch' && r.resyncSame && r.reverseGap === 'reverse' && r.reverseSame && r.verify.ok && r.verify.same, { gap: r.gap, reverse: r.reverseGap, sameAfterResync: r.resyncSame, resyncs: r.resyncs, verify: r.verify, coordGaps: r.coordGaps, where: 'ゲーム側コーディネータ（地図は読むだけ）', truncation: 'ログの上限（4,000件）を超えた場合の truncated は C01 の長期実行で確認' }); }
   /* C02: a site in a city without a map — the economy action is not lost, it is listed as unplaced */
   { const r = await p.evaluate(async () => { const A = window.__atlas, B = window.__atlasBridge, fr = document.getElementById('b5frame').contentWindow, s = A.S.sites.find(x => x.city !== 'tyo' && !A.S.devp.some(d => d.site.id === x.id));
       const x = B.request({ reqId: 'far-1', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: s.id, dd: true }); await fr.__b5.refresh('c02');
@@ -353,12 +356,12 @@ async function acceptTests(browser, runs) {
   await shot('accept-end');
   /* B103b: not enough money, naturally (a new game with 30 億 — also a new epoch: the map must resync, never mix games) */
   { const s0 = await p.evaluate(() => window.__qa.setup(12345, 30));
-    const r = await f.evaluate(async () => { const G = window.__b5, B = window.__bridge, out = {}; const first = await G.refresh('after-load'); out.loadGap = first.gap;
+    const r = await f.evaluate(async () => { const G = window.__b5, B = window.__bridge, out = {}; const first = await G.refresh('after-load'); const gs = window.parent.__atlasMap.info().stats.gaps; out.loadGap = first.gap || (gs[gs.length - 1] || {}).gap; /* a new game object: the coordinator starts afresh ('first'), never reusing the previous game's table */
       out.buy = B.request({ kind: 'devBuy', siteId: 'Ltyo0', dd: false }); await G.pending; return { loadGap: out.loadGap, buy: { ok: out.buy.ok, code: out.buy.code }, week: G.s.week, placed: G.view.alloc.placements.map(q => q.key) }; });
     const e0 = await E(), h0 = await H();
     const st = await f.evaluate(async () => { const G = window.__b5, x = window.__bridge.request({ kind: 'devStart', devId: 1, devKind: 'resi', grade: 'std', f: 0.9, how: 'hold' }); await G.pending; return { ok: x.ok, code: x.code, error: x.error }; });
     await p.evaluate(() => window.__qa.cm()); const e1 = await E(), h1 = await H(), parts = await p.evaluate(() => window.__qa.parts());
-    ok('B103b', '資金不足の着工は本編の文言で拒否され、案件・現金・乱数・週は変わらない（新しいゲームの読み込みでは地図が全体再同期）', r.loadGap === 'epoch' && r.buy.ok && !st.ok && /資金/.test(st.error || '') && JSON.stringify(e0) === JSON.stringify(e1),
+    ok('B103b', '資金不足の着工は本編の文言で拒否され、案件・現金・乱数・週は変わらない（新しいゲームの読み込みでは地図が全体再同期）', (r.loadGap === 'epoch' || r.loadGap === 'first') && r.buy.ok && !st.ok && /資金/.test(st.error || '') && JSON.stringify(e0) === JSON.stringify(e1),
       { load: r, start: st, sameEcon: JSON.stringify(e0) === JSON.stringify(e1), sameHash: h0 === h1, note: h0 === h1 ? '' : '本編の act の後処理（帳簿の確認値など）が通常UIと同じく動く。通常UIとの一致は B206-EQ2 の失敗手順で確認' }); }
   /* B201 / B204 from the equivalence runs (map path): the confirmed event chain, natural rivals vs harness */
   if (runs && runs.EQ1 && runs.EQ2) {

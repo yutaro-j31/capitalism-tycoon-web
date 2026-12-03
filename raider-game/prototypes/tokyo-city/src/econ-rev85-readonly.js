@@ -311,7 +311,21 @@
     return { ok: true, model, events, alloc, land: landSnapshot(model, alloc, opts.kindNames) };
   }
 
-  const API = { VERSION, SCHEMA, GAME_TO_MAP, MAP_TO_GAME, DISTRICT_ZONE, DEFAULT_TOL, PREF_BAND, MAX_ASPECT, decideGone, stable, hash, extract, normalize, diff, allocate, landSnapshot, run, emptyTable, zoneOfKind, ownerEntity: OWNER_ENT };
+  /* B2 hook -> adapter event (confidence 'confirmed'). Shared by the game-side map coordinator (Phase 5C) and the map:
+     only the events that decide what parcels do are mapped; everything else is drawn from the current state. */
+  function mapConfirmed(evs) {
+    const out = [];
+    for (const e of evs || []) {
+      const k = e.siteId != null ? 'site:' + e.siteId : null;
+      if (e.type === 'fraud' && k) out.push({ key: k, what: 'fraud', confidence: 'confirmed', devId: e.devId, rev: e.rev, basis: 'B2 hook fraud' });
+      else if ((e.type === 'company-gone' || e.type === 'liquidated') && k) out.push({ key: k, what: e.type, confidence: 'confirmed', devId: e.devId, st: e.st, rev: e.rev, basis: 'B2 hook ' + e.type + (e.via ? ' via ' + e.via : '') });
+      else if (e.type === 'merged' && e.absorbedSiteId != null) out.push({ key: 'site:' + e.absorbedSiteId, what: 'merged', confidence: 'confirmed', devId: e.absorbedId, into: 'site:' + e.siteId, intoDevId: e.devId, rev: e.rev, basis: 'B2 hook merged' });
+      else if (e.type === 'completed-sold' && k) out.push({ key: k, what: 'completed-sold', confidence: 'confirmed', devId: e.devId, rev: e.rev, basis: 'B2 hook completed-sold' });
+    }
+    return out;
+  }
+
+  const API = { VERSION, SCHEMA, GAME_TO_MAP, MAP_TO_GAME, DISTRICT_ZONE, DEFAULT_TOL, PREF_BAND, MAX_ASPECT, decideGone, stable, hash, extract, normalize, diff, allocate, landSnapshot, run, emptyTable, zoneOfKind, mapConfirmed, ownerEntity: OWNER_ENT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof CE !== 'undefined') CE.Rev85RO = API; /* the map's namespace is a top-level const, not a window property */
   if (root) root.__Rev85RO = API;
