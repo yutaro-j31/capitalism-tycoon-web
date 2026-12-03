@@ -313,7 +313,7 @@
     if (rec.store) rows.push(['店舗', rec.store.brand + (rec.store.open === false ? '（閉店）' : '（営業中）')]);
     if (rec.lot && rec.lot.vacant) { const ld = rec.land || { phase: 'none' }, ph = ld.phase, ZN = { com: '商業地', res: '住宅地', ind: '工業地' };
       rows.length = 0; rows.push(['状態', `<span class="lstate ph-${ph}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON['l-' + ph] || ICON['l-none']}</svg>${LAND_PH[ph] || ph}${ph === 'build' || ph === 'halt' ? `（${STAGE_TXT[ld.stage] || ''}・${Math.round((ld.progress || 0) * 100)}%）` : ''}</span>`]);
-      rows.push(['都市・地区', `${PROFILE.name}・${rec.district}`]); rows.push(['用途地域', ZN[ld.zone || rec.zone] || '—']); rows.push(['面積', `${(ld.area || rec.area).toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）`]);
+      rows.push(['都市・地区', `${PROFILE.name}・${rec.district}`]); rows.push(['用途地域', ZN[ld.zone || rec.zone] || '—']); rows.push(['面積', CE.RO && ld.area && ld.area !== rec.area ? `経済 ${ld.area.toLocaleString()} m²（変えない）／地図 ${rec.area.toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）` : `${(ld.area || rec.area).toLocaleString()} m²（間口 ${rec.lotW} m × 奥行 ${rec.lotD} m）`]);
       if (ld.far) rows.push(['容積率', Math.round(ld.far * 100) + '%（経済側の値）']);
       const owner = ld.owner ? (CS.entities[ld.owner] ? CS.entities[ld.owner].name : ld.owner) : '—（売り出し' + (ld.listed !== false && ph === 'none' ? '中' : 'なし') + '）'; rows.push(['土地の所有', owner]);
       if (ph === 'done' || ph === 'sold') rows.push(['建物の所有', ld.buildingOwner ? (CS.entities[ld.buildingOwner] || {}).name || ld.buildingOwner : '—']);
