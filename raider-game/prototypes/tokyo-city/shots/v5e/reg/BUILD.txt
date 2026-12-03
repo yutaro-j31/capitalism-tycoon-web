@@ -1,6 +1,6 @@
-Phase 5E final build (2026-12-03T22:47:31Z)
-f9b25e448a1695922dd5ed49b1f1d4f4f902f8b792033857fd6a5dc09ac6b2de  dist/tokyo-city.html
-17bf2cb2ec979a1db35179693ef77441829b213ee116d2029e35e356cd377367  dist/atlas-rev85-bridge.html
+Phase 5E final build (2026-12-03T23:46:30Z)
+b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10  dist/tokyo-city.html
+0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9  dist/atlas-rev85-bridge.html
 8c530ce368e72d501878207c3ce855e159aad9709252ef7be3c6458f3ab08fec  bridge/patch-rev85.py
 3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385  fixtures/map/tokyo-candidates.json
 6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  ../../index.html
