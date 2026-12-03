@@ -14,6 +14,17 @@
 
 WebGL が使えない場合は、何も映らないままにはせず、原因と対処を画面に出します。
 
+## Phase 5C / 5D（2026-12）：地図の保存（B3）と、地図から本編の画面へ（B4）（隔離コピー）
+
+> **隔離された試作です。** 原本の rev85・main・配布版・Capitalism Tycoon Web は変えていません（`raider-game/index.html` の sha256 は `6d7cb406…9023` のまま、添付の原本 rev85 は `31de292d…1683`）。正式統合は Phase 8 です。海外展開（NY）には着手していません。
+
+- **開き方：** `python3 build.py` → `python3 bridge/patch-rev85.py <添付 rev85.html> dist/tokyo-city.html dist/atlas-rev85-bridge.html` → `dist/atlas-rev85-bridge.html` を開き、「🗺 地図で操作」。
+- **5B の修正（H01〜H08）：** 割り当て表の更新を本編のページのコーディネータに移し、地図を閉じていても本編の保存の中で同期。容積の指定、要求 ID、保存キーの照合、EQ3 の原因（試験側の誤り）。
+- **B3（G301〜G324）：** 本編のセーブの中に `S.map`（どこに描くかと系統 ID だけ。経済は複製しない）。経済と同じ世代で保存、旧セーブ・壊れたデータ・新しい版・容量不足の扱い。原本 rev85 でも新しいセーブを読める。
+- **B4（G401〜G413）：** 地図の施設のボタンで本編の画面そのものを開く（本編のボタンと同じ `act` を順に実行。ロックは迂回しない）。地図に戻るとカメラと選択はそのまま。本編のダイアログが開いている間は地図をロック。ショートカットと「地図をメイン画面に」（試作の設定・既定はオフ）。
+- **結果：** `docs/PHASE5C.md` §7・`docs/PHASE5D.md` §7。確かめていないこと：`docs/NOT-VERIFIED.txt`。Owner へのお願い：`docs/OWNER-DECISIONS.md` §2。
+- **テスト：** `GAME=dist/atlas-rev85-bridge.html REV85=<添付 rev85.html> node tests/qa5h.js all`、`… node tests/qa5c.js all`、`GAME=… node tests/qa5d.js all`。
+
 ## Phase 5B（2026-12）：本編接続の試作 B1・B2（隔離コピー）
 
 > **隔離された試作です。** 本編の原本・main・配布版は上書きしていません（`raider-game/index.html` の sha256 は `6d7cb406…9023` のまま）。正式統合は Phase 8 まで行いません。B3（セーブ）と B4（既存画面への遷移）は **未実装** で、仕様案を `docs/PHASE5B.md` §8・§9 に置き、承認をお願いしています。
