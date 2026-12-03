@@ -264,12 +264,15 @@ async function h06(browser) {
 /* ============ H08: when a company is gone, its construction site / building physically stays on the map and the parcels are not reused ============ */
 async function h08(browser) {
   const g = await openGame(browser, { deviceScaleFactor: 1 }), p = g.p; await p.evaluate(() => window.__qa.setup(12345, 500)); const { f } = await openMap(p);
+  /* the game gives every company its business type in its weekly step (opsStep -> opsEnsure), so play one normal week first */
+  await weeks(p, 1);
   /* HARNESS (the game's own functions): two rival development companies build in Tokyo */
   const mk = await p.evaluate(() => { const A = window.__atlas, S = A.S, out = [];
     const devs = S.cos.filter(x => x.ind === 'realty' && x.ops && x.ops.type === 'dev' && x.ctrl !== 'P').slice(0, 2);
     for (const c of devs) { const s = S.sites.filter(x => x.city === 'tyo' && !S.devp.some(d => d.site.id === x.id)).sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0]; if (!s) break;
       c.cash = Math.max(c.cash, A.sitePrice(s) * 1.2 + 500); const r = A.devBuy(c.id, s.id, false); const d = S.devp.find(x => x.site.id === s.id); out.push({ co: c.id, site: s.id, r: r || 'ok', devId: d && d.id }); }
     A.save(); return out; });
+  if (mk.length < 2 || mk.some(m => m.devId == null)) { ok('H08', '会社消滅（工事中・竣工後）', false, { error: '他社の開発会社 2 社で東京の用地を取得できなかった', mk }); await g.ctx.close(); return; }
   await weeks(p, 1);
   const st = await p.evaluate(mk => { const A = window.__atlas, S = A.S; return mk.map(m => { const d = S.devp.find(x => x.id === m.devId); if (!d) return 'gone'; let r; for (const k of ['resi', 'office', 'retail', 'logi', 'hotel']) { r = A.devStart(d, k, 'std', 0.6, 'hold'); if (d.st === 'build') break; } return d.st + ':' + d.kind; }); }, mk);
   await p.evaluate(() => window.__atlas.save());
