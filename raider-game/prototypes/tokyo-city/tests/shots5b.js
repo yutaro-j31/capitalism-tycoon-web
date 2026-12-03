@@ -46,9 +46,9 @@ async function scene(browser, seed, cash) {
     if (b) { await b.click(); await W(600); await s.f.evaluate(() => { const h = [...document.querySelectorAll('#fs .lbl, #fs h3, #fs p')].find(e => /unplaced/.test(e.textContent)); if (h) h.scrollIntoView(); }); await s.shot('08-unplaced', '開発案件の一覧：地図未制作の都市の用地は理由付きで unplaced'); await s.fsClose(); }
     await s.g.ctx.close(); }
   /* B: refused for lack of money, through a real tap (cash 30) */
-  { const s = await scene(browser, 12345, 30);
+  { const s = await scene(browser, 12345, 2);
     const pid = await s.pidOf('site:Ltyo0'); await s.focus(pid); const b = await s.f.$('#panel [data-fn="land.buy"]');
-    if (b) { await b.click(); await W(500); const d = await s.f.$('#fs [data-a="ldbuy"][data-v="dd"]'); if (d) { await d.click(); await W(400); } await s.shot('09-error-refused', '本編が断った操作（資金不足）：地図は何も変えずに理由を表示'); }
+    if (b) { await b.click(); await W(500); const d = await s.f.$('#fs [data-a="ldbuy"][data-v="dd"]'); /* screenshot only: the 2x WebGL capture takes longer than the toast's 2.6 s, so its auto-hide is held off (text is the map's own) */ await s.f.evaluate(() => { const t = document.getElementById('toast'); new MutationObserver(() => { if (t.textContent && (t.hidden || !t.classList.contains('show'))) { t.hidden = false; t.classList.add('show'); } }).observe(t, { attributes: true }); }); if (d) { await d.click(); await W(250); } await s.p.screenshot({ path: path.join(OUT, '09-error-refused.png') }); log.push({ shot: '09-error-refused.png', note: '本編が断った操作（資金不足）：トーストに本編の理由。状態は変わらない（撮影のためトーストの自動消去だけを止めて撮影。文言は地図そのもの）', toast: await s.f.evaluate(() => document.getElementById('toast').textContent) }); if (0) await s.shot('09-error-refused', '本編が断った操作（資金不足）：地図は何も変えずに理由を表示'); }
     await s.g.ctx.close(); }
   /* C: a halt for lack of money (EQ2's start, cash 45) */
   { const s = await scene(browser, 12345, 45);

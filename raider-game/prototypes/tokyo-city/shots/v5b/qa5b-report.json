@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-03T09:12:26.317Z",
+ "when": "2026-12-03T09:22:57.063Z",
  "game": "atlas-rev85-bridge.html",
  "results": [
   {
@@ -756,6 +756,170 @@
     "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
    }
+  },
+  {
+   "id": "C01",
+   "name": "長期容量：5 seed × 52/156/520週、区画の二重使用・保存位置の衝突・既存配置の移動・予約のリーク・描画エラーがない（未配置は理由つき）",
+   "status": "成功",
+   "detail": {
+    "seeds": [
+     12345,
+     2468,
+     777,
+     31337,
+     9001
+    ],
+    "end": [
+     {
+      "week": 520,
+      "tokyo": 8,
+      "placed": 4,
+      "unplacedTokyo": 4,
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "states": {
+       "occupy": 3,
+       "retain": 1,
+       "reserve": 1
+      },
+      "history": 1,
+      "tableBytes": 1689,
+      "b2": {
+       "size": 3409,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3409
+      },
+      "truncated": false,
+      "weekMs": {
+       "p50": 179.9,
+       "p95": 246.8
+      }
+     },
+     {
+      "week": 520,
+      "tokyo": 9,
+      "placed": 5,
+      "unplacedTokyo": 4,
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "history": 0,
+      "tableBytes": 1555,
+      "b2": {
+       "size": 3831,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3831
+      },
+      "truncated": false,
+      "weekMs": {
+       "p50": 177.9,
+       "p95": 229.6
+      }
+     },
+     {
+      "week": 520,
+      "tokyo": 9,
+      "placed": 5,
+      "unplacedTokyo": 4,
+      "reasons": {
+       "city-not-built": 67,
+       "area-out-of-tolerance": 4
+      },
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "history": 0,
+      "tableBytes": 1645,
+      "b2": {
+       "size": 4000,
+       "max": 4000,
+       "dropped": 262,
+       "epoch": 1,
+       "rev": 4262
+      },
+      "truncated": "truncated",
+      "weekMs": {
+       "p50": 174.4,
+       "p95": 220.3
+      }
+     },
+     {
+      "week": 520,
+      "tokyo": 9,
+      "placed": 5,
+      "unplacedTokyo": 4,
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "history": 0,
+      "tableBytes": 1484,
+      "b2": {
+       "size": 3780,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3780
+      },
+      "truncated": false,
+      "weekMs": {
+       "p50": 183.5,
+       "p95": 236.4
+      }
+     },
+     {
+      "week": 520,
+      "tokyo": 9,
+      "placed": 5,
+      "unplacedTokyo": 4,
+      "reasons": {
+       "city-not-built": 66,
+       "area-out-of-tolerance": 4
+      },
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "history": 0,
+      "tableBytes": 1573,
+      "b2": {
+       "size": 3752,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3752
+      },
+      "truncated": false,
+      "weekMs": {
+       "p50": 180.9,
+       "p95": 225
+      }
+     }
+    ],
+    "problems": []
+   }
+  },
+  {
+   "id": "C04",
+   "name": "実機（iPhone / iPad）での確認",
+   "status": "未実施",
+   "detail": "実機の計測結果を受け取っていないため。手順は docs/PHASE5B.md の「実機ベンチ手順」"
   }
  ],
  "extra": {
@@ -1193,6 +1357,840 @@
    },
    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36",
    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "capacity": {
+   "777": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyoEntities": 6,
+      "placed": 4,
+      "unplaced": 66,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 2
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 3,
+       "reserve": 1
+      },
+      "tableEntries": 4,
+      "history": 0,
+      "tableBytes": 985,
+      "b2": {
+       "size": 229,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 229
+      },
+      "b2Truncated": false,
+      "sessionLog": 162,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 58,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 173.4,
+       "p95": 250.3
+      },
+      "bot": [
+       "buy:Ltyo1:true",
+       "buy:Ltyo0:true",
+       "start:1:true",
+       "buy:Ltyo2:true",
+       "start:2:true",
+       "start:4:true"
+      ],
+      "usedParcels": 4
+     },
+     {
+      "week": 156,
+      "tokyoEntities": 8,
+      "placed": 4,
+      "unplaced": 69,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 65,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 3,
+       "retain": 1,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 1,
+      "tableBytes": 1527,
+      "b2": {
+       "size": 1040,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 1040
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 171,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 183,
+       "p95": 267.2
+      },
+      "bot": [
+       "start:8:true",
+       "buy:Ltyo7:true",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false"
+      ],
+      "usedParcels": 5
+     },
+     {
+      "week": 520,
+      "tokyoEntities": 8,
+      "placed": 4,
+      "unplaced": 68,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 3,
+       "retain": 1,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 1,
+      "tableBytes": 1689,
+      "b2": {
+       "size": 3409,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3409
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 200,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 179.9,
+       "p95": 246.8
+      },
+      "bot": [
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false"
+      ],
+      "usedParcels": 5
+     }
+    ],
+    "ms": 147912,
+    "errors": []
+   },
+   "2468": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyoEntities": 6,
+      "placed": 4,
+      "unplaced": 66,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 2
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 3,
+       "reserve": 1
+      },
+      "tableEntries": 4,
+      "history": 0,
+      "tableBytes": 968,
+      "b2": {
+       "size": 235,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 235
+      },
+      "b2Truncated": false,
+      "sessionLog": 168,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 58,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 149.7,
+       "p95": 188.1
+      },
+      "bot": [
+       "buy:Ltyo1:true",
+       "buy:Ltyo0:true",
+       "start:1:true",
+       "buy:Ltyo2:true",
+       "start:3:true",
+       "start:4:true"
+      ],
+      "usedParcels": 4
+     },
+     {
+      "week": 156,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 69,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 65,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1321,
+      "b2": {
+       "size": 882,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 882
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 172,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 171,
+       "p95": 236.7
+      },
+      "bot": [
+       "start:6:true",
+       "start:7:false",
+       "start:7:false",
+       "start:7:false",
+       "start:7:false",
+       "start:7:false"
+      ],
+      "usedParcels": 5
+     },
+     {
+      "week": 520,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 68,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1555,
+      "b2": {
+       "size": 3831,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3831
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 200,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 177.9,
+       "p95": 229.6
+      },
+      "bot": [
+       "start:7:false",
+       "start:7:false",
+       "start:7:false",
+       "start:7:false",
+       "start:7:false",
+       "start:7:false"
+      ],
+      "usedParcels": 5
+     }
+    ],
+    "ms": 147568,
+    "errors": []
+   },
+   "9001": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyoEntities": 6,
+      "placed": 4,
+      "unplaced": 67,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 65,
+       "area-out-of-tolerance": 2
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 3,
+       "reserve": 1
+      },
+      "tableEntries": 4,
+      "history": 0,
+      "tableBytes": 1019,
+      "b2": {
+       "size": 310,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 310
+      },
+      "b2Truncated": false,
+      "sessionLog": 243,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 58,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 147.1,
+       "p95": 190.9
+      },
+      "bot": [
+       "buy:Ltyo1:true",
+       "buy:Ltyo0:true",
+       "start:1:true",
+       "buy:Ltyo2:true",
+       "start:5:true",
+       "start:6:true"
+      ],
+      "usedParcels": 4
+     },
+     {
+      "week": 156,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 68,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1357,
+      "b2": {
+       "size": 1023,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 1023
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 172,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 169.5,
+       "p95": 211.6
+      },
+      "bot": [
+       "start:9:true",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false"
+      ],
+      "usedParcels": 5
+     },
+     {
+      "week": 520,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 71,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 67,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1645,
+      "b2": {
+       "size": 4000,
+       "max": 4000,
+       "dropped": 262,
+       "epoch": 1,
+       "rev": 4262
+      },
+      "b2Truncated": "truncated",
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 200,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 174.4,
+       "p95": 220.3
+      },
+      "bot": [
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false"
+      ],
+      "usedParcels": 5
+     }
+    ],
+    "ms": 141934,
+    "errors": []
+   },
+   "12345": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyoEntities": 6,
+      "placed": 4,
+      "unplaced": 67,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 65,
+       "area-out-of-tolerance": 2
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 3,
+       "reserve": 1
+      },
+      "tableEntries": 4,
+      "history": 0,
+      "tableBytes": 1019,
+      "b2": {
+       "size": 297,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 297
+      },
+      "b2Truncated": false,
+      "sessionLog": 230,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 58,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 165.5,
+       "p95": 217.4
+      },
+      "bot": [
+       "buy:Ltyo1:true",
+       "buy:Ltyo0:true",
+       "start:1:true",
+       "buy:Ltyo2:true",
+       "start:4:true",
+       "start:6:true"
+      ],
+      "usedParcels": 4
+     },
+     {
+      "week": 156,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 68,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1322,
+      "b2": {
+       "size": 1004,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 1004
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 172,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 184.5,
+       "p95": 241
+      },
+      "bot": [
+       "start:10:true",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false"
+      ],
+      "usedParcels": 5
+     },
+     {
+      "week": 520,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 68,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1484,
+      "b2": {
+       "size": 3780,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3780
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 200,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 183.5,
+       "p95": 236.4
+      },
+      "bot": [
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false",
+       "start:11:false"
+      ],
+      "usedParcels": 5
+     }
+    ],
+    "ms": 152545,
+    "errors": []
+   },
+   "31337": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyoEntities": 6,
+      "placed": 4,
+      "unplaced": 66,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 2
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 3,
+       "reserve": 1
+      },
+      "tableEntries": 4,
+      "history": 0,
+      "tableBytes": 951,
+      "b2": {
+       "size": 209,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 209
+      },
+      "b2Truncated": false,
+      "sessionLog": 142,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 58,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 168.8,
+       "p95": 207.7
+      },
+      "bot": [
+       "buy:Ltyo1:true",
+       "buy:Ltyo0:true",
+       "start:1:true",
+       "buy:Ltyo2:true",
+       "start:2:true",
+       "start:3:true"
+      ],
+      "usedParcels": 4
+     },
+     {
+      "week": 156,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 68,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 64,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1285,
+      "b2": {
+       "size": 840,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 840
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 172,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 178.1,
+       "p95": 233.5
+      },
+      "bot": [
+       "start:5:true",
+       "start:6:false",
+       "start:6:false",
+       "start:6:false",
+       "start:6:false",
+       "start:6:false"
+      ],
+      "usedParcels": 5
+     },
+     {
+      "week": 520,
+      "tokyoEntities": 9,
+      "placed": 5,
+      "unplaced": 70,
+      "unplacedTokyo": [
+       "site:Ltyo4:area-out-of-tolerance",
+       "site:Ltyo5:area-out-of-tolerance",
+       "site:Ltyo7:area-out-of-tolerance",
+       "site:Ltyo8:area-out-of-tolerance"
+      ],
+      "reasons": {
+       "city-not-built": 66,
+       "area-out-of-tolerance": 4
+      },
+      "conflicts": 0,
+      "duplicates": 0,
+      "assignmentChanges": 0,
+      "leaks": 0,
+      "states": {
+       "occupy": 4,
+       "reserve": 1
+      },
+      "tableEntries": 5,
+      "history": 0,
+      "tableBytes": 1573,
+      "b2": {
+       "size": 3752,
+       "max": 4000,
+       "dropped": 0,
+       "epoch": 1,
+       "rev": 3752
+      },
+      "b2Truncated": false,
+      "sessionLog": 400,
+      "resyncs": [
+       "first"
+      ],
+      "requests": 200,
+      "renderErrors": 0,
+      "weekMs": {
+       "p50": 180.9,
+       "p95": 225
+      },
+      "bot": [
+       "start:6:false",
+       "start:6:false",
+       "start:6:false",
+       "start:6:false",
+       "start:6:false",
+       "start:6:false"
+      ],
+      "usedParcels": 5
+     }
+    ],
+    "ms": 148988,
+    "errors": []
+   }
   }
  }
 }

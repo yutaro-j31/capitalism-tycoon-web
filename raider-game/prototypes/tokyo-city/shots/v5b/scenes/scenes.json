@@ -1,0 +1,51 @@
+[
+ {
+  "shot": "01-site-listed.png",
+  "note": "売り出し中の用地（本編の S.sites から配置）",
+  "week": 0
+ },
+ {
+  "shot": "02-acquired.png",
+  "note": "地図から取得（権利調査あり）：本編の devbuy",
+  "week": 0
+ },
+ {
+  "shot": "03-merge-group.png",
+  "note": "非隣接の統合：本編の devmerge、地図はグループ表示",
+  "week": 3
+ },
+ {
+  "shot": "04-construction.png",
+  "note": "工事中（本編の devStep の進捗）",
+  "week": 15
+ },
+ {
+  "shot": "05-completed.png",
+  "note": "竣工・保有（本編の D 物件）",
+  "week": 165
+ },
+ {
+  "shot": "06-sold.png",
+  "note": "竣工物件の売却：本編の psell、建物は残り所有者なし",
+  "week": 165
+ },
+ {
+  "shot": null,
+  "note": "07-rival：この時点で東京に他社の案件なし（撮影なし）"
+ },
+ {
+  "shot": "08-unplaced.png",
+  "note": "開発案件の一覧：地図未制作の都市の用地は理由付きで unplaced",
+  "week": 165
+ },
+ {
+  "shot": "09-error-refused.png",
+  "note": "本編が断った操作（資金不足）：トーストに本編の理由。状態は変わらない（撮影のためトーストの自動消去だけを止めて撮影。文言は地図そのもの）",
+  "toast": "できませんでした：資金が足りません（2,307,000,000円）"
+ },
+ {
+  "shot": "10-halted.png",
+  "note": "資金不足で工事中断（本編が自動判定）",
+  "week": 67
+ }
+]
