@@ -120,7 +120,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     const st = nav.fs; if (!st) return; const f = F[st.id], rec = st.rec, co = companyOf(rec), S = B.snapshot(), box = $('#fs');
     box.querySelector('.fs-title').textContent = f.label;
     box.querySelector('.fs-sub').textContent = (rec.fac ? (rec.fac.sub || rec.fac.name) : rec.name) + '・' + (rec.district || '');
-    box.querySelector('.fs-status').textContent = STATUS[f.st]; box.querySelector('.fs-status').className = 'fs-status st-' + f.st;
+    const fst = CE.BRIDGE && f.st === 'mock' && /^land\./.test(st.id) ? 'bridge' : f.st; box.querySelector('.fs-status').textContent = STATUS[fst]; box.querySelector('.fs-status').className = 'fs-status st-' + fst;
     box.querySelector('.fs-ref').textContent = '本編の対応画面：' + f.ref;
     let h = '';
     if (st.locked) h = `<div class="lockbox"><b>🔒 ロック中</b><p>${esc(st.reason)}</p><p class="note">解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。</p></div>`;
@@ -159,7 +159,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
       case 'land.info': case 'land.buy': case 'land.plan': case 'land.start': case 'land.progress': case 'land.merge': case 'land.qa': h = landScreen(st, rec); break;
       default: h = '<p class="note">未接続の機能です。本編の画面に接続する予定の入口だけを置いています。</p>';
     }
-    box.querySelector('.fs-body').innerHTML = h + `<p class="mocknote">試作データ（本編のデータではありません）</p>`;
+    box.querySelector('.fs-body').innerHTML = h + `<p class="mocknote">${CE.BRIDGE ? '本編 rev85 の隔離コピーのデータ（原本・本番のセーブではありません）' : CE.RO ? '本編 rev85 のスナップショット（読み取り専用）' : '試作データ（本編のデータではありません）'}</p>`;
   }
   /* ---------- Phase 4 land screens (numbers come from the mock economy; the map only shows them) ---------- */
   const ZN = { com: '商業地', res: '住宅地', ind: '工業地' }, FM = CE.DEV_FMT, oku = v => FM.fm(v);
@@ -211,13 +211,13 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     switch (st.id) {
       case 'land.info': {
         h += `<div class="kv"><div><span>都市</span><b>東京（本編 ${esc(g.gameCityId || '')}）</b></div><div><span>地区</span><b>${esc(rec.district || '')}</b></div><div><span>土地の所有</span><b>${esc(g.landOwner ? ownerName(g.landOwner) : '—')}</b></div><div><span>建物の所有</span><b>${esc(g.buildingOwner ? ownerName(g.buildingOwner) : '—（建物なし）')}</b></div>
-          <div><span>売買</span><b>${ld.phase === 'none' ? (site ? `売り出し中 ${oku(G.sitePrice(site))}（試作）` : '売り出しなし') : ld.phase === 'sold' ? '売却済み' : '保有中'}</b></div><div><span>建てられる用途</span><b>${(CE.DEV_RULES.ZONE[ld.zone || g.zone] || { kinds: [] }).kinds.map(k => CE.DEV_RULES.DEVK[k].n).join('・')}</b></div></div>
+          <div><span>売買</span><b>${ld.phase === 'none' ? (site ? `売り出し中 ${oku(G.sitePrice(site))}${CE.ECON ? '（本編の価格）' : '（試作）'}` : '売り出しなし') : ld.phase === 'sold' ? '売却済み' : '保有中'}</b></div><div><span>建てられる用途</span><b>${(CE.DEV_RULES.ZONE[ld.zone || g.zone] || { kinds: [] }).kinds.map(k => CE.DEV_RULES.DEVK[k].n).join('・')}</b></div></div>
           <p class="lbl">ID と経済側の対応</p><p class="ids"><small>parcelId ${esc(g.parcelId)}<br>buildingId ${esc(g.buildingId || 'null（建物なし）')}<br>${(g.links || []).map(esc).join('<br>') || (site ? 'site:' + esc(site.id) + '（売り出し中）' : '')}${g.origin ? '<br>元の区画 ' + esc([].concat(g.origin).join(' + ')) : ''}${g.group ? '<br>グループ ' + esc(g.group.parcels.join(' + ')) : ''}</small></p>`;
         if (ld.phase === 'group') h += `<p class="note">この区画は、離れた用地と経済上は統合されています（本編の devMerge は隣接を条件にしません）。地図は離れた土地を1区画にせず、グループとして表示し、建物は主区画 ${esc(g.group && g.group.primary || '')} に描きます。</p>`;
         break; }
       case 'land.buy': {
         if (!site) { h += '<p class="note">この用地は売り出されていません。</p>'; break; } const px = G.sitePrice(site), fee = FM.pxR(px * .005);
-        h += `<div class="kv"><div><span>価格（試作）</span><b>${oku(px)}</b></div><div><span>1m²あたり</span><b>${CE.yen(site.pxm2 * 1e8)}</b></div><div><span>現金</span><b>${CE.yen(G.s.cash)}</b></div></div>
+        h += `<div class="kv"><div><span>${CE.ECON ? '価格（本編 sitePrice）' : '価格（試作）'}</span><b>${oku(px)}</b></div><div><span>1m²あたり</span><b>${CE.yen(site.pxm2 * 1e8)}</b></div><div><span>現金</span><b>${CE.yen(G.s.cash)}</b></div></div>
           ${CE.BRIDGE ? actorChips() : ''}<div class="btnrow"><button class="btn primary" data-a="ldbuy" data-v="dd">権利調査つきで取得（+${oku(fee)}・2週）</button><button class="btn" data-a="ldbuy" data-v="">すぐ取得（${oku(px)}）</button></div>
           <p class="note">本編 devBuy と同じ条件：投資部門と不動産の機能、資金（価格＋調査費）。権利調査をしないと、まれに地面師詐欺（なりすましの売主）に遭います。${site.risky ? '<b>この用地は相場より安く、詐欺の可能性が高めです。</b>' : ''}</p>`; break; }
       case 'land.plan': case 'land.start': {
