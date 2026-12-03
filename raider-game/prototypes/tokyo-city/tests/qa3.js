@@ -62,8 +62,9 @@ const ok=(k,v,d)=>{rep[k]={result:v===null?'未検証':v?'成功':'失敗',detai
    ok(`nav[${tag}] notification → facility`,await p.evaluate(()=>{const s=window.CityMap.selected;return !!s&&s.facilityId==='bank';}));await p.click('#panel-close');await wait(700);
    /* function search goes through the same gate */
    await p.evaluate(()=>{window.__mock.s.stage=1;});await p.click('#searchbtn');await p.fill('#search input','TOB');await wait(200);
-   const lockedRow=await p.evaluate(()=>[...document.querySelectorAll('#search .row')].map(r=>r.textContent).join('|'));await p.click('#search [data-go="fn:co.tob"]');await wait(1700);
-   const lockShown=await p.evaluate(()=>!document.getElementById('fs').hidden&&!!document.querySelector('.fs-body .lockbox'));ok(`nav[${tag}] locked function via search shows the unlock condition (no bypass)`,/🔒/.test(lockedRow)&&lockShown,{lockedRow});
+   const lockedRow=await p.evaluate(()=>[...document.querySelectorAll('#search .row')].map(r=>r.textContent).join('|'));await p.click('#search [data-go="fn:co.tob"]');
+   /* the screen opens after the camera flies to the company (slower on desktop since 5C); wait for it (max 6 s) instead of a fixed 1.7 s, and record the time */
+   const t0=Date.now();const lockShown=await p.waitForFunction(()=>!document.getElementById('fs').hidden&&!!document.querySelector('.fs-body .lockbox'),null,{timeout:6000}).then(()=>true,()=>false);ok(`nav[${tag}] locked function via search shows the unlock condition (no bypass)`,/🔒/.test(lockedRow)&&lockShown,{lockedRow,ms:Date.now()-t0});
    const bypass=await p.evaluate(()=>window.__bridge.request({kind:'tob',companyId:'c2'}));ok(`nav[${tag}] intent sent directly is refused by the economy gate`,!bypass.ok&&/大株主/.test(bypass.error),bypass.error);
    await p.click('#fs-close');await wait(600);await p.evaluate(()=>{window.__mock.s.stage=3;});
    /* world map round trip keeps camera */
