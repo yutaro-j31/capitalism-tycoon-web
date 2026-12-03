@@ -11,6 +11,7 @@ const only = process.argv[2] || 'all'; const rep = {}; const net = [];
 const T = (id, title, steps, expected, pass, actual, shots) => {
   const result = pass === null ? '未実施' : pass ? '成功' : '失敗';
   rep[id] = Object.assign(rep[id] || {}, { id, title, steps, expected, result, actual, shots: shots || (rep[id] && rep[id].shots) || [] });
+  try { fs.writeFileSync(OUT + 'qa-report' + (only === 'all' ? '' : '-' + only) + '.json', JSON.stringify(rep, null, 1)); } catch (e) {}
   console.log((pass === null ? 'NOTRUN ' : pass ? 'PASS ' : 'FAIL ') + id + ' ' + title + ' ' + JSON.stringify(actual).slice(0, 400));
 };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -155,7 +156,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
         const wk = q.week(1); out.replaySame = B.replay(wk).length; const logs = JSON.parse(JSON.stringify(window.__mock.s.devLog.slice(-1)));
         /* a full older history for the parcel, delivered newest-first with new eventIds (a retry with different ids) */
         const hist = []; for (let r = 1; r <= 5; r++) hist.push({ eventId: 'old-' + r, type: 'landState', rev: r, parcels: [ids.fin], siteId: q.dev(ids.fin).site.id, phase: r < 3 ? 'dd' : 'build', progress: r / 10, gen: 1 }); const ap = M.applyEvents(hist.reverse());
-        out.olderApplied = ap.length; out.after = JSON.stringify(q.P(ids.fin)) === before ? 'unchanged' : JSON.stringify(q.P(ids.fin)).slice(0, 200); out.phase = q.phase(ids.fin); return out; }, ids);
+        out.olderAcked = ap.length; out.olderNote = '古い rev は受理済み（eventId を記録）として扱い、状態は変えない'; out.olderRejected = (ap.rejected || []).length; out.after = JSON.stringify(q.P(ids.fin)) === before ? 'unchanged' : JSON.stringify(q.P(ids.fin)).slice(0, 200); out.phase = q.phase(ids.fin); return out; }, ids);
       T('LAND-09', '同じイベントの再送・順序逆転・旧世代', ['nextWeek のイベントを再送', '古い rev の landState 5 件を逆順・別 eventId で配送'], '二重適用や状態の巻き戻りなし', r.replaySame === 0 && r.phase === 'done' && r.after === 'unchanged', r);
     }
     /* LAND-13: demolish -> vacant -> rebuild, new generation */
@@ -198,6 +199,9 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
       const r = await p.evaluate(ids => { const q = window.__qa, M = window.CityMap, out = {}; const chk = (name, fn) => { const s = q.mapState(), e = q.econ(); const res = fn(); out[name] = { ok: res.ok, error: res.error, mapSame: s === q.mapState(), econSame: e === q.econ() }; };
         chk('splitMerged', () => q.req({ kind: 'qaSplit', devId: q.dev(ids.merged).id, mapOk: true }));
         chk('splitWithoutMapOk', () => q.req({ kind: 'qaSplit', devId: q.dev(ids.child2).id, mapOk: false }));
+        /* 最低面積の確認：先に child2（約306m²）を正しく分筆して約153m²にし、それをさらに分筆しようとする（半分が150m²未満）。
+           mapOk:true は地図の判定を飛ばして経済側の最低面積の規則だけを確かめるため */
+        const d2 = q.dev(ids.child2); out.prepSplit = d2 && d2.site.area >= 300 ? q.req({ kind: 'qaSplit', devId: d2.id, mapOk: true }).ok : 'skip'; out.tooSmallArea = q.dev(ids.child2) && q.dev(ids.child2).site.area;
         chk('splitTooSmall', () => q.req({ kind: 'qaSplit', devId: q.dev(ids.child2).id, mapOk: true }));
         chk('mergeSelf', () => q.req({ kind: 'devMerge', devId: q.dev(ids.child2).id, otherId: q.dev(ids.child2).id }));
         chk('mergeAcrossZones', () => q.req({ kind: 'devMerge', devId: q.dev(ids.child2).id, otherId: q.dev(ids.merged).id }));
@@ -250,15 +254,15 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
         if (d && d.st === 'land') lost = G.request({ kind: 'devStart', devId: d.id, devKind: 'office', grade: 'std', f: 1, how: 'hold' }); else if (st) lost = G.request({ kind: 'devBuy', siteId: st.id, dd: false });
         out.lostOk = lost && lost.ok; out.mapBefore = q.phase(tgt); out.econNow = q.dev(tgt) && q.dev(tgt).st;
         const rs = await M.resync(G.landSnapshot()); out.resync = { ok: rs.ok, rejected: rs.rejected && rs.rejected.length }; out.mapAfter = q.phase(tgt);
-        out.retry = M.applyEvents(lost.events).length; out.mapAfterRetry = q.phase(tgt); return out; }, ids);
-      T('LAND-23', '地図イベント適用失敗・再同期', ['未知の区画への landState を配送（拒否）', '経済だけを進めてイベントを落とす', 'landSnapshot で resync、落としたイベントを後から再送'], '経済正本を巻き戻さず、再送・snapshot復元で整合', r.rejected.length === 1 && r.econSame && r.lostOk && r.mapBefore !== r.mapAfter && r.resync.ok && r.retry === 0 && r.mapAfterRetry === r.mapAfter, r);
+        const ms0 = q.mapState(); const ra = M.applyEvents(lost.events); out.retry = { acked: ra.length, rejected: (ra.rejected || []).length, note: '古い rev は受理済みとして記録し、状態は変えない' }; out.retryMapSame = ms0 === q.mapState(); out.mapAfterRetry = q.phase(tgt); return out; }, ids);
+      T('LAND-23', '地図イベント適用失敗・再同期', ['未知の区画への landState を配送（拒否）', '経済だけを進めてイベントを落とす', 'landSnapshot で resync、落としたイベントを後から再送'], '経済正本を巻き戻さず、再送・snapshot復元で整合', r.rejected.length === 1 && r.econSame && r.lostOk && r.mapBefore !== r.mapAfter && r.resync.ok && r.retryMapSame && r.retry.rejected === 0 && r.mapAfterRetry === r.mapAfter, r);
     }
     /* LAND-11: style, time, LOD, re-entry keep state and placement */
     {
       const r = await p.evaluate(async ids => { const q = window.__qa, M = window.CityMap, C = window.__city; const pids = [ids.fin, ids.merged, ids.kanda, ids.bay].filter(Boolean);
         const snap = () => JSON.stringify(pids.map(id => { const g = q.P(id), rr = q.rec(id); return [id, g.land && g.land.phase, g.buildingId, g.type, g.landOwner, rr && rr.aabb && rr.aabb.map(v => +v.toFixed(1))]; }));
         const s0 = snap(), out = { steps: {} }; for (const st of ['A', 'C', 'B']) { await C.style(st); out.steps['style' + st] = snap() === s0; }
-        for (const t of ['evening', 'night', 'day']) { C.time(t); } out.steps.time = snap() === s0; for (const L of [0, 1, 2]) C.lod(L); C.lod(null); out.steps.lod = snap() === s0;
+        for (const t of ['dusk', 'night', 'day']) { C.time(t); } out.steps.time = snap() === s0; for (const L of [0, 1, 2]) C.lod(L); C.lod(null); out.steps.lod = snap() === s0;
         await C.rebuild(); out.steps.reentry = snap() === s0; return out; }, ids);
       T('LAND-11', 'A/B/C・昼夕夜・LOD・都市再入場', ['スタイル A→C→B、時刻 夕→夜→昼、LOD 0/1/2、都市を再生成'], '状態と物理配置が維持される', Object.values(r.steps).every(Boolean), r);
     }
