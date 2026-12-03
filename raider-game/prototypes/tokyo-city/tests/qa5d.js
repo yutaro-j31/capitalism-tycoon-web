@@ -26,7 +26,7 @@ const screen = p => p.evaluate(() => { const A = window.__atlas, u = A.ui || {},
 async function mapTap(p, f, fac, fn) {
   await f.evaluate(id => window.CityMap.focus(id), fac); await W(700);
   const b = await f.$('#panel [data-fn="' + fn + '"]'); if (!b) return { ok: false, error: 'no-button:' + fac + ':' + fn };
-  await b.click(); await W(400); const r = await f.evaluate(() => window.__nav.lastGame || null); return Object.assign({ ok: !!(r && r.ok) }, r || {}, { mapVisible: await p.evaluate(() => window.__b5map.visible) }); }
+  await b.click({ noWaitAfter: true, timeout: 10000 }); await W(400); const r = await f.evaluate(() => window.__nav.lastGame || null); return Object.assign({ ok: !!(r && r.ok) }, r || {}, { mapVisible: await p.evaluate(() => window.__b5map.visible) }); }
 async function backToMap(p) { await p.click('#b5map'); await W(300); return p.evaluate(() => window.__b5map.visible); }
 const cam = f => f.evaluate(async () => { const c = window.__city; for (let i = 0; i < 40 && c.tw; i++) await new Promise(r => setTimeout(r, 50)); const r = c.sel, pn = document.getElementById('panel');
   return JSON.stringify({ cam: Object.fromEntries(Object.entries(c.camS).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), sel: r ? (r.fac ? r.fac.id : r.id) : null, panel: pn ? !pn.hidden && pn.className : null }); });
@@ -184,7 +184,7 @@ async function g410(browser) {
     const locked = await p.evaluate(() => { const ov = document.getElementById('b5ov'); return !!(ov && !ov.hidden && ov.classList.contains('locked')); });
     const c = await p.$('[data-act="continue"]'); if (c) { await c.click(); await W(800); } return locked; };
   await p.check('#b5main'); const lockedOnStart = await reload(); const mainOn = await p.evaluate(() => !!window.__b5map.visible);
-  if (mainOn) await p.click('#b5close'); await W(200); await p.uncheck('#b5main'); await reload(); const mainOff = await p.evaluate(() => !!window.__b5map.visible);
+  if (!mainOn) await p.click('#b5map'); await W(300); await p.uncheck('#b5main'); await p.click('#b5close'); await W(200); await reload(); /* the setting lives on the map's top strip */ const mainOff = await p.evaluate(() => !!window.__b5map.visible);
   extra.g410 = { rows, mainOn, mainOff, lockedOnStart };
   ok('G410', 'ショートカット（本社・市場・資産・銀行・投資・ニュース）は本編のタブを開き、出ていないタブは理由つきで代わりの画面。「地図をメイン画面に」を入れると再読み込み後に地図が先に開き、外すと開かない',
     rows.every(r => r.sameAsGameTab && (r.opened || r.unavailable)) && rows.filter(r => r.gameShowsTab).every(r => r.tab === r.v) && mainOn && !mainOff, extra.g410);
