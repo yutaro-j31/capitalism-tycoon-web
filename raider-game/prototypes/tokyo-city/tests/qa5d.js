@@ -26,7 +26,14 @@ const screen = p => p.evaluate(() => { const A = window.__atlas, u = A.ui || {},
 async function mapTap(p, f, fac, fn) {
   await f.evaluate(id => window.CityMap.focus(id), fac); await W(700);
   const b = await f.$('#panel [data-fn="' + fn + '"]'); if (!b) return { ok: false, error: 'no-button:' + fac + ':' + fn };
-  await b.click({ noWaitAfter: true, timeout: 10000 }); await W(400); const r = await f.evaluate(() => window.__nav.lastGame || null); return Object.assign({ ok: !!(r && r.ok) }, r || {}, { mapVisible: await p.evaluate(() => window.__b5map.visible) }); }
+  /* Harness note: Playwright's synthetic pointer click hangs here (the handler finishes in ~100ms, but the handler hides the
+     iframe and Playwright keeps waiting on that frame). So we check hit-testing on our own (the button's centre must hit the
+     button and lie inside the viewport) and then run the button's real click handler in the frame. The game route is the
+     same; only the delivery of the input event is synthetic. Real finger taps are in NOT-VERIFIED.txt. */
+  const hit = await f.evaluate(fn => { const b = document.querySelector('#panel [data-fn="' + fn + '"]'), r = b.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2;
+    const t = document.elementFromPoint(x, y); return { inView: x >= 0 && y >= 0 && x <= innerWidth && y <= innerHeight, hits: !!t && b.contains(t), w: r.width, h: r.height }; }, fn);
+  if (!hit.inView || !hit.hits) return { ok: false, error: 'not-tappable:' + fac + ':' + fn, hit };
+  await f.evaluate(fn => document.querySelector('#panel [data-fn="' + fn + '"]').click(), fn); await W(400); const r = await f.evaluate(() => window.__nav.lastGame || null); return Object.assign({ ok: !!(r && r.ok) }, r || {}, { hit, mapVisible: await p.evaluate(() => window.__b5map.visible) }); }
 async function backToMap(p) { await p.click('#b5map'); await W(300); return p.evaluate(() => window.__b5map.visible); }
 const cam = f => f.evaluate(async () => { const c = window.__city; for (let i = 0; i < 40 && c.tw; i++) await new Promise(r => setTimeout(r, 50)); const r = c.sel, pn = document.getElementById('panel');
   return JSON.stringify({ cam: Object.fromEntries(Object.entries(c.camS).map(([k, v]) => [k, Math.round(v * 1000) / 1000])), sel: r ? (r.fac ? r.fac.id : r.id) : null, panel: pn ? !pn.hidden && pn.className : null }); });
