@@ -99,6 +99,7 @@
 | `devStep()`（週） | `devStep()`（資金不足で自動中断、詐欺、竣工、保有/売却） | 段階・%・中断の表示 |
 | `devMerge(aId, bId)` | intent `devMerge`（隣接条件なし） | 隣接なら区画統合、非隣接ならグループ |
 | `devBox(k, can)`（不動産開発の画面） | — | NAV `land.dev`（一覧）・各区画の機能 |
+| `devValue('P')`（純資産に用地・工事中を原価で計上） | `MockGame.devBook()`（竣工・売却済みは物件側で計上） | HUD の純資産 |
 | なし | `qaSplit` / `qaDemolish` / `qaHalt` / `qaSellBuilding` / `qaFastForward` / `qaFraud` | すべて「試作/QA」と表示 |
 
 ## 7. 未承認の経済仕様（Owner の判断が必要）
