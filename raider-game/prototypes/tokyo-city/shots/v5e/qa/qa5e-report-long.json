@@ -1,6 +1,6 @@
 {
  "section": "long",
- "when": "2026-12-03T21:45:07.283Z",
+ "when": "2026-12-03T21:59:44.699Z",
  "adapter": "b0-3",
  "results": [
   {
@@ -931,7 +931,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
+     "gameSha": "97aacc496036e1db15e65b151dd027ab48f6257093a1a7e7a79f93c02b6a30c4",
      "rows": [
       {
        "week": 52,
@@ -961,6 +961,7 @@
         "2": 2,
         "3": 4
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.828,
@@ -975,11 +976,11 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1.1,
-        "p95": 1.9
+        "p95": 1.8
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.6
+        "p95": 0.8
        },
        "mapErrors": 0,
        "verify": true,
@@ -1055,6 +1056,7 @@
         "2": 3,
         "3": 9
        },
+       "outliers": [],
        "ratio": {
         "n": 14,
         "min": 0.533,
@@ -1068,12 +1070,12 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.2
+        "p50": 1.2,
+        "p95": 2
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.6
+        "p95": 0.5
        },
        "mapErrors": 0,
        "verify": true,
@@ -1149,6 +1151,7 @@
         "2": 5,
         "3": 20
        },
+       "outliers": [],
        "ratio": {
         "n": 28,
         "min": 0.505,
@@ -1163,7 +1166,7 @@
        "historyLen": 17,
        "syncMs": {
         "p50": 1.4,
-        "p95": 2.3
+        "p95": 2.4
        },
        "persistMs": {
         "p50": 0.3,
@@ -1220,10 +1223,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.4,
-      "p95": 18.6
+      "p50": 11.9,
+      "p95": 19.9
      },
-     "ms": 50380,
+     "ms": 49145,
      "jsErrors": []
     },
     "2468": {
@@ -1231,7 +1234,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
+     "gameSha": "97aacc496036e1db15e65b151dd027ab48f6257093a1a7e7a79f93c02b6a30c4",
      "rows": [
       {
        "week": 52,
@@ -1261,6 +1264,7 @@
         "2": 2,
         "3": 4
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.828,
@@ -1274,12 +1278,12 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.8
+        "p50": 1,
+        "p95": 1.8
        },
        "persistMs": {
-        "p50": 0.4,
-        "p95": 0.7
+        "p50": 0.3,
+        "p95": 0.5
        },
        "mapErrors": 0,
        "verify": true,
@@ -1355,6 +1359,7 @@
         "2": 3,
         "3": 9
        },
+       "outliers": [],
        "ratio": {
         "n": 14,
         "min": 0.533,
@@ -1368,8 +1373,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.7
+        "p50": 1.1,
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
@@ -1449,6 +1454,7 @@
         "2": 5,
         "3": 20
        },
+       "outliers": [],
        "ratio": {
         "n": 28,
         "min": 0.505,
@@ -1520,10 +1526,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.7,
-      "p95": 16.9
+      "p50": 12.2,
+      "p95": 17.6
      },
-     "ms": 50120,
+     "ms": 50218,
      "jsErrors": []
     },
     "9001": {
@@ -1531,7 +1537,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
+     "gameSha": "97aacc496036e1db15e65b151dd027ab48f6257093a1a7e7a79f93c02b6a30c4",
      "rows": [
       {
        "week": 52,
@@ -1561,6 +1567,7 @@
         "2": 2,
         "3": 4
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.828,
@@ -1574,11 +1581,11 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.2
+        "p50": 1,
+        "p95": 2.1
        },
        "persistMs": {
-        "p50": 0.4,
+        "p50": 0.3,
         "p95": 0.6
        },
        "mapErrors": 0,
@@ -1655,6 +1662,7 @@
         "2": 3,
         "3": 9
        },
+       "outliers": [],
        "ratio": {
         "n": 14,
         "min": 0.533,
@@ -1668,8 +1676,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.1
+        "p50": 1.1,
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.3,
@@ -1749,6 +1757,7 @@
         "2": 5,
         "3": 20
        },
+       "outliers": [],
        "ratio": {
         "n": 28,
         "min": 0.505,
@@ -1763,7 +1772,7 @@
        "historyLen": 17,
        "syncMs": {
         "p50": 1.4,
-        "p95": 2.2
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.3,
@@ -1820,10 +1829,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.2,
-      "p95": 17.4
+      "p50": 12.5,
+      "p95": 18.8
      },
-     "ms": 50458,
+     "ms": 50260,
      "jsErrors": []
     },
     "12345": {
@@ -1831,7 +1840,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
+     "gameSha": "97aacc496036e1db15e65b151dd027ab48f6257093a1a7e7a79f93c02b6a30c4",
      "rows": [
       {
        "week": 52,
@@ -1861,6 +1870,7 @@
         "2": 2,
         "3": 4
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.828,
@@ -1875,7 +1885,7 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1,
-        "p95": 1.8
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.3,
@@ -1955,6 +1965,7 @@
         "2": 3,
         "3": 9
        },
+       "outliers": [],
        "ratio": {
         "n": 14,
         "min": 0.533,
@@ -1968,12 +1979,12 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.1,
-        "p95": 1.8
+        "p50": 1.2,
+        "p95": 2
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.5
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
@@ -2049,6 +2060,7 @@
         "2": 5,
         "3": 20
        },
+       "outliers": [],
        "ratio": {
         "n": 28,
         "min": 0.505,
@@ -2062,8 +2074,8 @@
        "mapMode": "full",
        "historyLen": 17,
        "syncMs": {
-        "p50": 1.5,
-        "p95": 2.6
+        "p50": 1.4,
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.3,
@@ -2120,10 +2132,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 13.5,
-      "p95": 20
+      "p50": 13,
+      "p95": 17.5
      },
-     "ms": 53693,
+     "ms": 50807,
      "jsErrors": []
     },
     "31337": {
@@ -2131,7 +2143,7 @@
      "weeks": 520,
      "merge": false,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
+     "gameSha": "97aacc496036e1db15e65b151dd027ab48f6257093a1a7e7a79f93c02b6a30c4",
      "rows": [
       {
        "week": 52,
@@ -2161,6 +2173,7 @@
         "2": 2,
         "3": 4
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.828,
@@ -2175,11 +2188,11 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1.1,
-        "p95": 1.9
+        "p95": 2.4
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.6
+        "p95": 0.7
        },
        "mapErrors": 0,
        "verify": true,
@@ -2255,6 +2268,7 @@
         "2": 3,
         "3": 9
        },
+       "outliers": [],
        "ratio": {
         "n": 14,
         "min": 0.533,
@@ -2269,11 +2283,11 @@
        "historyLen": 1,
        "syncMs": {
         "p50": 1.1,
-        "p95": 1.7
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.5
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
@@ -2349,6 +2363,7 @@
         "2": 5,
         "3": 20
        },
+       "outliers": [],
        "ratio": {
         "n": 28,
         "min": 0.505,
@@ -2363,7 +2378,7 @@
        "historyLen": 17,
        "syncMs": {
         "p50": 1.4,
-        "p95": 2
+        "p95": 2.4
        },
        "persistMs": {
         "p50": 0.3,
@@ -2420,10 +2435,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.8,
-      "p95": 18.4
+      "p50": 12.4,
+      "p95": 19.8
      },
-     "ms": 50249,
+     "ms": 52387,
      "jsErrors": []
     }
    },
@@ -2463,6 +2478,7 @@
         "1": 4,
         "2": 2
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.307,
@@ -2477,7 +2493,7 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1.1,
-        "p95": 1.9
+        "p95": 2.6
        },
        "persistMs": {
         "p50": 0.2,
@@ -2526,6 +2542,7 @@
         "1": 6,
         "2": 7
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -2539,8 +2556,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.3
+        "p50": 1.2,
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.2,
@@ -2687,6 +2704,7 @@
         "1": 7,
         "2": 6
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -2700,12 +2718,12 @@
        "mapMode": "full",
        "historyLen": 14,
        "syncMs": {
-        "p50": 1.5,
-        "p95": 2.5
+        "p50": 1.4,
+        "p95": 2.1
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.4
+        "p95": 0.3
        },
        "mapErrors": 0,
        "verify": true,
@@ -2720,10 +2738,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.6,
-      "p95": 20.3
+      "p50": 11.3,
+      "p95": 16.4
      },
-     "ms": 53890,
+     "ms": 47763,
      "jsErrors": []
     },
     "2468": {
@@ -2761,6 +2779,7 @@
         "1": 4,
         "2": 2
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.307,
@@ -2774,8 +2793,8 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1,
-        "p95": 1.9
+        "p50": 1.1,
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.2,
@@ -2824,6 +2843,7 @@
         "1": 6,
         "2": 7
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -2837,12 +2857,12 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.1,
-        "p95": 1.9
+        "p50": 1.2,
+        "p95": 2
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.3
+        "p95": 0.4
        },
        "mapErrors": 0,
        "verify": true,
@@ -2985,6 +3005,7 @@
         "1": 7,
         "2": 6
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -2998,8 +3019,8 @@
        "mapMode": "full",
        "historyLen": 14,
        "syncMs": {
-        "p50": 1.4,
-        "p95": 2.2
+        "p50": 1.5,
+        "p95": 2.4
        },
        "persistMs": {
         "p50": 0.2,
@@ -3018,10 +3039,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 11.7,
-      "p95": 18.1
+      "p50": 12.6,
+      "p95": 18
      },
-     "ms": 48511,
+     "ms": 50874,
      "jsErrors": []
     },
     "9001": {
@@ -3059,6 +3080,7 @@
         "1": 4,
         "2": 2
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.307,
@@ -3073,7 +3095,7 @@
        "historyLen": 0,
        "syncMs": {
         "p50": 1.1,
-        "p95": 1.7
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.2,
@@ -3122,6 +3144,7 @@
         "1": 6,
         "2": 7
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -3136,11 +3159,11 @@
        "historyLen": 1,
        "syncMs": {
         "p50": 1.2,
-        "p95": 2
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.2,
-        "p95": 0.3
+        "p95": 0.4
        },
        "mapErrors": 0,
        "verify": true,
@@ -3283,6 +3306,7 @@
         "1": 7,
         "2": 6
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -3317,9 +3341,9 @@
      },
      "saveMs": {
       "p50": 12.1,
-      "p95": 18.3
+      "p95": 17.9
      },
-     "ms": 49635,
+     "ms": 50024,
      "jsErrors": []
     },
     "12345": {
@@ -3357,6 +3381,7 @@
         "1": 4,
         "2": 2
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.307,
@@ -3370,11 +3395,11 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1.2,
+        "p50": 1.1,
         "p95": 1.8
        },
        "persistMs": {
-        "p50": 0.3,
+        "p50": 0.2,
         "p95": 0.4
        },
        "mapErrors": 0,
@@ -3420,6 +3445,7 @@
         "1": 6,
         "2": 7
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -3434,7 +3460,7 @@
        "historyLen": 1,
        "syncMs": {
         "p50": 1.2,
-        "p95": 1.9
+        "p95": 2
        },
        "persistMs": {
         "p50": 0.2,
@@ -3581,6 +3607,7 @@
         "1": 7,
         "2": 6
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -3594,8 +3621,8 @@
        "mapMode": "full",
        "historyLen": 14,
        "syncMs": {
-        "p50": 1.4,
-        "p95": 2.2
+        "p50": 1.5,
+        "p95": 2.4
        },
        "persistMs": {
         "p50": 0.2,
@@ -3614,10 +3641,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12.5,
-      "p95": 18
+      "p50": 13,
+      "p95": 18.5
      },
-     "ms": 50229,
+     "ms": 52624,
      "jsErrors": []
     },
     "31337": {
@@ -3655,6 +3682,7 @@
         "1": 4,
         "2": 2
        },
+       "outliers": [],
        "ratio": {
         "n": 6,
         "min": 0.307,
@@ -3668,8 +3696,8 @@
        "mapMode": "full",
        "historyLen": 0,
        "syncMs": {
-        "p50": 1,
-        "p95": 1.9
+        "p50": 1.1,
+        "p95": 1.8
        },
        "persistMs": {
         "p50": 0.2,
@@ -3718,6 +3746,7 @@
         "1": 6,
         "2": 7
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -3731,8 +3760,8 @@
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.1,
-        "p95": 1.8
+        "p50": 1.2,
+        "p95": 1.9
        },
        "persistMs": {
         "p50": 0.2,
@@ -3879,6 +3908,7 @@
         "1": 7,
         "2": 6
        },
+       "outliers": [],
        "ratio": {
         "n": 13,
         "min": 0.255,
@@ -3912,10 +3942,10 @@
       "merges": 0
      },
      "saveMs": {
-      "p50": 12,
-      "p95": 17.4
+      "p50": 12.9,
+      "p95": 19.3
      },
-     "ms": 48813,
+     "ms": 52263,
      "jsErrors": []
     }
    },
@@ -3925,7 +3955,7 @@
      "weeks": 1040,
      "merge": true,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
+     "gameSha": "97aacc496036e1db15e65b151dd027ab48f6257093a1a7e7a79f93c02b6a30c4",
      "rows": [
       {
        "week": 52,
@@ -3956,24 +3986,25 @@
         "2": 2,
         "3": 3
        },
+       "outliers": [],
        "ratio": {
         "n": 5,
-        "min": 0.221,
+        "min": 0.936,
         "p50": 1.01,
         "max": 1.115,
-        "inBand": 4,
-        "outBand": 1
+        "inBand": 5,
+        "outBand": 0
        },
        "saveBytes": 565830,
        "mapBytes": 2130,
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.1,
-        "p95": 2.2
+        "p50": 1.3,
+        "p95": 2.8
        },
        "persistMs": {
-        "p50": 0.3,
+        "p50": 0.4,
         "p95": 0.6
        },
        "mapErrors": 0,
@@ -4050,13 +4081,14 @@
         "2": 4,
         "3": 8
        },
+       "outliers": [],
        "ratio": {
         "n": 14,
-        "min": 0.221,
+        "min": 0.533,
         "p50": 1,
         "max": 1.181,
-        "inBand": 13,
-        "outBand": 1
+        "inBand": 14,
+        "outBand": 0
        },
        "saveBytes": 774849,
        "mapBytes": 4643,
@@ -4064,7 +4096,7 @@
        "historyLen": 1,
        "syncMs": {
         "p50": 1.2,
-        "p95": 2.1
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
@@ -4146,25 +4178,26 @@
         "2": 6,
         "3": 18
        },
+       "outliers": [],
        "ratio": {
         "n": 27,
-        "min": 0.09,
+        "min": 0.521,
         "p50": 1,
         "max": 2.238,
-        "inBand": 24,
-        "outBand": 3
+        "inBand": 26,
+        "outBand": 1
        },
        "saveBytes": 847956,
        "mapBytes": 15628,
        "mapMode": "full",
        "historyLen": 18,
        "syncMs": {
-        "p50": 1.3,
-        "p95": 2.1
+        "p50": 1.5,
+        "p95": 2.5
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.5
+        "p95": 0.6
        },
        "mapErrors": 0,
        "verify": true,
@@ -4242,21 +4275,22 @@
         "2": 8,
         "3": 23
        },
+       "outliers": [],
        "ratio": {
         "n": 35,
-        "min": 0.221,
+        "min": 0.34,
         "p50": 1.01,
         "max": 2.987,
-        "inBand": 31,
-        "outBand": 4
+        "inBand": 32,
+        "outBand": 3
        },
        "saveBytes": 1023524,
        "mapBytes": 21169,
        "mapMode": "full",
        "historyLen": 26,
        "syncMs": {
-        "p50": 1.5,
-        "p95": 2.3
+        "p50": 1.6,
+        "p95": 2.6
        },
        "persistMs": {
         "p50": 0.3,
@@ -4349,21 +4383,22 @@
         "2": 8,
         "3": 22
        },
+       "outliers": [],
        "ratio": {
         "n": 35,
-        "min": 0.221,
+        "min": 0.302,
         "p50": 1,
         "max": 2.987,
-        "inBand": 29,
-        "outBand": 6
+        "inBand": 30,
+        "outBand": 5
        },
        "saveBytes": 979542,
        "mapBytes": 23052,
        "mapMode": "full",
        "historyLen": 29,
        "syncMs": {
-        "p50": 1.6,
-        "p95": 2.4
+        "p50": 1.7,
+        "p95": 2.8
        },
        "persistMs": {
         "p50": 0.3,
@@ -4427,10 +4462,10 @@
       "rev": 11981
      },
      "saveMs": {
-      "p50": 12.4,
-      "p95": 17.6
+      "p50": 13.2,
+      "p95": 19.7
      },
-     "ms": 94506,
+     "ms": 102614,
      "jsErrors": []
     },
     "12345": {
@@ -4438,7 +4473,7 @@
      "weeks": 1040,
      "merge": true,
      "game": "dist/atlas-rev85-bridge.html",
-     "gameSha": "17d6e0961b17e4a85e84a08356066263847df0c2f42c72bc4c178ce58e722aba",
+     "gameSha": "97aacc496036e1db15e65b151dd027ab48f6257093a1a7e7a79f93c02b6a30c4",
      "rows": [
       {
        "week": 52,
@@ -4469,25 +4504,26 @@
         "2": 2,
         "3": 3
        },
+       "outliers": [],
        "ratio": {
         "n": 5,
-        "min": 0.221,
+        "min": 0.936,
         "p50": 1.01,
         "max": 1.115,
-        "inBand": 4,
-        "outBand": 1
+        "inBand": 5,
+        "outBand": 0
        },
        "saveBytes": 562625,
        "mapBytes": 2164,
        "mapMode": "full",
        "historyLen": 1,
        "syncMs": {
-        "p50": 1.2,
-        "p95": 2.1
+        "p50": 1,
+        "p95": 2.2
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.6
+        "p95": 0.7
        },
        "mapErrors": 0,
        "verify": true,
@@ -4563,13 +4599,14 @@
         "2": 4,
         "3": 8
        },
+       "outliers": [],
        "ratio": {
         "n": 14,
-        "min": 0.221,
+        "min": 0.533,
         "p50": 1,
         "max": 1.181,
-        "inBand": 13,
-        "outBand": 1
+        "inBand": 14,
+        "outBand": 0
        },
        "saveBytes": 856905,
        "mapBytes": 4626,
@@ -4577,11 +4614,11 @@
        "historyLen": 1,
        "syncMs": {
         "p50": 1.2,
-        "p95": 2.2
+        "p95": 2.3
        },
        "persistMs": {
         "p50": 0.3,
-        "p95": 0.6
+        "p95": 0.5
        },
        "mapErrors": 0,
        "verify": true,
@@ -4658,20 +4695,21 @@
         "2": 6,
         "3": 18
        },
+       "outliers": [],
        "ratio": {
         "n": 27,
-        "min": 0.09,
+        "min": 0.521,
         "p50": 1,
         "max": 2.238,
-        "inBand": 24,
-        "outBand": 3
+        "inBand": 26,
+        "outBand": 1
        },
        "saveBytes": 978808,
        "mapBytes": 15980,
        "mapMode": "full",
        "historyLen": 18,
        "syncMs": {
-        "p50": 1.4,
+        "p50": 1.5,
         "p95": 2.5
        },
        "persistMs": {
@@ -4754,21 +4792,22 @@
         "2": 7,
         "3": 26
        },
+       "outliers": [],
        "ratio": {
         "n": 36,
-        "min": 0.221,
+        "min": 0.34,
         "p50": 1.05,
         "max": 2.987,
-        "inBand": 31,
-        "outBand": 5
+        "inBand": 32,
+        "outBand": 4
        },
        "saveBytes": 1035305,
        "mapBytes": 20900,
        "mapMode": "full",
        "historyLen": 24,
        "syncMs": {
-        "p50": 1.6,
-        "p95": 2.6
+        "p50": 1.8,
+        "p95": 2.8
        },
        "persistMs": {
         "p50": 0.3,
@@ -4860,13 +4899,14 @@
         "2": 7,
         "3": 18
        },
+       "outliers": [],
        "ratio": {
         "n": 29,
-        "min": 0.221,
+        "min": 0.314,
         "p50": 1,
         "max": 2.987,
-        "inBand": 25,
-        "outBand": 4
+        "inBand": 26,
+        "outBand": 3
        },
        "saveBytes": 1117336,
        "mapBytes": 24562,
@@ -4874,7 +4914,7 @@
        "historyLen": 35,
        "syncMs": {
         "p50": 1.8,
-        "p95": 2.7
+        "p95": 2.9
        },
        "persistMs": {
         "p50": 0.3,
@@ -4938,10 +4978,10 @@
       "rev": 15255
      },
      "saveMs": {
-      "p50": 14.3,
-      "p95": 20.2
+      "p50": 15.1,
+      "p95": 21
      },
-     "ms": 111302,
+     "ms": 116455,
      "jsErrors": []
     }
    }
