@@ -47,7 +47,20 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - 6A の全回帰の環境：スクラッチの `env6a.sh`（REV85・PREV_BRIDGE・PREV_MAP・PREV5E_BRIDGE・TOKYO_REF_MAP＝5F 地図 `ref5f-map.html`・PREV5F_BRIDGE＝5F 隔離コピー `ref5f-bridge.html`）。コンテナが作り直されたら 5F のビルドは `git worktree add <dir> 2504954` で作り直す。
 - ZIP は `mkzip.sh`（スクラッチ）：`KEEP_IMG_RUNS="<判定 run>" bash mkzip.sh <repo> <name> <base commit> shots/<v> <map 名> <bridge 名> "<status>" "<QA>"`。
 
-### 次の作業（6B：香港）
+### 6B 結果（2026-12-04 20:20 UTC）
+
+- **6B 香港：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE6B.md` §9）。fast-1 は qa5b-browser の B101 が負荷のもとで時間切れ（単独では 22 成功）→ 表示待ちを追加（判定は不変）→ fast-2 で COMPLETE REGRESSION OK（272 項目、失敗 0、74.3 分）。6A との差は全件分類済み（`shots/v6b/compare-6a-fast2.txt`）。
+
+### 次の作業（6C：ロンドン）
+
+1. 6B と同じ手順（`docs/HANDOFF-6B.md`、`docs/PHASE6B.md` §4）：`profile-london.js`・`districts-london.js`・必要なら `assets-uk.js`、`CITY_ID_MAP`（本編 rev85 のロンドンの都市 ID を確認）、`GAME_TO_MAP`／`DISTRICT_ZONES.london`、`EXTRA_CITIES`、候補地の固定ファイル、nav の DCAM、econ-mock の built。
+2. 調査メモ（出典つき）：シティの不規則な中世の街路、ジョージアン期のスクエアと連棟住宅、テムズ川の蛇行、ドックランズ（旧西インド・ドック、カナリー・ワーフ）。正確な配置は断定しない。
+3. 試験 `tests/qa6c.js`（qa6b と同じ形で 4 都市）。既存の「ロンドンは地図なし」前提の試験（qa6b P11 のロンドン、qa5b C02 の都市数など）を確認。
+4. 4 都市後の回帰：4 都市の同期・非表示都市の同期・都市切替・資金と会計・決定性・セーブ容量。香港で増えた JS ヒープと保存時間も再計測。
+5. 全回帰の間は他のブラウザ試験を動かさない。
+
+### （参考）6B の作業手順
+
 
 1. 都市の追加はデータで：`src/profile-hongkong.js`・`src/districts-hongkong.js`・地域素材（必要なら `src/assets-hk.js`、`CE.TYPE_EXTRA` に登録）・`build.py` の ORDER・`src/profile-schema.js` の `CITY_ID_MAP`（hongkong:'hkg' — 本編 rev85 の都市 ID を必ず確認）・`econ-rev85-readonly.js` の `GAME_TO_MAP`／`MAP_TO_GAME`／`DISTRICT_ZONES.hongkong`・`bridge/patch-rev85.py` の `EXTRA_CITIES`・`fixtures/map/hongkong-candidates.json`（地図から書き出す）・`nav.js` の DCAM・`econ-mock.js` の built。
 2. 調査（ウェブで出典を確認して §2 に書く）：香港島北岸（中環・金鐘・灣仔・銅鑼灣）、ビクトリア・ハーバー、九龍（尖沙咀・旺角・油麻地）、急な斜面（ミッドレベル）、埋め立て地、高密度の住宅塔。正確な配置を断定しない。

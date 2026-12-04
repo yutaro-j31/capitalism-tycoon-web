@@ -7,12 +7,12 @@
   "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
   "branch": "claude/new-session-l5qfhl",
   "status": "RUNNING",
-  "phase": "6B (Hong Kong) — starting",
-  "step": "6A gate passed (fast-2 259 tests 253/0/3/3). ZIP tokyo-city-phase6a.zip sent (sha256 c0a24894...73c2). Next: 6B Hong Kong as data (profile, districts, regional asset kit, candidates, DISTRICT_ZONES, EXTRA_CITIES), then a 6B regression.",
+  "phase": "6C (London) — starting after the 6B ZIP",
+  "step": "6B gate passed (fast-2 272 tests 266/0/3/3). Next: 6B ZIP, then 6C London as data.",
   "gates": {
     "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
     "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
-    "6B": "not started",
+    "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:20 UTC, shots/v6b/runs/fast-2)",
     "6C": "not started",
     "7": "not started",
     "8": "not started",
@@ -30,7 +30,7 @@
   "findings": [
     "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
   ],
-  "updated_utc": "2026-12-04T16:50:00Z",
+  "updated_utc": "2026-12-04T20:28:00Z",
   "runs": [
     {
       "kind": "manual+autonomous",
@@ -135,7 +135,16 @@
       "implMin": 0,
       "qaMin": 0,
       "adminMin": 2
+    },
+    {
+      "start": "2026-12-04T18:59:46Z",
+      "end": "2026-12-04T20:25:00Z",
+      "kind": "6B-regression+gate",
+      "result": "fast-2 COMPLETE REGRESSION OK (272: 266 成功/0 失敗/3 未実施/3 未確認, 74.3 min); diffs vs 6A all classified; 6B Claude 自律ゲート通過・Owner 未承認",
+      "implMin": 0,
+      "qaMin": 75,
+      "adminMin": 15
     }
   ],
-  "current": "6B (Hong Kong): implemented, qa6b P01-P11/P13 pass in partial runs, P12 running; next: manifest 6B and full regression"
+  "current": "6B gate passed; building the 6B ZIP; next 6C (London)"
 }
