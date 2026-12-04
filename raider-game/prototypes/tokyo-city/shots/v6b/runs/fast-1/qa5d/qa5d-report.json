@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-04T17:49:14.962Z",
+ "when": "2026-12-04T17:51:16.181Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac",
  "results": [
@@ -447,6 +447,167 @@
      "drawn": null
     }
    }
+  },
+  {
+   "id": "G406",
+   "name": "縦画面・片手・セーフエリア（合成）：390×844 と 375×667 で地図の操作ボタンはすべて 44px 以上・画面内（下端の 2 つは片手の届く下側の帯、上下の帯はセーフエリア env() 込み、帯は地図の操作部に重ならない）、横スクロールなし",
+   "status": "成功",
+   "detail": [
+    {
+     "name": "iPhone 390x844",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 390,
+     "vh": 844,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 717
+    },
+    {
+     "name": "iPhone SE 375x667",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 17
+     },
+     "back": true,
+     "vw": 375,
+     "vh": 667,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 540
+    }
+   ]
+  },
+  {
+   "id": "G411",
+   "name": "画面サイズ 5 種（iPhone 390×844・SE 375×667・iPad 820×1180・PC 1280×800・横向き 844×390、すべて合成。実機ではない）で、地図 → 本編 → 地図 が動き、ボタンは 44px 以上で画面内",
+   "status": "成功",
+   "detail": [
+    {
+     "name": "iPhone 390x844",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 390,
+     "vh": 844,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 717
+    },
+    {
+     "name": "iPhone SE 375x667",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 17
+     },
+     "back": true,
+     "vw": 375,
+     "vh": 667,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 540
+    },
+    {
+     "name": "iPad 820x1180",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 820,
+     "vh": 1180,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 1053
+    },
+    {
+     "name": "PC 1280x800",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 1280,
+     "vh": 800,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 673
+    },
+    {
+     "name": "landscape 844x390",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 234
+     },
+     "back": true,
+     "vw": 844,
+     "vh": 390,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 280
+    }
+   ]
   }
  ],
  "extra": {
@@ -858,6 +1019,113 @@
     "hash": "98589789fa220cb6",
     "drawn": null
    }
-  }
+  },
+  "g411": [
+   {
+    "name": "iPhone 390x844",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 0
+    },
+    "back": true,
+    "vw": 390,
+    "vh": 844,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 717
+   },
+   {
+    "name": "iPhone SE 375x667",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 17
+    },
+    "back": true,
+    "vw": 375,
+    "vh": 667,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 540
+   },
+   {
+    "name": "iPad 820x1180",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 0
+    },
+    "back": true,
+    "vw": 820,
+    "vh": 1180,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 1053
+   },
+   {
+    "name": "PC 1280x800",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 0
+    },
+    "back": true,
+    "vw": 1280,
+    "vh": 800,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 673
+   },
+   {
+    "name": "landscape 844x390",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 234
+    },
+    "back": true,
+    "vw": 844,
+    "vh": 390,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 280
+   }
+  ]
  }
 }
