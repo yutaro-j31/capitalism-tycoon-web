@@ -1,1 +1,16 @@
 B206a 成功 対照の前提：通常UI経路を2回（別コンテキスト）実行して状態ハッシュが全手順で一致（非決定的な項目がない） — {"steps":87,"differingSteps":0,"differingFields":[],"excluded":["ui（画面の状態：タブ・選択・表示設定。経済ではない）"]}
+B206-EQ1 成功 通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ1） — {"steps":177,"mismatches":0,"partsDiff":[],"week":[167,167],"rs":[421584247,421584247],"cash":[555.9027568660667,555.9027568660667],"errors":0}
+B206-EQ2 成功 通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ2） — {"steps":87,"mismatches":0,"partsDiff":[],"week":[81,81],"rs":[519956245,519956245],"cash":[77.43155339805831,77.43155339805831],"errors":0}
+B206-EQ3 未確認 直接経営の開発会社を使った通常UIと地図の対照 — rev85 は操作のたびに recomputeCtrl で支配を計算し直すため、ハーネスで支配下にした会社は次の操作で元に戻る。自然な経路（株式取得・TOB）で直接経営の開発会社を作る長い手順は今回組めていない。会社を主体にした1回の要求（権限・資金の分離）は B106 で確認
+A05b 成功 候補の区画はすべて地図上の敷地（道路・水面・線路ではない）で、施設・所有者のある建物ではなく、道路に面している。東京の基準 第1層 60・第2層 25・第3層 47・計 132（OD5E-02）、未知の層 0、候補 ID の重複 0。候補間の区画の重複は、仕様上の別案（第 1 層の set・第 2 層の chain が同じ敷地を別のまとまりで示すもの、同じ層・5C/5D 基準のまま）だけを根拠つきで認め、それ以外は 0。二重割当は 0（実データの全スナップショットと、重なる 2 つの連結が両方入る合成の場合）。地図の候補と固定の候補一覧の ID が同一。r02 は寸法だけの個別例外（OD5E-03）で、敷地・接道・重複の検査は他と同じ — {"n":132,"tier1":60,"tier2":25,"tier3":47,"unknownTier":[],"dupIds":[],"overlap":["tokyo.tama.p0315:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314","tokyo.tama.p0314:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314","tokyo.tama.p0316:chain:tokyo.tama.p0316+tokyo.tama.
+RUN 失敗 テストの実行 — elementHandle.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying 
+SUMMARY {"成功":4,"未確認":1,"失敗":1}

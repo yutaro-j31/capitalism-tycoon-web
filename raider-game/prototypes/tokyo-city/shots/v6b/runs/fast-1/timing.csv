@@ -1,3 +1,4 @@
 step,jobs,exit,start_s,seconds,machine_cpu_s,tree_cpu_s,peak_rss_mb,peak_procs
 qa5e-alloc,1,0,0,0.4,1.4,,,
 qa5e-look,1,0,0.5,123.3,431.1,118,1338,7
+qa5b-browser,1,0,0,593,2159,674,1520,7
