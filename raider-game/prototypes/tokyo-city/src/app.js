@@ -36,7 +36,8 @@
 
   /* ---------- state ---------- */
   /* ?city=qa-ny / qa-hk / qa-ldn opens a small engine test area (not a real city build); default Tokyo */
-  const CITYQ = (/[?&#]city=([a-z-]+)/.exec(location.href) || [])[1];
+  /* Phase 6A: an embedding page (the game copy's map overlay, srcdoc: no URL) names the city in window.CE_CITY */
+  const CITYQ = (typeof window.CE_CITY === 'string' && /^[a-z-]+$/.test(window.CE_CITY) ? window.CE_CITY : null) || (/[?&#]city=([a-z-]+)/.exec(location.href) || [])[1];
   const SEEDQ = +((/[?&#]seed=(\d+)/.exec(location.href) || [])[1] || 0); /* QA: determinism across seeds (the profile's own seed otherwise) */
   const PMIG = CE.migrateProfile(CE.PROFILES[CITYQ] || CE.PROFILES.tokyo), PROFILE = SEEDQ ? Object.assign({}, PMIG.profile, { seed: SEEDQ }) : PMIG.profile;
   const PCHECK = CE.validateProfile(PROFILE); PCHECK.migration = { from: PMIG.from, to: PMIG.to, changes: PMIG.changes }; /* a city is data: check it before generating anything */
@@ -676,6 +677,6 @@
     render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } for (let k = 0; k < 3; k++) { while (LM.pending) updateLOD(); renderer.render(scene, cam); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE !== 'chunk' || st.forceLod != null || LM.stats.tris + LM.other <= LM.target + 8000 || LM.stats.tris <= 70000) break; updateLOD(); } placeMarkers(); }, ready: false,
   };
   /* boot */
-  $('#date').textContent = dateTxt(); syncSettings(); if (PROFILE.id !== 'tokyo') $('#cityname').textContent = PROFILE.name;
+  $('#date').textContent = dateTxt(); syncSettings(); if (PROFILE.id !== 'tokyo') { $('#cityname').textContent = PROFILE.name; if (PROFILE.name.length > 3) $('.city').classList.add('long'); }
   build(st.style).then(() => { resize(); if (portrait()) { Object.assign(camS, overviewCam()); Object.assign(HOME, camS); applyCam(); } requestAnimationFrame(frame); window.__cityReady = true; }).catch(e => fatal('都市の生成に失敗しました', String(e && e.stack || e)));
 })();

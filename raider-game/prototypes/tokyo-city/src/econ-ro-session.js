@@ -10,6 +10,8 @@
 'use strict';
 (function () {
   const R = () => CE.Rev85RO;
+  /* Phase 6A: a map city with a rev85 city id allocates for itself; any other profile (the QA engine profiles) keeps Tokyo's tables as before */
+  const mapCityOf = () => { const id = window.CityMap && window.CityMap.getCity ? window.CityMap.getCity().cityId : 'tokyo'; return R().MAP_TO_GAME[id] ? id : 'tokyo'; };
   const RO_MSG = '読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち）';
   const ALLOC_KEY = () => 'cityproto-ro-alloc' + CE.STORE;
   const slotOf = snap => snap ? 'rev85:' + snap.seed + ':' + (snap.company || '') : 'none';
@@ -41,7 +43,7 @@
         idx = Math.max(0, Math.min(tl.snapshots.length - 1, idx | 0)); self.timeline = tlId; self.index = idx; self.origin = 'fixture';
         /* replay from the first snapshot of the timeline: the same states always give the same table and placement */
         let table = null, prev = null, out = null; const cands = self.candidates();
-        for (let i = 0; i <= idx; i++) { const snap = tl.snapshots[i]; out = R().run(snap, cands, table, { prevSnap: prev, kindNames, layoutVersion: M.getCity().layoutVersion }); if (!out.ok) return fail(out.error, snap); table = out.alloc.table; prev = snap; }
+        for (let i = 0; i <= idx; i++) { const snap = tl.snapshots[i]; out = R().run(snap, cands, table, { prevSnap: prev, kindNames, layoutVersion: M.getCity().layoutVersion, mapCity: mapCityOf() }); if (!out.ok) return fail(out.error, snap); table = out.alloc.table; prev = snap; }
         return apply(out, tl.snapshots[idx]); },
       next() { return self.timeline ? self.show(self.timeline, self.index + 1) : fail('no-timeline'); },
       prev() { return self.timeline ? self.show(self.timeline, self.index - 1) : fail('no-timeline'); },
@@ -50,7 +52,7 @@
         if (snap && Array.isArray(snap.snapshots)) { tls['loaded'] = snap; return self.show('loaded', snap.snapshots.length - 1); }
         if (snap && snap.player && snap.cos && !snap.schema) snap = R().extract(snap, { source: { kind: 'pasted full save state' } }); /* a raw game state: read the same fields */
         const tables = loadTables(), slot = slotOf(snap), cands = self.candidates();
-        const out = R().run(snap, cands, tables[slot] || null, { kindNames, layoutVersion: M.getCity().layoutVersion }); if (!out.ok) return fail(out.error, snap);
+        const out = R().run(snap, cands, tables[slot] || null, { kindNames, layoutVersion: M.getCity().layoutVersion, mapCity: mapCityOf() }); if (!out.ok) return fail(out.error, snap);
         tables[slot] = out.alloc.table; saveTables(tables); self.timeline = null; self.origin = 'loaded'; return apply(out, snap); },
       tableFor: snap => loadTables()[slotOf(snap)] || null,
       exportTable: () => self.view && self.view.ok ? JSON.stringify(self.view.alloc.table) : null,

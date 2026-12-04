@@ -43,7 +43,7 @@ function nodeTests() {
   { const o = R.run(t1.snapshots[0], cands, null, {}); const tk = o.alloc.placements.filter(p => p.key.startsWith('site:Ltyo')); const ps = tk.flatMap(p => p.parcels);
     ok('B0-02', '東京の複数用地が別々の区画に置かれる', tk.length === 3 && new Set(ps).size === ps.length, tk.map(p => [p.key, p.cand, p.econArea])); }
   /* B0-03 other cities / seeds / same names */
-  { const s = t1.snapshots[0], o = R.run(s, cands, null, {}); const other = o.alloc.unplaced.filter(u => u.reason === 'city-not-built');
+  { const s = t1.snapshots[0], o = R.run(s, cands, null, {}); const other = o.alloc.unplaced.filter(u => u.entity && u.entity.city !== 'tyo' && u.reason === (R.GAME_TO_MAP[u.entity.city] ? 'other-map-city' : 'city-not-built')); /* Phase 6A: a city with its own map (nyc) is 'other-map-city', a city without one 'city-not-built' (each checked by its own reason) */
     const names = {}; for (const x of s.sites) (names[x.n] = names[x.n] || []).push(x.id); const dup = Object.entries(names).filter(([, v]) => v.length > 1);
     const o2 = R.run(t6.snapshots[0], cands, null, {}); const sameIds = t1.snapshots[0].sites.filter(x => x.city === 'tyo').map(x => x.id).join() === t6.snapshots[0].sites.filter(x => x.city === 'tyo').map(x => x.id).join();
     const samePlace = sameIds && ['site:Ltyo0', 'site:Ltyo1', 'site:Ltyo2'].every(k => (placeOf(o, k) || {}).cand === (placeOf(o2, k) || {}).cand);

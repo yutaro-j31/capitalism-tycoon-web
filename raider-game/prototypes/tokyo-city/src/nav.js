@@ -220,7 +220,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     let h = head;
     switch (st.id) {
       case 'land.info': {
-        h += `<div class="kv"><div><span>都市</span><b>東京（本編 ${esc(g.gameCityId || '')}）</b></div><div><span>地区</span><b>${esc(rec.district || '')}</b></div><div><span>土地の所有</span><b>${esc(g.landOwner ? ownerName(g.landOwner) : '—')}</b></div><div><span>建物の所有</span><b>${esc(g.buildingOwner ? ownerName(g.buildingOwner) : '—（建物なし）')}</b></div>
+        h += `<div class="kv"><div><span>都市</span><b>${esc(M.getCity().name)}（本編 ${esc(g.gameCityId || '')}）</b></div><div><span>地区</span><b>${esc(rec.district || '')}</b></div><div><span>土地の所有</span><b>${esc(g.landOwner ? ownerName(g.landOwner) : '—')}</b></div><div><span>建物の所有</span><b>${esc(g.buildingOwner ? ownerName(g.buildingOwner) : '—（建物なし）')}</b></div>
           <div><span>売買</span><b>${ld.phase === 'none' ? (site ? `売り出し中 ${oku(G.sitePrice(site))}${CE.ECON ? '（本編の価格）' : '（試作）'}` : '売り出しなし') : ld.phase === 'sold' ? '売却済み' : '保有中'}</b></div><div><span>建てられる用途</span><b>${(CE.DEV_RULES.ZONE[ld.zone || g.zone] || { kinds: [] }).kinds.map(k => CE.DEV_RULES.DEVK[k].n).join('・')}</b></div></div>
           <p class="lbl">ID と経済側の対応</p><p class="ids"><small>parcelId ${esc(g.parcelId)}<br>buildingId ${esc(g.buildingId || 'null（建物なし）')}<br>${(g.links || []).map(esc).join('<br>') || (site ? 'site:' + esc(site.id) + '（売り出し中）' : '')}${g.origin ? '<br>元の区画 ' + esc([].concat(g.origin).join(' + ')) : ''}${g.group ? '<br>グループ ' + esc(g.group.parcels.join(' + ')) : ''}</small></p>`;
         if (ld.phase === 'group') h += `<p class="note">この区画は、離れた用地と経済上は統合されています（本編の devMerge は隣接を条件にしません）。地図は離れた土地を1区画にせず、グループとして表示し、建物は主区画 ${esc(g.group && g.group.primary || '')} に描きます。</p>`;
@@ -349,7 +349,9 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   }
   const dname = id => { const d = id && window.CityMap.getCity().districts.find(q => q.districtId === id); return d ? d.name : ''; };
   const facName = id => { const f = window.CityMap.findFacilities().find(q => q.facilityId === id); return f ? f.name : id; };
-  const DCAM = { marunouchi: [-90, -20, 300], nihonbashi: [120, -90, 280], ginza: [120, 85, 230], shibuya: [-290, 230, 300], shinjuku: [-330, -40, 380], bay: [480, -20, 420], tama: [-650, 150, 420] };
+  const DCAM = { marunouchi: [-90, -20, 300], nihonbashi: [120, -90, 280], ginza: [120, 85, 230], shibuya: [-290, 230, 300], shinjuku: [-330, -40, 380], bay: [480, -20, 420], tama: [-650, 150, 420],
+    /* Phase 6A: New York's districts (ids do not overlap Tokyo's) */
+    midtown: [-80, -20, 320], downtown: [-60, 370, 260], village: [-120, 200, 280], uws: [-280, -300, 320], ues: [60, -300, 320], waterfront: [430, 150, 300], brooklyn: [700, 300, 420], lic: [600, -350, 400] };
   function go(target) {
     document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; }); const [k, v] = target.split(/:(.*)/s);
     if (nav.screen === 'world') hideWorld(true);
@@ -379,7 +381,15 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   }
   function showWorld() { if (nav.fs) closeFn(true); else M.closePanelQuiet(); nav.worldCam = M.camera(); nav.screen = 'world'; nav.log.push('world'); const w = $('#worldmap'); w.hidden = false; requestAnimationFrame(() => w.classList.add('open')); }
   function hideWorld(quiet) { const w = $('#worldmap'); w.classList.remove('open'); setTimeout(() => { if (!w.classList.contains('open')) w.hidden = true; }, 300); nav.screen = 'city'; nav.log.push('city'); if (!quiet && nav.worldCam) M.setCamera(nav.worldCam); }
-  function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; } hideWorld(false); }
+  /* Phase 6A: entering another built city. Inside the game copy the overlay rebuilds the map on that city (the coordinator keeps both tables);
+     the stand-alone prototype reloads itself with ?city=. Entering the city on screen only closes the world view, as before. */
+  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork' };
+  const hereCity = () => GAME_CITY[M.getCity().cityId] || 'tyo';
+  function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; }
+    if (id === hereCity()) { hideWorld(false); return; }
+    nav.log.push('city:' + id); let host = null; try { host = window.parent !== window && window.parent.__b5map ? window.parent.__b5map : null; } catch (e) { host = null; }
+    if (host && host.switchCity) { const r = host.switchCity(id); if (!r || !r.ok) toast(`${c.n}の地図を開けませんでした`); return; }
+    try { const u = new URL(location.href); u.searchParams.set('city', MAP_CITY[id]); location.href = u.toString(); } catch (e) { toast(`${c.n}の地図を開けませんでした`); } }
 
   /* ---------- read-only session controls ---------- */
   const RO_DEFAULT = ['t1-hold-psell', 5];
@@ -424,7 +434,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     $('#searchbtn').addEventListener('click', searchSheet); $('#search input').addEventListener('input', e => renderSearch(e.target.value));
     $('#worldmap').addEventListener('click', e => { const p = e.target.closest('[data-city]'); if (p) enterCity(p.dataset.city); });
     $('#worldmap').addEventListener('keydown', e => { const p = e.target.closest('[data-city]'); if (p && (e.key === 'Enter' || e.key === ' ')) enterCity(p.dataset.city); });
-    $('#world-back').addEventListener('click', () => enterCity('tyo'));
+    $('#world-back').addEventListener('click', () => enterCity(hereCity()));
     document.querySelector('.city').addEventListener('click', showWorld);
     window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (M.hooks.pickMode) { M.pickMode(null); toast('移転先の選択をやめました'); } else if (nav.fs) closeFn(false); else if (nav.screen === 'world') enterCity('tyo'); } });
     document.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.stage; G.s.founded = v !== '0'; G.s.stage = Math.max(1, +v); hud(); document.querySelectorAll('[data-stage]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast(`試作の段階：${G.s.founded ? CE.MOCK_STAGES[G.s.stage].n : '創業前（個人投資家）'}`); }));

@@ -386,11 +386,11 @@ async function acceptTests(browser, runs) {
     ok('B202', 'イベントの rev は欠番なく単調増加、同じ週に複数のイベント、再読込で重複しない、古い世代・先の rev は空または欠落として返る', r.revOk && r.maxSameWeek > 1 && r.dupNoNewLog && r.oldEpoch.ok === false && r.oldEpoch.gap === 'epoch' && r.ahead.n === 0, r);
     ok('B205', '欠落（世代違い）・逆行を検出したら B0 と同じ全体再同期を行い、差分で積み上げた結果と同じ配置になる', r.gap === 'epoch' && r.resyncSame && r.reverseGap === 'reverse' && r.reverseSame && r.verify.ok && r.verify.same, { gap: r.gap, reverse: r.reverseGap, sameAfterResync: r.resyncSame, resyncs: r.resyncs, verify: r.verify, coordGaps: r.coordGaps, where: 'ゲーム側コーディネータ（地図は読むだけ）', truncation: 'ログの上限（4,000件）を超えた場合の truncated は C01 の長期実行で確認' }); }
   /* C02: a site in a city without a map — the economy action is not lost, it is listed as unplaced */
-  { const r = await p.evaluate(async () => { const A = window.__atlas, B = window.__atlasBridge, fr = document.getElementById('b5frame').contentWindow, s = A.S.sites.find(x => x.city !== 'tyo' && !A.S.devp.some(d => d.site.id === x.id));
+  { const r = await p.evaluate(async () => { const A = window.__atlas, B = window.__atlasBridge, fr = document.getElementById('b5frame').contentWindow, s = A.S.sites.find(x => !window.__Rev85RO.GAME_TO_MAP[x.city] && !A.S.devp.some(d => d.site.id === x.id)); /* Phase 6A: a city that still has no map (New York has one now) */
       const x = B.request({ reqId: 'far-1', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: s.id, dd: true }); await fr.__b5.refresh('c02');
       const v = fr.__b5.view, u = v.alloc.unplaced.find(q => q.key === 'site:' + s.id), cities = B.snapshot().cities;
       return { site: s.id, city: s.city, ok: x.ok, inGame: A.S.devp.some(d => d.site.id === s.id), unplaced: u && u.reason, cities: cities.length, cityIds: cities.map(c => c.id), inboxLine: fr.__bridge.snapshot().inbox.slice(-1)[0] }; });
-    ok('C02', '地図未制作の都市（26都市中25）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る', r.ok && r.inGame && r.unplaced === 'city-not-built' && r.cities === 26 && r.cityIds.filter(c => R.GAME_TO_MAP[c]).length === 1, Object.assign(r, { built: r.cityIds.filter(c => R.GAME_TO_MAP[c]), unbuilt: r.cityIds.filter(c => !R.GAME_TO_MAP[c]).length })); }
+    ok('C02', '地図未制作の都市（26都市中24）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る', r.ok && r.inGame && r.unplaced === 'city-not-built' && r.cities === 26 && r.cityIds.filter(c => R.GAME_TO_MAP[c]).length === 2 && !R.GAME_TO_MAP[r.city], Object.assign(r, { built: r.cityIds.filter(c => R.GAME_TO_MAP[c]), unbuilt: r.cityIds.filter(c => !R.GAME_TO_MAP[c]).length })); }
   await shot('accept-end');
   /* B103b: not enough money, naturally (a new game with 30 億 — also a new epoch: the map must resync, never mix games) */
   { const s0 = await p.evaluate(() => window.__qa.setup(12345, 30));
