@@ -1,0 +1,278 @@
+{
+ "section": "short",
+ "when": "2026-12-04T22:48:20.109Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "37b1a3439997fd7f6166de095284fdf3041118f13fcaa7a8eca0e72915b3d7a2",
+ "mapSha": "78fa7bf3c585ce113cdc0614de9b304878c26b4dfe9d33c8a3a2508e6f56b902",
+ "results": [
+  {
+   "id": "P01",
+   "name": "香港の地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的）・香港の素材 3 種が実際に建つ・左側通行",
+   "status": "成功",
+   "detail": {
+    "check": [],
+    "warnings": [],
+    "reserveErrors": [],
+    "tier3": 46,
+    "same": true,
+    "buildings": 1174,
+    "hk": {
+     "tonglau": 178,
+     "pencil": 145,
+     "estate": 37
+    },
+    "drive": "left",
+    "errs": []
+   }
+  },
+  {
+   "id": "P03",
+   "name": "香港 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）",
+   "status": "成功",
+   "detail": {
+    "layout": [
+     "hongkong-L1.0",
+     "hongkong-L1.0"
+    ],
+    "count": [
+     240,
+     240
+    ],
+    "same": true,
+    "byTier": [
+     109,
+     85,
+     46
+    ]
+   }
+  },
+  {
+   "id": "P13",
+   "name": "香港らしさ（データで確認）：島の北岸は平地（高さ 0）でミッドレベルは段地（高さ > 0・擁壁あり）、九龍は平地、ピーク側の郊外は森（建物なし）、唐樓は油麻地・旺角に、団地の住棟は住宅団地に、超高層は中環に、細長い高層住宅はミッドレベルに建つ",
+   "status": "成功",
+   "detail": {
+    "hFlat": 0,
+    "hMid": 12,
+    "hKowloon": 0,
+    "walls": 733,
+    "forestCells": 104,
+    "tonglau": 166,
+    "estate": 37,
+    "centralTowers": 4,
+    "midlevelsPencil": 110,
+    "note": "正確な街区配置は主張しない（docs/PHASE6B.md §2）"
+   }
+  },
+  {
+   "id": "P02",
+   "name": "東京と NY の生成結果が 6A と同一（全記録・候補）",
+   "status": "失敗",
+   "detail": {
+    "ref": "ref6a-map.html",
+    "refSha": "b00f78179081f2d9e967786ec9f979cc910889509282ce1bad370f49e478b1aa",
+    "rows": {
+     "tokyo": {
+      "diff": [
+       "stats"
+      ],
+      "layout": [
+       "tokyo-L4.0",
+       "tokyo-L4.0"
+      ],
+      "cands": [
+       132,
+       132
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "ec7a0ec024bc9e02 n=1105",
+       "landmarks": "63ece04ab289369f n=8",
+       "trees": "309a50c1f6ea0c8b n=5404",
+       "cars": "a50338cbb6adfa85 n=1020",
+       "lamps": "f839a5a511c3a29d n=439",
+       "signals": "ff3e40ecc81bd0bd n=792",
+       "lanes": "198ea8d9df67eced n=124",
+       "busStops": "d0267ac51ce20a52 n=22",
+       "stats": "ab94fe8c345602f3"
+      }
+     },
+     "newyork": {
+      "diff": [
+       "stats"
+      ],
+      "layout": [
+       "newyork-L1.0",
+       "newyork-L1.0"
+      ],
+      "cands": [
+       200,
+       200
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "57a8e97923ab08a0 n=1166",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "70f46f99888fce6e n=4073",
+       "cars": "935eb05cf07331e0 n=1401",
+       "lamps": "abdef4b5aa415988 n=497",
+       "signals": "f47b22f2c1e85d8d n=96",
+       "lanes": "ab10167ce4e5249c n=96",
+       "busStops": "9347218ca3561b48 n=22",
+       "stats": "b7157593a1ab70eb"
+      }
+     }
+    },
+    "differ": [
+     "tokyo",
+     "newyork"
+    ]
+   }
+  }
+ ],
+ "extra": {
+  "hkWorld": {
+   "digest": {
+    "buildings": "0896b19e614a9fee n=1174",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "72e29730d6b929aa n=4330",
+    "cars": "e947cbfa55a1dd61 n=1442",
+    "lamps": "be078d7577605983 n=473",
+    "signals": "4f53cda18c2baa0c n=0",
+    "lanes": "3a757904d91f76d3 n=72",
+    "busStops": "2c2d576e07d07b7a n=16",
+    "stats": "0e501910962c28a0"
+   },
+   "types": {
+    "pencil": 145,
+    "tower": 12,
+    "apartment": 71,
+    "parking": 117,
+    "house": 69,
+    "office": 89,
+    "historic": 1,
+    "commercial": 198,
+    "restaurant": 102,
+    "condo": 10,
+    "tonglau": 178,
+    "zakkyo": 1,
+    "dept": 4,
+    "estate": 37,
+    "factory": 15,
+    "warehouse": 60,
+    "yard": 34,
+    "public": 3,
+    "hotel": 2,
+    "curved": 2,
+    "exchange": 1,
+    "hq": 1,
+    "bank": 2,
+    "construction": 20
+   },
+   "look": {
+    "hMid": 12,
+    "hFlat": 0,
+    "hKowloon": 0,
+    "forest": 104,
+    "walls": 733,
+    "byDist": {
+     "ミッドレベル": {
+      "pencil": 110,
+      "apartment": 58,
+      "parking": 26,
+      "house": 54,
+      "condo": 2,
+      "restaurant": 3,
+      "public": 1
+     },
+     "中環": {
+      "tower": 3,
+      "office": 14,
+      "parking": 5,
+      "historic": 1,
+      "commercial": 3,
+      "restaurant": 1,
+      "curved": 1,
+      "exchange": 1,
+      "hq": 1,
+      "bank": 1
+     },
+     "金鐘": {
+      "office": 10,
+      "parking": 2,
+      "tower": 5,
+      "bank": 1,
+      "hotel": 1,
+      "public": 1,
+      "curved": 1
+     },
+     "灣仔": {
+      "house": 6,
+      "restaurant": 13,
+      "tonglau": 12,
+      "office": 20,
+      "pencil": 19,
+      "commercial": 6,
+      "apartment": 1,
+      "parking": 13
+     },
+     "銅鑼灣": {
+      "parking": 19,
+      "commercial": 30,
+      "house": 5,
+      "pencil": 8,
+      "restaurant": 5,
+      "apartment": 2,
+      "condo": 1,
+      "dept": 1
+     },
+     "尖沙咀": {
+      "commercial": 95,
+      "zakkyo": 1,
+      "restaurant": 8,
+      "dept": 3,
+      "pencil": 1,
+      "parking": 3,
+      "public": 1,
+      "office": 2,
+      "hotel": 1
+     },
+     "旺角": {
+      "tonglau": 166,
+      "commercial": 58,
+      "restaurant": 72,
+      "house": 4,
+      "pencil": 4,
+      "office": 4
+     },
+     "九龍の住宅団地": {
+      "apartment": 10,
+      "pencil": 3,
+      "parking": 21,
+      "estate": 37,
+      "commercial": 5,
+      "office": 1,
+      "construction": 20
+     },
+     "西九龍": {
+      "factory": 11,
+      "warehouse": 33,
+      "condo": 7,
+      "yard": 26,
+      "parking": 5,
+      "commercial": 1
+     },
+     "九龍湾": {
+      "office": 38,
+      "warehouse": 27,
+      "parking": 23,
+      "tower": 4,
+      "yard": 8,
+      "factory": 4
+     }
+    }
+   }
+  }
+ }
+}
