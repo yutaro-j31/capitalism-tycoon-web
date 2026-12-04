@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-04T17:56:36.961Z",
+ "when": "2026-12-04T17:58:13.583Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac",
  "results": [
@@ -145,6 +145,165 @@
     },
     "errs": [],
     "note": "地図の正しさに必要な確定事実（統合・解放根拠・保留・売却竣工の建物）は B3 で S.map に保存する（qa5c G3xx）。ここでは生ログの破棄規則だけを確認"
+   }
+  },
+  {
+   "id": "H03",
+   "name": "容積 60/80/100% を通常UIで選んだ後に地図で 90%：本編の既存関数で 90% が明示的に適用され、プレビュー＝実際の延床・建築費・工期、通常UIの既定 90% 着工と経済状態が同一（旧挙動なら前の値で着工していた）",
+   "status": "成功",
+   "detail": {
+    "control": {
+     "kind": "resi",
+     "grade": "std",
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "cases": {
+     "f0.6": {
+      "before": 0.6,
+      "after": 0.9,
+      "preview": {
+       "gfa": 12692,
+       "cost": 53.31,
+       "weeks": 128
+      },
+      "started": {
+       "kind": "resi",
+       "grade": "std",
+       "gfa": 12692,
+       "cost": 53.31,
+       "weeks": 128
+      },
+      "oldWouldBe": {
+       "gfa": 8461,
+       "cost": 35.54,
+       "weeks": 103
+      },
+      "diffParts": [],
+      "req": true
+     },
+     "f0.8": {
+      "before": 0.8,
+      "after": 0.9,
+      "preview": {
+       "gfa": 12692,
+       "cost": 53.31,
+       "weeks": 128
+      },
+      "started": {
+       "kind": "resi",
+       "grade": "std",
+       "gfa": 12692,
+       "cost": 53.31,
+       "weeks": 128
+      },
+      "oldWouldBe": {
+       "gfa": 11282,
+       "cost": 47.38,
+       "weeks": 120
+      },
+      "diffParts": [],
+      "req": true
+     },
+     "f1": {
+      "before": 1,
+      "after": 0.9,
+      "preview": {
+       "gfa": 12692,
+       "cost": 53.31,
+       "weeks": 128
+      },
+      "started": {
+       "kind": "resi",
+       "grade": "std",
+       "gfa": 12692,
+       "cost": 53.31,
+       "weeks": 128
+      },
+      "oldWouldBe": {
+       "gfa": 14102,
+       "cost": 59.23,
+       "weeks": 137
+      },
+      "diffParts": [],
+      "req": true
+     }
+    }
+   }
+  },
+  {
+   "id": "H04",
+   "name": "要求ID：同じ要求は1回だけ、同じIDで別の中身は拒否、キャッシュから消えた後の再送は再実行しない、確定後の例外は「成立・表示更新失敗」で再実行しない、別 epoch の要求・旧IDは実行も成功扱いもしない、物件イベントのない通常UI操作の後の古い画面も拒否",
+   "status": "成功",
+   "detail": {
+    "a": {
+     "first": true,
+     "second": {
+      "ok": true,
+      "dup": true
+     },
+     "runs": 1
+    },
+    "b": {
+     "ok": false,
+     "code": "reqid-conflict",
+     "runs": 0
+    },
+    "c": {
+     "first": true,
+     "resent": {
+      "ok": false,
+      "code": "stale-revision",
+      "dup": false
+     },
+     "runs": 0
+    },
+    "d": {
+     "threw": 1,
+     "first": {
+      "ok": true,
+      "code": "committed-with-exception",
+      "warning": "操作は成立しましたが、その後の表示更新で例外が出ました（再実行しません）: redraw failure (H04 harness)"
+     },
+     "again": {
+      "ok": true,
+      "dup": true
+     },
+     "runs": 1
+    },
+    "e": {
+     "newEpoch": 2,
+     "oldEpoch": 1,
+     "staleScreen": {
+      "ok": false,
+      "code": "stale-epoch",
+      "dup": false
+     },
+     "oldId": {
+      "ok": false,
+      "code": "stale-epoch",
+      "dup": false
+     },
+     "runs": 0
+    },
+    "f": {
+     "before": {
+      "epoch": 2,
+      "rev": 137,
+      "gen": 7
+     },
+     "now": {
+      "epoch": 2,
+      "rev": 137,
+      "gen": 10
+     },
+     "res": {
+      "ok": false,
+      "code": "stale-revision"
+     },
+     "runs": 0
+    }
    }
   }
  ],
@@ -1630,6 +1789,313 @@
      "reserve"
     ]
    ]
+  },
+  "h03": {
+   "control": {
+    "ok": true,
+    "started": {
+     "kind": "resi",
+     "grade": "std",
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "parts": {
+     "acct": "687e86a4f436e43b",
+     "ach": "d4fd0559ca796358",
+     "allUnlocked": "4db211e50778c2fe",
+     "board": "3604c26fcd8e8e16",
+     "bondLog": "741638a504b09e6a",
+     "bonds": "741638a504b09e6a",
+     "chk": "cb0ce4227902c3bb",
+     "cmdty": "284fb000795e62bd",
+     "company": "bf4c39f114c8bcc0",
+     "cos": "0f152cb5f3cf9b4c",
+     "dept": "2e735527725dc266",
+     "devSeq": "340ca71c964b5791",
+     "devp": "d03f0133df601a54",
+     "diff": "c82fc530f7bf06ab",
+     "dips": "741638a504b09e6a",
+     "econ": "7e52bc562ac4bfed",
+     "finAcc": "eea6d3fdb7d20c78",
+     "finHist": "986ac4534a72ab42",
+     "fmt": "320ca3f672c498c7",
+     "goalIdx": "350ca8af105f8d1a",
+     "hr": "aad3c7c9a40f7c06",
+     "idx": "ef5b292fe23723f6",
+     "idxHist": "72ccb9010f8412d0",
+     "inbox": "741638a504b09e6a",
+     "inboxSeq": "340ca71c964b5791",
+     "ipo": "350ca8af105f8d1a",
+     "lagg": "5465b825556a576a",
+     "ldrop": "350ca8af105f8d1a",
+     "ldropA": "5465b825556a576a",
+     "ledger": "741638a504b09e6a",
+     "lost": "0b06995823afd791",
+     "misSeq": "310ca263f8b0633e",
+     "missions": "40671e4249d1e5b3",
+     "mk": "3e63b287462dea60",
+     "news": "6c1824713a1d1b2e",
+     "nextId": "15e8e23b7dbfaea0",
+     "nwHist": "a20fc868ab1f10b7",
+     "office": "d2e72be8975bfa3f",
+     "optSeq": "340ca71c964b5791",
+     "pe": "eed3bbe0ada88795",
+     "player": "30493c2e7a45a125",
+     "pname": "76a1dbcc7da55fd5",
+     "pres": "dd0f43401badf5af",
+     "props": "c0ef893e7876b297",
+     "reports": "741638a504b09e6a",
+     "research": "69e35d13c7aee1b4",
+     "rivals": "f2e9f576f3a22847",
+     "roadDone": "8d9463fe55e07141",
+     "rs": "eaf40b70c6f42f41",
+     "scen": "569c3130c6ffa72d",
+     "seed": "43c2c0d8bb745db1",
+     "settings": "b607c0b444a8399b",
+     "siteK": "f856981dce0f8940",
+     "siteW": "2414d1fb813c979c",
+     "sites": "8b932f1608bf511f",
+     "stage": "340ca71c964b5791",
+     "stats": "284bdd7900494a12",
+     "tips": "741638a504b09e6a",
+     "tobSeq": "340ca71c964b5791",
+     "tobs": "741638a504b09e6a",
+     "tr": "35e25a19cd229c58",
+     "tut": "5465b825556a576a",
+     "v": "340ca71c964b5791",
+     "valV": "310ca263f8b0633e",
+     "vc": "f7c4cf647e04da0d",
+     "week": "360caa428a73c2a3",
+     "welfare": "5465b825556a576a",
+     "wk": "b78d4b09eff33412",
+     "wkCos": "7e29c38ce2432ae7",
+     "won": "0b06995823afd791"
+    },
+    "devPlan": {
+     "kind": "resi",
+     "grade": "std",
+     "f": 0.9,
+     "how": "hold"
+    }
+   },
+   "f0.6": {
+    "uiClick": true,
+    "before": {
+     "kind": null,
+     "grade": "std",
+     "f": 0.6,
+     "how": "sell"
+    },
+    "oldWouldBe": {
+     "gfa": 8461,
+     "cost": 35.54,
+     "weeks": 103
+    },
+    "preview": {
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "tapped": true,
+    "last": {
+     "reqId": "map:mx9ackzj:1",
+     "kind": "devStart",
+     "ok": true,
+     "code": null,
+     "duplicate": false,
+     "week": 3
+    },
+    "started": {
+     "kind": "resi",
+     "grade": "std",
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "after": {
+     "kind": "resi",
+     "grade": "std",
+     "f": 0.9,
+     "how": "hold"
+    },
+    "diffParts": [],
+    "errs": []
+   },
+   "f0.8": {
+    "uiClick": true,
+    "before": {
+     "kind": null,
+     "grade": "std",
+     "f": 0.8,
+     "how": "sell"
+    },
+    "oldWouldBe": {
+     "gfa": 11282,
+     "cost": 47.38,
+     "weeks": 120
+    },
+    "preview": {
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "tapped": true,
+    "last": {
+     "reqId": "map:mx9ad4v5:1",
+     "kind": "devStart",
+     "ok": true,
+     "code": null,
+     "duplicate": false,
+     "week": 3
+    },
+    "started": {
+     "kind": "resi",
+     "grade": "std",
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "after": {
+     "kind": "resi",
+     "grade": "std",
+     "f": 0.9,
+     "how": "hold"
+    },
+    "diffParts": [],
+    "errs": []
+   },
+   "f1": {
+    "uiClick": true,
+    "before": {
+     "kind": null,
+     "grade": "std",
+     "f": 1,
+     "how": "sell"
+    },
+    "oldWouldBe": {
+     "gfa": 14102,
+     "cost": 59.23,
+     "weeks": 137
+    },
+    "preview": {
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "tapped": true,
+    "last": {
+     "reqId": "map:mx9ads1i:1",
+     "kind": "devStart",
+     "ok": true,
+     "code": null,
+     "duplicate": false,
+     "week": 3
+    },
+    "started": {
+     "kind": "resi",
+     "grade": "std",
+     "gfa": 12692,
+     "cost": 53.31,
+     "weeks": 128
+    },
+    "after": {
+     "kind": "resi",
+     "grade": "std",
+     "f": 0.9,
+     "how": "hold"
+    },
+    "diffParts": [],
+    "errs": []
+   }
+  },
+  "h04": {
+   "r": {
+    "a": {
+     "first": true,
+     "second": {
+      "ok": true,
+      "dup": true
+     },
+     "runs": 1
+    },
+    "b": {
+     "ok": false,
+     "code": "reqid-conflict",
+     "runs": 0
+    },
+    "c": {
+     "first": true,
+     "resent": {
+      "ok": false,
+      "code": "stale-revision",
+      "dup": false
+     },
+     "runs": 0
+    },
+    "d": {
+     "threw": 1,
+     "first": {
+      "ok": true,
+      "code": "committed-with-exception",
+      "warning": "操作は成立しましたが、その後の表示更新で例外が出ました（再実行しません）: redraw failure (H04 harness)"
+     },
+     "again": {
+      "ok": true,
+      "dup": true
+     },
+     "runs": 1
+    },
+    "cursorBeforeNewGame": {
+     "epoch": 1,
+     "rev": 70,
+     "gen": 5
+    },
+    "lastBuy": {
+     "reqId": "h4-e",
+     "expect": {
+      "epoch": 1,
+      "rev": 70,
+      "gen": 5
+     },
+     "kind": "devBuy",
+     "own": "P",
+     "siteId": "Ltor0",
+     "dd": false
+    }
+   },
+   "e": {
+    "newEpoch": 2,
+    "oldEpoch": 1,
+    "staleScreen": {
+     "ok": false,
+     "code": "stale-epoch",
+     "dup": false
+    },
+    "oldId": {
+     "ok": false,
+     "code": "stale-epoch",
+     "dup": false
+    },
+    "runs": 0
+   },
+   "fgen": {
+    "before": {
+     "epoch": 2,
+     "rev": 137,
+     "gen": 7
+    },
+    "now": {
+     "epoch": 2,
+     "rev": 137,
+     "gen": 10
+    },
+    "res": {
+     "ok": false,
+     "code": "stale-revision"
+    },
+    "runs": 0
+   }
   }
  }
 }
