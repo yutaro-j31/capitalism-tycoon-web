@@ -10,7 +10,7 @@
 
 ## 2. 香港の街の作り方（根拠）— 調査メモ
 
-2026-12-05 にウェブで確認した事実と、地図での扱い（正確な配置は断定しない。地図の縮尺に合わせて圧縮・再構成する）：
+2026-12-04 にウェブで確認した事実と、地図での扱い（正確な配置は断定しない。地図の縮尺に合わせて圧縮・再構成する）：
 
 - 平地が乏しく、ビクトリア・ハーバーの両岸（香港島北岸と九龍）の埋め立て地と、山すその細い帯に市街地が集まる。急な北向きの斜面（ビクトリア・ピーク）のふもとに早くから街ができた。高密度・高層の形は、この地形の制約から来ている。
   - 地図：南に急な山（香港島）、北に港（海）、その北にもう一つの市街（九龍）。島の北岸は埋め立ての直線的な海岸線。
@@ -23,7 +23,7 @@
 
 未確認（今回の検索で出典を得ていない）：公営住宅の団地の形、葵青のコンテナ港、各地区の密度の数値。これらは「一般に知られた性格」として使う場合も未確認と明記する。
 
-出典（確認日 2026-12-05）：
+出典（確認日 2026-12-04）：
 - Hong Kong Planning Department, Planning and Urban Design for a Liveable High-Density City（Hong Kong 2030+）https://pland.gov.hk/file/planning_studies/comp_s/hk2030plus/document/Planning%20and%20Urban%20Design%20for%20a%20Liveable%20High-Density%20City_Eng.pdf
 - TU Delft repository（香港の埋め立てに関する論文）https://repository.tudelft.nl/file/File_c279b816-2fe4-412b-82b1-8a2ce3f667f5?preview=1
 - HKU Scholars Hub（1996 年の章、埋め立て地と山腹の住宅団地）https://hub.hku.hk/bitstream/10722/340856/1/content.pdf
