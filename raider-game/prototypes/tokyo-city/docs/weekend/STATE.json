@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "6A full regression",
- "step": "5F gate passed (Claude autonomous, Owner not approved) on fast-final-3; ZIP tokyo-city-phase5f.zip sent (sha256 e3f5736b...b024). 6A merged into the main tree, built (map b00f7817, bridge 6f7a1f6a), manifest 6A (259 items) written before the run; full regression shots/v6a/runs/fast-1 running since 14:4x UTC.",
+ "step": "v6a/fast-1 FAILED (N08 test design: set-candidate city check, from-scratch equality); N08 aligned with E04, manifest regenerated; v6a/fast-2 running since ~15:36 UTC. Pending: E09 south view 30 triangles fewer in 6A (to probe after the run).",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "implemented; smoke N08 (1 seed x 52 w) and N12 passed; full regression running",
@@ -24,12 +24,13 @@
   "fast-trial-2": "complete 241/0/3/3, 2988 s, verify OK, 0 unexplained diffs",
   "fast-final-2": "INVALID: 6A browsers ran beside it (my error); F2-03 failed; 3273 s",
   "fast-final-3": "complete 241/0/3/3, 3165 s, verify OK — 5F gate run",
-  "v6a/fast-1": "running (6A build b00f7817 / 6f7a1f6a, manifest 6A)"
+  "v6a/fast-1": "FAILED 252/1/3/3 (N08), 3771 s — recorded",
+  "v6a/fast-2": "running"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-04T15:08:30Z",
+ "updated_utc": "2026-12-04T16:08:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -71,6 +72,15 @@
    "rev85": "31de292d ok",
    "index": "6d7cb406 ok",
    "result": "SKIPPED_BUSY (v6a/fast-1 running, 1842 s, all finished steps exit 0)"
+  },
+  {
+   "kind": "scheduled",
+   "fired": "2026-12-04T16:07:40Z",
+   "checked": "2026-12-04T16:07:45Z",
+   "model": "claude-opus-5-5",
+   "rev85": "31de292d ok",
+   "index": "6d7cb406 ok",
+   "result": "SKIPPED_BUSY (v6a/fast-2 running, 1738 s, finished steps exit 0)"
   }
  ]
 }
