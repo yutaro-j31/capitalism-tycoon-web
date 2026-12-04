@@ -21,6 +21,7 @@ CE.CHUNK = 200; CE.SUPER = 3; /* LOD chunk size (m) and how many chunks a far-LO
 /* the size of the detail that LOD 0 adds, per building type (m): drives the projected-size LOD choice */
 CE.FEATURE = { school: 3.2, house: 2.2, restaurant: 2.2, shrine: 2.0, konbini: 2.6, zakkyo: 2.6, apartment: 2.8, historic: 2.6, bank: 3.0, embassy: 3.0, commercial: 3.2, court: 3.2, office: 3.4, terrace: 3.4, public: 3.4, exchange: 3.4, condo: 3.4, dept: 3.6, hotel: 3.6, station: 3.6, construction: 3.5, devsite: 3.5, vacant: 3.4, tower: 4.0, hq: 4.0, curved: 4.0, twin: 4.0, complex: 4.0, warehouse: 4.5, factory: 4.5, yard: 4.5, parking: 5, green: 5, reserve: 2.0 };
 
+CE.TYPE_EXTRA = CE.TYPE_EXTRA || {};
 CE.generate = function (profile, styleId, opts) {
   opts = opts || {};
   const S = CE.STYLES[styleId], D = S.detail, LU = CE.LU, t0 = performance.now(), state = opts.state || null;
@@ -41,8 +42,11 @@ CE.generate = function (profile, styleId, opts) {
   const inIsl = (isl, x, z) => { const r = 22, cx = CE.clamp(x, isl.x0 + r, isl.x1 - r), cz = CE.clamp(z, isl.z0 + r, isl.z1 - r); return Math.hypot(x - cx, z - cz) <= r; };
   const inIsland = (x, z) => islands.some(i => inIsl(i, x, z));
   const inCanal = (x, z) => canals.some(c => x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1);
-  const water = (x, z) => (x > coastX(z) && !inIsland(x, z)) || (Math.abs(z - riverZ(x)) < RW && x < coastX(z) + 40) || inCanal(x, z);
-  out.water = water; out.coastX = coastX; out.riverZ = riverZ;
+  /* Phase 6A: an optional second shore on the WEST (coastW: [z, x] points, water lies west of it), for a city on an island between two rivers
+     (New York: the Hudson west of Manhattan, the East River east of it). A profile without coastW (Tokyo) takes none of these paths. */
+  const coastWX = profile.coastW ? (z => cr(profile.coastW, z)) : null, westWet = (x, z) => !!coastWX && x < coastWX(z) && !inIsland(x, z);
+  const water = (x, z) => (x > coastX(z) && !inIsland(x, z)) || westWet(x, z) || (Math.abs(z - riverZ(x)) < RW && x < coastX(z) + 40) || inCanal(x, z);
+  out.coastWX = coastWX; out.water = water; out.coastX = coastX; out.riverZ = riverZ;
   const Ter = CE.makeTerrain(profile.terrain), H = Ter ? Ter.h : () => 0; out.terrain = Ter; out.H = H;
   const pl = profile.plan, ras = new CE.Raster(pl.x0, pl.z0, pl.x1, pl.z1, 1);
   ras.fillFn((x, z) => water(x, z), LU.WATER);
@@ -63,7 +67,7 @@ CE.generate = function (profile, styleId, opts) {
   /* ---------- 2. arterial roads (profile) ---------- */
   const roads = profile.roads.map((r, i) => {
     const d = CE.ROAD[r.cls], axis = r.v != null ? 'v' : 'h', at = r.v != null ? r.v : r.h;
-    const a = r.a, b = r.b === 'coast' ? coastX(at) - 14 : r.b;
+    const a = r.a === 'coastW' ? coastWX(at) + 14 : r.a, b = r.b === 'coast' ? coastX(at) - 14 : r.b;
     return Object.assign({ id: 'r' + i, axis, at, a, b, tot: d.cw / 2 + d.sw, half: d.cw / 2 }, d, r);
   });
   const rrect = (r, lo, hi) => r.axis === 'v' ? [r.at + lo, r.a, r.at + hi, r.b] : [r.a, r.at + lo, r.b, r.at + hi];
@@ -97,6 +101,7 @@ CE.generate = function (profile, styleId, opts) {
   /* ---------- 3. promenades, rails, parks, plazas, landmarks ---------- */
   ras.fillFn((x, z) => Math.abs(z - riverZ(x)) < RW + profile.river.promenade, LU.BANK, [LU.LAND]);
   ras.fillFn((x, z) => !inIsland(x, z) && x > coastX(z) - 9, LU.BANK, [LU.LAND]);
+  if (coastWX) ras.fillFn((x, z) => !inIsland(x, z) && x < coastWX(z) + 9, LU.BANK, [LU.LAND]);
   ras.fillFn((x, z) => canals.some(c => x > c.x0 - 5 && x < c.x1 && z > c.z0 - 5 && z < c.z1 + 5), LU.BANK, [LU.LAND]);
   for (const rl of profile.rails) ras.fill(rl.x - rl.w / 2 - 1, pl.z0, rl.x + rl.w / 2 + 1, pl.z1, LU.RAIL, [LU.LAND, LU.BANK, LU.WALK]);
   const br = profile.bridge; if (br) { ras.fill(br.xa - 14, br.z - 22, br.xa + 10, br.z + 22, LU.RESERVED, [LU.LAND, LU.BANK, LU.WALK]); ras.fill(br.xb - 10, br.z - 22, br.xb + 22, br.z + 22, LU.RESERVED, [LU.LAND, LU.BANK]); }
@@ -229,6 +234,7 @@ CE.generate = function (profile, styleId, opts) {
   /* ---------- 7. zoning: district blending, setbacks (coverage), facilities, building types ---------- */
   const MIN = { school: [44, 40], curved: [34, 34], twin: [46, 34], court: [32, 30], terrace: [24, 26], zakkyo: [7, 12], historic: [18, 18], complex: [70, 52], construction: [22, 22], yard: [36, 28], tower: [30, 30], hq: [40, 40], dept: [30, 26], hotel: [30, 30], condo: [26, 26], commercial: [10, 12], office: [14, 14], apartment: [14, 16], house: [8, 10], restaurant: [6, 9], konbini: [16, 22], warehouse: [30, 26], factory: [36, 32], public: [30, 28], embassy: [28, 28], bank: [24, 26], exchange: [30, 30], shrine: [18, 22], parking: [10, 10], station: [30, 30] };
   const MAX = { house: [20, 22], restaurant: [14, 18], konbini: [30, 36], zakkyo: [12, 26], historic: [44, 40] };
+  for (const t in CE.TYPE_EXTRA) { const e = CE.TYPE_EXTRA[t]; if (!MIN[t]) MIN[t] = e.min; if (e.max && !MAX[t]) MAX[t] = e.max; } /* regional kits (assets-usa.js) */
   for (const l of lots) {
     l.dist = districtAt(l.cx, l.cz); const W = weightsAt(l.cx, l.cz); l.weights = W;
     let r = R(), zd = W[W.length - 1].d; for (const a of W) { r -= a.v; if (r <= 0) { zd = a.d; break; } } l.zd = zd; /* the character this lot takes in a transition band */
@@ -414,6 +420,11 @@ CE.generate = function (profile, styleId, opts) {
   { let z = riverZ(mouth) + RW; const cs = canals.filter(c => c.x1 > coastX((c.z0 + c.z1) / 2)).sort((a, b) => a.z0 - b.z0);
     while (z < 2400) { const c = cs.find(q => q.z0 >= z && q.z0 < z + 12); if (c) { landS.push([coastX(c.z0), c.z0], [c.x0, c.z0], [c.x0, c.z1], [coastX(c.z1), c.z1]); z = c.z1 + 1; cs.splice(cs.indexOf(c), 1); continue; } landS.push([coastX(z), z]); z += 12; } }
   landS.push([coastX(2400), 2400], [-2400, 2400]);
+  if (coastWX) { /* Phase 6A: cut both land shapes at the west shore: the far-west edge (x = -2400) is walked every 12 m, then every point lies east of coastW */
+    const clipW = pts => { const o = []; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; o.push(a);
+        if (a[0] <= -2000 && b[0] <= -2000) { const n = Math.ceil(Math.abs(b[1] - a[1]) / 12); for (let k = 1; k < n; k++) o.push([a[0], CE.lerp(a[1], b[1], k / n)]); } }
+      return o.map(([x, z]) => [Math.max(x, Math.min(coastWX(z), coastX(z))), z]); };
+    const n2 = clipW(landN), s2 = clipW(landS); landN.length = 0; landS.length = 0; landN.push(...n2); landS.push(...s2); }
   const groundMeshes = [];
   const addShape = (pts, colr, holes) => {
     const sh = shapeOf(pts); for (const hp of holes || []) { const p = new THREE.Path(); hp.forEach((q, i) => i ? p.lineTo(q[0], -q[1]) : p.moveTo(q[0], -q[1])); sh.holes.push(p); }
@@ -453,6 +464,7 @@ CE.generate = function (profile, styleId, opts) {
     g.setTile(a[0], a[1]); g.quad('wall', [a[0], 0, a[1]], [b[0], 0, b[1]], [b[0], WL - 0.4, b[1]], [a[0], WL - 0.4, a[1]], [n[0], 0, n[1]], P.bank); } };
   { const nE = [], sE = []; for (let x = pl.x0 - 20; x <= mouth; x += 4) { nE.push([x, riverZ(x) - RW]); sE.push([x, riverZ(x) + RW]); } edgeWall(nE, (dx, dz) => [-dz, dx]); edgeWall(sE, (dx, dz) => [dz, -dx]);
     const cE = []; for (let z = -380; z <= 380; z += 4) { if (Math.abs(z - riverZ(coastX(z))) < RW || inCanal(coastX(z) - 1, z)) { if (cE.length) { edgeWall(cE, (dx, dz) => [-dz, dx]); cE.length = 0; } continue; } cE.push([coastX(z), z]); } edgeWall(cE, (dx, dz) => [-dz, dx]);
+    if (coastWX) { const cW = []; for (let z = pl.z0 - 20; z <= pl.z1 + 20; z += 4) { const x = coastWX(z); if (x >= coastX(z) - 2) { if (cW.length) { edgeWall(cW, (dx, dz) => [dz, -dx]); cW.length = 0; } continue; } cW.push([x, z]); } edgeWall(cW, (dx, dz) => [dz, -dx]); }
     for (const [pts, sgn] of [[nE, -1], [sE, 1]]) for (let i = 0; i + 1 < pts.length; i++) { const a = pts[i], b = pts[i + 1]; g.setTile(a[0], a[1]); g.quad('ground', [a[0], 0.03, a[1]], [b[0], 0.03, b[1]], [b[0], 0.03, b[1] + sgn * profile.river.promenade], [a[0], 0.03, a[1] + sgn * profile.river.promenade], [0, 1, 0], P.path); g.beam('metal', [a[0], 1.0, a[1] + sgn * 0.3], [b[0], 1.0, b[1] + sgn * 0.3], 0.08, 0.08, P.metal); if (i % 3 === 0) { const r2 = CE.rng(i * 77 + 5); if (r2() < 0.8 && ras.get(a[0], a[1] + sgn * 4.5) === LU.BANK) gtree(a[0], 0, a[1] + sgn * 4.2, 0.55 + r2() * 0.2, 'cherry'); } }
     for (let z = -380; z + 4 <= 380; z += 4) { const a = [coastX(z), z], b = [coastX(z + 4), z + 4]; if (Math.abs(z - riverZ(a[0])) < RW + 2 || inCanal(a[0] - 1, z) || inCanal(b[0] - 1, z + 4)) continue; g.setTile(a[0], a[1]); g.quad('ground', [a[0], 0.03, a[1]], [b[0], 0.03, b[1]], [b[0] - 8, 0.03, b[1]], [a[0] - 8, 0.03, a[1]], [0, 1, 0], P.path); g.beam('metal', [a[0] - 0.3, 1.0, a[1]], [b[0] - 0.3, 1.0, b[1]], 0.08, 0.08, P.metal); if ((z / 4 | 0) % 3 === 1 && ras.get(a[0] - 5, a[1]) === LU.BANK) gtree(a[0] - 5, 0, a[1], 0.6, 'street'); }
     for (const isl of islands) { for (let x = isl.x0 + 22; x < isl.x1 - 22; x += 4) for (const z of [isl.z0, isl.z1]) { g.setTile(x, z); g.quad('wall', [x, 0, z], [x + 4, 0, z], [x + 4, WL - 0.4, z], [x, WL - 0.4, z], [0, 0, z === isl.z0 ? -1 : 1], P.bank); }
@@ -996,3 +1008,5 @@ CE.generate = function (profile, styleId, opts) {
   return out;
 };
 CE.TYPE_NAMES = { vacant: '更地', devsite: '工事中', school: '学校', tower: '超高層オフィスビル', hq: '大企業本社', office: '中層オフィスビル', bank: '銀行（石造）', exchange: '証券取引所', commercial: '商業ビル', dept: '百貨店', hotel: 'ホテル', condo: '高層マンション', apartment: '中低層マンション', house: '戸建て住宅', restaurant: '飲食店', konbini: 'コンビニエンスストア', station: '駅ビル', warehouse: '倉庫', factory: '工場', public: '公共施設', embassy: '大使館', shrine: '神社', parking: 'コインパーキング', curved: '曲面ガラスのビル', twin: 'ツインタワー', court: '中庭型の建物', terrace: 'テラス付きオフィス', zakkyo: '雑居ビル', historic: '歴史的建築', complex: '再開発の複合施設', construction: '建設中', yard: 'コンテナヤード' };
+/* building types added by a regional kit: size limits, LOD feature size and display name, registered next to the model */
+for (const t in CE.TYPE_EXTRA) { const e = CE.TYPE_EXTRA[t]; if (CE.FEATURE[t] == null) CE.FEATURE[t] = e.feature; if (!CE.TYPE_NAMES[t]) CE.TYPE_NAMES[t] = e.name; }
