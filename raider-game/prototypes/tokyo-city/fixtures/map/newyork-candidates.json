@@ -903,9 +903,9 @@
    "parcels": [
     "newyork.brooklyn.r35"
    ],
-   "area": 8328,
-   "frontage": 87.9,
-   "depth": 94.7,
+   "area": 7392,
+   "frontage": 100.4,
+   "depth": 73.6,
    "district": "brooklyn",
    "zone": "res",
    "heightCap": 40,
@@ -945,8 +945,8 @@
    "parcels": [
     "newyork.brooklyn.r38"
    ],
-   "area": 7918,
-   "frontage": 87.3,
+   "area": 9110,
+   "frontage": 100.4,
    "depth": 90.7,
    "district": "brooklyn",
    "zone": "res",
@@ -1029,9 +1029,9 @@
    "parcels": [
     "newyork.brooklyn.r44"
    ],
-   "area": 7422,
-   "frontage": 87.3,
-   "depth": 85,
+   "area": 6774,
+   "frontage": 77.6,
+   "depth": 87.2,
    "district": "brooklyn",
    "zone": "res",
    "heightCap": 40,
@@ -1701,9 +1701,9 @@
    "parcels": [
     "newyork.lic.r04"
    ],
-   "area": 6360,
-   "frontage": 87.3,
-   "depth": 72.9,
+   "area": 6385,
+   "frontage": 87.9,
+   "depth": 72.6,
    "district": "lic",
    "zone": "ind",
    "heightCap": 150,
@@ -1883,9 +1883,9 @@
    "parcels": [
     "newyork.lic.r17"
    ],
-   "area": 8245,
+   "area": 7295,
    "frontage": 100.4,
-   "depth": 82.1,
+   "depth": 72.6,
    "district": "lic",
    "zone": "com",
    "heightCap": 150,

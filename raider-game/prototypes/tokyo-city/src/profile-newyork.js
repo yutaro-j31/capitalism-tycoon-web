@@ -16,13 +16,14 @@ CE.PROFILES.newyork = {
   style: { regional: 'usa', drive: 'right' },
   vacantSites: [],
   /* tier 3 (Phase 5E mechanism): whole outskirts blocks for rev85's large New York sites (1,500-7,500 m²). Cells were enumerated
-     with the generator's own check (dry land, no through road / rail, outside the plan); none fits north Manhattan (avenues every block). */
+     with the generator's own check (dry land, no through road / rail, outside the plan); none fits north Manhattan (avenues every block).
+     r04 / r17 / r35 / r38 / r44 were moved off blocks that the outskirts pass makes a park (found by tests/qa6a.js N01). */
   reserveSites: [
     /* industrial (ind): Long Island City / Queens, along the creek-side industrial belt (rev85 zoning: 1 in 4 sites) */
     { id: 'r01', cell: [20, 8], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 A' },
     { id: 'r02', cell: [22, 8], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 B' },
     { id: 'r03', cell: [23, 8], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 C' },
-    { id: 'r04', cell: [20, 7], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 D' },
+    { id: 'r04', cell: [23, 4], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 D' },
     { id: 'r05', cell: [22, 7], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 E' },
     { id: 'r06', cell: [23, 7], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 F' },
     { id: 'r07', cell: [20, 6], front: 'S', zone: 'ind', look: 'yard', name: 'クイーンズ・物流予備地 G' },
@@ -36,7 +37,7 @@ CE.PROFILES.newyork = {
     /* commercial (com): Queens Plaza side and Downtown Brooklyn side */
     { id: 'r15', cell: [23, 5], front: 'S', zone: 'com', look: 'parking', name: 'クイーンズ・商業予備地 A' },
     { id: 'r16', cell: [24, 7], front: 'S', zone: 'com', look: 'parking', name: 'クイーンズ・商業予備地 B' },
-    { id: 'r17', cell: [24, 6], front: 'S', zone: 'com', look: 'parking', name: 'クイーンズ・商業予備地 C' },
+    { id: 'r17', cell: [24, 4], front: 'S', zone: 'com', look: 'parking', name: 'クイーンズ・商業予備地 C' },
     { id: 'r18', cell: [24, 5], front: 'S', zone: 'com', look: 'parking', name: 'クイーンズ・商業予備地 D' },
     { id: 'r19', cell: [20, 4], front: 'S', zone: 'com', look: 'parking', name: 'クイーンズ・商業予備地 E' },
     { id: 'r20', cell: [22, 4], front: 'S', zone: 'com', look: 'parking', name: 'クイーンズ・商業予備地 F' },
@@ -55,16 +56,16 @@ CE.PROFILES.newyork = {
     { id: 'r32', cell: [22, 22], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 F' },
     { id: 'r33', cell: [20, 23], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 G' },
     { id: 'r34', cell: [22, 23], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 H' },
-    { id: 'r35', cell: [23, 21], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 I' },
+    { id: 'r35', cell: [24, 23], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 I' },
     { id: 'r36', cell: [23, 22], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 J' },
     { id: 'r37', cell: [23, 23], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 K' },
-    { id: 'r38', cell: [20, 24], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 L' },
+    { id: 'r38', cell: [24, 24], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 L' },
     { id: 'r39', cell: [22, 24], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 M' },
     { id: 'r40', cell: [23, 24], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 N' },
     { id: 'r41', cell: [24, 20], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 O' },
     { id: 'r42', cell: [24, 21], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 P' },
     { id: 'r43', cell: [24, 22], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 Q' },
-    { id: 'r44', cell: [20, 25], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 R' },
+    { id: 'r44', cell: [22, 26], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 R' },
     { id: 'r45', cell: [22, 25], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 S' },
     { id: 'r46', cell: [23, 25], front: 'S', zone: 'res', look: 'construction', name: 'ブルックリン・住宅予備地 T' },
   ],

@@ -91,7 +91,7 @@ function allocSection() {
   /* (c) a save loaded, then candidates added: the placed entity stays, the unplaced one uses the new candidate */
   const add1 = run(s2, [cand('old', 1000)]), add2 = R.run(snapOf(s2), [cand('old', 1000), cand('new', 1000, { tier: 3 })], add1.alloc.table, {});
   ok('E02c', '別都市の同じID・候補IDは東京に置かれない／別都市の割当表は拒否、未配置は確定イベントで空いた区画に再割当、読込後に候補を足すと既存は不動で未配置だけ新候補へ',
-    other.alloc.placements.length === 1 && other.alloc.unplaced.some(u => u.key === 'site:Lnyc1' && u.reason === 'city-not-built') && otherTbl.ok === false && otherTbl.error === 'table-city-mismatch'
+    other.alloc.placements.length === 1 && other.alloc.unplaced.some(u => u.key === 'site:Lnyc1' && u.reason === 'other-map-city') /* Phase 6A: New York has its own map now */ && otherTbl.ok === false && otherTbl.error === 'table-city-mismatch'
       && u1.alloc.unplaced.length === 1 && where(u2, waiting) === 'only' && where(add2, 'site:Ltyo1') === where(add1, 'site:Ltyo1') && add2.alloc.placements.length === 2,
     { otherCity: other.alloc.unplaced.map(u => u.key + ':' + u.reason), otherTable: otherTbl.error, beforeRelease: u1.alloc.unplaced.map(u => u.key + ':' + u.reason), afterRelease: where(u2, waiting), afterAdd: add2.alloc.placements.map(q => q.key + '@' + q.cand) });
 

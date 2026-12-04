@@ -10,6 +10,6 @@ module.exports = { plans: {
   fast: [
     ['qa3', ['qa4', 2], 'qa5', 'qa5b-node'],                                  /* the dependency chain, ~2,500 s */
     ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c'],    /* ~2,200 s */
-    ['qa5b-browser', 'qa5d'],                                                 /* ~1,800 s */
+    ['qa5b-browser', 'qa5d', 'qa6a'],                                         /* ~1,800 s + qa6a (Phase 6A) */
   ],
 } };
