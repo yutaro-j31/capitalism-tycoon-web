@@ -108,6 +108,24 @@
       "implMin": 0,
       "qaMin": 0,
       "adminMin": 2
+    },
+    {
+      "start": "2026-12-04T18:28:00Z",
+      "end": "2026-12-04T19:00:00Z",
+      "kind": "6B-regression",
+      "result": "fast-1 NOT OK: qa5b-browser RUN 失敗 at B101 (button not visible under parallel load); isolated rerun 22 成功/0 失敗; harness wait added (assertions unchanged), fast-2 started 19:00",
+      "implMin": 8,
+      "qaMin": 20,
+      "adminMin": 4
+    },
+    {
+      "start": "2026-12-04T19:07:53Z",
+      "end": "2026-12-04T19:09:00Z",
+      "kind": "hourly-check",
+      "result": "SKIPPED_BUSY (6B fast-2 running); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
+      "implMin": 0,
+      "qaMin": 0,
+      "adminMin": 2
     }
   ],
   "current": "6B (Hong Kong): implemented, qa6b P01-P11/P13 pass in partial runs, P12 running; next: manifest 6B and full regression"
