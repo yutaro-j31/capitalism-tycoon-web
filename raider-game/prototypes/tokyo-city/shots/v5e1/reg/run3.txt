@@ -1,1 +1,5 @@
 == qa5b start 05:11:02
+== qa5b exit 0 1264s
+B103b 成功 資金不足の着工は本編の文言で拒否され、案件・現金・乱数・週は変わらない（新しいゲームの読み込みでは地図が全体再同期） — {"load":{"loadGap":"first","buy":{"ok":true,"code":null},"week":0,"placed":["site:Ltyo0","site:Ltyo1","site:Ltyo2"]},"start":{"ok":false,"code":"refused","error":"着工には資金が要ります（建築費の20% 1,066,200,000円）"},"sameEcon":true,"sameHash":true,"note":""}
+B201 成功 確定イベントの流れ：取得→権利調査完了→統合→着工→工事→竣工保有→売却（EQ1）、着工→資金不足で中断→再開（EQ2）、竣工時売却（EQ1 案件3） — {"eq1_project1":["acquired","dd-done","merged","started","progress","completed-hold","prop-sold"],"eq1_project3":["acquired","started","progress","completed-sold"],"eq2_project1":["acquired","dd-done","started","progress","halted","resumed"]}
+B204 未確認 複数案件・他社・統合・会社消滅：自然発生とハーネスを分けて記録 — {"naturalRivalEvents":256,"naturalRivalTokyo":0,"rivalKinds":["acquired","started","progress","completed-sold"],"ownProjects":[1,2,3],"merge":1,"companyGoneNatural":0,"companyGoneNote":"会社消滅は今回の実行では自然に起きていない（未確認）。消えたときの区画の扱いは A08（確定／推定・用地段階／着工後）で確認","harness":["H1 新規ゲーム","H2 投資部","H3 ダイアログを閉じる","H4 同じ画面","H5 会社の支配（B106 のみ）","H6 画面にないボタンの挿入（EQ3・未使用）"]}

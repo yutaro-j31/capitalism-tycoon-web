@@ -1,0 +1,5 @@
+Protected files (Phase 5E.1). before = recorded at the start (HEAD c993bc9), after = now
+raider-game/index.html  before 6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  after 6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023
+original rev85 (attached)  before 31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683  after 31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683
+git diff c993bc9..HEAD -- ../../index.html: 0 lines (0 = unchanged)
+files changed outside raider-game/prototypes/tokyo-city since c993bc9: 0
