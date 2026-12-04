@@ -1,8 +1,8 @@
 {
  "section": "all",
- "when": "2026-12-03T23:07:34.487Z",
+ "when": "2026-12-04T00:06:14.298Z",
  "game": "atlas-rev85-bridge.html",
- "gameSha": "17bf2cb2ec979a1db35179693ef77441829b213ee116d2029e35e356cd377367",
+ "gameSha": "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9",
  "results": [
   {
    "id": "H01",
@@ -984,8 +984,8 @@
       }
      ],
      "errors": [],
-     "avgMs": 1.51,
-     "maxMs": 3.6
+     "avgMs": 1.54,
+     "maxMs": 5.6
     }
    },
    "closed": {
@@ -1416,8 +1416,8 @@
       }
      ],
      "errors": [],
-     "avgMs": 1.21,
-     "maxMs": 3.1
+     "avgMs": 1.23,
+     "maxMs": 3.5
     }
    },
    "never": {
@@ -1849,7 +1849,7 @@
      ],
      "errors": [],
      "avgMs": 1.31,
-     "maxMs": 3.2
+     "maxMs": 4
     }
    }
   },
@@ -2094,7 +2094,7 @@
     },
     "tapped": true,
     "last": {
-     "reqId": "map:mx85u260:1",
+     "reqId": "map:mx87y1zh:1",
      "kind": "devStart",
      "ok": true,
      "code": null,
@@ -2137,7 +2137,7 @@
     },
     "tapped": true,
     "last": {
-     "reqId": "map:mx85ui4u:1",
+     "reqId": "map:mx87yjkt:1",
      "kind": "devStart",
      "ok": true,
      "code": null,
@@ -2180,7 +2180,7 @@
     },
     "tapped": true,
     "last": {
-     "reqId": "map:mx85v00h:1",
+     "reqId": "map:mx87z0u6:1",
      "kind": "devStart",
      "ok": true,
      "code": null,
