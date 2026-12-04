@@ -55,6 +55,7 @@ const __b2 = (() => { let MAX = 10000; const WEEKS = 52, log = [], ctx = []; let
 # B1 bridge: placed right before boot() inside the IIFE, so it reaches act() and the game's read-only helpers.
 B1 = r"""
 const __MAPC_CANDS = __CANDIDATES_JSON__;
+const __MAPC_EXTRA = __EXTRA_CITIES_JSON__; /* Phase 6A: the other map cities (New York): [{ city, mapCity, layoutVersion, candidates }] */
 /* ==== Phase 5B isolated bridge copy: B1 — map intents go through the SAME act() handlers as the game's buttons ==== */
 window.__atlasBridge = (() => {
   const VERSION = 'b1-1', done = new Map(); let busy = false;
@@ -139,8 +140,14 @@ const __mapc = (() => {
   const RO = window.__Rev85RO, CANDS = __MAPC_CANDS.candidates, LAYOUT = __MAPC_CANDS.layoutVersion, CITY = 'tyo', SCHEMA = 1;
   const MAX_BYTES = 2 * 1024 * 1024, HIST = 1000, PARCELS = new Set(CANDS.flatMap(c => c.parcels)), CAND_IDS = new Set(CANDS.map(c => c.id));
   const STATES = new Set(['reserve', 'occupy', 'retain', 'release', 'merged', 'quarantine', 'vanished']);
+  /* Phase 6A: Tokyo stays the primary city (every check, mode and message of Phases 5B-5F is about it, unchanged). Each other map city
+     (XC) gets its own table beside it in S.map (cities.<id>, alloc.<id>), computed from the same snapshot and the same confirmed events,
+     at the same commit points, whether its map is open or not. A save without a table for it (every save before 6A) rebuilds that city
+     from the economy, deterministically, like an old save without S.map. */
+  const XC = (__MAPC_EXTRA || []).map(x => ({ city: x.city, mapCity: x.mapCity, cands: x.candidates, layout: x.layoutVersion, parcels: new Set(x.candidates.flatMap(c => c.parcels)), candHash: RO.hash(x.candidates) }));
+  const XBY = Object.fromEntries(XC.map(x => [x.city, x]));
   const kindNames = Object.fromEntries(Object.entries(DEVK).map(([k, v]) => [k, v.n]));
-  let rt = null; const stats = { runs: 0, ms: 0, maxMs: 0, gaps: [], errors: [], persists: 0, persistMs: 0, maxPersistMs: 0, bytes: 0, syncT: [], persistT: [] }; /* syncT / persistT: the last 1,000 durations (ms), for p50 / p95 */
+  let rt = null; const stats = { city: {}, runs: 0, ms: 0, maxMs: 0, gaps: [], errors: [], persists: 0, persistMs: 0, maxPersistMs: 0, bytes: 0, syncT: [], persistT: [] }; /* syncT / persistT: the last 1,000 durations (ms), for p50 / p95 */
   const hex = n => { const a = new Uint8Array(n); crypto.getRandomValues(a); return Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); }; /* never S.rs, never Math.random */
   const newLineage = (parent) => ({ id: parent ? parent.id : hex(16), branch: hex(8), parent: parent ? parent.branch : null, created: { week: S ? S.week : 0, at: new Date().toISOString() } });
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -171,7 +178,13 @@ const __mapc = (() => {
     const L = m.lineage; if (!L || !/^[0-9a-f]{32}$/.test(L.id) || !/^[0-9a-f]{16}$/.test(L.branch) || !(L.parent == null || /^[0-9a-f]{16}$/.test(L.parent))) return 'lineage';
     const c = m.cities && m.cities[CITY]; if (!c || typeof c.layoutVersion !== 'string') return 'cities';
     if (m.evicted) { if (typeof m.evicted !== 'object' || m.alloc != null || (m.evicted.v >= 2 && !(m.evicted.tx == null || /^[0-9a-f]{16}$/.test(m.evicted.tx)))) return 'evicted-stub'; return null; } /* an economy-first save: the map was left out on purpose (rebuilt from the economy) */
-    const T = m.alloc && m.alloc[CITY]; if (!T || typeof T !== 'object' || !T.entries || typeof T.entries !== 'object' || Array.isArray(T.entries)) return 'alloc';
+    const bad = checkTable(m.alloc && m.alloc[CITY], c, LAYOUT, PARCELS); if (bad) return bad;
+    /* Phase 6A: a table of another map city is checked by the same rules (its error names the city); a city it does not know is carried as it is */
+    for (const x of XC) { const T = m.alloc && m.alloc[x.city], cx = m.cities && m.cities[x.city]; if (T === undefined && cx === undefined) continue;
+      if (!cx || typeof cx.layoutVersion !== 'string') return x.city + ':cities'; const b = checkTable(T, cx, x.layout, x.parcels); if (b) return x.city + ':' + b; }
+    return null; }
+  function checkTable(T, c, LAYOUT, PARCELS) {
+    if (!T || typeof T !== 'object' || !T.entries || typeof T.entries !== 'object' || Array.isArray(T.entries)) return 'alloc';
     if (T.devLinks && typeof T.devLinks !== 'object') return 'devLinks'; if (T.history && !Array.isArray(T.history)) return 'history';
     const used = new Map();
     for (const [k, e] of Object.entries(T.entries)) {
@@ -186,6 +199,9 @@ const __mapc = (() => {
     }
     for (const k of Object.keys(T.entries)) { const seen = new Set(); let x = k; while (x && T.entries[x] && T.entries[x].into) { if (seen.has(x)) return 'merge-cycle:' + k; seen.add(x); x = T.entries[x].into; } }
     return null; }
+  /* Phase 6A: the other cities' tables from a valid map (a city missing from it starts empty and is rebuilt from the economy) */
+  function xTables(m) { const o = {}; for (const x of XC) { const T = m && m.alloc && m.alloc[x.city]; o[x.city] = T ? Object.assign(clone(T), { layoutVersion: x.layout }) : null; } return o; }
+  const xModes = m => Object.fromEntries(XC.map(x => [x.city, !(m && m.alloc && m.alloc[x.city]) ? (S && S.week > 0 ? 'rebuilt-city' : 'new') : m.cities[x.city].layoutVersion !== x.layout ? 'migrated' : 'restored']));
   /* ---- Phase 5E / 5E.1: the recovery copy of an economy-first save (same generation only) ----
      5E.1 (P0): every economy-first save writes its copy under its OWN key  SAVE_KEY + '_maprec.' + tx  (tx: 16 hex from crypto, never S.rs / Math.random).
      The save body is the commit point: copy -> read back + verify -> body. A copy that the body (or the game's _bak) refers to is never overwritten or removed;
@@ -237,7 +253,7 @@ const __mapc = (() => {
     return out; }
   /* ---- what a fresh game object brings: a saved map, an old save without one, or something we must not overwrite ---- */
   function fresh() {
-    const m = S && S.map, base = { S, cursor: null, prev: null, table: null, view: null, lastReason: null, lineage: null, mode: 'new', reason: null, saved: null, evicted: null, raw: null };
+    const m = S && S.map, base = { S, cursor: null, prev: null, table: null, view: null, lastReason: null, lineage: null, mode: 'new', reason: null, saved: null, evicted: null, raw: null, xt: xTables(null), xmode: xModes(null) };
     if (m === undefined) { base.lineage = newLineage(null); base.mode = S && S.week > 0 ? 'rebuilt-old-save' : 'new'; return base; } /* an old save (no S.map) is rebuilt deterministically from the economy; the lineage is made once */
     const bad = validate(m);
     if (bad === 'future-version') { base.mode = 'future'; base.reason = 'S.map schemaVersion ' + m.schemaVersion + ' (this copy knows ' + SCHEMA + ')'; base.raw = m; return base; }
@@ -248,12 +264,12 @@ const __mapc = (() => {
       const rec = readRecovery(m), src = rec.ok ? rec.map : null;
       if (src) { base.mode = 'restored-from-recovery'; base.reason = 'map of week ' + rec.week + ' from ' + rec.from; base.recovered = { week: rec.week, from: rec.from };
         if (src.saved && src.saved.stale) { base.stale = clone(src.saved.stale); base.loadedStale = clone(src.saved.stale); base.reason += '; saved while the map was not synced (week ' + src.saved.stale.week + '); the table is the last confirmed one (week ' + src.saved.week + ')'; } /* 5E.1: the copy keeps the stale mark of its save */
-        base.table = clone(src.alloc[CITY]); base.table.layoutVersion = LAYOUT; base.carry = src; return base; }
+        base.table = clone(src.alloc[CITY]); base.table.layoutVersion = LAYOUT; base.xt = xTables(src); base.xmode = xModes(src); base.carry = src; return base; }
       base.mode = 'degraded'; base.reason = rec.error; base.raw = null; base.table = null; return base; }
     if (m.cities[CITY].layoutVersion !== LAYOUT) { base.mode = 'migrated'; base.reason = 'layout ' + m.cities[CITY].layoutVersion + ' -> ' + LAYOUT; } else base.mode = m.saved && m.saved.stale ? 'restored-stale' : 'restored';
     if (m.saved && m.saved.stale) { base.stale = clone(m.saved.stale); base.loadedStale = clone(m.saved.stale); } /* stale: the stored generation is still unconfirmed; loadedStale: what the loaded save said (kept for the report) */
     if (m.saved && m.saved.stale) base.reason = 'saved while the map was not synced (week ' + m.saved.stale.week + '); the table is the last confirmed one (week ' + m.saved.week + ')';
-    base.table = clone(m.alloc[CITY]);
+    base.table = clone(m.alloc[CITY]); base.xt = xTables(m); base.xmode = xModes(m);
     if (base.table) base.table.layoutVersion = LAYOUT; /* anchors are kept; an anchor that is not on this layout becomes unplaced with its reason (RO: anchor-missing) */
     return base; }
   function sync(reason) {
@@ -272,8 +288,14 @@ const __mapc = (() => {
     if (gap) { stats.gaps.push({ week: S.week, gap, reason }); if (stats.gaps.length > 50) stats.gaps.shift(); }
     if (!out.ok) { stats.errors.push({ week: S.week, reason, error: out.error }); if (stats.errors.length > 50) stats.errors.shift(); return null; }
     rt.table = out.alloc.table; if (rt.table.history && rt.table.history.length > HIST) rt.table.history.splice(0, rt.table.history.length - HIST); /* OD5B-07: optional history, newest 1,000 */
+    /* Phase 6A: every other map city, from the same snapshot and events (a failure there is recorded and leaves that city's last table; Tokyo goes on) */
+    const outs = {}, conf = RO.mapConfirmed(got);
+    for (const x of XC) { const t1 = performance.now(), o = RO.run(snap, x.cands, rt.xt[x.city], { prevSnap: gap ? null : rt.prev, confirmed: conf, kindNames, layoutVersion: x.layout, mapCity: x.mapCity });
+      const dt = performance.now() - t1; (stats.city[x.city] = stats.city[x.city] || { runs: 0, ms: 0, maxMs: 0, errors: 0 }); const sc = stats.city[x.city]; sc.runs++; sc.ms += dt; sc.maxMs = Math.max(sc.maxMs, dt);
+      if (!o.ok) { sc.errors++; stats.errors.push({ week: S.week, reason, city: x.city, error: o.error }); if (stats.errors.length > 50) stats.errors.shift(); continue; }
+      const T = o.alloc.table; if (T.history && T.history.length > HIST) T.history.splice(0, T.history.length - HIST); rt.xt[x.city] = T; outs[x.city] = o; }
     rt.prev = snap; rt.cursor = now; rt.lastReason = reason;
-    rt.view = { out, snapAll, week: S.week, gen: now.gen, cursor: now, gap, events: got.length, reason };
+    rt.view = { out, outs, snapAll, week: S.week, gen: now.gen, cursor: now, gap, events: got.length, reason };
     if (__mapcQA.failSync) { __mapcQA.failSync--; throw new Error('sync failure injected (QA)'); } /* QA only (E07): fail AFTER the work, as a late exception would */
     rt.syncOk = true; rt.synced = { week: S.week, gen: now.gen }; return rt.view; }
   /* ---- B3: write S.map (inside stamp, after sync, before finSig) ---- */
@@ -281,8 +303,9 @@ const __mapc = (() => {
     if (!S || ui.sim || !rt || rt.S !== S) return false;
     if (rt.mode === 'future' || rt.mode === 'quarantined' || rt.mode === 'degraded') return false; /* never overwrite what we cannot read, and never save a provisional map as the real one: the save keeps what it had until the player chooses */
     const t0 = performance.now(), T = rt.table ? rt.table : RO.emptyTable('tokyo', LAYOUT), keep0 = rt.carry || (S.map && typeof S.map === 'object' ? S.map : {}), keep = Object.assign({}, keep0); delete keep.evicted;
-    const known = { schemaVersion: SCHEMA, lineage: rt.lineage, cities: Object.assign({}, keep.cities || {}, { [CITY]: { layoutVersion: LAYOUT, candHash: RO.hash(CANDS) } }),
-      alloc: Object.assign({}, keep.alloc || {}, { [CITY]: Object.assign({}, T, { history: (T.history || []).slice(-HIST) }) }),
+    const xc = {}, xa = {}; for (const x of XC) { const t = rt.xt[x.city] || RO.emptyTable(x.mapCity, x.layout); xc[x.city] = { layoutVersion: x.layout, candHash: x.candHash }; xa[x.city] = Object.assign({}, t, { history: (t.history || []).slice(-HIST) }); } /* Phase 6A */
+    const known = { schemaVersion: SCHEMA, lineage: rt.lineage, cities: Object.assign({}, keep.cities || {}, { [CITY]: { layoutVersion: LAYOUT, candHash: RO.hash(CANDS) } }, xc),
+      alloc: Object.assign({}, keep.alloc || {}, { [CITY]: Object.assign({}, T, { history: (T.history || []).slice(-HIST) }) }, xa),
       /* Phase 5E: the stamp says which economy generation the table matches. When the sync before this save failed, the table is the last CONFIRMED
          one: its own week / generation is written, and the failure is recorded beside it (never stamped as if it were this week's map) */
       saved: rt.syncOk && rt.synced && rt.synced.week === S.week ? { week: S.week, gen: __b2.cursor().gen } : { week: rt.synced ? rt.synced.week : null, gen: rt.synced ? rt.synced.gen : null, stale: { week: S.week, gen: __b2.cursor().gen } } };
@@ -320,9 +343,10 @@ const __mapc = (() => {
     const full0 = obj.map; let ok = false, evicted = null, tx = null, histOwner = null, hist = null, evFull = null;
     try {
       ok = attempt('full');
-      if (!ok && fail.kind === 'quota' && obj.map && obj.map.alloc && obj.map.alloc[CITY] && (obj.map.alloc[CITY].history || []).length) { histOwner = obj.map.alloc[CITY]; hist = histOwner.history; histOwner.history = []; ok = attempt('history-trimmed'); }
+      if (!ok && fail.kind === 'quota' && obj.map && obj.map.alloc && [CITY].concat(XC.map(x => x.city)).some(k => obj.map.alloc[k] && (obj.map.alloc[k].history || []).length)) { /* Phase 6A: every city's history, Tokyo's first */
+        histOwner = [CITY].concat(XC.map(x => x.city)).map(k => obj.map.alloc[k]).filter(t => t && (t.history || []).length); hist = histOwner.map(t => t.history); for (const t of histOwner) t.history = []; ok = attempt('history-trimmed'); }
       if (!ok && fail.kind === 'quota' && obj.map && obj.map.alloc && rt && rt.S === obj && rt.mode !== 'future' && rt.mode !== 'quarantined' && rt.mode !== 'degraded') {
-        if (histOwner) { histOwner.history = hist; histOwner = null; } /* the copy holds the whole map, history included */
+        if (histOwner) { histOwner.forEach((t, i) => { t.history = hist[i]; }); histOwner = null; } /* the copy holds the whole map, history included */
         const full = obj.map, mapHash = RO.hash(full), gen = full.saved ? full.saved.gen : null; evFull = full;
         tx = hex(8); const rk = recKey(key, tx); newCopy.key = rk;
         const ev = { v: 2, tx, week: obj.week, gen, reason: 'quota', bytes: JSON.stringify(full).length, mapHash, recovery: 'copy' };
@@ -346,7 +370,7 @@ const __mapc = (() => {
         else if (fail.kind === 'quota') { evicted = noCopy(); ok = stubWrite('economy-only', evicted); } /* the copy itself did not fit: economy first, the map is reported NOT saved */
         if (!ok) evicted = null;
         rt.evicted = ok ? Object.assign({ full }, evicted) : null; }
-    } finally { obj.map = full0; if (!ok && histOwner) histOwner.history = hist; } /* whatever happened (an exception included), memory keeps the whole map */
+    } finally { obj.map = full0; if (!ok && histOwner) histOwner.forEach((t, i) => { t.history = hist[i]; }); } /* whatever happened (an exception included), memory keeps the whole map */
     const trimmed = ok && tries.some(t => t.ok && t.label === 'history-trimmed');
     const mapState = !ok ? 'not-written' : evicted ? (evicted.recovery === 'copy' ? 'recovery-copy' : 'lost') : obj.map && obj.map.alloc ? (trimmed ? 'full-history-trimmed' : 'full') : obj.map && obj.map.evicted ? 'kept-stub' : 'none';
     let previous = 'replaced';
@@ -373,11 +397,16 @@ const __mapc = (() => {
     const t = rt.table && !scratch ? clone(rt.table) : null, snap = RO.extract(v.snapAll.sub, Object.assign({ source: { kind: 'verify' } }, v.snapAll.meta));
     const full = RO.run(snap, CANDS, t, { prevSnap: null, confirmed: [], kindNames, layoutVersion: LAYOUT });
     const sig = o => RO.stable(o.alloc.placements.map(p => [p.key, p.cand, p.state]).concat(o.alloc.held.map(h => [h.key, h.state])).concat(o.alloc.unplaced.map(u => [u.key, u.reason])));
-    return { ok: full.ok, same: full.ok && sig(full) === sig(v.out), placed: v.out.alloc.placements.length }; }
-  const status = () => !rt || rt.S !== S ? { mode: 'none' } : { mode: rt.mode, reason: rt.reason, lineage: rt.lineage, evicted: rt.evicted ? { week: rt.evicted.week, reason: rt.evicted.reason, bytes: rt.evicted.bytes, recovery: rt.evicted.recovery } : null, recovered: rt.recovered || null, stale: rt.stale || null, loadedStale: rt.loadedStale || null, syncOk: !!rt.syncOk, synced: rt.synced || null, lastWrite };
+    const cities = {}; for (const x of XC) { const vo = v.outs && v.outs[x.city], tx = rt.xt[x.city] && !scratch ? clone(rt.xt[x.city]) : null;
+      const fx = RO.run(snap, x.cands, tx, { prevSnap: null, confirmed: [], kindNames, layoutVersion: x.layout, mapCity: x.mapCity });
+      cities[x.city] = { ok: fx.ok && !!vo, same: fx.ok && !!vo && sig(fx) === sig(vo), placed: vo ? vo.alloc.placements.length : 0 }; }
+    const same = full.ok && sig(full) === sig(v.out); /* Tokyo (as before); allSame: every map city */
+    return { ok: full.ok, same, placed: v.out.alloc.placements.length, cities, allSame: same && Object.values(cities).every(c => c.same) }; }
+  const status = () => !rt || rt.S !== S ? { mode: 'none' } : { mode: rt.mode, reason: rt.reason, lineage: rt.lineage, evicted: rt.evicted ? { week: rt.evicted.week, reason: rt.evicted.reason, bytes: rt.evicted.bytes, recovery: rt.evicted.recovery } : null, recovered: rt.recovered || null, stale: rt.stale || null, loadedStale: rt.loadedStale || null, syncOk: !!rt.syncOk, synced: rt.synced || null, lastWrite, cities: Object.fromEntries(XC.map(x => [x.city, { mode: (rt.xmode || {})[x.city] || 'new', layoutVersion: x.layout }])) };
   return { sync, verify, persist, write, status, validate, noteError: (reason, e) => { stats.errors.push({ reason, error: String(e && e.message || e) }); if (stats.errors.length > 50) stats.errors.shift(); },
     stats: () => Object.assign({}, stats, { avgMs: stats.runs ? stats.ms / stats.runs : 0, gaps: stats.gaps.slice(), errors: stats.errors.slice(), syncT: stats.syncT.slice(), persistT: stats.persistT.slice() }),
     table: () => rt && rt.S === S ? rt.table : null, cursor: () => rt && rt.S === S ? rt.cursor : null, layout: LAYOUT, candHash: RO.hash(CANDS),
+    tableOf: city => city === CITY || !city ? (rt && rt.S === S ? rt.table : null) : rt && rt.S === S && XBY[city] ? rt.xt[city] : null, cityInfo: city => city === CITY || !city ? { city: CITY, mapCity: 'tokyo', layoutVersion: LAYOUT, candHash: RO.hash(CANDS) } : XBY[city] ? { city, mapCity: XBY[city].mapCity, layoutVersion: XBY[city].layout, candHash: XBY[city].candHash } : null, cities: () => [CITY].concat(XC.map(x => x.city)),
     raw: () => rt && rt.S === S ? (rt.raw != null ? rt.raw : rt.evicted ? rt.evicted.full : null) : null,
     /* the player confirmed: the unreadable map data is replaced by one rebuilt from the economy (the original was offered for export first) */
     /* Phase 5E: the record the player keeps (same shape as the recovery copy); and taking one back, only into the generation it belongs to */
@@ -386,8 +415,8 @@ const __mapc = (() => {
     importRecovery(text) { if (!rt || rt.S !== S) return { ok: false, error: 'no-game' }; if (rt.mode !== 'degraded') return { ok: false, error: 'not-degraded' };
       let o = null; try { o = JSON.parse(text); } catch (e) { return { ok: false, error: 'not-json' }; }
       const c = checkRecovery(o, S.map || {}); if (!c.ok) return c;
-      rt.mode = 'restored-from-recovery'; rt.reason = 'map of week ' + c.week + ' from an imported file'; rt.recovered = { week: c.week, from: 'file' }; rt.table = clone(c.map.alloc[CITY]); rt.table.layoutVersion = LAYOUT; rt.carry = c.map; rt.cursor = null; rt.view = null; warn(null); sync('import-recovery'); return { ok: true, week: c.week }; },
-    regenerate() { if (!rt || rt.S !== S || (rt.mode !== 'quarantined' && rt.mode !== 'future' && rt.mode !== 'degraded')) return { ok: false, error: 'nothing-to-regenerate' }; const old = rt.mode; rt.mode = 'regenerated'; rt.reason = 'from ' + old; rt.raw = null; rt.table = null; rt.cursor = null; if (!rt.lineage) rt.lineage = newLineage(null); sync('regenerate'); return { ok: true }; },
+      rt.mode = 'restored-from-recovery'; rt.reason = 'map of week ' + c.week + ' from an imported file'; rt.recovered = { week: c.week, from: 'file' }; rt.table = clone(c.map.alloc[CITY]); rt.table.layoutVersion = LAYOUT; rt.xt = xTables(c.map); rt.xmode = xModes(c.map); rt.carry = c.map; rt.cursor = null; rt.view = null; warn(null); sync('import-recovery'); return { ok: true, week: c.week }; },
+    regenerate() { if (!rt || rt.S !== S || (rt.mode !== 'quarantined' && rt.mode !== 'future' && rt.mode !== 'degraded')) return { ok: false, error: 'nothing-to-regenerate' }; const old = rt.mode; rt.mode = 'regenerated'; rt.reason = 'from ' + old; rt.raw = null; rt.table = null; rt.xt = xTables(null); rt.cursor = null; if (!rt.lineage) rt.lineage = newLineage(null); sync('regenerate'); return { ok: true }; },
     /* an explicit copy as ANOTHER game: same lineage id, a new branch whose parent is this one. The current game is not changed. */
     exportBranch() { const o = JSON.parse(exportText()); if (!o.map || !o.map.lineage) return { ok: false, error: 'no-map' }; const L = o.map.lineage; o.map.lineage = newLineage(L); return { ok: true, text: JSON.stringify(o), lineage: o.map.lineage }; },
     qaCursor: c => { if (rt && rt.S === S) rt.cursor = Object.assign({}, c); } /* QA only (B205): pretend the coordinator last saw another cursor */ };
@@ -396,9 +425,10 @@ function __mapcSync(reason) { try { return __mapc.sync(reason); } catch (e) { tr
 function __mapcPersist() { try { return __mapc.persist(); } catch (e) { try { __mapc.noteError('persist', e); } catch (e2) { /* */ } return false; } } /* a map failure never blocks the economy's save */
 window.__atlasMap = Object.freeze({
   /* the map's read-only projection: a deep copy, so the iframe can never change the coordinator's state */
-  view(reason) { const v = __mapcSync(reason || 'map'); if (!v) return { ok: false, error: S ? 'map-sync-failed' : 'no-game' }; return { ok: true, out: JSON.parse(JSON.stringify(v.out)), snapAll: JSON.parse(JSON.stringify(v.snapAll)), cursor: v.cursor, gap: v.gap, events: v.events, reason: v.reason, status: __mapc.status() }; },
-  info: () => ({ layoutVersion: __mapc.layout, candHash: __mapc.candHash, cursor: __mapc.cursor(), stats: __mapc.stats(), status: __mapc.status() }),
-  table: () => { const t = __mapc.table(); return t ? JSON.parse(JSON.stringify(t)) : null; },
+  /* Phase 6A: view(reason, city) for another map city ('nyc'); without a city, Tokyo as before */
+  view(reason, city) { const v = __mapcSync(reason || 'map'); if (!v) return { ok: false, error: S ? 'map-sync-failed' : 'no-game' }; const o = !city || city === 'tyo' ? v.out : v.outs && v.outs[city]; if (!o) return { ok: false, error: __mapc.cityInfo(city) ? 'city-sync-failed' : 'unknown-city' }; return { ok: true, city: city || 'tyo', out: JSON.parse(JSON.stringify(o)), snapAll: JSON.parse(JSON.stringify(v.snapAll)), cursor: v.cursor, gap: v.gap, events: v.events, reason: v.reason, status: __mapc.status() }; },
+  info: city => { const c = __mapc.cityInfo(city); return { layoutVersion: c ? c.layoutVersion : null, candHash: c ? c.candHash : null, city: c ? c.city : null, cities: __mapc.cities(), cursor: __mapc.cursor(), stats: __mapc.stats(), status: __mapc.status() }; },
+  table: city => { const t = __mapc.tableOf(city); return t ? JSON.parse(JSON.stringify(t)) : null; },
   verify: scratch => __mapc.verify(!!scratch),
   validate: m => __mapc.validate(m),
   status: () => { __mapcSync('status'); return __mapc.status(); }, /* the status of THIS game object (synced first) */
@@ -501,9 +531,13 @@ OVERLAY = r"""
   const SHORT = [['pres', '本社'], ['market', '市場'], ['port', '資産'], ['bank', '銀行'], ['pe', '投資'], ['news', 'ニュース']];
   const mainKey = () => (window.__atlas ? window.__atlas.SAVE_KEY : 'b5') + '_mapmain'; /* a screen preference of this copy only (not the economy, not S.map) */
   const isMain = () => { try { return localStorage.getItem(mainKey()) === '1'; } catch (e) { return false; } };
+  /* Phase 6A: one map city at a time. The map is the same document; the embedding page names the city (window.CE_CITY) before its code runs.
+     Switching city replaces the iframe (WebGL and memory of the old city are released); the coordinator keeps every city's table either way. */
+  const CITY_MAP = { tyo: ['tokyo', '東京'], nyc: ['newyork', 'ニューヨーク'] }; let city = 'tyo';
+  const withCity = (html, c) => c === 'tyo' ? html : html.replace(/<head([^>]*)>/i, (m0) => m0 + '<script>window.CE_CITY = ' + JSON.stringify(CITY_MAP[c][0]) + ';<\/script>');
   function build() { if (!src) { const b = atob(document.getElementById('b5mapsrc').textContent.trim()); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); src = new TextDecoder().decode(u); }
-    ov = document.createElement('div'); ov.id = 'b5ov'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147483100;background:#0b1622';
-    const f = document.createElement('iframe'); f.id = 'b5frame'; f.title = '東京の地図（本編接続の試作）'; f.style.cssText = 'border:0;width:100%;display:block'; /* between the two strips: the overlay never covers the map's own controls */ f.srcdoc = src;
+    ov = document.createElement('div'); ov.id = 'b5ov'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147483100;background:#0b1622'; ov.dataset.city = city;
+    const f = document.createElement('iframe'); f.id = 'b5frame'; f.title = CITY_MAP[city][1] + 'の地図（本編接続の試作）'; f.style.cssText = 'border:0;width:100%;display:block'; /* between the two strips: the overlay never covers the map's own controls */ f.srcdoc = withCity(src, city);
     const bar = document.createElement('div'); bar.id = 'b5bar'; bar.setAttribute('aria-label', '本編の画面へのショートカット');
     bar.innerHTML = SHORT.map(([v, l]) => '<button type="button" data-short="' + v + '">' + l + '</button>').join('') + '<label><input type="checkbox" id="b5main"' + (isMain() ? ' checked' : '') + '> 地図をメイン画面に</label>';
     bar.addEventListener('click', e => { const b = e.target.closest('[data-short]'); if (b) window.__atlasNav.go('short:' + b.dataset.short, { from: 'shortcut' }); });
@@ -529,7 +563,10 @@ OVERLAY = r"""
   let noted = false; window.__b5notify = () => { if (noted || !ov || ov.hidden) return; noted = true; queueMicrotask(() => { noted = false; try {
     const w = ov && ov.querySelector('iframe').contentWindow, se = w && w.__b5, cur = window.__atlasBridge.cursor(), mc = se && se.cursor;
     if (se && se.refresh && !(mc && mc.epoch === cur.epoch && mc.rev === cur.rev && mc.gen === cur.gen)) se.pending = se.refresh('game-change'); } catch (e) { /* the map is still loading */ } }); };
-  btn.onclick = open; window.__b5map = { open, close, toGame, modal, get frame() { return ov && ov.querySelector('iframe'); }, get visible() { return !!(ov && !ov.hidden); }, get alive() { return !!ov; }, get lastFrom() { return lastFrom; }, isMain };
+  /* Phase 6A: the map's world view asks for another city; the overlay is rebuilt on it (same place in the page, same strips) */
+  function switchCity(c) { if (!CITY_MAP[c]) return { ok: false, error: 'unknown-city' }; if (c === city && ov) return { ok: true, same: true }; city = c; const was = !!ov && !ov.hidden;
+    if (ov) { const f = ov.querySelector('iframe'); try { f.src = 'about:blank'; } catch (e) { /* */ } ov.remove(); ov = null; } if (was) { build(); btn.hidden = true; modal(); } return { ok: true, city }; }
+  btn.onclick = open; window.__b5map = { open, close, toGame, modal, switchCity, get city() { return city; }, get frame() { return ov && ov.querySelector('iframe'); }, get visible() { return !!(ov && !ov.hidden); }, get alive() { return !!ov; }, get lastFrom() { return lastFrom; }, isMain };
   const go = () => { document.head.appendChild(css); document.body.append(tag, btn); if (isMain()) setTimeout(open, 0); /* the map as the main screen: opened after the game's own start */ };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go); })();
 </script>
@@ -611,6 +648,8 @@ PATCHES = [
     ('B1 bridge before boot()', "\nboot();\n})();\n</script>", "\n" + B1 + "\nboot();\n})();\n</script>"),
 ]
 
+EXTRA_CITIES = [('nyc', 'newyork')]  # Phase 6A: rev85 city id -> map city id (registry; Tokyo is the primary city)
+
 def build(game, mapf, out, cands=None):
     raw = open(game, 'rb').read(); sha = hashlib.sha256(raw).hexdigest()
     if sha not in KNOWN: sys.exit('refusing: %s is not a known rev85 file (sha256 %s)' % (game, sha))
@@ -618,8 +657,14 @@ def build(game, mapf, out, cands=None):
     cands = cands or os.path.join(ROOT, 'fixtures/map/tokyo-candidates.json'); cj = json.load(open(cands, encoding='utf-8'))
     assert cj.get('layoutVersion') and len(cj.get('candidates') or []) > 0, 'bad candidates file'
     ro = open(os.path.join(ROOT, 'src/econ-rev85-readonly.js'), encoding='utf-8').read()
+    extra = []  # Phase 6A: the other map cities (explicit list; the file name is the map city id)
+    for gcity, mcity in EXTRA_CITIES:
+        f = os.path.join(ROOT, 'fixtures/map/%s-candidates.json' % mcity); xj = json.load(open(f, encoding='utf-8'))
+        assert xj.get('layoutVersion') and len(xj.get('candidates') or []) > 0, 'bad candidates file ' + f
+        extra.append({'city': gcity, 'mapCity': mcity, 'layoutVersion': xj['layoutVersion'], 'candidates': xj['candidates'], '_file': f})
     for why, old, new in PATCHES:
         new = new.replace('__CANDIDATES_JSON__', json.dumps({'layoutVersion': cj['layoutVersion'], 'candidates': cj['candidates']}, ensure_ascii=False, separators=(',', ':')))
+        new = new.replace('__EXTRA_CITIES_JSON__', json.dumps([{k: v for k, v in x.items() if k != '_file'} for x in extra], ensure_ascii=False, separators=(',', ':')))
         n = s.count(old)
         if n != 1: sys.exit('patch did not match exactly once (%d): %s' % (n, why))
         s = s.replace(old, new); applied.append(why)
@@ -631,7 +676,7 @@ def build(game, mapf, out, cands=None):
     head = '<!-- Phase 5B ISOLATED BRIDGE COPY of rev85 (%s, sha256 %s). Map: sha256 %s. Built by bridge/patch-rev85.py; %d patches. Not the original game. -->\n' % (KNOWN[sha], sha, msha, len(applied))
     s = head + s
     open(out, 'w', encoding='utf-8').write(s)
-    man = {'game': KNOWN[sha], 'gameSha256': sha, 'candidates': os.path.relpath(cands, ROOT), 'candidatesLayout': cj['layoutVersion'], 'candidatesSha256': hashlib.sha256(open(cands, 'rb').read()).hexdigest(), 'map': os.path.relpath(mapf, ROOT), 'mapSha256': msha, 'out': os.path.relpath(out, ROOT), 'outSha256': hashlib.sha256(s.encode()).hexdigest(), 'bytes': len(s.encode()), 'patches': applied}
+    man = {'game': KNOWN[sha], 'gameSha256': sha, 'candidates': os.path.relpath(cands, ROOT), 'candidatesLayout': cj['layoutVersion'], 'candidatesSha256': hashlib.sha256(open(cands, 'rb').read()).hexdigest(), 'map': os.path.relpath(mapf, ROOT), 'mapSha256': msha, 'extraCities': [{'city': x['city'], 'mapCity': x['mapCity'], 'layout': x['layoutVersion'], 'candidates': os.path.relpath(x['_file'], ROOT), 'candidatesSha256': hashlib.sha256(open(x['_file'], 'rb').read()).hexdigest()} for x in extra], 'out': os.path.relpath(out, ROOT), 'outSha256': hashlib.sha256(s.encode()).hexdigest(), 'bytes': len(s.encode()), 'patches': applied}
     json.dump(man, open(out + '.manifest.json', 'w'), ensure_ascii=False, indent=1)
     print(out, len(s.encode()), 'bytes;', len(applied), 'patches; game', sha[:8])
 

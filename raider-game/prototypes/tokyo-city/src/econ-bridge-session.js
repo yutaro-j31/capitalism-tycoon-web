@@ -53,9 +53,10 @@
            commit points, whether or not this map is open. The map only reads that projection and draws it. */
         if (!host) return base._fail('no-host');
         const coord = self.coord(); if (!coord) return base._fail('no-coordinator');
-        let v; try { v = coord.view('map:' + reason); } catch (e) { return base._fail('coordinator: ' + e.message); }
+        const gc = R().MAP_TO_GAME[M.getCity().cityId], cq = gc && gc !== 'tyo' ? gc : undefined; /* Phase 6A: this map's rev85 city (Tokyo: no argument, as before) */
+        let v; try { v = coord.view('map:' + reason, cq); } catch (e) { return base._fail('coordinator: ' + e.message); }
         if (!v || !v.ok) return base._fail((v && v.error) || 'coordinator');
-        const info = coord.info(), cands = self.candidates(), ch = R().hash(cands), lay = M.getCity().layoutVersion;
+        const info = coord.info(cq), cands = self.candidates(), ch = R().hash(cands), lay = M.getCity().layoutVersion;
         if (info.layoutVersion !== lay || info.candHash !== ch) return base._fail('layout-mismatch: the game copy was built for ' + info.layoutVersion + ' (' + info.candHash + '), this map is ' + lay + ' (' + ch + ')');
         const snap = R().extract(v.snapAll.sub, Object.assign({ source: { kind: 'bridge', reason } }, v.snapAll.meta)), now = v.cursor;
         const cur = self.cursor; let got = [];

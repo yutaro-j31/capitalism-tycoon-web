@@ -17,14 +17,20 @@
 (function (root) {
   const VERSION = 'b0-3'; /* b0-3 (Phase 5E): one pass over all tiers, preferred band before tier */
   const SCHEMA = 'rev85ro/1';
-  /* explicit city-ID table (never guessed from names). Only Tokyo has a map. */
-  const GAME_TO_MAP = { tyo: 'tokyo' }, MAP_TO_GAME = { tokyo: 'tyo' };
+  /* explicit city-ID table (never guessed from names). Phase 6A: Tokyo and New York have a map. */
+  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc' };
   const ZONE_N = { com: '商業地', res: '住宅地', ind: '工業地' };
   /* which map districts can host which rev85 zoning, with a preference rank (0 = best). Unlisted = not compatible.
      Owner-approvable table (docs/B0-ADAPTER.md §3). */
   const DISTRICT_ZONE = {
     marunouchi: { com: 0 }, nihonbashi: { com: 0 }, ginza: { com: 0 }, shibuya: { com: 0 }, shinjuku: { com: 0 }, minato: { com: 0, res: 2 },
     shitamachi: { com: 1, res: 1 }, oshiage: { com: 1, res: 1, ind: 2 }, tama: { res: 0, com: 2 }, bay: { ind: 0, com: 2 },
+  };
+  /* Phase 6A: the same table per map city (Owner-approvable, docs/PHASE6A.md §4). Tokyo's is the table above, unchanged. */
+  const DISTRICT_ZONES = {
+    tokyo: DISTRICT_ZONE,
+    newyork: { midtown: { com: 0 }, downtown: { com: 0 }, village: { com: 1, res: 1 }, uws: { res: 0, com: 2 }, ues: { res: 0, com: 2 },
+      waterfront: { ind: 0, com: 2 }, brooklyn: { res: 0, com: 1 }, lic: { ind: 0, com: 1 } },
   };
   /* B0 proposal: the drawn area may be from 1/4 to 4x the economy's area. Outside that the entity is unplaced.
      The economy's area, price, FAR and schedule are never changed (only reported beside the drawing). */
@@ -172,9 +178,9 @@
      States: reserve (listed site), occupy (held / project / own building), retain (building stands, owner gone or sold),
      release (parcels free again), merged (held by another project as a group), vanished (gone, cause unknown: kept blocked). */
   function emptyTable(mapCity, layoutVersion) { return { schema: 'alloc/1', mapCity, layoutVersion: layoutVersion || null, entries: {}, devLinks: {}, history: [] }; }
-  function zoneRank(c, zone) { if (c.zone) return c.zone === zone ? (DISTRICT_ZONE[c.district] && DISTRICT_ZONE[c.district][zone] != null ? DISTRICT_ZONE[c.district][zone] : 0) : null; const t = DISTRICT_ZONE[c.district]; return t && t[zone] != null ? t[zone] : null; }
-  function score(c, site) {
-    const rank = zoneRank(c, site.zone), ratio = c.area / Math.max(1, site.area), areaFit = Math.abs(Math.log(ratio));
+  function zoneRank(c, zone, DZ) { DZ = DZ || DISTRICT_ZONE; if (c.zone) return c.zone === zone ? (DZ[c.district] && DZ[c.district][zone] != null ? DZ[c.district][zone] : 0) : null; const t = DZ[c.district]; return t && t[zone] != null ? t[zone] : null; }
+  function score(c, site, DZ) {
+    const rank = zoneRank(c, site.zone, DZ), ratio = c.area / Math.max(1, site.area), areaFit = Math.abs(Math.log(ratio));
     const floors = c.heightCap ? Math.max(1, Math.floor((c.heightCap - 6) / 4)) : 60, farCap = floors * 0.6, farPen = site.far > farCap ? (site.far - farCap) / site.far : 0;
     const aspect = Math.max(c.frontage, c.depth) / Math.max(1, Math.min(c.frontage, c.depth)), shapePen = Math.max(0, aspect - 3) * 0.1, frontPen = c.frontage < 10 ? (10 - c.frontage) * 0.05 : 0;
     /* OD5-01 order (lexicographic, written down in docs/LAND-ALLOCATION-B02.md):
@@ -204,7 +210,7 @@
   }
   const pickEvent = list => list.find(v => v.confidence === 'confirmed') || list[0] || null;
   function allocate(model, candidates, table, opts) {
-    opts = opts || {}; const tol = num(opts.tolerance, DEFAULT_TOL), mapCity = opts.mapCity || 'tokyo', gameCity = MAP_TO_GAME[mapCity];
+    opts = opts || {}; const tol = num(opts.tolerance, DEFAULT_TOL), mapCity = opts.mapCity || 'tokyo', gameCity = MAP_TO_GAME[mapCity], DZ = DISTRICT_ZONES[mapCity] || {};
     const T = table ? clone(table) : emptyTable(mapCity, opts.layoutVersion);
     if (T.mapCity !== mapCity) return { ok: false, error: 'table-city-mismatch', table: T };
     const cands = (candidates || []).slice().sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0), byId = new Map(cands.map(c => [c.id, c]));
@@ -259,9 +265,9 @@
          parcels, road access, shape, absolute band), then the OD5-01 order -- preferred band, district rank, |ln ratio|, FAR + shape +
          frontage -- and only then the tier (a lower tier wins a tie), then the candidate id. */
       for (const c of cands) { const tier = tierOf(c); if (tier == null) { nTier++; continue; }
-        if (zoneRank(c, site.zone) == null) continue; nZone++;
+        if (zoneRank(c, site.zone, DZ) == null) continue; nZone++;
         if (c.parcels.some(q => used.has(q))) continue; nFree++;
-        const s = score(c, site); s.key.push(tier);
+        const s = score(c, site, DZ); s.key.push(tier);
         if (!(c.frontage > 0) || s.aspect > MAX_ASPECT) { nHard++; continue; } /* hard: road access and shape */
         if (s.ratio > tol || s.ratio < 1 / tol) continue;
         const k = best ? cmpScore(s, best.s) : -1;
@@ -340,7 +346,7 @@
     return out;
   }
 
-  const API = { VERSION, SCHEMA, GAME_TO_MAP, MAP_TO_GAME, DISTRICT_ZONE, DEFAULT_TOL, PREF_BAND, MAX_ASPECT, decideGone, stable, hash, extract, normalize, diff, allocate, landSnapshot, run, emptyTable, zoneOfKind, mapConfirmed, ownerEntity: OWNER_ENT };
+  const API = { VERSION, SCHEMA, GAME_TO_MAP, MAP_TO_GAME, DISTRICT_ZONE, DISTRICT_ZONES, DEFAULT_TOL, PREF_BAND, MAX_ASPECT, decideGone, stable, hash, extract, normalize, diff, allocate, landSnapshot, run, emptyTable, zoneOfKind, mapConfirmed, ownerEntity: OWNER_ENT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof CE !== 'undefined') CE.Rev85RO = API; /* the map's namespace is a top-level const, not a window property */
   if (root) root.__Rev85RO = API;

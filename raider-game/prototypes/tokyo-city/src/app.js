@@ -36,7 +36,8 @@
 
   /* ---------- state ---------- */
   /* ?city=qa-ny / qa-hk / qa-ldn opens a small engine test area (not a real city build); default Tokyo */
-  const CITYQ = (/[?&#]city=([a-z-]+)/.exec(location.href) || [])[1];
+  /* Phase 6A: an embedding page (the game copy's map overlay, srcdoc: no URL) names the city in window.CE_CITY */
+  const CITYQ = (typeof window.CE_CITY === 'string' && /^[a-z-]+$/.test(window.CE_CITY) ? window.CE_CITY : null) || (/[?&#]city=([a-z-]+)/.exec(location.href) || [])[1];
   const SEEDQ = +((/[?&#]seed=(\d+)/.exec(location.href) || [])[1] || 0); /* QA: determinism across seeds (the profile's own seed otherwise) */
   const PMIG = CE.migrateProfile(CE.PROFILES[CITYQ] || CE.PROFILES.tokyo), PROFILE = SEEDQ ? Object.assign({}, PMIG.profile, { seed: SEEDQ }) : PMIG.profile;
   const PCHECK = CE.validateProfile(PROFILE); PCHECK.migration = { from: PMIG.from, to: PMIG.to, changes: PMIG.changes }; /* a city is data: check it before generating anything */

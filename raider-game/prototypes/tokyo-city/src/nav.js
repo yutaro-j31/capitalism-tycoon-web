@@ -379,7 +379,15 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   }
   function showWorld() { if (nav.fs) closeFn(true); else M.closePanelQuiet(); nav.worldCam = M.camera(); nav.screen = 'world'; nav.log.push('world'); const w = $('#worldmap'); w.hidden = false; requestAnimationFrame(() => w.classList.add('open')); }
   function hideWorld(quiet) { const w = $('#worldmap'); w.classList.remove('open'); setTimeout(() => { if (!w.classList.contains('open')) w.hidden = true; }, 300); nav.screen = 'city'; nav.log.push('city'); if (!quiet && nav.worldCam) M.setCamera(nav.worldCam); }
-  function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; } hideWorld(false); }
+  /* Phase 6A: entering another built city. Inside the game copy the overlay rebuilds the map on that city (the coordinator keeps both tables);
+     the stand-alone prototype reloads itself with ?city=. Entering the city on screen only closes the world view, as before. */
+  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork' };
+  const hereCity = () => GAME_CITY[M.getCity().cityId] || 'tyo';
+  function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; }
+    if (id === hereCity()) { hideWorld(false); return; }
+    nav.log.push('city:' + id); let host = null; try { host = window.parent !== window && window.parent.__b5map ? window.parent.__b5map : null; } catch (e) { host = null; }
+    if (host && host.switchCity) { const r = host.switchCity(id); if (!r || !r.ok) toast(`${c.n}の地図を開けませんでした`); return; }
+    try { const u = new URL(location.href); u.searchParams.set('city', MAP_CITY[id]); location.href = u.toString(); } catch (e) { toast(`${c.n}の地図を開けませんでした`); } }
 
   /* ---------- read-only session controls ---------- */
   const RO_DEFAULT = ['t1-hold-psell', 5];
@@ -424,7 +432,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     $('#searchbtn').addEventListener('click', searchSheet); $('#search input').addEventListener('input', e => renderSearch(e.target.value));
     $('#worldmap').addEventListener('click', e => { const p = e.target.closest('[data-city]'); if (p) enterCity(p.dataset.city); });
     $('#worldmap').addEventListener('keydown', e => { const p = e.target.closest('[data-city]'); if (p && (e.key === 'Enter' || e.key === ' ')) enterCity(p.dataset.city); });
-    $('#world-back').addEventListener('click', () => enterCity('tyo'));
+    $('#world-back').addEventListener('click', () => enterCity(hereCity()));
     document.querySelector('.city').addEventListener('click', showWorld);
     window.addEventListener('keydown', e => { if (e.key === 'Escape') { if (M.hooks.pickMode) { M.pickMode(null); toast('移転先の選択をやめました'); } else if (nav.fs) closeFn(false); else if (nav.screen === 'world') enterCity('tyo'); } });
     document.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { const v = b.dataset.stage; G.s.founded = v !== '0'; G.s.stage = Math.max(1, +v); hud(); document.querySelectorAll('[data-stage]').forEach(x => x.setAttribute('aria-pressed', x === b)); toast(`試作の段階：${G.s.founded ? CE.MOCK_STAGES[G.s.stage].n : '創業前（個人投資家）'}`); }));

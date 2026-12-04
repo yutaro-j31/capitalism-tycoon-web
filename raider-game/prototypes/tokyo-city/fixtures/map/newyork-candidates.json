@@ -1,0 +1,2700 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout newyork-L1.0); Phase 6A first New York set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-newyork.js reserveSites)",
+ "layoutVersion": "newyork-L1.0",
+ "candSet": "newyork-C1",
+ "candidates": [
+  {
+   "id": "chain:newyork.brooklyn.p0095+newyork.brooklyn.p0085+newyork.brooklyn.p0062",
+   "parcels": [
+    "newyork.brooklyn.p0095",
+    "newyork.brooklyn.p0085",
+    "newyork.brooklyn.p0062"
+   ],
+   "area": 736,
+   "frontage": 46,
+   "depth": 16,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:newyork.brooklyn.p0106+newyork.brooklyn.p0107+newyork.brooklyn.p0108",
+   "parcels": [
+    "newyork.brooklyn.p0106",
+    "newyork.brooklyn.p0107",
+    "newyork.brooklyn.p0108"
+   ],
+   "area": 594,
+   "frontage": 33,
+   "depth": 18,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:newyork.brooklyn.p0106+newyork.brooklyn.p0107+newyork.brooklyn.p0108+newyork.brooklyn.p0109",
+   "parcels": [
+    "newyork.brooklyn.p0106",
+    "newyork.brooklyn.p0107",
+    "newyork.brooklyn.p0108",
+    "newyork.brooklyn.p0109"
+   ],
+   "area": 756,
+   "frontage": 42,
+   "depth": 18,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:newyork.brooklyn.p0107+newyork.brooklyn.p0108+newyork.brooklyn.p0109",
+   "parcels": [
+    "newyork.brooklyn.p0107",
+    "newyork.brooklyn.p0108",
+    "newyork.brooklyn.p0109"
+   ],
+   "area": 576,
+   "frontage": 32,
+   "depth": 18,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:newyork.brooklyn.p0120+newyork.brooklyn.p0095+newyork.brooklyn.p0085",
+   "parcels": [
+    "newyork.brooklyn.p0120",
+    "newyork.brooklyn.p0095",
+    "newyork.brooklyn.p0085"
+   ],
+   "area": 736,
+   "frontage": 46,
+   "depth": 16,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:newyork.brooklyn.p0120+newyork.brooklyn.p0095+newyork.brooklyn.p0085+newyork.brooklyn.p0062",
+   "parcels": [
+    "newyork.brooklyn.p0120",
+    "newyork.brooklyn.p0095",
+    "newyork.brooklyn.p0085",
+    "newyork.brooklyn.p0062"
+   ],
+   "area": 976,
+   "frontage": 61,
+   "depth": 16,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:newyork.brooklyn.p0862+newyork.brooklyn.p0863+newyork.brooklyn.p0864",
+   "parcels": [
+    "newyork.brooklyn.p0862",
+    "newyork.brooklyn.p0863",
+    "newyork.brooklyn.p0864"
+   ],
+   "area": 494,
+   "frontage": 38,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "newyork.brooklyn.p0010",
+   "parcels": [
+    "newyork.brooklyn.p0010"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0014",
+   "parcels": [
+    "newyork.brooklyn.p0014"
+   ],
+   "area": 252,
+   "frontage": 14,
+   "depth": 18,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0018",
+   "parcels": [
+    "newyork.brooklyn.p0018"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0019",
+   "parcels": [
+    "newyork.brooklyn.p0019"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0048",
+   "parcels": [
+    "newyork.brooklyn.p0048"
+   ],
+   "area": 195,
+   "frontage": 15,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0051",
+   "parcels": [
+    "newyork.brooklyn.p0051"
+   ],
+   "area": 195,
+   "frontage": 15,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0063",
+   "parcels": [
+    "newyork.brooklyn.p0063"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0066",
+   "parcels": [
+    "newyork.brooklyn.p0066"
+   ],
+   "area": 225,
+   "frontage": 15,
+   "depth": 15,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0072",
+   "parcels": [
+    "newyork.brooklyn.p0072"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0104",
+   "parcels": [
+    "newyork.brooklyn.p0104"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0124",
+   "parcels": [
+    "newyork.brooklyn.p0124"
+   ],
+   "area": 216,
+   "frontage": 18,
+   "depth": 12,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0125",
+   "parcels": [
+    "newyork.brooklyn.p0125"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0148",
+   "parcels": [
+    "newyork.brooklyn.p0148"
+   ],
+   "area": 154,
+   "frontage": 14,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0155",
+   "parcels": [
+    "newyork.brooklyn.p0155"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0172",
+   "parcels": [
+    "newyork.brooklyn.p0172"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0183",
+   "parcels": [
+    "newyork.brooklyn.p0183"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0199",
+   "parcels": [
+    "newyork.brooklyn.p0199"
+   ],
+   "area": 210,
+   "frontage": 15,
+   "depth": 14,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0200",
+   "parcels": [
+    "newyork.brooklyn.p0200"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0201",
+   "parcels": [
+    "newyork.brooklyn.p0201"
+   ],
+   "area": 208,
+   "frontage": 13,
+   "depth": 16,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0232",
+   "parcels": [
+    "newyork.brooklyn.p0232"
+   ],
+   "area": 234,
+   "frontage": 18,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0233",
+   "parcels": [
+    "newyork.brooklyn.p0233"
+   ],
+   "area": 195,
+   "frontage": 15,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0234",
+   "parcels": [
+    "newyork.brooklyn.p0234"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0235",
+   "parcels": [
+    "newyork.brooklyn.p0235"
+   ],
+   "area": 210,
+   "frontage": 14,
+   "depth": 15,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0243",
+   "parcels": [
+    "newyork.brooklyn.p0243"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0253",
+   "parcels": [
+    "newyork.brooklyn.p0253"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0254",
+   "parcels": [
+    "newyork.brooklyn.p0254"
+   ],
+   "area": 221,
+   "frontage": 17,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0264",
+   "parcels": [
+    "newyork.brooklyn.p0264"
+   ],
+   "area": 240,
+   "frontage": 15,
+   "depth": 16,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0268",
+   "parcels": [
+    "newyork.brooklyn.p0268"
+   ],
+   "area": 156,
+   "frontage": 13,
+   "depth": 12,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0272",
+   "parcels": [
+    "newyork.brooklyn.p0272"
+   ],
+   "area": 288,
+   "frontage": 18,
+   "depth": 16,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0284",
+   "parcels": [
+    "newyork.brooklyn.p0284"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0291",
+   "parcels": [
+    "newyork.brooklyn.p0291"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0298",
+   "parcels": [
+    "newyork.brooklyn.p0298"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0305",
+   "parcels": [
+    "newyork.brooklyn.p0305"
+   ],
+   "area": 225,
+   "frontage": 15,
+   "depth": 15,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0306",
+   "parcels": [
+    "newyork.brooklyn.p0306"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0332",
+   "parcels": [
+    "newyork.brooklyn.p0332"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0333",
+   "parcels": [
+    "newyork.brooklyn.p0333"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0338",
+   "parcels": [
+    "newyork.brooklyn.p0338"
+   ],
+   "area": 165,
+   "frontage": 11,
+   "depth": 15,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0342",
+   "parcels": [
+    "newyork.brooklyn.p0342"
+   ],
+   "area": 182,
+   "frontage": 14,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0363",
+   "parcels": [
+    "newyork.brooklyn.p0363"
+   ],
+   "area": 180,
+   "frontage": 15,
+   "depth": 12,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0364",
+   "parcels": [
+    "newyork.brooklyn.p0364"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0491",
+   "parcels": [
+    "newyork.brooklyn.p0491"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0621",
+   "parcels": [
+    "newyork.brooklyn.p0621"
+   ],
+   "area": 169,
+   "frontage": 13,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0670",
+   "parcels": [
+    "newyork.brooklyn.p0670"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0673",
+   "parcels": [
+    "newyork.brooklyn.p0673"
+   ],
+   "area": 182,
+   "frontage": 14,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.p0711",
+   "parcels": [
+    "newyork.brooklyn.p0711"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.brooklyn.r21",
+   "parcels": [
+    "newyork.brooklyn.r21"
+   ],
+   "area": 10112,
+   "frontage": 100.4,
+   "depth": 100.7,
+   "district": "brooklyn",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r22",
+   "parcels": [
+    "newyork.brooklyn.r22"
+   ],
+   "area": 7796,
+   "frontage": 100.4,
+   "depth": 77.6,
+   "district": "brooklyn",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r23",
+   "parcels": [
+    "newyork.brooklyn.r23"
+   ],
+   "area": 8879,
+   "frontage": 100.4,
+   "depth": 88.4,
+   "district": "brooklyn",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r24",
+   "parcels": [
+    "newyork.brooklyn.r24"
+   ],
+   "area": 8056,
+   "frontage": 100.4,
+   "depth": 80.2,
+   "district": "brooklyn",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r25",
+   "parcels": [
+    "newyork.brooklyn.r25"
+   ],
+   "area": 9037,
+   "frontage": 100.4,
+   "depth": 90,
+   "district": "brooklyn",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r26",
+   "parcels": [
+    "newyork.brooklyn.r26"
+   ],
+   "area": 8600,
+   "frontage": 87.9,
+   "depth": 97.8,
+   "district": "brooklyn",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r27",
+   "parcels": [
+    "newyork.brooklyn.r27"
+   ],
+   "area": 8539,
+   "frontage": 87.3,
+   "depth": 97.8,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r28",
+   "parcels": [
+    "newyork.brooklyn.r28"
+   ],
+   "area": 8269,
+   "frontage": 87.3,
+   "depth": 94.7,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r29",
+   "parcels": [
+    "newyork.brooklyn.r29"
+   ],
+   "area": 7944,
+   "frontage": 87.3,
+   "depth": 91,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r30",
+   "parcels": [
+    "newyork.brooklyn.r30"
+   ],
+   "area": 7595,
+   "frontage": 77.6,
+   "depth": 97.8,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r31",
+   "parcels": [
+    "newyork.brooklyn.r31"
+   ],
+   "area": 7355,
+   "frontage": 77.6,
+   "depth": 94.7,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r32",
+   "parcels": [
+    "newyork.brooklyn.r32"
+   ],
+   "area": 7066,
+   "frontage": 77.6,
+   "depth": 91,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r33",
+   "parcels": [
+    "newyork.brooklyn.r33"
+   ],
+   "area": 6425,
+   "frontage": 87.3,
+   "depth": 73.6,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r34",
+   "parcels": [
+    "newyork.brooklyn.r34"
+   ],
+   "area": 5714,
+   "frontage": 77.6,
+   "depth": 73.6,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r35",
+   "parcels": [
+    "newyork.brooklyn.r35"
+   ],
+   "area": 8328,
+   "frontage": 87.9,
+   "depth": 94.7,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r36",
+   "parcels": [
+    "newyork.brooklyn.r36"
+   ],
+   "area": 8000,
+   "frontage": 87.9,
+   "depth": 91,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r37",
+   "parcels": [
+    "newyork.brooklyn.r37"
+   ],
+   "area": 6470,
+   "frontage": 87.9,
+   "depth": 73.6,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r38",
+   "parcels": [
+    "newyork.brooklyn.r38"
+   ],
+   "area": 7918,
+   "frontage": 87.3,
+   "depth": 90.7,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r39",
+   "parcels": [
+    "newyork.brooklyn.r39"
+   ],
+   "area": 7043,
+   "frontage": 77.6,
+   "depth": 90.7,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r40",
+   "parcels": [
+    "newyork.brooklyn.r40"
+   ],
+   "area": 7974,
+   "frontage": 87.9,
+   "depth": 90.7,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r41",
+   "parcels": [
+    "newyork.brooklyn.r41"
+   ],
+   "area": 9824,
+   "frontage": 100.4,
+   "depth": 97.8,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r42",
+   "parcels": [
+    "newyork.brooklyn.r42"
+   ],
+   "area": 9514,
+   "frontage": 100.4,
+   "depth": 94.7,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r43",
+   "parcels": [
+    "newyork.brooklyn.r43"
+   ],
+   "area": 9140,
+   "frontage": 100.4,
+   "depth": 91,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r44",
+   "parcels": [
+    "newyork.brooklyn.r44"
+   ],
+   "area": 7422,
+   "frontage": 87.3,
+   "depth": 85,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r45",
+   "parcels": [
+    "newyork.brooklyn.r45"
+   ],
+   "area": 6601,
+   "frontage": 77.6,
+   "depth": 85,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.brooklyn.r46",
+   "parcels": [
+    "newyork.brooklyn.r46"
+   ],
+   "area": 7474,
+   "frontage": 87.9,
+   "depth": 85,
+   "district": "brooklyn",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.p0005",
+   "parcels": [
+    "newyork.lic.p0005"
+   ],
+   "area": 651,
+   "frontage": 31,
+   "depth": 21,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0006",
+   "parcels": [
+    "newyork.lic.p0006"
+   ],
+   "area": 1764,
+   "frontage": 49,
+   "depth": 36,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0008",
+   "parcels": [
+    "newyork.lic.p0008"
+   ],
+   "area": 2600,
+   "frontage": 50,
+   "depth": 52,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0012",
+   "parcels": [
+    "newyork.lic.p0012"
+   ],
+   "area": 575,
+   "frontage": 25,
+   "depth": 23,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0013",
+   "parcels": [
+    "newyork.lic.p0013"
+   ],
+   "area": 448,
+   "frontage": 28,
+   "depth": 16,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0015",
+   "parcels": [
+    "newyork.lic.p0015"
+   ],
+   "area": 810,
+   "frontage": 27,
+   "depth": 30,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0017",
+   "parcels": [
+    "newyork.lic.p0017"
+   ],
+   "area": 560,
+   "frontage": 28,
+   "depth": 20,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0018",
+   "parcels": [
+    "newyork.lic.p0018"
+   ],
+   "area": 1848,
+   "frontage": 33,
+   "depth": 56,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0019",
+   "parcels": [
+    "newyork.lic.p0019"
+   ],
+   "area": 1219,
+   "frontage": 53,
+   "depth": 23,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0020",
+   "parcels": [
+    "newyork.lic.p0020"
+   ],
+   "area": 2242,
+   "frontage": 38,
+   "depth": 59,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0021",
+   "parcels": [
+    "newyork.lic.p0021"
+   ],
+   "area": 2891,
+   "frontage": 59,
+   "depth": 49,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0022",
+   "parcels": [
+    "newyork.lic.p0022"
+   ],
+   "area": 1295,
+   "frontage": 37,
+   "depth": 35,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0023",
+   "parcels": [
+    "newyork.lic.p0023"
+   ],
+   "area": 950,
+   "frontage": 38,
+   "depth": 25,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0024",
+   "parcels": [
+    "newyork.lic.p0024"
+   ],
+   "area": 608,
+   "frontage": 38,
+   "depth": 16,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0026",
+   "parcels": [
+    "newyork.lic.p0026"
+   ],
+   "area": 1125,
+   "frontage": 25,
+   "depth": 45,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0027",
+   "parcels": [
+    "newyork.lic.p0027"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0028",
+   "parcels": [
+    "newyork.lic.p0028"
+   ],
+   "area": 616,
+   "frontage": 22,
+   "depth": 28,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0030",
+   "parcels": [
+    "newyork.lic.p0030"
+   ],
+   "area": 500,
+   "frontage": 25,
+   "depth": 20,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0031",
+   "parcels": [
+    "newyork.lic.p0031"
+   ],
+   "area": 594,
+   "frontage": 27,
+   "depth": 22,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0032",
+   "parcels": [
+    "newyork.lic.p0032"
+   ],
+   "area": 600,
+   "frontage": 25,
+   "depth": 24,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0033",
+   "parcels": [
+    "newyork.lic.p0033"
+   ],
+   "area": 600,
+   "frontage": 25,
+   "depth": 24,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0034",
+   "parcels": [
+    "newyork.lic.p0034"
+   ],
+   "area": 2080,
+   "frontage": 52,
+   "depth": 40,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0035",
+   "parcels": [
+    "newyork.lic.p0035"
+   ],
+   "area": 2132,
+   "frontage": 41,
+   "depth": 52,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0036",
+   "parcels": [
+    "newyork.lic.p0036"
+   ],
+   "area": 2080,
+   "frontage": 40,
+   "depth": 52,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0037",
+   "parcels": [
+    "newyork.lic.p0037"
+   ],
+   "area": 1404,
+   "frontage": 52,
+   "depth": 27,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0038",
+   "parcels": [
+    "newyork.lic.p0038"
+   ],
+   "area": 1508,
+   "frontage": 52,
+   "depth": 29,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0040",
+   "parcels": [
+    "newyork.lic.p0040"
+   ],
+   "area": 2440,
+   "frontage": 61,
+   "depth": 40,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0041",
+   "parcels": [
+    "newyork.lic.p0041"
+   ],
+   "area": 2623,
+   "frontage": 43,
+   "depth": 61,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0042",
+   "parcels": [
+    "newyork.lic.p0042"
+   ],
+   "area": 1575,
+   "frontage": 25,
+   "depth": 63,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0043",
+   "parcels": [
+    "newyork.lic.p0043"
+   ],
+   "area": 3360,
+   "frontage": 56,
+   "depth": 60,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0044",
+   "parcels": [
+    "newyork.lic.p0044"
+   ],
+   "area": 2583,
+   "frontage": 41,
+   "depth": 63,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0045",
+   "parcels": [
+    "newyork.lic.p0045"
+   ],
+   "area": 1716,
+   "frontage": 44,
+   "depth": 39,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0046",
+   "parcels": [
+    "newyork.lic.p0046"
+   ],
+   "area": 1140,
+   "frontage": 38,
+   "depth": 30,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0047",
+   "parcels": [
+    "newyork.lic.p0047"
+   ],
+   "area": 1188,
+   "frontage": 33,
+   "depth": 36,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0048",
+   "parcels": [
+    "newyork.lic.p0048"
+   ],
+   "area": 1316,
+   "frontage": 47,
+   "depth": 28,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0049",
+   "parcels": [
+    "newyork.lic.p0049"
+   ],
+   "area": 1716,
+   "frontage": 44,
+   "depth": 39,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0050",
+   "parcels": [
+    "newyork.lic.p0050"
+   ],
+   "area": 1760,
+   "frontage": 40,
+   "depth": 44,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0051",
+   "parcels": [
+    "newyork.lic.p0051"
+   ],
+   "area": 1848,
+   "frontage": 42,
+   "depth": 44,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0053",
+   "parcels": [
+    "newyork.lic.p0053"
+   ],
+   "area": 2205,
+   "frontage": 49,
+   "depth": 45,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.lic.p0054",
+   "parcels": [
+    "newyork.lic.p0054"
+   ],
+   "area": 2772,
+   "frontage": 44,
+   "depth": 63,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "newyork.lic.p0059",
+   "parcels": [
+    "newyork.lic.p0059"
+   ],
+   "area": 490,
+   "frontage": 35,
+   "depth": 14,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0060",
+   "parcels": [
+    "newyork.lic.p0060"
+   ],
+   "area": 504,
+   "frontage": 36,
+   "depth": 14,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0061",
+   "parcels": [
+    "newyork.lic.p0061"
+   ],
+   "area": 602,
+   "frontage": 43,
+   "depth": 14,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.p0062",
+   "parcels": [
+    "newyork.lic.p0062"
+   ],
+   "area": 476,
+   "frontage": 34,
+   "depth": 14,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.lic.r01",
+   "parcels": [
+    "newyork.lic.r01"
+   ],
+   "area": 8482,
+   "frontage": 87.3,
+   "depth": 97.2,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r02",
+   "parcels": [
+    "newyork.lic.r02"
+   ],
+   "area": 7545,
+   "frontage": 77.6,
+   "depth": 97.2,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r03",
+   "parcels": [
+    "newyork.lic.r03"
+   ],
+   "area": 8542,
+   "frontage": 87.9,
+   "depth": 97.2,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r04",
+   "parcels": [
+    "newyork.lic.r04"
+   ],
+   "area": 6360,
+   "frontage": 87.3,
+   "depth": 72.9,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r05",
+   "parcels": [
+    "newyork.lic.r05"
+   ],
+   "area": 5657,
+   "frontage": 77.6,
+   "depth": 72.9,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r06",
+   "parcels": [
+    "newyork.lic.r06"
+   ],
+   "area": 6405,
+   "frontage": 87.9,
+   "depth": 72.9,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r07",
+   "parcels": [
+    "newyork.lic.r07"
+   ],
+   "area": 7166,
+   "frontage": 87.3,
+   "depth": 82.1,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r08",
+   "parcels": [
+    "newyork.lic.r08"
+   ],
+   "area": 6374,
+   "frontage": 77.6,
+   "depth": 82.1,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r09",
+   "parcels": [
+    "newyork.lic.r09"
+   ],
+   "area": 7217,
+   "frontage": 87.9,
+   "depth": 82.1,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r10",
+   "parcels": [
+    "newyork.lic.r10"
+   ],
+   "area": 9759,
+   "frontage": 100.4,
+   "depth": 97.2,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r11",
+   "parcels": [
+    "newyork.lic.r11"
+   ],
+   "area": 9022,
+   "frontage": 100.4,
+   "depth": 89.8,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r12",
+   "parcels": [
+    "newyork.lic.r12"
+   ],
+   "area": 8554,
+   "frontage": 100.4,
+   "depth": 85.2,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r13",
+   "parcels": [
+    "newyork.lic.r13"
+   ],
+   "area": 9634,
+   "frontage": 87.3,
+   "depth": 110.4,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r14",
+   "parcels": [
+    "newyork.lic.r14"
+   ],
+   "area": 8569,
+   "frontage": 77.6,
+   "depth": 110.4,
+   "district": "lic",
+   "zone": "ind",
+   "heightCap": 150,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r15",
+   "parcels": [
+    "newyork.lic.r15"
+   ],
+   "area": 9702,
+   "frontage": 87.9,
+   "depth": 110.4,
+   "district": "lic",
+   "zone": "com",
+   "heightCap": 150,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r16",
+   "parcels": [
+    "newyork.lic.r16"
+   ],
+   "area": 7317,
+   "frontage": 100.4,
+   "depth": 72.9,
+   "district": "lic",
+   "zone": "com",
+   "heightCap": 150,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r17",
+   "parcels": [
+    "newyork.lic.r17"
+   ],
+   "area": 8245,
+   "frontage": 100.4,
+   "depth": 82.1,
+   "district": "lic",
+   "zone": "com",
+   "heightCap": 150,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r18",
+   "parcels": [
+    "newyork.lic.r18"
+   ],
+   "area": 11084,
+   "frontage": 100.4,
+   "depth": 110.4,
+   "district": "lic",
+   "zone": "com",
+   "heightCap": 150,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r19",
+   "parcels": [
+    "newyork.lic.r19"
+   ],
+   "area": 6341,
+   "frontage": 87.3,
+   "depth": 72.6,
+   "district": "lic",
+   "zone": "com",
+   "heightCap": 150,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.lic.r20",
+   "parcels": [
+    "newyork.lic.r20"
+   ],
+   "area": 5640,
+   "frontage": 77.6,
+   "depth": 72.6,
+   "district": "lic",
+   "zone": "com",
+   "heightCap": 150,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "newyork.midtown.p0002",
+   "parcels": [
+    "newyork.midtown.p0002"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.midtown.p0017",
+   "parcels": [
+    "newyork.midtown.p0017"
+   ],
+   "area": 1540,
+   "frontage": 35,
+   "depth": 44,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.midtown.p0019",
+   "parcels": [
+    "newyork.midtown.p0019"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.midtown.p0021",
+   "parcels": [
+    "newyork.midtown.p0021"
+   ],
+   "area": 1196,
+   "frontage": 52,
+   "depth": 23,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.midtown.p0024",
+   "parcels": [
+    "newyork.midtown.p0024"
+   ],
+   "area": 874,
+   "frontage": 38,
+   "depth": 23,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.midtown.p0034",
+   "parcels": [
+    "newyork.midtown.p0034"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.midtown.p0054",
+   "parcels": [
+    "newyork.midtown.p0054"
+   ],
+   "area": 840,
+   "frontage": 35,
+   "depth": 24,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-construction"
+  },
+  {
+   "id": "newyork.midtown.p0065",
+   "parcels": [
+    "newyork.midtown.p0065"
+   ],
+   "area": 390,
+   "frontage": 39,
+   "depth": 10,
+   "district": "midtown",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0009",
+   "parcels": [
+    "newyork.ues.p0009"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0011",
+   "parcels": [
+    "newyork.ues.p0011"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0014",
+   "parcels": [
+    "newyork.ues.p0014"
+   ],
+   "area": 312,
+   "frontage": 26,
+   "depth": 12,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0028",
+   "parcels": [
+    "newyork.ues.p0028"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0033",
+   "parcels": [
+    "newyork.ues.p0033"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0036",
+   "parcels": [
+    "newyork.ues.p0036"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0053",
+   "parcels": [
+    "newyork.ues.p0053"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0058",
+   "parcels": [
+    "newyork.ues.p0058"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0061",
+   "parcels": [
+    "newyork.ues.p0061"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0069",
+   "parcels": [
+    "newyork.ues.p0069"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0085",
+   "parcels": [
+    "newyork.ues.p0085"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.ues.p0086",
+   "parcels": [
+    "newyork.ues.p0086"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "ues",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0006",
+   "parcels": [
+    "newyork.uws.p0006"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0008",
+   "parcels": [
+    "newyork.uws.p0008"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0013",
+   "parcels": [
+    "newyork.uws.p0013"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0015",
+   "parcels": [
+    "newyork.uws.p0015"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0025",
+   "parcels": [
+    "newyork.uws.p0025"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0029",
+   "parcels": [
+    "newyork.uws.p0029"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0030",
+   "parcels": [
+    "newyork.uws.p0030"
+   ],
+   "area": 312,
+   "frontage": 13,
+   "depth": 24,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0059",
+   "parcels": [
+    "newyork.uws.p0059"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0070",
+   "parcels": [
+    "newyork.uws.p0070"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0073",
+   "parcels": [
+    "newyork.uws.p0073"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.uws.p0080",
+   "parcels": [
+    "newyork.uws.p0080"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "uws",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0032",
+   "parcels": [
+    "newyork.village.p0032"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0040",
+   "parcels": [
+    "newyork.village.p0040"
+   ],
+   "area": 156,
+   "frontage": 13,
+   "depth": 12,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0045",
+   "parcels": [
+    "newyork.village.p0045"
+   ],
+   "area": 182,
+   "frontage": 14,
+   "depth": 13,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0058",
+   "parcels": [
+    "newyork.village.p0058"
+   ],
+   "area": 154,
+   "frontage": 14,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0061",
+   "parcels": [
+    "newyork.village.p0061"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0065",
+   "parcels": [
+    "newyork.village.p0065"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0073",
+   "parcels": [
+    "newyork.village.p0073"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0094",
+   "parcels": [
+    "newyork.village.p0094"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0095",
+   "parcels": [
+    "newyork.village.p0095"
+   ],
+   "area": 204,
+   "frontage": 12,
+   "depth": 17,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0118",
+   "parcels": [
+    "newyork.village.p0118"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0119",
+   "parcels": [
+    "newyork.village.p0119"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0136",
+   "parcels": [
+    "newyork.village.p0136"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.village.p0152",
+   "parcels": [
+    "newyork.village.p0152"
+   ],
+   "area": 221,
+   "frontage": 17,
+   "depth": 13,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.waterfront.p0028",
+   "parcels": [
+    "newyork.waterfront.p0028"
+   ],
+   "area": 221,
+   "frontage": 17,
+   "depth": 13,
+   "district": "waterfront",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.waterfront.p0144",
+   "parcels": [
+    "newyork.waterfront.p0144"
+   ],
+   "area": 208,
+   "frontage": 16,
+   "depth": 13,
+   "district": "waterfront",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.waterfront.p0163",
+   "parcels": [
+    "newyork.waterfront.p0163"
+   ],
+   "area": 154,
+   "frontage": 11,
+   "depth": 14,
+   "district": "waterfront",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.waterfront.p0191",
+   "parcels": [
+    "newyork.waterfront.p0191"
+   ],
+   "area": 192,
+   "frontage": 12,
+   "depth": 16,
+   "district": "waterfront",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.waterfront.p0217",
+   "parcels": [
+    "newyork.waterfront.p0217"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "waterfront",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "newyork.waterfront.p0248",
+   "parcels": [
+    "newyork.waterfront.p0248"
+   ],
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "waterfront",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "set:newyork.brooklyn.p0232+newyork.brooklyn.p0233",
+   "parcels": [
+    "newyork.brooklyn.p0232",
+    "newyork.brooklyn.p0233"
+   ],
+   "area": 429,
+   "frontage": 33,
+   "depth": 13,
+   "district": "brooklyn",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:newyork.lic.p0013+newyork.lic.p0024",
+   "parcels": [
+    "newyork.lic.p0013",
+    "newyork.lic.p0024"
+   ],
+   "area": 1056,
+   "frontage": 66,
+   "depth": 16,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "set"
+  },
+  {
+   "id": "set:newyork.lic.p0017+newyork.lic.p0030",
+   "parcels": [
+    "newyork.lic.p0017",
+    "newyork.lic.p0030"
+   ],
+   "area": 1060,
+   "frontage": 53,
+   "depth": 20,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "set"
+  },
+  {
+   "id": "set:newyork.lic.p0042+newyork.lic.p0044",
+   "parcels": [
+    "newyork.lic.p0042",
+    "newyork.lic.p0044"
+   ],
+   "area": 4158,
+   "frontage": 66,
+   "depth": 63,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "set"
+  },
+  {
+   "id": "set:newyork.lic.p0059+newyork.lic.p0060",
+   "parcels": [
+    "newyork.lic.p0059",
+    "newyork.lic.p0060"
+   ],
+   "area": 994,
+   "frontage": 71,
+   "depth": 14,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "set"
+  },
+  {
+   "id": "set:newyork.lic.p0060+newyork.lic.p0061",
+   "parcels": [
+    "newyork.lic.p0060",
+    "newyork.lic.p0061"
+   ],
+   "area": 1106,
+   "frontage": 79,
+   "depth": 14,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "set"
+  },
+  {
+   "id": "set:newyork.lic.p0061+newyork.lic.p0062",
+   "parcels": [
+    "newyork.lic.p0061",
+    "newyork.lic.p0062"
+   ],
+   "area": 1078,
+   "frontage": 77,
+   "depth": 14,
+   "district": "lic",
+   "zone": null,
+   "heightCap": 150,
+   "kind": "set"
+  },
+  {
+   "id": "set:newyork.village.p0118+newyork.village.p0119",
+   "parcels": [
+    "newyork.village.p0118",
+    "newyork.village.p0119"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "village",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  }
+ ]
+}
