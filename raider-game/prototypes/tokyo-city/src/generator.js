@@ -778,7 +778,7 @@ CE.generate = function (profile, styleId, opts) {
      A jittered street grid continues past the plan; each block is lined with buildings along its edges
      (heights follow the district it extends), with courtyards, the odd park, and colours fading into haze. */
   {
-    const orr = CE.rng(seed + 31), longRoads = roads.filter(r => r.a <= -1400 || r.b >= 1400), fogC = CE.C(S.light.day.fog), SP = 96;
+    const orr = CE.rng(seed + 31), longRoads = roads.filter(r => r.a <= -1400 || r.b >= 1400), fogC = CE.C(S.light.day.fog), SP = 96, OSK = profile.outskirts || null; /* Phase 6B: dense = no low houses */
     const xs = [], zs = []; for (let x = -1400; x <= 1000; x += SP) xs.push(x + (orr() - 0.5) * 24); for (let z = -1400; z <= 1400; z += SP) zs.push(z + (orr() - 0.5) * 24);
     const nearRoad = (x, z, m) => longRoads.some(r => Math.abs((r.axis === 'v' ? x : z) - r.at) < r.tot + m) || profile.rails.some(rl => Math.abs(x - rl.x) < rl.w / 2 + m);
     const wet = (x, z) => water(x, z) || Math.abs(z - riverZ(x)) < RW + 10;
@@ -789,8 +789,14 @@ CE.generate = function (profile, styleId, opts) {
       const onRsv = (x, z, hw, hd) => !!rsvL && rsvL.some(q => x + hw > q.x0 - 2 && x - hw < q.x1 + 2 && z + hd > q.z0 - 2 && z - hd < q.z1 + 2);
       const cellRec = { i, j, rsv, x0, z0, x1, z1, plan: !!(inPlan(cx, cz, 30) || (x1 > pl.x0 - 10 && x0 < pl.x1 + 10 && z1 > pl.z0 - 10 && z0 < pl.z1 + 10)), wet: !!(wet(cx, cz) || wet(x0, z0) || wet(x1, z1) || wet(x0, z1) || wet(x1, z0)), district: districtAt(cx, cz).id, near: !!nearRoad(cx, cz, 0) }; (out.outCells = out.outCells || []).push(cellRec);
       if (inPlan(cx, cz, 30) || (x1 > pl.x0 - 10 && x0 < pl.x1 + 10 && z1 > pl.z0 - 10 && z0 < pl.z1 + 10)) continue;
-      const dist = Math.hypot(cx, cz), fade = CE.clamp((dist - 600) / 1100, 0.08, 0.42), sub = districtAt(cx, cz), low = !!sub.res, tallW = cx < -300 && cx > -470 && cz < 120 && cz > -190;
+      const dist = Math.hypot(cx, cz), fade = CE.clamp((dist - 600) / 1100, 0.08, 0.42), sub = districtAt(cx, cz), low = !!sub.res && !(OSK && OSK.dense), tallW = cx < -300 && cx > -470 && cz < 120 && cz > -190;
       const road = CE.mix(P.asphalt2, fogC, fade * 0.8); g.setTile(cx, cz);
+      /* Phase 6B: profile.outskirts.forest — cells on a wooded hillside (Hong Kong's Peak) are forest: no streets, no buildings.
+         Only a profile with this field takes the branch (Tokyo and New York draw exactly as before). */
+      if (OSK && OSK.forest && OSK.forest.some(r => cx > r[0] && cx < r[2] && cz > r[1] && cz < r[3]) && !wet(cx, cz)) { cellRec.forest = true;
+        g.flat('green', x0 - 4, z0 - 4, x1 + 4, z1 + 4, 0.035, CE.mix(P.park, fogC, fade * 0.6));
+        for (let k = 0; k < 10; k++) { const tx = x0 + 4 + orr() * (x1 - x0 - 8), tz = z0 + 4 + orr() * (z1 - z0 - 8); if (!wet(tx, tz)) gtree(tx, 0.03, tz, 0.8 + orr() * 0.6, orr() < 0.5 ? 'conifer' : 'park'); }
+        continue; }
       /* streets on the south and east edges of each block (together they make the grid) */
       for (const [a, b, c2, d2] of [[xs[i] - 3.5, zs[j + 1] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5], [xs[i + 1] - 3.5, zs[j] - 3.5, xs[i + 1] + 3.5, zs[j + 1] + 3.5]]) { if (wet((a + c2) / 2, (b + d2) / 2) || wet(a, b) || wet(c2, d2) || (c2 > pl.x0 && a < pl.x1 && d2 > pl.z0 && b < pl.z1)) continue; g.flat('ground', a, b, c2, d2, 0.04, road); }
       if (wet(cx, cz) || wet(x0, z0) || wet(x1, z1) || wet(x0, z1) || wet(x1, z0)) continue;
