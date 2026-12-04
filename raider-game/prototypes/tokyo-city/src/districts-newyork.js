@@ -1,8 +1,8 @@
 /* =====================================================================
    District profiles: NEW YORK (Phase 6A). Same fields as districts-tokyo.js.
-   Manhattan's blocks are long east-west and short north-south (the 1811 grid: streets ~80 m apart, avenues farther apart);
-   here the crosstown streets are grown every ~36 m between the drawn avenues (both compressed by the same factor), so a block
-   keeps that "long east-west" proportion. Building types: the shared kit plus the USA kit (assets-usa.js).
+   Manhattan's blocks are long east-west and short north-south (the 1811 grid: streets ~80 m apart centre to centre, avenues ~190-280 m);
+   here the crosstown streets are grown every ~36 m between avenues drawn 70-80 m apart (compressed ~0.45 and ~0.3, not by one factor),
+   so a block stays longer east-west than north-south, though less so than the real one (docs/PHASE6A.md §2). Building types: the shared kit plus the USA kit (assets-usa.js).
    ===================================================================== */
 'use strict';
 CE.PROFILES.newyork.districts = [
