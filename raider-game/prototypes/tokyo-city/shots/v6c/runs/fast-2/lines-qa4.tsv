@@ -3,3 +3,5 @@
 36.832	PASS LAND-02 道路・公園・水域・非売却地 {"pidB":"tokyo.nihonbashi.p0036","tries":{"building":null,"buyNoSite":false,"buyBuildingAsSite":false,"startNoDev":false,"splitBuildi
 46.099	PASS LAND-03 更地取得・権利調査 {"phaseBeforeBuy":"none","buy":{"ok":true,"applied":1,"phase":"dd","owner":"ent.player","paid":32.81},"startDuringDD":{"ok":false,"error"
 46.099	PASS LAND-04 資金不足・ロック・用途違反 {"lock":{"ok":false,"error":"投資部と不動産の機能が必要です（本社に投資部門を置き、「大株主」の段階で不動産が解放されます）","mapSame":true,"cashSame":true,"econSame":true,"phase":
+51.714	PASS LAND-05 建設プレビュー→取消 {"plan":{"gfa":11827,"cost":65.05,"weeks":123},"fit":{"ok":true,"capped":false,"typeAdjusted":false,"wantType":"office","type":"office",
+53.480	setup {"topUp":"モックの現金に +400億（テスト用。複数案件を同時に走らせるため）","buy_kanda":true,"buy_bay":true,"fit":{"fin":{"ok":true,"capped":false,"typeAdjusted":false,"wantType":"offi

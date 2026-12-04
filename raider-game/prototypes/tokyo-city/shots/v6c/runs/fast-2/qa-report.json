@@ -202,5 +202,45 @@
    }
   },
   "shots": []
+ },
+ "LAND-05": {
+  "id": "LAND-05",
+  "title": "建設プレビュー→取消",
+  "steps": [
+   "devPlan（純関数）で計画を取得",
+   "previewPlan でゴーストと適合判定を表示",
+   "clearPreview で取消"
+  ],
+  "expected": "恒久的な差分なし",
+  "result": "成功",
+  "actual": {
+   "plan": {
+    "gfa": 11827,
+    "cost": 65.05,
+    "weeks": 123
+   },
+   "fit": {
+    "ok": true,
+    "capped": false,
+    "typeAdjusted": false,
+    "wantType": "office",
+    "type": "office",
+    "floors": 10,
+    "rawFloors": 10,
+    "heightCap": 200,
+    "footprint": 1344,
+    "h": 42
+   },
+   "shown": true,
+   "after": {
+    "cleared": true,
+    "mapSame": true,
+    "econSame": true,
+    "sceneSame": true
+   }
+  },
+  "shots": [
+   "LAND-05.jpg"
+  ]
  }
 }
