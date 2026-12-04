@@ -1,8 +1,503 @@
 {
  "section": "long",
- "when": "2026-12-04T07:03:06.389Z",
+ "when": "2026-12-04T07:04:12.978Z",
  "adapter": "b0-3",
- "results": [],
+ "results": [
+  {
+   "id": "E04",
+   "name": "長期（5 seed × 52/156/520 週、G322 と同じ操作）：東京の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・地図のエラー 0、増分＝全体再計算、経済状態は旧版（Phase 5C/5D の隔離コピー）と同一",
+   "status": "成功",
+   "detail": {
+    "perSeed": {
+     "777": [
+      {
+       "week": 52,
+       "tokyo": 6,
+       "placed": 6,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 4,
+         "placed": 4
+        },
+        "com": {
+         "n": 1,
+         "placed": 1
+        },
+        "ind": {
+         "n": 1,
+         "placed": 1
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "2": 2,
+        "3": 4
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "rate": 1,
+       "byZone": {
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        },
+        "res": {
+         "n": 7,
+         "placed": 7
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 2,
+        "2": 3,
+        "3": 9
+       }
+      },
+      {
+       "week": 520,
+       "tokyo": 28,
+       "placed": 28,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 18,
+         "placed": 18
+        },
+        "com": {
+         "n": 7,
+         "placed": 7
+        },
+        "ind": {
+         "n": 3,
+         "placed": 3
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 3,
+        "2": 5,
+        "3": 20
+       }
+      }
+     ],
+     "2468": [
+      {
+       "week": 52,
+       "tokyo": 6,
+       "placed": 6,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 4,
+         "placed": 4
+        },
+        "com": {
+         "n": 1,
+         "placed": 1
+        },
+        "ind": {
+         "n": 1,
+         "placed": 1
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "2": 2,
+        "3": 4
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "rate": 1,
+       "byZone": {
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        },
+        "res": {
+         "n": 7,
+         "placed": 7
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 2,
+        "2": 3,
+        "3": 9
+       }
+      },
+      {
+       "week": 520,
+       "tokyo": 28,
+       "placed": 28,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 18,
+         "placed": 18
+        },
+        "com": {
+         "n": 7,
+         "placed": 7
+        },
+        "ind": {
+         "n": 3,
+         "placed": 3
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 3,
+        "2": 5,
+        "3": 20
+       }
+      }
+     ],
+     "9001": [
+      {
+       "week": 52,
+       "tokyo": 6,
+       "placed": 6,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 4,
+         "placed": 4
+        },
+        "com": {
+         "n": 1,
+         "placed": 1
+        },
+        "ind": {
+         "n": 1,
+         "placed": 1
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "2": 2,
+        "3": 4
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "rate": 1,
+       "byZone": {
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        },
+        "res": {
+         "n": 7,
+         "placed": 7
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 2,
+        "2": 3,
+        "3": 9
+       }
+      },
+      {
+       "week": 520,
+       "tokyo": 28,
+       "placed": 28,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 18,
+         "placed": 18
+        },
+        "com": {
+         "n": 7,
+         "placed": 7
+        },
+        "ind": {
+         "n": 3,
+         "placed": 3
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 3,
+        "2": 5,
+        "3": 20
+       }
+      }
+     ],
+     "12345": [
+      {
+       "week": 52,
+       "tokyo": 6,
+       "placed": 6,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 4,
+         "placed": 4
+        },
+        "com": {
+         "n": 1,
+         "placed": 1
+        },
+        "ind": {
+         "n": 1,
+         "placed": 1
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "2": 2,
+        "3": 4
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "rate": 1,
+       "byZone": {
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        },
+        "res": {
+         "n": 7,
+         "placed": 7
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 2,
+        "2": 3,
+        "3": 9
+       }
+      },
+      {
+       "week": 520,
+       "tokyo": 28,
+       "placed": 28,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 18,
+         "placed": 18
+        },
+        "com": {
+         "n": 7,
+         "placed": 7
+        },
+        "ind": {
+         "n": 3,
+         "placed": 3
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 3,
+        "2": 5,
+        "3": 20
+       }
+      }
+     ],
+     "31337": [
+      {
+       "week": 52,
+       "tokyo": 6,
+       "placed": 6,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 4,
+         "placed": 4
+        },
+        "com": {
+         "n": 1,
+         "placed": 1
+        },
+        "ind": {
+         "n": 1,
+         "placed": 1
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "2": 2,
+        "3": 4
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "rate": 1,
+       "byZone": {
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        },
+        "res": {
+         "n": 7,
+         "placed": 7
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 2,
+        "2": 3,
+        "3": 9
+       }
+      },
+      {
+       "week": 520,
+       "tokyo": 28,
+       "placed": 28,
+       "rate": 1,
+       "byZone": {
+        "res": {
+         "n": 18,
+         "placed": 18
+        },
+        "com": {
+         "n": 7,
+         "placed": 7
+        },
+        "ind": {
+         "n": 3,
+         "placed": 3
+        }
+       },
+       "unplaced": [],
+       "tiers": {
+        "1": 3,
+        "2": 5,
+        "3": 20
+       }
+      }
+     ]
+    },
+    "before": {
+     "777": [
+      [
+       52,
+       6,
+       6
+      ],
+      [
+       156,
+       14,
+       13
+      ],
+      [
+       520,
+       28,
+       13
+      ]
+     ],
+     "2468": [
+      [
+       52,
+       6,
+       6
+      ],
+      [
+       156,
+       14,
+       13
+      ],
+      [
+       520,
+       28,
+       13
+      ]
+     ],
+     "9001": [
+      [
+       52,
+       6,
+       6
+      ],
+      [
+       156,
+       14,
+       13
+      ],
+      [
+       520,
+       28,
+       13
+      ]
+     ],
+     "12345": [
+      [
+       52,
+       6,
+       6
+      ],
+      [
+       156,
+       14,
+       13
+      ],
+      [
+       520,
+       28,
+       13
+      ]
+     ],
+     "31337": [
+      [
+       52,
+       6,
+       6
+      ],
+      [
+       156,
+       14,
+       13
+      ],
+      [
+       520,
+       28,
+       13
+      ]
+     ]
+    },
+    "worst520": 1,
+    "econSameAsBefore": true,
+    "bad": 0
+   }
+  }
+ ],
  "extra": {
   "long": {
    "after": {
@@ -2725,6 +3220,307 @@
       "p95": 22.8
      },
      "ms": 64314,
+     "jsErrors": []
+    },
+    "31337": {
+     "seed": 31337,
+     "weeks": 520,
+     "merge": false,
+     "game": "prev-dist/atlas-rev85-bridge.html",
+     "gameSha": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
+     "rows": [
+      {
+       "week": 52,
+       "tokyo": 6,
+       "placed": 6,
+       "byZone": {
+        "res": {
+         "n": 4,
+         "placed": 4
+        },
+        "com": {
+         "n": 1,
+         "placed": 1
+        },
+        "ind": {
+         "n": 1,
+         "placed": 1
+        }
+       },
+       "unplaced": [],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "occupy": 6
+       },
+       "tiers": {
+        "1": 4,
+        "2": 2
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 6,
+        "min": 0.307,
+        "p50": 0.6,
+        "max": 1.115,
+        "inBand": 5,
+        "outBand": 1
+       },
+       "saveBytes": 552934,
+       "mapBytes": 2034,
+       "mapMode": "full",
+       "historyLen": 0,
+       "syncMs": {
+        "p50": 1.4,
+        "p95": 2.5
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 0.5
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": true,
+       "mode": "new",
+       "econHash": "638c6270f887c8e7"
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 13,
+       "byZone": {
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        },
+        "res": {
+         "n": 7,
+         "placed": 6
+        }
+       },
+       "unplaced": [
+        {
+         "key": "site:Ltyo9",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 5990,
+         "kind": "project"
+        }
+       ],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "occupy": 13,
+        "retain": 1
+       },
+       "tiers": {
+        "1": 6,
+        "2": 7
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 13,
+        "min": 0.255,
+        "p50": 0.46,
+        "max": 1.115,
+        "inBand": 5,
+        "outBand": 8
+       },
+       "saveBytes": 830549,
+       "mapBytes": 4506,
+       "mapMode": "full",
+       "historyLen": 1,
+       "syncMs": {
+        "p50": 1.6,
+        "p95": 2.5
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 0.4
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": false,
+       "mode": "new",
+       "econHash": "e277c0f1f6807810"
+      },
+      {
+       "week": 520,
+       "tokyo": 28,
+       "placed": 13,
+       "byZone": {
+        "res": {
+         "n": 18,
+         "placed": 7
+        },
+        "com": {
+         "n": 7,
+         "placed": 4
+        },
+        "ind": {
+         "n": 3,
+         "placed": 2
+        }
+       },
+       "unplaced": [
+        {
+         "key": "site:Ltyo31",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 7444,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo33",
+         "reason": "area-out-of-tolerance",
+         "zone": "com",
+         "area": 7039,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo34",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 3837,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo35",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 6634,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo37",
+         "reason": "area-out-of-tolerance",
+         "zone": "com",
+         "area": 6230,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo38",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 6265,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo40",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 4415,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo42",
+         "reason": "area-out-of-tolerance",
+         "zone": "com",
+         "area": 4010,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo43",
+         "reason": "area-out-of-tolerance",
+         "zone": "ind",
+         "area": 7212,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo44",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 3605,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo17",
+         "reason": "area-out-of-tolerance",
+         "zone": null,
+         "area": 4241,
+         "kind": "building"
+        },
+        {
+         "key": "site:Ltyo23",
+         "reason": "area-out-of-tolerance",
+         "zone": null,
+         "area": 4748,
+         "kind": "building"
+        },
+        {
+         "key": "site:Ltyo26",
+         "reason": "area-out-of-tolerance",
+         "zone": null,
+         "area": 6736,
+         "kind": "building"
+        },
+        {
+         "key": "site:Ltyo27",
+         "reason": "area-out-of-tolerance",
+         "zone": null,
+         "area": 3939,
+         "kind": "building"
+        },
+        {
+         "key": "site:Ltyo30",
+         "reason": "area-out-of-tolerance",
+         "zone": null,
+         "area": 4646,
+         "kind": "building"
+        }
+       ],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "occupy": 13,
+        "retain": 14
+       },
+       "tiers": {
+        "1": 7,
+        "2": 6
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 13,
+        "min": 0.255,
+        "p50": 0.31,
+        "max": 1.115,
+        "inBand": 4,
+        "outBand": 9
+       },
+       "saveBytes": 947638,
+       "mapBytes": 10845,
+       "mapMode": "full",
+       "historyLen": 14,
+       "syncMs": {
+        "p50": 1.8,
+        "p95": 3.1
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 0.4
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": false,
+       "mode": "new",
+       "econHash": "6eb65f17a054720e"
+      }
+     ],
+     "ops": {
+      "buys": 45,
+      "starts": 45,
+      "merges": 0
+     },
+     "saveMs": {
+      "p50": 16.4,
+      "p95": 23.3
+     },
+     "ms": 65732,
      "jsErrors": []
     }
    },
