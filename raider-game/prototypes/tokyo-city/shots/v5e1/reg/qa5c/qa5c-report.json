@@ -1,0 +1,507 @@
+{
+ "section": "all",
+ "when": "2026-12-04T03:45:36.791Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "3e46b7c2f401af9a53c13f2dad6e64948dabf24deb6ee84156b6eb71cac3afe2",
+ "rev85": "cd350819-rev85-attached.html",
+ "rev85Sha": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683",
+ "results": [
+  {
+   "id": "G301",
+   "name": "旧セーブ（S.map なし・原本 rev85 で作成）：原本の経済ハッシュ＝読み込み後の経済ハッシュ。統合なしの現存案件は配置・未配置理由が完全一致、差は失われた履歴で説明できる統合案件だけで、その再構築は統合後面積・用途・経済ID・一意性・区画の重複なし・優先帯 0.5〜2 を満たす。独立 2 回の再構築で配置表が同一（lineage を除く）、lineage は一度だけ作られ再保存で安定。S.map のあるセーブは全エントリ・配置・lineage を維持",
+   "status": "成功",
+   "detail": {
+    "originalHasMap": false,
+    "importError": null,
+    "mode": "rebuilt-old-save",
+    "economy": {
+     "originalRev85": "0296508dcf344c12",
+     "afterLoad": "0296508dcf344c12",
+     "thisCopySameOps": "0296508dcf344c12",
+     "loadSame": true,
+     "copySame": true
+    },
+    "liveCompare": {
+     "diffs": [
+      {
+       "key": "site:Ltyo0",
+       "incremental": "tokyo.tama.r33/occupy",
+       "rebuilt": "tokyo.tama.r15/occupy",
+       "merged": true,
+       "firstCand": null,
+       "history": [],
+       "reason": "merged project: the pre-merge placement is history an old save does not hold"
+      }
+     ],
+     "unexplained": [],
+     "mergedKeys": [
+      "site:Ltyo1",
+      "site:Ltyo0"
+     ],
+     "mergedQuality": [
+      {
+       "key": "site:Ltyo0",
+       "cand": "tokyo.tama.r15",
+       "econArea": 6016,
+       "candArea": 6117,
+       "drawnArea": 6117,
+       "ratio": 1.017,
+       "inBand": true,
+       "zone": "res",
+       "candZone": "res",
+       "useOk": true,
+       "devId": 1
+      }
+     ],
+     "overlap": [],
+     "dupDevIds": [],
+     "dupKeys": [],
+     "ok": true
+    },
+    "determinism": {
+     "twoRebuildsSameTable": true
+    },
+    "lineage": {
+     "madeOnce": true,
+     "independentRebuildsDiffer": true
+    },
+    "withMapControl": {
+     "mode": "restored",
+     "entriesSame": true,
+     "placedSame": true,
+     "lineageKept": true,
+     "err": null
+    },
+    "evidenceLtyo0": [
+     {
+      "key": "site:Ltyo0",
+      "incremental": "tokyo.tama.r33/occupy",
+      "rebuilt": "tokyo.tama.r15/occupy",
+      "merged": true,
+      "firstCand": null,
+      "history": [],
+      "reason": "merged project: the pre-merge placement is history an old save does not hold"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G302",
+   "name": "S.map を取り除いた現行セーブ：経済は同じ、統合なしの現存案件は完全一致、差は統合案件だけで品質検査（面積・用途・経済ID・一意性・重複なし・優先帯）を満たす、独立 2 回の再構築で配置表が同一、新しい lineage を一度だけ作り再保存で安定（失われた履歴は作らない）",
+   "status": "成功",
+   "detail": {
+    "mode": "rebuilt-old-save",
+    "economySame": true,
+    "liveCompare": {
+     "diffs": [
+      {
+       "key": "site:Ltyo0",
+       "incremental": "tokyo.tama.r33/occupy",
+       "rebuilt": "tokyo.tama.r15/occupy",
+       "merged": true,
+       "firstCand": null,
+       "history": [],
+       "reason": "merged project: the pre-merge placement is history an old save does not hold"
+      }
+     ],
+     "unexplained": [],
+     "mergedKeys": [
+      "site:Ltyo1",
+      "site:Ltyo0"
+     ],
+     "mergedQuality": [
+      {
+       "key": "site:Ltyo0",
+       "cand": "tokyo.tama.r15",
+       "econArea": 6016,
+       "candArea": 6117,
+       "drawnArea": 6117,
+       "ratio": 1.017,
+       "inBand": true,
+       "zone": "res",
+       "candZone": "res",
+       "useOk": true,
+       "devId": 1
+      }
+     ],
+     "overlap": [],
+     "dupDevIds": [],
+     "dupKeys": [],
+     "ok": true
+    },
+    "determinism": {
+     "twoRebuildsSameTable": true
+    },
+    "lineage": {
+     "newLineage": true,
+     "stableAfterResave": true,
+     "independentRebuildsDiffer": true
+    },
+    "withMapControl": {
+     "mode": "restored",
+     "entriesSame": true,
+     "placedSame": true,
+     "lineageKept": true,
+     "err": null
+    }
+   }
+  },
+  {
+   "id": "G303",
+   "name": "現行の S.map を読み込み：割当表・配置・系統ID・経済が保存前と同一（restored）、増分と全体再計算が一致",
+   "status": "成功",
+   "detail": {
+    "mode": "restored",
+    "samePlacement": true,
+    "sameEntries": true,
+    "lineage": true,
+    "verify": {
+     "ok": true,
+     "same": true,
+     "placed": 2
+    }
+   }
+  },
+  {
+   "id": "G307",
+   "name": "再読み込み後に続けた 30 週が、再読み込みしなかった場合と同じ（経済ハッシュ・S.map の投影）",
+   "status": "成功",
+   "detail": {
+    "sameEconomy": true,
+    "sameProjection": true
+   }
+  },
+  {
+   "id": "G304",
+   "name": "未知の項目（S.map 直下・他都市・割当表・各エントリ・系統・経済側）を読み込み後も保持して書き戻す（restored で検証を通る）",
+   "status": "成功",
+   "detail": {
+    "mode": "restored",
+    "kept": {
+     "top": true,
+     "otherCity": true,
+     "table": true,
+     "entry": true,
+     "lineage": true,
+     "econ": true
+    }
+   }
+  },
+  {
+   "id": "G305",
+   "name": "壊れた地図データ（6 種）：経済は正常に読み込み、地図データは隔離して元のまま保存し続ける（上書きしない）・警告と書き出し（元データと同一）・「作り直す」はプレイヤーの確認後だけ（拒否なら変化なし）、作り直し後は検証を通る",
+   "status": "成功",
+   "detail": [
+    {
+     "name": "duplicate-parcel",
+     "importError": null,
+     "mode": "quarantined",
+     "reason": "duplicate-parcel:tokyo.tama.r33",
+     "warnKind": "quarantined",
+     "sameEconomy": true,
+     "keptAsIs": true,
+     "rawSame": true,
+     "declineKeeps": true,
+     "exportSame": true,
+     "afterConfirm": "regenerated",
+     "validAfter": true
+    },
+    {
+     "name": "unknown-parcel",
+     "importError": null,
+     "mode": "quarantined",
+     "reason": "unknown-parcel:site:Ltyo0",
+     "warnKind": "quarantined",
+     "sameEconomy": true,
+     "keptAsIs": true,
+     "rawSame": true,
+     "declineKeeps": true,
+     "exportSame": true,
+     "afterConfirm": "regenerated",
+     "validAfter": true
+    },
+    {
+     "name": "merge-cycle",
+     "importError": null,
+     "mode": "quarantined",
+     "reason": "merge-cycle:site:Ltyo0",
+     "warnKind": "quarantined",
+     "sameEconomy": true,
+     "keptAsIs": true,
+     "rawSame": true,
+     "declineKeeps": true,
+     "exportSame": true,
+     "afterConfirm": "regenerated",
+     "validAfter": true
+    },
+    {
+     "name": "wrong-type",
+     "importError": null,
+     "mode": "quarantined",
+     "reason": "alloc",
+     "warnKind": "quarantined",
+     "sameEconomy": true,
+     "keptAsIs": true,
+     "rawSame": true,
+     "declineKeeps": true,
+     "exportSame": true,
+     "afterConfirm": "regenerated",
+     "validAfter": true
+    },
+    {
+     "name": "not-an-object",
+     "importError": null,
+     "mode": "quarantined",
+     "reason": "not-an-object",
+     "warnKind": "quarantined",
+     "sameEconomy": true,
+     "keptAsIs": true,
+     "rawSame": true,
+     "declineKeeps": true,
+     "exportSame": true,
+     "afterConfirm": "regenerated",
+     "validAfter": true
+    },
+    {
+     "name": "bad-lineage",
+     "importError": null,
+     "mode": "quarantined",
+     "reason": "lineage",
+     "warnKind": "quarantined",
+     "sameEconomy": true,
+     "keptAsIs": true,
+     "rawSame": true,
+     "declineKeeps": true,
+     "exportSame": true,
+     "afterConfirm": "regenerated",
+     "validAfter": true
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "g301withMap": {
+   "mode": "restored",
+   "entriesSame": true,
+   "placedSame": true,
+   "lineageKept": true,
+   "err": null
+  },
+  "g301": {
+   "originalHasMap": false,
+   "importError": null,
+   "mode": "rebuilt-old-save",
+   "economy": {
+    "originalRev85": "0296508dcf344c12",
+    "afterLoad": "0296508dcf344c12",
+    "thisCopySameOps": "0296508dcf344c12",
+    "loadSame": true,
+    "copySame": true
+   },
+   "liveCompare": {
+    "diffs": [
+     {
+      "key": "site:Ltyo0",
+      "incremental": "tokyo.tama.r33/occupy",
+      "rebuilt": "tokyo.tama.r15/occupy",
+      "merged": true,
+      "firstCand": null,
+      "history": [],
+      "reason": "merged project: the pre-merge placement is history an old save does not hold"
+     }
+    ],
+    "unexplained": [],
+    "mergedKeys": [
+     "site:Ltyo1",
+     "site:Ltyo0"
+    ],
+    "mergedQuality": [
+     {
+      "key": "site:Ltyo0",
+      "cand": "tokyo.tama.r15",
+      "econArea": 6016,
+      "candArea": 6117,
+      "drawnArea": 6117,
+      "ratio": 1.017,
+      "inBand": true,
+      "zone": "res",
+      "candZone": "res",
+      "useOk": true,
+      "devId": 1
+     }
+    ],
+    "overlap": [],
+    "dupDevIds": [],
+    "dupKeys": [],
+    "ok": true
+   },
+   "determinism": {
+    "twoRebuildsSameTable": true
+   },
+   "lineage": {
+    "madeOnce": true,
+    "independentRebuildsDiffer": true
+   },
+   "withMapControl": {
+    "mode": "restored",
+    "entriesSame": true,
+    "placedSame": true,
+    "lineageKept": true,
+    "err": null
+   },
+   "evidenceLtyo0": [
+    {
+     "key": "site:Ltyo0",
+     "incremental": "tokyo.tama.r33/occupy",
+     "rebuilt": "tokyo.tama.r15/occupy",
+     "merged": true,
+     "firstCand": null,
+     "history": [],
+     "reason": "merged project: the pre-merge placement is history an old save does not hold"
+    }
+   ]
+  },
+  "g302": {
+   "mode": "rebuilt-old-save",
+   "economySame": true,
+   "liveCompare": {
+    "diffs": [
+     {
+      "key": "site:Ltyo0",
+      "incremental": "tokyo.tama.r33/occupy",
+      "rebuilt": "tokyo.tama.r15/occupy",
+      "merged": true,
+      "firstCand": null,
+      "history": [],
+      "reason": "merged project: the pre-merge placement is history an old save does not hold"
+     }
+    ],
+    "unexplained": [],
+    "mergedKeys": [
+     "site:Ltyo1",
+     "site:Ltyo0"
+    ],
+    "mergedQuality": [
+     {
+      "key": "site:Ltyo0",
+      "cand": "tokyo.tama.r15",
+      "econArea": 6016,
+      "candArea": 6117,
+      "drawnArea": 6117,
+      "ratio": 1.017,
+      "inBand": true,
+      "zone": "res",
+      "candZone": "res",
+      "useOk": true,
+      "devId": 1
+     }
+    ],
+    "overlap": [],
+    "dupDevIds": [],
+    "dupKeys": [],
+    "ok": true
+   },
+   "determinism": {
+    "twoRebuildsSameTable": true
+   },
+   "lineage": {
+    "newLineage": true,
+    "stableAfterResave": true,
+    "independentRebuildsDiffer": true
+   },
+   "withMapControl": {
+    "mode": "restored",
+    "entriesSame": true,
+    "placedSame": true,
+    "lineageKept": true,
+    "err": null
+   }
+  },
+  "g305": [
+   {
+    "name": "duplicate-parcel",
+    "importError": null,
+    "mode": "quarantined",
+    "reason": "duplicate-parcel:tokyo.tama.r33",
+    "warnKind": "quarantined",
+    "sameEconomy": true,
+    "keptAsIs": true,
+    "rawSame": true,
+    "declineKeeps": true,
+    "exportSame": true,
+    "afterConfirm": "regenerated",
+    "validAfter": true
+   },
+   {
+    "name": "unknown-parcel",
+    "importError": null,
+    "mode": "quarantined",
+    "reason": "unknown-parcel:site:Ltyo0",
+    "warnKind": "quarantined",
+    "sameEconomy": true,
+    "keptAsIs": true,
+    "rawSame": true,
+    "declineKeeps": true,
+    "exportSame": true,
+    "afterConfirm": "regenerated",
+    "validAfter": true
+   },
+   {
+    "name": "merge-cycle",
+    "importError": null,
+    "mode": "quarantined",
+    "reason": "merge-cycle:site:Ltyo0",
+    "warnKind": "quarantined",
+    "sameEconomy": true,
+    "keptAsIs": true,
+    "rawSame": true,
+    "declineKeeps": true,
+    "exportSame": true,
+    "afterConfirm": "regenerated",
+    "validAfter": true
+   },
+   {
+    "name": "wrong-type",
+    "importError": null,
+    "mode": "quarantined",
+    "reason": "alloc",
+    "warnKind": "quarantined",
+    "sameEconomy": true,
+    "keptAsIs": true,
+    "rawSame": true,
+    "declineKeeps": true,
+    "exportSame": true,
+    "afterConfirm": "regenerated",
+    "validAfter": true
+   },
+   {
+    "name": "not-an-object",
+    "importError": null,
+    "mode": "quarantined",
+    "reason": "not-an-object",
+    "warnKind": "quarantined",
+    "sameEconomy": true,
+    "keptAsIs": true,
+    "rawSame": true,
+    "declineKeeps": true,
+    "exportSame": true,
+    "afterConfirm": "regenerated",
+    "validAfter": true
+   },
+   {
+    "name": "bad-lineage",
+    "importError": null,
+    "mode": "quarantined",
+    "reason": "lineage",
+    "warnKind": "quarantined",
+    "sameEconomy": true,
+    "keptAsIs": true,
+    "rawSame": true,
+    "declineKeeps": true,
+    "exportSame": true,
+    "afterConfirm": "regenerated",
+    "validAfter": true
+   }
+  ]
+ }
+}
