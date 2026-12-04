@@ -26,9 +26,15 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - 分かったこと：直列でも平均 1.56 コアを使っており、4 コアでの理論上の短縮は約 2.5 倍（約 45 分）まで。qa4 の PERF-01 は 1 ページで 1,622 秒かかる単一の試験で、依存の鎖（qa3 → qa4 → qa5）の下限になる。30 分は届かない見込み。
 - 高速プランの初回試行（`shots/v5f/runs/fast-trial-1`、3 レーン）：同時実行が多すぎて各試験が 2 倍以上遅くなった。対策として依存の鎖以外のレーンの CPU 優先度を下げる指定（nice）を runner に追加済み（未試行）。
 
+### 2026-12-04 22:30 JST の状態
+
+- 5F：fast-trial-2 は完全回帰（241/0/3/3、49.8 分、説明のつかない差 0）。fast-final-2 は私が 6A の試験を並べて動かしたため無効（F2-03 失敗）。何も並べずに fast-final-3 を実行中。
+- F2-03 の原因を特定（rev85 の 2 秒ごとのセーブ再試行と、試験の別往復の読み取りの競合）。試験の修正は 6A の系統に入れた（5F の試験ファイルは不変）。
+- 6A：作業用の git worktree（スクラッチ内 `wt6a`）で実装し、ブランチに push 済み。NY の地図（プロファイル・地区・USA の素材・予備地 46）、2 都市のコーディネータ、都市切替、`tests/qa6a.js`、`docs/PHASE6A.md`（下書き）。
+
 ### 次の作業
 
-1. fast-trial-1 の結果を確認（verify、基準との比較 `node tests/qa-compare.js shots/v5f/runs/base-serial-1 shots/v5f/runs/fast-trial-1`）。
-2. `tests/run-plan.js` の fast を調整（鎖以外を nice 10、同時ブラウザ数を 4 前後に）して再試行。
-3. F5-01〜12（Fix1 ビルドでの F2 対照、故障注入、独立性、直列と並列の同等性、速度比較）、最終全回帰、`docs/PHASE5F.md`・`docs/HANDOFF-5F.md`・ZIP。
-4. ゲートを通ったら Phase 6A（`docs/NY-SPEC-GAP.md`、`docs/PHASE5E.md` §9 から）。
+1. fast-final-3 が終わったら：`node tests/qa-verify.js shots/v5f/runs/fast-final-3`、`node tests/qa-compare.js shots/v5f/runs/base-serial-1 shots/v5f/runs/fast-final-3`、PHASE5F §5 の表、5F ゲート判定、`tokyo-city-phase5f.zip`（原本 rev85 は入れない）・BUILD-INFO.txt・SHA256SUMS を作って Owner に送る。
+2. 本体の作業ツリーを `git pull --ff-only`（6A を取り込む）→ ビルド → 6A の全回帰（`--plan fast`、qa6a を含む、`TOKYO_REF_MAP` に 5F の地図）→ 6A 用 manifest（`docs/QA-MANIFEST-6A.json`）→ 6A ゲート。
+3. **全回帰の間は、他のブラウザ試験を同じ機械で動かさない**（同時 4 まで。fast-final-2 の教訓）。
+4. 6A を通ったら 6B（指示書 §4）。
