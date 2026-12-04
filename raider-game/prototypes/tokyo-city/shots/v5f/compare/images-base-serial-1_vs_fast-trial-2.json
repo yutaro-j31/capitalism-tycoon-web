@@ -1,0 +1,607 @@
+[
+ {
+  "file": "reg3/edge-west.jpg",
+  "pixelsOver24": 0.71071,
+  "note": ""
+ },
+ {
+  "file": "qa5b/accept-end.png",
+  "pixelsOver24": 0.46796,
+  "note": ""
+ },
+ {
+  "file": "IX-landscape.jpg",
+  "pixelsOver24": 0.03833,
+  "note": ""
+ },
+ {
+  "file": "IX-portrait.jpg",
+  "pixelsOver24": 0.02112,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-merge.jpg",
+  "pixelsOver24": 0.01751,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h08-4-completed-company-gone.png",
+  "pixelsOver24": 0.01547,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-before-bay.jpg",
+  "pixelsOver24": 0.01452,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h08-3-completed-before.png",
+  "pixelsOver24": 0.01439,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h06-390-ui.png",
+  "pixelsOver24": 0.0133,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-corporate.jpg",
+  "pixelsOver24": 0.01154,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-before-south.jpg",
+  "pixelsOver24": 0.01118,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-function.jpg",
+  "pixelsOver24": 0.01075,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-unplaced-list.jpg",
+  "pixelsOver24": 0.01037,
+  "note": ""
+ },
+ {
+  "file": "qa5b/eq-EQ2-map.png",
+  "pixelsOver24": 0.00923,
+  "note": ""
+ },
+ {
+  "file": "qa5b/eq-EQ1-map.png",
+  "pixelsOver24": 0.0084,
+  "note": ""
+ },
+ {
+  "file": "qa5b/c03-seed12345-w520.png",
+  "pixelsOver24": 0.00753,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h06-1280-ui.png",
+  "pixelsOver24": 0.00739,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h06-390-map.png",
+  "pixelsOver24": 0.00659,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g401-bank-loan.png",
+  "pixelsOver24": 0.00589,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-before-north.jpg",
+  "pixelsOver24": 0.00586,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g402-fallback-reason.png",
+  "pixelsOver24": 0.00575,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g401-hq-grp.png",
+  "pixelsOver24": 0.00551,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h08-2-company-gone-site-stands.png",
+  "pixelsOver24": 0.00494,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h06-1280-map.png",
+  "pixelsOver24": 0.00484,
+  "note": ""
+ },
+ {
+  "file": "qa5c/g324-tier2-site.png",
+  "pixelsOver24": 0.00443,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-before-mid.jpg",
+  "pixelsOver24": 0.00438,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h01-open.png",
+  "pixelsOver24": 0.00435,
+  "note": ""
+ },
+ {
+  "file": "qa5c/g313-evicted-warning.png",
+  "pixelsOver24": 0.00386,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-after-north.jpg",
+  "pixelsOver24": 0.00366,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g411-iPhone-390x844.png",
+  "pixelsOver24": 0.00303,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-after-max.jpg",
+  "pixelsOver24": 0.00273,
+  "note": ""
+ },
+ {
+  "file": "qa5c/g305-quarantine-warning.png",
+  "pixelsOver24": 0.00271,
+  "note": ""
+ },
+ {
+  "file": "reg3/nav-iphone-sheet.jpg",
+  "pixelsOver24": 0.00269,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h01-closed.png",
+  "pixelsOver24": 0.00242,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h08-1-building-before.png",
+  "pixelsOver24": 0.00226,
+  "note": ""
+ },
+ {
+  "file": "NAV-01-iphone-locked.jpg",
+  "pixelsOver24": 0.00214,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g411-landscape-844x390.png",
+  "pixelsOver24": 0.00211,
+  "note": ""
+ },
+ {
+  "file": "reg3/lm-tokyoStation.jpg",
+  "pixelsOver24": 0.00183,
+  "note": ""
+ },
+ {
+  "file": "qa5c/g313-refused.png",
+  "pixelsOver24": 0.00174,
+  "note": ""
+ },
+ {
+  "file": "qa5e/e06-map-lost-warning.png",
+  "pixelsOver24": 0.00147,
+  "note": ""
+ },
+ {
+  "file": "qa5e/e06-degraded-warning.png",
+  "pixelsOver24": 0.00136,
+  "note": ""
+ },
+ {
+  "file": "qa5b/b102-plan-preview.png",
+  "pixelsOver24": 0.00098,
+  "note": ""
+ },
+ {
+  "file": "NAV-01-desktop-plan.jpg",
+  "pixelsOver24": 0.00093,
+  "note": ""
+ },
+ {
+  "file": "qa5h/h01-never.png",
+  "pixelsOver24": 0.00063,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-before-max.jpg",
+  "pixelsOver24": 0.00063,
+  "note": ""
+ },
+ {
+  "file": "reg3/lm-tocho.jpg",
+  "pixelsOver24": 0.00059,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-overview.jpg",
+  "pixelsOver24": 0.0004,
+  "note": ""
+ },
+ {
+  "file": "reg3/lm-skytree.jpg",
+  "pixelsOver24": 0.00039,
+  "note": ""
+ },
+ {
+  "file": "reg3/lm-rainbow.jpg",
+  "pixelsOver24": 0.00027,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g411-iPhone-375x667.png",
+  "pixelsOver24": 0.00019,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g411-PC-1280x800.png",
+  "pixelsOver24": 0.00017,
+  "note": ""
+ },
+ {
+  "file": "reg3/lm-tokyoTower.jpg",
+  "pixelsOver24": 0.00015,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g411-iPad-820x1180.png",
+  "pixelsOver24": 0.00014,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-halt.jpg",
+  "pixelsOver24": 4e-05,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-before-west.jpg",
+  "pixelsOver24": 4e-05,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-build.jpg",
+  "pixelsOver24": 4e-05,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-panel.jpg",
+  "pixelsOver24": 2e-05,
+  "note": ""
+ },
+ {
+  "file": "LAND-13.jpg",
+  "pixelsOver24": 1e-05,
+  "note": ""
+ },
+ {
+  "file": "ENG-03-qa-hk.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "ENG-03-qa-hk-area.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-C-day-overview.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-C-day-mid.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-C-day-max.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-night-overview.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-night-mid.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-night-max.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-dusk-overview.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-dusk-mid.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-dusk-max.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-day-overview.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-day-mid.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-B-day-max.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-A-day-overview.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-A-day-mid.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/v-A-day-max.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/ui-portrait-iphone.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/ui-landscape-iphone.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/ui-ipad.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/nav-world.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/edge-north.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/d-tama.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/d-shinjuku.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/d-shibuya.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/d-nihonbashi.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/d-marunouchi.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/d-ginza.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "reg3/d-bay.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-before-overview.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-after-west.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-after-south.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-after-overview.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-after-mid.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5e/look/e09-after-bay.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g408-modal-over-map.png",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5d/g404-unplaced-in-game.png",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5b/b104-merge-screen.png",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5b/b101-buy-screen.png",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-sold-at-completion.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-psell.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "qa5/B0-RO-done.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "PERF-01.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "NAV-01-iphone-plan.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "NAV-01-desktop-locked.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-22.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-15.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-14.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-12.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-10.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-08-halt.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-07-frame.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-07-found.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-07-finish.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-07-done.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-05.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-03.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "LAND-01.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "IX-nowebgl.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "ENG-03-qa-ny.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "ENG-03-qa-ny-area.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "ENG-03-qa-ldn.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ },
+ {
+  "file": "ENG-03-qa-ldn-area.jpg",
+  "pixelsOver24": 0.0,
+  "note": ""
+ }
+]
