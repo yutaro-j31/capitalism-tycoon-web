@@ -18,7 +18,7 @@ const sha = f => { try { return crypto.createHash('sha256').update(fs.readFileSy
 const T = (id, name, status, detail) => { results.push({ id, name, status, detail }); fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), game: path.basename(GAME), gameSha: sha(GAME), mapSha: sha(MAP), results, extra }, null, 1)); console.log(id, status, name, '—', JSON.stringify(detail).slice(0, 700)); };
 const ok = (id, name, cond, detail) => T(id, name, cond ? '成功' : '失敗', detail);
 const stable = R.stable, H = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
-const LAUNCH = { args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] };
+const LAUNCH = { args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--enable-precise-memory-info'] };
 
 /* ---------- the map alone ---------- */
 async function mapPage(browser, file, city) {
@@ -48,6 +48,42 @@ async function mapTests(browser) {
   else { const t = await mapPage(browser, MAP, null), wt = await worldOf(t.p); await t.ctx.close(); const r = await mapPage(browser, REF, null), wr = await worldOf(r.p); await r.ctx.close();
     const dt = digest(wt.world), dr = digest(wr.world), diff = Object.keys(dr).filter(k => dt[k] !== dr[k]);
     ok('N02', '東京の生成結果が 5F と同一（全記録）', !diff.length && wt.layout === wr.layout && stable(wt.cands) === stable(wr.cands) && !t.errs.length, { ref: path.basename(REF), refSha: sha(REF), diff, layout: wt.layout, cands: wt.cands.length, digest: dt }); }
+}
+
+/* ---------- N12: the two cities side by side: look, load time, render budget, memory, touch E2E (iPhone / iPad sized viewports) ----------
+   SwiftShader (software GL in this container): triangles / draw calls / load seconds are this machine's numbers, NOT device FPS or device memory. */
+const VPS = { iphone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, ipad: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 } };
+async function lookTests(browser) {
+  const rows = {}, bad = [];
+  for (const city of ['tokyo', 'newyork']) for (const [vp, opt] of Object.entries(VPS)) {
+    const ctx = await browser.newContext(opt), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    const t0 = Date.now(); await p.goto('file://' + MAP + (city === 'tokyo' ? '' : '?city=' + city), { timeout: 180000 });
+    await p.waitForFunction(() => window.__cityReady || document.querySelector('#fatal:not([hidden])'), null, { timeout: 240000 }); const loadMs = Date.now() - t0;
+    const o = { loadMs, city: await p.evaluate(() => CityMap.getCity().cityId), fatal: await p.evaluate(() => !!document.querySelector('#fatal:not([hidden])')), perf: {} };
+    for (const n of ['overview', 'mid', 'max']) { await p.evaluate(n => window.__city.view(n), n); await p.waitForTimeout(900);
+      o.perf[n] = await p.evaluate(() => { const c = window.__city; c.render(); c.render(); const R = c.renderer.info.render; return { tris: R.triangles, calls: R.calls }; });
+      if (vp !== 'desktop' || n !== 'overview') await p.screenshot({ path: path.join(OUT, `n12-${city}-${vp}-${n}.jpg`), type: 'jpeg', quality: 78 }); }
+    await p.evaluate(() => window.__city.view('overview')); await p.waitForTimeout(600);
+    o.mem = await p.evaluate(() => { const i = window.__city.renderer.info; return { geometries: i.memory.geometries, textures: i.memory.textures, programs: (i.programs || []).length, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, dom: document.getElementsByTagName('*').length }; });
+    if (opt.hasTouch) { /* drag / pinch / tap a building, with Pointer Events as qa4 IX-01 does */
+      const cv = await p.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+      const ptr = (type, id, x, y) => p.evaluate(([type, id, x, y]) => document.querySelector('canvas').dispatchEvent(new PointerEvent(type, { pointerId: id, clientX: x, clientY: y, pointerType: 'touch', isPrimary: id === 1, bubbles: true, cancelable: true, buttons: type === 'pointerup' ? 0 : 1 })), [type, id, x, y]);
+      const cam = () => p.evaluate(() => JSON.parse(JSON.stringify(CityMap.camera())));
+      const c0 = await cam(); await ptr('pointerdown', 1, cv.x, cv.y); for (let i = 1; i <= 6; i++) await ptr('pointermove', 1, cv.x + i * 20, cv.y + i * 6); await ptr('pointerup', 1, cv.x + 120, cv.y + 36); await p.waitForTimeout(250); const c1 = await cam(); o.drag = c1.tx !== c0.tx || c1.tz !== c0.tz;
+      await ptr('pointerdown', 1, cv.x - 40, cv.y); await ptr('pointerdown', 2, cv.x + 40, cv.y); for (let i = 1; i <= 5; i++) { await ptr('pointermove', 1, cv.x - 40 - i * 15, cv.y); await ptr('pointermove', 2, cv.x + 40 + i * 15, cv.y); } await ptr('pointerup', 1, cv.x - 115, cv.y); await ptr('pointerup', 2, cv.x + 115, cv.y); await p.waitForTimeout(250); const c2 = await cam(); o.pinch = c2.span < c1.span;
+      await p.evaluate(() => window.__city.view('mid')); await p.waitForTimeout(900);
+      /* a point on screen whose pick is a building (scan a grid), then a real touch tap there must select it */
+      const hit = await p.evaluate(() => { const c = window.__city; c.render(); const W = innerWidth, Hh = innerHeight; for (let gy = 0.35; gy <= 0.65; gy += 0.05) for (let gx = 0.3; gx <= 0.7; gx += 0.05) { const x = Math.round(W * gx), y = Math.round(Hh * gy), el = document.elementFromPoint(x, y); if (!el || el.tagName !== 'CANVAS') continue; const id = c.pickAt(x, y); if (id) return { x, y, id }; } return null; });
+      if (hit) { await p.touchscreen.tap(hit.x, hit.y); await p.waitForTimeout(700); }
+      o.tap = hit && await p.evaluate(id => { const s = CityMap.selected; return { want: id, got: s && (s.id || s.parcelId || s.facilityId) || null, open: !!s, panel: !!document.querySelector('#panel:not([hidden])') }; }, hit.id);
+      await p.screenshot({ path: path.join(OUT, `n12-${city}-${vp}-tap.jpg`), type: 'jpeg', quality: 78 });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(300); o.closed = await p.evaluate(() => !CityMap.selected); }
+    o.errs = errs.slice(0, 3); await ctx.close(); rows[city + '/' + vp] = o;
+    const budget = n => n === 'max' ? 500000 : 300000, over = Object.entries(o.perf).filter(([n, r]) => r.tris > budget(n) || r.calls > 225).map(([n, r]) => n + ':' + r.tris + '/' + r.calls);
+    const fail = [o.fatal && 'fatal', o.city !== city && 'city', over.length && 'budget ' + over, errs.length && 'errors', opt.hasTouch && !o.drag && 'drag', opt.hasTouch && !o.pinch && 'pinch', opt.hasTouch && !(o.tap && o.tap.open) && 'tap', opt.hasTouch && !o.closed && 'close'].filter(Boolean);
+    if (fail.length) bad.push(city + '/' + vp + ': ' + fail.join(', ')); }
+  ok('N12', '2 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（30 万・50 万・225 以内、E09 と同じ予算）・メモリ（ジオメトリ・テクスチャ・JS ヒープ）・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）',
+    !bad.length, { bad, rows, shots: 'n12-{tokyo,newyork}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg', note: 'SwiftShader software rendering in a container; not device numbers' });
 }
 
 /* ---------- the game copy ---------- */
@@ -195,7 +231,7 @@ async function uiTests(browser) {
 
 (async () => {
   const browser = await chromium.launch(LAUNCH);
-  try { if (on('map')) await mapTests(browser); if (on('game')) await gameTests(browser); if (on('ui')) await uiTests(browser); if (on('long')) await longTest(browser); }
+  try { if (on('map')) await mapTests(browser); if (on('look')) await lookTests(browser); if (on('game')) await gameTests(browser); if (on('ui')) await uiTests(browser); if (on('long')) await longTest(browser); }
   catch (e) { T('N99', '試験の実行', '失敗', { error: String(e && e.stack || e).slice(0, 600) }); }
   await browser.close();
   const bad = results.filter(r => r.status === '失敗').length; console.log('qa6a', results.length, 'tests,', bad, 'failed'); process.exit(bad ? 1 : 0);
