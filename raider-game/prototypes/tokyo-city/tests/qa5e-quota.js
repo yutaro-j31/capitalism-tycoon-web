@@ -12,21 +12,28 @@
    - trace: a full dump of localStorage after every successful setItem / removeItem (each one is a write boundary where the page could be killed). */
 const path = require('path');
 
-const QLIB = `window.__q = (() => { const P = Storage.prototype, rSet = P.setItem, rRem = P.removeItem; let cap = null, rules = [], remFail = [], trace = null; const log = [];
-  const used = s => { let n = 0; for (let i = 0; i < s.length; i++) { const k = s.key(i); n += k.length + (s.getItem(k) || '').length; } return n; };
-  const mk = e => e === 'quota' ? new DOMException('quota exceeded (QA)', 'QuotaExceededError') : e === 'security' ? new DOMException('write refused (QA)', 'SecurityError') : new Error('disk I/O error (QA)');
+const QLIB = `window.__q = (() => { const P = Storage.prototype, rSet = P.setItem, rRem = P.removeItem, rGet = P.getItem; let cap = null, rules = [], remFail = [], getRules = [], trace = null; const log = [];
+  const used = s => { let n = 0; for (let i = 0; i < s.length; i++) { const k = s.key(i); n += k.length + (rGet.call(s, k) || '').length; } return n; };
+  const mk = e => e === 'quota' ? new DOMException('quota exceeded (QA)', 'QuotaExceededError') : e === 'security' ? new DOMException('write refused (QA)', 'SecurityError') : e === 'security-quota-msg' ? new DOMException('storage quota is not accessible in this context (QA)', 'SecurityError') : new Error('disk I/O error (QA)');
   const isStub = v => { try { const m = JSON.parse(v).map; return !!(m && m.evicted && !m.alloc); } catch (e) { return false; } };
-  const hit = (r, k, v) => (r.key === k || (r.prefix != null && k.indexOf(r.prefix) === 0)) && (r.max == null || v.length > r.max) && (!r.when || (r.when === 'stub') === isStub(v)) && (r.n == null || r.n > 0);
-  const dump = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = localStorage.getItem(k); } return o; };
+  /* what a body text is: a stub naming a copy / naming none, a full body whose history was trimmed, a full body (Fix2 injection points) */
+  const cls = v => { try { const m = JSON.parse(v).map; if (m && m.evicted && !m.alloc) return m.evicted.tx ? 'stub-copy' : 'stub-nocopy'; const c = m && m.alloc && m.alloc.tyo; return c && Array.isArray(c.history) && !c.history.length ? 'trimmed' : 'full'; } catch (e) { return 'other'; } };
+  const whenOK = (r, v) => !r.when || (r.when === 'stub' ? isStub(v) : r.when === 'full' ? !isStub(v) : cls(v) === r.when);
+  const hit = (r, k, v) => (r.key === k || (r.prefix != null && k.indexOf(r.prefix) === 0)) && (r.max == null || v.length > r.max) && whenOK(r, v) && (r.n == null || r.n > 0);
+  const dump = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = rGet.call(localStorage, k); } return o; };
   P.setItem = function (k, v) { v = String(v); if (this === localStorage) {
       for (const r of rules) if (hit(r, k, v)) { if (r.n != null) r.n--; log.push({ op: 'set', k, len: v.length, fail: r.error }); throw mk(r.error); }
-      if (cap != null) { const old = this.getItem(k), need = used(this) - (old == null ? 0 : k.length + old.length) + k.length + v.length; if (need > cap) { log.push({ op: 'set', k, len: v.length, fail: 'quota(origin ' + need + '>' + cap + ')' }); throw mk('quota'); } } }
-    const r = rSet.call(this, k, v); if (this === localStorage) { log.push({ op: 'set', k, len: v.length }); if (trace) trace.push({ after: 'set ' + k, s: dump() }); } return r; };
+      if (cap != null) { const old = rGet.call(this, k), need = used(this) - (old == null ? 0 : k.length + old.length) + k.length + v.length; if (need > cap) { log.push({ op: 'set', k, len: v.length, fail: 'quota(origin ' + need + '>' + cap + ')' }); throw mk('quota'); } } }
+    const r = rSet.call(this, k, v); if (this === localStorage) { for (const g of getRules) g.fresh[k] = 1; log.push({ op: 'set', k, len: v.length }); if (trace) trace.push({ after: 'set ' + k, s: dump() }); } return r; };
   P.removeItem = function (k) { if (this === localStorage) for (const r of remFail) if (r.key === k || (r.prefix != null && k.indexOf(r.prefix) === 0)) { log.push({ op: 'rem', k, fail: 'security' }); throw mk('security'); }
     const r = rRem.call(this, k); if (this === localStorage) { log.push({ op: 'rem', k }); if (trace) trace.push({ after: 'rem ' + k, s: dump() }); } return r; };
+  /* read-back failures: only for a key written AFTER the rule was armed (the new copy of the save under test), never for copies that were already there */
+  P.getItem = function (k) { if (this === localStorage) for (const g of getRules) if (k.indexOf(g.prefix) === 0 && g.fresh[k]) { log.push({ op: 'get', k, fail: g.mode }); if (g.mode === 'refuse') throw mk('security'); if (g.mode === 'missing') return null; const t = rGet.call(this, k);
+      if (g.mode === 'corrupt') return t.slice(0, t.length >> 1); const o = JSON.parse(t); o.week += 1; return JSON.stringify(o); }
+    return rGet.call(this, k); };
   const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };
-  return { cap(n) { cap = n; }, rule(r) { rules.push(Object.assign({}, r)); }, remFail(r) { remFail.push(r); }, off() { cap = null; rules = []; remFail = []; }, used: () => used(localStorage),
-    keys: () => Object.keys(dump()).sort().map(k => { const v = localStorage.getItem(k); return { k, len: v.length, h: fnv(v) }; }), traceOn() { trace = [{ after: 'start', s: dump() }]; }, traceOff() { const t = trace; trace = null; return t; },
+  return { cap(n) { cap = n; }, rule(r) { rules.push(Object.assign({}, r)); }, remFail(r) { remFail.push(r); }, getRule(r) { getRules.push({ prefix: r.prefix, mode: r.mode, fresh: {} }); }, off() { cap = null; rules = []; remFail = []; getRules = []; }, used: () => used(localStorage),
+    keys: () => Object.keys(dump()).sort().map(k => { const v = rGet.call(localStorage, k); return { k, len: v.length, h: fnv(v) }; }), traceOn() { trace = [{ after: 'start', s: dump() }]; }, traceOff() { const t = trace; trace = null; return t; },
     log: () => log.splice(0), dump, fnv }; })();`;
 
 module.exports = async function quotaSection(browser, H) {
@@ -83,14 +90,184 @@ module.exports = async function quotaSection(browser, H) {
   /* E06a / E06b / E06c: A saved with its copy; B fails in different ways -> after a restart A comes back whole */
   const aThenB = async (id, failB) => { const g = await fromBase(); let p = g.p; const K = await KEY(p);
     await stepN(p, 1); const tA = await tight(p); await save(p); const A = await genOf(p), sA = await status(p), kA = await keys(p); await p.evaluate(() => window.__q.off());
-    await stepN(p, 1); const rsBefore = (await econ(p)).rs; await p.evaluate(() => window.__q.log()); await failB(p, K); let threw = null; try { await save(p); } catch (e) { threw = String(e).slice(0, 120); }
-    const sB = await status(p), kB = await keys(p), B = await genOf(p), qlog = await p.evaluate(() => window.__q.log()), tB = await toast(p), rsAfter = (await econ(p)).rs;
+    await stepN(p, 1); const rsBefore = (await econ(p)).rs; await p.evaluate(() => window.__q.log()); const setup = await failB(p, K); let threw = null, qlog = [], saved = null;
+    const histBefore = await p.evaluate(() => { const m = window.__atlas.S.map; return m && m.alloc && m.alloc.tyo ? (m.alloc.tyo.history || []).length : null; });
+    try { [saved, qlog] = await p.evaluate(() => { const r = window.__atlas.save(); return [r, window.__q.log()]; }); } catch (e) { threw = String(e).slice(0, 120); }
+    const sB = await status(p), kB = await keys(p), B = await genOf(p), tB = await toast(p), rsAfter = (await econ(p)).rs;
+    const xB = await p.evaluate(() => { const w = document.getElementById('b5warn'), S = window.__atlas.S, m = S.map, exp = window.__atlasMap.recoveryText(), e = exp ? JSON.parse(exp) : null, body = window.__q.dump()[window.__atlas.SAVE_KEY]; let sw = null; try { sw = JSON.parse(body).week; } catch (x) {}
+      return { warn: w && !w.hidden ? w.dataset.kind : null, cause: w && !w.hidden ? w.dataset.cause || null : null, warnText: w && !w.hidden ? w.textContent.slice(0, 220) : null, memMapFull: !!(m && m.alloc && !m.evicted), histMem: m && m.alloc && m.alloc.tyo ? (m.alloc.tyo.history || []).length : null, week: S.week, storedWeek: sw,
+        exportWeek: e ? e.week : null, exportIsMemoryMap: !!e && JSON.stringify(e.map) === JSON.stringify(m) }; }); xB.histBefore = histBefore;
     const r2 = await relaunch(g, p); p = r2.p; const back = await restoredAs(p, { A, B }), kR = await keys(p);
-    const row = { tight: tA, A: { write: lw(sA), recKeys: recKeys(kA, K) }, B: { write: lw(sB), recKeys: recKeys(kB, K), toast: tB, threw, rngUntouched: rsBefore === rsAfter, ops: qlog.filter(x => x.k.indexOf(K) === 0).map(x => x.op + ' ' + x.k.slice(K.length) + (x.fail ? ' FAIL ' + x.fail : '')) },
+    const row = { tight: tA, setup: setup || null, A: { write: lw(sA), recKeys: recKeys(kA, K) }, B: { saved, write: lw(sB), failure: sB.lastWrite.failure === undefined ? undefined : sB.lastWrite.failure, newCopy: sB.lastWrite.newCopy === undefined ? undefined : sB.lastWrite.newCopy, thrown: sB.lastWrite.error || null /* the error write() threw, as recorded by write() itself: rev85's save() catches it and shows its toast */, x: xB, recKeys: recKeys(kB, K), toast: tB, threw, rngUntouched: rsBefore === rsAfter, ops: qlog.filter(x => x.k.indexOf(K) === 0).map(x => x.op + ' ' + x.k.slice(K.length) + (x.fail ? ' FAIL ' + x.fail : '')) },
       restart: back, keysAfterRestart: recKeys(kR, K), bodyValid: await bodyOK(p), errs: r2.errs.slice(0, 3), keyList: { afterA: kA, afterB: kB, afterRestart: kR } };
     await g.ctx.close(); return row; };
   const aOK = r => r.A.write.map === 'recovery-copy' && r.B.write.economy === 'not-saved' && r.B.write.previous && r.B.write.previous.kept === true && r.B.write.previous.week === r.restart.week
     && r.restart.econ === 'A' && r.restart.map === 'A' && r.restart.mode === 'restored-from-recovery' && r.bodyValid && !r.errs.length && r.B.rngUntouched;
+
+  /* ================= Phase 5E Fix2: F2-01 … F2-12 (instruction §4) =================
+     Each check records { core, report }: `core` is black-box behaviour (what was written in which order, what a restart reads back); `report` is the
+     Fix2 reporting surface (lastWrite.failure / newCopy, the not-saved strip, the thrown error name). The pre-fix build has no such fields, so on that
+     build `report` is always false; the before/after comparison of BUG-01 / BUG-02 is `core` (F2-01, F2-04).
+     Injection points (all on Storage.prototype of the page, localStorage only): setItem rules by key / prefix and by what the text is (full body, body with
+     its history trimmed, stub naming a copy, stub naming no copy), an origin-wide cap, getItem rules on the copy prefix (read-back), removeItem refusal.
+     Rules are NOT count-limited: the game retries a failed save every 2 s, and the retry must meet the same condition. */
+  const f2 = async () => {
+    const seq = r => r.B.write.tries.join(' > ');
+    const bodySets = r => r.B.ops.filter(x => /^set $|^set  FAIL/.test(x)), copySets = r => r.B.ops.filter(x => /^set _maprec\./.test(x));
+    const stubTried = r => r.B.write.tries.some(x => /^economy-only/.test(x));
+    const recSame = r => stable(r.keyList.afterA.filter(x => x.k.indexOf('_maprec') >= 0)) === stable(r.keyList.afterB.filter(x => x.k.indexOf('_maprec') >= 0)); /* same keys, same bytes (hash) */
+    const fl = (r, stage, kind) => !!r.B.failure && r.B.failure.stage === stage && r.B.failure.kind === kind;
+    const NAME = { quota: 'QuotaExceededError', refused: 'SecurityError', verify: 'MapCopyVerifyError', error: 'Error' };
+    const rep = (r, stage, kind) => fl(r, stage, kind) && !!r.B.thrown && r.B.thrown.name === NAME[kind] && r.B.x.warn === 'not-saved' && r.B.x.cause === kind && /セーブに失敗/.test(r.B.toast);
+    const mem = r => r.B.x.memMapFull && r.B.x.histMem === r.B.x.histBefore && r.B.x.exportWeek === r.B.x.week && r.B.x.exportIsMemoryMap; /* memory keeps B's whole map; the manual export is B's */
+    const chk = (id, title, core, report, d) => ok(id, title, !!core && !!report, Object.assign({ verdict: { core: !!core, report: !!report } }, d));
+    /* an ORIGIN-WIDE cap (no per-key rule). room = free space before B's save. lo/hi are measured from B's own texts:
+       'bug01': the new copy fits (room >= copy) but the stub naming it does not fit beside it (room < copy + d), d = stub(B) - body(A) in storage;
+       'copyQuota': not even the copy fits (room < copy), the economy alone does (room >= d). The full and history-trimmed bodies do not fit in either. */
+    const capFor = (p, how) => p.evaluate(how => { const K = window.__atlas.SAVE_KEY, o = JSON.parse(window.__atlas.exportText()), full = JSON.stringify(o).length, map = JSON.stringify(o.map).length, hist = JSON.stringify(o.map.alloc.tyo.history || []).length;
+      const old = (localStorage.getItem(K) || '').length, used = window.__q.used();
+      const ev = { v: 2, tx: '0123456789abcdef', week: o.week, gen: o.map.saved ? o.map.saved.gen : 0, reason: 'quota', bytes: map, mapHash: '0123456789abcdef', recovery: 'copy' };
+      const stubMap = JSON.stringify({ schemaVersion: 1, lineage: o.map.lineage, cities: o.map.cities, evicted: ev }).length, stub = full - map + stubMap, copy = (K + '_maprec.0123456789abcdef').length + map + JSON.stringify({ kind: 'atlas-map-recovery', v: 2, tx: ev.tx, saveKey: K, at: Date.now(), lineage: o.map.lineage, week: o.week, gen: ev.gen, mapHash: ev.mapHash, map: 0 }).length;
+      const d = stub - old, trimmed = full - hist - old; let lo, hi;
+      if (how === 'bug01') { lo = copy; hi = Math.min(copy + d, trimmed); } else { lo = Math.max(d, 0); hi = Math.min(copy, trimmed); }
+      const m = { how, units: 'UTF-16 code units, key + value over every key of the origin', used, bodyInStorage: old, fullB: full, mapB: map, historyB: hist, stubB: stub, copyB: copy, d, lo, hi };
+      if (hi - lo < 300) { m.error = 'window too small'; return m; } m.room = Math.round((lo + hi) / 2); m.cap = used + m.room; window.__q.cap(m.cap); return m; }, how);
+    const bodyFull = (p, K) => tight(p); /* per-key: a body above "economy + 400" is refused with quota, a stub fits (as E06) */
+    const R2 = {}; extra.f2 = R2;
+    const runF = async (id, fn) => { try { await fn(); } catch (e) { R2[id] = Object.assign(R2[id] || {}, { exception: String(e && e.stack || e).slice(0, 600) }); } };
+    const bSaved = r => r.B.write.economy === 'saved' && r.B.write.map === 'lost' && r.B.x.warn === 'evicted-lost' && r.restart.econ === 'B' && r.restart.mode === 'degraded' && r.restart.map === 'provisional' && r.restart.provisionalEquals !== 'A' && r.restart.warn === 'degraded' && r.bodyValid && !r.errs.length && r.B.rngUntouched;
+
+    /* F2-01 (BUG-01) */
+    await runF('F2-01', async () => { R2['F2-01'] = await aThenB('F2-01', async p => capFor(p, 'bug01')); });
+    { const r = R2['F2-01']; chk('F2-01', 'BUG-01：origin 総量の上限で、B の控えは書けるが控えつきの本体は入らない → 控えを取り下げ、控えなしの経済のみを再試行して B の経済を保存（地図は「保存できていない」と明示、A の地図と取り違えない）',
+      r && !r.exception && !r.setup.error && seq(r) === 'full:quota > history-trimmed:quota > recovery-copy:ok > economy-only:quota > new-copy-taken-back:ok > economy-only-no-copy:ok' && bSaved(r) && !r.keysAfterRestart.length && r.B.x.exportWeek === r.B.x.week,
+      r && !r.exception && r.B.failure === null && !r.B.thrown && r.B.newCopy && r.B.newCopy.takenBack === true && r.B.newCopy.orphan === null, r); }
+
+    /* F2-02 */
+    await runF('F2-02', async () => { R2['F2-02'] = await aThenB('F2-02', async (p, K) => { await p.evaluate(K => window.__q.rule({ key: K, when: 'stub-nocopy', error: 'quota' }), K); return capFor(p, 'bug01'); }); });
+    { const r = R2['F2-02']; chk('F2-02', 'F2-01 と同じ条件で、控えを取り下げても B の本体が入らない → 再試行も容量不足で失敗、A の経済と地図全体が戻る、B は未保存、原因は容量不足',
+      r && !r.exception && !r.setup.error && seq(r) === 'full:quota > history-trimmed:quota > recovery-copy:ok > economy-only:quota > new-copy-taken-back:ok > economy-only-no-copy:quota' && aOK(r) && recSame(r) && mem(r),
+      r && !r.exception && rep(r, 'economy-only-no-copy', 'quota') && r.B.newCopy.takenBack === true, r); }
+
+    /* F2-03 */
+    await runF('F2-03', async () => { R2['F2-03'] = {
+      capNoRoom: await aThenB('F2-03', async (p, K) => { await p.evaluate(K => window.__q.remFail({ prefix: K + '_maprec' }), K); return capFor(p, 'bug01'); }),
+      retryFits: await aThenB('F2-03', async (p, K) => { await p.evaluate(K => { window.__q.remFail({ prefix: K + '_maprec' }); window.__q.rule({ key: K, when: 'stub-copy', error: 'quota' }); }, K); return bodyFull(p, K); }) }; });
+    { const r = R2['F2-03'], a = r && r.capNoRoom, b = r && r.retryFits, orphanOf = x => x.B.newCopy && x.B.newCopy.orphan;
+      chk('F2-03', '控えつき本体が容量不足 → 新しい控えの削除にも失敗：削除の失敗は原因（容量不足）を上書きしない。再試行は控えを名指ししない本体だけ。(a) 空きが戻らず再試行も容量不足 → A が戻る (b) 再試行が入る → B の経済を保存。残った控えは孤立として別に記録し、どの世代の地図としても読まれない',
+        r && !r.exception && !a.setup.error && seq(a) === 'full:quota > history-trimmed:quota > recovery-copy:ok > economy-only:quota > new-copy-taken-back:refused > economy-only-no-copy:quota' && aOK(a) && a.B.recKeys.length === a.A.recKeys.length + 1
+          && seq(b) === 'full:quota > history-trimmed:quota > recovery-copy:ok > economy-only:quota > new-copy-taken-back:refused > economy-only-no-copy:ok' && bSaved(b),
+        r && !r.exception && rep(a, 'economy-only-no-copy', 'quota') && a.B.newCopy.takenBack === false && a.B.newCopy.takeBackError.kind === 'refused' && !!orphanOf(a) && a.B.recKeys.some(k => orphanOf(a).endsWith(k))
+          && b.B.failure === null && b.B.newCopy.takenBack === false && !!orphanOf(b) && b.B.write.cleanup && b.B.write.cleanup.failed.length > 0, r); }
+
+    /* F2-04 (BUG-02) */
+    await runF('F2-04', async () => { R2['F2-04'] = await aThenB('F2-04', async (p, K) => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'security' }), K); return bodyFull(p, K); }); });
+    { const r = R2['F2-04']; chk('F2-04', 'BUG-02：経済のみの本体は書ける状態で、控えの書き込みが SecurityError → 経済のみの保存を試みず停止。A の経済と地図全体が戻る、B は未保存、原因は「拒否」',
+      r && !r.exception && seq(r) === 'full:quota > history-trimmed:quota > recovery-copy:refused' && !stubTried(r) && bodySets(r).length === 2 && bodySets(r).every(x => /FAIL/.test(x)) && aOK(r) && recSame(r) && mem(r),
+      r && !r.exception && rep(r, 'recovery-copy', 'refused') && r.B.newCopy.written === false, r); }
+
+    /* F2-05 */
+    await runF('F2-05', async () => { R2['F2-05'] = await aThenB('F2-05', async (p, K) => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'error' }), K); return bodyFull(p, K); }); });
+    { const r = R2['F2-05']; chk('F2-05', '控えの書き込みがその他の I/O エラー → 停止、A を保持、原因は「エラー」（容量不足でも拒否でもない）',
+      r && !r.exception && seq(r) === 'full:quota > history-trimmed:quota > recovery-copy:error' && !stubTried(r) && aOK(r) && recSame(r) && mem(r), r && !r.exception && rep(r, 'recovery-copy', 'error'), r); }
+
+    /* F2-06 */
+    await runF('F2-06', async () => { const o = {}; for (const mode of ['missing', 'differs', 'corrupt', 'refuse']) o[mode] = await aThenB('F2-06', async (p, K) => { await p.evaluate(([K, mode]) => window.__q.getRule({ prefix: K + '_maprec', mode }), [K, mode]); return bodyFull(p, K); }); R2['F2-06'] = o; });
+    { const r = R2['F2-06'], want = { missing: 'read-back-missing', differs: 'read-back-differs', corrupt: 'read-back-differs', refuse: 'read-back-refused' }, each = f => r && !r.exception && Object.keys(want).every(m => r[m] && f(r[m], m));
+      chk('F2-06', '控えは書けたが読み戻しで (1) 無い (2) 中身が違う (3) 壊れている (4) 読み取り拒否 → それぞれ検証失敗として停止（経済のみの保存を試みない）、確認できなかった新しい控えだけ片付け、A を保持',
+        each((x, m) => seq(x) === 'full:quota > history-trimmed:quota > recovery-copy:verify(' + want[m] + ') > new-copy-taken-back:ok' && !stubTried(x) && copySets(x).length === 1 && aOK(x) && recSame(x) && mem(x)),
+        each(x => rep(x, 'recovery-copy-verify', 'verify') && x.B.newCopy.written === true && x.B.newCopy.verified === false && x.B.newCopy.takenBack === true && x.B.newCopy.orphan === null), r); }
+
+    /* F2-07 */
+    await runF('F2-07', async () => { const mk = (err, rem) => aThenB('F2-07', async (p, K) => { await p.evaluate(([K, err, rem]) => { window.__q.rule({ key: K, when: 'stub', error: err }); if (rem) window.__q.remFail({ prefix: K + '_maprec' }); }, [K, err, rem]); return bodyFull(p, K); });
+      R2['F2-07'] = { security: await mk('security'), error: await mk('error'), securityQuotaWords: await mk('security-quota-msg'), securityCleanupFails: await mk('security', true) }; });
+    { const r = R2['F2-07'], K4 = { security: 'refused', error: 'error', securityQuotaWords: 'refused', securityCleanupFails: 'refused' }, each = f => r && !r.exception && Object.keys(K4).every(m => r[m] && f(r[m], m));
+      chk('F2-07', '控えつきの本体が SecurityError／その他のエラー（メッセージに quota の語を含む SecurityError も）→ 再試行しない、A を保持。新しい控えの片付けが成功しても失敗しても原因は変わらない',
+        each((x, m) => seq(x) === 'full:quota > history-trimmed:quota > recovery-copy:ok > economy-only:' + K4[m] + ' > new-copy-taken-back:' + (m === 'securityCleanupFails' ? 'refused' : 'ok') && aOK(x) && mem(x) && (m === 'securityCleanupFails' ? x.B.recKeys.length === x.A.recKeys.length + 1 : recSame(x))),
+        each((x, m) => rep(x, 'economy-only', K4[m]) && x.B.newCopy.takenBack === (m !== 'securityCleanupFails') && (m === 'securityCleanupFails' ? !!x.B.newCopy.orphan && x.B.newCopy.takeBackError.kind === 'refused' : x.B.newCopy.orphan === null)), r); }
+
+    /* F2-08 */
+    await runF('F2-08', async () => { const atFull = err => aThenB('F2-08', (p, K) => p.evaluate(([K, err]) => { window.__q.rule({ key: K, error: err }); return { rule: 'body: ' + err }; }, [K, err]));
+      const atTrim = err => aThenB('F2-08', async (p, K) => { await p.evaluate(([K, err]) => window.__q.rule({ key: K, when: 'trimmed', error: err }), [K, err]); return bodyFull(p, K); });
+      R2['F2-08'] = { fullSecurity: await atFull('security'), fullError: await atFull('error'), fullSecurityQuotaWords: await atFull('security-quota-msg'), trimSecurity: await atTrim('security'), trimError: await atTrim('error') }; });
+    { const r = R2['F2-08'], W = { fullSecurity: ['full', 'refused'], fullError: ['full', 'error'], fullSecurityQuotaWords: ['full', 'refused'], trimSecurity: ['history-trimmed', 'refused'], trimError: ['history-trimmed', 'error'] }, each = f => r && !r.exception && Object.keys(W).every(m => r[m] && f(r[m], W[m]));
+      chk('F2-08', '完全保存／履歴を削った保存の段階で容量不足以外の失敗（拒否・その他・quota の語を含む拒否）→ 以降の段階へ進まない（控えも経済のみも書かない）、A を保持、履歴は記憶上に戻る',
+        each((x, w) => seq(x) === (w[0] === 'full' ? 'full:' + w[1] : 'full:quota > history-trimmed:' + w[1]) && !copySets(x).length && !stubTried(x) && aOK(x) && recSame(x) && mem(x) && x.B.x.histBefore > 0),
+        each((x, w) => rep(x, w[0], w[1]) && x.B.newCopy === null), r); }
+
+    /* F2-09 */
+    await runF('F2-09', async () => { R2['F2-09'] = { rule: await aThenB('F2-09', async (p, K) => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'quota' }), K); return bodyFull(p, K); }), originCap: await aThenB('F2-09', async p => capFor(p, 'copyQuota')) }; });
+    { const r = R2['F2-09'], each = f => r && !r.exception && ['rule', 'originCap'].every(m => r[m] && f(r[m]));
+      chk('F2-09', '控えの書き込みが本当の容量不足（控えのキーへの規則／origin 総量の上限）→ 従来どおり B の経済のみを保存、「地図は保存できていない」警告と書き出し、再起動は明示の縮退（A の控えを B の地図にしない）',
+        each(x => !x.setup.error && seq(x) === 'full:quota > history-trimmed:quota > recovery-copy:quota > economy-only:ok' && bSaved(x) && x.B.x.exportWeek === x.B.x.week && x.B.x.exportIsMemoryMap),
+        each(x => x.B.failure === null && x.B.newCopy && x.B.newCopy.written === false && x.B.newCopy.orphan === null), r); }
+
+    /* F2-10: after the F2-01 / F2-04 failures, space / permission comes back */
+    await runF('F2-10', async () => { const one = async arm => { const g = await fromBase(); let p = g.p; const K = await KEY(p);
+        await stepN(p, 1); await tight(p); await save(p); const txA = (await status(p)).lastWrite.tx; await p.evaluate(() => window.__q.off());
+        const bak = await p.evaluate(() => window.__atlas.backupSave()), bakText = await p.evaluate(K => localStorage.getItem(K + '_bak'), K); /* the game's own backup now refers to A's copy */
+        await stepN(p, 1); const setup = await arm(p, K); await save(p); const s1 = await status(p), k1 = recKeys(await keys(p), K), w1 = await warnKind(p); await p.evaluate(() => window.__q.off());
+        await stepN(p, 1); const sv = await save(p), s2 = await status(p), C = await genOf(p), k2 = recKeys(await keys(p), K), w2 = await warnKind(p), t2 = await p.evaluate(() => (document.getElementById('toasts') || {}).textContent || ''), bakSame = bakText === await p.evaluate(K => localStorage.getItem(K + '_bak'), K);
+        const r2 = await relaunch(g, p); p = r2.p; const back = await restoredAs(p, { C }), k3 = recKeys(await keys(p), K);
+        const bakAfter = await p.evaluate(K => { const t = localStorage.getItem(K + '_bak'); const o = t && window.__atlas.parseSave(t); return { present: !!t, valid: !!o }; }, K);
+        await stepN(p, 1); const sv4 = await save(p), s4 = await status(p);
+        const row = { setup, txA, backupWritten: bak, failed: { write: lw(s1), failure: s1.lastWrite.failure, warn: w1, recKeys: k1 }, next: { saved: sv, write: lw(s2), failure: s2.lastWrite.failure, warn: w2, toast: t2, recKeys: k2 }, restart: back, keysAfterRestart: k3, bakAfter,
+          bakCopyKept: k1.indexOf('_maprec.' + txA) >= 0 && k2.indexOf('_maprec.' + txA) >= 0, bakUnchangedBySaves: bakSame, note: 'after the restart the game rewrites _bak from the new body (its own behaviour), so A\'s copy is then referred to by nothing and may be removed', afterRestartSave: { saved: sv4, write: lw(s4) }, errs: r2.errs.slice(0, 3) };
+        await g.ctx.close(); return row; };
+      R2['F2-10'] = { afterBug01: await one(async p => capFor(p, 'bug01')), afterCopyRefused: await one(async (p, K) => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'security' }), K); return bodyFull(p, K); }) }; });
+    { const r = R2['F2-10'], each = f => r && !r.exception && ['afterBug01', 'afterCopyRefused'].every(m => r[m] && f(r[m], m));
+      chk('F2-10', 'F2-01／F2-04 の失敗のあと空き・権限が戻る → 次のセーブは地図全体を保存、再起動でその世代の経済と地図、片付けも成功。本編のバックアップが参照する控えは残す',
+        each((x, m) => (m === 'afterBug01' ? x.failed.write.economy === 'saved' && x.failed.write.map === 'lost' : x.failed.write.economy === 'not-saved') && x.next.saved === true && x.next.write.economy === 'saved' && x.next.write.map === 'full' && !x.next.warn
+          && x.restart.econ === 'C' && x.restart.map === 'C' && x.bakCopyKept && x.bakUnchangedBySaves && x.next.recKeys.length === 1 && x.bakAfter.valid && x.afterRestartSave.saved === true && x.afterRestartSave.write.map === 'full' && !x.errs.length),
+        each((x, m) => x.next.failure === null && (m === 'afterBug01' ? x.failed.failure === null && x.failed.warn === 'evicted-lost' : x.failed.failure && x.failed.failure.kind === 'refused' && x.failed.warn === 'not-saved') && (m === 'afterBug01' || /再び書き込める/.test(x.next.toast))), r); }
+
+    /* F2-11: what the page says right after a failure (from the rows above: nothing is re-run) */
+    { const rows = { 'F2-02': R2['F2-02'], 'F2-03a': R2['F2-03'] && R2['F2-03'].capNoRoom, 'F2-04': R2['F2-04'], 'F2-05': R2['F2-05'], 'F2-06 missing': R2['F2-06'] && R2['F2-06'].missing, 'F2-07 cleanup fails': R2['F2-07'] && R2['F2-07'].securityCleanupFails, 'F2-08 trim': R2['F2-08'] && R2['F2-08'].trimSecurity };
+      const d = Object.fromEntries(Object.entries(rows).map(([k, x]) => [k, !x || !x.B ? null : { memoryMapWhole: x.B.x.memMapFull, historyInMemory: [x.B.x.histBefore, x.B.x.histMem], manualExport: { week: x.B.x.exportWeek, memoryWeek: x.B.x.week, isMemoryMap: x.B.x.exportIsMemoryMap }, lastWrite: { economy: x.B.write.economy, map: x.B.write.map, trade: x.B.write.trade, previous: x.B.write.previous, failure: x.B.failure, newCopy: x.B.newCopy }, strip: { kind: x.B.x.warn, cause: x.B.x.cause, text: x.B.x.warnText }, thrown: x.B.thrown, storedWeek: x.B.x.storedWeek, restartWeek: x.restart.week }]));
+      const all = f => Object.values(d).every(v => v && f(v));
+      chk('F2-11', '失敗直後：記憶上の地図は B のまま全体を保持、手動の書き出しは B の地図、lastWrite は「取引は記憶上で成立・経済は未保存・地図は未書き込み・前回のセーブは保持（その週）」、保存されている世代（A）と表示が一致。原因の分類と片付けの結果は別の欄',
+        all(v => v.memoryMapWhole && v.historyInMemory[0] === v.historyInMemory[1] && v.manualExport.week === v.manualExport.memoryWeek && v.manualExport.isMemoryMap && v.lastWrite.economy === 'not-saved' && v.lastWrite.map === 'not-written' && v.lastWrite.trade === 'applied-in-memory' && v.lastWrite.previous.kept === true && v.lastWrite.previous.week === v.storedWeek && v.storedWeek === v.restartWeek && v.storedWeek === v.manualExport.memoryWeek - 1),
+        all(v => v.lastWrite.failure && v.thrown && v.thrown.name === NAME[v.lastWrite.failure.kind] && v.strip.kind === 'not-saved' && v.strip.cause === v.lastWrite.failure.kind && v.strip.text.indexOf('前回のセーブ（' + v.storedWeek + ' 週）') >= 0)
+          && d['F2-03a'] && d['F2-03a'].lastWrite.failure.kind === 'quota' && d['F2-03a'].lastWrite.newCopy.takeBackError.kind === 'refused' && d['F2-07 cleanup fails'] && d['F2-07 cleanup fails'].lastWrite.failure.kind === 'refused' && d['F2-07 cleanup fails'].lastWrite.newCopy.takenBack === false, d); }
+
+    /* F2-12: boundaries */
+    await runF('F2-12', async () => { const out = {};
+      /* (a) the very first save of a slot: nothing to keep, nothing written, no key appears */
+      { const g = await fromBase(), p = g.p, K = await KEY(p); await stepN(p, 1);
+        for (const [name, arm] of [['copyRefused', async () => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'security' }), K); await bodyFull(p, K); }], ['copyQuota', async () => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'quota' }), K); await bodyFull(p, K); }]]) {
+          await p.evaluate(K => { for (const k of Object.keys(window.__q.dump())) if (k === K || k.indexOf(K + '_maprec') === 0) localStorage.removeItem(k); }, K); const k0 = (await keys(p)).map(x => x.k);
+          await arm(); const sv = await save(p), s = await status(p), k1 = (await keys(p)).map(x => x.k); await p.evaluate(() => window.__q.off());
+          out['first-' + name] = { saved: sv, write: lw(s), failure: s.lastWrite.failure, keysBefore: k0.filter(k => k.indexOf(K) === 0).map(k => k.slice(K.length)), keysAfter: k1.filter(k => k.indexOf(K) === 0).map(k => k.slice(K.length)) }; }
+        await g.ctx.close(); }
+      /* (b) keys that are not this save's new copy stay byte-identical through every Fix2 path: the Phase 5E single copy (v1), A's v2 copy, a future-version copy,
+         a corrupt copy, another lineage's copy, another slot, _bak, unknown keys */
+      { const g = await fromBase(); let p = g.p; const K = await KEY(p); await stepN(p, 1); await tight(p); await save(p); const txA = (await status(p)).lastWrite.tx; await p.evaluate(() => window.__q.off());
+        const seeds = await p.evaluate(([K, txA]) => { const now = Date.now(), body = JSON.parse(localStorage.getItem(K)), lin = body.map.lineage, a = JSON.parse(localStorage.getItem(K + '_maprec.' + txA));
+          const s = { [K + '_maprec']: JSON.stringify({ kind: 'atlas-map-recovery', v: 1, lineage: lin, week: body.week - 1, mapHash: a.mapHash, map: a.map }),
+            [K + '_maprec.ffffffffffffffff']: JSON.stringify(Object.assign({}, a, { v: 3, tx: 'ffffffffffffffff', at: now - 3600e3, futureField: { keep: true } })), [K + '_maprec.eeeeeeeeeeeeeeee']: '{"kind":"atlas-map-recovery","v":2,"tx":"eeee',
+            [K + '_maprec.fedcba9876543210']: JSON.stringify(Object.assign({}, a, { tx: 'fedcba9876543210', at: now - 3600e3, lineage: { id: 'a'.repeat(32), branch: 'b'.repeat(16), parent: null } })),
+            'atlas_capital_save_v1': 'REAL-SAVE-NOT-OURS', 'atlas_capital_save_v1_bak': 'REAL-BAK', 'atlas_capital_save_v1_trial__phase5cd_bridge_copy_maprec.0123456789abcdef': 'OTHER-SLOT-COPY', [K + '_maprec.zzz']: 'UNKNOWN-UNDER-PREFIX', [K + '_maprecX']: 'NEAR-MISS', unrelated_key: 'U' };
+          for (const [k, v] of Object.entries(s)) localStorage.setItem(k, v); window.__atlas.backupSave(); return Object.keys(s).concat([K + '_bak', K + '_maprec.' + txA]); }, [K, txA]);
+        const snap = () => p.evaluate(ks => { const d = window.__q.dump(); return Object.fromEntries(ks.map(k => [k, d[k] == null ? null : d[k]])); }, seeds), s0 = await snap(), steps = [];
+        const arms = { copyRefused: async () => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec.', error: 'security' }), K); await bodyFull(p, K); }, verifyFails: async () => { await p.evaluate(K => window.__q.getRule({ prefix: K + '_maprec.', mode: 'corrupt' }), K); await bodyFull(p, K); },
+          stubRefused: async () => { await p.evaluate(K => window.__q.rule({ key: K, when: 'stub', error: 'security' }), K); await bodyFull(p, K); }, bug01: async () => { await capFor(p, 'bug01'); }, bug01NoRoom: async () => { await p.evaluate(K => window.__q.rule({ key: K, when: 'stub-nocopy', error: 'quota' }), K); await capFor(p, 'bug01'); }, full: async () => {} };
+        for (const how of ['copyRefused', 'verifyFails', 'stubRefused', 'bug01NoRoom', 'bug01', 'full']) { await stepN(p, 1); await arms[how](); const sv = await save(p), s = await status(p); await p.evaluate(() => window.__q.off());
+          const s1 = await snap(); steps.push({ how, saved: sv, economy: s.lastWrite.economy, map: s.lastWrite.map, failure: s.lastWrite.failure, cleanup: s.lastWrite.cleanup, tries: lw(s).tries, changed: seeds.filter(k => s1[k] !== s0[k]).map(k => k.slice(K.length) || k) }); }
+        const G = await genOf(p); const r2 = await relaunch(g, p); p = r2.p; const back = await restoredAs(p, { G }); const s2 = await snap();
+        out.seeded = { keys: seeds.map(k => k.indexOf(K) === 0 ? k.slice(K.length) : k), steps, restart: back, changedAfterRestart: seeds.filter(k => s2[k] !== s0[k]).map(k => k.indexOf(K) === 0 ? k.slice(K.length) : k), errs: r2.errs.slice(0, 3) }; await g.ctx.close(); }
+      R2['F2-12'] = out; });
+    { const r = R2['F2-12'], S = r && r.seeded, by = h => S && S.steps.find(x => x.how === h);
+      /* allowed to change: nothing while saves fail. After the commits (bug01 = economy-only without a copy; full), A's own copy is no longer named by the body but IS named by _bak, so it stays too.
+         _bak itself is rewritten by the game at boot (its own behaviour), so it is excluded from the after-restart comparison only.
+         The Phase 5E single copy (v1, `_maprec`) is removed after a COMMIT once neither the body nor _bak refers to it (5E.1 design, E06h): allowed after a successful save only. */
+      chk('F2-12', '境界：初回セーブ（前回なし）で控えが拒否／容量不足、5E の単一の控え（v1）・既存の v2 の控え・未来版の控え・壊れた控え・別 lineage・別スロット・_bak・未知のキーは、Fix2 の全経路（拒否・検証失敗・本体拒否・再試行失敗・再試行成功・完全保存）を通してバイト単位で同一',
+        r && !r.exception && r['first-copyRefused'].saved === false && r['first-copyRefused'].write.previous.kept === false && stable(r['first-copyRefused'].keysBefore) === stable(r['first-copyRefused'].keysAfter)
+          && r['first-copyQuota'].saved === true && r['first-copyQuota'].write.map === 'lost' && r['first-copyQuota'].keysAfter.join() === ''
+          && S.steps.length === 6 && S.steps.every(x => x.saved ? x.changed.every(k => k === '_maprec') : !x.changed.length) && ['copyRefused', 'verifyFails', 'stubRefused', 'bug01NoRoom'].every(h => by(h).saved === false && by(h).economy === 'not-saved') && by('bug01').saved === true && by('bug01').map === 'lost' && by('full').saved === true && by('full').map === 'full'
+          && S.restart.econ === 'G' && S.restart.map === 'G' && !S.errs.length && S.changedAfterRestart.every(k => k === '_bak' || k === '_maprec'),
+        r && !r.exception && r['first-copyRefused'].failure && r['first-copyRefused'].failure.kind === 'refused' && by('copyRefused').failure.kind === 'refused' && by('verifyFails').failure.kind === 'verify' && by('stubRefused').failure.kind === 'refused' && by('bug01NoRoom').failure.kind === 'quota' && by('bug01').failure === null, r); }
+  };
+  if (process.env.QA_ONLY === 'F2') { await f2(); return; } /* local iteration only: the delivered runs execute E06a-E06l and F2-01-F2-12 together */
 
   await run('E06a', async () => { R.E06a = await aThenB('E06a', (p, K) => p.evaluate(K => window.__q.rule({ key: K, error: 'quota' }), K)); });
   ok('E06a', 'P0：A を控えつきで保存 → B の控えは書けたが B の本体が容量超過で失敗 → 再起動で A の経済と A の地図全体が戻る（A の控えは消えない。B の新しい控えだけ取り下げ）',
@@ -276,6 +453,8 @@ module.exports = async function quotaSection(browser, H) {
     !!R.E06l && !R.E06l.exception && R.E06l.twoTabs.tab2CopyKeptWhileRecent && R.E06l.crafted.freshOtherTabKept && R.E06l.crafted.oldOrphanRemoved && R.E06l.crafted.cleanup
       && R.E06l.deleteRefused.write.economy === 'saved' && R.E06l.deleteRefused.write.cleanup && R.E06l.deleteRefused.write.cleanup.failed.length > 0 && R.E06l.deleteRefused.next.cleanup && R.E06l.deleteRefused.next.cleanup.removed.length > 0 && R.E06l.deleteRefused.afterNext.length < R.E06l.deleteRefused.after.length
       && R.E06l.restart.econ === 'G1e' && R.E06l.restart.map === 'G1e' && /^restored/.test(R.E06l.restart.mode) && !R.E06l.errs.length, R.E06l);
+
+  await f2();
 
   /* helpers used above that must not depend on the page */
   function window_hash(m) { return H.R.hash(m); }
