@@ -244,9 +244,20 @@ async function acceptTests(browser, runs) {
   const settle = async () => { await f.evaluate(() => window.__b5.pending); await p.evaluate(() => window.__qa.cm()); };
   const shot = async n => { await p.screenshot({ path: path.join(OUT, n + '.png') }); };
   extra.mapInit = r0;
-  /* A05b: every candidate parcel is a vacant lot on the map (no road / water / facility), with road frontage */
-  { const r = await f.evaluate(() => { const c = CityMap.getDevCandidates(), bad = [], types = {}; for (const x of c) for (const q of x.parcels) { const g = CityMap.getParcel(q); if (!g || g.retired || g.parcelId !== q) bad.push(q + ':not-a-lot'); else { if (g.facilityId) bad.push(q + ':facility'); if (g.landOwner || g.buildingOwner) bad.push(q + ':owned'); types[g.vacant ? 'vacant' : g.type] = (types[g.vacant ? 'vacant' : g.type] || 0) + 1; } } return { n: c.length, tier1: c.filter(x => !x.tier).length, tier2: c.filter(x => x.tier === 2).length, parcels: new Set(c.flatMap(x => x.parcels)).size, bad, types, noFront: c.filter(x => !(x.frontage > 0)).map(x => x.id) }; });
-    ok('A05b', '候補の区画はすべて地図上の敷地（道路・水面ではない）で、施設・所有者のある建物ではなく、道路に面している（更地と再開発プールの低利用地。5C：第1層60件は不変、第2層＝低利用の大区画と3区画以上の連結を追加）', r.n === r.tier1 + r.tier2 && r.tier1 === 60 && r.tier2 > 0 && !r.bad.length && !r.noFront.length, r); }
+  /* A05b: every candidate parcel is a vacant lot on the map (no road / water / facility), with road frontage.
+     Phase 5E.1 (Owner OD5E-02 / OD5E-03 / OD5E-06): the Tokyo baseline is tier 1 = 60, tier 2 = 25, tier 3 = 47, 132 in all. No unknown tier, no duplicate ID,
+     no parcel shared by two candidates (none is allowed by the spec, so any overlap fails; the allocator's block() would refuse a double allocation anyway).
+     The r02 exception (OD5E-03) is about its size only: it gets the same lot / frontage / overlap checks as every other candidate. */
+  { const r = await f.evaluate(() => { const c = CityMap.getDevCandidates(), bad = [], types = {}, owner = new Map(), overlap = [];
+      for (const x of c) for (const q of x.parcels) { if (owner.has(q) && owner.get(q) !== x.id) overlap.push(q + ':' + owner.get(q) + '/' + x.id); owner.set(q, x.id);
+        const g = CityMap.getParcel(q); if (!g || g.retired || g.parcelId !== q) bad.push(q + ':not-a-lot'); else { if (/road|water|river|rail/i.test(g.type || '')) bad.push(q + ':' + g.type); if (g.facilityId) bad.push(q + ':facility'); if (g.landOwner || g.buildingOwner) bad.push(q + ':owned'); types[g.vacant ? 'vacant' : g.type] = (types[g.vacant ? 'vacant' : g.type] || 0) + 1; } }
+      const ids = c.map(x => x.id), r02 = c.find(x => /(^|\.)r02$/.test(x.id));
+      return { n: c.length, tier1: c.filter(x => !x.tier).length, tier2: c.filter(x => x.tier === 2).length, tier3: c.filter(x => x.tier === 3).length, unknownTier: c.filter(x => x.tier != null && ![2, 3].includes(x.tier)).map(x => x.id + ':' + x.tier),
+        dupIds: ids.filter((x, i) => ids.indexOf(x) !== i), overlap, parcels: new Set(c.flatMap(x => x.parcels)).size, bad, types, noFront: c.filter(x => !(x.frontage > 0)).map(x => x.id), ids: ids.slice().sort(),
+        r02: r02 ? { id: r02.id, area: r02.area, frontage: r02.frontage, depth: r02.depth, parcels: r02.parcels } : null }; });
+    const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/map/tokyo-candidates.json'), 'utf8')).candidates; r.sameIdsAsFixture = JSON.stringify(r.ids) === JSON.stringify(fx.map(x => x.id).sort()); delete r.ids;
+    ok('A05b', '候補の区画はすべて地図上の敷地（道路・水面・線路ではない）で、施設・所有者のある建物ではなく、道路に面している。東京の基準 第1層 60・第2層 25・第3層 47・計 132（OD5E-02）、未知の層 0、候補 ID の重複 0、候補間の区画の重複 0、地図の候補と固定の候補一覧の ID が同一。r02 は寸法だけの個別例外（OD5E-03）で、敷地・接道・重複の検査は他と同じ',
+      r.n === 132 && r.n === r.tier1 + r.tier2 + r.tier3 && r.tier1 === 60 && r.tier2 === 25 && r.tier3 === 47 && !r.unknownTier.length && !r.dupIds.length && !r.overlap.length && r.sameIdsAsFixture && !r.bad.length && !r.noFront.length && !!r.r02, r); }
   /* B101: acquisition through real taps on the map, with and without the title survey */
   let b101;
   { const h0 = await H(); const pid0 = await tapParcel('site:Ltyo0'); const okFn = pid0 && await openFnBtn('land.buy'); await shot('b101-buy-screen');

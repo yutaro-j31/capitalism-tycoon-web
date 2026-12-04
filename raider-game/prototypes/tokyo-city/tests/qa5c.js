@@ -53,25 +53,60 @@ async function reload(p) { await p.reload({ timeout: 180000 }); await p.waitForF
 const live = x => stable({ placed: x.placed, unplaced: x.unplaced }); /* what an old save can be rebuilt to: the live placements (past merge records are not in an old save) */
 const pct = (a, q) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return +s[Math.min(s.length - 1, Math.floor(s.length * q))].toFixed(2); };
 
-/* ============ G301 / G302: an old save (rev85 original, no S.map) and a save whose S.map was removed ============ */
+/* ============ G301 / G302: an old save (rev85 original, no S.map) and a save whose S.map was removed ============
+   Phase 5E.1 (Owner OD5E-06, instruction §4): a save WITHOUT S.map cannot hold the history that decided where a project sat before it was merged.
+   - non-merged live projects: placement and unplaced reason must equal the incremental run exactly (as before);
+   - merged projects (entries the incremental table records as merged + the project they went into): a different lot is allowed ONLY there, and the rebuilt
+     placement must pass: merged area, use (zone), economic ID, uniqueness, no parcel overlap with any other placement, inside the preferred band 0.5–2;
+   - determinism: the same economy rebuilt twice independently gives the same table (lineage, made independently on purpose, and the save stamp excluded);
+     the lineage is checked separately: made once, stable over re-saves, different between independent rebuilds;
+   - G301 compares the economy hash of the ORIGINAL rev85 game with the hash of the game after loading its save (not only with this copy's own run). */
+const CANDS_BY_ID = new Map(require(path.join(ROOT, 'fixtures/map/tokyo-candidates.json')).candidates.map(c => [c.id, c]));
+const detail = p => p.evaluate(() => { const v = window.__atlasMap.view('qa5c-g301'); if (!v.ok) return { error: v.error }; const a = v.out.alloc, st = new Map((a.stats || []).map(x => [x.key, x]));
+  return { placed: a.placements.map(q => ({ key: q.key, cand: q.cand, parcels: q.parcels, state: q.state, econArea: q.econArea, devId: q.entity && q.entity.econ ? q.entity.econ.devId : null, zone: q.entity && q.entity.site ? q.entity.site.zone : null, ratio: (st.get(q.key) || {}).ratio, inBand: (st.get(q.key) || {}).inBand, drawnArea: (st.get(q.key) || {}).drawnArea })),
+    unplaced: a.unplaced.map(u => [u.key, u.reason]), entries: Object.fromEntries(Object.entries(a.table.entries).map(([k, e]) => [k, { state: e.state, into: e.into || null, cand: e.cand || null }])), history: (a.table.history || []).map(h => ({ w: h.week, key: h.key, cand: h.cand, ev: h.event || h.ev || h.kind || null })) }; });
+function mergedKeys(d) { const m = new Set(); for (const [k, e] of Object.entries(d.entries)) if (e.state === 'merged') { m.add(k); if (e.into) m.add(e.into); } return m; }
+function compareRebuilt(inc, reb) { /* inc: incremental run (history), reb: rebuilt from an economy without S.map */
+  const M = mergedKeys(inc), pi = new Map(inc.placed.map(q => [q.key, q])), pr = new Map(reb.placed.map(q => [q.key, q])), ui = new Map(inc.unplaced), ur = new Map(reb.unplaced);
+  const keys = new Set([...pi.keys(), ...pr.keys(), ...ui.keys(), ...ur.keys()]), diffs = [], bad = [];
+  for (const k of [...keys].sort()) { const a = pi.get(k), b = pr.get(k), sa = a ? a.cand + '/' + a.state : 'unplaced:' + ui.get(k), sb = b ? b.cand + '/' + b.state : 'unplaced:' + ur.get(k); if (sa === sb) continue;
+    const hist = inc.history.filter(h => h.key === k).map(h => h.w + ':' + h.cand + (h.ev ? ':' + h.ev : ''));
+    diffs.push({ key: k, incremental: sa, rebuilt: sb, merged: M.has(k), firstCand: (inc.history.find(h => h.key === k && h.cand) || {}).cand || null, history: hist.slice(0, 6), reason: M.has(k) ? 'merged project: the pre-merge placement is history an old save does not hold' : 'UNEXPLAINED (not a merged project)' }); if (!M.has(k)) bad.push(k); }
+  /* quality of the rebuilt placement of every merged project */
+  const used = new Map(), overlap = []; for (const q of reb.placed) if (q.state !== 'release' && q.state !== 'merged') for (const x of q.parcels) { if (used.has(x)) overlap.push(x + ':' + used.get(x) + '/' + q.key); used.set(x, q.key); }
+  const devIds = reb.placed.filter(q => q.devId != null && q.state !== 'merged').map(q => q.devId), dupDev = devIds.filter((x, i) => devIds.indexOf(x) !== i);
+  const keyDup = reb.placed.map(q => q.key).filter((x, i, a) => a.indexOf(x) !== i);
+  const mergedQ = [...M].map(k => pr.get(k)).filter(q => q && q.state !== 'merged').map(q => { const c = CANDS_BY_ID.get(q.cand) || {}, useOk = c.zone ? c.zone === q.zone : !!(R.DISTRICT_ZONE[c.district] && R.DISTRICT_ZONE[c.district][q.zone] != null);
+    return { key: q.key, cand: q.cand, econArea: q.econArea, candArea: c.area, drawnArea: q.drawnArea, ratio: q.ratio, inBand: q.inBand, zone: q.zone, candZone: c.zone || '(district ' + c.district + ')', useOk, devId: q.devId }; });
+  return { diffs, unexplained: bad, mergedKeys: [...M], mergedQuality: mergedQ, overlap, dupDevIds: dupDev, dupKeys: keyDup,
+    ok: !bad.length && !overlap.length && !dupDev.length && !keyDup.length && mergedQ.every(m => m.inBand && m.useOk && m.econArea > 0 && m.ratio >= 0.5 && m.ratio <= 2) }; }
 async function g301(browser) {
-  if (!REV85) { T('G301', '旧セーブ（S.map なし・原本 rev85 で作成）を読み込み、経済から決定的に再構築', '未実施', 'REV85（添付の原本 rev85）が渡されていない'); }
-  const ref = await openGame(browser); await scenario(ref.p); const refPl = await placements(ref.p), refH = await H(ref.p), refMap = (await save(ref.p), await stored(ref.p)).map;
-  if (REV85) {
-    const o = await openOriginal(browser); await scenario(o.p); const text = await exportText(o.p), had = 'map' in JSON.parse(text), oH = await H(o.p); await o.ctx.close();
-    const g = await openGame(browser), p = g.p; const err = await importText(p, text); const st0 = await status(p); const pl = await placements(p);
-    await save(p); const s1 = await stored(p); await weeks(p, 1); await save(p); const s2 = await stored(p);
-    ok('G301', '旧セーブ（S.map なし・原本 rev85 で作成）を読み込むと経済はそのまま、地図は経済から決定的に再構築（同じ操作をした本作と現存の配置・未配置理由が同じ）、系統IDは一度だけ作られる',
-      !had && !err && st0.mode === 'rebuilt-old-save' && live(pl) === live(refPl) && oH === refH && s1.map && s2.map && s1.map.lineage.id === s2.map.lineage.id && s1.map.lineage.branch === s2.map.lineage.branch,
-      { originalHasMap: had, importError: err, mode: st0.mode, sameLivePlacement: live(pl) === live(refPl), sameEconomy: oH === refH, lineageStable: s1.map && s2.map && s1.map.lineage.id === s2.map.lineage.id, placed: pl.placed.length, liveRebuilt: JSON.parse(live(pl)), liveIncremental: JSON.parse(live(refPl)), heldOnlyInIncremental: refPl.held.filter(h => !pl.held.some(x => x[0] === h[0])), note: '統合済みなど過去の保留記録は旧セーブに無いため再構築されない（現存の配置・未配置は一致）' });
-    await g.ctx.close();
-  }
-  { const o = JSON.parse(await exportText(ref.p)); delete o.map; const g = await openGame(browser), p = g.p; const err = await importText(p, JSON.stringify(o)); const st = await status(p), pl = await placements(p); await save(p); const s = await stored(p);
-    ok('G302', 'S.map を取り除いた現行セーブ：経済は同じに読み込み、地図は経済から再構築（現存の配置・未配置理由が元と同じ）、新しい系統IDを一度だけ作る',
-      !err && st.mode === 'rebuilt-old-save' && live(pl) === live(refPl) && (await H(p)) === refH && s.map && s.map.lineage.id !== refMap.lineage.id,
-      { mode: st.mode, sameLivePlacement: live(pl) === live(refPl), newLineage: s.map && s.map.lineage.id !== refMap.lineage.id, heldOnlyInIncremental: refPl.held.filter(h => !pl.held.some(x => x[0] === h[0])) });
+  const ref = await openGame(browser); await scenario(ref.p); const refD = await detail(ref.p), refH = await H(ref.p), refMap = (await save(ref.p), await stored(ref.p)).map;
+  const refText = await exportText(ref.p); await ref.ctx.close();
+  /* with S.map: everything is kept (control for the two cases below) */
+  { const g = await openGame(browser), p = g.p; const err = await importText(p, refText); const st = await status(p), d = await detail(p); await save(p); const s = await stored(p);
+    extra.g301withMap = { mode: st.mode, entriesSame: stable(d.entries) === stable(refD.entries), placedSame: stable(d.placed.map(q => [q.key, q.cand, q.state])) === stable(refD.placed.map(q => [q.key, q.cand, q.state])), lineageKept: s.map.lineage.id === refMap.lineage.id && s.map.lineage.branch === refMap.lineage.branch, err };
     await g.ctx.close(); }
-  await ref.ctx.close();
+  const W1 = extra.g301withMap, withMapOk = !W1.err && W1.mode === 'restored' && W1.entriesSame && W1.placedSame && W1.lineageKept;
+  const rebuild = async text => { const g = await openGame(browser), p = g.p; const err = await importText(p, text); const st = await status(p), d = await detail(p), h = await H(p); await save(p); const s1 = await stored(p); await weeks(p, 1); await save(p); const s2 = await stored(p); await g.ctx.close();
+    return { err, mode: st.mode, d, h, table: proj(s1.map), lin1: s1.map && s1.map.lineage, lin2: s2.map && s2.map.lineage }; };
+  const linStable = r => !!(r.lin1 && r.lin2 && r.lin1.id === r.lin2.id && r.lin1.branch === r.lin2.branch);
+  if (!REV85) T('G301', '旧セーブ（S.map なし・原本 rev85 で作成）を読み込み、経済から決定的に再構築', '未実施', 'REV85（添付の原本 rev85）が渡されていない');
+  else {
+    const o = await openOriginal(browser); await scenario(o.p); const text = await exportText(o.p), had = 'map' in JSON.parse(text), oH = await H(o.p); await o.ctx.close();
+    const r1 = await rebuild(text), r2 = await rebuild(text), cmp = compareRebuilt(refD, r1.d);
+    const rows = { originalHasMap: had, importError: r1.err, mode: r1.mode, economy: { originalRev85: oH, afterLoad: r1.h, thisCopySameOps: refH, loadSame: oH === r1.h, copySame: oH === refH },
+      liveCompare: cmp, determinism: { twoRebuildsSameTable: r1.table === r2.table && !!r1.table }, lineage: { madeOnce: linStable(r1) && linStable(r2), independentRebuildsDiffer: !!(r1.lin1 && r2.lin1 && r1.lin1.id !== r2.lin1.id) },
+      withMapControl: W1, evidenceLtyo0: cmp.diffs.filter(x => x.key === 'site:Ltyo0') };
+    extra.g301 = rows;
+    ok('G301', '旧セーブ（S.map なし・原本 rev85 で作成）：原本の経済ハッシュ＝読み込み後の経済ハッシュ。統合なしの現存案件は配置・未配置理由が完全一致、差は失われた履歴で説明できる統合案件だけで、その再構築は統合後面積・用途・経済ID・一意性・区画の重複なし・優先帯 0.5〜2 を満たす。独立 2 回の再構築で配置表が同一（lineage を除く）、lineage は一度だけ作られ再保存で安定。S.map のあるセーブは全エントリ・配置・lineage を維持',
+      !had && !r1.err && !r2.err && r1.mode === 'rebuilt-old-save' && oH === r1.h && oH === refH && cmp.ok && rows.determinism.twoRebuildsSameTable && rows.lineage.madeOnce && rows.lineage.independentRebuildsDiffer && withMapOk, rows);
+  }
+  { const o = JSON.parse(refText); delete o.map; const t = JSON.stringify(o); const r1 = await rebuild(t), r2 = await rebuild(t), cmp = compareRebuilt(refD, r1.d);
+    const rows = { mode: r1.mode, economySame: r1.h === refH, liveCompare: cmp, determinism: { twoRebuildsSameTable: r1.table === r2.table && !!r1.table }, lineage: { newLineage: !!r1.lin1 && r1.lin1.id !== refMap.lineage.id, stableAfterResave: linStable(r1), independentRebuildsDiffer: !!(r1.lin1 && r2.lin1 && r1.lin1.id !== r2.lin1.id) }, withMapControl: W1 };
+    extra.g302 = rows;
+    ok('G302', 'S.map を取り除いた現行セーブ：経済は同じ、統合なしの現存案件は完全一致、差は統合案件だけで品質検査（面積・用途・経済ID・一意性・重複なし・優先帯）を満たす、独立 2 回の再構築で配置表が同一、新しい lineage を一度だけ作り再保存で安定（失われた履歴は作らない）',
+      !r1.err && r1.mode === 'rebuilt-old-save' && rows.economySame && cmp.ok && rows.determinism.twoRebuildsSameTable && rows.lineage.newLineage && rows.lineage.stableAfterResave && rows.lineage.independentRebuildsDiffer && withMapOk, rows); }
 }
 
 /* ============ G303 / G307: the current S.map survives a reload, and play continues exactly as without the reload ============ */
@@ -363,17 +398,39 @@ async function g323(browser) {
     { comparedKeys: Object.keys(orig.pr).length, excluded: withMap.excl, differingOpen: d1, differingNever: d2, keysOnlyInNew: onlyNew, mapProjectionSame: proj(withMap.m) === proj(never.m), rs: [orig.econ.rs, withMap.econ.rs], week: withMap.econ.week });
 }
 
-/* ============ G324: candidate expansion (OD5B-04), tier 2 ============ */
+/* ============ G324: candidate expansion (OD5B-04), tier 2 — and (Phase 5E.1, Owner OD5E-06, instruction §4) the split into two checks ============
+   G324  : what a SAVED table must keep. Tier 1 (60) and tier 2 (25) are byte-identical to the Phase 5C/5D baseline (38c63a8), tier 3 shares no parcel with them,
+           the old geometry checks stay (chains of 3–8 adjacent parcels, aspect <= 8), Ltyo4/5/7/8 report + map drawing. A table saved by the OLD build
+           (old adapter b0-2 + the 85 candidates of 38c63a8, run on the real rev85 snapshots) loaded into the CURRENT adapter with the 132 candidates
+           moves NO existing placement (browser proof: qa5e E01 / E08). Without the old build in git this is 未実施, never a pass.
+   G324b : fresh allocation, no saved table (a different question: where would the allocator put it today). A changed lot is allowed, but never
+           in-band -> out-of-band, never outside the absolute band 0.25–4, never placed -> unplaced, never a duplicate / unknown parcel. Every difference is listed
+           with its reason. Two comparisons, named: (1) the SAME current algorithm with the old (e9c59c7, 60) vs the current (132) candidate list — the basis of
+           the old G324 report (130 differences, 4 sites), re-checked here; (2) the OLD algorithm + old list (38c63a8: b0-2, 85) vs the NEW algorithm + new list. */
+const os = require('os');
+function oldAdapter(ref) { try { const src = execSync('git show ' + ref + ':raider-game/prototypes/tokyo-city/src/econ-rev85-readonly.js', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 });
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'g324-')), 'econ-' + ref + '.js'); fs.writeFileSync(f, src); return require(f); } catch (e) { return null; } }
+function oldList(ref) { try { return JSON.parse(execSync('git show ' + ref + ':raider-game/prototypes/tokyo-city/fixtures/map/tokyo-candidates.json', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })).candidates; } catch (e) { return null; } }
+const realFixtures = () => { const FIX = path.join(ROOT, 'fixtures/rev85/real'); return fs.readdirSync(FIX).filter(f => /^t\d.*\.json$/.test(f)).map(fn => ({ fn, fx: JSON.parse(fs.readFileSync(path.join(FIX, fn), 'utf8')) })); };
+function g324Shape() {
+  const C = require(path.join(ROOT, 'fixtures/map/tokyo-candidates.json')), list = C.candidates, t1 = list.filter(c => !c.tier), t2 = list.filter(c => c.tier === 2), t3 = list.filter(c => c.tier === 3);
+  const base = oldList('38c63a8'), e9 = oldList('e9c59c7'), p12 = new Set(t1.concat(t2).flatMap(c => c.parcels)), p1 = new Set(t1.flatMap(c => c.parcels)), aspect = c => Math.max(c.frontage, c.depth) / Math.max(1, Math.min(c.frontage, c.depth));
+  return { list, base, e9, shape: { baseline: base ? '38c63a8 (Phase 5C/5D final)' : null, tier1Unchanged: !!base && stable(base.filter(c => !c.tier)) === stable(t1) && !!e9 && stable(e9) === stable(t1), tier2Unchanged: !!base && stable(base.filter(c => c.tier === 2)) === stable(t2), tier1: t1.length, tier2: t2.length, tier3: t3.length,
+    kinds: t2.reduce((m, c) => (m[c.kind] = (m[c.kind] || 0) + 1, m), {}), disjoint: t2.every(c => !c.parcels.some(q => p1.has(q))), tier3Disjoint: t3.every(c => !c.parcels.some(q => p12.has(q))), aspectOk: t2.every(c => aspect(c) <= 8), chains3: t2.filter(c => c.kind === 'chain').every(c => c.parcels.length >= 3 && c.parcels.length <= 8), maxArea: Math.max(...t2.map(c => c.area)), layoutVersion: C.layoutVersion,
+    bands: { preferred: [1 / R.PREF_BAND, R.PREF_BAND], absolute: [1 / R.DEFAULT_TOL, R.DEFAULT_TOL] } } };
+}
 async function g324(browser) {
-  const C = require(path.join(ROOT, 'fixtures/map/tokyo-candidates.json')), list = C.candidates, t1 = list.filter(c => !c.tier), t2 = list.filter(c => c.tier === 2);
-  let prev = null; try { prev = JSON.parse(execSync('git show e9c59c7:raider-game/prototypes/tokyo-city/fixtures/map/tokyo-candidates.json', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })); } catch (e) { prev = null; }
-  const p1 = new Set(t1.flatMap(c => c.parcels)), aspect = c => Math.max(c.frontage, c.depth) / Math.max(1, Math.min(c.frontage, c.depth));
-  const shape = { tier1Unchanged: !!prev && stable(prev.candidates) === stable(t1), tier2: t2.length, kinds: t2.reduce((m, c) => (m[c.kind] = (m[c.kind] || 0) + 1, m), {}), disjoint: t2.every(c => !c.parcels.some(q => p1.has(q))), aspectOk: t2.every(c => aspect(c) <= 8), chains3: t2.filter(c => c.kind === 'chain').every(c => c.parcels.length >= 3 && c.parcels.length <= 8), maxArea: Math.max(...t2.map(c => c.area)), layoutVersion: C.layoutVersion };
-  /* the real rev85 snapshots: every placement made with the old list is identical with the new list (nothing moves); tier 2 only fills what was unplaced */
-  const FIX = path.join(ROOT, 'fixtures/rev85/real'), moved = [], gained = [];
-  for (const fn of fs.readdirSync(FIX).filter(f => /^t\d.*\.json$/.test(f))) { const fx = JSON.parse(fs.readFileSync(path.join(FIX, fn), 'utf8')); let tOld = null, tNew = null;
-    for (const snap of fx.snapshots || [fx]) { const a = R.run(snap, prev ? prev.candidates : t1, tOld, {}), b = R.run(snap, list, tNew, {}); if (!a.ok || !b.ok) continue; tOld = a.alloc.table; tNew = b.alloc.table;
-      const ma = new Map(a.alloc.placements.map(q => [q.key, q.cand])); for (const q of b.alloc.placements) { if (ma.has(q.key) && ma.get(q.key) !== q.cand) moved.push(fn + ':' + q.key); if (!ma.has(q.key)) gained.push(fn + ':' + q.key + '@' + q.cand); } } }
+  const { list, base, shape } = g324Shape(), Rold = oldAdapter('38c63a8');
+  /* the saved table of the OLD build, loaded into the current code: no existing placement moves */
+  let savedTable = null;
+  if (Rold && base) { const moved = [], checked = []; let n = 0;
+    for (const { fn, fx } of realFixtures()) { let tOld = null;
+      for (const snap of fx.snapshots || [fx]) { const a = Rold.run(snap, base, tOld, {}); if (!a.ok) continue; tOld = a.alloc.table;
+        const b = R.run(snap, list, JSON.parse(JSON.stringify(tOld)), {}); if (!b.ok) { moved.push(fn + ':run-error:' + b.error); continue; }
+        const nb = new Map(b.alloc.placements.map(q => [q.key, q.cand]));
+        for (const q of a.alloc.placements) { n++; if (!nb.has(q.key)) moved.push(fn + '@w' + snap.week + ':' + q.key + ' ' + q.cand + ' -> unplaced'); else if (nb.get(q.key) !== q.cand) moved.push(fn + '@w' + snap.week + ':' + q.key + ' ' + q.cand + ' -> ' + nb.get(q.key)); } }
+      checked.push(fn); }
+    savedTable = { mode: 'old adapter ' + Rold.VERSION + ' + 38c63a8 list (' + base.length + ') -> saved table -> current adapter ' + R.VERSION + ' + current list (' + list.length + ')', placementsChecked: n, moved, fixtures: checked, browserProof: 'qa5e E01 (tier 1/2 bytes) and E08 (a 5C/5D save loads as restored, entries and placements identical)' }; }
   /* the four sites that had no room (OD5B-04): Ltyo4 / 5 / 7 / 8 in a real game */
   const g = await openGame(browser), p = g.p; await p.evaluate(() => window.__qa.setup(12345, 5000));
   let wk = 0; for (; wk < 520; wk += 4) { await p.evaluate(() => { const A = window.__atlas, S = A.S, s = S.sites.filter(x => x.city === 'tyo' && !/^Ltyo[4578]$/.test(x.id)).sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0]; if (s && A.sitePrice(s) * 1.3 < S.player.cash) window.__qa.ui({ op: 'buy', site: s.id, dd: true }); }); /* buying the other Tokyo sites (normal UI) makes the game list new ones (siteW / siteK) */
@@ -385,10 +442,40 @@ async function g324(browser) {
   if (drawn[0]) { await f.evaluate(pid => CityMap.focus(pid), drawn[0].cand.replace(/^chain:/, '').split('+')[0]); await W(1500); await p.screenshot({ path: path.join(OUT, 'g324-tier2-site.png') }); }
   const adj = await f.evaluate(() => CityMap.getDevCandidates().filter(c => c.kind === 'chain').every(c => c.parcels.every((q, i) => i === 0 || CityMap.isAdjacent(c.parcels[i - 1], q))));
   await g.ctx.close();
-  extra.g324 = { shape, moved, gained, four, drawn, chainsAdjacent: adj, week: wk };
+  extra.g324 = { shape, savedTable, four, drawn, chainsAdjacent: adj, week: wk };
   const placed4 = Object.values(four).filter(x => x.cand).length;
-  ok('G324', '候補の拡張（OD5B-04）：第1層 60 件は不変（ID・配置）、第2層（低利用の大区画・3〜8 区画の連結）は第1層と区画が重ならず縦横比 8 以下、実データの既存配置は 1 件も動かない、Ltyo4/5/7/8 のうち置けたものは帯の内外を報告、地図に描ける',
-    shape.tier1Unchanged && shape.disjoint && shape.aspectOk && shape.chains3 && adj && !moved.length && drawn.length >= 1 && drawn.every(d => d.vacant && d.land), { shape, moved: moved.length, gained, four, drawn, placed4, week: wk });
+  if (!savedTable) T('G324', '候補の拡張・保存済みの割当表の維持', '未実施', { reason: '比較元（38c63a8 の旧アダプタ・旧候補）を git から取得できない', shape });
+  else ok('G324', '保存済みの割当の維持（OD5E-06）：第1層 60・第2層 25 は 5C/5D 基準（38c63a8）とバイト単位で同一、第3層は第1・2層と区画が重ならない、連結 3〜8・隣接・縦横比 8 以下。旧版（b0-2・85 候補）で保存した割当表を現行（132 候補）に読み込むと既存配置の移動 0 件（実データ全スナップショット）。Ltyo4/5/7/8 は帯の内外を報告、地図に描ける',
+    shape.tier1Unchanged && shape.tier2Unchanged && shape.tier1 === 60 && shape.tier2 === 25 && shape.disjoint && shape.tier3Disjoint && shape.aspectOk && shape.chains3 && adj && savedTable.placementsChecked > 0 && !savedTable.moved.length && drawn.length >= 1 && drawn.every(d => d.vacant && d.land),
+    { shape, savedTable: Object.assign({}, savedTable, { moved: savedTable.moved.slice(0, 20), movedCount: savedTable.moved.length }), four, drawn, placed4, week: wk });
+}
+/* fresh allocation (no saved table): every difference with its reason; the quality rules above */
+function g324b() {
+  const { list, base, e9 } = g324Shape(), Rold = oldAdapter('38c63a8'), PARC = new Set(list.flatMap(c => c.parcels)), byNew = new Map(list.map(c => [c.id, c]));
+  const compare = (name, RA, LA, RB, LB) => { const diffs = [], bad = []; let total = 0; const sites = new Set();
+    for (const { fn, fx } of realFixtures()) { let ta = null, tb = null;
+      for (const snap of fx.snapshots || [fx]) { const a = RA.run(snap, LA, ta, {}), b = RB.run(snap, LB, tb, {}); if (!a.ok || !b.ok) { bad.push(fn + ':run-error'); continue; } ta = a.alloc.table; tb = b.alloc.table;
+        const sa = new Map((a.alloc.stats || []).map(x => [x.key, x])), sb = new Map((b.alloc.stats || []).map(x => [x.key, x])), pa = new Map(a.alloc.placements.map(q => [q.key, q])), pb = new Map(b.alloc.placements.map(q => [q.key, q]));
+        const ua = new Map(a.alloc.unplaced.map(u => [u.key, u.reason])), ub = new Map(b.alloc.unplaced.map(u => [u.key, u.reason]));
+        /* duplicate / unknown parcels in the new allocation */
+        const used = new Map(); for (const q of b.alloc.placements) if (q.state !== 'release' && q.state !== 'merged') for (const x of q.parcels) { if (!PARC.has(x)) bad.push(fn + '@w' + snap.week + ':unknown-parcel ' + x); if (used.has(x)) bad.push(fn + '@w' + snap.week + ':duplicate-parcel ' + x + ' ' + used.get(x) + '/' + q.key); used.set(x, q.key); }
+        for (const q of b.alloc.placements) { const st = sb.get(q.key) || {}; if (st.ratio != null && (st.ratio < 1 / R.DEFAULT_TOL || st.ratio > R.DEFAULT_TOL)) bad.push(fn + '@w' + snap.week + ':outside-absolute-band ' + q.key + ' ' + st.ratio); }
+        for (const k of new Set([...pa.keys(), ...pb.keys(), ...ua.keys(), ...ub.keys()])) { total++; const qa = pa.get(k), qb = pb.get(k); if (qa && qb && qa.cand === qb.cand) continue; if (!qa && !qb && ua.get(k) === ub.get(k)) continue;
+          const A = qa ? { cand: qa.cand, ratio: (sa.get(k) || {}).ratio, inBand: (sa.get(k) || {}).inBand } : { unplaced: ua.get(k) || 'absent' }, B = qb ? { cand: qb.cand, tier: (byNew.get(qb.cand) || {}).tier || 1, ratio: (sb.get(k) || {}).ratio, inBand: (sb.get(k) || {}).inBand } : { unplaced: ub.get(k) || 'absent' };
+          let why;
+          if (qa && qb) why = A.inBand && !B.inBand ? 'WORSE: in-band -> out-of-band' : !A.inBand && B.inBand ? 'better: out-of-band -> in-band (band before tier / a closer lot)' : A.inBand ? 'in-band -> in-band (closer |ln ratio| or district rank among lots inside the band)' : 'out-of-band -> out-of-band (closer)';
+          else if (!qa && qb) why = 'newly placed (was unplaced: ' + A.unplaced + ')'; else if (qa && !qb) why = 'WORSE: placed -> unplaced (' + B.unplaced + ')'; else why = 'unplaced reason changed ' + A.unplaced + ' -> ' + B.unplaced;
+          if (/^WORSE/.test(why)) bad.push(fn + '@w' + snap.week + ':' + k + ' ' + why);
+          sites.add(fn + ':' + k); diffs.push({ at: fn + '@w' + snap.week, key: k, before: A, after: B, why }); } } }
+    const byWhy = diffs.reduce((m, d) => (m[d.why] = (m[d.why] || 0) + 1, m), {}), keys = [...new Set(diffs.map(d => d.key))].sort();
+    return { name, compared: total, differences: diffs.length, sites: keys, byWhy, bad, diffs }; };
+  if (!e9 || !Rold || !base) { T('G324b', '新規割当の旧新比較（保存表なし）', '未実施', { reason: '比較元を git から取得できない', e9: !!e9, oldAdapter: !!Rold, base: !!base }); return; }
+  const c1 = compare('same current algorithm ' + R.VERSION + ': e9c59c7 list (' + e9.length + ') vs current list (' + list.length + ') — the basis of the old G324 report', R, e9, R, list);
+  const c2 = compare('old algorithm ' + Rold.VERSION + ' + 38c63a8 list (' + base.length + ') vs new algorithm ' + R.VERSION + ' + current list (' + list.length + ')', Rold, base, R, list);
+  extra.g324b = { sameAlgorithm: c1, oldVsNew: c2 };
+  const brief = c => ({ name: c.name, compared: c.compared, differences: c.differences, sites: c.sites, byWhy: c.byWhy, bad: c.bad.slice(0, 20), badCount: c.bad.length });
+  ok('G324b', '新規割当の旧新比較（保存表なし・OD5E-06）：差は全件を理由つきで出す（同一アルゴリズムでの候補差＝旧 G324 の延べ 130 件・4 用地の再照合／旧アルゴリズム＋旧候補 対 新アルゴリズム＋新候補）。優先帯内→帯外の悪化 0、絶対帯 0.25〜4 外への配置 0、配置→未配置 0、重複・不正区画 0',
+    !c1.bad.length && !c2.bad.length && c1.compared > 0 && c2.compared > 0, { sameAlgorithm: brief(c1), oldVsNew: brief(c2), fullList: 'qa5c report extra.g324b' });
 }
 
 (async () => {
@@ -407,6 +494,7 @@ async function g324(browser) {
     if (on('g317')) await g317(browser);
     if (on('g323')) await g323(browser);
     if (on('g324')) await g324(browser);
+    if (on('g324') || on('g324b')) g324b();
     if (on('g322')) await g322(browser);
     if (SECTION === 'all') { /* G321 is the union of the lineage cases measured above */
       const need = ['G309', 'G311', 'G310', 'G312', 'G317'], got = need.map(id => results.find(r => r.id === id));

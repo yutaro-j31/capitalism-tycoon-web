@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Phase 5E — Tokyo's remaining map issues: tier-3 large sites, the allocator's tier order, map-data preservation when storage is full.
-   node tests/qa5e.js [all|alloc|save|long]
+   node tests/qa5e.js [all|alloc|save|long|look|quota]   (save = E06–E08 and E06a–E06l; quota = E06a–E06l only)
    env: GAME (bridge copy, default dist/atlas-rev85-bridge.html), OUT (default shots/v5e/qa), SEEDS, WEEKS (long runs)
    alloc: pure Node (E01-E03 + the synthetic cases of the instruction §3.2); save: browser (E06-E08); long: browser (E04/E05).
    Results are 成功 / 失敗 / 未実施. A "HARNESS" step calls the game's OWN function or a QA-only knob and is reported as such. */
@@ -110,7 +110,8 @@ const GAME = path.resolve(process.env.GAME || path.join(ROOT, 'dist/atlas-rev85-
 const W = ms => new Promise(r => setTimeout(r, ms));
 /* per-key write limits (QuotaExceededError above the limit) and refusals; the real setItem is called otherwise */
 const FAIL_LIB = `window.__fail = (() => { const real = Storage.prototype.setItem; let lim = {}, refuse = {};
-  Storage.prototype.setItem = function (k, v) { if (refuse[k]) throw new DOMException('write refused (QA)', 'SecurityError'); if (lim[k] != null && String(v).length > lim[k]) throw new DOMException('quota exceeded (QA)', 'QuotaExceededError'); return real.call(this, k, v); };
+  const limOf = k => lim[k] != null ? lim[k] : (Object.keys(lim).find(x => x.endsWith('*') && k.indexOf(x.slice(0, -1)) === 0) || null); /* 5E.1: 'prefix*' limits every key under the prefix (the per-save copy keys) */
+  Storage.prototype.setItem = function (k, v) { if (refuse[k]) throw new DOMException('write refused (QA)', 'SecurityError'); const l = limOf(k), n = typeof l === 'string' ? lim[l] : l; if (n != null && String(v).length > n) throw new DOMException('quota exceeded (QA)', 'QuotaExceededError'); return real.call(this, k, v); };
   return { limit(k, n) { lim[k] = n; }, refuse(k) { refuse[k] = 1; }, off() { lim = {}; refuse = {}; } }; })();`;
 async function rich(p, seed, weeksN) { /* an economy whose map holds sold buildings (retain), merges (merged + into), history and links */
   await p.evaluate(s => window.__qa.setup(s, 5000), seed);
@@ -149,7 +150,7 @@ async function saveSection(browser) {
       const lim = Math.min(eco + 400, full - h - 400); window.__fail.off(); window.__fail.limit(k, lim); if (rk) window.__fail.limit(rk, rlim); return { full, eco, lim }; }, [KEY, rk || null, rlim || 0]);
     /* (1) three saves in a row while only the economy fits (weeks advance between them) */
     const multi = [];
-    for (let i = 0; i < 3; i++) { await p.evaluate(() => window.__qa.ui({ op: 'step' })); await tight(); await p.evaluate(() => window.__atlas.save()); const st = await p.evaluate(() => window.__atlasMap.status()); const sm = await storedMap(p); const rc = await p.evaluate(k => { const t = localStorage.getItem(k); return t ? JSON.parse(t) : null; }, REC);
+    for (let i = 0; i < 3; i++) { await p.evaluate(() => window.__qa.ui({ op: 'step' })); await tight(); await p.evaluate(() => window.__atlas.save()); const st = await p.evaluate(() => window.__atlasMap.status()); const sm = await storedMap(p); const rc = await p.evaluate(([k, ev]) => { const t = localStorage.getItem(ev && ev.v >= 2 && ev.tx ? k + '.' + ev.tx : k); return t ? JSON.parse(t) : null; }, [REC, sm && sm.evicted]); /* 5E.1: the copy the stub names (per-save key) */
       multi.push({ week: await p.evaluate(() => window.__atlas.S.week), economy: st.lastWrite.economy, map: st.lastWrite.map, tries: st.lastWrite.tries.map(t => t.label + ':' + (t.ok ? 'ok' : t.error)), stub: !!(sm && sm.evicted && !sm.alloc), stubWeek: sm && sm.evicted && sm.evicted.week, recWeek: rc && rc.week, hashMatch: !!(rc && sm && sm.evicted && rc.mapHash === sm.evicted.mapHash), warn: await warnKind(p) }); }
     const memFull = await p.evaluate(() => JSON.parse(window.__atlasMap.recoveryText() || 'null'));
     rows.multi = multi;
@@ -158,10 +159,13 @@ async function saveSection(browser) {
     rows.reopen = { mode: st2.mode, recovered: st2.recovered, tableSame: !!memFull && stable(Object.assign({}, tbl2, { layoutVersion: null })) === stable(Object.assign({}, memFull.map.alloc.tyo, { layoutVersion: null })), errs: r2.errs.slice(0, 3) };
     /* (3) room again: the next save writes the whole map (unknown field included), the recovery copy is removed, the warning goes */
     await p.evaluate(() => window.__fail.off()); await p.evaluate(() => window.__atlas.save()); const sm3 = await storedMap(p), st3 = await p.evaluate(() => window.__atlasMap.status());
-    rows.recover = { map: st3.lastWrite.map, fullInSave: !!(sm3 && sm3.alloc && !sm3.evicted), recKeyGone: await p.evaluate(k => localStorage.getItem(k) == null, REC), unknownKept: !!(sm3 && sm3.qaUnknownField && sm3.qaUnknownField.keep === 'me'), coreSame: !!memFull && mapCore(Object.assign({}, sm3)) === mapCore(Object.assign({}, memFull.map)), warn: await warnKind(p), bakUntouchedByMap: true };
+    rows.recover = { map: st3.lastWrite.map, fullInSave: !!(sm3 && sm3.alloc && !sm3.evicted), recKeyGone: await p.evaluate(k => { /* 5E.1 (instruction §2): a copy the game's _bak refers to must stay; every OTHER copy key of this save is gone, and what stays is exactly the valid copy _bak names */
+        const K = window.__atlas.SAVE_KEY, b = JSON.parse(localStorage.getItem(K + '_bak') || 'null'), ev = b && b.map && b.map.evicted, want = ev ? (ev.v >= 2 ? (ev.tx ? k + '.' + ev.tx : null) : ev.recovery === 'copy' ? k : null) : null;
+        const left = Object.keys(localStorage).filter(x => x === k || x.indexOf(k + '.') === 0); if (left.some(x => x !== want)) return false; if (!left.length) return true;
+        const o = JSON.parse(localStorage.getItem(want)); return !!(o && o.mapHash === ev.mapHash && o.week === ev.week && o.lineage.branch === b.map.lineage.branch); }, REC), unknownKept: !!(sm3 && sm3.qaUnknownField && sm3.qaUnknownField.keep === 'me'), coreSame: !!memFull && mapCore(Object.assign({}, sm3)) === mapCore(Object.assign({}, memFull.map)), warn: await warnKind(p), bakUntouchedByMap: true };
     /* (4) the recovery copy cannot be written either: economy saved, map reported LOST, export still possible in this session */
     await p.evaluate(() => window.__qa.ui({ op: 'step' })); const keepText = await p.evaluate(() => window.__atlasMap.recoveryText()); const keepWeek = await p.evaluate(() => window.__atlas.S.week);
-    await tight(REC, 10); await p.evaluate(() => window.__atlas.save());
+    await tight(REC + '*', 10); await p.evaluate(() => window.__atlas.save());
     const st4 = await p.evaluate(() => window.__atlasMap.status()), exp4 = await p.evaluate(() => window.__atlasMap.recoveryText());
     rows.lost = { economy: st4.lastWrite.economy, map: st4.lastWrite.map, tries: st4.lastWrite.tries.map(t => t.label + ':' + (t.ok ? 'ok' : t.error)), warn: await warnKind(p), exportable: !!exp4 && JSON.parse(exp4).week === keepWeek };
     await p.screenshot({ path: path.join(OUT, 'e06-map-lost-warning.png') });
@@ -186,6 +190,8 @@ async function saveSection(browser) {
         && rows.degraded.mode === 'degraded' && rows.degraded.warn === 'degraded' && rows.degraded.stubKept && rows.degraded.economySaved === 'saved' && rows.degraded.mapWrite === 'kept-stub' && rows.degraded.viewWorks
         && !rows.importRec.older.ok && /other-generation/.test(rows.importRec.older.error) && !rows.importRec.otherLineage.ok && rows.importRec.otherLineage.error === 'other-lineage' && rows.importRec.accepted.ok && rows.importRec.mode === 'restored-from-recovery' && rows.importRec.fullSavedAgain && rows.importRec.tableSame && rows.importRec.verify,
       rows); }
+
+  await require('./qa5e-quota.js')(browser, { T, ok, extra, OUT, GAME, rich, stable, structSame, warnKind, R, results });
 
   /* ---------- E07: the sync before a save fails: the save must not stamp the old table as this week's ---------- */
   { const runOne = async inject => { const g = await openGame(browser), p = g.p; await rich(p, 777, 40);
@@ -333,6 +339,7 @@ async function lookSection(browser) {
   if (on('alloc')) allocSection();
   if (on('long')) { const { chromium } = require('playwright'); const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); try { await longSection(browser); } finally { await browser.close(); } }
   if (on('look')) { const { chromium } = require('playwright'); const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); try { await lookSection(browser); } finally { await browser.close(); } }
+  if (SECTION === 'quota') { const { chromium } = require('playwright'); const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); try { await require('./qa5e-quota.js')(browser, { T, ok, extra, OUT, GAME, rich, stable, structSame, warnKind, R, results }); } finally { await browser.close(); } }
   if (on('save')) { const { chromium } = require('playwright'); const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); try { await saveSection(browser); } finally { await browser.close(); } }
   const n = r => results.filter(x => x.status === r).length;
   console.log(`\n${results.length} checks: 成功 ${n('成功')}, 失敗 ${n('失敗')}, 未実施 ${n('未実施')}  -> ${repFile}`);

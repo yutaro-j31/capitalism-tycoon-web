@@ -169,7 +169,7 @@ const __mapc = (() => {
     let bytes = 0; try { bytes = JSON.stringify(m).length; } catch (e) { return 'not-serializable'; } if (bytes > MAX_BYTES) return 'too-large';
     const L = m.lineage; if (!L || !/^[0-9a-f]{32}$/.test(L.id) || !/^[0-9a-f]{16}$/.test(L.branch) || !(L.parent == null || /^[0-9a-f]{16}$/.test(L.parent))) return 'lineage';
     const c = m.cities && m.cities[CITY]; if (!c || typeof c.layoutVersion !== 'string') return 'cities';
-    if (m.evicted) { if (typeof m.evicted !== 'object' || m.alloc != null) return 'evicted-stub'; return null; } /* an economy-first save: the map was left out on purpose (rebuilt from the economy) */
+    if (m.evicted) { if (typeof m.evicted !== 'object' || m.alloc != null || (m.evicted.v >= 2 && !(m.evicted.tx == null || /^[0-9a-f]{16}$/.test(m.evicted.tx)))) return 'evicted-stub'; return null; } /* an economy-first save: the map was left out on purpose (rebuilt from the economy) */
     const T = m.alloc && m.alloc[CITY]; if (!T || typeof T !== 'object' || !T.entries || typeof T.entries !== 'object' || Array.isArray(T.entries)) return 'alloc';
     if (T.devLinks && typeof T.devLinks !== 'object') return 'devLinks'; if (T.history && !Array.isArray(T.history)) return 'history';
     const used = new Map();
@@ -185,21 +185,54 @@ const __mapc = (() => {
     }
     for (const k of Object.keys(T.entries)) { const seen = new Set(); let x = k; while (x && T.entries[x] && T.entries[x].into) { if (seen.has(x)) return 'merge-cycle:' + k; seen.add(x); x = T.entries[x].into; } }
     return null; }
-  /* ---- Phase 5E: the recovery copy of an economy-first save (same generation only) ---- */
-  const RECOVERY_SUFFIX = '_maprec';
-  function checkRecovery(o, stub) {
-    if (!o || o.kind !== 'atlas-map-recovery' || o.v !== 1 || !o.map) return { ok: false, error: 'not-a-recovery-record' };
+  /* ---- Phase 5E / 5E.1: the recovery copy of an economy-first save (same generation only) ----
+     5E.1 (P0): every economy-first save writes its copy under its OWN key  SAVE_KEY + '_maprec.' + tx  (tx: 16 hex from crypto, never S.rs / Math.random).
+     The save body is the commit point: copy -> read back + verify -> body. A copy that the body (or the game's _bak) refers to is never overwritten or removed;
+     only copies nobody refers to are removed, and only after a successful commit. The Phase 5E single key  SAVE_KEY + '_maprec'  (record v1, stub without v/tx)
+     is still read for the stubs that point to it and is left in place while any save refers to it. */
+  const RECOVERY_SUFFIX = '_maprec', TX_SEP = '.', TX_RE = /^[0-9a-f]{16}$/, GRACE_MS = 60 * 1000; /* GRACE: a copy written by ANOTHER tab in the last minute may belong to a save that tab is committing right now */
+  const recKey = (key, tx) => key + RECOVERY_SUFFIX + (tx ? TX_SEP + tx : '');
+  const mineTx = new Set(); /* copies this page wrote (its own superseded copies may go at once; other tabs' copies only after GRACE) */
+  /* storage: the copy read from storage must be exactly the one the stub names (tx, slot); a file the player kept is matched by generation only */
+  function checkRecovery(o, stub, opt) {
+    if (!o || o.kind !== 'atlas-map-recovery' || (o.v !== 1 && o.v !== 2) || !o.map) return { ok: false, error: 'not-a-recovery-record' };
     if (validate(o.map) || o.map.evicted) return { ok: false, error: 'recovery-map-invalid:' + (validate(o.map) || 'stub') };
     if (!stub.lineage || !o.lineage || o.lineage.id !== stub.lineage.id || o.lineage.branch !== stub.lineage.branch) return { ok: false, error: 'other-lineage' };
     const ev = stub.evicted || {};
     if (!ev.mapHash) return { ok: false, error: 'stub-without-hash (a save written before Phase 5E)' };
-    if (o.week !== ev.week || RO.hash(o.map) !== ev.mapHash || o.mapHash !== ev.mapHash) return { ok: false, error: 'other-generation (recovery week ' + o.week + ', save week ' + ev.week + ')' };
+    if (opt && opt.storage && ev.v >= 2) { if (o.v !== 2 || o.tx !== ev.tx) return { ok: false, error: 'other-save (copy tx ' + o.tx + ', save tx ' + ev.tx + ')' }; if (o.saveKey !== opt.saveKey) return { ok: false, error: 'other-slot' }; }
+    if (o.week !== ev.week || ('gen' in ev && RO.stable(o.gen) !== RO.stable(ev.gen)) || RO.hash(o.map) !== ev.mapHash || o.mapHash !== ev.mapHash) return { ok: false, error: 'other-generation (recovery week ' + o.week + ', save week ' + ev.week + ')' };
     return { ok: true, map: o.map, week: o.week }; }
   function readRecovery(stub) {
-    let t = null; try { t = localStorage.getItem(SAVE_KEY + RECOVERY_SUFFIX); } catch (e) { return { ok: false, error: 'recovery-unreadable' }; }
-    if (t == null) return { ok: false, error: stub.evicted && stub.evicted.recovery === 'copy' ? 'recovery-copy-missing' : 'map-not-saved' };
+    const ev = stub.evicted || {};
+    if (ev.v >= 2 && ev.recovery !== 'copy') return { ok: false, error: 'map-not-saved' };
+    if (ev.v >= 2 && !TX_RE.test(ev.tx || '')) return { ok: false, error: 'stub-tx-invalid' };
+    const k = ev.v >= 2 ? recKey(SAVE_KEY, ev.tx) : recKey(SAVE_KEY), from = ev.v >= 2 ? 'recovery-copy' : 'recovery-copy-v1';
+    let t = null; try { t = localStorage.getItem(k); } catch (e) { return { ok: false, error: 'recovery-unreadable' }; }
+    if (t == null) return { ok: false, error: ev.recovery === 'copy' ? 'recovery-copy-missing' : 'map-not-saved' };
     let o = null; try { o = JSON.parse(t); } catch (e) { return { ok: false, error: 'recovery-copy-corrupt' }; }
-    return Object.assign(checkRecovery(o, stub), { from: 'recovery-copy' }); }
+    return Object.assign(checkRecovery(o, stub, { storage: true, saveKey: SAVE_KEY }), { from, key: k }); }
+  /* the tx a stored save refers to: { tx } (5E.1), { legacy: true } (5E single key), or {} */
+  function refOf(m) { const ev = m && m.evicted; if (!ev || typeof ev !== 'object') return {}; if (ev.v >= 2) return TX_RE.test(ev.tx || '') ? { tx: ev.tx } : {}; return ev.recovery === 'copy' ? { legacy: true } : {}; }
+  /* after a successful commit only: remove the copies of THIS game (same lineage id) that neither the body nor _bak refers to.
+     Never: a copy that is referred to, a copy of another lineage, an unreadable / unknown key, another tab's copy younger than GRACE, another slot's keys. */
+  function cleanup(key, body) {
+    const out = { removed: [], kept: [], failed: [] }, pre = recKey(key), keys = [];
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k === pre || (k && k.indexOf(pre + TX_SEP) === 0)) keys.push(k); } } catch (e) { out.error = 'list:' + String(e && e.message || e).slice(0, 80); return out; }
+    const own = refOf(body && body.map), cand = keys.filter(k => k === pre ? !own.legacy : k.slice(pre.length + 1) !== own.tx);
+    for (const k of keys) if (cand.indexOf(k) < 0) out.kept.push({ key: k, why: 'body' });
+    if (!cand.length) return out;
+    let bak = {}; try { const t = localStorage.getItem(key + '_bak'); bak = t ? refOf((JSON.parse(t) || {}).map) : {}; } catch (e) { out.kept = out.kept.concat(cand.map(k => ({ key: k, why: 'bak-unreadable' }))); return out; } /* when we cannot tell what the backup needs, nothing is removed */
+    const lin = body && body.map && body.map.lineage ? body.map.lineage.id : null;
+    for (const k of cand) { const tx = k === pre ? null : k.slice(pre.length + 1);
+      if (tx ? bak.tx === tx : bak.legacy) { out.kept.push({ key: k, why: 'bak' }); continue; }
+      if (tx && !TX_RE.test(tx)) { out.kept.push({ key: k, why: 'unknown-key' }); continue; }
+      let o = null; try { o = JSON.parse(localStorage.getItem(k)); } catch (e) { o = null; }
+      if (!o || o.kind !== 'atlas-map-recovery') { out.kept.push({ key: k, why: 'unreadable' }); continue; }
+      if (!lin || !o.lineage || o.lineage.id !== lin) { out.kept.push({ key: k, why: 'other-lineage' }); continue; }
+      if (tx && !mineTx.has(tx) && !(Number.isFinite(o.at) && Date.now() - o.at > GRACE_MS)) { out.kept.push({ key: k, why: 'other-tab-recent' }); continue; }
+      try { localStorage.removeItem(k); out.removed.push(k); if (tx) mineTx.delete(tx); } catch (e) { out.failed.push({ key: k, error: String(e && e.name || e).slice(0, 40) }); } } /* a failed delete only leaves a spare copy behind; the next commit tries again */
+    return out; }
   /* ---- what a fresh game object brings: a saved map, an old save without one, or something we must not overwrite ---- */
   function fresh() {
     const m = S && S.map, base = { S, cursor: null, prev: null, table: null, view: null, lastReason: null, lineage: null, mode: 'new', reason: null, saved: null, evicted: null, raw: null };
@@ -211,9 +244,12 @@ const __mapc = (() => {
     if (m.evicted) { /* Phase 5E: an economy-first save. The full map of THAT save generation is taken from the recovery copy only when it proves to be the same
          generation (lineage id + branch, week, hash of the map); anything else is never mixed in: the map waits in an explicit degraded state */
       const rec = readRecovery(m), src = rec.ok ? rec.map : null;
-      if (src) { base.mode = 'restored-from-recovery'; base.reason = 'map of week ' + rec.week + ' from ' + rec.from; base.recovered = { week: rec.week, from: rec.from }; base.table = clone(src.alloc[CITY]); base.table.layoutVersion = LAYOUT; base.carry = src; return base; }
+      if (src) { base.mode = 'restored-from-recovery'; base.reason = 'map of week ' + rec.week + ' from ' + rec.from; base.recovered = { week: rec.week, from: rec.from };
+        if (src.saved && src.saved.stale) { base.stale = clone(src.saved.stale); base.loadedStale = clone(src.saved.stale); base.reason += '; saved while the map was not synced (week ' + src.saved.stale.week + '); the table is the last confirmed one (week ' + src.saved.week + ')'; } /* 5E.1: the copy keeps the stale mark of its save */
+        base.table = clone(src.alloc[CITY]); base.table.layoutVersion = LAYOUT; base.carry = src; return base; }
       base.mode = 'degraded'; base.reason = rec.error; base.raw = null; base.table = null; return base; }
     if (m.cities[CITY].layoutVersion !== LAYOUT) { base.mode = 'migrated'; base.reason = 'layout ' + m.cities[CITY].layoutVersion + ' -> ' + LAYOUT; } else base.mode = m.saved && m.saved.stale ? 'restored-stale' : 'restored';
+    if (m.saved && m.saved.stale) { base.stale = clone(m.saved.stale); base.loadedStale = clone(m.saved.stale); } /* stale: the stored generation is still unconfirmed; loadedStale: what the loaded save said (kept for the report) */
     if (m.saved && m.saved.stale) base.reason = 'saved while the map was not synced (week ' + m.saved.stale.week + '); the table is the last confirmed one (week ' + m.saved.week + ')';
     base.table = clone(m.alloc[CITY]);
     if (base.table) base.table.layoutVersion = LAYOUT; /* anchors are kept; an anchor that is not on this layout becomes unplaced with its reason (RO: anchor-missing) */
@@ -249,33 +285,46 @@ const __mapc = (() => {
          one: its own week / generation is written, and the failure is recorded beside it (never stamped as if it were this week's map) */
       saved: rt.syncOk && rt.synced && rt.synced.week === S.week ? { week: S.week, gen: __b2.cursor().gen } : { week: rt.synced ? rt.synced.week : null, gen: rt.synced ? rt.synced.gen : null, stale: { week: S.week, gen: __b2.cursor().gen } } };
     const m = Object.assign({}, keep, known); delete m.evicted; /* unknown fields are kept as they were */
-    S.map = m; rt.evicted = null; rt.carry = null;
+    S.map = m; rt.evicted = null; rt.carry = null; if (!m.saved.stale) rt.stale = null; /* 5E.1: the stale mark of the loaded save goes once a confirmed table is stamped */
     const ms = performance.now() - t0; stats.persists++; stats.persistMs += ms; stats.maxPersistMs = Math.max(stats.maxPersistMs, ms); stats.persistT.push(ms); if (stats.persistT.length > 1000) stats.persistT.shift(); return true; }
-  /* ---- B3: the write itself. Economy first: map history is trimmed, then the map is replaced by an explicit stub; the failure is never hidden ---- */
+  /* ---- B3: the write itself. Economy first: map history is trimmed, then the map is replaced by an explicit stub; the failure is never hidden ----
+     5E.1: the save body is the commit point. Order for an economy-first save: (1) the full map goes to a NEW copy key (never the key an existing save refers
+     to), (2) it is read back and checked against the stub it will be named in, (3) only then the body is written. If (3) fails, the previous body and the copy
+     it refers to are untouched, and only the new copy (which nothing refers to) is taken back. Copies nobody refers to are removed after a commit only. */
   let lastWrite = null;
   function write(key, obj) {
     const kind = e => !e ? null : (e.name === 'QuotaExceededError' || e.code === 22 || e.code === 1014 || /quota/i.test(e.message || '')) ? 'quota' : (e.name === 'SecurityError' || /denied|refus|disabled/i.test(e.message || '')) ? 'refused' : 'error';
     const tries = [], attempt = (label) => { const t = JSON.stringify(obj); try { localStorage.setItem(key, t); tries.push({ label, ok: true, bytes: t.length }); return true; } catch (e) { tries.push({ label, ok: false, bytes: t.length, error: kind(e), message: String(e && e.message || e).slice(0, 120) }); return false; } };
+    const dropNew = rk => { try { localStorage.removeItem(rk); tries.push({ label: 'new-copy-taken-back', ok: true, key: rk }); } catch (e) { tries.push({ label: 'new-copy-taken-back', ok: false, key: rk, error: kind(e) }); } }; /* only ever the copy THIS write made, which no save refers to */
     let ok = attempt('full');
-    const quota = () => tries[tries.length - 1].error === 'quota'; /* trimming / evicting only helps when storage is full; a refused write is not retried */
+    const quota = () => tries[tries.length - 1].error === 'quota'; /* trimming / evicting only helps when storage is full; a refused write (SecurityError) or another error is not retried and nothing is removed */
     if (!ok && quota() && obj.map && obj.map.alloc && obj.map.alloc[CITY] && (obj.map.alloc[CITY].history || []).length) { const h = obj.map.alloc[CITY].history; obj.map.alloc[CITY].history = []; ok = attempt('history-trimmed'); if (!ok) obj.map.alloc[CITY].history = h; }
-    let evicted = null, rec = null;
+    let evicted = null, tx = null;
     if (!ok && quota() && obj.map && obj.map.alloc && rt && rt.S === obj && rt.mode !== 'future' && rt.mode !== 'quarantined' && rt.mode !== 'degraded') {
-      /* Phase 5E: economy first, but the map is not dropped silently. (1) the full map of this generation goes to the recovery key (small, written first);
-         (2) the save body gets an explicit stub that names the generation and the hash of that map; (3) the full map also stays in memory for export.
-         When (1) fails too, the save still keeps the economy, the warning says the map is NOT saved, and the next load waits in a degraded state. */
-      const full = obj.map, mapHash = RO.hash(full);
-      rec = { kind: 'atlas-map-recovery', v: 1, lineage: full.lineage, week: obj.week, gen: full.saved ? full.saved.gen : null, mapHash, map: full };
-      const rt0 = { label: 'recovery-copy', key: key + RECOVERY_SUFFIX }; try { const t = JSON.stringify(rec); localStorage.setItem(key + RECOVERY_SUFFIX, t); rt0.ok = true; rt0.bytes = t.length; } catch (e) { rt0.ok = false; rt0.error = kind(e); rt0.message = String(e && e.message || e).slice(0, 120); } tries.push(rt0);
-      evicted = { week: obj.week, gen: rec.gen, reason: 'quota', bytes: JSON.stringify(full).length, mapHash, recovery: rt0.ok ? 'copy' : 'none' };
-      obj.map = { schemaVersion: SCHEMA, lineage: full.lineage, cities: full.cities, evicted, alloc: undefined };
-      ok = attempt('economy-only'); rt.evicted = ok ? Object.assign({ full }, evicted) : null;
-      obj.map = full; /* the stub lives only in the written text: the game's S.map in memory stays whole (unknown fields, other cities), so the next save and an export still have everything */
-      if (!ok) { if (rt0.ok) try { localStorage.removeItem(key + RECOVERY_SUFFIX); } catch (e) { /* */ } } } /* nothing was saved: the recovery copy of a save that did not happen is taken back */
-    else if (ok && obj.map && obj.map.alloc) { try { if (localStorage.getItem(key + RECOVERY_SUFFIX) != null) { localStorage.removeItem(key + RECOVERY_SUFFIX); tries.push({ label: 'recovery-copy-removed', ok: true }); } } catch (e) { /* */ } } /* the save body holds the whole map again */
-    const mapState = !ok ? 'not-written' : evicted ? (evicted.recovery === 'copy' ? 'recovery-copy' : 'lost') : obj.map && obj.map.alloc ? 'full' : obj.map && obj.map.evicted ? 'kept-stub' : 'none';
-    if (ok && evicted) warn(evicted.recovery === 'copy' ? 'evicted' : 'evicted-lost'); else if (ok && rt && rt.S === obj && mapState === 'full') { const el = document.getElementById('b5warn'); if (el && /^evicted/.test(el.dataset.kind || '')) warn(null); }
-    lastWrite = { at: new Date().toISOString(), week: obj.week, ok, economy: ok ? 'saved' : 'not-saved', map: mapState, tries, evicted: !!(ok && evicted) };
+      const full = obj.map, mapHash = RO.hash(full), gen = full.saved ? full.saved.gen : null;
+      tx = hex(8); const rk = recKey(key, tx);
+      const ev = { v: 2, tx, week: obj.week, gen, reason: 'quota', bytes: JSON.stringify(full).length, mapHash, recovery: 'copy' };
+      const rec = { kind: 'atlas-map-recovery', v: 2, tx, saveKey: key, at: Date.now(), lineage: full.lineage, week: obj.week, gen, mapHash, map: full };
+      const c = { label: 'recovery-copy', key: rk }; let wrote = false;
+      try { const t = JSON.stringify(rec); c.bytes = t.length; localStorage.setItem(rk, t); wrote = true; mineTx.add(tx);
+        let back = null; try { back = localStorage.getItem(rk); } catch (e) { back = null; }
+        let v = null; if (back !== t) v = { ok: false, error: back == null ? 'read-back-missing' : 'read-back-differs' }; else { try { v = checkRecovery(JSON.parse(back), { lineage: full.lineage, evicted: ev }, { storage: true, saveKey: key }); } catch (e) { v = { ok: false, error: 'read-back-unparsable' }; } }
+        c.ok = !!v.ok; if (!v.ok) { c.error = 'verify'; c.message = v.error; } }
+      catch (e) { c.ok = false; c.error = kind(e); c.message = String(e && e.message || e).slice(0, 120); }
+      tries.push(c);
+      if (!c.ok && wrote) dropNew(rk);
+      const stubWrite = (label, e) => { obj.map = { schemaVersion: SCHEMA, lineage: full.lineage, cities: full.cities, evicted: e, alloc: undefined }; const r = attempt(label); obj.map = full; return r; }; /* the stub lives only in the written text: S.map in memory stays whole */
+      if (c.ok) { evicted = ev; ok = stubWrite('economy-only', ev); if (!ok) dropNew(rk); }
+      if (!ok && (!c.ok || quota())) { evicted = Object.assign({}, ev, { tx: null, recovery: 'none' }); ok = stubWrite(c.ok ? 'economy-only-no-copy' : 'economy-only', evicted); } /* economy first: when the copy does not fit beside the save, the economy is still saved and the map is reported NOT saved */
+      if (!ok) evicted = null;
+      rt.evicted = ok ? Object.assign({ full }, evicted) : null; }
+    const mapState = !ok ? 'not-written' : evicted ? (evicted.recovery === 'copy' ? 'recovery-copy' : 'lost') : obj.map && obj.map.alloc ? (tries.some(t => t.ok && t.label === 'history-trimmed') ? 'full-history-trimmed' : 'full') : obj.map && obj.map.evicted ? 'kept-stub' : 'none';
+    if (ok && evicted) warn(evicted.recovery === 'copy' ? 'evicted' : 'evicted-lost'); else if (ok && rt && rt.S === obj && /^full/.test(mapState)) { const el = document.getElementById('b5warn'); if (el && /^evicted/.test(el.dataset.kind || '')) warn(null); }
+    let previous = 'replaced';
+    if (!ok) { previous = { kept: true }; try { const t = localStorage.getItem(key); if (t == null) previous = { kept: false, why: 'no-previous-save' }; else { const o = JSON.parse(t), m = o && o.map, r = refOf(m); previous = { kept: true, week: o && o.week, map: !m ? 'none' : m.evicted ? (r.tx || r.legacy ? 'stub+copy' : 'stub') : m.alloc ? 'full' : 'other', tx: r.tx || null }; } } catch (e) { previous = { kept: true, readable: false }; } }
+    const cleaned = ok ? cleanup(key, { map: evicted ? { lineage: obj.map && obj.map.lineage, evicted } : obj.map }) : null;
+    /* trade: the game's action is applied in memory whatever happens here; economy: the save body; map: what of the map the body (or its copy) holds; previous: the save that stays in storage */
+    lastWrite = { at: new Date().toISOString(), week: obj.week, ok, trade: 'applied-in-memory', economy: ok ? 'saved' : 'not-saved', map: mapState, previous, tx: ok && evicted ? evicted.tx : null, tries, evicted: !!(ok && evicted), cleanup: cleaned };
     if (!ok) { const e = new Error('save failed: ' + tries.map(t => t.label + ':' + (t.ok ? 'ok' : t.error)).join(', ')); e.name = tries[tries.length - 1].error === 'quota' ? 'QuotaExceededError' : 'Error'; throw e; } /* the game's own warning shows; the map never reports success */
     return true; }
   /* read-only check: a full B0 recomputation (no previous snapshot, no events) from a COPY of the table gives the same placement as the incremental one */
@@ -285,7 +334,7 @@ const __mapc = (() => {
     const full = RO.run(snap, CANDS, t, { prevSnap: null, confirmed: [], kindNames, layoutVersion: LAYOUT });
     const sig = o => RO.stable(o.alloc.placements.map(p => [p.key, p.cand, p.state]).concat(o.alloc.held.map(h => [h.key, h.state])).concat(o.alloc.unplaced.map(u => [u.key, u.reason])));
     return { ok: full.ok, same: full.ok && sig(full) === sig(v.out), placed: v.out.alloc.placements.length }; }
-  const status = () => !rt || rt.S !== S ? { mode: 'none' } : { mode: rt.mode, reason: rt.reason, lineage: rt.lineage, evicted: rt.evicted ? { week: rt.evicted.week, reason: rt.evicted.reason, bytes: rt.evicted.bytes, recovery: rt.evicted.recovery } : null, recovered: rt.recovered || null, syncOk: !!rt.syncOk, synced: rt.synced || null, lastWrite };
+  const status = () => !rt || rt.S !== S ? { mode: 'none' } : { mode: rt.mode, reason: rt.reason, lineage: rt.lineage, evicted: rt.evicted ? { week: rt.evicted.week, reason: rt.evicted.reason, bytes: rt.evicted.bytes, recovery: rt.evicted.recovery } : null, recovered: rt.recovered || null, stale: rt.stale || null, loadedStale: rt.loadedStale || null, syncOk: !!rt.syncOk, synced: rt.synced || null, lastWrite };
   return { sync, verify, persist, write, status, validate, noteError: (reason, e) => { stats.errors.push({ reason, error: String(e && e.message || e) }); if (stats.errors.length > 50) stats.errors.shift(); },
     stats: () => Object.assign({}, stats, { avgMs: stats.runs ? stats.ms / stats.runs : 0, gaps: stats.gaps.slice(), errors: stats.errors.slice(), syncT: stats.syncT.slice(), persistT: stats.persistT.slice() }),
     table: () => rt && rt.S === S ? rt.table : null, cursor: () => rt && rt.S === S ? rt.cursor : null, layout: LAYOUT, candHash: RO.hash(CANDS),
