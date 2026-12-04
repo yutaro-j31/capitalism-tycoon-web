@@ -72,6 +72,8 @@ CE.PROFILES.hongkong = {
     { id: 'r46', cell: [19, 5], front: 'S', zone: 'res', look: 'construction', name: '九龍・住宅予備地 T' },
   ],
   view: { x0: -460, x1: 620, z0: -460, z1: 430 },
+  /* the fixed test cameras (window.__city.view('mid' / 'max')) look at Central; Tokyo's defaults would sit over the harbour */
+  benchViews: { mid: { tx: -220, tz: 170, span: 260 }, max: { tx: -240, tz: 165, span: 60 } },
   core: { x0: -440, x1: 600, z0: -440, z1: 400 },
   plan: { x0: -600, x1: 760, z0: -800, z1: 560 },
   /* east shore: [z, x], water lies EAST of it (Kowloon Bay / the harbour's eastern side) */
