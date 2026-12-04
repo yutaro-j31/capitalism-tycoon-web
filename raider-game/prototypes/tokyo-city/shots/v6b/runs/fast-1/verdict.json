@@ -1,0 +1,44 @@
+{
+ "ok": false,
+ "partialOk": false,
+ "partial": false,
+ "summary": {
+  "tests": 253,
+  "成功": 248,
+  "失敗": 0,
+  "未実施": 2,
+  "未確認": 2
+ },
+ "expected": {
+  "tests": 272,
+  "成功": 266,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [
+  "missing test: qa5b B101",
+  "missing test: qa5b B109",
+  "missing test: qa5b B102",
+  "missing test: qa5b B104",
+  "missing test: qa5b B103",
+  "missing test: qa5b B108",
+  "missing test: qa5b B107",
+  "missing test: qa5b B106",
+  "missing test: qa5b B110",
+  "missing test: qa5b B203",
+  "missing test: qa5b B202",
+  "missing test: qa5b B205",
+  "missing test: qa5b C02",
+  "missing test: qa5b B103b",
+  "missing test: qa5b B201",
+  "missing test: qa5b B204",
+  "missing test: qa5b B1-ERR",
+  "missing test: qa5b C03",
+  "missing test: qa5b C01",
+  "missing test: qa5b C04",
+  "unknown test (not in the manifest): qa5b-browser RUN 失敗"
+ ],
+ "run": "shots/v6b/runs/fast-1",
+ "checkedAt": "2026-12-04T18:38:07.732Z"
+}
