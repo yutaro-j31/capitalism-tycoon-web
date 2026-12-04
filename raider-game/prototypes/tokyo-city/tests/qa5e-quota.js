@@ -9,10 +9,12 @@
      Units are JavaScript string length (UTF-16 code units). Real engines count bytes of their own encoding (Chromium/WebKit about 2 bytes per code unit
      for a 5 MiB-class limit); the save text is ASCII JSON except a few names, so code units are proportional to bytes here. Not a real-device measurement.
    - remFail: removeItem refused (SecurityError) for a key / prefix.
+   - getRule: the read-back of a key written after the rule was armed returns nothing / another record / a truncated text, or is refused.
+   - block: holds every write between two steps of a multi-step check (the game's own 2 s save retry must not land while rules are re-armed).
    - trace: a full dump of localStorage after every successful setItem / removeItem (each one is a write boundary where the page could be killed). */
 const path = require('path');
 
-const QLIB = `window.__q = (() => { const P = Storage.prototype, rSet = P.setItem, rRem = P.removeItem, rGet = P.getItem; let cap = null, rules = [], remFail = [], getRules = [], trace = null; const log = [];
+const QLIB = `window.__q = (() => { const P = Storage.prototype, rSet = P.setItem, rRem = P.removeItem, rGet = P.getItem; let cap = null, rules = [], remFail = [], getRules = [], trace = null, blocked = false; const log = [];
   const used = s => { let n = 0; for (let i = 0; i < s.length; i++) { const k = s.key(i); n += k.length + (rGet.call(s, k) || '').length; } return n; };
   const mk = e => e === 'quota' ? new DOMException('quota exceeded (QA)', 'QuotaExceededError') : e === 'security' ? new DOMException('write refused (QA)', 'SecurityError') : e === 'security-quota-msg' ? new DOMException('storage quota is not accessible in this context (QA)', 'SecurityError') : new Error('disk I/O error (QA)');
   const isStub = v => { try { const m = JSON.parse(v).map; return !!(m && m.evicted && !m.alloc); } catch (e) { return false; } };
@@ -21,7 +23,7 @@ const QLIB = `window.__q = (() => { const P = Storage.prototype, rSet = P.setIte
   const whenOK = (r, v) => !r.when || (r.when === 'stub' ? isStub(v) : r.when === 'full' ? !isStub(v) : cls(v) === r.when);
   const hit = (r, k, v) => (r.key === k || (r.prefix != null && k.indexOf(r.prefix) === 0)) && (r.max == null || v.length > r.max) && whenOK(r, v) && (r.n == null || r.n > 0);
   const dump = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); o[k] = rGet.call(localStorage, k); } return o; };
-  P.setItem = function (k, v) { v = String(v); if (this === localStorage) {
+  P.setItem = function (k, v) { v = String(v); if (this === localStorage) { if (blocked) throw mk('quota'); /* see block() */
       for (const r of rules) if (hit(r, k, v)) { if (r.n != null) r.n--; log.push({ op: 'set', k, len: v.length, fail: r.error }); throw mk(r.error); }
       if (cap != null) { const old = rGet.call(this, k), need = used(this) - (old == null ? 0 : k.length + old.length) + k.length + v.length; if (need > cap) { log.push({ op: 'set', k, len: v.length, fail: 'quota(origin ' + need + '>' + cap + ')' }); throw mk('quota'); } } }
     const r = rSet.call(this, k, v); if (this === localStorage) { for (const g of getRules) g.fresh[k] = 1; log.push({ op: 'set', k, len: v.length }); if (trace) trace.push({ after: 'set ' + k, s: dump() }); } return r; };
@@ -32,7 +34,10 @@ const QLIB = `window.__q = (() => { const P = Storage.prototype, rSet = P.setIte
       if (g.mode === 'corrupt') return t.slice(0, t.length >> 1); const o = JSON.parse(t); o.week += 1; return JSON.stringify(o); }
     return rGet.call(this, k); };
   const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, '0'); };
-  return { cap(n) { cap = n; }, rule(r) { rules.push(Object.assign({}, r)); }, remFail(r) { remFail.push(r); }, getRule(r) { getRules.push({ prefix: r.prefix, mode: r.mode, fresh: {} }); }, off() { cap = null; rules = []; remFail = []; getRules = []; }, used: () => used(localStorage),
+  return { cap(n) { cap = n; }, rule(r) { rules.push(Object.assign({}, r)); }, remFail(r) { remFail.push(r); }, getRule(r) { getRules.push({ prefix: r.prefix, mode: r.mode, fresh: {} }); },
+    /* block(true): every localStorage write fails (quota, not logged) until block(false). The game retries a failed save every 2 s; between two steps of a
+       multi-step check the rules are being re-armed over several round trips, and a retry landing there would write a save the check did not make. */
+    block(b) { blocked = !!b; }, off() { cap = null; rules = []; remFail = []; getRules = []; }, used: () => used(localStorage),
     keys: () => Object.keys(dump()).sort().map(k => { const v = rGet.call(localStorage, k); return { k, len: v.length, h: fnv(v) }; }), traceOn() { trace = [{ after: 'start', s: dump() }]; }, traceOff() { const t = trace; trace = null; return t; },
     log: () => log.splice(0), dump, fnv }; })();`;
 
@@ -133,6 +138,7 @@ module.exports = async function quotaSection(browser, H) {
       const m = { how, units: 'UTF-16 code units, key + value over every key of the origin', used, bodyInStorage: old, fullB: full, mapB: map, historyB: hist, stubB: stub, copyB: copy, d, lo, hi };
       if (hi - lo < 300) { m.error = 'window too small'; return m; } m.room = Math.round((lo + hi) / 2); m.cap = used + m.room; window.__q.cap(m.cap); return m; }, how);
     const bodyFull = (p, K) => tight(p); /* per-key: a body above "economy + 400" is refused with quota, a stub fits (as E06) */
+    const saveU = p => p.evaluate(() => { window.__q.block(false); return window.__atlas.save(); }); /* multi-step checks: writes are held (block) between steps, released in the same call as the save */
     const R2 = {}; extra.f2 = R2;
     const runF = async (id, fn) => { try { await fn(); } catch (e) { R2[id] = Object.assign(R2[id] || {}, { exception: String(e && e.stack || e).slice(0, 600) }); } };
     const bSaved = r => r.B.write.economy === 'saved' && r.B.write.map === 'lost' && r.B.x.warn === 'evicted-lost' && r.restart.econ === 'B' && r.restart.mode === 'degraded' && r.restart.map === 'provisional' && r.restart.provisionalEquals !== 'A' && r.restart.warn === 'degraded' && r.bodyValid && !r.errs.length && r.B.rngUntouched;
@@ -236,7 +242,7 @@ module.exports = async function quotaSection(browser, H) {
       { const g = await fromBase(), p = g.p, K = await KEY(p); await stepN(p, 1);
         for (const [name, arm] of [['copyRefused', async () => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'security' }), K); await bodyFull(p, K); }], ['copyQuota', async () => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec', error: 'quota' }), K); await bodyFull(p, K); }]]) {
           await p.evaluate(K => { for (const k of Object.keys(window.__q.dump())) if (k === K || k.indexOf(K + '_maprec') === 0) localStorage.removeItem(k); }, K); const k0 = (await keys(p)).map(x => x.k);
-          await arm(); const sv = await save(p), s = await status(p), k1 = (await keys(p)).map(x => x.k); await p.evaluate(() => window.__q.off());
+          await arm(); const sv = await saveU(p), s = await status(p), k1 = (await keys(p)).map(x => x.k); await p.evaluate(sv => { window.__q.block(!sv); window.__q.off(); }, sv);
           out['first-' + name] = { saved: sv, write: lw(s), failure: s.lastWrite.failure, keysBefore: k0.filter(k => k.indexOf(K) === 0).map(k => k.slice(K.length)), keysAfter: k1.filter(k => k.indexOf(K) === 0).map(k => k.slice(K.length)) }; }
         await g.ctx.close(); }
       /* (b) keys that are not this save's new copy stay byte-identical through every Fix2 path: the Phase 5E single copy (v1), A's v2 copy, a future-version copy,
@@ -251,7 +257,7 @@ module.exports = async function quotaSection(browser, H) {
         const snap = () => p.evaluate(ks => { const d = window.__q.dump(); return Object.fromEntries(ks.map(k => [k, d[k] == null ? null : d[k]])); }, seeds), s0 = await snap(), steps = [];
         const arms = { copyRefused: async () => { await p.evaluate(K => window.__q.rule({ prefix: K + '_maprec.', error: 'security' }), K); await bodyFull(p, K); }, verifyFails: async () => { await p.evaluate(K => window.__q.getRule({ prefix: K + '_maprec.', mode: 'corrupt' }), K); await bodyFull(p, K); },
           stubRefused: async () => { await p.evaluate(K => window.__q.rule({ key: K, when: 'stub', error: 'security' }), K); await bodyFull(p, K); }, bug01: async () => { await capFor(p, 'bug01'); }, bug01NoRoom: async () => { await p.evaluate(K => window.__q.rule({ key: K, when: 'stub-nocopy', error: 'quota' }), K); await capFor(p, 'bug01'); }, full: async () => {} };
-        for (const how of ['copyRefused', 'verifyFails', 'stubRefused', 'bug01NoRoom', 'bug01', 'full']) { await stepN(p, 1); await arms[how](); const sv = await save(p), s = await status(p); await p.evaluate(() => window.__q.off());
+        for (const how of ['copyRefused', 'verifyFails', 'stubRefused', 'bug01NoRoom', 'bug01', 'full']) { await stepN(p, 1); await arms[how](); const sv = await saveU(p), s = await status(p); await p.evaluate(sv => { window.__q.block(!sv); window.__q.off(); }, sv);
           const s1 = await snap(); steps.push({ how, saved: sv, economy: s.lastWrite.economy, map: s.lastWrite.map, failure: s.lastWrite.failure, cleanup: s.lastWrite.cleanup, tries: lw(s).tries, changed: seeds.filter(k => s1[k] !== s0[k]).map(k => k.slice(K.length) || k) }); }
         const G = await genOf(p); const r2 = await relaunch(g, p); p = r2.p; const back = await restoredAs(p, { G }); const s2 = await snap();
         out.seeded = { keys: seeds.map(k => k.indexOf(K) === 0 ? k.slice(K.length) : k), steps, restart: back, changedAfterRestart: seeds.filter(k => s2[k] !== s0[k]).map(k => k.indexOf(K) === 0 ? k.slice(K.length) : k), errs: r2.errs.slice(0, 3) }; await g.ctx.close(); }
