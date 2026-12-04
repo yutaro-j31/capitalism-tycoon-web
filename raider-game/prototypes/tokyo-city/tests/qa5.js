@@ -13,6 +13,9 @@ const GAME = path.resolve(ROOT, '../../index.html');
 fs.mkdirSync(OUT, { recursive: true });
 const repFile = path.join(OUT, 'qa5-report' + (SECTION === 'all' ? '' : '-' + SECTION) + '.json');
 const results = [], perf = {};
+/* Phase 5F: the two fixtures this suite regenerates are read by other suites. The same bytes are not rewritten (a reader running at the same time never sees a
+   half-written file); a real change is written through a temp file + rename, and tests/run-all.js reports that the fixtures changed during the run. */
+const writeFixture = (f, text) => { try { if (fs.readFileSync(f, 'utf8') === text) return; } catch (e) { } const t = f + '.tmp-' + process.pid; fs.writeFileSync(t, text); fs.renameSync(t, f); };
 const T = (id, name, status, detail) => { results.push({ id, name, status, detail }); fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), results, perf }, null, 1)); console.log(`${id} ${status} ${name}${detail ? ' — ' + (typeof detail === 'string' ? detail : JSON.stringify(detail)).slice(0, 300) : ''}`); };
 const ok = (id, name, cond, detail) => T(id, name, cond ? '成功' : '失敗', detail);
 const tl = n => JSON.parse(fs.readFileSync(path.join(FIX, n + '.json'), 'utf8'));
@@ -90,7 +93,7 @@ function nodeTests() {
   /* B0-14 old save / unknown fields */
   { const s0 = JSON.parse(JSON.stringify(t3.snapshots[2])); const old = JSON.parse(JSON.stringify(s0)); delete old.schema; delete old.siteW; delete old.siteK; delete old.devSeq; delete old.quotes; delete old.unlock; delete old.adapter; for (const p of old.devp) { delete p.haltNeed; delete p.haltW; delete p.merged; }
     old.futureField = { x: 1 }; old.devp[0].unknownFlag = true; const a = R.run(s0, cands, null, {}), b = R.run(old, cands, null, {}); const pa = a.alloc.placements.map(p => p.key + '@' + p.cand).join(), pb = b.ok && b.alloc.placements.map(p => p.key + '@' + p.cand).join();
-    fs.mkdirSync(SYN, { recursive: true }); fs.writeFileSync(path.join(SYN, 'old-save-unknown-fields.json'), JSON.stringify({ provenance: { kind: 'SYNTHETIC', from: 't3-halt-resume #2 (real)', edits: 'removed schema/siteW/siteK/devSeq/quotes/unlock/adapter and devp haltNeed/haltW/merged; added futureField and devp[0].unknownFlag' }, snapshot: old }, null, 1));
+    fs.mkdirSync(SYN, { recursive: true }); writeFixture(path.join(SYN, 'old-save-unknown-fields.json'), JSON.stringify({ provenance: { kind: 'SYNTHETIC', from: 't3-halt-resume #2 (real)', edits: 'removed schema/siteW/siteK/devSeq/quotes/unlock/adapter and devp haltNeed/haltW/merged; added futureField and devp[0].unknownFlag' }, snapshot: old }, null, 1));
     ok('B0-14', '古いセーブ（項目なし）・未知の項目があっても落ちず、配置は同じ', b.ok && pa === pb && b.model.unknownFields.includes('futureField'), { unknownFields: b.model && b.model.unknownFields, samePlacement: pa === pb, note: 'haltNeed が無い古い案件は中断なしとして扱う（rev85 も haltNeed==null で進行扱い）' }); }
   /* B0-15 anchor migration conflict isolated */
   { const a = R.run(t1.snapshots[0], cands, null, {}), T0 = a.alloc.table; const bad = JSON.parse(JSON.stringify(T0)); const k1 = 'site:Ltyo1', k2 = 'site:Ltyo2';
@@ -144,7 +147,7 @@ async function browserTests() {
   /* candidates: dump once (the node tests use the same list) and check it is identical on a second call */
   const cl = await p.evaluate(() => { const a = CityMap.getDevCandidates(), b = CityMap.getDevCandidates(); return { a, same: JSON.stringify(a) === JSON.stringify(b), layout: CityMap.getCity().layoutVersion }; });
   fs.mkdirSync(path.dirname(CANDS), { recursive: true }); const prevC = fs.existsSync(CANDS) ? JSON.parse(fs.readFileSync(CANDS, 'utf8')) : null;
-  fs.writeFileSync(CANDS, JSON.stringify(Object.assign({ provenance: 'CityMap.getDevCandidates() from the built map (layout ' + cl.layout + ')' }, prevC && prevC.layoutVersion === cl.layout ? Object.fromEntries(Object.entries(prevC).filter(([k]) => k !== 'candidates')) : {}, { layoutVersion: cl.layout, candidates: cl.a }), null, 1)); /* Phase 5E: the other fields of the file (provenance, candSet, candSetPrev) are kept as they were */
+  writeFixture(CANDS, JSON.stringify(Object.assign({ provenance: 'CityMap.getDevCandidates() from the built map (layout ' + cl.layout + ')' }, prevC && prevC.layoutVersion === cl.layout ? Object.fromEntries(Object.entries(prevC).filter(([k]) => k !== 'candidates')) : {}, { layoutVersion: cl.layout, candidates: cl.a }), null, 1)); /* Phase 5E: the other fields of the file (provenance, candSet, candSetPrev) are kept as they were */
   T('CAND', '開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画）', cl.same && (!prevC || JSON.stringify(prevC.candidates.filter(c => !c.tier)) === JSON.stringify(cl.a.filter(c => !c.tier))) && cl.a.filter(c => c.tier === 2).every(c => !cl.a.some(t => !t.tier && t.parcels.some(q => c.parcels.includes(q)))) ? /* 5C OD5B-04: tier 1 unchanged, tier 2 never overlaps it */ '成功' : '失敗', { n: cl.a.length, kinds: cl.a.reduce((m, c) => (m[c.kind] = (m[c.kind] || 0) + 1, m), {}), sameAsSavedFile: prevC ? JSON.stringify(prevC.candidates) === JSON.stringify(cl.a) : 'first write' });
   await p.evaluate(() => CityMap.setCamera && CityMap.fit && CityMap.fit());
   await shot(p, 'B0-RO-overview');

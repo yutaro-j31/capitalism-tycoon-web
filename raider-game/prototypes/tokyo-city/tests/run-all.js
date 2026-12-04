@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* Phase 5F — full regression runner for the isolated Tokyo prototype.
-   node tests/run-all.js --run <dir> [--plan serial|fast] [--tests <dir>] [--only a,b] [--smoke] [--no-verify]
+   node tests/run-all.js --run <dir> [--plan serial|fast|<name>] [--tests <dir>] [--only a,b] [--no-verify]
      --run    output directory of THIS run (must not exist, or be empty): logs, reports, images, run.json, timing.csv
      --plan   serial = one step at a time in the Fix2 order (the reference path, always kept)
-              fast   = the lanes of PLAN_FAST below (only what docs/PHASE5F.md measured as safe)
+              fast   = the lanes of tests/run-plan.js (only what docs/PHASE5F.md measured as safe); other plans of that file by name
      --tests  directory of the suite scripts (default tests/; tests-fix2/ = the untouched Fix2 scripts)
      --only   run a subset of steps. A subset is NEVER a full regression: the verdict says "partial".
    env: REV85, PREV_BRIDGE, PREV_MAP, PREV5E_BRIDGE (comparison builds; see docs/HANDOFF-5F.md). GAME defaults to dist/atlas-rev85-bridge.html.
@@ -40,8 +40,11 @@ const STEPS = {
 };
 const ORDER = ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c', 'qa5d', 'qa3', 'qa4', 'qa5', 'qa5b'];
 /* lanes run side by side, the steps of a lane one after another. Filled in from measurements (docs/PHASE5F.md §5). */
-const PLANS = { serial: [ORDER], fast: require('./run-plan.js').fast };
-const lanes = (PLANS[PLAN] || (console.error('unknown plan ' + PLAN), process.exit(2))).map(l => l.filter(s => !ONLY || ONLY.includes(s))).filter(l => l.length);
+const PLANFILE = require('./run-plan.js'), PLANS = Object.assign({ serial: [ORDER] }, PLANFILE.plans);
+if (!PLANS[PLAN]) { console.error('unknown plan ' + PLAN + ' (known: ' + Object.keys(PLANS).join(', ') + ')'); process.exit(2); }
+/* a lane entry is a step name, or [step, jobs]: jobs = QA_JOBS of that step (how many of its independent cases run at once; 1 = the Fix2 order) */
+const JOBS = {}; const lanes = PLANS[PLAN].map(l => l.map(e => { const [s, j] = Array.isArray(e) ? e : [e, 1]; JOBS[s] = j; return s; }).filter(s => !ONLY || ONLY.includes(s))).filter(l => l.length);
+{ const flat = lanes.flat(), miss = ONLY ? [] : ORDER.filter(s => !flat.includes(s)), dup = flat.filter((s, i) => flat.indexOf(s) !== i); if (miss.length || dup.length) { console.error('plan ' + PLAN + ' is not a full regression: missing ' + miss + ' twice ' + dup); process.exit(2); } }
 for (const s of lanes.flat()) if (!STEPS[s]) { console.error('unknown step ' + s); process.exit(2); }
 
 /* ---- the build under test, written BEFORE any suite runs (qa5b A02 and qa5 B0-26 read it) ---- */
@@ -49,6 +52,9 @@ const build = { map: sha(path.join(ROOT, 'dist/tokyo-city.html')), bridge: sha(G
   index: sha(path.join(ROOT, '../../index.html')), rev85: process.env.REV85 ? sha(process.env.REV85) : null,
   prevBridge: process.env.PREV_BRIDGE ? sha(process.env.PREV_BRIDGE) : null, prevMap: process.env.PREV_MAP ? sha(process.env.PREV_MAP) : null, prev5eBridge: process.env.PREV5E_BRIDGE ? sha(process.env.PREV5E_BRIDGE) : null };
 const testFiles = fs.readdirSync(TESTS).filter(f => /\.js$/.test(f)).sort(); const testsSha = {}; for (const f of testFiles) testsSha[f] = sha(path.join(TESTS, f));
+/* every fixture file, before and after: a run must not change them (qa5 regenerates two of them; the bytes must come out the same) */
+const fixtureTree = () => { const o = {}; const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((x, y) => x.name < y.name ? -1 : 1)) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else o[path.relative(ROOT, f)] = sha(f); } }; walk(path.join(ROOT, 'fixtures')); return crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex'); };
+const fixturesBefore = fixtureTree();
 const runId = crypto.randomBytes(6).toString('hex');
 fs.writeFileSync(D('BUILD.txt'), ['Phase 5F run ' + runId + ' (' + new Date().toISOString() + '), commit ' + (sh('git rev-parse HEAD') || 'n/a'),
   build.map + '  dist/tokyo-city.html', build.bridge + '  ' + path.relative(ROOT, GAME), build.patch + '  bridge/patch-rev85.py', build.candidates + '  fixtures/map/tokyo-candidates.json', build.index + '  ../../index.html',
@@ -69,7 +75,7 @@ const sampler = setInterval(sample, 2000);
 const results = {}; const t00 = now(), c00 = cpuTicks();
 const runStep = name => new Promise(res => {
   const S = STEPS[name], log = fs.createWriteStream(D(name + '.log'));
-  const env = Object.assign({}, process.env, { GAME, REG: RUN, QA_RUN_ID: runId, QA_STEP: name, QA_TIMING: D('timing-' + name + '.jsonl') }, S.env);
+  const env = Object.assign({}, process.env, { GAME, REG: RUN, QA_RUN_ID: runId, QA_STEP: name, QA_JOBS: String(JOBS[name] || 1) }, S.env);
   const t0 = now(), c0 = cpuTicks(), startedAt = new Date().toISOString();
   const ch = spawn(process.execPath, [path.join(TESTS, S.cmd[0]), ...S.cmd.slice(1)], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
   const st = { pid: ch.pid }; running.set(name, st); ch.stdout.pipe(log); ch.stderr.pipe(log);
@@ -79,7 +85,7 @@ const runStep = name => new Promise(res => {
   console.log(`[${(t0 - t00).toFixed(0).padStart(5)}s] start ${name}`);
   ch.on('close', (code, signal) => { running.delete(name); const t1 = now(), c1 = cpuTicks();
     try { process.kill(-ch.pid, 'SIGKILL'); } catch (e) { /* no orphans: the step's process group is gone */ }
-    results[name] = { step: name, cmd: S.cmd.join(' '), exit: code, signal, startedAt, startS: +(t0 - t00).toFixed(1), seconds: +(t1 - t0).toFixed(1),
+    results[name] = { step: name, cmd: S.cmd.join(' '), jobs: JOBS[name] || 1, exit: code, signal, startedAt, startS: +(t0 - t00).toFixed(1), seconds: +(t1 - t0).toFixed(1),
       machineCpuS: c0 && c1 ? +((c1.busy - c0.busy) / HZ).toFixed(1) : null, treeCpuS: st.cpuSeen || null, peakRssMB: st.peakRssKB ? Math.round(st.peakRssKB / 1024) : null, peakProcs: st.peakProcs || null,
       reports: S.reports.map(r => ({ file: r, exists: fs.existsSync(D(r)), sha256: sha(D(r)) })) };
     console.log(`[${(t1 - t00).toFixed(0).padStart(5)}s] done  ${name} exit ${code}${signal ? ' ' + signal : ''} ${(t1 - t0).toFixed(0)}s`);
@@ -87,8 +93,9 @@ const runStep = name => new Promise(res => {
 });
 const writeRun = complete => { const t1 = now(), c1 = cpuTicks();
   fs.writeFileSync(D('run.json'), JSON.stringify({ runId, plan: PLAN, lanes, partial: !!ONLY, complete, tests: path.relative(ROOT, TESTS), testsSha, build, env: envInfo, commit: sh('git rev-parse HEAD'), dirty: (sh('git status --porcelain -- tests src bridge build.py fixtures') || '').split('\n').filter(Boolean).length,
+    fixtures: { before: fixturesBefore, after: fixtureTree() }, protectedAfter: { index: sha(path.join(ROOT, '../../index.html')), map: sha(path.join(ROOT, 'dist/tokyo-city.html')), bridge: sha(GAME), rev85: process.env.REV85 ? sha(process.env.REV85) : null },
     startedAt: startIso, wallSeconds: +(t1 - t00).toFixed(1), machineCpuS: c00 && c1 ? +((c1.busy - c00.busy) / HZ).toFixed(1) : null, steps: results }, null, 1));
-  fs.writeFileSync(D('timing.csv'), 'step,exit,start_s,seconds,machine_cpu_s,tree_cpu_s,peak_rss_mb,peak_procs\n' + Object.values(results).map(r => [r.step, r.exit, r.startS, r.seconds, r.machineCpuS, r.treeCpuS, r.peakRssMB, r.peakProcs].join(',')).join('\n') + '\n'); };
+  fs.writeFileSync(D('timing.csv'), 'step,jobs,exit,start_s,seconds,machine_cpu_s,tree_cpu_s,peak_rss_mb,peak_procs\n' + Object.values(results).map(r => [r.step, r.jobs, r.exit, r.startS, r.seconds, r.machineCpuS, r.treeCpuS, r.peakRssMB, r.peakProcs].join(',')).join('\n') + '\n'); };
 const startIso = new Date().toISOString();
 const stop = sig => { for (const st of running.values()) { try { process.kill(-st.pid, 'SIGKILL'); } catch (e) { } } writeRun(false); console.error('interrupted (' + sig + '): the run is INCOMPLETE'); process.exit(130); };
 process.on('SIGINT', () => stop('SIGINT')); process.on('SIGTERM', () => stop('SIGTERM'));

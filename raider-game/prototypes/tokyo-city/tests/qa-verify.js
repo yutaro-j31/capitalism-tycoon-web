@@ -19,6 +19,8 @@ function verify(run, opt) {
     const now = { map: sha(path.join(ROOT, 'dist/tokyo-city.html')), bridge: sha(path.join(ROOT, 'dist/atlas-rev85-bridge.html')) };
     if (!opt.skipDisk) for (const k of ['map', 'bridge']) if (meta.build[k] !== now[k]) P(`build mismatch: ${k} in the run is ${String(meta.build[k]).slice(0, 12)}…, on disk ${String(now[k]).slice(0, 12)}…`);
     for (const [k, v] of Object.entries(manifest.build || {})) if (meta.build[k] !== v) P(`build mismatch: ${k} is ${String(meta.build[k]).slice(0, 12)}…, the manifest expects ${v.slice(0, 12)}…`);
+    if (meta.fixtures && meta.fixtures.before !== meta.fixtures.after) P('the fixtures changed during the run');
+    if (meta.protectedAfter) for (const k of ['index', 'map', 'bridge', 'rev85']) if (meta.protectedAfter[k] !== meta.build[k]) P(`a protected file changed during the run: ${k}`);
     const bt = fs.existsSync(path.join(run, 'BUILD.txt')) ? fs.readFileSync(path.join(run, 'BUILD.txt'), 'utf8') : ''; if (!bt.includes(meta.build.map) || !bt.includes(meta.build.bridge) || !bt.includes(meta.runId)) P('BUILD.txt does not belong to this run'); }
   const steps = readRun(run), started = meta ? Date.parse(meta.startedAt) : 0, seen = [], count = {};
   for (const S of wantSteps) { const st = steps[S.step];
