@@ -1,0 +1,13 @@
+{
+ "task": "Atlas Capital Claude — Weekend Phase 5F–9 20261204",
+ "window_utc": ["2026-12-04T12:00:00Z", "2026-12-06T07:00:00Z"],
+ "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
+ "branch": "claude/new-session-l5qfhl",
+ "status": "SETUP_DONE_WAITING_FOR_WINDOW",
+ "phase": "5F",
+ "step": "fast plan trial 1 running (shots/v5f/runs/fast-trial-1); next: verify + compare, tune plan with nice, F5-01..12",
+ "gates": { "5F": "in progress", "6A": "not started", "6B": "not started", "6C": "not started", "7": "not started", "8": "not started", "9": "not started" },
+ "qa_runs": { "base-serial-1": "complete 241/0/3/3, 6938 s", "fast-trial-1": "running" },
+ "updated_utc": "2026-12-04T11:35:00Z",
+ "runs": []
+}

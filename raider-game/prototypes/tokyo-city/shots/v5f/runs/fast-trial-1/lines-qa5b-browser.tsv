@@ -1,0 +1,6 @@
+29.242	B206a 成功 対照の前提：通常UI経路を2回（別コンテキスト）実行して状態ハッシュが全手順で一致（非決定的な項目がない） — {"steps":87,"differingSteps":0,"differingFields":[],"excluded":["ui（画面の状態：タブ・選択・表示設定。経済ではない）"]}
+599.471	C01 seed 12345 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":64},"conflicts":0,"duplicates":0,"assignmen
+645.962	C01 seed 2468 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":64},"conflicts":0,"duplicates":0,"assignment
+1069.323	B206-EQ1 成功 通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ1） — {"steps":177,"mismatches":0,"partsDiff":[],"week":[167,167],"rs":[421584247,421584247],"cas
+1386.916	C01 seed 777 {"week":520,"tokyoEntities":8,"placed":8,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":64},"conflicts":0,"duplicates":0,"assignmentC
+1417.485	C01 seed 31337 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":66,"unplacedTokyo":[],"reasons":{"city-not-built":66},"conflicts":0,"duplicates":0,"assignmen

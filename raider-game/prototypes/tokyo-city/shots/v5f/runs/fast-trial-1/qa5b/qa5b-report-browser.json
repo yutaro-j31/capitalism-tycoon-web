@@ -1,0 +1,217 @@
+{
+ "section": "browser",
+ "when": "2026-12-04T11:17:39.411Z",
+ "game": "atlas-rev85-bridge.html",
+ "results": [
+  {
+   "id": "B206a",
+   "name": "対照の前提：通常UI経路を2回（別コンテキスト）実行して状態ハッシュが全手順で一致（非決定的な項目がない）",
+   "status": "成功",
+   "detail": {
+    "steps": 87,
+    "differingSteps": 0,
+    "differingFields": [],
+    "excluded": [
+     "ui（画面の状態：タブ・選択・表示設定。経済ではない）"
+    ]
+   }
+  },
+  {
+   "id": "B206-EQ1",
+   "name": "通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ1）",
+   "status": "成功",
+   "detail": {
+    "steps": 177,
+    "mismatches": 0,
+    "partsDiff": [],
+    "week": [
+     167,
+     167
+    ],
+    "rs": [
+     421584247,
+     421584247
+    ],
+    "cash": [
+     555.9027568660667,
+     555.9027568660667
+    ],
+    "errors": 0
+   }
+  }
+ ],
+ "extra": {
+  "equiv-EQ1": {
+   "steps": 177,
+   "ms": {
+    "ui": 33351,
+    "map": 1004965
+   },
+   "firstMismatch": [],
+   "partsDiff": [],
+   "uiEcon": {
+    "week": 167,
+    "rs": 421584247,
+    "cash": 555.9027568660667,
+    "devp": [],
+    "props": [
+     [
+      "D1",
+      null
+     ]
+    ],
+    "sites": 67,
+    "cos": 68,
+    "ledger": 0
+   },
+   "mapEcon": {
+    "week": 167,
+    "rs": 421584247,
+    "cash": 555.9027568660667,
+    "devp": [],
+    "props": [
+     [
+      "D1",
+      null
+     ]
+    ],
+    "sites": 67,
+    "cos": 68,
+    "ledger": 0
+   },
+   "map": {
+    "placed": [
+     "site:Ltyo0@tokyo.tama.r33:retain",
+     "site:Ltyo3@tokyo.tama.r03:reserve",
+     "site:Ltyo4@tokyo.tama.p0411:reserve",
+     "site:Ltyo5@tokyo.tama.r14:reserve"
+    ],
+    "unplaced": [
+     "site:Lbom0:city-not-built",
+     "site:Lbom4:city-not-built",
+     "site:Lbue0:city-not-built",
+     "site:Lbue1:city-not-built",
+     "site:Lchi0:city-not-built",
+     "site:Lchi1:city-not-built",
+     "site:Lchi2:city-not-built",
+     "site:Ldxb0:city-not-built",
+     "site:Ldxb1:city-not-built",
+     "site:Ldxb2:city-not-built",
+     "site:Lfra0:city-not-built",
+     "site:Lfra1:city-not-built",
+     "site:Lfra2:city-not-built",
+     "site:Lfuk0:city-not-built",
+     "site:Lfuk2:city-not-built",
+     "site:Lhkg0:city-not-built",
+     "site:Lhkg1:city-not-built",
+     "site:Lhkg2:city-not-built",
+     "site:Ljnb0:city-not-built",
+     "site:Ljnb2:city-not-built",
+     "site:Llon0:city-not-built",
+     "site:Llon1:city-not-built",
+     "site:Llon2:city-not-built",
+     "site:Llos0:city-not-built",
+     "site:Llos1:city-not-built",
+     "site:Lmex0:city-not-built",
+     "site:Lmex1:city-not-built",
+     "site:Lngo0:city-not-built",
+     "site:Lngo1:city-not-built",
+     "site:Lnyc0:city-not-built",
+     "site:Lnyc1:city-not-built",
+     "site:Lnyc2:city-not-built",
+     "site:Losa0:city-not-built",
+     "site:Losa1:city-not-built",
+     "site:Losa2:city-not-built",
+     "site:Lpar0:city-not-built",
+     "site:Lpar1:city-not-built",
+     "site:Lpar2:city-not-built",
+     "site:Lsao0:city-not-built",
+     "site:Lsao1:city-not-built",
+     "site:Lsel0:city-not-built",
+     "site:Lsel1:city-not-built",
+     "site:Lsel2:city-not-built",
+     "site:Lsfo0:city-not-built",
+     "site:Lsfo1:city-not-built",
+     "site:Lsfo2:city-not-built",
+     "site:Lsha0:city-not-built",
+     "site:Lsha1:city-not-built",
+     "site:Lsha2:city-not-built",
+     "site:Lsin0:city-not-built",
+     "site:Lsin1:city-not-built",
+     "site:Lsin2:city-not-built",
+     "site:Lspk0:city-not-built",
+     "site:Lspk2:city-not-built",
+     "site:Lsto0:city-not-built",
+     "site:Lsto1:city-not-built",
+     "site:Lsyd0:city-not-built",
+     "site:Lsyd1:city-not-built",
+     "site:Lsyd2:city-not-built",
+     "site:Ltor0:city-not-built",
+     "site:Ltor1:city-not-built",
+     "site:Lzur0:city-not-built",
+     "site:Lzur1:city-not-built",
+     "site:Lzur2:city-not-built"
+    ],
+    "requests": 174,
+    "resyncs": [],
+    "err": null
+   },
+   "errors": {
+    "ui": [],
+    "map": []
+   },
+   "ops": [
+    [
+     "setup",
+     "",
+     ""
+    ],
+    [
+     "buy:Ltyo0",
+     "ok",
+     "ok"
+    ],
+    [
+     "buy:Ltyo1",
+     "ok",
+     "ok"
+    ],
+    [
+     "merge",
+     "ok",
+     "ok"
+    ],
+    [
+     "start:1",
+     "ok",
+     "ok"
+    ],
+    [
+     "buy:Ltyo2",
+     "ok",
+     "ok"
+    ],
+    [
+     "start:3",
+     "ok",
+     "ok"
+    ],
+    [
+     "tab",
+     "ok",
+     "ok"
+    ],
+    [
+     "sell:D1",
+     "ok",
+     "ok"
+    ],
+    [
+     "tab",
+     "ok",
+     "ok"
+    ]
+   ]
+  }
+ }
+}

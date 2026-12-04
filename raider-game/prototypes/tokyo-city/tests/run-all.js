@@ -46,8 +46,9 @@ const ORDER = ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5
 /* lanes run side by side, the steps of a lane one after another. Filled in from measurements (docs/PHASE5F.md §5). */
 const PLANFILE = require('./run-plan.js'), PLANS = Object.assign({ serial: [ORDER] }, PLANFILE.plans);
 if (!PLANS[PLAN]) { console.error('unknown plan ' + PLAN + ' (known: ' + Object.keys(PLANS).join(', ') + ')'); process.exit(2); }
-/* a lane entry is a step name, or [step, jobs]: jobs = QA_JOBS of that step (how many of its independent cases run at once; 1 = the Fix2 order) */
-const JOBS = {}; const lanes = PLANS[PLAN].map(l => l.map(e => { const [s, j] = Array.isArray(e) ? e : [e, 1]; JOBS[s] = j; return s; }).filter(s => !ONLY || ONLY.includes(s))).filter(l => l.length);
+/* [step, jobs, nice]: nice > 0 lowers the CPU priority of that step's processes (scheduling only), so the chain of dependencies keeps its pace.
+   a lane entry is a step name, or [step, jobs]: jobs = QA_JOBS of that step (how many of its independent cases run at once; 1 = the Fix2 order) */
+const JOBS = {}, NICE = {}; const lanes = PLANS[PLAN].map(l => l.map(e => { const [s, j, n] = Array.isArray(e) ? e : [e, 1]; JOBS[s] = j || 1; NICE[s] = n || 0; return s; }).filter(s => !ONLY || ONLY.includes(s))).filter(l => l.length);
 { const flat = lanes.flat(), miss = ONLY ? [] : ORDER.filter(s => !(flat.includes(s) !== !!(ALT[s] && ALT[s].every(a => flat.includes(a))))), dup = flat.filter((s, i) => flat.indexOf(s) !== i); if (miss.length || dup.length) { console.error('plan ' + PLAN + ' is not a full regression: missing ' + miss + ' twice ' + dup); process.exit(2); } }
 for (const s of lanes.flat()) if (!STEPS[s]) { console.error('unknown step ' + s); process.exit(2); }
 
@@ -81,7 +82,8 @@ const runStep = name => new Promise(res => {
   const S = STEPS[name], log = fs.createWriteStream(D(name + '.log'));
   const env = Object.assign({}, process.env, { GAME, REG: RUN, QA_RUN_ID: runId, QA_STEP: name, QA_JOBS: String(JOBS[name] || 1) }, S.env);
   const t0 = now(), c0 = cpuTicks(), startedAt = new Date().toISOString();
-  const ch = spawn(process.execPath, [path.join(TESTS, S.cmd[0]), ...S.cmd.slice(1)], { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+  const argv = [process.execPath, path.join(TESTS, S.cmd[0]), ...S.cmd.slice(1)]; if (NICE[name]) argv.unshift('nice', '-n', String(NICE[name]));
+  const ch = spawn(argv[0], argv.slice(1), { cwd: ROOT, env, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
   const st = { pid: ch.pid }; running.set(name, st); ch.stdout.pipe(log); ch.stderr.pipe(log);
   /* when each output line arrived (monotonic, seconds from the step's start): per-test timing without touching the suite */
   const marks = fs.createWriteStream(D('lines-' + name + '.tsv')); let buf = '';
@@ -89,7 +91,7 @@ const runStep = name => new Promise(res => {
   console.log(`[${(t0 - t00).toFixed(0).padStart(5)}s] start ${name}`);
   ch.on('close', (code, signal) => { running.delete(name); const t1 = now(), c1 = cpuTicks();
     try { process.kill(-ch.pid, 'SIGKILL'); } catch (e) { /* no orphans: the step's process group is gone */ }
-    results[name] = { step: name, cmd: S.cmd.join(' '), jobs: JOBS[name] || 1, exit: code, signal, startedAt, startS: +(t0 - t00).toFixed(1), seconds: +(t1 - t0).toFixed(1),
+    results[name] = { step: name, cmd: S.cmd.join(' '), jobs: JOBS[name] || 1, nice: NICE[name] || 0, exit: code, signal, startedAt, startS: +(t0 - t00).toFixed(1), seconds: +(t1 - t0).toFixed(1),
       machineCpuS: c0 && c1 ? +((c1.busy - c0.busy) / HZ).toFixed(1) : null, treeCpuS: st.cpuSeen || null, peakRssMB: st.peakRssKB ? Math.round(st.peakRssKB / 1024) : null, peakProcs: st.peakProcs || null,
       reports: S.reports.map(r => ({ file: r, exists: fs.existsSync(D(r)), sha256: sha(D(r)) })) };
     console.log(`[${(t1 - t00).toFixed(0).padStart(5)}s] done  ${name} exit ${code}${signal ? ' ' + signal : ''} ${(t1 - t0).toFixed(0)}s`);
