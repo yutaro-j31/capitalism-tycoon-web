@@ -390,7 +390,7 @@ async function acceptTests(browser, runs) {
       const x = B.request({ reqId: 'far-1', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: s.id, dd: true }); await fr.__b5.refresh('c02');
       const v = fr.__b5.view, u = v.alloc.unplaced.find(q => q.key === 'site:' + s.id), cities = B.snapshot().cities;
       return { site: s.id, city: s.city, ok: x.ok, inGame: A.S.devp.some(d => d.site.id === s.id), unplaced: u && u.reason, cities: cities.length, cityIds: cities.map(c => c.id), inboxLine: fr.__bridge.snapshot().inbox.slice(-1)[0] }; });
-    ok('C02', '地図未制作の都市（26都市中24）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る', r.ok && r.inGame && r.unplaced === 'city-not-built' && r.cities === 26 && r.cityIds.filter(c => R.GAME_TO_MAP[c]).length === 2 && !R.GAME_TO_MAP[r.city], Object.assign(r, { built: r.cityIds.filter(c => R.GAME_TO_MAP[c]), unbuilt: r.cityIds.filter(c => !R.GAME_TO_MAP[c]).length })); }
+    ok('C02', '地図未制作の都市（26都市中23）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る', r.ok && r.inGame && r.unplaced === 'city-not-built' && r.cities === 26 && r.cityIds.filter(c => R.GAME_TO_MAP[c]).length === 3 && !R.GAME_TO_MAP[r.city], /* Phase 6B: tyo, nyc, hkg have a map */ Object.assign(r, { built: r.cityIds.filter(c => R.GAME_TO_MAP[c]), unbuilt: r.cityIds.filter(c => !R.GAME_TO_MAP[c]).length })); }
   await shot('accept-end');
   /* B103b: not enough money, naturally (a new game with 30 億 — also a new epoch: the map must resync, never mix games) */
   { const s0 = await p.evaluate(() => window.__qa.setup(12345, 30));
@@ -452,7 +452,7 @@ async function capacityTests(browser) {
         const tokyo = v.model.entities.filter(e => e.city === 'tyo'), reasons = {}; for (const u of al.unplaced) reasons[u.reason] = (reasons[u.reason] || 0) + 1;
         const states = {}; for (const e of Object.values(al.table.entries)) states[e.state] = (states[e.state] || 0) + 1;
         const ms = C.refreshMs.slice().sort((a, b) => a - b);
-        return { week: G.s.week, tokyoEntities: tokyo.length, placed: al.placements.length, unplaced: al.unplaced.length, unplacedTokyo: al.unplaced.filter(u => u.reason !== 'city-not-built').map(u => u.key + ':' + u.reason), reasons, conflicts: reasons['anchor-conflict'] || 0, duplicates: dup.length, assignmentChanges: C.changes.length, leaks: leak.length, states,
+        return { week: G.s.week, tokyoEntities: tokyo.length, placed: al.placements.length, unplaced: al.unplaced.length, unplacedTokyo: al.unplaced.filter(u => u.reason !== 'city-not-built' && u.reason !== 'other-map-city').map(u => u.key + ':' + u.reason), reasons, conflicts: reasons['anchor-conflict'] || 0, duplicates: dup.length, assignmentChanges: C.changes.length, leaks: leak.length, states,
           tableEntries: Object.keys(al.table.entries).length, history: al.table.history.length, tableBytes: JSON.stringify(al.table).length, b2: st, b2Truncated: ev.ok ? false : ev.gap, sessionLog: G.log.length, resyncs: G.resyncs.map(x => x.gap), requests: G.requests.length, renderErrors: G.renderErrors.length,
           weekMs: { p50: +ms[Math.floor(ms.length / 2)].toFixed(1), p95: +ms[Math.floor(ms.length * 0.95)].toFixed(1) }, bot: C.botLog.slice(-6), usedParcels: used.size }; }));
     }

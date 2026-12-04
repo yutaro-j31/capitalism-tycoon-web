@@ -351,7 +351,10 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   const facName = id => { const f = window.CityMap.findFacilities().find(q => q.facilityId === id); return f ? f.name : id; };
   const DCAM = { marunouchi: [-90, -20, 300], nihonbashi: [120, -90, 280], ginza: [120, 85, 230], shibuya: [-290, 230, 300], shinjuku: [-330, -40, 380], bay: [480, -20, 420], tama: [-650, 150, 420],
     /* Phase 6A: New York's districts (ids do not overlap Tokyo's) */
-    midtown: [-80, -20, 320], downtown: [-60, 370, 260], village: [-120, 200, 280], uws: [-280, -300, 320], ues: [60, -300, 320], waterfront: [430, 150, 300], brooklyn: [700, 300, 420], lic: [600, -350, 400] };
+    midtown: [-80, -20, 320], downtown: [-60, 370, 260], village: [-120, 200, 280], uws: [-280, -300, 320], ues: [60, -300, 320], waterfront: [430, 150, 300], brooklyn: [700, 300, 420], lic: [600, -350, 400],
+    /* Phase 6B: Hong Kong's districts */
+    central: [-260, 170, 300], admiralty: [-40, 170, 260], wanchai: [200, 190, 300], causewaybay: [500, 200, 300], midlevels: [0, 330, 420],
+    tst: [80, -170, 320], mongkok: [80, -400, 320], estates: [150, -680, 380], kowloonbay: [600, -400, 380], westkowloon: [-380, -420, 380] };
   function go(target) {
     document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; }); const [k, v] = target.split(/:(.*)/s);
     if (nav.screen === 'world') hideWorld(true);
@@ -383,7 +386,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   function hideWorld(quiet) { const w = $('#worldmap'); w.classList.remove('open'); setTimeout(() => { if (!w.classList.contains('open')) w.hidden = true; }, 300); nav.screen = 'city'; nav.log.push('city'); if (!quiet && nav.worldCam) M.setCamera(nav.worldCam); }
   /* Phase 6A: entering another built city. Inside the game copy the overlay rebuilds the map on that city (the coordinator keeps both tables);
      the stand-alone prototype reloads itself with ?city=. Entering the city on screen only closes the world view, as before. */
-  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork' };
+  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong' };
   const hereCity = () => GAME_CITY[M.getCity().cityId] || 'tyo';
   function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; }
     if (id === hereCity()) { hideWorld(false); return; }

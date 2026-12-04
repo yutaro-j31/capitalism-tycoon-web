@@ -1,0 +1,3271 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout hongkong-L1.0); Phase 6B first Hong Kong set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-hongkong.js reserveSites)",
+ "layoutVersion": "hongkong-L1.0",
+ "candSet": "hongkong-C1",
+ "candidates": [
+  {
+   "id": "chain:hongkong.westkowloon.p0008+hongkong.westkowloon.p0007+hongkong.westkowloon.p0006",
+   "parcels": [
+    "hongkong.westkowloon.p0008",
+    "hongkong.westkowloon.p0007",
+    "hongkong.westkowloon.p0006"
+   ],
+   "area": 4692,
+   "frontage": 138,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.admiralty.p0013",
+   "parcels": [
+    "hongkong.admiralty.p0013"
+   ],
+   "area": 602,
+   "frontage": 43,
+   "depth": 14,
+   "district": "admiralty",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.admiralty.p0014",
+   "parcels": [
+    "hongkong.admiralty.p0014"
+   ],
+   "area": 238,
+   "frontage": 14,
+   "depth": 17,
+   "district": "admiralty",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0002",
+   "parcels": [
+    "hongkong.causewaybay.p0002"
+   ],
+   "area": 459,
+   "frontage": 27,
+   "depth": 17,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0003",
+   "parcels": [
+    "hongkong.causewaybay.p0003"
+   ],
+   "area": 306,
+   "frontage": 17,
+   "depth": 18,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0005",
+   "parcels": [
+    "hongkong.causewaybay.p0005"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0006",
+   "parcels": [
+    "hongkong.causewaybay.p0006"
+   ],
+   "area": 450,
+   "frontage": 25,
+   "depth": 18,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0009",
+   "parcels": [
+    "hongkong.causewaybay.p0009"
+   ],
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0010",
+   "parcels": [
+    "hongkong.causewaybay.p0010"
+   ],
+   "area": 266,
+   "frontage": 19,
+   "depth": 14,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0011",
+   "parcels": [
+    "hongkong.causewaybay.p0011"
+   ],
+   "area": 486,
+   "frontage": 27,
+   "depth": 18,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0019",
+   "parcels": [
+    "hongkong.causewaybay.p0019"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0023",
+   "parcels": [
+    "hongkong.causewaybay.p0023"
+   ],
+   "area": 576,
+   "frontage": 24,
+   "depth": 24,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0031",
+   "parcels": [
+    "hongkong.causewaybay.p0031"
+   ],
+   "area": 384,
+   "frontage": 24,
+   "depth": 16,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0047",
+   "parcels": [
+    "hongkong.causewaybay.p0047"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0050",
+   "parcels": [
+    "hongkong.causewaybay.p0050"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0055",
+   "parcels": [
+    "hongkong.causewaybay.p0055"
+   ],
+   "area": 441,
+   "frontage": 21,
+   "depth": 21,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0064",
+   "parcels": [
+    "hongkong.causewaybay.p0064"
+   ],
+   "area": 527,
+   "frontage": 31,
+   "depth": 17,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0065",
+   "parcels": [
+    "hongkong.causewaybay.p0065"
+   ],
+   "area": 546,
+   "frontage": 21,
+   "depth": 26,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0067",
+   "parcels": [
+    "hongkong.causewaybay.p0067"
+   ],
+   "area": 680,
+   "frontage": 20,
+   "depth": 34,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0072",
+   "parcels": [
+    "hongkong.causewaybay.p0072"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0080",
+   "parcels": [
+    "hongkong.causewaybay.p0080"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.causewaybay.p0094",
+   "parcels": [
+    "hongkong.causewaybay.p0094"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.central.p0005",
+   "parcels": [
+    "hongkong.central.p0005"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "central",
+   "zone": null,
+   "heightCap": 320,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.central.p0007",
+   "parcels": [
+    "hongkong.central.p0007"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "central",
+   "zone": null,
+   "heightCap": 320,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.central.p0022",
+   "parcels": [
+    "hongkong.central.p0022"
+   ],
+   "area": 693,
+   "frontage": 63,
+   "depth": 11,
+   "district": "central",
+   "zone": null,
+   "heightCap": 320,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.central.p0029",
+   "parcels": [
+    "hongkong.central.p0029"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "central",
+   "zone": null,
+   "heightCap": 320,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0003",
+   "parcels": [
+    "hongkong.estates.p0003"
+   ],
+   "area": 1363,
+   "frontage": 29,
+   "depth": 47,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0006",
+   "parcels": [
+    "hongkong.estates.p0006"
+   ],
+   "area": 2585,
+   "frontage": 55,
+   "depth": 47,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.p0012",
+   "parcels": [
+    "hongkong.estates.p0012"
+   ],
+   "area": 1632,
+   "frontage": 32,
+   "depth": 51,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.p0019",
+   "parcels": [
+    "hongkong.estates.p0019"
+   ],
+   "area": 1824,
+   "frontage": 57,
+   "depth": 32,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0023",
+   "parcels": [
+    "hongkong.estates.p0023"
+   ],
+   "area": 4087,
+   "frontage": 67,
+   "depth": 61,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.p0030",
+   "parcels": [
+    "hongkong.estates.p0030"
+   ],
+   "area": 1505,
+   "frontage": 43,
+   "depth": 35,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0032",
+   "parcels": [
+    "hongkong.estates.p0032"
+   ],
+   "area": 1802,
+   "frontage": 53,
+   "depth": 34,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.p0035",
+   "parcels": [
+    "hongkong.estates.p0035"
+   ],
+   "area": 2065,
+   "frontage": 59,
+   "depth": 35,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0037",
+   "parcels": [
+    "hongkong.estates.p0037"
+   ],
+   "area": 2744,
+   "frontage": 49,
+   "depth": 56,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.p0038",
+   "parcels": [
+    "hongkong.estates.p0038"
+   ],
+   "area": 2832,
+   "frontage": 48,
+   "depth": 59,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.p0039",
+   "parcels": [
+    "hongkong.estates.p0039"
+   ],
+   "area": 2419,
+   "frontage": 41,
+   "depth": 59,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.p0040",
+   "parcels": [
+    "hongkong.estates.p0040"
+   ],
+   "area": 2242,
+   "frontage": 59,
+   "depth": 38,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0045",
+   "parcels": [
+    "hongkong.estates.p0045"
+   ],
+   "area": 2537,
+   "frontage": 43,
+   "depth": 59,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0046",
+   "parcels": [
+    "hongkong.estates.p0046"
+   ],
+   "area": 3304,
+   "frontage": 59,
+   "depth": 56,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0047",
+   "parcels": [
+    "hongkong.estates.p0047"
+   ],
+   "area": 2418,
+   "frontage": 62,
+   "depth": 39,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.estates.p0052",
+   "parcels": [
+    "hongkong.estates.p0052"
+   ],
+   "area": 1881,
+   "frontage": 57,
+   "depth": 33,
+   "district": "estates",
+   "zone": null,
+   "heightCap": 140,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.estates.r15",
+   "parcels": [
+    "hongkong.estates.r15"
+   ],
+   "area": 8613,
+   "frontage": 88,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r16",
+   "parcels": [
+    "hongkong.estates.r16"
+   ],
+   "area": 8106,
+   "frontage": 88,
+   "depth": 92.1,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r17",
+   "parcels": [
+    "hongkong.estates.r17"
+   ],
+   "area": 7593,
+   "frontage": 88,
+   "depth": 86.2,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r18",
+   "parcels": [
+    "hongkong.estates.r18"
+   ],
+   "area": 6723,
+   "frontage": 88,
+   "depth": 76.4,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r19",
+   "parcels": [
+    "hongkong.estates.r19"
+   ],
+   "area": 8365,
+   "frontage": 85.5,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r20",
+   "parcels": [
+    "hongkong.estates.r20"
+   ],
+   "area": 7873,
+   "frontage": 85.5,
+   "depth": 92.1,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r21",
+   "parcels": [
+    "hongkong.estates.r21"
+   ],
+   "area": 7374,
+   "frontage": 85.5,
+   "depth": 86.2,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r22",
+   "parcels": [
+    "hongkong.estates.r22"
+   ],
+   "area": 6529,
+   "frontage": 85.5,
+   "depth": 76.4,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r23",
+   "parcels": [
+    "hongkong.estates.r23"
+   ],
+   "area": 9454,
+   "frontage": 85.5,
+   "depth": 110.6,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r24",
+   "parcels": [
+    "hongkong.estates.r24"
+   ],
+   "area": 5909,
+   "frontage": 85.5,
+   "depth": 69.1,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r25",
+   "parcels": [
+    "hongkong.estates.r25"
+   ],
+   "area": 9693,
+   "frontage": 99.1,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r26",
+   "parcels": [
+    "hongkong.estates.r26"
+   ],
+   "area": 9123,
+   "frontage": 99.1,
+   "depth": 92.1,
+   "district": "estates",
+   "zone": "com",
+   "heightCap": 140,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r27",
+   "parcels": [
+    "hongkong.estates.r27"
+   ],
+   "area": 8039,
+   "frontage": 82.2,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r28",
+   "parcels": [
+    "hongkong.estates.r28"
+   ],
+   "area": 7566,
+   "frontage": 82.2,
+   "depth": 92.1,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r29",
+   "parcels": [
+    "hongkong.estates.r29"
+   ],
+   "area": 7087,
+   "frontage": 82.2,
+   "depth": 86.2,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r30",
+   "parcels": [
+    "hongkong.estates.r30"
+   ],
+   "area": 9434,
+   "frontage": 96.4,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r31",
+   "parcels": [
+    "hongkong.estates.r31"
+   ],
+   "area": 9085,
+   "frontage": 82.2,
+   "depth": 110.6,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r32",
+   "parcels": [
+    "hongkong.estates.r32"
+   ],
+   "area": 5678,
+   "frontage": 82.2,
+   "depth": 69.1,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r33",
+   "parcels": [
+    "hongkong.estates.r33"
+   ],
+   "area": 9212,
+   "frontage": 94.2,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r34",
+   "parcels": [
+    "hongkong.estates.r34"
+   ],
+   "area": 9143,
+   "frontage": 93.5,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r35",
+   "parcels": [
+    "hongkong.estates.r35"
+   ],
+   "area": 8121,
+   "frontage": 94.2,
+   "depth": 86.2,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r36",
+   "parcels": [
+    "hongkong.estates.r36"
+   ],
+   "area": 7190,
+   "frontage": 94.2,
+   "depth": 76.4,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r37",
+   "parcels": [
+    "hongkong.estates.r37"
+   ],
+   "area": 6583,
+   "frontage": 67.3,
+   "depth": 97.8,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r38",
+   "parcels": [
+    "hongkong.estates.r38"
+   ],
+   "area": 6196,
+   "frontage": 67.3,
+   "depth": 92.1,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r39",
+   "parcels": [
+    "hongkong.estates.r39"
+   ],
+   "area": 5803,
+   "frontage": 67.3,
+   "depth": 86.2,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r40",
+   "parcels": [
+    "hongkong.estates.r40"
+   ],
+   "area": 5138,
+   "frontage": 67.3,
+   "depth": 76.4,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r41",
+   "parcels": [
+    "hongkong.estates.r41"
+   ],
+   "area": 7440,
+   "frontage": 67.3,
+   "depth": 110.6,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r42",
+   "parcels": [
+    "hongkong.estates.r42"
+   ],
+   "area": 4650,
+   "frontage": 67.3,
+   "depth": 69.1,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r43",
+   "parcels": [
+    "hongkong.estates.r43"
+   ],
+   "area": 8545,
+   "frontage": 99.1,
+   "depth": 86.2,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r44",
+   "parcels": [
+    "hongkong.estates.r44"
+   ],
+   "area": 7566,
+   "frontage": 99.1,
+   "depth": 76.4,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r45",
+   "parcels": [
+    "hongkong.estates.r45"
+   ],
+   "area": 10955,
+   "frontage": 99.1,
+   "depth": 110.6,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.estates.r46",
+   "parcels": [
+    "hongkong.estates.r46"
+   ],
+   "area": 6847,
+   "frontage": 99.1,
+   "depth": 69.1,
+   "district": "estates",
+   "zone": "res",
+   "heightCap": 140,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.kowloonbay.p0002",
+   "parcels": [
+    "hongkong.kowloonbay.p0002"
+   ],
+   "area": 1247,
+   "frontage": 43,
+   "depth": 29,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0003",
+   "parcels": [
+    "hongkong.kowloonbay.p0003"
+   ],
+   "area": 1102,
+   "frontage": 38,
+   "depth": 29,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0007",
+   "parcels": [
+    "hongkong.kowloonbay.p0007"
+   ],
+   "area": 1020,
+   "frontage": 34,
+   "depth": 30,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0010",
+   "parcels": [
+    "hongkong.kowloonbay.p0010"
+   ],
+   "area": 1782,
+   "frontage": 54,
+   "depth": 33,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0013",
+   "parcels": [
+    "hongkong.kowloonbay.p0013"
+   ],
+   "area": 1254,
+   "frontage": 33,
+   "depth": 38,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0016",
+   "parcels": [
+    "hongkong.kowloonbay.p0016"
+   ],
+   "area": 2160,
+   "frontage": 48,
+   "depth": 45,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0018",
+   "parcels": [
+    "hongkong.kowloonbay.p0018"
+   ],
+   "area": 1008,
+   "frontage": 28,
+   "depth": 36,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0023",
+   "parcels": [
+    "hongkong.kowloonbay.p0023"
+   ],
+   "area": 1221,
+   "frontage": 33,
+   "depth": 37,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0025",
+   "parcels": [
+    "hongkong.kowloonbay.p0025"
+   ],
+   "area": 1600,
+   "frontage": 40,
+   "depth": 40,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0027",
+   "parcels": [
+    "hongkong.kowloonbay.p0027"
+   ],
+   "area": 2209,
+   "frontage": 47,
+   "depth": 47,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0031",
+   "parcels": [
+    "hongkong.kowloonbay.p0031"
+   ],
+   "area": 1440,
+   "frontage": 48,
+   "depth": 30,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0033",
+   "parcels": [
+    "hongkong.kowloonbay.p0033"
+   ],
+   "area": 2256,
+   "frontage": 48,
+   "depth": 47,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0034",
+   "parcels": [
+    "hongkong.kowloonbay.p0034"
+   ],
+   "area": 1225,
+   "frontage": 35,
+   "depth": 35,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0035",
+   "parcels": [
+    "hongkong.kowloonbay.p0035"
+   ],
+   "area": 1295,
+   "frontage": 37,
+   "depth": 35,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0036",
+   "parcels": [
+    "hongkong.kowloonbay.p0036"
+   ],
+   "area": 1232,
+   "frontage": 44,
+   "depth": 28,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0037",
+   "parcels": [
+    "hongkong.kowloonbay.p0037"
+   ],
+   "area": 1496,
+   "frontage": 34,
+   "depth": 44,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0038",
+   "parcels": [
+    "hongkong.kowloonbay.p0038"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0039",
+   "parcels": [
+    "hongkong.kowloonbay.p0039"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0040",
+   "parcels": [
+    "hongkong.kowloonbay.p0040"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0041",
+   "parcels": [
+    "hongkong.kowloonbay.p0041"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0042",
+   "parcels": [
+    "hongkong.kowloonbay.p0042"
+   ],
+   "area": 476,
+   "frontage": 28,
+   "depth": 17,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0043",
+   "parcels": [
+    "hongkong.kowloonbay.p0043"
+   ],
+   "area": 323,
+   "frontage": 19,
+   "depth": 17,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0049",
+   "parcels": [
+    "hongkong.kowloonbay.p0049"
+   ],
+   "area": 1560,
+   "frontage": 40,
+   "depth": 39,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0050",
+   "parcels": [
+    "hongkong.kowloonbay.p0050"
+   ],
+   "area": 1551,
+   "frontage": 47,
+   "depth": 33,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0052",
+   "parcels": [
+    "hongkong.kowloonbay.p0052"
+   ],
+   "area": 1258,
+   "frontage": 34,
+   "depth": 37,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0056",
+   "parcels": [
+    "hongkong.kowloonbay.p0056"
+   ],
+   "area": 2040,
+   "frontage": 34,
+   "depth": 60,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0057",
+   "parcels": [
+    "hongkong.kowloonbay.p0057"
+   ],
+   "area": 928,
+   "frontage": 29,
+   "depth": 32,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0060",
+   "parcels": [
+    "hongkong.kowloonbay.p0060"
+   ],
+   "area": 1260,
+   "frontage": 36,
+   "depth": 35,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0062",
+   "parcels": [
+    "hongkong.kowloonbay.p0062"
+   ],
+   "area": 1386,
+   "frontage": 42,
+   "depth": 33,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0063",
+   "parcels": [
+    "hongkong.kowloonbay.p0063"
+   ],
+   "area": 1656,
+   "frontage": 46,
+   "depth": 36,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0067",
+   "parcels": [
+    "hongkong.kowloonbay.p0067"
+   ],
+   "area": 1320,
+   "frontage": 44,
+   "depth": 30,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0069",
+   "parcels": [
+    "hongkong.kowloonbay.p0069"
+   ],
+   "area": 1989,
+   "frontage": 39,
+   "depth": 51,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0070",
+   "parcels": [
+    "hongkong.kowloonbay.p0070"
+   ],
+   "area": 1813,
+   "frontage": 49,
+   "depth": 37,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0071",
+   "parcels": [
+    "hongkong.kowloonbay.p0071"
+   ],
+   "area": 2322,
+   "frontage": 54,
+   "depth": 43,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0073",
+   "parcels": [
+    "hongkong.kowloonbay.p0073"
+   ],
+   "area": 1035,
+   "frontage": 45,
+   "depth": 23,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0077",
+   "parcels": [
+    "hongkong.kowloonbay.p0077"
+   ],
+   "area": 1344,
+   "frontage": 42,
+   "depth": 32,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0078",
+   "parcels": [
+    "hongkong.kowloonbay.p0078"
+   ],
+   "area": 782,
+   "frontage": 34,
+   "depth": 23,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0083",
+   "parcels": [
+    "hongkong.kowloonbay.p0083"
+   ],
+   "area": 1404,
+   "frontage": 52,
+   "depth": 27,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0085",
+   "parcels": [
+    "hongkong.kowloonbay.p0085"
+   ],
+   "area": 516,
+   "frontage": 12,
+   "depth": 43,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0089",
+   "parcels": [
+    "hongkong.kowloonbay.p0089"
+   ],
+   "area": 2145,
+   "frontage": 55,
+   "depth": 39,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0090",
+   "parcels": [
+    "hongkong.kowloonbay.p0090"
+   ],
+   "area": 585,
+   "frontage": 39,
+   "depth": 15,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.p0095",
+   "parcels": [
+    "hongkong.kowloonbay.p0095"
+   ],
+   "area": 2090,
+   "frontage": 55,
+   "depth": 38,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0098",
+   "parcels": [
+    "hongkong.kowloonbay.p0098"
+   ],
+   "area": 1476,
+   "frontage": 41,
+   "depth": 36,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.kowloonbay.p0100",
+   "parcels": [
+    "hongkong.kowloonbay.p0100"
+   ],
+   "area": 390,
+   "frontage": 39,
+   "depth": 10,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.kowloonbay.r11",
+   "parcels": [
+    "hongkong.kowloonbay.r11"
+   ],
+   "area": 7964,
+   "frontage": 81.4,
+   "depth": 97.8,
+   "district": "kowloonbay",
+   "zone": "ind",
+   "heightCap": 160,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.kowloonbay.r12",
+   "parcels": [
+    "hongkong.kowloonbay.r12"
+   ],
+   "area": 7496,
+   "frontage": 81.4,
+   "depth": 92.1,
+   "district": "kowloonbay",
+   "zone": "ind",
+   "heightCap": 160,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.kowloonbay.r13",
+   "parcels": [
+    "hongkong.kowloonbay.r13"
+   ],
+   "area": 7021,
+   "frontage": 81.4,
+   "depth": 86.2,
+   "district": "kowloonbay",
+   "zone": "ind",
+   "heightCap": 160,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.kowloonbay.r14",
+   "parcels": [
+    "hongkong.kowloonbay.r14"
+   ],
+   "area": 6216,
+   "frontage": 81.4,
+   "depth": 76.4,
+   "district": "kowloonbay",
+   "zone": "ind",
+   "heightCap": 160,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.midlevels.p0035",
+   "parcels": [
+    "hongkong.midlevels.p0035"
+   ],
+   "area": 224,
+   "frontage": 16,
+   "depth": 14,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0045",
+   "parcels": [
+    "hongkong.midlevels.p0045"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0085",
+   "parcels": [
+    "hongkong.midlevels.p0085"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0093",
+   "parcels": [
+    "hongkong.midlevels.p0093"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0108",
+   "parcels": [
+    "hongkong.midlevels.p0108"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0122",
+   "parcels": [
+    "hongkong.midlevels.p0122"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0154",
+   "parcels": [
+    "hongkong.midlevels.p0154"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0160",
+   "parcels": [
+    "hongkong.midlevels.p0160"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0169",
+   "parcels": [
+    "hongkong.midlevels.p0169"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0171",
+   "parcels": [
+    "hongkong.midlevels.p0171"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0178",
+   "parcels": [
+    "hongkong.midlevels.p0178"
+   ],
+   "area": 403,
+   "frontage": 31,
+   "depth": 13,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0187",
+   "parcels": [
+    "hongkong.midlevels.p0187"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0199",
+   "parcels": [
+    "hongkong.midlevels.p0199"
+   ],
+   "area": 434,
+   "frontage": 31,
+   "depth": 14,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0228",
+   "parcels": [
+    "hongkong.midlevels.p0228"
+   ],
+   "area": 325,
+   "frontage": 13,
+   "depth": 25,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0229",
+   "parcels": [
+    "hongkong.midlevels.p0229"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0231",
+   "parcels": [
+    "hongkong.midlevels.p0231"
+   ],
+   "area": 377,
+   "frontage": 13,
+   "depth": 29,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0236",
+   "parcels": [
+    "hongkong.midlevels.p0236"
+   ],
+   "area": 434,
+   "frontage": 31,
+   "depth": 14,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0241",
+   "parcels": [
+    "hongkong.midlevels.p0241"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0255",
+   "parcels": [
+    "hongkong.midlevels.p0255"
+   ],
+   "area": 350,
+   "frontage": 25,
+   "depth": 14,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0296",
+   "parcels": [
+    "hongkong.midlevels.p0296"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.midlevels.p0297",
+   "parcels": [
+    "hongkong.midlevels.p0297"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.tst.p0016",
+   "parcels": [
+    "hongkong.tst.p0016"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "tst",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.tst.p0123",
+   "parcels": [
+    "hongkong.tst.p0123"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "tst",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.tst.p0124",
+   "parcels": [
+    "hongkong.tst.p0124"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "tst",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0009",
+   "parcels": [
+    "hongkong.wanchai.p0009"
+   ],
+   "area": 476,
+   "frontage": 17,
+   "depth": 28,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0013",
+   "parcels": [
+    "hongkong.wanchai.p0013"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0022",
+   "parcels": [
+    "hongkong.wanchai.p0022"
+   ],
+   "area": 609,
+   "frontage": 21,
+   "depth": 29,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0023",
+   "parcels": [
+    "hongkong.wanchai.p0023"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0036",
+   "parcels": [
+    "hongkong.wanchai.p0036"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0039",
+   "parcels": [
+    "hongkong.wanchai.p0039"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0042",
+   "parcels": [
+    "hongkong.wanchai.p0042"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0043",
+   "parcels": [
+    "hongkong.wanchai.p0043"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0044",
+   "parcels": [
+    "hongkong.wanchai.p0044"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0045",
+   "parcels": [
+    "hongkong.wanchai.p0045"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0049",
+   "parcels": [
+    "hongkong.wanchai.p0049"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0056",
+   "parcels": [
+    "hongkong.wanchai.p0056"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.wanchai.p0114",
+   "parcels": [
+    "hongkong.wanchai.p0114"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.westkowloon.p0002",
+   "parcels": [
+    "hongkong.westkowloon.p0002"
+   ],
+   "area": 1598,
+   "frontage": 47,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0003",
+   "parcels": [
+    "hongkong.westkowloon.p0003"
+   ],
+   "area": 1836,
+   "frontage": 54,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0004",
+   "parcels": [
+    "hongkong.westkowloon.p0004"
+   ],
+   "area": 1900,
+   "frontage": 38,
+   "depth": 50,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0005",
+   "parcels": [
+    "hongkong.westkowloon.p0005"
+   ],
+   "area": 2100,
+   "frontage": 50,
+   "depth": 42,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0006",
+   "parcels": [
+    "hongkong.westkowloon.p0006"
+   ],
+   "area": 1258,
+   "frontage": 37,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0007",
+   "parcels": [
+    "hongkong.westkowloon.p0007"
+   ],
+   "area": 1598,
+   "frontage": 47,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0008",
+   "parcels": [
+    "hongkong.westkowloon.p0008"
+   ],
+   "area": 1836,
+   "frontage": 54,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0010",
+   "parcels": [
+    "hongkong.westkowloon.p0010"
+   ],
+   "area": 1376,
+   "frontage": 32,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0011",
+   "parcels": [
+    "hongkong.westkowloon.p0011"
+   ],
+   "area": 3604,
+   "frontage": 68,
+   "depth": 53,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0012",
+   "parcels": [
+    "hongkong.westkowloon.p0012"
+   ],
+   "area": 2516,
+   "frontage": 37,
+   "depth": 68,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0013",
+   "parcels": [
+    "hongkong.westkowloon.p0013"
+   ],
+   "area": 1870,
+   "frontage": 34,
+   "depth": 55,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0014",
+   "parcels": [
+    "hongkong.westkowloon.p0014"
+   ],
+   "area": 2553,
+   "frontage": 37,
+   "depth": 69,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0015",
+   "parcels": [
+    "hongkong.westkowloon.p0015"
+   ],
+   "area": 2967,
+   "frontage": 69,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0016",
+   "parcels": [
+    "hongkong.westkowloon.p0016"
+   ],
+   "area": 2397,
+   "frontage": 51,
+   "depth": 47,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0017",
+   "parcels": [
+    "hongkong.westkowloon.p0017"
+   ],
+   "area": 2193,
+   "frontage": 43,
+   "depth": 51,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0018",
+   "parcels": [
+    "hongkong.westkowloon.p0018"
+   ],
+   "area": 3136,
+   "frontage": 49,
+   "depth": 64,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0019",
+   "parcels": [
+    "hongkong.westkowloon.p0019"
+   ],
+   "area": 1584,
+   "frontage": 33,
+   "depth": 48,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0020",
+   "parcels": [
+    "hongkong.westkowloon.p0020"
+   ],
+   "area": 2256,
+   "frontage": 48,
+   "depth": 47,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0022",
+   "parcels": [
+    "hongkong.westkowloon.p0022"
+   ],
+   "area": 1326,
+   "frontage": 39,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0023",
+   "parcels": [
+    "hongkong.westkowloon.p0023"
+   ],
+   "area": 1376,
+   "frontage": 43,
+   "depth": 32,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0024",
+   "parcels": [
+    "hongkong.westkowloon.p0024"
+   ],
+   "area": 2030,
+   "frontage": 35,
+   "depth": 58,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0025",
+   "parcels": [
+    "hongkong.westkowloon.p0025"
+   ],
+   "area": 2552,
+   "frontage": 58,
+   "depth": 44,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0026",
+   "parcels": [
+    "hongkong.westkowloon.p0026"
+   ],
+   "area": 1260,
+   "frontage": 45,
+   "depth": 28,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0027",
+   "parcels": [
+    "hongkong.westkowloon.p0027"
+   ],
+   "area": 2025,
+   "frontage": 45,
+   "depth": 45,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0028",
+   "parcels": [
+    "hongkong.westkowloon.p0028"
+   ],
+   "area": 2021,
+   "frontage": 43,
+   "depth": 47,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0029",
+   "parcels": [
+    "hongkong.westkowloon.p0029"
+   ],
+   "area": 2295,
+   "frontage": 45,
+   "depth": 51,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0030",
+   "parcels": [
+    "hongkong.westkowloon.p0030"
+   ],
+   "area": 1683,
+   "frontage": 51,
+   "depth": 33,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0031",
+   "parcels": [
+    "hongkong.westkowloon.p0031"
+   ],
+   "area": 1247,
+   "frontage": 43,
+   "depth": 29,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0033",
+   "parcels": [
+    "hongkong.westkowloon.p0033"
+   ],
+   "area": 2257,
+   "frontage": 37,
+   "depth": 61,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0034",
+   "parcels": [
+    "hongkong.westkowloon.p0034"
+   ],
+   "area": 1978,
+   "frontage": 43,
+   "depth": 46,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0036",
+   "parcels": [
+    "hongkong.westkowloon.p0036"
+   ],
+   "area": 2838,
+   "frontage": 66,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0037",
+   "parcels": [
+    "hongkong.westkowloon.p0037"
+   ],
+   "area": 1677,
+   "frontage": 39,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0038",
+   "parcels": [
+    "hongkong.westkowloon.p0038"
+   ],
+   "area": 2750,
+   "frontage": 55,
+   "depth": 50,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0039",
+   "parcels": [
+    "hongkong.westkowloon.p0039"
+   ],
+   "area": 1980,
+   "frontage": 36,
+   "depth": 55,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0040",
+   "parcels": [
+    "hongkong.westkowloon.p0040"
+   ],
+   "area": 3036,
+   "frontage": 44,
+   "depth": 69,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0042",
+   "parcels": [
+    "hongkong.westkowloon.p0042"
+   ],
+   "area": 1836,
+   "frontage": 34,
+   "depth": 54,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0043",
+   "parcels": [
+    "hongkong.westkowloon.p0043"
+   ],
+   "area": 2214,
+   "frontage": 54,
+   "depth": 41,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0044",
+   "parcels": [
+    "hongkong.westkowloon.p0044"
+   ],
+   "area": 2655,
+   "frontage": 45,
+   "depth": 59,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0048",
+   "parcels": [
+    "hongkong.westkowloon.p0048"
+   ],
+   "area": 1240,
+   "frontage": 40,
+   "depth": 31,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0049",
+   "parcels": [
+    "hongkong.westkowloon.p0049"
+   ],
+   "area": 2183,
+   "frontage": 37,
+   "depth": 59,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0050",
+   "parcels": [
+    "hongkong.westkowloon.p0050"
+   ],
+   "area": 2009,
+   "frontage": 49,
+   "depth": 41,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0051",
+   "parcels": [
+    "hongkong.westkowloon.p0051"
+   ],
+   "area": 1806,
+   "frontage": 43,
+   "depth": 42,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0052",
+   "parcels": [
+    "hongkong.westkowloon.p0052"
+   ],
+   "area": 1428,
+   "frontage": 42,
+   "depth": 34,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0054",
+   "parcels": [
+    "hongkong.westkowloon.p0054"
+   ],
+   "area": 2365,
+   "frontage": 55,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0055",
+   "parcels": [
+    "hongkong.westkowloon.p0055"
+   ],
+   "area": 1980,
+   "frontage": 36,
+   "depth": 55,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0057",
+   "parcels": [
+    "hongkong.westkowloon.p0057"
+   ],
+   "area": 560,
+   "frontage": 56,
+   "depth": 10,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.westkowloon.p0058",
+   "parcels": [
+    "hongkong.westkowloon.p0058"
+   ],
+   "area": 2596,
+   "frontage": 59,
+   "depth": 44,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0059",
+   "parcels": [
+    "hongkong.westkowloon.p0059"
+   ],
+   "area": 2021,
+   "frontage": 47,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.westkowloon.p0060",
+   "parcels": [
+    "hongkong.westkowloon.p0060"
+   ],
+   "area": 1376,
+   "frontage": 32,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0061",
+   "parcels": [
+    "hongkong.westkowloon.p0061"
+   ],
+   "area": 2394,
+   "frontage": 57,
+   "depth": 42,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0062",
+   "parcels": [
+    "hongkong.westkowloon.p0062"
+   ],
+   "area": 228,
+   "frontage": 19,
+   "depth": 12,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.westkowloon.p0063",
+   "parcels": [
+    "hongkong.westkowloon.p0063"
+   ],
+   "area": 2793,
+   "frontage": 57,
+   "depth": 49,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0064",
+   "parcels": [
+    "hongkong.westkowloon.p0064"
+   ],
+   "area": 660,
+   "frontage": 33,
+   "depth": 20,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.westkowloon.p0065",
+   "parcels": [
+    "hongkong.westkowloon.p0065"
+   ],
+   "area": 2967,
+   "frontage": 69,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0067",
+   "parcels": [
+    "hongkong.westkowloon.p0067"
+   ],
+   "area": 1672,
+   "frontage": 44,
+   "depth": 38,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0068",
+   "parcels": [
+    "hongkong.westkowloon.p0068"
+   ],
+   "area": 1715,
+   "frontage": 49,
+   "depth": 35,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0070",
+   "parcels": [
+    "hongkong.westkowloon.p0070"
+   ],
+   "area": 2967,
+   "frontage": 69,
+   "depth": 43,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0071",
+   "parcels": [
+    "hongkong.westkowloon.p0071"
+   ],
+   "area": 1584,
+   "frontage": 44,
+   "depth": 36,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0072",
+   "parcels": [
+    "hongkong.westkowloon.p0072"
+   ],
+   "area": 1287,
+   "frontage": 33,
+   "depth": 39,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "hongkong.westkowloon.p0073",
+   "parcels": [
+    "hongkong.westkowloon.p0073"
+   ],
+   "area": 1140,
+   "frontage": 38,
+   "depth": 30,
+   "district": "westkowloon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "hongkong.westkowloon.r01",
+   "parcels": [
+    "hongkong.westkowloon.r01"
+   ],
+   "area": 7779,
+   "frontage": 79.5,
+   "depth": 97.8,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r02",
+   "parcels": [
+    "hongkong.westkowloon.r02"
+   ],
+   "area": 7321,
+   "frontage": 79.5,
+   "depth": 92.1,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r03",
+   "parcels": [
+    "hongkong.westkowloon.r03"
+   ],
+   "area": 6858,
+   "frontage": 79.5,
+   "depth": 86.2,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r04",
+   "parcels": [
+    "hongkong.westkowloon.r04"
+   ],
+   "area": 6072,
+   "frontage": 79.5,
+   "depth": 76.4,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r05",
+   "parcels": [
+    "hongkong.westkowloon.r05"
+   ],
+   "area": 9007,
+   "frontage": 92.1,
+   "depth": 97.8,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r06",
+   "parcels": [
+    "hongkong.westkowloon.r06"
+   ],
+   "area": 8477,
+   "frontage": 92.1,
+   "depth": 92.1,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r07",
+   "parcels": [
+    "hongkong.westkowloon.r07"
+   ],
+   "area": 7940,
+   "frontage": 92.1,
+   "depth": 86.2,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r08",
+   "parcels": [
+    "hongkong.westkowloon.r08"
+   ],
+   "area": 7031,
+   "frontage": 92.1,
+   "depth": 76.4,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r09",
+   "parcels": [
+    "hongkong.westkowloon.r09"
+   ],
+   "area": 10180,
+   "frontage": 92.1,
+   "depth": 110.6,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "hongkong.westkowloon.r10",
+   "parcels": [
+    "hongkong.westkowloon.r10"
+   ],
+   "area": 6362,
+   "frontage": 92.1,
+   "depth": 69.1,
+   "district": "westkowloon",
+   "zone": "ind",
+   "heightCap": 120,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "set:hongkong.causewaybay.p0009+hongkong.causewaybay.p0010",
+   "parcels": [
+    "hongkong.causewaybay.p0009",
+    "hongkong.causewaybay.p0010"
+   ],
+   "area": 504,
+   "frontage": 36,
+   "depth": 14,
+   "district": "causewaybay",
+   "zone": null,
+   "heightCap": 170,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.kowloonbay.p0002+hongkong.kowloonbay.p0003",
+   "parcels": [
+    "hongkong.kowloonbay.p0002",
+    "hongkong.kowloonbay.p0003"
+   ],
+   "area": 2349,
+   "frontage": 81,
+   "depth": 29,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.kowloonbay.p0034+hongkong.kowloonbay.p0035",
+   "parcels": [
+    "hongkong.kowloonbay.p0034",
+    "hongkong.kowloonbay.p0035"
+   ],
+   "area": 2520,
+   "frontage": 72,
+   "depth": 35,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.kowloonbay.p0038+hongkong.kowloonbay.p0039",
+   "parcels": [
+    "hongkong.kowloonbay.p0038",
+    "hongkong.kowloonbay.p0039"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.kowloonbay.p0039+hongkong.kowloonbay.p0040",
+   "parcels": [
+    "hongkong.kowloonbay.p0039",
+    "hongkong.kowloonbay.p0040"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.kowloonbay.p0040+hongkong.kowloonbay.p0041",
+   "parcels": [
+    "hongkong.kowloonbay.p0040",
+    "hongkong.kowloonbay.p0041"
+   ],
+   "area": 671,
+   "frontage": 61,
+   "depth": 11,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.kowloonbay.p0042+hongkong.kowloonbay.p0043",
+   "parcels": [
+    "hongkong.kowloonbay.p0042",
+    "hongkong.kowloonbay.p0043"
+   ],
+   "area": 799,
+   "frontage": 47,
+   "depth": 17,
+   "district": "kowloonbay",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.midlevels.p0108+hongkong.midlevels.p0160",
+   "parcels": [
+    "hongkong.midlevels.p0108",
+    "hongkong.midlevels.p0160"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.midlevels.p0160+hongkong.midlevels.p0229",
+   "parcels": [
+    "hongkong.midlevels.p0160",
+    "hongkong.midlevels.p0229"
+   ],
+   "area": 510,
+   "frontage": 51,
+   "depth": 10,
+   "district": "midlevels",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.wanchai.p0042+hongkong.wanchai.p0043",
+   "parcels": [
+    "hongkong.wanchai.p0042",
+    "hongkong.wanchai.p0043"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "set"
+  },
+  {
+   "id": "set:hongkong.wanchai.p0043+hongkong.wanchai.p0044",
+   "parcels": [
+    "hongkong.wanchai.p0043",
+    "hongkong.wanchai.p0044"
+   ],
+   "area": 470,
+   "frontage": 47,
+   "depth": 10,
+   "district": "wanchai",
+   "zone": null,
+   "heightCap": 180,
+   "kind": "set"
+  }
+ ]
+}

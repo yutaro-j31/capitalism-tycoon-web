@@ -369,7 +369,7 @@ async function g322(browser) {
         const used = new Map(), dup = []; for (const q of a.placements) for (const x of q.parcels.concat(...(q.group || []).map(g => g.parcels))) { if (used.has(x)) dup.push(x); used.set(x, q.key); }
         const tier2 = a.placements.filter(q => (a.table.entries[q.key] || {}).tier === 2).map(q => q.key + '@' + q.cand), s = info.stats;
         const pc = (arr, q) => { const z = arr.slice().sort((x, y) => x - y); return z.length ? +z[Math.min(z.length - 1, Math.floor(z.length * q))].toFixed(2) : null; };
-        return { week: A.S.week, tokyo: tokyo.length, placedTokyo: a.placements.length, placementRate: tokyo.length ? +(a.placements.length / tokyo.length).toFixed(3) : null, unplacedTokyo: a.unplaced.filter(u => u.reason !== 'city-not-built').map(u => u.key + ':' + u.reason), reasons, duplicates: dup.length, tier2,
+        return { week: A.S.week, tokyo: tokyo.length, placedTokyo: a.placements.length, placementRate: tokyo.length ? +(a.placements.length / tokyo.length).toFixed(3) : null, unplacedTokyo: a.unplaced.filter(u => u.reason !== 'city-not-built' && u.reason !== 'other-map-city').map(u => u.key + ':' + u.reason), reasons, duplicates: dup.length, tier2,
           saveBytes: text.length, mapBytes: JSON.stringify(o.map).length, historyLen: (o.map.alloc.tyo.history || []).length, tableEntries: Object.keys(o.map.alloc.tyo.entries).length,
           log: st, syncMs: { p50: pc(s.syncT, 0.5), p95: pc(s.syncT, 0.95) }, persistMs: { p50: pc(s.persistT, 0.5), p95: pc(s.persistT, 0.95) }, errors: s.errors.length, verify: M.verify().same, mode: M.status().mode }; }, w));
     }
