@@ -23,3 +23,9 @@
 257.951	G324b 成功 新規割当の旧新比較（保存表なし・OD5E-06）：差は全件を理由つきで出す（同一アルゴリズムでの候補差＝旧 G324 の延べ 130 件・4 用地の再照合／旧アルゴリズム＋旧候補 対 新アルゴリズム＋新候補）。優先帯内→帯外の悪化 0、絶対帯 0.25〜4 外への配置 0、配置→未配置 0、重複・不正
 331.083	G322 seed 12345 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":59,"other-map-city":9},"duplicates":0,"
 405.041	G322 seed 2468 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":59,"other-map-city":9},"duplicates":0,"t
+481.219	G322 seed 777 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":59,"other-map-city":9},"duplicates":0,"ti
+559.956	G322 seed 31337 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":57,"other-map-city":9},"duplicates":0,"
+635.493	G322 seed 9001 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":56,"other-map-city":9},"duplicates":0,"t
+635.549	G322 成功 長期（5 seed × 52/156/520 週・積極的な開発）：区画の二重使用なし・増分＝全体再計算・履歴 1,000 件以内・同期/保存の時間とセーブ容量を記録（ヘッドレス Chromium の参考値） — {"777":{"last":{"week":520,"tokyo":28,"placedT
+635.634	G321 成功 系統の総合：同名・同シード／分岐／改名／書き出し→読み込み→再セーブ／旧版との互換（G309・G311・G310・G312・G317 の結果） — [["G309","成功"],["G311","成功"],["G310","成功"],["G312","成功"],["G317","成功"]]
+635.687	SUMMARY {"成功":25}
