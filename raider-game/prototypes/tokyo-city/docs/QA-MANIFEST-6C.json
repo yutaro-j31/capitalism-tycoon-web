@@ -1,6 +1,6 @@
 {
  "title": "Phase 6C QA manifest (6B items + qa6c Q01-Q14)",
- "generatedAt": "2026-12-04T22:09:28.615Z",
+ "generatedAt": "2026-12-04T23:31:02.090Z",
  "generatedFrom": "docs/QA-MANIFEST-6B.json + tests/qa6c.js (expectations written before the 6C regression)",
  "base6B": {
   "file": "docs/QA-MANIFEST-6B.json",
@@ -15,8 +15,8 @@
   }
  },
  "build": {
-  "map": "78fa7bf3c585ce113cdc0614de9b304878c26b4dfe9d33c8a3a2508e6f56b902",
-  "bridge": "37b1a3439997fd7f6166de095284fdf3041118f13fcaa7a8eca0e72915b3d7a2",
+  "map": "14bc38598b800dc35a8d94eae9673b00880955f5e94613872219aa00d38d6944",
+  "bridge": "de5b4516ad9fc425e6e9d395d615080c40d16dddcb49927d72573337a8b03e6e",
   "prevBridge": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
   "prevMap": "7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf",
   "prev5eBridge": "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9",

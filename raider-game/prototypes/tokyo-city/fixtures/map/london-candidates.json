@@ -1,5 +1,5 @@
 {
- "provenance": "CityMap.getDevCandidates() from the built map (layout london-L1.0); Phase 6C first London set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-london.js reserveSites) (regenerated after the Phase 6C triangle-budget fix: residential lots [14,32])",
+ "provenance": "CityMap.getDevCandidates() from the built map (layout london-L1.0); Phase 6C first London set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-london.js reserveSites) (regenerated after the Phase 6C triangle-budget fix: residential lots [14,32], fewer container yards in the east)",
  "layoutVersion": "london-L1.0",
  "candSet": "london-C1",
  "candidates": [
@@ -61,6 +61,39 @@
    ],
    "area": 4147,
    "frontage": 143,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.eastind.p0022+london.eastind.p0030+london.eastind.p0041+london.eastind.p0048",
+   "parcels": [
+    "london.eastind.p0022",
+    "london.eastind.p0030",
+    "london.eastind.p0041",
+    "london.eastind.p0048"
+   ],
+   "area": 6119,
+   "frontage": 211,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.eastind.p0030+london.eastind.p0041+london.eastind.p0048",
+   "parcels": [
+    "london.eastind.p0030",
+    "london.eastind.p0041",
+    "london.eastind.p0048"
+   ],
+   "area": 5046,
+   "frontage": 174,
    "depth": 29,
    "district": "eastind",
    "zone": null,
@@ -824,7 +857,7 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -852,7 +885,7 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -880,7 +913,7 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -908,7 +941,7 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -922,8 +955,34 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
+  },
+  {
+   "id": "london.eastind.p0016",
+   "parcels": [
+    "london.eastind.p0016"
+   ],
+   "area": 572,
+   "frontage": 26,
+   "depth": 22,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0017",
+   "parcels": [
+    "london.eastind.p0017"
+   ],
+   "area": 1040,
+   "frontage": 40,
+   "depth": 26,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
   },
   {
    "id": "london.eastind.p0019",
@@ -963,8 +1022,21 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-factory",
    "tier": 2
+  },
+  {
+   "id": "london.eastind.p0026",
+   "parcels": [
+    "london.eastind.p0026"
+   ],
+   "area": 399,
+   "frontage": 19,
+   "depth": 21,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
   },
   {
    "id": "london.eastind.p0027",
@@ -987,6 +1059,20 @@
    "area": 1558,
    "frontage": 38,
    "depth": 41,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0029",
+   "parcels": [
+    "london.eastind.p0029"
+   ],
+   "area": 2080,
+   "frontage": 65,
+   "depth": 32,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1031,7 +1117,7 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-factory",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -1088,6 +1174,19 @@
    "kind": "pool-parking"
   },
   {
+   "id": "london.eastind.p0045",
+   "parcels": [
+    "london.eastind.p0045"
+   ],
+   "area": 504,
+   "frontage": 24,
+   "depth": 21,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
    "id": "london.eastind.p0046",
    "parcels": [
     "london.eastind.p0046"
@@ -1099,6 +1198,20 @@
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0048",
+   "parcels": [
+    "london.eastind.p0048"
+   ],
+   "area": 1972,
+   "frontage": 68,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "london.eastind.p0049",
@@ -1166,7 +1279,7 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-factory",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -1210,30 +1323,18 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0059",
+   "id": "london.eastind.p0058",
    "parcels": [
-    "london.eastind.p0059"
+    "london.eastind.p0058"
    ],
-   "area": 1334,
-   "frontage": 46,
-   "depth": 29,
+   "area": 1364,
+   "frontage": 44,
+   "depth": 31,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0060",
-   "parcels": [
-    "london.eastind.p0060"
-   ],
-   "area": 1080,
-   "frontage": 40,
-   "depth": 27,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
+   "kind": "pool2-yard",
+   "tier": 2
   },
   {
    "id": "london.eastind.p0061",
@@ -1285,7 +1386,7 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -1303,13 +1404,26 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0077",
+   "id": "london.eastind.p0073",
    "parcels": [
-    "london.eastind.p0077"
+    "london.eastind.p0073"
    ],
-   "area": 495,
-   "frontage": 33,
-   "depth": 15,
+   "area": 702,
+   "frontage": 27,
+   "depth": 26,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0076",
+   "parcels": [
+    "london.eastind.p0076"
+   ],
+   "area": 1175,
+   "frontage": 47,
+   "depth": 25,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1326,29 +1440,16 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
-   "id": "london.eastind.p0080",
+   "id": "london.eastind.p0081",
    "parcels": [
-    "london.eastind.p0080"
+    "london.eastind.p0081"
    ],
-   "area": 494,
-   "frontage": 26,
-   "depth": 19,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0082",
-   "parcels": [
-    "london.eastind.p0082"
-   ],
-   "area": 357,
-   "frontage": 21,
+   "area": 476,
+   "frontage": 28,
    "depth": 17,
    "district": "eastind",
    "zone": null,
@@ -1356,13 +1457,13 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0083",
+   "id": "london.eastind.p0084",
    "parcels": [
-    "london.eastind.p0083"
+    "london.eastind.p0084"
    ],
-   "area": 342,
-   "frontage": 18,
-   "depth": 19,
+   "area": 624,
+   "frontage": 39,
+   "depth": 16,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1395,6 +1496,19 @@
    "kind": "pool-parking"
   },
   {
+   "id": "london.eastind.p0088",
+   "parcels": [
+    "london.eastind.p0088"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
    "id": "london.eastind.p0089",
    "parcels": [
     "london.eastind.p0089"
@@ -1421,27 +1535,65 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0096",
+   "id": "london.eastind.p0092",
    "parcels": [
-    "london.eastind.p0096"
+    "london.eastind.p0092"
    ],
-   "area": 2100,
-   "frontage": 42,
-   "depth": 50,
+   "area": 1012,
+   "frontage": 22,
+   "depth": 46,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0101",
+   "id": "london.eastind.p0094",
    "parcels": [
-    "london.eastind.p0101"
+    "london.eastind.p0094"
    ],
-   "area": 575,
-   "frontage": 23,
-   "depth": 25,
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0097",
+   "parcels": [
+    "london.eastind.p0097"
+   ],
+   "area": 1595,
+   "frontage": 55,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0099",
+   "parcels": [
+    "london.eastind.p0099"
+   ],
+   "area": 285,
+   "frontage": 19,
+   "depth": 15,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0102",
+   "parcels": [
+    "london.eastind.p0102"
+   ],
+   "area": 600,
+   "frontage": 40,
+   "depth": 15,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1458,8 +1610,20 @@
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0104",
+   "parcels": [
+    "london.eastind.p0104"
+   ],
+   "area": 1363,
+   "frontage": 29,
+   "depth": 47,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
   },
   {
    "id": "london.eastind.p0105",
@@ -1510,6 +1674,19 @@
    "area": 450,
    "frontage": 30,
    "depth": 15,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0110",
+   "parcels": [
+    "london.eastind.p0110"
+   ],
+   "area": 528,
+   "frontage": 24,
+   "depth": 22,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -3458,6 +3635,20 @@
    "kind": "set"
   },
   {
+   "id": "set:london.eastind.p0026+london.eastind.p0032",
+   "parcels": [
+    "london.eastind.p0026",
+    "london.eastind.p0032"
+   ],
+   "area": 861,
+   "frontage": 41,
+   "depth": 21,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
    "id": "set:london.eastind.p0056+london.eastind.p0064",
    "parcels": [
     "london.eastind.p0056",
@@ -3480,6 +3671,48 @@
    "area": 588,
    "frontage": 49,
    "depth": 12,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.eastind.p0090+london.eastind.p0099",
+   "parcels": [
+    "london.eastind.p0090",
+    "london.eastind.p0099"
+   ],
+   "area": 750,
+   "frontage": 50,
+   "depth": 15,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.eastind.p0099+london.eastind.p0102",
+   "parcels": [
+    "london.eastind.p0099",
+    "london.eastind.p0102"
+   ],
+   "area": 885,
+   "frontage": 59,
+   "depth": 15,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.eastind.p0102+london.eastind.p0111",
+   "parcels": [
+    "london.eastind.p0102",
+    "london.eastind.p0111"
+   ],
+   "area": 1080,
+   "frontage": 72,
+   "depth": 15,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,

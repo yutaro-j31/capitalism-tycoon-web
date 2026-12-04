@@ -1,0 +1,32 @@
+{
+ "ok": false,
+ "partialOk": false,
+ "partial": false,
+ "summary": {
+  "tests": 286,
+  "成功": 277,
+  "失敗": 3,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "expected": {
+  "tests": 286,
+  "成功": 280,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [
+  "step qa6a exited with 1",
+  "step qa6b exited with 1",
+  "step qa6c exited with 1",
+  "qa6a N02: 失敗, the manifest expects 成功",
+  "qa6a N02: 失敗 is not on the allow-list",
+  "qa6b P02: 失敗, the manifest expects 成功",
+  "qa6b P02: 失敗 is not on the allow-list",
+  "qa6c Q02: 失敗, the manifest expects 成功",
+  "qa6c Q02: 失敗 is not on the allow-list"
+ ],
+ "run": "shots/v6c/runs/fast-2",
+ "checkedAt": "2026-12-04T23:20:11.735Z"
+}

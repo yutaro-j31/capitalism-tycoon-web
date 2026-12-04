@@ -1,0 +1,1155 @@
+{
+ "section": "short",
+ "when": "2026-12-04T23:20:11.401Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "37b1a3439997fd7f6166de095284fdf3041118f13fcaa7a8eca0e72915b3d7a2",
+ "mapSha": "78fa7bf3c585ce113cdc0614de9b304878c26b4dfe9d33c8a3a2508e6f56b902",
+ "results": [
+  {
+   "id": "Q01",
+   "name": "ロンドンの地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的）・英国の素材 4 種が実際に建つ・左側通行",
+   "status": "成功",
+   "detail": {
+    "check": [],
+    "warnings": [],
+    "reserveErrors": [],
+    "tier3": 46,
+    "same": true,
+    "buildings": 2283,
+    "uk": {
+     "victorian": 770,
+     "georgian": 237,
+     "mansion": 62,
+     "slimtower": 20
+    },
+    "drive": "left",
+    "errs": []
+   }
+  },
+  {
+   "id": "Q03",
+   "name": "ロンドン 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）",
+   "status": "成功",
+   "detail": {
+    "layout": [
+     "london-L1.0",
+     "london-L1.0"
+    ],
+    "count": [
+     271,
+     271
+    ],
+    "same": true,
+    "byTier": [
+     161,
+     64,
+     46
+    ]
+   }
+  },
+  {
+   "id": "Q13",
+   "name": "ロンドンらしさ（データで確認）：連棟住宅は北・南の住宅地とイースト・エンドに、ジョージアン様式はブルームズベリー・メイフェア・ウエスト・エンドに、シティには細い超高層、カナリー・ワーフは超高層の集まりで一番高い、シティとカナリー・ワーフの連棟住宅は地区の境の混ざり（blend）だけ（その 2 地区の建物の 2% 未満）、日本の雑居ビル・コンビニなし、川（テムズ）あり",
+   "status": "成功",
+   "detail": {
+    "victorian": 562,
+    "georgian": 171,
+    "citySlimtower": 15,
+    "canaryTowers": 12,
+    "tallest": {
+     "canaryWharf": 248,
+     "westEndGeorgian": 34
+    },
+    "vicInCityOrCW": 2,
+    "cityAndCWBuildings": 162,
+    "japaneseTypes": 0,
+    "river": {
+     "pts": 18,
+     "w": 70
+    },
+    "note": "正確な街区配置は主張しない（docs/PHASE6C.md §2）"
+   }
+  },
+  {
+   "id": "Q14",
+   "name": "地域素材の型名は新しい名前だけ（共通・他都市の型を上書きしない、TYPE_EXTRA も重複なし・定義あり）",
+   "status": "成功",
+   "detail": {
+    "files": [
+     "assets-common.js",
+     "assets-hk.js",
+     "assets-japan.js",
+     "assets-tokyo.js",
+     "assets-uk.js",
+     "assets-usa.js"
+    ],
+    "twice": [],
+    "extraTwice": [],
+    "extraUndefined": [],
+    "n": 44
+   }
+  },
+  {
+   "id": "Q02",
+   "name": "東京・NY・香港の生成結果が 6B と同一（全記録・候補）",
+   "status": "失敗",
+   "detail": {
+    "ref": "ref6b-map.html",
+    "refSha": "37656bcc45c5b8348ae5efed4fb9281062c1e029fa52a3de7e0c83257b7837bd",
+    "rows": {
+     "tokyo": {
+      "diff": [
+       "stats"
+      ],
+      "layout": [
+       "tokyo-L4.0",
+       "tokyo-L4.0"
+      ],
+      "cands": [
+       132,
+       132
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "ec7a0ec024bc9e02 n=1105",
+       "landmarks": "63ece04ab289369f n=8",
+       "trees": "309a50c1f6ea0c8b n=5404",
+       "cars": "a50338cbb6adfa85 n=1020",
+       "lamps": "f839a5a511c3a29d n=439",
+       "signals": "ff3e40ecc81bd0bd n=792",
+       "lanes": "198ea8d9df67eced n=124",
+       "busStops": "d0267ac51ce20a52 n=22",
+       "stats": "ab94fe8c345602f3"
+      }
+     },
+     "newyork": {
+      "diff": [
+       "stats"
+      ],
+      "layout": [
+       "newyork-L1.0",
+       "newyork-L1.0"
+      ],
+      "cands": [
+       200,
+       200
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "57a8e97923ab08a0 n=1166",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "70f46f99888fce6e n=4073",
+       "cars": "935eb05cf07331e0 n=1401",
+       "lamps": "abdef4b5aa415988 n=497",
+       "signals": "f47b22f2c1e85d8d n=96",
+       "lanes": "ab10167ce4e5249c n=96",
+       "busStops": "9347218ca3561b48 n=22",
+       "stats": "b7157593a1ab70eb"
+      }
+     },
+     "hongkong": {
+      "diff": [
+       "stats"
+      ],
+      "layout": [
+       "hongkong-L1.0",
+       "hongkong-L1.0"
+      ],
+      "cands": [
+       240,
+       240
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "0896b19e614a9fee n=1174",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "72e29730d6b929aa n=4330",
+       "cars": "e947cbfa55a1dd61 n=1442",
+       "lamps": "be078d7577605983 n=473",
+       "signals": "4f53cda18c2baa0c n=0",
+       "lanes": "3a757904d91f76d3 n=72",
+       "busStops": "2c2d576e07d07b7a n=16",
+       "stats": "0e501910962c28a0"
+      }
+     }
+    },
+    "differ": [
+     "tokyo",
+     "newyork",
+     "hongkong"
+    ]
+   }
+  },
+  {
+   "id": "Q12",
+   "name": "4 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）",
+   "status": "成功",
+   "detail": {
+    "bad": [],
+    "rows": {
+     "tokyo/iphone": {
+      "loadMs": 5194,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 202875,
+        "calls": 74
+       },
+       "mid": {
+        "tris": 197068,
+        "calls": 82
+       },
+       "max": {
+        "tris": 272006,
+        "calls": 58
+       }
+      },
+      "mem": {
+       "geometries": 193,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 220,
+       "dom": 484
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:tokyo.marunouchi.p0009:1",
+       "got": "tokyo.marunouchi.p0009",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "tokyo/ipad": {
+      "loadMs": 6276,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 219321,
+        "calls": 106
+       },
+       "mid": {
+        "tris": 433607,
+        "calls": 96
+       },
+       "max": {
+        "tris": 313164,
+        "calls": 59
+       }
+      },
+      "mem": {
+       "geometries": 211,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 217,
+       "dom": 484
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "ib",
+       "got": "tokyo.marunouchi.p0011",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "tokyo/desktop": {
+      "loadMs": 7276,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 277999,
+        "calls": 128
+       },
+       "mid": {
+        "tris": 286982,
+        "calls": 123
+       },
+       "max": {
+        "tris": 308894,
+        "calls": 70
+       }
+      },
+      "mem": {
+       "geometries": 301,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 214,
+       "dom": 484
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/iphone": {
+      "loadMs": 4594,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 102889,
+        "calls": 40
+       },
+       "mid": {
+        "tris": 103781,
+        "calls": 60
+       },
+       "max": {
+        "tris": 174024,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 135,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 198,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "news",
+       "got": "newyork.midtown.p0035",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/ipad": {
+      "loadMs": 5228,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 115569,
+        "calls": 68
+       },
+       "mid": {
+        "tris": 277855,
+        "calls": 66
+       },
+       "max": {
+        "tris": 175604,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 152,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 185,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:newyork.midtown.p0034:1",
+       "got": "newyork.midtown.p0034",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/desktop": {
+      "loadMs": 5835,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 144635,
+        "calls": 82
+       },
+       "mid": {
+        "tris": 195691,
+        "calls": 85
+       },
+       "max": {
+        "tris": 209671,
+        "calls": 53
+       }
+      },
+      "mem": {
+       "geometries": 204,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 193,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "hongkong/iphone": {
+      "loadMs": 5052,
+      "city": "hongkong",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 127373,
+        "calls": 48
+       },
+       "mid": {
+        "tris": 109859,
+        "calls": 71
+       },
+       "max": {
+        "tris": 444631,
+        "calls": 45
+       }
+      },
+      "mem": {
+       "geometries": 152,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 403,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:hongkong.central.p0033:1",
+       "got": "hongkong.central.p0033",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "hongkong/ipad": {
+      "loadMs": 7078,
+      "city": "hongkong",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 150411,
+        "calls": 125
+       },
+       "mid": {
+        "tris": 228893,
+        "calls": 85
+       },
+       "max": {
+        "tris": 471101,
+        "calls": 48
+       }
+      },
+      "mem": {
+       "geometries": 244,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 399,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:hongkong.central.p0033:1",
+       "got": "hongkong.central.p0033",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "hongkong/desktop": {
+      "loadMs": 9138,
+      "city": "hongkong",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 232575,
+        "calls": 94
+       },
+       "mid": {
+        "tris": 194155,
+        "calls": 99
+       },
+       "max": {
+        "tris": 395257,
+        "calls": 55
+       }
+      },
+      "mem": {
+       "geometries": 278,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 435,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "london/iphone": {
+      "loadMs": 6371,
+      "city": "london",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 201157,
+        "calls": 65
+       },
+       "mid": {
+        "tris": 166788,
+        "calls": 69
+       },
+       "max": {
+        "tris": 301154,
+        "calls": 48
+       }
+      },
+      "mem": {
+       "geometries": 197,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 555,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:london.city.p0085:1",
+       "got": "london.city.p0085",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "london/ipad": {
+      "loadMs": 7186,
+      "city": "london",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 226897,
+        "calls": 76
+       },
+       "mid": {
+        "tris": 435614,
+        "calls": 87
+       },
+       "max": {
+        "tris": 303346,
+        "calls": 49
+       }
+      },
+      "mem": {
+       "geometries": 204,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 536,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:london.city.p0100:1",
+       "got": "london.city.p0100",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "london/desktop": {
+      "loadMs": 8358,
+      "city": "london",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 292619,
+        "calls": 113
+       },
+       "mid": {
+        "tris": 289866,
+        "calls": 109
+       },
+       "max": {
+        "tris": 367742,
+        "calls": 55
+       }
+      },
+      "mem": {
+       "geometries": 345,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 517,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     }
+    },
+    "shots": "q12-{tokyo,newyork,hongkong,london}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg, q13-london-{city,westend,canarywharf,thames}.jpg",
+    "note": "SwiftShader software rendering in a container; not device numbers"
+   }
+  },
+  {
+   "id": "Q04",
+   "name": "4 都市の割り当て：各都市の用地はその都市の区画に、ほかの 3 都市の表では「別の地図都市」。増分＝全再計算（4 都市、表あり）。都市 ID の表は明示（tyo/nyc/hkg/lon）",
+   "status": "成功",
+   "detail": {
+    "log": [
+     [
+      "lon0",
+      true,
+      null
+     ],
+     [
+      "lon2",
+      true,
+      null
+     ],
+     [
+      "hkg0",
+      true,
+      null
+     ],
+     [
+      "nyc0",
+      true,
+      null
+     ],
+     [
+      "tyo0",
+      true,
+      null
+     ],
+     [
+      "weeks",
+      true,
+      null
+     ],
+     [
+      "start-lon",
+      true,
+      null
+     ],
+     [
+      "start-hkg",
+      true,
+      null
+     ],
+     [
+      "start-nyc",
+      true,
+      null
+     ],
+     [
+      "weeks2",
+      true,
+      null
+     ]
+    ],
+    "devp": [
+     [
+      1,
+      "Llon0",
+      "lon",
+      "build"
+     ],
+     [
+      2,
+      "Llon2",
+      "lon",
+      "land"
+     ],
+     [
+      3,
+      "Lhkg0",
+      "hkg",
+      "build"
+     ],
+     [
+      4,
+      "Lnyc0",
+      "nyc",
+      "build"
+     ],
+     [
+      5,
+      "Ltyo0",
+      "tyo",
+      "land"
+     ]
+    ],
+    "lon": [
+     [
+      "site:Llon0",
+      "london.docklands.p0009",
+      "occupy"
+     ],
+     [
+      "site:Llon1",
+      "london.northres.r44",
+      "reserve"
+     ],
+     [
+      "site:Llon2",
+      "london.northres.r05",
+      "occupy"
+     ]
+    ],
+    "own": true,
+    "others": true,
+    "ids": true,
+    "cities": [
+     "nyc",
+     "hkg",
+     "lon"
+    ],
+    "verify": [
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     },
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    ],
+    "errs": [],
+    "note": "verify(true)（表なしの再計算）は E04 と同じく記録のみ"
+   }
+  },
+  {
+   "id": "Q05",
+   "name": "セーブ／読み込み：S.map に 4 都市の表、読み込み後は 4 都市とも復元（表・配置が同一）",
+   "status": "成功",
+   "detail": {
+    "cities": {
+     "tyo": {
+      "layoutVersion": "tokyo-L4.0",
+      "candHash": "1d24053b9dba6aa2"
+     },
+     "nyc": {
+      "layoutVersion": "newyork-L1.0",
+      "candHash": "1594f54c8b930802"
+     },
+     "hkg": {
+      "layoutVersion": "hongkong-L1.0",
+      "candHash": "a5236111638f2748"
+     },
+     "lon": {
+      "layoutVersion": "london-L1.0",
+      "candHash": "117ed9d5eb1f27bd"
+     }
+    },
+    "mode": "restored",
+    "modes": {
+     "nyc": "restored",
+     "hkg": "restored",
+     "lon": "restored"
+    },
+    "bytes": 3727,
+    "lonEntries": 3
+   }
+  },
+  {
+   "id": "Q06",
+   "name": "6B のセーブ（東京・NY・香港の表だけ）：ロンドンは経済から作り直し（配置は同一）、3 都市の表は変わらない、次のセーブでロンドンの表が書かれる",
+   "status": "成功",
+   "detail": {
+    "mode": "restored",
+    "lonMode": "rebuilt-city",
+    "nycMode": "restored",
+    "hkgMode": "restored",
+    "placed": [
+     [
+      "site:Llon0",
+      "london.docklands.p0009",
+      "occupy"
+     ],
+     [
+      "site:Llon1",
+      "london.northres.r44",
+      "reserve"
+     ],
+     [
+      "site:Llon2",
+      "london.northres.r05",
+      "occupy"
+     ]
+    ],
+    "savedAgain": true
+   }
+  },
+  {
+   "id": "Q09",
+   "name": "ロンドンの表が壊れたセーブ：検査が都市名つきで拒否（lon:…）、地図データは隔離・上書きしない、経済は読み込み済み",
+   "status": "成功",
+   "detail": {
+    "why": "lon:duplicate-parcel:london.docklands.p0009",
+    "mode": "quarantined",
+    "reason": "lon:duplicate-parcel:london.docklands.p0009",
+    "week": 7,
+    "kept": true
+   }
+  },
+  {
+   "id": "Q07",
+   "name": "経済は原本 rev85 と同一（ロンドン・香港・NY・東京の用地取得と着工を含む同じ操作）",
+   "status": "成功",
+   "detail": {
+    "original": "39e5c90b7924b2be",
+    "copy": "39e5c90b7924b2be",
+    "originalCash": [
+     5698.237432451834,
+     0
+    ],
+    "errs": []
+   }
+  },
+  {
+   "id": "Q10",
+   "name": "地図の都市切替（4 都市）：世界地図の入れる都市は東京・NY・香港・ロンドンの 4 つ、東京→ロンドン→香港→NY→ロンドン→東京（iframe は常に 1 つ）。ロンドンを表示中に香港・NY・東京で取得して週を進めると、表示していない都市の表も更新され、香港・NY に入ると新しい用地を含む本編の割り当てが出る",
+   "status": "成功",
+   "detail": {
+    "start": "tokyo",
+    "pins": [
+     "hkg",
+     "lon",
+     "nyc",
+     "tyo"
+    ],
+    "london": {
+     "placed": 3,
+     "coordinator": 3,
+     "title": "ロンドンの地図（本編接続の試作）"
+    },
+    "hidden": {
+     "before": {
+      "hkg": "reserve",
+      "nyc": "reserve",
+      "tyo": "reserve"
+     },
+     "after": {
+      "hkg": "occupy",
+      "nyc": "occupy",
+      "tyo": "occupy"
+     },
+     "hkgPlaced": 3,
+     "nycPlaced": 3,
+     "verify": {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    },
+    "hk": {
+     "placed": 3,
+     "coordinator": 3,
+     "site": "occupy"
+    },
+    "ny": {
+     "placed": 3,
+     "coordinator": 3,
+     "site": "occupy"
+    },
+    "london2": {
+     "placed": 3,
+     "coordinator": 3,
+     "site": "occupy"
+    },
+    "tokyo": {
+     "placed": 3,
+     "coordinator": 3
+    },
+    "back": {
+     "city": "tyo",
+     "frames": 1
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "Q11",
+   "name": "知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない）",
+   "status": "成功",
+   "detail": {
+    "unk": [
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     }
+    ]
+   }
+  }
+ ],
+ "extra": {
+  "lonWorld": {
+   "digest": {
+    "buildings": "8b5e18abd1d79fd3 n=2283",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "1f36dde655a20e45 n=6906",
+    "cars": "3d590a915a86252a n=1536",
+    "lamps": "c5c00443ef60d798 n=1360",
+    "signals": "47e794acd66fba3e n=600",
+    "lanes": "08d446125b67e226 n=132",
+    "busStops": "9764373a5c4e1ab0 n=36",
+    "stats": "24494c49658cab0b"
+   },
+   "types": {
+    "commercial": 214,
+    "georgian": 237,
+    "office": 204,
+    "parking": 157,
+    "restaurant": 63,
+    "historic": 9,
+    "slimtower": 20,
+    "exchange": 1,
+    "public": 3,
+    "victorian": 770,
+    "mansion": 62,
+    "apartment": 339,
+    "house": 92,
+    "bank": 3,
+    "construction": 20,
+    "yard": 27,
+    "factory": 4,
+    "warehouse": 26,
+    "tower": 7,
+    "condo": 24,
+    "hq": 1
+   },
+   "look": {
+    "byDist": {
+     "メイフェア": {
+      "commercial": 14,
+      "georgian": 46,
+      "office": 18,
+      "parking": 22,
+      "mansion": 5,
+      "restaurant": 4,
+      "victorian": 2
+     },
+     "ウエスト・エンド": {
+      "commercial": 27,
+      "georgian": 26,
+      "restaurant": 30,
+      "parking": 20,
+      "office": 9,
+      "victorian": 1
+     },
+     "シティ": {
+      "historic": 8,
+      "slimtower": 15,
+      "exchange": 1,
+      "public": 2,
+      "restaurant": 8,
+      "parking": 23,
+      "office": 35,
+      "bank": 3,
+      "commercial": 12,
+      "georgian": 1,
+      "house": 1
+     },
+     "サウスバンク": {
+      "commercial": 21,
+      "victorian": 43,
+      "office": 29,
+      "restaurant": 8,
+      "apartment": 29,
+      "parking": 21,
+      "public": 1,
+      "hq": 1
+     },
+     "ドックランズ": {
+      "apartment": 37,
+      "office": 14,
+      "victorian": 33,
+      "house": 12,
+      "georgian": 1,
+      "condo": 16,
+      "commercial": 8,
+      "parking": 2,
+      "warehouse": 2
+     },
+     "ブルームズベリー": {
+      "georgian": 99,
+      "office": 8,
+      "victorian": 41,
+      "house": 9,
+      "parking": 3,
+      "historic": 1,
+      "apartment": 2
+     },
+     "南ロンドンの住宅地": {
+      "apartment": 117,
+      "house": 28,
+      "victorian": 217,
+      "parking": 11,
+      "commercial": 52,
+      "mansion": 7,
+      "office": 7,
+      "georgian": 7,
+      "condo": 4,
+      "warehouse": 2,
+      "construction": 16
+     },
+     "イースト・エンド": {
+      "commercial": 33,
+      "victorian": 143,
+      "office": 24,
+      "apartment": 25,
+      "mansion": 6,
+      "house": 1,
+      "restaurant": 13,
+      "parking": 2
+     },
+     "北ロンドンの住宅地": {
+      "house": 4,
+      "apartment": 46,
+      "victorian": 202,
+      "mansion": 19,
+      "commercial": 29,
+      "construction": 4,
+      "parking": 14,
+      "georgian": 1,
+      "office": 1,
+      "yard": 1
+     },
+     "東ロンドンの工業地帯": {
+      "mansion": 3,
+      "yard": 26,
+      "apartment": 3,
+      "office": 39,
+      "commercial": 2,
+      "parking": 33,
+      "factory": 4,
+      "warehouse": 20
+     },
+     "ケンジントン・チェルシー": {
+      "apartment": 70,
+      "house": 36,
+      "victorian": 86,
+      "commercial": 15,
+      "georgian": 56,
+      "mansion": 22,
+      "parking": 5
+     },
+     "カナリー・ワーフ": {
+      "victorian": 2,
+      "apartment": 10,
+      "tower": 7,
+      "office": 20,
+      "condo": 4,
+      "slimtower": 5,
+      "warehouse": 2,
+      "house": 1,
+      "parking": 1,
+      "commercial": 1
+     }
+    },
+    "tall": {
+     "メイフェア": 30,
+     "ウエスト・エンド": 34,
+     "シティ": 178,
+     "サウスバンク": 102,
+     "ドックランズ": 125,
+     "ブルームズベリー": 26,
+     "南ロンドンの住宅地": 64,
+     "イースト・エンド": 41,
+     "北ロンドンの住宅地": 56,
+     "東ロンドンの工業地帯": 53,
+     "ケンジントン・チェルシー": 33,
+     "カナリー・ワーフ": 248
+    },
+    "river": {
+     "pts": 18,
+     "w": 70
+    }
+   }
+  },
+  "q04": {
+   "econHash": "39e5c90b7924b2be"
+  }
+ }
+}

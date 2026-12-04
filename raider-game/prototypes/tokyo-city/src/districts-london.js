@@ -44,7 +44,7 @@ CE.PROFILES.london.districts = [
     height: { mul: 0.7, cap: 80 }, roads: { local: { spacing: 40, jitter: 5, drop: 0.2 } }, green: { street: 'street', density: 0.6 }, blend: 16 },
   /* ---------- outer districts ---------- */
   { id: 'eastind', core: true, fallback: ['warehouse', 'yard', 'office', 'parking'], name: '東ロンドンの工業地帯', role: '工業・物流（川沿い）', area: [700, -2000, 2000, -20],
-    mix: { warehouse: 2.4, factory: 1.2, yard: 1.6, parking: 0.5, office: 0.4 }, lot: [28, 70],
+    mix: { warehouse: 2.8, factory: 1.2, yard: 0.6, parking: 0.6, office: 0.4 }, lot: [28, 70],
     setback: { front: [3, 7], side: [2, 4], rear: [1, 3] }, yard: 'parking',
     height: { mul: 1.0, cap: 60 }, roads: { local: { spacing: 60, jitter: 6, drop: 0.25 } }, green: { street: 'street', density: 0.3 }, blend: 16 },
   { id: 'westres', core: true, fallback: ['victorian', 'georgian', 'house', 'apartment', 'parking'], name: 'ケンジントン・チェルシー', role: '邸宅街（タウンハウス・マンション・ブロック）', area: [-2000, -560, -600, 2000],
