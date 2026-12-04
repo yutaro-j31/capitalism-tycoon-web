@@ -1,0 +1,1017 @@
+{
+ "section": "all",
+ "when": "2026-12-04T14:12:28.919Z",
+ "summary": {
+  "成功": 32,
+  "未実施": 1
+ },
+ "results": [
+  {
+   "id": "CAND",
+   "name": "開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画）",
+   "status": "成功",
+   "detail": {
+    "n": 132,
+    "kinds": {
+     "chain": 14,
+     "set": 3,
+     "pool-parking": 45,
+     "pool2-warehouse": 5,
+     "qa-site": 7,
+     "pool2-yard": 1,
+     "pool-construction": 5,
+     "reserve-yard": 12,
+     "reserve-parking": 10,
+     "pool2-apartment": 5,
+     "reserve-construction": 25
+    },
+    "sameAsSavedFile": true
+   }
+  },
+  {
+   "id": "B0-19",
+   "name": "モックと読み取り専用の表示が区別され、QA ツールが読み取り専用に出ない・保存キーが分かれる",
+   "status": "成功",
+   "detail": {
+    "ro": {
+     "badge": "本編 rev85・読み取り専用",
+     "ro": true,
+     "next": "次の記録",
+     "keys": [],
+     "pid": "tokyo.tama.r33",
+     "mock": false
+    },
+    "panelFns": [
+     "land.progress",
+     "land.info",
+     "land.dev"
+    ],
+    "mock": {
+     "badge": "試作（モック）",
+     "ro": false,
+     "qa": true
+    }
+   }
+  },
+  {
+   "id": "B0-18",
+   "name": "読み取り専用では経済への直接の要求をすべて拒否し、地図も経済も変わらない（操作ボタンも出さない）",
+   "status": "成功",
+   "detail": {
+    "allRefused": true,
+    "msg": "読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち）",
+    "sameLand": true,
+    "rejected": 14,
+    "buttons": null,
+    "screen": {
+     "fs": true,
+     "ops": [],
+     "ro": true
+    }
+   }
+  },
+  {
+   "id": "B0-23",
+   "name": "施設 → 機能画面 → 戻る（読み取り専用では操作系の機能はロックし理由を表示）",
+   "status": "成功",
+   "detail": {
+    "fsClosed": true,
+    "panelOpen": true,
+    "hqLocked": true,
+    "reason": "読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち）",
+    "infoOpen": true
+   }
+  },
+  {
+   "id": "B0-13b",
+   "name": "unplaced は既存の「開発案件の一覧」から見られる",
+   "status": "成功",
+   "detail": {
+    "hasList": true,
+    "n": 64,
+    "sample": "地図に置けないもの（unplaced：データは消さずに保持）（64）\n\nムンバイ東の用地・地図未制作の都市\nsite:Lbom0・rev85 city bom has no map yet・—\n地図に位置なし\nムンバイ港南の用地・地図未制作の都市\nsite:Lbom1・rev85 city bom has no map"
+   }
+  },
+  {
+   "id": "B0-12",
+   "name": "統合：離れた用地はグループ表示、隣接する区画なら地図上で 1 区画にまとめる（本編の devMerge は隣接を条件にしない）",
+   "status": "成功",
+   "detail": {
+    "nonAdj": {
+     "groups": 2,
+     "parcels": [
+      "tokyo.tama.p0273",
+      "tokyo.tama.r33"
+     ]
+    },
+    "adjSet": "set:tokyo.tama.p0484+tokyo.tama.p0485",
+    "retired": true,
+    "merged": [
+     {
+      "id": "tokyo.tama.t1",
+      "origin": [
+       "tokyo.tama.p0484",
+       "tokyo.tama.p0485"
+      ],
+      "phase": "land"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B0-21b",
+   "name": "同じ記録の二重適用・古い記録への戻り・再同期で地図が一致",
+   "status": "成功",
+   "detail": {
+    "dup": true,
+    "reverse": true,
+    "moved": true
+   }
+  },
+  {
+   "id": "B0-20b",
+   "name": "壊れた JSON を読み込んでも落ちず、誤った絵を出さない",
+   "status": "成功",
+   "detail": {
+    "a": "json-parse",
+    "b": "week-invalid",
+    "drawnAfterError": 0,
+    "alive": true
+   }
+  },
+  {
+   "id": "B0-16",
+   "name": "2 つのセーブ（シード・会社名が違う）の割り当て表が混ざらない",
+   "status": "成功",
+   "detail": {
+    "slots": [
+     "rev85:12345:テスト開発",
+     "rev85:2468:テスト開発"
+    ],
+    "sameA": true,
+    "differ": true
+   }
+  },
+  {
+   "id": "P1-01",
+   "name": "遠景でも 中断／建設中／完成／売却済 を文字で見分けられる（マーカーの状態チップ）",
+   "status": "成功",
+   "detail": [
+    {
+     "n": "B0-RO-halt",
+     "chips": [
+      "⛔中断 22%"
+     ],
+     "phase": "halt"
+    },
+    {
+     "n": "B0-RO-build",
+     "chips": [
+      "建設中 39%"
+     ],
+     "phase": "build"
+    },
+    {
+     "n": "B0-RO-done",
+     "chips": [
+      "✓完成"
+     ],
+     "phase": "done"
+    },
+    {
+     "n": "B0-RO-psell",
+     "chips": [
+      "売却済"
+     ],
+     "phase": "sold"
+    },
+    {
+     "n": "B0-RO-sold-at-completion",
+     "chips": [
+      "売却済"
+     ],
+     "phase": "sold"
+    },
+    {
+     "n": "B0-RO-corporate",
+     "chips": [
+      "調査中"
+     ],
+     "phase": "dd"
+    }
+   ]
+  },
+  {
+   "id": "B0-24b",
+   "name": "読み取り専用の切替時間と描画量（ヘッドレス・CPU 描画の参考値）",
+   "status": "成功",
+   "detail": {
+    "showMsMax": 159.1,
+    "showMsAvg": 69.8,
+    "tris": 336664,
+    "calls": 102
+   }
+  },
+  {
+   "id": "ERR",
+   "name": "ページのエラーなし",
+   "status": "成功",
+   "detail": []
+  },
+  {
+   "id": "B0-01",
+   "name": "同じ入力から同じ変換・入力ハッシュ不変（凍結した入力でも動く）",
+   "status": "成功",
+   "detail": {
+    "snapshots": 39,
+    "same": true,
+    "unchanged": true,
+    "frozenOk": true
+   }
+  },
+  {
+   "id": "B0-02",
+   "name": "東京の複数用地が別々の区画に置かれる",
+   "status": "成功",
+   "detail": [
+    [
+     "site:Ltyo0",
+     "tokyo.tama.r33",
+     4407
+    ],
+    [
+     "site:Ltyo1",
+     "tokyo.tama.p0273",
+     1609
+    ],
+    [
+     "site:Ltyo2",
+     "tokyo.minato.r09",
+     4002
+    ]
+   ]
+  },
+  {
+   "id": "B0-03",
+   "name": "他都市は地図に置かず一覧に残す・シードが違っても同じ用地は同じ位置・同名の用地を ID で区別",
+   "status": "成功",
+   "detail": {
+    "otherCityUnplaced": 64,
+    "nonTokyoSites": 64,
+    "seeds": [
+     12345,
+     2468
+    ],
+    "samePlace": true,
+    "duplicateNames": []
+   }
+  },
+  {
+   "id": "B0-04",
+   "name": "用地の補充（siteW/siteK）で既存の配置が動かない",
+   "status": "成功",
+   "detail": {
+    "replenishedAt": 26,
+    "Ltyo3": "tokyo.tama.r03",
+    "moved": []
+   }
+  },
+  {
+   "id": "B0-05",
+   "name": "売り出し→権利調査→保有→建設→竣工保有で同じ物理位置",
+   "status": "成功",
+   "detail": {
+    "cand": [
+     "tokyo.tama.r33"
+    ],
+    "phases": [
+     "none",
+     "dd",
+     "land",
+     "build",
+     "done",
+     "sold"
+    ]
+   }
+  },
+  {
+   "id": "B0-06",
+   "name": "建設中・資金不足の中断を本編と同じ値で判定（haltNeed・spent/cost・竣工の後ろ倒し）",
+   "status": "成功",
+   "detail": [
+    {
+     "w": 0,
+     "haltNeed": false,
+     "halt": 0,
+     "phase": "build",
+     "prog": 0,
+     "game": 0,
+     "done": 128
+    },
+    {
+     "w": 29,
+     "haltNeed": true,
+     "halt": 1,
+     "phase": "halt",
+     "prog": 0.2187,
+     "game": 0.2187,
+     "done": 129
+    },
+    {
+     "w": 30,
+     "haltNeed": true,
+     "halt": 2,
+     "phase": "halt",
+     "prog": 0.2187,
+     "game": 0.2187,
+     "done": 130
+    },
+    {
+     "w": 31,
+     "haltNeed": true,
+     "halt": 3,
+     "phase": "halt",
+     "prog": 0.2187,
+     "game": 0.2187,
+     "done": 131
+    },
+    {
+     "w": 32,
+     "haltNeed": false,
+     "halt": 3,
+     "phase": "build",
+     "prog": 0.2266,
+     "game": 0.2266,
+     "done": 131
+    },
+    {
+     "w": 36,
+     "haltNeed": false,
+     "halt": 3,
+     "phase": "build",
+     "prog": 0.2578,
+     "game": 0.2578,
+     "done": 131
+    }
+   ]
+  },
+  {
+   "id": "B0-07",
+   "name": "再開後は累計の p.halt が残っていても中断扱いにしない",
+   "status": "成功",
+   "detail": {
+    "pHalt": 3,
+    "haltNeed": null,
+    "phase": "build"
+   }
+  },
+  {
+   "id": "B0-08",
+   "name": "竣工・保有は D<devId> の物件として同じ区画に残る",
+   "status": "成功",
+   "detail": {
+    "cand": "tokyo.tama.r33",
+    "propId": "D1"
+   }
+  },
+  {
+   "id": "B0-09",
+   "name": "竣工時売却（how=sell）は S.props を作らず、買い手を作らない",
+   "status": "成功",
+   "detail": {
+    "event": {
+     "key": "site:Ltyo0",
+     "what": "completed-sold",
+     "confidence": "inferred",
+     "basis": "how=sell and the completion week 128 has passed; rev85 adds no S.props entry and records no buyer",
+     "devId": 1
+    },
+    "drawn": {
+     "phase": "sold",
+     "owner": null,
+     "kind": "condo"
+    }
+   }
+  },
+  {
+   "id": "B0-10",
+   "name": "竣工後の売却（psell → sellProp）は own:null・同じ建物のまま（解体しない）",
+   "status": "成功",
+   "detail": {
+    "event": {
+     "key": "prop:D1",
+     "what": "sold-after-completion",
+     "confidence": "inferred",
+     "basis": "own went to null (rev85 sellProp); the buyer is not recorded",
+     "propId": "D1"
+    },
+    "buildKey": "rev85:D1"
+   }
+  },
+  {
+   "id": "B0-11",
+   "name": "詐欺・会社消滅・統合を「推定」、取得を「確定」、説明できないものを「不明」と区別",
+   "status": "成功",
+   "detail": {
+    "fraud": "fraud",
+    "gone": "company-gone",
+    "merged": "merged",
+    "acquired": "confirmed",
+    "skipped": "gone/unknown",
+    "unexplained": "gone/unknown"
+   }
+  },
+  {
+   "id": "B0-13a",
+   "name": "割り当てに失敗した用地は理由つきで unplaced に入り、データを捨てない",
+   "status": "成功",
+   "detail": {
+    "strictTolerance": [
+     [
+      "site:Ltyo1",
+      "area-out-of-tolerance"
+     ]
+    ],
+    "noCandidates": [
+     [
+      "site:Ltyo0",
+      "no-zone-candidate"
+     ],
+     [
+      "site:Ltyo1",
+      "no-zone-candidate"
+     ],
+     [
+      "site:Ltyo2",
+      "no-zone-candidate"
+     ],
+     [
+      "site:Ltyo3",
+      "no-zone-candidate"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B0-14",
+   "name": "古いセーブ（項目なし）・未知の項目があっても落ちず、配置は同じ",
+   "status": "成功",
+   "detail": {
+    "unknownFields": [
+     "futureField"
+    ],
+    "samePlacement": true,
+    "note": "haltNeed が無い古い案件は中断なしとして扱う（rev85 も haltNeed==null で進行扱い）"
+   }
+  },
+  {
+   "id": "B0-15",
+   "name": "保存位置の衝突・消失は unplaced に隔離し、他の配置を上書きしない",
+   "status": "成功",
+   "detail": {
+    "unplaced": [
+     [
+      "site:Ltyo0",
+      "anchor-missing"
+     ],
+     [
+      "site:Ltyo2",
+      "anchor-conflict"
+     ],
+     [
+      "site:Lbom0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbom1",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi0",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi2",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb1",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra1",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg0",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg1",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg2",
+      "city-not-built"
+     ],
+     [
+      "site:Ljnb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ljnb1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon0",
+      "city-not-built"
+     ],
+     [
+      "site:Llon1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon2",
+      "city-not-built"
+     ],
+     [
+      "site:Llos0",
+      "city-not-built"
+     ],
+     [
+      "site:Llos1",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex0",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex1",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc0",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc1",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc2",
+      "city-not-built"
+     ],
+     [
+      "site:Losa0",
+      "city-not-built"
+     ],
+     [
+      "site:Losa1",
+      "city-not-built"
+     ],
+     [
+      "site:Losa2",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar0",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar1",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin2",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd2",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor0",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur0",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur2",
+      "city-not-built"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "B0-17",
+   "name": "本社（プレイヤー）・支配下の会社・他社を取り違えない",
+   "status": "成功",
+   "detail": {
+    "roles": {
+     "3:C1": "controlled",
+     "4:P": "player"
+    },
+    "rivalRoles": [
+     "other",
+     "other",
+     "other"
+    ],
+    "mapOwners": [
+     "rev85.co:C1",
+     "ent.player"
+    ]
+   }
+  },
+  {
+   "id": "B0-20a",
+   "name": "壊れた・欠けたスナップショットは例外を出さずに拒否（地図には描かない）",
+   "status": "成功",
+   "detail": [
+    "snapshot-missing",
+    "snapshot-missing",
+    "snapshot-not-object",
+    "snapshot-not-object",
+    "snapshot-not-object",
+    "week-invalid",
+    "sites-not-array",
+    "schema-unknown:rev99/1"
+   ]
+  },
+  {
+   "id": "B0-21a",
+   "name": "同じ記録の再適用は同じ結果・逆順（古い記録）は最初から再生し直して一致",
+   "status": "成功",
+   "detail": {
+    "week10": 78,
+    "week3": 2
+   }
+  },
+  {
+   "id": "B0-24a",
+   "name": "アダプタの処理時間（Node、1 スナップショット）",
+   "status": "成功",
+   "detail": {
+    "msPerRun": 1.11,
+    "bytes": 15011,
+    "candidates": 132
+   }
+  },
+  {
+   "id": "B0-22",
+   "name": "本編コピーの中でアダプタを動かしても、経済状態・乱数状態・セーブ文字列が変わらない（Math.random 呼び出し 0）",
+   "status": "成功",
+   "detail": {
+    "sameState": true,
+    "sameSave": true,
+    "sameRs": true,
+    "mathRandomCalls": 0,
+    "placed": 3,
+    "deterministic": true,
+    "week": 3,
+    "gameShaBefore": "6d7cb4064b664999",
+    "gameShaAfter": "6d7cb4064b664999",
+    "errors": []
+   }
+  },
+  {
+   "id": "B0-25",
+   "name": "実機（iPhone / iPad）での確認",
+   "status": "未実施",
+   "detail": "実機の性能 JSON を受け取っていないため。CPU 描画の値を実機 FPS とは扱わない"
+  },
+  {
+   "id": "B0-26",
+   "name": "qa4 / qa3 の回帰（失敗 0）",
+   "status": "成功",
+   "detail": {
+    "qa4": {
+     "成功": 34,
+     "未実施": 1
+    },
+    "qa3": {
+     "成功": 62,
+     "未検証": 1
+    }
+   }
+  }
+ ],
+ "perf": {
+  "roShow": {
+   "showMsMax": 159.1,
+   "showMsAvg": 69.8,
+   "tris": 336664,
+   "calls": 102
+  },
+  "adapterAllSnapshotsMs": 257,
+  "snapshots": 39,
+  "adapterRunMs": 1.11,
+  "snapshotBytes": 15011,
+  "candidates": 132,
+  "areaDiff": [
+   {
+    "timeline": "t1-hold-psell",
+    "key": "site:Ltyo0",
+    "cand": "tokyo.tama.r33",
+    "econArea": 4407,
+    "drawnArea": 4296,
+    "ratio": 0.975,
+    "inBand": true
+   },
+   {
+    "timeline": "t1-hold-psell",
+    "key": "site:Ltyo1",
+    "cand": "tokyo.tama.p0273",
+    "econArea": 1609,
+    "drawnArea": 1332,
+    "ratio": 0.828,
+    "inBand": true
+   },
+   {
+    "timeline": "t1-hold-psell",
+    "key": "site:Ltyo2",
+    "cand": "tokyo.minato.r09",
+    "econArea": 4002,
+    "drawnArea": 4203,
+    "ratio": 1.05,
+    "inBand": true
+   },
+   {
+    "timeline": "t1-hold-psell",
+    "key": "site:Ltyo3",
+    "cand": "tokyo.tama.r03",
+    "econArea": 7204,
+    "drawnArea": 7266,
+    "ratio": 1.009,
+    "inBand": true
+   },
+   {
+    "timeline": "t2-condo-sell",
+    "key": "site:Ltyo1",
+    "cand": "tokyo.tama.p0273",
+    "econArea": 1609,
+    "drawnArea": 1332,
+    "ratio": 0.828,
+    "inBand": true
+   },
+   {
+    "timeline": "t2-condo-sell",
+    "key": "site:Ltyo2",
+    "cand": "tokyo.minato.r09",
+    "econArea": 4002,
+    "drawnArea": 4203,
+    "ratio": 1.05,
+    "inBand": true
+   },
+   {
+    "timeline": "t2-condo-sell",
+    "key": "site:Ltyo3",
+    "cand": "tokyo.tama.r03",
+    "econArea": 7204,
+    "drawnArea": 7266,
+    "ratio": 1.009,
+    "inBand": true
+   },
+   {
+    "timeline": "t3-halt-resume",
+    "key": "site:Ltyo0",
+    "cand": "tokyo.tama.r33",
+    "econArea": 4407,
+    "drawnArea": 4296,
+    "ratio": 0.975,
+    "inBand": true
+   },
+   {
+    "timeline": "t3-halt-resume",
+    "key": "site:Ltyo1",
+    "cand": "tokyo.tama.p0273",
+    "econArea": 1609,
+    "drawnArea": 1332,
+    "ratio": 0.828,
+    "inBand": true
+   },
+   {
+    "timeline": "t3-halt-resume",
+    "key": "site:Ltyo2",
+    "cand": "tokyo.minato.r09",
+    "econArea": 4002,
+    "drawnArea": 4203,
+    "ratio": 1.05,
+    "inBand": true
+   },
+   {
+    "timeline": "t3-halt-resume",
+    "key": "site:Ltyo3",
+    "cand": "tokyo.tama.r03",
+    "econArea": 7204,
+    "drawnArea": 7266,
+    "ratio": 1.009,
+    "inBand": true
+   },
+   {
+    "timeline": "t4-merge",
+    "key": "site:Ltyo0",
+    "cand": "tokyo.tama.r33",
+    "econArea": 6016,
+    "drawnArea": 5628,
+    "ownArea": 4296,
+    "groupArea": 1332,
+    "ratio": 0.936,
+    "inBand": true
+   },
+   {
+    "timeline": "t4-merge",
+    "key": "site:Ltyo2",
+    "cand": "tokyo.minato.r09",
+    "econArea": 4002,
+    "drawnArea": 4203,
+    "ratio": 1.05,
+    "inBand": true
+   },
+   {
+    "timeline": "t5-fraud",
+    "key": "site:Ltyo0",
+    "cand": "tokyo.tama.r33",
+    "econArea": 4407,
+    "drawnArea": 4296,
+    "ratio": 0.975,
+    "inBand": true
+   },
+   {
+    "timeline": "t5-fraud",
+    "key": "site:Ltyo1",
+    "cand": "tokyo.tama.p0273",
+    "econArea": 1609,
+    "drawnArea": 1332,
+    "ratio": 0.828,
+    "inBand": true
+   },
+   {
+    "timeline": "t6-rivals-corporate",
+    "key": "site:Ltyo1",
+    "cand": "tokyo.tama.p0273",
+    "econArea": 1609,
+    "drawnArea": 1332,
+    "ratio": 0.828,
+    "inBand": true
+   },
+   {
+    "timeline": "t6-rivals-corporate",
+    "key": "site:Ltyo2",
+    "cand": "tokyo.minato.r09",
+    "econArea": 4002,
+    "drawnArea": 4203,
+    "ratio": 1.05,
+    "inBand": true
+   },
+   {
+    "timeline": "t6-rivals-corporate",
+    "key": "site:Ltyo3",
+    "cand": "tokyo.tama.r03",
+    "econArea": 7204,
+    "drawnArea": 7266,
+    "ratio": 1.009,
+    "inBand": true
+   }
+  ],
+  "areaRatio": {
+   "n": 18,
+   "min": 0.828,
+   "max": 1.05
+  }
+ }
+}

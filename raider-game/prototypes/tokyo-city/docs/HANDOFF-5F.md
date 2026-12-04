@@ -36,7 +36,7 @@ node tests/run-all.js --run shots/<dir> --plan serial --tests tests-fix2 --no-ve
 
 ## 5. 証跡
 
-`shots/v5f/`：`runs/base-serial-1`（基準）、`runs/fast-trial-1`（過負荷で失敗した試行、保存）、`runs/fast-trial-2`・`runs/fast-final-2`（fast の全回帰）、`controls/`（F2 の Fix1／Fix2 対照、反復）、`compare/`（記録値と画像の比較）。PNG はリポジトリ外（ZIP にだけ入る）。
+`shots/v5f/`：`runs/base-serial-1`（基準）、`runs/fast-trial-1`（過負荷で失敗した試行、保存）、`runs/fast-trial-2`・`runs/fast-final-3`（fast の全回帰、最終判定は fast-final-3）、`runs/fast-final-2`（無効：6A の試験を並べた）、`controls/`（F2 の Fix1／Fix2 対照、反復）、`compare/`（記録値と画像の比較）。PNG はリポジトリ外（ZIP にだけ入る）。
 
 ## 6. 次
 

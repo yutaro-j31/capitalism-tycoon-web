@@ -1,0 +1,2032 @@
+{
+ "LAND-01": {
+  "id": "LAND-01",
+  "title": "建物のない売却可能な敷地をタップ",
+  "steps": [
+   "7 区画の更地を CityMap.focus で選択し、パネル表示を確認",
+   "丸の内の更地マーカーを画面上でクリック"
+  ],
+  "expected": "敷地情報を表示し、buildingId=null でもエラーにならない",
+  "result": "成功",
+  "actual": {
+   "parcels": [
+    {
+     "pid": "tokyo.marunouchi.p0010",
+     "focus": true,
+     "sel": "tokyo.marunouchi.p0010",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.ginza.p0077",
+     "focus": true,
+     "sel": "tokyo.ginza.p0077",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.shitamachi.p0165",
+     "focus": true,
+     "sel": "tokyo.shitamachi.p0165",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.tama.p0283",
+     "focus": true,
+     "sel": "tokyo.tama.p0283",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.tama.p0485",
+     "focus": true,
+     "sel": "tokyo.tama.p0485",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.tama.p0484",
+     "focus": true,
+     "sel": "tokyo.tama.p0484",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    },
+    {
+     "pid": "tokyo.bay.p0027",
+     "focus": true,
+     "sel": "tokyo.bay.p0027",
+     "buildingId": null,
+     "vacant": true,
+     "panelHasState": true,
+     "panelHasMock": true
+    }
+   ],
+   "tap": {
+    "parcelId": "tokyo.marunouchi.p0010",
+    "buildingId": null
+   },
+   "errors": []
+  },
+  "shots": [
+   "LAND-01.jpg"
+  ]
+ },
+ "LAND-02": {
+  "id": "LAND-02",
+  "title": "道路・公園・水域・非売却地",
+  "steps": [
+   "既存ビル区画・存在しない用地 ID で devBuy / devStart / 分筆を要求",
+   "既存ビルのパネルに用地機能が出ないことを確認",
+   "道路・水域・公園セルはラスタ上で区画ではない"
+  ],
+  "expected": "誤って取得/着工できない",
+  "result": "成功",
+  "actual": {
+   "pidB": "tokyo.nihonbashi.p0036",
+   "tries": {
+    "building": null,
+    "buyNoSite": false,
+    "buyBuildingAsSite": false,
+    "startNoDev": false,
+    "splitBuilding": false,
+    "splitErr": "not-vacant"
+   },
+   "kinds": {
+    "road": [
+     -800,
+     -297
+    ],
+    "water": [
+     -800,
+     -176
+    ],
+    "park": [
+     -800,
+     -143
+    ]
+   },
+   "fnsOnBuilding": [
+    "re.detail",
+    "re.buy",
+    "re.sell",
+    "re.dev"
+   ],
+   "landFnsOnBuilding": [],
+   "unchanged": true,
+   "cash": true
+  },
+  "shots": []
+ },
+ "LAND-03": {
+  "id": "LAND-03",
+  "title": "更地取得・権利調査",
+  "steps": [
+   "投資部門を置く",
+   "丸の内の更地を権利調査つきで取得",
+   "調査中に着工を要求",
+   "2 週進める"
+  ],
+  "expected": "経済判定成功後のみ所有表示を変更、調査中は着工不可",
+  "result": "成功",
+  "actual": {
+   "phaseBeforeBuy": "none",
+   "buy": {
+    "ok": true,
+    "applied": 1,
+    "phase": "dd",
+    "owner": "ent.player",
+    "paid": 32.81
+   },
+   "startDuringDD": {
+    "ok": false,
+    "error": "権利調査中です",
+    "mapSame": true
+   },
+   "planDuringDDfns": [
+    "land.info",
+    "land.progress",
+    "land.plan:locked",
+    "land.qa"
+   ],
+   "after2w": "land",
+   "devId": 1
+  },
+  "shots": [
+   "LAND-03.jpg"
+  ]
+ },
+ "LAND-04": {
+  "id": "LAND-04",
+  "title": "資金不足・ロック・用途違反",
+  "steps": [
+   "投資部門なしで取得（ロック）",
+   "モックの現金を 0.5億 に設定して取得（資金不足、テスト後に戻す）",
+   "商業地に賃貸マンションで着工（用途違反）"
+  ],
+  "expected": "経済/地図とも変更なし、理由を表示",
+  "result": "成功",
+  "actual": {
+   "lock": {
+    "ok": false,
+    "error": "投資部と不動産の機能が必要です（本社に投資部門を置き、「大株主」の段階で不動産が解放されます）",
+    "mapSame": true,
+    "cashSame": true,
+    "econSame": true,
+    "phase": "none"
+   },
+   "cash": {
+    "ok": false,
+    "error": "資金が足りません（32.8億円）",
+    "mapSame": true,
+    "cashSame": true,
+    "phase": "none"
+   },
+   "use": {
+    "ok": false,
+    "error": "商業地には建てられません",
+    "mapSame": true,
+    "cashSame": true
+   }
+  },
+  "shots": []
+ },
+ "LAND-05": {
+  "id": "LAND-05",
+  "title": "建設プレビュー→取消",
+  "steps": [
+   "devPlan（純関数）で計画を取得",
+   "previewPlan でゴーストと適合判定を表示",
+   "clearPreview で取消"
+  ],
+  "expected": "恒久的な差分なし",
+  "result": "成功",
+  "actual": {
+   "plan": {
+    "gfa": 11827,
+    "cost": 65.05,
+    "weeks": 123
+   },
+   "fit": {
+    "ok": true,
+    "capped": false,
+    "typeAdjusted": false,
+    "wantType": "office",
+    "type": "office",
+    "floors": 10,
+    "rawFloors": 10,
+    "heightCap": 200,
+    "footprint": 1344,
+    "h": 42
+   },
+   "shown": true,
+   "after": {
+    "cleared": true,
+    "mapSame": true,
+    "econSame": true,
+    "sceneSame": true
+   }
+  },
+  "shots": [
+   "LAND-05.jpg"
+  ]
+ },
+ "LAND-06": {
+  "id": "LAND-06",
+  "title": "更地から3種類以上の許容用途を着工・竣工",
+  "steps": [
+   "丸の内=オフィス(保有)、神田=商業施設(竣工時売却)、湾岸=物流倉庫(保有) を devPlan→previewPlan→devStart",
+   "通常の週送り（nextWeek）で竣工まで進める"
+  ],
+  "expected": "敷地に収まり、地図と経済モックの状態が一致",
+  "result": "成功",
+  "actual": {
+   "setup": {
+    "topUp": "モックの現金に +400億（テスト用。複数案件を同時に走らせるため）",
+    "buy_kanda": true,
+    "buy_bay": true,
+    "fit": {
+     "fin": {
+      "ok": true,
+      "capped": false,
+      "typeAdjusted": false,
+      "wantType": "office",
+      "type": "office",
+      "floors": 10,
+      "rawFloors": 10,
+      "heightCap": 200,
+      "footprint": 1344,
+      "h": 42
+     },
+     "kanda": {
+      "ok": false,
+      "capped": true,
+      "typeAdjusted": false,
+      "wantType": "commercial",
+      "type": "commercial",
+      "floors": 9,
+      "rawFloors": 10,
+      "heightCap": 45,
+      "footprint": 202,
+      "h": 45
+     },
+     "bay": {
+      "ok": true,
+      "capped": false,
+      "typeAdjusted": false,
+      "wantType": "warehouse",
+      "type": "warehouse",
+      "floors": 2,
+      "rawFloors": 2,
+      "heightCap": 180,
+      "footprint": 1288,
+      "h": 13
+     }
+    },
+    "start": {
+     "fin": true,
+     "kanda": true,
+     "bay": true
+    },
+    "finWeeks": 123,
+    "kandaWeeks": 63,
+    "bayWeeks": 66
+   },
+   "final": {
+    "fin": {
+     "phase": "done",
+     "econ": "done",
+     "type": "office",
+     "bid": "B:tokyo.marunouchi.p0010:1",
+     "owner": "ent.player",
+     "links": [
+      "site:Ltyomarunouchi_p0010",
+      "dev:1",
+      "prop:D1"
+     ],
+     "fit": {
+      "ok": true,
+      "bw": 32,
+      "bd": 42,
+      "w": 32,
+      "d": 42,
+      "type": "office@B:13sauo0:f10",
+      "floors": 10
+     }
+    },
+    "bay": {
+     "phase": "done",
+     "econ": "done",
+     "type": "warehouse",
+     "bid": "B:tokyo.bay.p0027:1",
+     "owner": "ent.player",
+     "links": [
+      "site:Ltyobay_p0027",
+      "dev:3",
+      "prop:D3"
+     ],
+     "fit": {
+      "ok": true,
+      "bw": 46,
+      "bd": 28,
+      "w": 46,
+      "d": 28,
+      "type": "warehouse@B:1n20xi7:f2",
+      "floors": 2
+     }
+    },
+    "kanda": {
+     "phase": "sold",
+     "econ": "sold",
+     "type": "commercial",
+     "bid": "B:tokyo.shitamachi.p0165:1",
+     "owner": "ent.buyer",
+     "links": [
+      "site:Ltyoshitamachi_p0165",
+      "dev:2"
+     ],
+     "fit": {
+      "ok": true,
+      "bw": 16,
+      "bd": 12.6,
+      "w": 16,
+      "d": 14,
+      "type": "commercial@B:z8gaaj:f9",
+      "floors": 9
+     }
+    }
+   },
+   "weeks": 126
+  },
+  "shots": []
+ },
+ "LAND-07": {
+  "id": "LAND-07",
+  "title": "工事段階の更新",
+  "steps": [
+   "週ごとに丸の内・湾岸・神田の進捗・段階・モデルを記録",
+   "各段階で画像を撮影"
+  ],
+  "expected": "基礎・躯体・仕上げ・完成等が週次状態と一致",
+  "result": "成功",
+  "actual": {
+   "seen": [
+    "found",
+    "frame",
+    "finish",
+    "done"
+   ],
+   "samplesFin": [
+    [
+     "build",
+     "found",
+     0.008
+    ],
+    [
+     "build",
+     "found",
+     0.114
+    ],
+    [
+     "build",
+     "found",
+     0.211
+    ],
+    [
+     "build",
+     "frame",
+     0.309
+    ],
+    [
+     "build",
+     "frame",
+     0.407
+    ],
+    [
+     "build",
+     "frame",
+     0.504
+    ],
+    [
+     "build",
+     "frame",
+     0.602
+    ],
+    [
+     "build",
+     "frame",
+     0.699
+    ],
+    [
+     "build",
+     "finish",
+     0.797
+    ],
+    [
+     "build",
+     "finish",
+     0.894
+    ],
+    [
+     "build",
+     "finish",
+     0.992
+    ]
+   ]
+  },
+  "shots": [
+   "LAND-07-found.jpg",
+   "LAND-07-frame.jpg",
+   "LAND-07-finish.jpg",
+   "LAND-07-done.jpg"
+  ]
+ },
+ "LAND-08": {
+  "id": "LAND-08",
+  "title": "資金不足の工事中断→再開",
+  "steps": [
+   "着工 6 週目にモックの現金を 0 にして 3 週進める",
+   "現金を戻して 1 週進める"
+  ],
+  "expected": "進捗停止・予定変更・再開、勝手に完成しない",
+  "result": "成功",
+  "actual": {
+   "before": {
+    "prog": 0.0909090909090909,
+    "done": 69,
+    "cash": 50129193749.34012
+   },
+   "during": [
+    {
+     "phase": "halt",
+     "prog": 0.0909090909090909,
+     "done": 70,
+     "stage": "found"
+    },
+    {
+     "phase": "halt",
+     "prog": 0.0909090909090909,
+     "done": 71,
+     "stage": "found"
+    },
+    {
+     "phase": "halt",
+     "prog": 0.0909090909090909,
+     "done": 72,
+     "stage": "found"
+    }
+   ],
+   "finPhase": "halt",
+   "shot": "LAND-08-halt.jpg",
+   "after": {
+    "phase": "build",
+    "prog": 0.10606060606060606,
+    "done": 72
+   }
+  },
+  "shots": [
+   "LAND-08-halt.jpg"
+  ]
+ },
+ "LAND-12": {
+  "id": "LAND-12",
+  "title": "竣工物件を選択・保有/売却",
+  "steps": [
+   "丸の内（保有）を選択",
+   "神田は竣工時売却（rev85 どおり）",
+   "湾岸の保有ビルを QA 売却（試作/QA）"
+  ],
+  "expected": "所有と施設の状態を経済判定に従って更新",
+  "result": "成功",
+  "actual": {
+   "prop": true,
+   "sell": true,
+   "cashUp": 13.36,
+   "after": {
+    "phase": "sold",
+    "owner": "ent.buyer",
+    "prop": false
+   },
+   "kanda": {
+    "phase": "sold",
+    "owner": "ent.buyer"
+   },
+   "fin": {
+    "phase": "done",
+    "owner": "ent.player",
+    "prop": true
+   }
+  },
+  "shots": [
+   "LAND-12.jpg"
+  ]
+ },
+ "LAND-18": {
+  "id": "LAND-18",
+  "title": "建設完了後の施設入口・看板",
+  "steps": [
+   "竣工した丸の内オフィスのパネル・機能・施設を確認"
+  ],
+  "expected": "機能と施設の経済的条件に一致、勝手に営業開始しない",
+  "result": "成功",
+  "actual": {
+   "type": "office",
+   "links": [
+    "site:Ltyomarunouchi_p0010",
+    "dev:1",
+    "prop:D1"
+   ],
+   "stores": [],
+   "fns": [
+    "land.info",
+    "land.qa"
+   ],
+   "panel": "\n    開発用地中層オフィスビル\n    状態完成・保有（賃貸）都市・地区東京・丸の内・大手町用途地域商業地面積1,344 m²（間口 32 m × 奥行 42 m）容積率880%（経済側の値）土地の所有あなたの会社建物の所有あなたの会社計画オフィスビル・延床 11,827 m²・地図上 10階IDtokyo.marunouchi.p0010B:tokyo.marunouchi.p0010:1\n"
+  },
+  "shots": []
+ },
+ "LAND-09": {
+  "id": "LAND-09",
+  "title": "同じイベントの再送・順序逆転・旧世代",
+  "steps": [
+   "nextWeek のイベントを再送",
+   "古い rev の landState 5 件を逆順・別 eventId で配送"
+  ],
+  "expected": "二重適用や状態の巻き戻りなし",
+  "result": "成功",
+  "actual": {
+   "planEvents": 0,
+   "replaySame": 0,
+   "olderAcked": 5,
+   "olderNote": "古い rev は受理済み（eventId を記録）として扱い、状態は変えない",
+   "olderRejected": 0,
+   "after": "unchanged",
+   "phase": "done"
+  },
+  "shots": []
+ },
+ "LAND-13": {
+  "id": "LAND-13",
+  "title": "解体→更地→再建設（QA限定）",
+  "steps": [
+   "丸の内オフィスを QA 解体",
+   "同じ土地で駐車場を着工・竣工"
+  ],
+  "expected": "土地ID保持、旧建物世代退役、新世代を使用",
+  "result": "成功",
+  "actual": {
+   "bid0": "B:tokyo.marunouchi.p0010:1",
+   "demolish": {
+    "ok": true,
+    "pid": "tokyo.marunouchi.p0010",
+    "phase": "land",
+    "bid": null,
+    "type": "vacant"
+   },
+   "restart": true,
+   "bidBuild": "B:tokyo.marunouchi.p0010:2",
+   "final": {
+    "phase": "done",
+    "bid": "B:tokyo.marunouchi.p0010:2",
+    "type": "parking"
+   },
+   "retired": {
+    "tokyo.marunouchi.p0010": 2,
+    "tokyo.shitamachi.p0165": 1,
+    "tokyo.bay.p0027": 1
+   }
+  },
+  "shots": [
+   "LAND-13.jpg"
+  ]
+ },
+ "LAND-14": {
+  "id": "LAND-14",
+  "title": "隣接更地の統合→大型建設",
+  "steps": [
+   "多摩の隣接 2 区画を取得",
+   "devMerge",
+   "統合地に賃貸マンションを着工・竣工"
+  ],
+  "expected": "面積・境界・参照を保持、隣地へ侵入しない",
+  "result": "成功",
+  "actual": {
+   "adj": true,
+   "merge": true,
+   "mid": "tokyo.tama.t1",
+   "area": {
+    "a": 315,
+    "b": 315,
+    "merged": 630,
+    "econ": 630
+   },
+   "retired": [
+    true,
+    true
+   ],
+   "neighboursSame": true,
+   "start": true,
+   "gfa": 1701,
+   "final": {
+    "phase": "done",
+    "fit": {
+     "ok": true,
+     "bw": 27.9,
+     "bd": 17.7,
+     "w": 30,
+     "d": 21,
+     "type": "apartment@B:1mgfyrw:f4",
+     "floors": 4
+    },
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    }
+   }
+  },
+  "shots": [
+   "LAND-14.jpg"
+  ]
+ },
+ "LAND-15": {
+  "id": "LAND-15",
+  "title": "更地分割→一方に建設（QA限定）",
+  "steps": [
+   "銀座の更地を取得",
+   "canSplit → qaSplit（試作/QA）",
+   "片方に商業施設を着工・竣工"
+  ],
+  "expected": "親子ID・面積・所有・道路接続を保持",
+  "result": "成功",
+  "actual": {
+   "canSplit": {
+    "ok": true,
+    "error": null
+   },
+   "split": true,
+   "parent": {
+    "retired": true,
+    "successors": [
+     "tokyo.ginza.t2",
+     "tokyo.ginza.t3"
+    ]
+   },
+   "children": [
+    {
+     "id": "tokyo.ginza.t2",
+     "area": 306,
+     "owner": "ent.player",
+     "phase": "land",
+     "dev": 6,
+     "frontage": 54,
+     "origin": "tokyo.ginza.p0077"
+    },
+    {
+     "id": "tokyo.ginza.t3",
+     "area": 306,
+     "owner": "ent.player",
+     "phase": "land",
+     "dev": 7,
+     "frontage": 54,
+     "origin": "tokyo.ginza.p0077"
+    }
+   ],
+   "areaSum": 612,
+   "a0": 612,
+   "start": true,
+   "final": {
+    "built": "done",
+    "other": "land",
+    "fit": {
+     "ok": true,
+     "bw": 18,
+     "bd": 17,
+     "w": 18,
+     "d": 17,
+     "type": "commercial@B:1j5bz5:f8",
+     "floors": 8
+    }
+   }
+  },
+  "shots": [
+   "LAND-15.jpg"
+  ]
+ },
+ "LAND-16": {
+  "id": "LAND-16",
+  "title": "不正な分割/統合・非隣接",
+  "steps": [
+   "統合済み・地図未承認・最低面積未満の分筆",
+   "自分自身・用途地域違いの統合",
+   "既存ビルの分筆判定",
+   "非隣接の同用途地統合"
+  ],
+  "expected": "安全に拒否、または未解決として保持。状態破壊なし",
+  "result": "成功",
+  "actual": {
+   "splitMerged": {
+    "ok": false,
+    "error": "未着工の保有地（権利調査済み）だけ分筆できます（QA）",
+    "mapSame": true,
+    "econSame": true
+   },
+   "splitWithoutMapOk": {
+    "ok": false,
+    "error": "地図上で分筆できない区画です（接道・最低幅8m）（QA）",
+    "mapSame": true,
+    "econSame": true
+   },
+   "prepSplit": true,
+   "tooSmallArea": 153,
+   "splitTooSmall": {
+    "ok": false,
+    "error": "分筆後の面積が最低規模（150m²）を下回ります（QA）",
+    "mapSame": true,
+    "econSame": true
+   },
+   "mergeSelf": {
+    "ok": false,
+    "error": "用地がありません",
+    "mapSame": true,
+    "econSame": true
+   },
+   "mergeAcrossZones": {
+    "ok": false,
+    "error": "未着工の用地（権利調査済み）だけ統合できます",
+    "mapSame": true,
+    "econSame": true
+   },
+   "canSplitBuilding": {
+    "ok": false,
+    "error": "not-vacant"
+   },
+   "adj": false,
+   "nonAdjacent": {
+    "ok": false,
+    "error": "未着工の用地（権利調査済み）だけ統合できます",
+    "phase": "land",
+    "group": null,
+    "lotsSame": true
+   }
+  },
+  "shots": []
+ },
+ "LAND-17": {
+  "id": "LAND-17",
+  "title": "斜面・水際・鉄道・狭小敷地",
+  "steps": [
+   "全工事後に干渉チェック（道路・水域・鉄道・重なり）",
+   "神田の狭小地（約 224m²）の竣工物を確認",
+   "多摩の傾斜地の統合地",
+   "過大な延床をプレビュー"
+  ],
+  "expected": "衝突ゼロまたは適切な拒否、立体交差を誤検出しない",
+  "result": "成功",
+  "actual": {
+   "check": {
+    "road": 0,
+    "water": 0,
+    "rail": 0,
+    "overlap": 0
+   },
+   "narrow": {
+    "area": 224,
+    "w": 16,
+    "d": 14,
+    "built": "commercial",
+    "fit": {
+     "ok": true,
+     "bw": 16,
+     "bd": 12.6,
+     "w": 16,
+     "d": 14,
+     "type": "commercial@B:z8gaaj:f9",
+     "floors": 9
+    }
+   },
+   "slope": {
+    "parcel": "tokyo.tama.t1",
+    "groundRange": 1.22
+   },
+   "tooBig": {
+    "ok": false,
+    "capped": true,
+    "typeAdjusted": true,
+    "wantType": "tower",
+    "type": "office",
+    "floors": 43,
+    "rawFloors": 3845,
+    "heightCap": 180,
+    "footprint": 306,
+    "h": 170
+   }
+  },
+  "shots": []
+ },
+ "LAND-19": {
+  "id": "LAND-19",
+  "title": "複数都市/同時案件・個人/法人所有",
+  "steps": [
+   "同時に走った全案件の devId・siteId・buildingId の重複確認",
+   "開発は法人（own=P）、自宅は個人のまま",
+   "別の地図都市の用地 ID 生成"
+  ],
+  "expected": "ID衝突・資金主体の混同なし",
+  "result": "成功",
+  "actual": {
+   "devs": [
+    {
+     "id": 1,
+     "site": "Ltyomarunouchi_p0010",
+     "own": "P",
+     "st": "done"
+    },
+    {
+     "id": 2,
+     "site": "Ltyoshitamachi_p0165",
+     "own": "P",
+     "st": "sold"
+    },
+    {
+     "id": 3,
+     "site": "Ltyobay_p0027",
+     "own": "P",
+     "st": "sold"
+    },
+    {
+     "id": 4,
+     "site": "Ltyotama_p0485",
+     "own": "P",
+     "st": "done"
+    },
+    {
+     "id": 6,
+     "site": "Ltyoginza_p0077",
+     "own": "P",
+     "st": "done"
+    },
+    {
+     "id": 7,
+     "site": "Ltyoginza_p0077-2",
+     "own": "P",
+     "st": "land"
+    },
+    {
+     "id": 8,
+     "site": "Ltyoginza_p0077-2-2",
+     "own": "P",
+     "st": "land"
+    },
+    {
+     "id": 9,
+     "site": "Ltyotama_p0283",
+     "own": "P",
+     "st": "land"
+    }
+   ],
+   "uniqueDev": true,
+   "uniqueSite": true,
+   "uniqueBid": true,
+   "allCorporate": true,
+   "home": {
+    "owner": "ent.player.person"
+   },
+   "devOwners": [
+    "ent.player"
+   ],
+   "vacantOwned": [
+    {
+     "id": "tokyo.tama.p0283",
+     "owner": "ent.player",
+     "phase": "land",
+     "bid": null,
+     "type": "vacant"
+    },
+    {
+     "id": "tokyo.ginza.t2",
+     "owner": "ent.player",
+     "phase": "land",
+     "bid": null,
+     "type": "vacant"
+    },
+    {
+     "id": "tokyo.ginza.t3",
+     "owner": "ent.player",
+     "phase": "land",
+     "bid": null,
+     "type": "vacant"
+    }
+   ],
+   "crossCity": [
+    "Lhkg_qahktama_p0283",
+    "Ltyotama_p0283"
+   ]
+  },
+  "shots": []
+ },
+ "LAND-22": {
+  "id": "LAND-22",
+  "title": "地面師詐欺等の経済側での権利取消",
+  "steps": [
+   "QA で詐欺を発生させ 2 週進める",
+   "26 週後の再売出しまで進める"
+  ],
+  "expected": "本編の結果を模した明示的イベントで所有表示・進捗を整合、消失を放置しない",
+  "result": "成功",
+  "actual": {
+   "before": "land",
+   "fraudReq": true,
+   "fraudEvent": [
+    {
+     "parcels": [
+      "tokyo.tama.p0283"
+     ],
+     "gone": true,
+     "lost": 1.51
+    }
+   ],
+   "after": {
+    "target": "tokyo.tama.p0283",
+    "phase": "none",
+    "owner": null,
+    "listed": false,
+    "building": null
+   },
+   "econ": false,
+   "relisted": {
+    "phase": "none",
+    "listed": true
+   }
+  },
+  "shots": [
+   "LAND-22.jpg"
+  ]
+ },
+ "LAND-23": {
+  "id": "LAND-23",
+  "title": "地図イベント適用失敗・再同期",
+  "steps": [
+   "未知の区画への landState を配送（拒否）",
+   "経済だけを進めてイベントを落とす",
+   "landSnapshot で resync、落としたイベントを後から再送"
+  ],
+  "expected": "経済正本を巻き戻さず、再送・snapshot復元で整合",
+  "result": "成功",
+  "actual": {
+   "rejected": [
+    {
+     "eventId": "bad-1",
+     "reason": "unknown-parcel"
+    }
+   ],
+   "econSame": true,
+   "lostOk": true,
+   "mapBefore": "land",
+   "econNow": "build",
+   "resync": {
+    "ok": true,
+    "rejected": 0
+   },
+   "mapAfter": "build",
+   "retryChangedKeys": [
+    "applied"
+   ],
+   "retry": {
+    "acked": 1,
+    "rejected": 0,
+    "note": "古い rev は受理済みとして記録し、状態は変えない"
+   },
+   "retryMapSame": true,
+   "mapAfterRetry": "build"
+  },
+  "shots": []
+ },
+ "LAND-11": {
+  "id": "LAND-11",
+  "title": "A/B/C・昼夕夜・LOD・都市再入場",
+  "steps": [
+   "スタイル A→C→B、時刻 夕→夜→昼、LOD 0/1/2、都市を再生成"
+  ],
+  "expected": "状態と物理配置が維持される",
+  "result": "成功",
+  "actual": {
+   "steps": {
+    "styleA": true,
+    "styleC": true,
+    "styleB": true,
+    "time": true,
+    "lod": true,
+    "reentry": true
+   }
+  },
+  "shots": []
+ },
+ "LAND-10": {
+  "id": "LAND-10",
+  "title": "着工中/中断中/完成後の保存・再読込",
+  "steps": [
+   "着工中（銀座の分筆地）・中断中（多摩の統合地）・完成（丸の内）を作る",
+   "exportState とモック経済を保存し、新しいページで読み込み"
+  ],
+  "expected": "同じID、所有、進捗、配置を復元",
+  "result": "成功",
+  "actual": {
+   "before": [
+    {
+     "id": "tokyo.ginza.t3",
+     "phase": "build",
+     "bid": "B:tokyo.ginza.t3:1",
+     "owner": "ent.player",
+     "prog": 0.10344827586206898,
+     "aabb": [
+      107,
+      0,
+      147,
+      125,
+      17,
+      164
+     ]
+    },
+    {
+     "id": "tokyo.tama.t1",
+     "phase": "halt",
+     "bid": "B:tokyo.tama.t1:2",
+     "owner": "ent.player",
+     "prog": 0.03225806451612903,
+     "aabb": [
+      -511,
+      20,
+      296,
+      -481,
+      38.2,
+      317
+     ]
+    },
+    {
+     "id": "tokyo.marunouchi.p0010",
+     "phase": "done",
+     "bid": "B:tokyo.marunouchi.p0010:2",
+     "owner": "ent.player",
+     "prog": 1,
+     "aabb": [
+      -93,
+      0,
+      -39,
+      -51,
+      1.5,
+      -7
+     ]
+    }
+   ],
+   "after": [
+    {
+     "id": "tokyo.ginza.t3",
+     "phase": "build",
+     "bid": "B:tokyo.ginza.t3:1",
+     "owner": "ent.player",
+     "prog": 0.10344827586206898,
+     "aabb": [
+      107,
+      0,
+      147,
+      125,
+      17,
+      164
+     ]
+    },
+    {
+     "id": "tokyo.tama.t1",
+     "phase": "halt",
+     "bid": "B:tokyo.tama.t1:2",
+     "owner": "ent.player",
+     "prog": 0.03225806451612903,
+     "aabb": [
+      -511,
+      20,
+      296,
+      -481,
+      38.2,
+      317
+     ]
+    },
+    {
+     "id": "tokyo.marunouchi.p0010",
+     "phase": "done",
+     "bid": "B:tokyo.marunouchi.p0010:2",
+     "owner": "ent.player",
+     "prog": 1,
+     "aabb": [
+      -93,
+      0,
+      -39,
+      -51,
+      1.5,
+      -7
+     ]
+    }
+   ],
+   "regenerated": true,
+   "errors": []
+  },
+  "shots": [
+   "LAND-10.jpg"
+  ]
+ },
+ "LAND-20": {
+  "id": "LAND-20",
+  "title": "連続建設・解体・分割/統合の負荷",
+  "steps": [
+   "丸の内で 解体→駐車場着工→竣工→プレビュー/取消 を 6 回",
+   "各回の geometry/texture/marker 数を記録"
+  ],
+  "expected": "リソース漏れ・古いメッシュ・マーカー残存なし",
+  "result": "成功",
+  "actual": {
+   "growthGeo": 0,
+   "markerDelta": 0,
+   "cycles": [
+    {
+     "bid": "B:tokyo.marunouchi.p0010:3",
+     "geo": 104,
+     "tex": 4,
+     "prog": 14,
+     "markers": 24,
+     "heapMB": 258
+    },
+    {
+     "bid": "B:tokyo.marunouchi.p0010:4",
+     "geo": 104,
+     "tex": 4,
+     "prog": 14,
+     "markers": 24,
+     "heapMB": 265
+    },
+    {
+     "bid": "B:tokyo.marunouchi.p0010:5",
+     "geo": 104,
+     "tex": 4,
+     "prog": 14,
+     "markers": 24,
+     "heapMB": 243
+    },
+    {
+     "bid": "B:tokyo.marunouchi.p0010:6",
+     "geo": 104,
+     "tex": 4,
+     "prog": 14,
+     "markers": 24,
+     "heapMB": 248
+    },
+    {
+     "bid": "B:tokyo.marunouchi.p0010:7",
+     "geo": 104,
+     "tex": 4,
+     "prog": 14,
+     "markers": 24,
+     "heapMB": 204
+    },
+    {
+     "bid": "B:tokyo.marunouchi.p0010:8",
+     "geo": 104,
+     "tex": 4,
+     "prog": 14,
+     "markers": 24,
+     "heapMB": 204
+    }
+   ],
+   "uniqueGens": true,
+   "staleRecords": 1,
+   "rebuild": {
+    "refreshes": 234,
+    "chunks": 275,
+    "ms": 21488.900000024587,
+    "maxMs": 475.3999999985099,
+    "last": {
+     "chunks": 1,
+     "supers": 1,
+     "ms": 165,
+     "parcels": 1
+    },
+    "topo": 2
+   }
+  },
+  "shots": []
+ },
+ "LAND-21": {
+  "id": "LAND-21",
+  "title": "保存した旧版地図からの移行",
+  "steps": [
+   "Phase 3 形式（v1）の CityState を読み込み：既知区画の所有と、存在しない区画を含む",
+   "地図差分のない旧セーブ（空）と別都市のセーブ"
+  ],
+  "expected": "不明・曖昧な参照は保持し、誤った敷地に割り当てない",
+  "result": "成功",
+  "actual": {
+   "v1": {
+    "migratedNote": true,
+    "layoutNote": true,
+    "v": 2,
+    "ownerBefore": null,
+    "ghostKept": true,
+    "unplaced": [
+     "tokyo.ghost.p9999"
+    ],
+    "ghostRendered": false,
+    "ownerApplied": "ent.rival.shinjuku"
+   },
+   "empty": {
+    "buildings": 1105,
+    "vacant": 7
+   },
+   "otherCity": {
+    "vacant": 7
+   }
+  },
+  "shots": []
+ },
+ "LAND-errors": {
+  "id": "LAND-errors",
+  "title": "land: JS エラーなし",
+  "steps": [],
+  "expected": "コンソールエラー 0",
+  "result": "成功",
+  "actual": [],
+  "shots": []
+ },
+ "ENG-01": {
+  "id": "ENG-01",
+  "title": "同じプロファイル・複数シード",
+  "steps": [
+   "東京・qa-ny・qa-hk・qa-ldn × シード 3 種で 2 回ずつ生成し正規化比較",
+   "ID の安定性・一意性、干渉チェック"
+  ],
+  "expected": "決定論、ID安定、衝突チェック",
+  "result": "成功",
+  "actual": {
+   "tokyo:1868": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1308,
+    "len": 141314
+   },
+   "tokyo:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1321,
+    "len": 141716
+   },
+   "tokyo:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1339,
+    "len": 145286
+   },
+   "qa-ny:1626": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1237,
+    "len": 131322
+   },
+   "qa-ny:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1213,
+    "len": 130375
+   },
+   "qa-ny:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1271,
+    "len": 136438
+   },
+   "qa-hk:1841": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1370,
+    "len": 148088
+   },
+   "qa-hk:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1312,
+    "len": 143560
+   },
+   "qa-hk:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1302,
+    "len": 142663
+   },
+   "qa-ldn:1666": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1337,
+    "len": 147338
+   },
+   "qa-ldn:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1291,
+    "len": 139286
+   },
+   "qa-ldn:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1336,
+    "len": 147398
+   }
+  },
+  "shots": []
+ },
+ "ENG-02": {
+  "id": "ENG-02",
+  "title": "左側通行と右側通行",
+  "steps": [
+   "同じ道路網・シードで東京（左）と qa-ny（右）を生成",
+   "道路・方向・車線ごとの中心線からのオフセット、停留所の側を比較"
+  ],
+  "expected": "車線・方向・交差点が設定どおり",
+  "result": "成功",
+  "actual": {
+   "drives": [
+    "left",
+    "right"
+   ],
+   "lanePairs": 102,
+   "laneOpposite": 102,
+   "busPairs": 22,
+   "busOpposite": 22,
+   "sampleL": [
+    {
+     "k": "r0:1:general",
+     "off": 1.63
+    },
+    {
+     "k": "r0:1:general",
+     "off": 4.88
+    },
+    {
+     "k": "r0:-1:general",
+     "off": -1.63
+    }
+   ],
+   "sampleR": [
+    {
+     "k": "r0:1:general",
+     "off": -1.63
+    },
+    {
+     "k": "r0:1:general",
+     "off": -4.88
+    },
+    {
+     "k": "r0:-1:general",
+     "off": 1.63
+    }
+   ]
+  },
+  "shots": []
+ },
+ "ENG-03": {
+  "id": "ENG-03",
+  "title": "急斜面・不規則道路・回転格子",
+  "steps": [
+   "?city=qa-ny / qa-hk / qa-ldn を実際に生成",
+   "各都市で用地取得→着工→竣工（通常の週送り）",
+   "特徴量：右側通行・回転格子、最大標高・擁壁、T字路数"
+  ],
+  "expected": "テストプロファイルの実際の生成と操作",
+  "result": "成功",
+  "actual": {
+   "qa-ny": {
+    "profile": {
+     "ok": true,
+     "errors": [],
+     "name": "QA: NY風（右側通行・回転グリッド）"
+    },
+    "drive": "right",
+    "curves": 20,
+    "junctions": null,
+    "walls": {
+     "runs": 0,
+     "segs": 0,
+     "len": 0
+    },
+    "bus": 22,
+    "hmax": 0,
+    "pid": "qa-ny.tama.p0359",
+    "siteId": "Lnyc_qanytama_p0359",
+    "buy": true,
+    "start": true,
+    "final": {
+     "phase": "done",
+     "fit": {
+      "ok": true,
+      "bw": 16.3,
+      "bd": 54.4,
+      "w": 19,
+      "d": 59,
+      "type": "apartment@B:xufing:f4",
+      "floors": 4
+     },
+     "ground": 0,
+     "check": {
+      "road": 0,
+      "water": 0,
+      "rail": 0,
+      "overlap": 0
+     }
+    },
+    "errors": []
+   },
+   "qa-hk": {
+    "profile": {
+     "ok": true,
+     "errors": [],
+     "name": "QA: HK風（急斜面・段地）"
+    },
+    "drive": "left",
+    "curves": 4,
+    "junctions": null,
+    "walls": {
+     "runs": 14,
+     "segs": 209,
+     "len": 836
+    },
+    "bus": 22,
+    "hmax": 129,
+    "pid": "qa-hk.tama.p0364",
+    "siteId": "Lhkg_qahktama_p0364",
+    "buy": true,
+    "start": true,
+    "final": {
+     "phase": "done",
+     "fit": {
+      "ok": true,
+      "bw": 18.6,
+      "bd": 13.4,
+      "w": 21,
+      "d": 19,
+      "type": "office@B:31mwgj:f6",
+      "floors": 6
+     },
+     "ground": 4.08,
+     "check": {
+      "road": 0,
+      "water": 0,
+      "rail": 0,
+      "overlap": 0
+     }
+    },
+    "errors": []
+   },
+   "qa-ldn": {
+    "profile": {
+     "ok": true,
+     "errors": [],
+     "name": "QA: London風（不規則道路）"
+    },
+    "drive": "left",
+    "curves": 18,
+    "junctions": {
+     "T": 3,
+     "X": 2,
+     "ends": 3
+    },
+    "walls": {
+     "runs": 0,
+     "segs": 0,
+     "len": 0
+    },
+    "bus": 22,
+    "hmax": 0,
+    "pid": "qa-ldn.tama.p0390",
+    "siteId": "Llon_qaldntama_p0390",
+    "buy": true,
+    "start": true,
+    "final": {
+     "phase": "done",
+     "fit": {
+      "ok": true,
+      "bw": 12.6,
+      "bd": 12.4,
+      "w": 15,
+      "d": 17,
+      "type": "commercial@B:12tz6jm:f7",
+      "floors": 7
+     },
+     "ground": 0,
+     "check": {
+      "road": 0,
+      "water": 0,
+      "rail": 0,
+      "overlap": 0
+     }
+    },
+    "errors": []
+   }
+  },
+  "shots": [
+   "ENG-03-qa-ny.jpg",
+   "ENG-03-qa-ny-area.jpg",
+   "ENG-03-qa-hk.jpg",
+   "ENG-03-qa-hk-area.jpg",
+   "ENG-03-qa-ldn.jpg",
+   "ENG-03-qa-ldn-area.jpg"
+  ]
+ },
+ "ENG-04": {
+  "id": "ENG-04",
+  "title": "東京景観・既存API・旧試作セーブ",
+  "steps": [
+   "Phase 3 のテスト（tests/qa3.js）を v4 ビルドに対して再実行",
+   "旧試作セーブの読込は LAND-21"
+  ],
+  "expected": "Phase 3 との回帰比較、既存テスト再実行",
+  "result": "成功",
+  "actual": {
+   "total": 63,
+   "pass": 62,
+   "fail": [],
+   "unverified": [
+    "iPhone / iPad on-device FPS, heat, memory"
+   ]
+  },
+  "shots": []
+ },
+ "ENG-errors": {
+  "id": "ENG-errors",
+  "title": "eng: JS エラーなし",
+  "steps": [],
+  "expected": "コンソールエラー 0",
+  "result": "成功",
+  "actual": [],
+  "shots": []
+ },
+ "NAV-01": {
+  "id": "NAV-01",
+  "title": "施設→機能→戻る、検索・通知",
+  "steps": [
+   "デスクトップ・iPhone 縦で：検索「更地」→ 区画",
+   "ロック中の「用地を取得」を開き理由が gate() と一致",
+   "戻る",
+   "本社→投資部門（PE/VC より先）→ 設置",
+   "UI から取得 → 計画・プレビュー → 取消（差分なし）",
+   "通知"
+  ],
+  "expected": "既存の導線、カメラ、権限チェックを維持",
+  "result": "成功",
+  "actual": {
+   "desktop": {
+    "searchHits": 7,
+    "selectedAfterSearch": {
+     "pid": "tokyo.shitamachi.p0165",
+     "vacant": true
+    },
+    "btns": [
+     "land.info",
+     "land.buy:locked"
+    ],
+    "lockedScreen": {
+     "open": true,
+     "text": "🔒 ロック中本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。試作データ（本編のデータではありません",
+     "gate": {
+      "ok": false,
+      "reason": "本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）"
+     }
+    },
+    "backClosed": true,
+    "hqInvEntrance": true,
+    "invOpened": true,
+    "phaseAfterUiBuy": "land",
+    "previewShown": true,
+    "cancelNoChange": true,
+    "notifications": true,
+    "errors": []
+   },
+   "iphone": {
+    "searchHits": 7,
+    "selectedAfterSearch": {
+     "pid": "tokyo.shitamachi.p0165",
+     "vacant": true
+    },
+    "btns": [
+     "land.info",
+     "land.buy:locked"
+    ],
+    "lockedScreen": {
+     "open": true,
+     "text": "🔒 ロック中本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。試作データ（本編のデータではありません",
+     "gate": {
+      "ok": false,
+      "reason": "本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）"
+     }
+    },
+    "backClosed": true,
+    "hqInvEntrance": true,
+    "invOpened": true,
+    "phaseAfterUiBuy": "land",
+    "previewShown": true,
+    "cancelNoChange": true,
+    "notifications": true,
+    "errors": []
+   }
+  },
+  "shots": [
+   "NAV-01-desktop-locked.jpg",
+   "NAV-01-desktop-plan.jpg",
+   "NAV-01-iphone-locked.jpg",
+   "NAV-01-iphone-plan.jpg"
+  ]
+ },
+ "IX-01": {
+  "id": "IX-01",
+  "title": "縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし",
+  "steps": [
+   "iPhone 縦 390×844 / 横 844×390 で Pointer Events を合成",
+   "ドラッグ・2 本指ピンチ・回転ボタン・pointercancel 後のタップ・Escape・visibilitychange",
+   "再生成（再入場）・WebGL 無効のページ"
+  ],
+  "expected": "すべての操作が効き、固まらない。WebGL なしは理由を表示",
+  "result": "成功",
+  "actual": {
+   "portrait": {
+    "drag": true,
+    "pinch": true,
+    "rotate": true,
+    "tapAfterCancel": true,
+    "landMarkerHit": {
+     "pin": [
+      47,
+      47
+     ],
+     "hitSpan": 73,
+     "min44": true
+    },
+    "sheet": {
+     "top": 336,
+     "h": 434,
+     "vh": 844
+    },
+    "shot": "IX-portrait.jpg",
+    "backClosesPanel": true,
+    "background": {
+     "ready": true,
+     "fatal": false
+    },
+    "overlap": {
+     "d": 0,
+     "topIsMarker": false
+    },
+    "errors": []
+   },
+   "landscape": {
+    "drag": true,
+    "pinch": true,
+    "rotate": true,
+    "tapAfterCancel": true,
+    "landMarkerHit": {
+     "pin": [
+      47,
+      47
+     ],
+     "hitSpan": 73,
+     "min44": true
+    },
+    "sheet": {
+     "top": 84,
+     "h": 246,
+     "vh": 390
+    },
+    "shot": "IX-landscape.jpg",
+    "backClosesPanel": true,
+    "background": {
+     "ready": true,
+     "fatal": false
+    },
+    "overlap": {
+     "d": 0,
+     "topIsMarker": false
+    },
+    "errors": []
+   },
+   "reentry": {
+    "same": true,
+    "vacant": 7
+   },
+   "noWebGL": {
+    "fatal": true,
+    "text": "この端末・ブラウザでは WebGL を使えませんiPhone / iPad の場合: 設定 > アプリ > Safari > 詳細 > 機能フラグ で WebGL 関連の項目がオフになっていないか確認し、Safari で開き直してください。"
+   }
+  },
+  "shots": [
+   "IX-portrait.jpg",
+   "IX-landscape.jpg",
+   "IX-nowebgl.jpg"
+  ]
+ },
+ "PERF-01": {
+  "id": "PERF-01",
+  "title": "既存都市＋新築＋複数工事",
+  "steps": [
+   "同じカメラ（overview/mid/max）で：基準・更地選択・11 件同時工事・30 週連続更新・全竣工・LOD 切替のピーク（自動 LOD でズーム往復・5 地点、工事中と竣工後）・参考：LOD 0 強制",
+   "三角形数・描画呼び出し・チャンク再構築時間を記録（SwiftShader のフレーム時間は参考値）"
+  ],
+  "expected": "同条件で描画負荷を測定、予算超過を明記（≤300k / 近景 ≤500k、≤150 draw calls）",
+  "result": "成功",
+  "actual": {
+   "bench": [
+    {
+     "label": "baseline",
+     "view": "overview",
+     "tris": 282383,
+     "calls": 128,
+     "msPerFrameSW": 4.6
+    },
+    {
+     "label": "baseline",
+     "view": "mid",
+     "tris": 289556,
+     "calls": 123,
+     "msPerFrameSW": 4.1
+    },
+    {
+     "label": "baseline",
+     "view": "max",
+     "tris": 309004,
+     "calls": 70,
+     "msPerFrameSW": 2.6
+    },
+    {
+     "label": "vacant-selected",
+     "view": null,
+     "tris": 419714,
+     "calls": 105,
+     "msPerFrameSW": 5.3
+    },
+    {
+     "label": "construction-11",
+     "view": "overview",
+     "tris": 283109,
+     "calls": 131,
+     "msPerFrameSW": 2,
+     "projects": 11
+    },
+    {
+     "label": "construction-11",
+     "view": "mid",
+     "tris": 290132,
+     "calls": 126,
+     "msPerFrameSW": 5.4,
+     "projects": 11
+    },
+    {
+     "label": "construction-11",
+     "view": "max",
+     "tris": 308480,
+     "calls": 73,
+     "msPerFrameSW": 1.7,
+     "projects": 11
+    },
+    {
+     "label": "lod-peak-construction",
+     "view": "lod-sweep",
+     "tris": 480892,
+     "calls": 147,
+     "span": 387,
+     "tx": -330,
+     "tz": -40
+    },
+    {
+     "label": "continuous-30w",
+     "view": "overview",
+     "tris": 284079,
+     "calls": 131,
+     "msPerFrameSW": 0.7
+    },
+    {
+     "label": "continuous-30w",
+     "view": "mid",
+     "tris": 291168,
+     "calls": 126,
+     "msPerFrameSW": 0.8
+    },
+    {
+     "label": "continuous-30w",
+     "view": "max",
+     "tris": 310320,
+     "calls": 73,
+     "msPerFrameSW": 1
+    },
+    {
+     "label": "completed",
+     "view": "overview",
+     "tris": 283107,
+     "calls": 131,
+     "msPerFrameSW": 1.5
+    },
+    {
+     "label": "completed",
+     "view": "mid",
+     "tris": 290032,
+     "calls": 126,
+     "msPerFrameSW": 0.8
+    },
+    {
+     "label": "completed",
+     "view": "max",
+     "tris": 313000,
+     "calls": 73,
+     "msPerFrameSW": 0.6
+    },
+    {
+     "label": "lod-peak-completed",
+     "view": "lod-sweep",
+     "tris": 480934,
+     "calls": 147,
+     "span": 387,
+     "tx": -330,
+     "tz": -40
+    }
+   ],
+   "overBudget": [],
+   "forcedLod0Reference": {
+    "label": "forced-lod0-reference",
+    "view": "mid",
+    "tris": 754587,
+    "calls": 130,
+    "msPerFrameSW": 2.7
+   },
+   "load": {
+    "started": 11,
+    "ms": 2007,
+    "rb": {
+     "refreshes": 23,
+     "chunks": 28,
+     "ms": 2034,
+     "maxMs": 468.6000000014901,
+     "last": {
+      "chunks": 1,
+      "supers": 1,
+      "ms": 49,
+      "parcels": 1
+     },
+     "topo": 4
+    }
+   },
+   "continuous": {
+    "weeks": 30,
+    "medianMs": 73,
+    "p95Ms": 189,
+    "rb": {
+     "refreshes": 49,
+     "chunks": 82,
+     "ms": 4654.999999992549,
+     "maxMs": 468.6000000014901,
+     "last": {
+      "chunks": 1,
+      "supers": 1,
+      "ms": 49.1,
+      "parcels": 2
+     },
+     "topo": 4
+    }
+   },
+   "fastForward": {
+    "weeks": 57,
+    "done": 11
+   },
+   "budget": "overview/mid ≤300k tris, near/LOD peak ≤500k, ≤150 calls"
+  },
+  "shots": [
+   "PERF-01.jpg"
+  ]
+ },
+ "PERF-02": {
+  "id": "PERF-02",
+  "title": "実機iPhone/iPad",
+  "steps": [
+   "実機での計測"
+  ],
+  "expected": "測れる場合のみ実測。未実施なら未承認のまま",
+  "result": "未実施",
+  "actual": "実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照",
+  "shots": []
+ },
+ "PERF-errors": {
+  "id": "PERF-errors",
+  "title": "perf: JS エラーなし",
+  "steps": [],
+  "expected": "コンソールエラー 0",
+  "result": "成功",
+  "actual": [],
+  "shots": []
+ },
+ "NET": {
+  "id": "NET",
+  "title": "ネットワーク要求なし（オフライン単一ファイル）",
+  "steps": [],
+  "expected": "外部要求 0",
+  "result": "成功",
+  "actual": [],
+  "shots": []
+ }
+}

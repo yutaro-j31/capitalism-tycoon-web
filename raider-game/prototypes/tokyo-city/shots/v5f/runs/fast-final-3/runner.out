@@ -1,0 +1,26 @@
+run 184c5bb20b22 plan=fast tests=tests lanes=[["qa3","qa4","qa5","qa5b-node"],["qa5e-alloc","qa5e-look","qa5e-long","qa5e-save","qa5h","qa5c"],["qa5b-browser","qa5d"]]
+[    0s] start qa3
+[    0s] start qa5e-alloc
+[    0s] start qa5b-browser
+[    0s] done  qa5e-alloc exit 0 0s
+[    0s] start qa5e-look
+[  130s] done  qa5e-look exit 0 130s
+[  130s] start qa5e-long
+[  784s] done  qa3 exit 0 784s
+[  784s] start qa4
+[ 1681s] done  qa5e-long exit 0 1550s
+[ 1681s] start qa5e-save
+[ 1905s] done  qa5e-save exit 0 225s
+[ 1905s] start qa5h
+[ 2105s] done  qa5b-browser exit 0 2105s
+[ 2105s] start qa5d
+[ 2561s] done  qa5h exit 0 656s
+[ 2561s] start qa5c
+[ 2595s] done  qa4 exit 0 1812s
+[ 2596s] start qa5
+[ 2740s] done  qa5 exit 0 144s
+[ 2740s] start qa5b-node
+[ 2740s] done  qa5b-node exit 0 1s
+[ 2813s] done  qa5d exit 0 709s
+[ 3164s] done  qa5c exit 0 603s
+wall 3165s (52.7 min)  verdict: COMPLETE REGRESSION OK {"tests":247,"成功":241,"失敗":0,"未実施":3,"未確認":3}

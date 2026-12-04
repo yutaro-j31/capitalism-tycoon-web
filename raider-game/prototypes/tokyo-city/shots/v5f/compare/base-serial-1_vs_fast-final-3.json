@@ -1,0 +1,56 @@
+{
+ "a": "shots/v5f/runs/base-serial-1",
+ "b": "shots/v5f/runs/fast-final-3",
+ "volatileFile": "docs/QA-VOLATILE-5F.json",
+ "compared": 22684,
+ "identical": 21158,
+ "volatile": 1520,
+ "unexplained": 6,
+ "volatileByReason": {
+  "1 フレームの三角形数・描画呼び出し数（時刻で変わる表示物の分だけ数十〜数百ゆれる。判定は上限値との比較）": 16,
+  "ランダムな取引 ID（保存のたびに乱数で採番）と、それを含むキー名・キー一覧のハッシュ・長さ・説明文": 1139,
+  "保存コピー整理の理由（直近かどうかの時間しきい値で決まる表示。保持・削除の結果は別項目で比較）": 12,
+  "実時間の計測値（ms・百分位・毎秒回数）。合否判定には使っていない記録値": 339,
+  "時刻から作る要求 ID": 7,
+  "JS ヒープの大きさ（GC の時点で変わる）": 6,
+  "この run の BUILD.txt の文面（run ID・日時）": 1
+ },
+ "unexplainedList": [
+  {
+   "step": "qa3",
+   "path": "/tests/resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries/detail/afterSelect100/heapMB",
+   "a": "196",
+   "b": "195"
+  },
+  {
+   "step": "qa3",
+   "path": "/tests/resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries/detail/afterStyle20/heapMB",
+   "a": "336",
+   "b": "335"
+  },
+  {
+   "step": "qa3",
+   "path": "/tests/resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries/detail/afterReentry5/heapMB",
+   "a": "197",
+   "b": "196"
+  },
+  {
+   "step": "qa3",
+   "path": "/data/resources/afterSelect100/heapMB",
+   "a": "196",
+   "b": "195"
+  },
+  {
+   "step": "qa3",
+   "path": "/data/resources/afterStyle20/heapMB",
+   "a": "336",
+   "b": "335"
+  },
+  {
+   "step": "qa3",
+   "path": "/data/resources/afterReentry5/heapMB",
+   "a": "197",
+   "b": "196"
+  }
+ ]
+}
