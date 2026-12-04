@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "6C (London) — full 4-city regression running",
- "step": "London implemented and tested in parts; full regression v6c/fast-1 running; PHASE6C.md drafted.",
+ "step": "6C fast-2 regression running (started 22:09Z); Phase 7a wiring prepared in scratch",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -31,7 +31,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-04T21:09:00Z",
+ "updated_utc": "2026-12-04T22:20:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -163,6 +163,15 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 2
+  },
+  {
+   "start": "2026-12-04T21:15:00Z",
+   "end": "2026-12-04T22:09:00Z",
+   "kind": "6C-fix",
+   "result": "v6c/fast-1 NOT OK (Q12 London desktop over 300k tris; qa3 manifest title rename). Fix: far-LOD container stacks merged (shared kit, geometry only), UK small parts lod<2, London residential lots [14,32], green 0.75 -> desktop overview 292,427 / mid 289,752 (SwiftShader). London fixture regenerated (271 cands, 46 tier-3 OK). Manifest renames qa3 item (renamedFrom). v6c/fast-2 started 22:09",
+   "implMin": 40,
+   "qaMin": 10,
+   "adminMin": 4
   }
  ],
  "current": "6C: fast-1 running"
