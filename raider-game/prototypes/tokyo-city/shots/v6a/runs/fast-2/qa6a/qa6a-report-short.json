@@ -1,0 +1,542 @@
+{
+ "section": "short",
+ "when": "2026-12-04T16:26:16.688Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "6f7a1f6ab4d95d2b7fc24d5bc471f0bc7dc6530b876c522740e5ccc631f8340b",
+ "mapSha": "b00f78179081f2d9e967786ec9f979cc910889509282ce1bad370f49e478b1aa",
+ "results": [
+  {
+   "id": "N01",
+   "name": "NY の地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的）",
+   "status": "成功",
+   "detail": {
+    "check": [],
+    "warnings": [],
+    "reserveErrors": [],
+    "tier3": 46,
+    "same": true,
+    "buildings": 1166,
+    "usa": {
+     "brownstone": 108,
+     "castiron": 21,
+     "deco": 2
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "N03",
+   "name": "NY 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）",
+   "status": "成功",
+   "detail": {
+    "layout": [
+     "newyork-L1.0",
+     "newyork-L1.0"
+    ],
+    "count": [
+     200,
+     200
+    ],
+    "same": true,
+    "byTier": [
+     131,
+     23,
+     46
+    ]
+   }
+  },
+  {
+   "id": "N02",
+   "name": "東京の生成結果が 5F と同一（全記録）",
+   "status": "成功",
+   "detail": {
+    "ref": "ref5f-map.html",
+    "refSha": "b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10",
+    "diff": [],
+    "layout": "tokyo-L4.0",
+    "cands": 132,
+    "digest": {
+     "buildings": "ec7a0ec024bc9e02 n=1105",
+     "landmarks": "63ece04ab289369f n=8",
+     "trees": "309a50c1f6ea0c8b n=5404",
+     "cars": "a50338cbb6adfa85 n=1020",
+     "lamps": "f839a5a511c3a29d n=439",
+     "signals": "ff3e40ecc81bd0bd n=792",
+     "lanes": "198ea8d9df67eced n=124",
+     "busStops": "d0267ac51ce20a52 n=22",
+     "stats": "12419c7f8e0389e2"
+    }
+   }
+  },
+  {
+   "id": "N12",
+   "name": "2 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ（ジオメトリ・テクスチャ・JS ヒープ）・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）",
+   "status": "成功",
+   "detail": {
+    "bad": [],
+    "rows": {
+     "tokyo/iphone": {
+      "loadMs": 5300,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 207259,
+        "calls": 74
+       },
+       "mid": {
+        "tris": 199712,
+        "calls": 82
+       },
+       "max": {
+        "tris": 272006,
+        "calls": 58
+       }
+      },
+      "mem": {
+       "geometries": 193,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 207,
+       "dom": 484
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:tokyo.marunouchi.p0009:1",
+       "got": "tokyo.marunouchi.p0009",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "tokyo/ipad": {
+      "loadMs": 6022,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 223705,
+        "calls": 106
+       },
+       "mid": {
+        "tris": 436191,
+        "calls": 96
+       },
+       "max": {
+        "tris": 313164,
+        "calls": 59
+       }
+      },
+      "mem": {
+       "geometries": 211,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 219,
+       "dom": 484
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "ib",
+       "got": "tokyo.marunouchi.p0011",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "tokyo/desktop": {
+      "loadMs": 7767,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 282383,
+        "calls": 128
+       },
+       "mid": {
+        "tris": 289666,
+        "calls": 123
+       },
+       "max": {
+        "tris": 308894,
+        "calls": 70
+       }
+      },
+      "mem": {
+       "geometries": 301,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 215,
+       "dom": 484
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/iphone": {
+      "loadMs": 4927,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 107213,
+        "calls": 40
+       },
+       "mid": {
+        "tris": 103781,
+        "calls": 60
+       },
+       "max": {
+        "tris": 174134,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 135,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 199,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "news",
+       "got": "newyork.midtown.p0035",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/ipad": {
+      "loadMs": 5338,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 117847,
+        "calls": 68
+       },
+       "mid": {
+        "tris": 277855,
+        "calls": 66
+       },
+       "max": {
+        "tris": 175714,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 152,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 192,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:newyork.midtown.p0034:1",
+       "got": "newyork.midtown.p0034",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/desktop": {
+      "loadMs": 6472,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 151411,
+        "calls": 82
+       },
+       "mid": {
+        "tris": 195691,
+        "calls": 85
+       },
+       "max": {
+        "tris": 209661,
+        "calls": 54
+       }
+      },
+      "mem": {
+       "geometries": 204,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 192,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     }
+    },
+    "shots": "n12-{tokyo,newyork}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg",
+    "note": "SwiftShader software rendering in a container; not device numbers"
+   }
+  },
+  {
+   "id": "N04",
+   "name": "2 都市の割り当て：NY の用地は NY の区画に、東京の表では「別の地図都市」。増分＝全再計算（両都市、表あり・表なし）",
+   "status": "成功",
+   "detail": {
+    "log": [
+     [
+      "nyc0",
+      true,
+      null
+     ],
+     [
+      "nyc1",
+      true,
+      null
+     ],
+     [
+      "tyo0",
+      true,
+      null
+     ],
+     [
+      "weeks",
+      true,
+      null
+     ],
+     [
+      "start",
+      true,
+      null
+     ],
+     [
+      "weeks2",
+      true,
+      null
+     ]
+    ],
+    "devp": [
+     [
+      1,
+      "Lnyc0",
+      "nyc",
+      "build"
+     ],
+     [
+      2,
+      "Lnyc1",
+      "nyc",
+      "land"
+     ],
+     [
+      3,
+      "Ltyo0",
+      "tyo",
+      "land"
+     ]
+    ],
+    "nyc": [
+     [
+      "site:Lnyc0",
+      "newyork.midtown.p0017",
+      "occupy"
+     ],
+     [
+      "site:Lnyc1",
+      "newyork.lic.r05",
+      "occupy"
+     ],
+     [
+      "site:Lnyc2",
+      "newyork.brooklyn.r34",
+      "reserve"
+     ]
+    ],
+    "verify": [
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     },
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    ],
+    "errs": []
+   }
+  },
+  {
+   "id": "N05",
+   "name": "セーブ／読み込み：S.map に東京と NY の表、読み込み後は両都市とも復元（表・配置が同一）",
+   "status": "成功",
+   "detail": {
+    "cities": {
+     "tyo": {
+      "layoutVersion": "tokyo-L4.0",
+      "candHash": "1d24053b9dba6aa2"
+     },
+     "nyc": {
+      "layoutVersion": "newyork-L1.0",
+      "candHash": "1594f54c8b930802"
+     }
+    },
+    "mode": "restored",
+    "nycMode": "restored",
+    "bytes": 1766,
+    "nycEntries": 3
+   }
+  },
+  {
+   "id": "N06",
+   "name": "6A より前のセーブ（東京の表だけ）：NY は経済から作り直し（配置は同一）、東京の表は変わらない、次のセーブで NY の表が書かれる",
+   "status": "成功",
+   "detail": {
+    "mode": "restored",
+    "nycMode": "rebuilt-city",
+    "placed": [
+     [
+      "site:Lnyc0",
+      "newyork.midtown.p0017",
+      "occupy"
+     ],
+     [
+      "site:Lnyc1",
+      "newyork.lic.r05",
+      "occupy"
+     ],
+     [
+      "site:Lnyc2",
+      "newyork.brooklyn.r34",
+      "reserve"
+     ]
+    ],
+    "savedAgain": true
+   }
+  },
+  {
+   "id": "N09",
+   "name": "NY の表が壊れたセーブ：検査が都市名つきで拒否（nyc:…）、地図データは隔離・上書きしない、経済は読み込み済み",
+   "status": "成功",
+   "detail": {
+    "why": "nyc:duplicate-parcel:newyork.midtown.p0017",
+    "mode": "quarantined",
+    "reason": "nyc:duplicate-parcel:newyork.midtown.p0017",
+    "week": 7,
+    "kept": true
+   }
+  },
+  {
+   "id": "N07",
+   "name": "経済は原本 rev85 と同一（NY の用地取得を含む同じ操作）",
+   "status": "成功",
+   "detail": {
+    "original": "b8b6345782dd0542",
+    "copy": "b8b6345782dd0542",
+    "errs": []
+   }
+  },
+  {
+   "id": "N10",
+   "name": "地図の都市切替：世界地図から NY に入る→NY の地図（本編の割り当て）→東京に戻る（iframe は常に 1 つ）",
+   "status": "成功",
+   "detail": {
+    "start": "tokyo",
+    "ny": {
+     "city": "newyork",
+     "placed": 3,
+     "coordinator": 3,
+     "title": "ニューヨークの地図（本編接続の試作）"
+    },
+    "back": {
+     "city": "tyo",
+     "frames": 1
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "N11",
+   "name": "知らない都市は開かない（切替・投影とも明示的に拒否）",
+   "status": "成功",
+   "detail": {
+    "unk": [
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     }
+    ]
+   }
+  }
+ ],
+ "extra": {
+  "nyWorld": {
+   "digest": {
+    "buildings": "57a8e97923ab08a0 n=1166",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "70f46f99888fce6e n=4073",
+    "cars": "935eb05cf07331e0 n=1401",
+    "lamps": "abdef4b5aa415988 n=497",
+    "signals": "f47b22f2c1e85d8d n=96",
+    "lanes": "ab10167ce4e5249c n=96",
+    "busStops": "9347218ca3561b48 n=22",
+    "stats": "7391b72d828b14a2"
+   },
+   "types": {
+    "office": 65,
+    "commercial": 128,
+    "apartment": 106,
+    "parking": 191,
+    "construction": 34,
+    "public": 2,
+    "brownstone": 108,
+    "house": 198,
+    "restaurant": 247,
+    "zakkyo": 8,
+    "castiron": 21,
+    "historic": 5,
+    "exchange": 1,
+    "bank": 1,
+    "condo": 11,
+    "yard": 21,
+    "warehouse": 9,
+    "factory": 3,
+    "dept": 1,
+    "hotel": 1,
+    "hq": 1,
+    "deco": 2,
+    "tower": 2
+   }
+  },
+  "n04": {
+   "econHash": "b8b6345782dd0542"
+  }
+ }
+}
