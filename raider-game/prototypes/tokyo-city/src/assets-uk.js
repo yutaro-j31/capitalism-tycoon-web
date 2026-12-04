@@ -36,11 +36,11 @@
     for (let u = 0; u < k; u++) { const ux0 = x0 + u * uw;
       /* bay window: a three-sided projection on the ground floor (and the first floor on some), a little roof over it */
       const bw = Math.min(uw * 0.55, 3.4), bx = ux0 + 0.5 + bw / 2, bh = fh * (bayUp ? 2 : 1);
-      g.box('wall', bx - bw / 2, 0, z1, bx + bw / 2, bh, z1 + 0.9, mul(trim, painted ? 1 : 0.96), null, 1);
+      if (c.lod < 2) g.box('wall', bx - bw / 2, 0, z1, bx + bw / 2, bh, z1 + 0.9, mul(trim, painted ? 1 : 0.96), null, 1); /* small parts: near and mid LOD only (no R draws) */
       if (c.lod === 0) for (let i = 0; i < (bayUp ? 2 : 1); i++) g.rectF('glass', CE.Geo.faces(bx - bw / 2, bx + bw / 2, z1, z1 + 0.9).find(f => f.id === 'S'), 0.3, bw - 0.3, i * fh + 0.9, i * fh + fh - 0.5, 0.04, V(glass, c.Rd, 0.04), c.Rd() < 0.5 ? CE.mul(P.lit, 1) : null);
-      g.box('wall', bx - bw / 2 - 0.1, bh, z1 - 0.1, bx + bw / 2 + 0.1, bh + 0.35, z1 + 1.05, roofC, null, 1);
+      if (c.lod < 2) g.box('wall', bx - bw / 2 - 0.1, bh, z1 - 0.1, bx + bw / 2 + 0.1, bh + 0.35, z1 + 1.05, roofC, null, 1);
       /* chimney stack on each party wall; the door beside the bay */
-      chimney(g, c, ux0 + 0.45, (z0 + z1) / 2 - 1.2, (z0 + z1) / 2 + 1.2, top + rh * 0.6, brick);
+      if (c.lod < 2) chimney(g, c, ux0 + 0.45, (z0 + z1) / 2 - 1.2, (z0 + z1) / 2 + 1.2, top + rh * 0.6, brick);
       if (c.lod === 0) g.box('wall', ux0 + uw - 1.4, 0, z1 - 0.05, ux0 + uw - 0.5, 2.3, z1 + 0.05, CE.C(['#1f3b5a', '#6b1f24', '#1e4a32', '#222'][Math.floor(c.Rd() * 4)]), null, 1); }
     /* front gardens: a low wall (or railings) on the pavement line */
     if (c.lod < 2 && walled) g.box('wall', x0, 0, b.d / 2 - 0.35, x1, 0.8, b.d / 2, mul(brick, 0.9), null, 1);
@@ -61,7 +61,7 @@
     if (mansard) { g.box('metal', x0 + 0.2, top + 1.0, z0 + 0.8, x1 - 0.2, top + 3.2, z1 - 1.2, CE.C(SLATE), null, 1);
       if (c.lod === 0) for (let x = x0 + 1.6; x < x1 - 1; x += 2.6) g.box('wall', x - 0.5, top + 1.2, z1 - 1.3, x + 0.5, top + 2.6, z1 - 0.9, stucco, null, 1); }
     for (let u = 0; u < k; u++) { const ux0 = x0 + u * uw, cx = ux0 + uw / 2;
-      chimney(g, c, ux0 + 0.45, z0 + 1, z0 + 3, top + 1.0, brick);
+      if (c.lod < 2) chimney(g, c, ux0 + 0.45, z0 + 1, z0 + 3, top + 1.0, brick);
       if (c.lod < 2) g.box('wall', cx - 1, fh0, z1, cx + 1, fh0 + 0.25, z1 + 1.3, stucco, null, 1); } /* porch / balcony over each door */
     railings(g, c, x0, x1, b.d / 2 - 0.3, 1.1); /* railings round the basement area */
     return { h: top + (mansard ? 3.2 : 1.0) };

@@ -22,7 +22,13 @@ while ((m = re.exec(src))) { const id = m[2]; if (id === 'Q99') continue;
   if (prev) prev.assertion.push(a); else N.push({ suite: 'qa6c', step: id === 'Q08' ? 'qa6c-long' : 'qa6c', id, title: m[4].replace(/\$\{[^}]*\}/g, '…'), status: '成功', assertion: [a] }); }
 const want = ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'Q06', 'Q07', 'Q08', 'Q09', 'Q10', 'Q11', 'Q12', 'Q13', 'Q14'];
 const ids = N.map(x => x.id).sort(); if (ids.join() !== want.join()) { console.error('qa6c ids found: ' + ids.join()); process.exit(3); }
-const items = base.items.map(x => Object.assign({}, x)).concat(N.sort((a, b) => a.id.localeCompare(b.id)));
+/* qa3's world-map item: the same assertion, the unbuilt city in its title is Paris now (changedIn6C) — re-pointed at the current line */
+const q3 = fs.readFileSync(path.join(ROOT, 'tests/qa3.js'), 'utf8'), q3i = q3.indexOf('ok(`nav[${tag}] world map → (Paris not built'), q3t = q3.slice(q3i, q3.indexOf('\n', q3i)).replace(/;\s*$/, '');
+const rename = x => { if (x.step !== 'qa3' || !/\(London not built: stays\)/.test(x.id)) return x;
+  const r = Object.assign({}, x, { id: x.id.replace('(London not built', '(Paris not built'), title: x.title.replace('(London not built', '(Paris not built'), renamedFrom: x.id });
+  r.assertion = [Object.assign({}, (x.assertion || [])[0], { file: 'tests/qa3.js', line: q3.slice(0, q3i).split('\n').length, sha256: h(q3t), text: q3t.slice(0, 400), before: (x.assertion || [])[0] ? x.assertion[0].text : null })]; return r; };
+if (q3i < 0) { console.error('qa3 Paris item not found'); process.exit(4); }
+const items = base.items.map(x => rename(Object.assign({}, x))).concat(N.sort((a, b) => a.id.localeCompare(b.id)));
 const totals = { tests: items.length }; for (const s of ['成功', '失敗', '未実施', '未確認']) totals[s] = items.filter(x => x.status === s || (s === '未確認' && x.status === '未検証')).length;
 const bySuite = {}; for (const x of items) { const b = bySuite[x.suite] || (bySuite[x.suite] = { tests: 0 }); b.tests++; b[x.status] = (b[x.status] || 0) + 1; }
 const man = { title: 'Phase 6C QA manifest (6B items + qa6c Q01-Q14)', generatedAt: new Date().toISOString(), generatedFrom: 'docs/QA-MANIFEST-6B.json + tests/qa6c.js (expectations written before the 6C regression)',

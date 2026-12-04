@@ -1,6 +1,6 @@
 {
  "title": "Phase 6C QA manifest (6B items + qa6c Q01-Q14)",
- "generatedAt": "2026-12-04T20:43:18.041Z",
+ "generatedAt": "2026-12-04T22:09:28.615Z",
  "generatedFrom": "docs/QA-MANIFEST-6B.json + tests/qa6c.js (expectations written before the 6C regression)",
  "base6B": {
   "file": "docs/QA-MANIFEST-6B.json",
@@ -15,8 +15,8 @@
   }
  },
  "build": {
-  "map": "592cd9ecb0f656e73fe9e0c77e60e7fd7debe87874b225e58610828aa7056979",
-  "bridge": "87c98176c470cc2e66f6f3ddd2f29d3337aa3781c585e864346787cf66cabb3b",
+  "map": "78fa7bf3c585ce113cdc0614de9b304878c26b4dfe9d33c8a3a2508e6f56b902",
+  "bridge": "37b1a3439997fd7f6166de095284fdf3041118f13fcaa7a8eca0e72915b3d7a2",
   "prevBridge": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
   "prevMap": "7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf",
   "prev5eBridge": "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9",
@@ -3270,17 +3270,18 @@
   {
    "suite": "qa3",
    "step": "qa3",
-   "id": "nav[desktop] world map → (London not built: stays) → Tokyo, camera restored",
-   "title": "nav[desktop] world map → (London not built: stays) → Tokyo, camera restored",
+   "id": "nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored",
+   "title": "nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored",
    "status": "成功",
    "statusInOtherRun": "成功",
    "assertion": [
     {
-     "file": "tests-fix2/qa3.js",
+     "file": "tests/qa3.js",
      "line": 75,
      "idIsBuilt": true,
-     "sha256": "1e97d53b217059fd4a037aa1fff286e9846caa39e2b4e5bb1369159a58c1dffd",
-     "text": "ok(`nav[${tag}] world map → (London not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
+     "sha256": "2172a46f9f72449c81d3c84bba7327c1f78df8b33697903ad4fbceadef61c607",
+     "text": "ok(`nav[${tag}] world map → (Paris not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))",
+     "before": "ok(`nav[${tag}] world map → (London not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
     }
    ],
    "assertionSameAfter5F": true,
@@ -3288,7 +3289,8 @@
    "evidence": [
     "reg3/qa-report.json",
     "qa3.log"
-   ]
+   ],
+   "renamedFrom": "nav[desktop] world map → (London not built: stays) → Tokyo, camera restored"
   },
   {
    "suite": "qa3",
@@ -3613,17 +3615,18 @@
   {
    "suite": "qa3",
    "step": "qa3",
-   "id": "nav[iphone] world map → (London not built: stays) → Tokyo, camera restored",
-   "title": "nav[iphone] world map → (London not built: stays) → Tokyo, camera restored",
+   "id": "nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored",
+   "title": "nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored",
    "status": "成功",
    "statusInOtherRun": "成功",
    "assertion": [
     {
-     "file": "tests-fix2/qa3.js",
+     "file": "tests/qa3.js",
      "line": 75,
      "idIsBuilt": true,
-     "sha256": "1e97d53b217059fd4a037aa1fff286e9846caa39e2b4e5bb1369159a58c1dffd",
-     "text": "ok(`nav[${tag}] world map → (London not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
+     "sha256": "2172a46f9f72449c81d3c84bba7327c1f78df8b33697903ad4fbceadef61c607",
+     "text": "ok(`nav[${tag}] world map → (Paris not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))",
+     "before": "ok(`nav[${tag}] world map → (London not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
     }
    ],
    "assertionSameAfter5F": true,
@@ -3631,7 +3634,8 @@
    "evidence": [
     "reg3/qa-report.json",
     "qa3.log"
-   ]
+   ],
+   "renamedFrom": "nav[iphone] world map → (London not built: stays) → Tokyo, camera restored"
   },
   {
    "suite": "qa3",

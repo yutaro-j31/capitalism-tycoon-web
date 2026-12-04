@@ -1,17 +1,33 @@
 {
- "provenance": "CityMap.getDevCandidates() from the built map (layout london-L1.0); Phase 6C first London set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-london.js reserveSites)",
+ "provenance": "CityMap.getDevCandidates() from the built map (layout london-L1.0); Phase 6C first London set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-london.js reserveSites) (regenerated after the Phase 6C triangle-budget fix: residential lots [14,32])",
  "layoutVersion": "london-L1.0",
  "candSet": "london-C1",
  "candidates": [
   {
-   "id": "chain:london.eastind.p0043+london.eastind.p0053+london.eastind.p0064",
+   "id": "chain:london.eastind.p0006+london.eastind.p0007+london.eastind.p0008",
    "parcels": [
-    "london.eastind.p0043",
-    "london.eastind.p0053",
-    "london.eastind.p0064"
+    "london.eastind.p0006",
+    "london.eastind.p0007",
+    "london.eastind.p0008"
    ],
-   "area": 4234,
-   "frontage": 146,
+   "area": 8131,
+   "frontage": 173,
+   "depth": 47,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.eastind.p0015+london.eastind.p0022+london.eastind.p0030",
+   "parcels": [
+    "london.eastind.p0015",
+    "london.eastind.p0022",
+    "london.eastind.p0030"
+   ],
+   "area": 4640,
+   "frontage": 160,
    "depth": 29,
    "district": "eastind",
    "zone": null,
@@ -20,15 +36,48 @@
    "tier": 2
   },
   {
-   "id": "chain:london.northres.p0036+london.northres.p0037+london.northres.p0038",
+   "id": "chain:london.eastind.p0015+london.eastind.p0022+london.eastind.p0030+london.eastind.p0041",
    "parcels": [
-    "london.northres.p0036",
-    "london.northres.p0037",
-    "london.northres.p0038"
+    "london.eastind.p0015",
+    "london.eastind.p0022",
+    "london.eastind.p0030",
+    "london.eastind.p0041"
    ],
-   "area": 476,
-   "frontage": 34,
-   "depth": 14,
+   "area": 5829,
+   "frontage": 201,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.eastind.p0022+london.eastind.p0030+london.eastind.p0041",
+   "parcels": [
+    "london.eastind.p0022",
+    "london.eastind.p0030",
+    "london.eastind.p0041"
+   ],
+   "area": 4147,
+   "frontage": 143,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.northres.p0026+london.northres.p0027+london.northres.p0028",
+   "parcels": [
+    "london.northres.p0026",
+    "london.northres.p0027",
+    "london.northres.p0028"
+   ],
+   "area": 1200,
+   "frontage": 60,
+   "depth": 20,
    "district": "northres",
    "zone": null,
    "heightCap": 30,
@@ -36,15 +85,48 @@
    "tier": 2
   },
   {
-   "id": "chain:london.southres.p0039+london.southres.p0040+london.southres.p0041",
+   "id": "chain:london.northres.p0026+london.northres.p0027+london.northres.p0028+london.northres.p0029",
    "parcels": [
-    "london.southres.p0039",
-    "london.southres.p0040",
-    "london.southres.p0041"
+    "london.northres.p0026",
+    "london.northres.p0027",
+    "london.northres.p0028",
+    "london.northres.p0029"
    ],
-   "area": 702,
-   "frontage": 39,
-   "depth": 18,
+   "area": 1720,
+   "frontage": 86,
+   "depth": 20,
+   "district": "northres",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.northres.p0027+london.northres.p0028+london.northres.p0029",
+   "parcels": [
+    "london.northres.p0027",
+    "london.northres.p0028",
+    "london.northres.p0029"
+   ],
+   "area": 1340,
+   "frontage": 67,
+   "depth": 20,
+   "district": "northres",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.southres.p0506+london.southres.p0505+london.southres.p0504",
+   "parcels": [
+    "london.southres.p0506",
+    "london.southres.p0505",
+    "london.southres.p0504"
+   ],
+   "area": 1045,
+   "frontage": 55,
+   "depth": 19,
    "district": "southres",
    "zone": null,
    "heightCap": 40,
@@ -52,15 +134,15 @@
    "tier": 2
   },
   {
-   "id": "chain:london.southres.p0183+london.southres.p0184+london.southres.p0185",
+   "id": "chain:london.southres.p0507+london.southres.p0506+london.southres.p0505",
    "parcels": [
-    "london.southres.p0183",
-    "london.southres.p0184",
-    "london.southres.p0185"
+    "london.southres.p0507",
+    "london.southres.p0506",
+    "london.southres.p0505"
    ],
-   "area": 600,
-   "frontage": 40,
-   "depth": 15,
+   "area": 1292,
+   "frontage": 68,
+   "depth": 19,
    "district": "southres",
    "zone": null,
    "heightCap": 40,
@@ -68,15 +150,83 @@
    "tier": 2
   },
   {
-   "id": "chain:london.westres.p0184+london.westres.p0185+london.westres.p0186",
+   "id": "chain:london.southres.p0507+london.southres.p0506+london.southres.p0505+london.southres.p0504",
    "parcels": [
-    "london.westres.p0184",
-    "london.westres.p0185",
-    "london.westres.p0186"
+    "london.southres.p0507",
+    "london.southres.p0506",
+    "london.southres.p0505",
+    "london.southres.p0504"
    ],
-   "area": 731,
-   "frontage": 43,
-   "depth": 17,
+   "area": 1653,
+   "frontage": 87,
+   "depth": 19,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.southres.p0508+london.southres.p0507+london.southres.p0506",
+   "parcels": [
+    "london.southres.p0508",
+    "london.southres.p0507",
+    "london.southres.p0506"
+   ],
+   "area": 1368,
+   "frontage": 72,
+   "depth": 19,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.southres.p0508+london.southres.p0507+london.southres.p0506+london.southres.p0505",
+   "parcels": [
+    "london.southres.p0508",
+    "london.southres.p0507",
+    "london.southres.p0506",
+    "london.southres.p0505"
+   ],
+   "area": 1653,
+   "frontage": 87,
+   "depth": 19,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.southres.p0508+london.southres.p0507+london.southres.p0506+london.southres.p0505+london.southres.p0504",
+   "parcels": [
+    "london.southres.p0508",
+    "london.southres.p0507",
+    "london.southres.p0506",
+    "london.southres.p0505",
+    "london.southres.p0504"
+   ],
+   "area": 2014,
+   "frontage": 106,
+   "depth": 19,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.westres.p0278+london.westres.p0266+london.westres.p0254",
+   "parcels": [
+    "london.westres.p0278",
+    "london.westres.p0266",
+    "london.westres.p0254"
+   ],
+   "area": 1980,
+   "frontage": 90,
+   "depth": 22,
    "district": "westres",
    "zone": null,
    "heightCap": 35,
@@ -84,16 +234,32 @@
    "tier": 2
   },
   {
-   "id": "chain:london.westres.p0184+london.westres.p0185+london.westres.p0186+london.westres.p0187",
+   "id": "chain:london.westres.p0289+london.westres.p0278+london.westres.p0266",
    "parcels": [
-    "london.westres.p0184",
-    "london.westres.p0185",
-    "london.westres.p0186",
-    "london.westres.p0187"
+    "london.westres.p0289",
+    "london.westres.p0278",
+    "london.westres.p0266"
    ],
-   "area": 1020,
-   "frontage": 60,
-   "depth": 17,
+   "area": 1826,
+   "frontage": 83,
+   "depth": 22,
+   "district": "westres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:london.westres.p0289+london.westres.p0278+london.westres.p0266+london.westres.p0254",
+   "parcels": [
+    "london.westres.p0289",
+    "london.westres.p0278",
+    "london.westres.p0266",
+    "london.westres.p0254"
+   ],
+   "area": 2530,
+   "frontage": 115,
+   "depth": 22,
    "district": "westres",
    "zone": null,
    "heightCap": 35,
@@ -101,42 +267,39 @@
    "tier": 2
   },
   {
-   "id": "chain:london.westres.p0185+london.westres.p0186+london.westres.p0187",
+   "id": "london.bloomsbury.p0007",
    "parcels": [
-    "london.westres.p0185",
-    "london.westres.p0186",
-    "london.westres.p0187"
+    "london.bloomsbury.p0007"
    ],
-   "area": 833,
-   "frontage": 49,
-   "depth": 17,
-   "district": "westres",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "london.bloomsbury.p0232",
-   "parcels": [
-    "london.bloomsbury.p0232"
-   ],
-   "area": 240,
-   "frontage": 16,
-   "depth": 15,
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
    "district": "bloomsbury",
    "zone": null,
-   "heightCap": 300,
+   "heightCap": 30,
    "kind": "pool-parking"
   },
   {
-   "id": "london.canarywharf.p0025",
+   "id": "london.bloomsbury.p0044",
    "parcels": [
-    "london.canarywharf.p0025"
+    "london.bloomsbury.p0044"
    ],
-   "area": 2680,
-   "frontage": 40,
-   "depth": 67,
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "bloomsbury",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.canarywharf.p0035",
+   "parcels": [
+    "london.canarywharf.p0035"
+   ],
+   "area": 1340,
+   "frontage": 67,
+   "depth": 20,
    "district": "canarywharf",
    "zone": null,
    "heightCap": 90,
@@ -144,13 +307,27 @@
    "tier": 2
   },
   {
-   "id": "london.canarywharf.p0039",
+   "id": "london.canarywharf.p0041",
    "parcels": [
-    "london.canarywharf.p0039"
+    "london.canarywharf.p0041"
    ],
-   "area": 3420,
-   "frontage": 57,
-   "depth": 60,
+   "area": 2397,
+   "frontage": 47,
+   "depth": 51,
+   "district": "canarywharf",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.canarywharf.p0046",
+   "parcels": [
+    "london.canarywharf.p0046"
+   ],
+   "area": 2542,
+   "frontage": 62,
+   "depth": 41,
    "district": "canarywharf",
    "zone": null,
    "heightCap": 90,
@@ -158,12 +335,103 @@
    "tier": 2
   },
   {
+   "id": "london.canarywharf.p0061",
+   "parcels": [
+    "london.canarywharf.p0061"
+   ],
+   "area": 640,
+   "frontage": 32,
+   "depth": 20,
+   "district": "canarywharf",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0005",
+   "parcels": [
+    "london.city.p0005"
+   ],
+   "area": 240,
+   "frontage": 16,
+   "depth": 15,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0007",
+   "parcels": [
+    "london.city.p0007"
+   ],
+   "area": 420,
+   "frontage": 20,
+   "depth": 21,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
    "id": "london.city.p0008",
    "parcels": [
     "london.city.p0008"
    ],
-   "area": 160,
-   "frontage": 16,
+   "area": 308,
+   "frontage": 14,
+   "depth": 22,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0011",
+   "parcels": [
+    "london.city.p0011"
+   ],
+   "area": 391,
+   "frontage": 17,
+   "depth": 23,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0012",
+   "parcels": [
+    "london.city.p0012"
+   ],
+   "area": 252,
+   "frontage": 12,
+   "depth": 21,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0013",
+   "parcels": [
+    "london.city.p0013"
+   ],
+   "area": 378,
+   "frontage": 18,
+   "depth": 21,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0030",
+   "parcels": [
+    "london.city.p0030"
+   ],
+   "area": 310,
+   "frontage": 31,
    "depth": 10,
    "district": "city",
    "zone": null,
@@ -171,35 +439,35 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0033",
+   "id": "london.city.p0038",
    "parcels": [
-    "london.city.p0033"
+    "london.city.p0038"
    ],
-   "area": 220,
-   "frontage": 20,
-   "depth": 11,
+   "area": 442,
+   "frontage": 17,
+   "depth": 26,
    "district": "city",
    "zone": null,
    "heightCap": 300,
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0034",
+   "id": "london.city.p0047",
    "parcels": [
-    "london.city.p0034"
+    "london.city.p0047"
    ],
-   "area": 280,
-   "frontage": 20,
-   "depth": 14,
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
    "district": "city",
    "zone": null,
    "heightCap": 300,
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0039",
+   "id": "london.city.p0065",
    "parcels": [
-    "london.city.p0039"
+    "london.city.p0065"
    ],
    "area": 198,
    "frontage": 18,
@@ -210,9 +478,61 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0040",
+   "id": "london.city.p0075",
    "parcels": [
-    "london.city.p0040"
+    "london.city.p0075"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0078",
+   "parcels": [
+    "london.city.p0078"
+   ],
+   "area": 572,
+   "frontage": 22,
+   "depth": 26,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0110",
+   "parcels": [
+    "london.city.p0110"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0132",
+   "parcels": [
+    "london.city.p0132"
+   ],
+   "area": 532,
+   "frontage": 19,
+   "depth": 28,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0138",
+   "parcels": [
+    "london.city.p0138"
    ],
    "area": 462,
    "frontage": 22,
@@ -223,12 +543,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0082",
+   "id": "london.city.p0139",
    "parcels": [
-    "london.city.p0082"
+    "london.city.p0139"
    ],
-   "area": 240,
-   "frontage": 12,
+   "area": 320,
+   "frontage": 16,
    "depth": 20,
    "district": "city",
    "zone": null,
@@ -236,90 +556,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0086",
+   "id": "london.city.p0140",
    "parcels": [
-    "london.city.p0086"
+    "london.city.p0140"
    ],
-   "area": 220,
-   "frontage": 20,
-   "depth": 11,
-   "district": "city",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.city.p0095",
-   "parcels": [
-    "london.city.p0095"
-   ],
-   "area": 221,
-   "frontage": 13,
-   "depth": 17,
-   "district": "city",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.city.p0133",
-   "parcels": [
-    "london.city.p0133"
-   ],
-   "area": 220,
-   "frontage": 20,
-   "depth": 11,
-   "district": "city",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.city.p0146",
-   "parcels": [
-    "london.city.p0146"
-   ],
-   "area": 272,
-   "frontage": 16,
-   "depth": 17,
-   "district": "city",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.city.p0149",
-   "parcels": [
-    "london.city.p0149"
-   ],
-   "area": 240,
-   "frontage": 16,
-   "depth": 15,
-   "district": "city",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.city.p0152",
-   "parcels": [
-    "london.city.p0152"
-   ],
-   "area": 666,
-   "frontage": 18,
-   "depth": 37,
-   "district": "city",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.city.p0153",
-   "parcels": [
-    "london.city.p0153"
-   ],
-   "area": 360,
-   "frontage": 18,
+   "area": 480,
+   "frontage": 24,
    "depth": 20,
    "district": "city",
    "zone": null,
@@ -327,25 +569,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0156",
+   "id": "london.city.p0141",
    "parcels": [
-    "london.city.p0156"
+    "london.city.p0141"
    ],
-   "area": 221,
-   "frontage": 17,
-   "depth": 13,
-   "district": "city",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.city.p0158",
-   "parcels": [
-    "london.city.p0158"
-   ],
-   "area": 234,
-   "frontage": 13,
+   "area": 540,
+   "frontage": 30,
    "depth": 18,
    "district": "city",
    "zone": null,
@@ -353,12 +582,25 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.city.p0159",
+   "id": "london.city.p0143",
    "parcels": [
-    "london.city.p0159"
+    "london.city.p0143"
    ],
-   "area": 323,
-   "frontage": 19,
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.city.p0144",
+   "parcels": [
+    "london.city.p0144"
+   ],
+   "area": 238,
+   "frontage": 14,
    "depth": 17,
    "district": "city",
    "zone": null,
@@ -366,137 +608,205 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.docklands.p0093",
+   "id": "london.docklands.p0009",
    "parcels": [
-    "london.docklands.p0093"
+    "london.docklands.p0009"
    ],
-   "area": 1269,
-   "frontage": 47,
+   "area": 2576,
+   "frontage": 56,
+   "depth": 46,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0036",
+   "parcels": [
+    "london.docklands.p0036"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.docklands.p0062",
+   "parcels": [
+    "london.docklands.p0062"
+   ],
+   "area": 1911,
+   "frontage": 49,
+   "depth": 39,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0064",
+   "parcels": [
+    "london.docklands.p0064"
+   ],
+   "area": 1485,
+   "frontage": 45,
+   "depth": 33,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0065",
+   "parcels": [
+    "london.docklands.p0065"
+   ],
+   "area": 1200,
+   "frontage": 40,
+   "depth": 30,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0091",
+   "parcels": [
+    "london.docklands.p0091"
+   ],
+   "area": 1598,
+   "frontage": 34,
+   "depth": 47,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0104",
+   "parcels": [
+    "london.docklands.p0104"
+   ],
+   "area": 1610,
+   "frontage": 46,
+   "depth": 35,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0105",
+   "parcels": [
+    "london.docklands.p0105"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.docklands.p0110",
+   "parcels": [
+    "london.docklands.p0110"
+   ],
+   "area": 1672,
+   "frontage": 38,
+   "depth": 44,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0120",
+   "parcels": [
+    "london.docklands.p0120"
+   ],
+   "area": 1334,
+   "frontage": 46,
+   "depth": 29,
+   "district": "docklands",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.docklands.p0130",
+   "parcels": [
+    "london.docklands.p0130"
+   ],
+   "area": 1323,
+   "frontage": 49,
    "depth": 27,
    "district": "docklands",
    "zone": null,
-   "heightCap": 90,
-   "kind": "pool2-apartment",
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
-   "id": "london.docklands.p0119",
+   "id": "london.docklands.p0132",
    "parcels": [
-    "london.docklands.p0119"
+    "london.docklands.p0132"
    ],
-   "area": 1395,
-   "frontage": 31,
-   "depth": 45,
-   "district": "docklands",
-   "zone": null,
-   "heightCap": 90,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "london.docklands.p0127",
-   "parcels": [
-    "london.docklands.p0127"
-   ],
-   "area": 1974,
+   "area": 1218,
    "frontage": 42,
-   "depth": 47,
+   "depth": 29,
    "district": "docklands",
    "zone": null,
-   "heightCap": 40,
+   "heightCap": 90,
    "kind": "pool2-apartment",
    "tier": 2
   },
   {
-   "id": "london.docklands.p0128",
+   "id": "london.eastend.p0215",
    "parcels": [
-    "london.docklands.p0128"
+    "london.eastend.p0215"
    ],
-   "area": 2209,
-   "frontage": 47,
-   "depth": 47,
-   "district": "docklands",
-   "zone": null,
-   "heightCap": 90,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.docklands.p0147",
-   "parcels": [
-    "london.docklands.p0147"
-   ],
-   "area": 1344,
+   "area": 352,
    "frontage": 32,
-   "depth": 42,
-   "district": "docklands",
-   "zone": null,
-   "heightCap": 90,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.docklands.p0149",
-   "parcels": [
-    "london.docklands.p0149"
-   ],
-   "area": 1260,
-   "frontage": 35,
-   "depth": 36,
-   "district": "docklands",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "london.docklands.p0166",
-   "parcels": [
-    "london.docklands.p0166"
-   ],
-   "area": 1274,
-   "frontage": 49,
-   "depth": 26,
-   "district": "docklands",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "london.eastend.p0319",
-   "parcels": [
-    "london.eastend.p0319"
-   ],
-   "area": 286,
-   "frontage": 13,
-   "depth": 22,
+   "depth": 11,
    "district": "eastend",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0001",
+   "id": "london.eastend.p0311",
    "parcels": [
-    "london.eastind.p0001"
+    "london.eastend.p0311"
    ],
-   "area": 1470,
-   "frontage": 49,
-   "depth": 30,
-   "district": "eastind",
+   "area": 310,
+   "frontage": 31,
+   "depth": 10,
+   "district": "eastend",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0007",
+   "id": "london.eastind.p0002",
    "parcels": [
-    "london.eastind.p0007"
+    "london.eastind.p0002"
    ],
-   "area": 1450,
-   "frontage": 50,
-   "depth": 29,
+   "area": 1770,
+   "frontage": 59,
+   "depth": 30,
    "district": "eastind",
    "zone": null,
    "heightCap": 30,
@@ -504,12 +814,26 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0008",
+   "id": "london.eastind.p0003",
    "parcels": [
-    "london.eastind.p0008"
+    "london.eastind.p0003"
    ],
-   "area": 2538,
-   "frontage": 54,
+   "area": 1920,
+   "frontage": 64,
+   "depth": 30,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0006",
+   "parcels": [
+    "london.eastind.p0006"
+   ],
+   "area": 2773,
+   "frontage": 59,
    "depth": 47,
    "district": "eastind",
    "zone": null,
@@ -518,12 +842,26 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0010",
+   "id": "london.eastind.p0007",
    "parcels": [
-    "london.eastind.p0010"
+    "london.eastind.p0007"
    ],
-   "area": 2820,
-   "frontage": 60,
+   "area": 2115,
+   "frontage": 45,
+   "depth": 47,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0008",
+   "parcels": [
+    "london.eastind.p0008"
+   ],
+   "area": 3243,
+   "frontage": 69,
    "depth": 47,
    "district": "eastind",
    "zone": null,
@@ -536,13 +874,13 @@
    "parcels": [
     "london.eastind.p0011"
    ],
-   "area": 2115,
-   "frontage": 45,
-   "depth": 47,
+   "area": 2520,
+   "frontage": 70,
+   "depth": 36,
    "district": "eastind",
    "zone": null,
-   "heightCap": 30,
-   "kind": "pool2-apartment",
+   "heightCap": 60,
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -550,22 +888,8 @@
    "parcels": [
     "london.eastind.p0012"
    ],
-   "area": 1410,
-   "frontage": 47,
-   "depth": 30,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 30,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0014",
-   "parcels": [
-    "london.eastind.p0014"
-   ],
-   "area": 2520,
-   "frontage": 70,
+   "area": 1656,
+   "frontage": 46,
    "depth": 36,
    "district": "eastind",
    "zone": null,
@@ -574,44 +898,31 @@
    "tier": 2
   },
   {
+   "id": "london.eastind.p0014",
+   "parcels": [
+    "london.eastind.p0014"
+   ],
+   "area": 2900,
+   "frontage": 58,
+   "depth": 50,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
    "id": "london.eastind.p0015",
    "parcels": [
     "london.eastind.p0015"
    ],
-   "area": 2250,
-   "frontage": 50,
-   "depth": 45,
+   "area": 1682,
+   "frontage": 58,
+   "depth": 29,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-factory",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0016",
-   "parcels": [
-    "london.eastind.p0016"
-   ],
-   "area": 2052,
-   "frontage": 57,
-   "depth": 36,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0017",
-   "parcels": [
-    "london.eastind.p0017"
-   ],
-   "area": 1332,
-   "frontage": 37,
-   "depth": 36,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 30,
-   "kind": "pool2-apartment",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -619,36 +930,22 @@
    "parcels": [
     "london.eastind.p0019"
    ],
-   "area": 3168,
-   "frontage": 66,
-   "depth": 48,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-factory",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0020",
-   "parcels": [
-    "london.eastind.p0020"
-   ],
-   "area": 2550,
-   "frontage": 51,
-   "depth": 50,
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0022",
+   "id": "london.eastind.p0020",
    "parcels": [
-    "london.eastind.p0022"
+    "london.eastind.p0020"
    ],
-   "area": 1566,
-   "frontage": 54,
-   "depth": 29,
+   "area": 1900,
+   "frontage": 50,
+   "depth": 38,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -660,101 +957,9 @@
    "parcels": [
     "london.eastind.p0023"
    ],
-   "area": 665,
-   "frontage": 35,
-   "depth": 19,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0025",
-   "parcels": [
-    "london.eastind.p0025"
-   ],
-   "area": 378,
-   "frontage": 18,
-   "depth": 21,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0026",
-   "parcels": [
-    "london.eastind.p0026"
-   ],
-   "area": 2484,
-   "frontage": 54,
-   "depth": 46,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-factory",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0027",
-   "parcels": [
-    "london.eastind.p0027"
-   ],
-   "area": 760,
-   "frontage": 40,
-   "depth": 19,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0029",
-   "parcels": [
-    "london.eastind.p0029"
-   ],
-   "area": 288,
-   "frontage": 24,
-   "depth": 12,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0030",
-   "parcels": [
-    "london.eastind.p0030"
-   ],
-   "area": 220,
-   "frontage": 22,
-   "depth": 10,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0032",
-   "parcels": [
-    "london.eastind.p0032"
-   ],
-   "area": 990,
-   "frontage": 55,
-   "depth": 18,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0033",
-   "parcels": [
-    "london.eastind.p0033"
-   ],
-   "area": 2750,
-   "frontage": 50,
-   "depth": 55,
+   "area": 2091,
+   "frontage": 41,
+   "depth": 51,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -762,26 +967,81 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0034",
+   "id": "london.eastind.p0027",
    "parcels": [
-    "london.eastind.p0034"
+    "london.eastind.p0027"
    ],
-   "area": 1032,
-   "frontage": 24,
-   "depth": 43,
+   "area": 800,
+   "frontage": 32,
+   "depth": 25,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0035",
+   "id": "london.eastind.p0028",
    "parcels": [
-    "london.eastind.p0035"
+    "london.eastind.p0028"
    ],
-   "area": 330,
-   "frontage": 33,
-   "depth": 10,
+   "area": 1558,
+   "frontage": 38,
+   "depth": 41,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0030",
+   "parcels": [
+    "london.eastind.p0030"
+   ],
+   "area": 1885,
+   "frontage": 65,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0032",
+   "parcels": [
+    "london.eastind.p0032"
+   ],
+   "area": 462,
+   "frontage": 22,
+   "depth": 21,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0034",
+   "parcels": [
+    "london.eastind.p0034"
+   ],
+   "area": 1435,
+   "frontage": 41,
+   "depth": 35,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0036",
+   "parcels": [
+    "london.eastind.p0036"
+   ],
+   "area": 408,
+   "frontage": 34,
+   "depth": 12,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -792,50 +1052,36 @@
    "parcels": [
     "london.eastind.p0037"
    ],
-   "area": 3380,
-   "frontage": 65,
-   "depth": 52,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-yard",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0040",
-   "parcels": [
-    "london.eastind.p0040"
-   ],
-   "area": 231,
-   "frontage": 21,
-   "depth": 11,
+   "area": 240,
+   "frontage": 20,
+   "depth": 12,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0041",
+   "id": "london.eastind.p0040",
    "parcels": [
-    "london.eastind.p0041"
+    "london.eastind.p0040"
    ],
-   "area": 1722,
-   "frontage": 42,
-   "depth": 41,
+   "area": 2009,
+   "frontage": 41,
+   "depth": 49,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
-   "id": "london.eastind.p0045",
+   "id": "london.eastind.p0044",
    "parcels": [
-    "london.eastind.p0045"
+    "london.eastind.p0044"
    ],
-   "area": 779,
-   "frontage": 41,
-   "depth": 19,
+   "area": 1012,
+   "frontage": 44,
+   "depth": 23,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -846,9 +1092,9 @@
    "parcels": [
     "london.eastind.p0046"
    ],
-   "area": 418,
-   "frontage": 22,
-   "depth": 19,
+   "area": 756,
+   "frontage": 36,
+   "depth": 21,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -859,9 +1105,9 @@
    "parcels": [
     "london.eastind.p0049"
    ],
-   "area": 350,
-   "frontage": 35,
-   "depth": 10,
+   "area": 705,
+   "frontage": 47,
+   "depth": 15,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -872,35 +1118,36 @@
    "parcels": [
     "london.eastind.p0050"
    ],
-   "area": 560,
-   "frontage": 35,
-   "depth": 16,
+   "area": 1610,
+   "frontage": 46,
+   "depth": 35,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0051",
+   "parcels": [
+    "london.eastind.p0051"
+   ],
+   "area": 1886,
+   "frontage": 41,
+   "depth": 46,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "london.eastind.p0052",
    "parcels": [
     "london.eastind.p0052"
    ],
-   "area": 2610,
-   "frontage": 45,
-   "depth": 58,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-yard",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0053",
-   "parcels": [
-    "london.eastind.p0053"
-   ],
-   "area": 1421,
-   "frontage": 49,
+   "area": 1392,
+   "frontage": 48,
    "depth": 29,
    "district": "eastind",
    "zone": null,
@@ -909,13 +1156,40 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0054",
+   "id": "london.eastind.p0053",
    "parcels": [
-    "london.eastind.p0054"
+    "london.eastind.p0053"
    ],
-   "area": 377,
-   "frontage": 29,
-   "depth": 13,
+   "area": 1820,
+   "frontage": 52,
+   "depth": 35,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0055",
+   "parcels": [
+    "london.eastind.p0055"
+   ],
+   "area": 602,
+   "frontage": 43,
+   "depth": 14,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0056",
+   "parcels": [
+    "london.eastind.p0056"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -926,22 +1200,9 @@
    "parcels": [
     "london.eastind.p0057"
    ],
-   "area": 210,
-   "frontage": 21,
-   "depth": 10,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0059",
-   "parcels": [
-    "london.eastind.p0059"
-   ],
-   "area": 1280,
-   "frontage": 32,
-   "depth": 40,
+   "area": 1290,
+   "frontage": 30,
+   "depth": 43,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -949,13 +1210,26 @@
    "tier": 2
   },
   {
+   "id": "london.eastind.p0059",
+   "parcels": [
+    "london.eastind.p0059"
+   ],
+   "area": 1334,
+   "frontage": 46,
+   "depth": 29,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
    "id": "london.eastind.p0060",
    "parcels": [
     "london.eastind.p0060"
    ],
-   "area": 195,
-   "frontage": 15,
-   "depth": 13,
+   "area": 1080,
+   "frontage": 40,
+   "depth": 27,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -966,9 +1240,9 @@
    "parcels": [
     "london.eastind.p0061"
    ],
-   "area": 190,
-   "frontage": 19,
-   "depth": 10,
+   "area": 946,
+   "frontage": 43,
+   "depth": 22,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -979,50 +1253,22 @@
    "parcels": [
     "london.eastind.p0064"
    ],
-   "area": 1711,
-   "frontage": 59,
-   "depth": 29,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0065",
-   "parcels": [
-    "london.eastind.p0065"
-   ],
-   "area": 999,
-   "frontage": 27,
-   "depth": 37,
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0066",
+   "id": "london.eastind.p0065",
    "parcels": [
-    "london.eastind.p0066"
+    "london.eastind.p0065"
    ],
-   "area": 1276,
-   "frontage": 44,
-   "depth": 29,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0067",
-   "parcels": [
-    "london.eastind.p0067"
-   ],
-   "area": 416,
-   "frontage": 32,
-   "depth": 13,
+   "area": 735,
+   "frontage": 21,
+   "depth": 35,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1033,26 +1279,13 @@
    "parcels": [
     "london.eastind.p0068"
    ],
-   "area": 795,
-   "frontage": 53,
-   "depth": 15,
+   "area": 1290,
+   "frontage": 43,
+   "depth": 30,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0069",
-   "parcels": [
-    "london.eastind.p0069"
-   ],
-   "area": 2491,
-   "frontage": 53,
-   "depth": 47,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -1060,61 +1293,23 @@
    "parcels": [
     "london.eastind.p0072"
    ],
-   "area": 660,
-   "frontage": 33,
-   "depth": 20,
+   "area": 1372,
+   "frontage": 49,
+   "depth": 28,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0075",
-   "parcels": [
-    "london.eastind.p0075"
-   ],
-   "area": 352,
-   "frontage": 32,
-   "depth": 11,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0076",
-   "parcels": [
-    "london.eastind.p0076"
-   ],
-   "area": 410,
-   "frontage": 41,
-   "depth": 10,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "london.eastind.p0077",
    "parcels": [
     "london.eastind.p0077"
    ],
-   "area": 363,
+   "area": 495,
    "frontage": 33,
-   "depth": 11,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0078",
-   "parcels": [
-    "london.eastind.p0078"
-   ],
-   "area": 253,
-   "frontage": 23,
-   "depth": 11,
+   "depth": 15,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1125,36 +1320,9 @@
    "parcels": [
     "london.eastind.p0079"
    ],
-   "area": 1584,
-   "frontage": 36,
-   "depth": 44,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0082",
-   "parcels": [
-    "london.eastind.p0082"
-   ],
-   "area": 1394,
-   "frontage": 41,
-   "depth": 34,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0083",
-   "parcels": [
-    "london.eastind.p0083"
-   ],
-   "area": 1224,
-   "frontage": 36,
-   "depth": 34,
+   "area": 2001,
+   "frontage": 69,
+   "depth": 29,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1162,62 +1330,9 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0084",
+   "id": "london.eastind.p0080",
    "parcels": [
-    "london.eastind.p0084"
-   ],
-   "area": 1848,
-   "frontage": 56,
-   "depth": 33,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-factory",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0085",
-   "parcels": [
-    "london.eastind.p0085"
-   ],
-   "area": 450,
-   "frontage": 30,
-   "depth": 15,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0087",
-   "parcels": [
-    "london.eastind.p0087"
-   ],
-   "area": 529,
-   "frontage": 23,
-   "depth": 23,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0088",
-   "parcels": [
-    "london.eastind.p0088"
-   ],
-   "area": 396,
-   "frontage": 18,
-   "depth": 22,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0089",
-   "parcels": [
-    "london.eastind.p0089"
+    "london.eastind.p0080"
    ],
    "area": 494,
    "frontage": 26,
@@ -1228,52 +1343,25 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0091",
+   "id": "london.eastind.p0082",
    "parcels": [
-    "london.eastind.p0091"
+    "london.eastind.p0082"
    ],
-   "area": 460,
-   "frontage": 20,
-   "depth": 23,
+   "area": 357,
+   "frontage": 21,
+   "depth": 17,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0093",
+   "id": "london.eastind.p0083",
    "parcels": [
-    "london.eastind.p0093"
+    "london.eastind.p0083"
    ],
-   "area": 1972,
-   "frontage": 68,
-   "depth": 29,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-yard",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0095",
-   "parcels": [
-    "london.eastind.p0095"
-   ],
-   "area": 300,
-   "frontage": 30,
-   "depth": 10,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.eastind.p0097",
-   "parcels": [
-    "london.eastind.p0097"
-   ],
-   "area": 418,
-   "frontage": 22,
+   "area": 342,
+   "frontage": 18,
    "depth": 19,
    "district": "eastind",
    "zone": null,
@@ -1281,110 +1369,65 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0099",
+   "id": "london.eastind.p0086",
    "parcels": [
-    "london.eastind.p0099"
+    "london.eastind.p0086"
    ],
-   "area": 242,
-   "frontage": 22,
-   "depth": 11,
+   "area": 336,
+   "frontage": 28,
+   "depth": 12,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0100",
+   "id": "london.eastind.p0087",
    "parcels": [
-    "london.eastind.p0100"
+    "london.eastind.p0087"
    ],
-   "area": 3286,
-   "frontage": 53,
-   "depth": 62,
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0101",
+   "id": "london.eastind.p0089",
    "parcels": [
-    "london.eastind.p0101"
+    "london.eastind.p0089"
    ],
-   "area": 2024,
-   "frontage": 46,
-   "depth": 44,
+   "area": 546,
+   "frontage": 39,
+   "depth": 14,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0102",
+   "id": "london.eastind.p0090",
    "parcels": [
-    "london.eastind.p0102"
+    "london.eastind.p0090"
    ],
-   "area": 3776,
-   "frontage": 64,
-   "depth": 59,
+   "area": 465,
+   "frontage": 31,
+   "depth": 15,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
-   "id": "london.eastind.p0103",
+   "id": "london.eastind.p0096",
    "parcels": [
-    "london.eastind.p0103"
+    "london.eastind.p0096"
    ],
-   "area": 1470,
-   "frontage": 49,
-   "depth": 30,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0104",
-   "parcels": [
-    "london.eastind.p0104"
-   ],
-   "area": 1927,
-   "frontage": 47,
-   "depth": 41,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0106",
-   "parcels": [
-    "london.eastind.p0106"
-   ],
-   "area": 2301,
-   "frontage": 59,
-   "depth": 39,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-factory",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0107",
-   "parcels": [
-    "london.eastind.p0107"
-   ],
-   "area": 1840,
-   "frontage": 46,
-   "depth": 40,
+   "area": 2100,
+   "frontage": 42,
+   "depth": 50,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1392,13 +1435,67 @@
    "tier": 2
   },
   {
-   "id": "london.eastind.p0108",
+   "id": "london.eastind.p0101",
    "parcels": [
-    "london.eastind.p0108"
+    "london.eastind.p0101"
    ],
-   "area": 1428,
-   "frontage": 51,
-   "depth": 28,
+   "area": 575,
+   "frontage": 23,
+   "depth": 25,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0103",
+   "parcels": [
+    "london.eastind.p0103"
+   ],
+   "area": 1600,
+   "frontage": 32,
+   "depth": 50,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0105",
+   "parcels": [
+    "london.eastind.p0105"
+   ],
+   "area": 1848,
+   "frontage": 42,
+   "depth": 44,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0106",
+   "parcels": [
+    "london.eastind.p0106"
+   ],
+   "area": 2385,
+   "frontage": 45,
+   "depth": 53,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0107",
+   "parcels": [
+    "london.eastind.p0107"
+   ],
+   "area": 1550,
+   "frontage": 50,
+   "depth": 31,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1410,37 +1507,22 @@
    "parcels": [
     "london.eastind.p0109"
    ],
-   "area": 3264,
-   "frontage": 64,
-   "depth": 51,
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "london.eastind.p0110",
-   "parcels": [
-    "london.eastind.p0110"
-   ],
-   "area": 2756,
-   "frontage": 53,
-   "depth": 52,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "pool2-factory",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
    "id": "london.eastind.p0111",
    "parcels": [
     "london.eastind.p0111"
    ],
-   "area": 767,
-   "frontage": 13,
-   "depth": 59,
+   "area": 480,
+   "frontage": 32,
+   "depth": 15,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
@@ -1451,13 +1533,134 @@
    "parcels": [
     "london.eastind.p0112"
    ],
-   "area": 552,
-   "frontage": 46,
-   "depth": 12,
+   "area": 260,
+   "frontage": 20,
+   "depth": 13,
    "district": "eastind",
    "zone": null,
    "heightCap": 60,
    "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0113",
+   "parcels": [
+    "london.eastind.p0113"
+   ],
+   "area": 390,
+   "frontage": 30,
+   "depth": 13,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0114",
+   "parcels": [
+    "london.eastind.p0114"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0115",
+   "parcels": [
+    "london.eastind.p0115"
+   ],
+   "area": 1845,
+   "frontage": 45,
+   "depth": 41,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0116",
+   "parcels": [
+    "london.eastind.p0116"
+   ],
+   "area": 2668,
+   "frontage": 46,
+   "depth": 58,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0117",
+   "parcels": [
+    "london.eastind.p0117"
+   ],
+   "area": 2842,
+   "frontage": 49,
+   "depth": 58,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "london.eastind.p0119",
+   "parcels": [
+    "london.eastind.p0119"
+   ],
+   "area": 432,
+   "frontage": 18,
+   "depth": 24,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0120",
+   "parcels": [
+    "london.eastind.p0120"
+   ],
+   "area": 600,
+   "frontage": 40,
+   "depth": 15,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0121",
+   "parcels": [
+    "london.eastind.p0121"
+   ],
+   "area": 600,
+   "frontage": 40,
+   "depth": 15,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.eastind.p0122",
+   "parcels": [
+    "london.eastind.p0122"
+   ],
+   "area": 1365,
+   "frontage": 35,
+   "depth": 39,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "london.eastind.r01",
@@ -1642,12 +1845,38 @@
    "tier": 3
   },
   {
-   "id": "london.mayfair.p0018",
+   "id": "london.mayfair.p0005",
    "parcels": [
-    "london.mayfair.p0018"
+    "london.mayfair.p0005"
    ],
-   "area": 231,
-   "frontage": 21,
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.mayfair.p0024",
+   "parcels": [
+    "london.mayfair.p0024"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.mayfair.p0026",
+   "parcels": [
+    "london.mayfair.p0026"
+   ],
+   "area": 253,
+   "frontage": 23,
    "depth": 11,
    "district": "mayfair",
    "zone": null,
@@ -1659,9 +1888,9 @@
    "parcels": [
     "london.mayfair.p0028"
    ],
-   "area": 210,
-   "frontage": 21,
-   "depth": 10,
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
@@ -1672,60 +1901,21 @@
    "parcels": [
     "london.mayfair.p0037"
    ],
-   "area": 165,
-   "frontage": 15,
-   "depth": 11,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0038",
-   "parcels": [
-    "london.mayfair.p0038"
-   ],
-   "area": 150,
-   "frontage": 15,
-   "depth": 10,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0040",
-   "parcels": [
-    "london.mayfair.p0040"
-   ],
-   "area": 176,
-   "frontage": 16,
-   "depth": 11,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0044",
-   "parcels": [
-    "london.mayfair.p0044"
-   ],
-   "area": 165,
-   "frontage": 15,
-   "depth": 11,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0054",
-   "parcels": [
-    "london.mayfair.p0054"
-   ],
-   "area": 220,
+   "area": 242,
    "frontage": 22,
+   "depth": 11,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.mayfair.p0058",
+   "parcels": [
+    "london.mayfair.p0058"
+   ],
+   "area": 170,
+   "frontage": 17,
    "depth": 10,
    "district": "mayfair",
    "zone": null,
@@ -1733,9 +1923,35 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0075",
+   "id": "london.mayfair.p0060",
    "parcels": [
-    "london.mayfair.p0075"
+    "london.mayfair.p0060"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.mayfair.p0062",
+   "parcels": [
+    "london.mayfair.p0062"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.mayfair.p0066",
+   "parcels": [
+    "london.mayfair.p0066"
    ],
    "area": 160,
    "frontage": 16,
@@ -1746,13 +1962,26 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0084",
+   "id": "london.mayfair.p0074",
    "parcels": [
-    "london.mayfair.p0084"
+    "london.mayfair.p0074"
    ],
-   "area": 170,
-   "frontage": 17,
+   "area": 180,
+   "frontage": 18,
    "depth": 10,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.mayfair.p0088",
+   "parcels": [
+    "london.mayfair.p0088"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
@@ -1763,8 +1992,8 @@
    "parcels": [
     "london.mayfair.p0091"
    ],
-   "area": 170,
-   "frontage": 17,
+   "area": 210,
+   "frontage": 21,
    "depth": 10,
    "district": "mayfair",
    "zone": null,
@@ -1772,12 +2001,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0100",
+   "id": "london.mayfair.p0103",
    "parcels": [
-    "london.mayfair.p0100"
+    "london.mayfair.p0103"
    ],
-   "area": 150,
-   "frontage": 15,
+   "area": 300,
+   "frontage": 30,
    "depth": 10,
    "district": "mayfair",
    "zone": null,
@@ -1785,12 +2014,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0105",
+   "id": "london.mayfair.p0106",
    "parcels": [
-    "london.mayfair.p0105"
+    "london.mayfair.p0106"
    ],
-   "area": 230,
-   "frontage": 23,
+   "area": 190,
+   "frontage": 19,
    "depth": 10,
    "district": "mayfair",
    "zone": null,
@@ -1798,12 +2027,25 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0110",
+   "id": "london.mayfair.p0111",
    "parcels": [
-    "london.mayfair.p0110"
+    "london.mayfair.p0111"
    ],
-   "area": 220,
-   "frontage": 22,
+   "area": 456,
+   "frontage": 24,
+   "depth": 19,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.mayfair.p0112",
+   "parcels": [
+    "london.mayfair.p0112"
+   ],
+   "area": 300,
+   "frontage": 30,
    "depth": 10,
    "district": "mayfair",
    "zone": null,
@@ -1815,61 +2057,35 @@
    "parcels": [
     "london.mayfair.p0114"
    ],
-   "area": 286,
-   "frontage": 26,
-   "depth": 11,
+   "area": 672,
+   "frontage": 24,
+   "depth": 28,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0119",
+   "id": "london.mayfair.p0126",
    "parcels": [
-    "london.mayfair.p0119"
-   ],
-   "area": 198,
-   "frontage": 18,
-   "depth": 11,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0128",
-   "parcels": [
-    "london.mayfair.p0128"
+    "london.mayfair.p0126"
    ],
    "area": 546,
-   "frontage": 26,
-   "depth": 21,
+   "frontage": 21,
+   "depth": 26,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0135",
+   "id": "london.mayfair.p0136",
    "parcels": [
-    "london.mayfair.p0135"
+    "london.mayfair.p0136"
    ],
-   "area": 624,
+   "area": 650,
    "frontage": 26,
-   "depth": 24,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0137",
-   "parcels": [
-    "london.mayfair.p0137"
-   ],
-   "area": 494,
-   "frontage": 26,
-   "depth": 19,
+   "depth": 25,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
@@ -1880,9 +2096,9 @@
    "parcels": [
     "london.mayfair.p0141"
    ],
-   "area": 324,
+   "area": 486,
    "frontage": 18,
-   "depth": 18,
+   "depth": 27,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
@@ -1893,139 +2109,48 @@
    "parcels": [
     "london.mayfair.p0143"
    ],
-   "area": 442,
-   "frontage": 26,
-   "depth": 17,
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0147",
+   "id": "london.mayfair.p0144",
    "parcels": [
-    "london.mayfair.p0147"
+    "london.mayfair.p0144"
    ],
-   "area": 225,
-   "frontage": 9,
-   "depth": 25,
+   "area": 540,
+   "frontage": 27,
+   "depth": 20,
    "district": "mayfair",
    "zone": null,
    "heightCap": 35,
    "kind": "pool-parking"
   },
   {
-   "id": "london.mayfair.p0150",
+   "id": "london.northres.p0267",
    "parcels": [
-    "london.mayfair.p0150"
+    "london.northres.p0267"
    ],
-   "area": 575,
-   "frontage": 25,
-   "depth": 23,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0151",
-   "parcels": [
-    "london.mayfair.p0151"
-   ],
-   "area": 345,
-   "frontage": 15,
-   "depth": 23,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0154",
-   "parcels": [
-    "london.mayfair.p0154"
-   ],
-   "area": 280,
-   "frontage": 20,
-   "depth": 14,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0162",
-   "parcels": [
-    "london.mayfair.p0162"
-   ],
-   "area": 280,
-   "frontage": 20,
-   "depth": 14,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0165",
-   "parcels": [
-    "london.mayfair.p0165"
-   ],
-   "area": 225,
-   "frontage": 15,
-   "depth": 15,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.mayfair.p0167",
-   "parcels": [
-    "london.mayfair.p0167"
-   ],
-   "area": 306,
-   "frontage": 17,
-   "depth": 18,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.northres.p0040",
-   "parcels": [
-    "london.northres.p0040"
-   ],
-   "area": 264,
-   "frontage": 22,
-   "depth": 12,
+   "area": 310,
+   "frontage": 31,
+   "depth": 10,
    "district": "northres",
    "zone": null,
    "heightCap": 30,
    "kind": "pool-parking"
   },
   {
-   "id": "london.northres.p0103",
+   "id": "london.northres.p0357",
    "parcels": [
-    "london.northres.p0103"
+    "london.northres.p0357"
    ],
-   "area": 308,
-   "frontage": 22,
+   "area": 448,
+   "frontage": 32,
    "depth": 14,
-   "district": "northres",
-   "zone": null,
-   "heightCap": 30,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.northres.p0553",
-   "parcels": [
-    "london.northres.p0553"
-   ],
-   "area": 264,
-   "frontage": 22,
-   "depth": 12,
    "district": "northres",
    "zone": null,
    "heightCap": 30,
@@ -2270,35 +2395,22 @@
    "tier": 3
   },
   {
-   "id": "london.southbank.p0001",
+   "id": "london.southbank.p0007",
    "parcels": [
-    "london.southbank.p0001"
+    "london.southbank.p0007"
    ],
-   "area": 240,
-   "frontage": 12,
-   "depth": 20,
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0002",
+   "id": "london.southbank.p0008",
    "parcels": [
-    "london.southbank.p0002"
-   ],
-   "area": 360,
-   "frontage": 18,
-   "depth": 20,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0010",
-   "parcels": [
-    "london.southbank.p0010"
+    "london.southbank.p0008"
    ],
    "area": 300,
    "frontage": 20,
@@ -2309,52 +2421,39 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0011",
+   "id": "london.southbank.p0012",
    "parcels": [
-    "london.southbank.p0011"
+    "london.southbank.p0012"
    ],
-   "area": 255,
-   "frontage": 17,
-   "depth": 15,
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0015",
+   "id": "london.southbank.p0013",
    "parcels": [
-    "london.southbank.p0015"
+    "london.southbank.p0013"
    ],
-   "area": 442,
-   "frontage": 26,
-   "depth": 17,
+   "area": 345,
+   "frontage": 15,
+   "depth": 23,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0017",
+   "id": "london.southbank.p0014",
    "parcels": [
-    "london.southbank.p0017"
+    "london.southbank.p0014"
    ],
-   "area": 340,
-   "frontage": 17,
-   "depth": 20,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0019",
-   "parcels": [
-    "london.southbank.p0019"
-   ],
-   "area": 324,
+   "area": 414,
    "frontage": 18,
-   "depth": 18,
+   "depth": 23,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
@@ -2365,22 +2464,9 @@
    "parcels": [
     "london.southbank.p0020"
    ],
-   "area": 234,
-   "frontage": 13,
-   "depth": 18,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0021",
-   "parcels": [
-    "london.southbank.p0021"
-   ],
-   "area": 221,
-   "frontage": 17,
-   "depth": 13,
+   "area": 405,
+   "frontage": 15,
+   "depth": 27,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
@@ -2391,22 +2477,9 @@
    "parcels": [
     "london.southbank.p0022"
    ],
-   "area": 320,
-   "frontage": 16,
-   "depth": 20,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0023",
-   "parcels": [
-    "london.southbank.p0023"
-   ],
-   "area": 340,
-   "frontage": 20,
-   "depth": 17,
+   "area": 448,
+   "frontage": 14,
+   "depth": 32,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
@@ -2417,35 +2490,9 @@
    "parcels": [
     "london.southbank.p0024"
    ],
-   "area": 221,
-   "frontage": 17,
-   "depth": 13,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0027",
-   "parcels": [
-    "london.southbank.p0027"
-   ],
-   "area": 624,
-   "frontage": 26,
-   "depth": 24,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0029",
-   "parcels": [
-    "london.southbank.p0029"
-   ],
-   "area": 315,
-   "frontage": 15,
-   "depth": 21,
+   "area": 672,
+   "frontage": 21,
+   "depth": 32,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
@@ -2456,35 +2503,22 @@
    "parcels": [
     "london.southbank.p0031"
    ],
-   "area": 270,
-   "frontage": 15,
-   "depth": 18,
+   "area": 609,
+   "frontage": 21,
+   "depth": 29,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0034",
+   "id": "london.southbank.p0032",
    "parcels": [
-    "london.southbank.p0034"
+    "london.southbank.p0032"
    ],
-   "area": 320,
-   "frontage": 16,
-   "depth": 20,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0035",
-   "parcels": [
-    "london.southbank.p0035"
-   ],
-   "area": 300,
-   "frontage": 15,
-   "depth": 20,
+   "area": 406,
+   "frontage": 14,
+   "depth": 29,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
@@ -2495,9 +2529,9 @@
    "parcels": [
     "london.southbank.p0038"
    ],
-   "area": 340,
-   "frontage": 17,
-   "depth": 20,
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
@@ -2508,35 +2542,35 @@
    "parcels": [
     "london.southbank.p0039"
    ],
-   "area": 300,
-   "frontage": 15,
-   "depth": 20,
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0040",
+   "id": "london.southbank.p0043",
    "parcels": [
-    "london.southbank.p0040"
+    "london.southbank.p0043"
    ],
-   "area": 468,
-   "frontage": 26,
-   "depth": 18,
+   "area": 506,
+   "frontage": 23,
+   "depth": 22,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0042",
+   "id": "london.southbank.p0044",
    "parcels": [
-    "london.southbank.p0042"
+    "london.southbank.p0044"
    ],
-   "area": 255,
-   "frontage": 15,
-   "depth": 17,
+   "area": 675,
+   "frontage": 25,
+   "depth": 27,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
@@ -2547,8 +2581,73 @@
    "parcels": [
     "london.southbank.p0045"
    ],
-   "area": 456,
+   "area": 609,
+   "frontage": 29,
+   "depth": 21,
+   "district": "southbank",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southbank.p0065",
+   "parcels": [
+    "london.southbank.p0065"
+   ],
+   "area": 464,
+   "frontage": 29,
+   "depth": 16,
+   "district": "southbank",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southbank.p0070",
+   "parcels": [
+    "london.southbank.p0070"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "southbank",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southbank.p0083",
+   "parcels": [
+    "london.southbank.p0083"
+   ],
+   "area": 580,
+   "frontage": 29,
+   "depth": 20,
+   "district": "southbank",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southbank.p0105",
+   "parcels": [
+    "london.southbank.p0105"
+   ],
+   "area": 228,
    "frontage": 19,
+   "depth": 12,
+   "district": "southbank",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southbank.p0165",
+   "parcels": [
+    "london.southbank.p0165"
+   ],
+   "area": 552,
+   "frontage": 23,
    "depth": 24,
    "district": "southbank",
    "zone": null,
@@ -2556,208 +2655,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.southbank.p0046",
+   "id": "london.southbank.p0168",
    "parcels": [
-    "london.southbank.p0046"
+    "london.southbank.p0168"
    ],
-   "area": 408,
-   "frontage": 17,
-   "depth": 24,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0047",
-   "parcels": [
-    "london.southbank.p0047"
-   ],
-   "area": 480,
+   "area": 540,
    "frontage": 20,
-   "depth": 24,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0048",
-   "parcels": [
-    "london.southbank.p0048"
-   ],
-   "area": 288,
-   "frontage": 12,
-   "depth": 24,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0050",
-   "parcels": [
-    "london.southbank.p0050"
-   ],
-   "area": 432,
-   "frontage": 18,
-   "depth": 24,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0061",
-   "parcels": [
-    "london.southbank.p0061"
-   ],
-   "area": 364,
-   "frontage": 26,
-   "depth": 14,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0063",
-   "parcels": [
-    "london.southbank.p0063"
-   ],
-   "area": 225,
-   "frontage": 15,
-   "depth": 15,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0082",
-   "parcels": [
-    "london.southbank.p0082"
-   ],
-   "area": 294,
-   "frontage": 21,
-   "depth": 14,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0085",
-   "parcels": [
-    "london.southbank.p0085"
-   ],
-   "area": 506,
-   "frontage": 22,
-   "depth": 23,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0086",
-   "parcels": [
-    "london.southbank.p0086"
-   ],
-   "area": 221,
-   "frontage": 13,
-   "depth": 17,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0087",
-   "parcels": [
-    "london.southbank.p0087"
-   ],
-   "area": 323,
-   "frontage": 19,
-   "depth": 17,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0091",
-   "parcels": [
-    "london.southbank.p0091"
-   ],
-   "area": 324,
-   "frontage": 18,
-   "depth": 18,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0106",
-   "parcels": [
-    "london.southbank.p0106"
-   ],
-   "area": 336,
-   "frontage": 21,
-   "depth": 16,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0107",
-   "parcels": [
-    "london.southbank.p0107"
-   ],
-   "area": 240,
-   "frontage": 15,
-   "depth": 16,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0164",
-   "parcels": [
-    "london.southbank.p0164"
-   ],
-   "area": 684,
-   "frontage": 36,
-   "depth": 19,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southbank.p0173",
-   "parcels": [
-    "london.southbank.p0173"
-   ],
-   "area": 1254,
-   "frontage": 38,
-   "depth": 33,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "london.southbank.p0180",
-   "parcels": [
-    "london.southbank.p0180"
-   ],
-   "area": 594,
-   "frontage": 22,
    "depth": 27,
    "district": "southbank",
    "zone": null,
@@ -2765,12 +2668,39 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0021",
+   "id": "london.southbank.p0170",
    "parcels": [
-    "london.southres.p0021"
+    "london.southbank.p0170"
    ],
-   "area": 280,
-   "frontage": 20,
+   "area": 1560,
+   "frontage": 40,
+   "depth": 39,
+   "district": "southbank",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "london.southres.p0046",
+   "parcels": [
+    "london.southres.p0046"
+   ],
+   "area": 465,
+   "frontage": 31,
+   "depth": 15,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southres.p0137",
+   "parcels": [
+    "london.southres.p0137"
+   ],
+   "area": 266,
+   "frontage": 19,
    "depth": 14,
    "district": "southres",
    "zone": null,
@@ -2778,116 +2708,77 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0033",
+   "id": "london.southres.p0138",
    "parcels": [
-    "london.southres.p0033"
+    "london.southres.p0138"
    ],
-   "area": 240,
-   "frontage": 20,
-   "depth": 12,
+   "area": 224,
+   "frontage": 16,
+   "depth": 14,
    "district": "southres",
    "zone": null,
    "heightCap": 40,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0174",
+   "id": "london.southres.p0160",
    "parcels": [
-    "london.southres.p0174"
+    "london.southres.p0160"
    ],
-   "area": 360,
-   "frontage": 24,
-   "depth": 15,
-   "district": "southres",
-   "zone": null,
-   "heightCap": 30,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southres.p0238",
-   "parcels": [
-    "london.southres.p0238"
-   ],
-   "area": 221,
-   "frontage": 13,
-   "depth": 17,
+   "area": 418,
+   "frontage": 19,
+   "depth": 22,
    "district": "southres",
    "zone": null,
    "heightCap": 300,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0239",
+   "id": "london.southres.p0162",
    "parcels": [
-    "london.southres.p0239"
+    "london.southres.p0162"
    ],
-   "area": 306,
-   "frontage": 18,
-   "depth": 17,
+   "area": 336,
+   "frontage": 16,
+   "depth": 21,
    "district": "southres",
    "zone": null,
    "heightCap": 300,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0240",
+   "id": "london.southres.p0168",
    "parcels": [
-    "london.southres.p0240"
+    "london.southres.p0168"
    ],
-   "area": 252,
-   "frontage": 14,
-   "depth": 18,
-   "district": "southres",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southres.p0244",
-   "parcels": [
-    "london.southres.p0244"
-   ],
-   "area": 378,
-   "frontage": 21,
-   "depth": 18,
-   "district": "southres",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southres.p0246",
-   "parcels": [
-    "london.southres.p0246"
-   ],
-   "area": 272,
-   "frontage": 17,
-   "depth": 16,
-   "district": "southres",
-   "zone": null,
-   "heightCap": 300,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.southres.p0250",
-   "parcels": [
-    "london.southres.p0250"
-   ],
-   "area": 228,
-   "frontage": 12,
-   "depth": 19,
+   "area": 550,
+   "frontage": 22,
+   "depth": 25,
    "district": "southres",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0251",
+   "id": "london.southres.p0169",
    "parcels": [
-    "london.southres.p0251"
+    "london.southres.p0169"
    ],
-   "area": 380,
-   "frontage": 19,
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southres.p0170",
+   "parcels": [
+    "london.southres.p0170"
+   ],
+   "area": 360,
+   "frontage": 18,
    "depth": 20,
    "district": "southres",
    "zone": null,
@@ -2895,26 +2786,26 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0255",
+   "id": "london.southres.p0173",
    "parcels": [
-    "london.southres.p0255"
+    "london.southres.p0173"
    ],
-   "area": 312,
-   "frontage": 24,
-   "depth": 13,
+   "area": 330,
+   "frontage": 15,
+   "depth": 22,
    "district": "southres",
    "zone": null,
    "heightCap": 80,
    "kind": "pool-parking"
   },
   {
-   "id": "london.southres.p0308",
+   "id": "london.southres.p0218",
    "parcels": [
-    "london.southres.p0308"
+    "london.southres.p0218"
    ],
-   "area": 1204,
-   "frontage": 43,
-   "depth": 28,
+   "area": 2050,
+   "frontage": 41,
+   "depth": 50,
    "district": "southres",
    "zone": null,
    "heightCap": 40,
@@ -2922,13 +2813,13 @@
    "tier": 2
   },
   {
-   "id": "london.southres.p0456",
+   "id": "london.southres.p0249",
    "parcels": [
-    "london.southres.p0456"
+    "london.southres.p0249"
    ],
-   "area": 1260,
-   "frontage": 35,
-   "depth": 36,
+   "area": 1440,
+   "frontage": 32,
+   "depth": 45,
    "district": "southres",
    "zone": null,
    "heightCap": 40,
@@ -2936,18 +2827,44 @@
    "tier": 2
   },
   {
-   "id": "london.southres.p0510",
+   "id": "london.southres.p0316",
    "parcels": [
-    "london.southres.p0510"
+    "london.southres.p0316"
    ],
-   "area": 1221,
-   "frontage": 33,
-   "depth": 37,
+   "area": 2070,
+   "frontage": 46,
+   "depth": 45,
    "district": "southres",
    "zone": null,
    "heightCap": 40,
-   "kind": "pool2-apartment",
+   "kind": "pool2-warehouse",
    "tier": 2
+  },
+  {
+   "id": "london.southres.p0393",
+   "parcels": [
+    "london.southres.p0393"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.southres.p0520",
+   "parcels": [
+    "london.southres.p0520"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "southres",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
   },
   {
    "id": "london.southres.r27",
@@ -3174,38 +3091,38 @@
    "tier": 3
   },
   {
-   "id": "london.westend.p0021",
+   "id": "london.westend.p0005",
    "parcels": [
-    "london.westend.p0021"
+    "london.westend.p0005"
    ],
-   "area": 231,
-   "frontage": 21,
-   "depth": 11,
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
    "district": "westend",
    "zone": null,
    "heightCap": 40,
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0028",
+   "id": "london.westend.p0026",
    "parcels": [
-    "london.westend.p0028"
+    "london.westend.p0026"
    ],
-   "area": 231,
-   "frontage": 21,
-   "depth": 11,
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
    "district": "westend",
    "zone": null,
    "heightCap": 40,
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0035",
+   "id": "london.westend.p0069",
    "parcels": [
-    "london.westend.p0035"
+    "london.westend.p0069"
    ],
-   "area": 170,
-   "frontage": 17,
+   "area": 190,
+   "frontage": 19,
    "depth": 10,
    "district": "westend",
    "zone": null,
@@ -3217,8 +3134,8 @@
    "parcels": [
     "london.westend.p0073"
    ],
-   "area": 150,
-   "frontage": 15,
+   "area": 160,
+   "frontage": 16,
    "depth": 10,
    "district": "westend",
    "zone": null,
@@ -3226,113 +3143,9 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0075",
+   "id": "london.westend.p0082",
    "parcels": [
-    "london.westend.p0075"
-   ],
-   "area": 190,
-   "frontage": 19,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0080",
-   "parcels": [
-    "london.westend.p0080"
-   ],
-   "area": 180,
-   "frontage": 18,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0087",
-   "parcels": [
-    "london.westend.p0087"
-   ],
-   "area": 230,
-   "frontage": 23,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0089",
-   "parcels": [
-    "london.westend.p0089"
-   ],
-   "area": 200,
-   "frontage": 20,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0094",
-   "parcels": [
-    "london.westend.p0094"
-   ],
-   "area": 190,
-   "frontage": 19,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0101",
-   "parcels": [
-    "london.westend.p0101"
-   ],
-   "area": 180,
-   "frontage": 18,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0104",
-   "parcels": [
-    "london.westend.p0104"
-   ],
-   "area": 190,
-   "frontage": 19,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0105",
-   "parcels": [
-    "london.westend.p0105"
-   ],
-   "area": 198,
-   "frontage": 18,
-   "depth": 11,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0109",
-   "parcels": [
-    "london.westend.p0109"
+    "london.westend.p0082"
    ],
    "area": 160,
    "frontage": 16,
@@ -3343,25 +3156,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0114",
+   "id": "london.westend.p0084",
    "parcels": [
-    "london.westend.p0114"
+    "london.westend.p0084"
    ],
-   "area": 198,
-   "frontage": 18,
-   "depth": 11,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0115",
-   "parcels": [
-    "london.westend.p0115"
-   ],
-   "area": 200,
-   "frontage": 20,
+   "area": 190,
+   "frontage": 19,
    "depth": 10,
    "district": "westend",
    "zone": null,
@@ -3369,9 +3169,9 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0122",
+   "id": "london.westend.p0095",
    "parcels": [
-    "london.westend.p0122"
+    "london.westend.p0095"
    ],
    "area": 150,
    "frontage": 15,
@@ -3382,12 +3182,103 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0123",
+   "id": "london.westend.p0096",
    "parcels": [
-    "london.westend.p0123"
+    "london.westend.p0096"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0100",
+   "parcels": [
+    "london.westend.p0100"
    ],
    "area": 180,
    "frontage": 18,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0102",
+   "parcels": [
+    "london.westend.p0102"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0103",
+   "parcels": [
+    "london.westend.p0103"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0107",
+   "parcels": [
+    "london.westend.p0107"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0110",
+   "parcels": [
+    "london.westend.p0110"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0116",
+   "parcels": [
+    "london.westend.p0116"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0124",
+   "parcels": [
+    "london.westend.p0124"
+   ],
+   "area": 220,
+   "frontage": 22,
    "depth": 10,
    "district": "westend",
    "zone": null,
@@ -3399,8 +3290,8 @@
    "parcels": [
     "london.westend.p0134"
    ],
-   "area": 180,
-   "frontage": 18,
+   "area": 150,
+   "frontage": 15,
    "depth": 10,
    "district": "westend",
    "zone": null,
@@ -3421,13 +3312,26 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0155",
+   "id": "london.westend.p0150",
    "parcels": [
-    "london.westend.p0155"
+    "london.westend.p0150"
    ],
-   "area": 200,
-   "frontage": 20,
-   "depth": 10,
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westend.p0156",
+   "parcels": [
+    "london.westend.p0156"
+   ],
+   "area": 240,
+   "frontage": 15,
+   "depth": 16,
    "district": "westend",
    "zone": null,
    "heightCap": 40,
@@ -3438,60 +3342,21 @@
    "parcels": [
     "london.westend.p0158"
    ],
-   "area": 234,
-   "frontage": 13,
-   "depth": 18,
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
    "district": "westend",
    "zone": null,
    "heightCap": 40,
    "kind": "pool-parking"
   },
   {
-   "id": "london.westend.p0165",
+   "id": "london.westres.p0111",
    "parcels": [
-    "london.westend.p0165"
+    "london.westres.p0111"
    ],
-   "area": 224,
-   "frontage": 16,
-   "depth": 14,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0169",
-   "parcels": [
-    "london.westend.p0169"
-   ],
-   "area": 304,
-   "frontage": 16,
-   "depth": 19,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westend.p0170",
-   "parcels": [
-    "london.westend.p0170"
-   ],
-   "area": 240,
-   "frontage": 20,
-   "depth": 12,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westres.p0118",
-   "parcels": [
-    "london.westres.p0118"
-   ],
-   "area": 350,
-   "frontage": 25,
+   "area": 322,
+   "frontage": 23,
    "depth": 14,
    "district": "westres",
    "zone": null,
@@ -3499,22 +3364,9 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.westres.p0132",
+   "id": "london.westres.p0144",
    "parcels": [
-    "london.westres.p0132"
-   ],
-   "area": 350,
-   "frontage": 25,
-   "depth": 14,
-   "district": "westres",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westres.p0209",
-   "parcels": [
-    "london.westres.p0209"
+    "london.westres.p0144"
    ],
    "area": 299,
    "frontage": 23,
@@ -3525,148 +3377,94 @@
    "kind": "pool-parking"
   },
   {
-   "id": "london.westres.p0212",
+   "id": "london.westres.p0146",
    "parcels": [
-    "london.westres.p0212"
+    "london.westres.p0146"
    ],
-   "area": 345,
-   "frontage": 23,
-   "depth": 15,
-   "district": "westres",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westres.p0215",
-   "parcels": [
-    "london.westres.p0215"
-   ],
-   "area": 288,
-   "frontage": 12,
-   "depth": 24,
-   "district": "westres",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westres.p0222",
-   "parcels": [
-    "london.westres.p0222"
-   ],
-   "area": 330,
-   "frontage": 22,
-   "depth": 15,
-   "district": "westres",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westres.p0259",
-   "parcels": [
-    "london.westres.p0259"
-   ],
-   "area": 294,
-   "frontage": 21,
-   "depth": 14,
-   "district": "westres",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "london.westres.p0264",
-   "parcels": [
-    "london.westres.p0264"
-   ],
-   "area": 330,
-   "frontage": 22,
-   "depth": 15,
-   "district": "westres",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "set:london.eastind.p0023+london.eastind.p0027",
-   "parcels": [
-    "london.eastind.p0023",
-    "london.eastind.p0027"
-   ],
-   "area": 1425,
-   "frontage": 75,
-   "depth": 19,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.eastind.p0030+london.eastind.p0035",
-   "parcels": [
-    "london.eastind.p0030",
-    "london.eastind.p0035"
-   ],
-   "area": 550,
-   "frontage": 55,
-   "depth": 10,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.eastind.p0049+london.eastind.p0057",
-   "parcels": [
-    "london.eastind.p0049",
-    "london.eastind.p0057"
-   ],
-   "area": 560,
-   "frontage": 56,
-   "depth": 10,
-   "district": "eastind",
-   "zone": null,
-   "heightCap": 60,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.eastind.p0054+london.eastind.p0060",
-   "parcels": [
-    "london.eastind.p0054",
-    "london.eastind.p0060"
-   ],
-   "area": 572,
-   "frontage": 44,
+   "area": 338,
+   "frontage": 26,
    "depth": 13,
-   "district": "eastind",
+   "district": "westres",
    "zone": null,
-   "heightCap": 60,
-   "kind": "set"
+   "heightCap": 35,
+   "kind": "pool-parking"
   },
   {
-   "id": "set:london.eastind.p0057+london.eastind.p0061",
+   "id": "london.westres.p0147",
    "parcels": [
-    "london.eastind.p0057",
-    "london.eastind.p0061"
+    "london.westres.p0147"
    ],
-   "area": 400,
-   "frontage": 40,
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "westres",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "london.westres.p0193",
+   "parcels": [
+    "london.westres.p0193"
+   ],
+   "area": 290,
+   "frontage": 29,
    "depth": 10,
-   "district": "eastind",
+   "district": "westres",
    "zone": null,
-   "heightCap": 60,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "set:london.city.p0012+london.city.p0013",
+   "parcels": [
+    "london.city.p0012",
+    "london.city.p0013"
+   ],
+   "area": 630,
+   "frontage": 30,
+   "depth": 21,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
    "kind": "set"
   },
   {
-   "id": "set:london.eastind.p0077+london.eastind.p0078",
+   "id": "set:london.city.p0065+london.city.p0075",
    "parcels": [
-    "london.eastind.p0077",
-    "london.eastind.p0078"
+    "london.city.p0065",
+    "london.city.p0075"
    ],
-   "area": 616,
-   "frontage": 56,
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.city.p0139+london.city.p0140",
+   "parcels": [
+    "london.city.p0139",
+    "london.city.p0140"
+   ],
+   "area": 800,
+   "frontage": 40,
+   "depth": 20,
+   "district": "city",
+   "zone": null,
+   "heightCap": 300,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.eastind.p0056+london.eastind.p0064",
+   "parcels": [
+    "london.eastind.p0056",
+    "london.eastind.p0064"
+   ],
+   "area": 726,
+   "frontage": 66,
    "depth": 11,
    "district": "eastind",
    "zone": null,
@@ -3674,10 +3472,38 @@
    "kind": "set"
   },
   {
-   "id": "set:london.mayfair.p0075+london.mayfair.p0084",
+   "id": "set:london.eastind.p0086+london.eastind.p0087",
    "parcels": [
-    "london.mayfair.p0075",
-    "london.mayfair.p0084"
+    "london.eastind.p0086",
+    "london.eastind.p0087"
+   ],
+   "area": 588,
+   "frontage": 49,
+   "depth": 12,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.eastind.p0112+london.eastind.p0113",
+   "parcels": [
+    "london.eastind.p0112",
+    "london.eastind.p0113"
+   ],
+   "area": 650,
+   "frontage": 50,
+   "depth": 13,
+   "district": "eastind",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.mayfair.p0058+london.mayfair.p0066",
+   "parcels": [
+    "london.mayfair.p0058",
+    "london.mayfair.p0066"
    ],
    "area": 330,
    "frontage": 33,
@@ -3688,25 +3514,25 @@
    "kind": "set"
   },
   {
-   "id": "set:london.mayfair.p0084+london.mayfair.p0091",
+   "id": "set:london.mayfair.p0066+london.mayfair.p0074",
    "parcels": [
-    "london.mayfair.p0084",
+    "london.mayfair.p0066",
+    "london.mayfair.p0074"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "mayfair",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.mayfair.p0074+london.mayfair.p0091",
+   "parcels": [
+    "london.mayfair.p0074",
     "london.mayfair.p0091"
    ],
-   "area": 340,
-   "frontage": 34,
-   "depth": 10,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.mayfair.p0091+london.mayfair.p0110",
-   "parcels": [
-    "london.mayfair.p0091",
-    "london.mayfair.p0110"
-   ],
    "area": 390,
    "frontage": 39,
    "depth": 10,
@@ -3716,220 +3542,80 @@
    "kind": "set"
   },
   {
-   "id": "set:london.mayfair.p0150+london.mayfair.p0151",
+   "id": "set:london.southbank.p0007+london.southbank.p0008",
    "parcels": [
-    "london.mayfair.p0150",
-    "london.mayfair.p0151"
+    "london.southbank.p0007",
+    "london.southbank.p0008"
    ],
-   "area": 920,
-   "frontage": 40,
-   "depth": 23,
-   "district": "mayfair",
-   "zone": null,
-   "heightCap": 35,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.southbank.p0001+london.southbank.p0002",
-   "parcels": [
-    "london.southbank.p0001",
-    "london.southbank.p0002"
-   ],
-   "area": 600,
-   "frontage": 30,
-   "depth": 20,
+   "area": 690,
+   "frontage": 46,
+   "depth": 15,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "set"
   },
   {
-   "id": "set:london.southbank.p0019+london.southbank.p0020",
+   "id": "set:london.southbank.p0012+london.southbank.p0013",
    "parcels": [
-    "london.southbank.p0019",
-    "london.southbank.p0020"
+    "london.southbank.p0012",
+    "london.southbank.p0013"
    ],
-   "area": 558,
-   "frontage": 31,
-   "depth": 18,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.southbank.p0034+london.southbank.p0035",
-   "parcels": [
-    "london.southbank.p0034",
-    "london.southbank.p0035"
-   ],
-   "area": 620,
-   "frontage": 31,
-   "depth": 20,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.southbank.p0038+london.southbank.p0039",
-   "parcels": [
-    "london.southbank.p0038",
-    "london.southbank.p0039"
-   ],
-   "area": 640,
-   "frontage": 32,
-   "depth": 20,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.southbank.p0045+london.southbank.p0046",
-   "parcels": [
-    "london.southbank.p0045",
-    "london.southbank.p0046"
-   ],
-   "area": 864,
+   "area": 828,
    "frontage": 36,
-   "depth": 24,
+   "depth": 23,
    "district": "southbank",
    "zone": null,
    "heightCap": 80,
    "kind": "set"
   },
   {
-   "id": "set:london.southbank.p0046+london.southbank.p0047",
+   "id": "set:london.southbank.p0013+london.southbank.p0014",
    "parcels": [
-    "london.southbank.p0046",
-    "london.southbank.p0047"
+    "london.southbank.p0013",
+    "london.southbank.p0014"
    ],
-   "area": 888,
-   "frontage": 37,
-   "depth": 24,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.southbank.p0047+london.southbank.p0048",
-   "parcels": [
-    "london.southbank.p0047",
-    "london.southbank.p0048"
-   ],
-   "area": 768,
-   "frontage": 32,
-   "depth": 24,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.southbank.p0086+london.southbank.p0087",
-   "parcels": [
-    "london.southbank.p0086",
-    "london.southbank.p0087"
-   ],
-   "area": 544,
-   "frontage": 32,
-   "depth": 17,
-   "district": "southbank",
-   "zone": null,
-   "heightCap": 80,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.westend.p0073+london.westend.p0080",
-   "parcels": [
-    "london.westend.p0073",
-    "london.westend.p0080"
-   ],
-   "area": 330,
+   "area": 759,
    "frontage": 33,
-   "depth": 10,
-   "district": "westend",
+   "depth": 23,
+   "district": "southbank",
    "zone": null,
-   "heightCap": 40,
+   "heightCap": 80,
    "kind": "set"
   },
   {
-   "id": "set:london.westend.p0075+london.westend.p0087",
+   "id": "set:london.southbank.p0031+london.southbank.p0032",
    "parcels": [
-    "london.westend.p0075",
-    "london.westend.p0087"
+    "london.southbank.p0031",
+    "london.southbank.p0032"
    ],
-   "area": 420,
-   "frontage": 42,
-   "depth": 10,
-   "district": "westend",
+   "area": 1015,
+   "frontage": 35,
+   "depth": 29,
+   "district": "southbank",
    "zone": null,
-   "heightCap": 40,
+   "heightCap": 80,
    "kind": "set"
   },
   {
-   "id": "set:london.westend.p0080+london.westend.p0089",
+   "id": "set:london.southres.p0137+london.southres.p0138",
    "parcels": [
-    "london.westend.p0080",
-    "london.westend.p0089"
+    "london.southres.p0137",
+    "london.southres.p0138"
    ],
-   "area": 380,
-   "frontage": 38,
-   "depth": 10,
-   "district": "westend",
+   "area": 490,
+   "frontage": 35,
+   "depth": 14,
+   "district": "southres",
    "zone": null,
    "heightCap": 40,
    "kind": "set"
   },
   {
-   "id": "set:london.westend.p0087+london.westend.p0094",
+   "id": "set:london.westend.p0084+london.westend.p0095",
    "parcels": [
-    "london.westend.p0087",
-    "london.westend.p0094"
-   ],
-   "area": 420,
-   "frontage": 42,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.westend.p0089+london.westend.p0101",
-   "parcels": [
-    "london.westend.p0089",
-    "london.westend.p0101"
-   ],
-   "area": 380,
-   "frontage": 38,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.westend.p0094+london.westend.p0104",
-   "parcels": [
-    "london.westend.p0094",
-    "london.westend.p0104"
-   ],
-   "area": 380,
-   "frontage": 38,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.westend.p0101+london.westend.p0109",
-   "parcels": [
-    "london.westend.p0101",
-    "london.westend.p0109"
+    "london.westend.p0084",
+    "london.westend.p0095"
    ],
    "area": 340,
    "frontage": 34,
@@ -3940,10 +3626,10 @@
    "kind": "set"
   },
   {
-   "id": "set:london.westend.p0104+london.westend.p0115",
+   "id": "set:london.westend.p0095+london.westend.p0102",
    "parcels": [
-    "london.westend.p0104",
-    "london.westend.p0115"
+    "london.westend.p0095",
+    "london.westend.p0102"
    ],
    "area": 390,
    "frontage": 39,
@@ -3954,24 +3640,10 @@
    "kind": "set"
   },
   {
-   "id": "set:london.westend.p0115+london.westend.p0122",
+   "id": "set:london.westend.p0096+london.westend.p0103",
    "parcels": [
-    "london.westend.p0115",
-    "london.westend.p0122"
-   ],
-   "area": 350,
-   "frontage": 35,
-   "depth": 10,
-   "district": "westend",
-   "zone": null,
-   "heightCap": 40,
-   "kind": "set"
-  },
-  {
-   "id": "set:london.westend.p0122+london.westend.p0134",
-   "parcels": [
-    "london.westend.p0122",
-    "london.westend.p0134"
+    "london.westend.p0096",
+    "london.westend.p0103"
    ],
    "area": 330,
    "frontage": 33,
@@ -3982,17 +3654,45 @@
    "kind": "set"
   },
   {
-   "id": "set:london.westend.p0123+london.westend.p0135",
+   "id": "set:london.westend.p0102+london.westend.p0116",
    "parcels": [
-    "london.westend.p0123",
-    "london.westend.p0135"
+    "london.westend.p0102",
+    "london.westend.p0116"
    ],
-   "area": 350,
-   "frontage": 35,
+   "area": 470,
+   "frontage": 47,
    "depth": 10,
    "district": "westend",
    "zone": null,
    "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.westend.p0103+london.westend.p0110",
+   "parcels": [
+    "london.westend.p0103",
+    "london.westend.p0110"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "westend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:london.westres.p0146+london.westres.p0147",
+   "parcels": [
+    "london.westres.p0146",
+    "london.westres.p0147"
+   ],
+   "area": 611,
+   "frontage": 47,
+   "depth": 13,
+   "district": "westres",
+   "zone": null,
+   "heightCap": 35,
    "kind": "set"
   }
  ]

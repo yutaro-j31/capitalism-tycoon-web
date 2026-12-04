@@ -1,0 +1,30 @@
+{
+ "ok": false,
+ "partialOk": false,
+ "partial": false,
+ "summary": {
+  "tests": 286,
+  "成功": 277,
+  "失敗": 1,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "expected": {
+  "tests": 286,
+  "成功": 280,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [
+  "step qa6c exited with 1",
+  "missing test: qa3 nav[desktop] world map → (London not built: stays) → Tokyo, camera restored",
+  "missing test: qa3 nav[iphone] world map → (London not built: stays) → Tokyo, camera restored",
+  "qa6c Q12: 失敗, the manifest expects 成功",
+  "qa6c Q12: 失敗 is not on the allow-list",
+  "unknown test (not in the manifest): qa3 nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored 成功",
+  "unknown test (not in the manifest): qa3 nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored 成功"
+ ],
+ "run": "shots/v6c/runs/fast-1",
+ "checkedAt": "2026-12-04T21:57:13.166Z"
+}

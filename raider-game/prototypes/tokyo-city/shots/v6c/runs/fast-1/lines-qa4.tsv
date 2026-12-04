@@ -31,3 +31,7 @@
 420.691	PASS ENG-errors eng: JS エラーなし []
 502.528	PASS NAV-01 施設→機能→戻る、検索・通知 {"desktop":{"searchHits":7,"selectedAfterSearch":{"pid":"tokyo.shitamachi.p0165","vacant":true},"btns":["land.info","land.buy:locked"
 560.446	PASS IX-01 縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし {"portrait":{"drag":true,"pinch":true,"rotate":true,"tapAfterCancel":true,"landMark
+1555.946	PASS PERF-01 既存都市＋新築＋複数工事 {"bench":[{"label":"baseline","view":"overview","tris":282383,"calls":128,"msPerFrameSW":4.9},{"label":"baseline","view":"mid","tris":
+1555.946	NOTRUN PERF-02 実機iPhone/iPad "実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照"
+1555.947	PASS PERF-errors perf: JS エラーなし []
+1556.056	PASS NET ネットワーク要求なし（オフライン単一ファイル） []

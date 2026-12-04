@@ -1,0 +1,1410 @@
+{
+ "section": "long",
+ "when": "2026-12-04T21:55:38.717Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "87c98176c470cc2e66f6f3ddd2f29d3337aa3781c585e864346787cf66cabb3b",
+ "mapSha": "592cd9ecb0f656e73fe9e0c77e60e7fd7debe87874b225e58610828aa7056979",
+ "results": [
+  {
+   "id": "P08",
+   "name": "長期（5 seed × 52/156/520 週、E04 と同じ操作を東京・NY・香港の 3 都市で）：各都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝表の写しからの全再計算（全都市）、履歴 1,000 件以内、セーブは地図ごと保存（退避なし）、経済は 6A の隔離コピーと同一",
+   "status": "成功",
+   "detail": {
+    "worst": {
+     "tyo": 1,
+     "nyc": 1,
+     "hkg": 1
+    },
+    "econSameAsBefore": true,
+    "bad": 0,
+    "maxSaveBytes": 985275,
+    "evicted": 0,
+    "scratchSame": {
+     "true": 5,
+     "false": 10
+    },
+    "badRows": [],
+    "perSeed": {
+     "777": {
+      "ops": {
+       "buys": {
+        "tyo": 13,
+        "nyc": 13,
+        "hkg": 11
+       },
+       "starts": {
+        "tyo": 34,
+        "nyc": 92,
+        "hkg": 11
+       }
+      },
+      "sec": 140,
+      "saveMs": {
+       "p50": 17.4,
+       "p95": 40.2
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 575793,
+        "mapBytes": 7744,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 795853,
+        "mapBytes": 15517,
+        "mapMode": "full",
+        "tyo": {
+         "n": 13,
+         "placed": 13,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 3,
+           "placed": 3
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 8
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 13,
+         "placed": 13,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 5,
+           "placed": 5
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 1
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 872931,
+        "mapBytes": 17504,
+        "mapMode": "full",
+        "tyo": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 11
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 12,
+         "placed": 12,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "ind": {
+           "n": 3,
+           "placed": 3
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 2
+        }
+       }
+      ]
+     },
+     "2468": {
+      "ops": {
+       "buys": {
+        "tyo": 13,
+        "nyc": 13,
+        "hkg": 12
+       },
+       "starts": {
+        "tyo": 111,
+        "nyc": 83,
+        "hkg": 12
+       }
+      },
+      "sec": 169,
+      "saveMs": {
+       "p50": 17.4,
+       "p95": 39.9
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 579807,
+        "mapBytes": 7673,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 871422,
+        "mapBytes": 16042,
+        "mapMode": "full",
+        "tyo": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 9
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 7
+         },
+         "unplaced": [],
+         "hist": 1
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 898343,
+        "mapBytes": 17349,
+        "mapMode": "full",
+        "tyo": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 7,
+           "placed": 7
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 11
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 13,
+         "placed": 13,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 3,
+           "placed": 3
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 2
+        }
+       }
+      ]
+     },
+     "9001": {
+      "ops": {
+       "buys": {
+        "tyo": 13,
+        "nyc": 13,
+        "hkg": 12
+       },
+       "starts": {
+        "tyo": 111,
+        "nyc": 111,
+        "hkg": 89
+       }
+      },
+      "sec": 196,
+      "saveMs": {
+       "p50": 16.7,
+       "p95": 36.4
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 555432,
+        "mapBytes": 7891,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 804462,
+        "mapBytes": 16078,
+        "mapMode": "full",
+        "tyo": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 9
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 7
+         },
+         "unplaced": [],
+         "hist": 1
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 974807,
+        "mapBytes": 18066,
+        "mapMode": "full",
+        "tyo": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 11
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 13,
+         "placed": 13,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 3,
+           "placed": 3
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 2
+        }
+       }
+      ]
+     },
+     "12345": {
+      "ops": {
+       "buys": {
+        "tyo": 13,
+        "nyc": 13,
+        "hkg": 13
+       },
+       "starts": {
+        "tyo": 16,
+        "nyc": 16,
+        "hkg": 16
+       }
+      },
+      "sec": 113,
+      "saveMs": {
+       "p50": 17.9,
+       "p95": 39.9
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 572442,
+        "mapBytes": 7890,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 878531,
+        "mapBytes": 16215,
+        "mapMode": "full",
+        "tyo": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 9
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 7
+         },
+         "unplaced": [],
+         "hist": 1
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 985275,
+        "mapBytes": 19381,
+        "mapMode": "full",
+        "tyo": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 11
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 7
+         },
+         "unplaced": [],
+         "hist": 3
+        }
+       }
+      ]
+     },
+     "31337": {
+      "ops": {
+       "buys": {
+        "tyo": 13,
+        "nyc": 13,
+        "hkg": 12
+       },
+       "starts": {
+        "tyo": 89,
+        "nyc": 89,
+        "hkg": 12
+       }
+      },
+      "sec": 140,
+      "saveMs": {
+       "p50": 14.8,
+       "p95": 31.6
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 562252,
+        "mapBytes": 7602,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 855687,
+        "mapBytes": 16067,
+        "mapMode": "full",
+        "tyo": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 9
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 14,
+         "placed": 14,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 7
+         },
+         "unplaced": [],
+         "hist": 1
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 876856,
+        "mapBytes": 17278,
+        "mapMode": "full",
+        "tyo": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 7,
+           "placed": 7
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 3,
+          "3": 10
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "nyc": {
+         "n": 15,
+         "placed": 15,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 7,
+           "placed": 7
+          },
+          "ind": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 4,
+          "3": 11
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "hkg": {
+         "n": 13,
+         "placed": 13,
+         "byZone": {
+          "com": {
+           "n": 4,
+           "placed": 4
+          },
+          "res": {
+           "n": 6,
+           "placed": 6
+          },
+          "ind": {
+           "n": 3,
+           "placed": 3
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 2
+        }
+       }
+      ]
+     }
+    },
+    "before": {
+     "777": [
+      [
+       52,
+       "65a54ceec25fdb05"
+      ],
+      [
+       156,
+       "ac4ac05002e46485"
+      ],
+      [
+       520,
+       "16a80bc3bbd2e058"
+      ]
+     ],
+     "2468": [
+      [
+       52,
+       "f1b6775b436d5a38"
+      ],
+      [
+       156,
+       "e397ede230917237"
+      ],
+      [
+       520,
+       "71d13ec120d037e0"
+      ]
+     ],
+     "9001": [
+      [
+       52,
+       "7325419049734613"
+      ],
+      [
+       156,
+       "7f2673f9c0e30a9c"
+      ],
+      [
+       520,
+       "63ad50dcbc418e65"
+      ]
+     ],
+     "12345": [
+      [
+       52,
+       "77f9cde571fd7fa0"
+      ],
+      [
+       156,
+       "16abc19bc322da4e"
+      ],
+      [
+       520,
+       "77d6e8dca8edb479"
+      ]
+     ],
+     "31337": [
+      [
+       52,
+       "589a5da928916bc6"
+      ],
+      [
+       156,
+       "7c29b5014c44e7e8"
+      ],
+      [
+       520,
+       "f42881c3bc9ecb92"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "extra": {}
+}
