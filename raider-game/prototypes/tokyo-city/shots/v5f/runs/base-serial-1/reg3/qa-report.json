@@ -1,0 +1,674 @@
+{
+ "determinism seed 7: two generations identical (parcels/buildings/facilities normalised)": {
+  "result": "成功",
+  "detail": {
+   "lots": 1321,
+   "buildings": 1096
+  }
+ },
+ "interference seed 7: 0": {
+  "result": "成功",
+  "detail": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 0
+  }
+ },
+ "determinism seed 1868: two generations identical (parcels/buildings/facilities normalised)": {
+  "result": "成功",
+  "detail": {
+   "lots": 1308,
+   "buildings": 1105
+  }
+ },
+ "interference seed 1868: 0": {
+  "result": "成功",
+  "detail": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 0
+  }
+ },
+ "determinism seed 424242: two generations identical (parcels/buildings/facilities normalised)": {
+  "result": "成功",
+  "detail": {
+   "lots": 1339,
+   "buildings": 1150
+  }
+ },
+ "interference seed 424242: 0": {
+  "result": "成功",
+  "detail": {
+   "road": 0,
+   "water": 0,
+   "rail": 0,
+   "overlap": 0
+  }
+ },
+ "seed changes the city (1868 vs 7 differ)": {
+  "result": "成功"
+ },
+ "crossings": {
+  "rails": [
+   {
+    "id": "A",
+    "deck": 9,
+    "why": "高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"
+   },
+   {
+    "id": "B",
+    "deck": 9,
+    "why": "高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"
+   }
+  ],
+  "expressway": {
+   "y": 12,
+   "why": "首都高（河川上・護岸沖の橋脚）"
+  },
+  "decks": [
+   {
+    "name": "渋谷駅西口デッキ",
+    "y": 6.5,
+    "why": "歩行者デッキ（車道の上 6.5 m、足元の敷地は予約済み）"
+   },
+   {
+    "name": "渋谷駅南デッキ",
+    "y": 6.5,
+    "why": "歩行者デッキ（車道の上 6.5 m、足元の敷地は予約済み）"
+   },
+   {
+    "name": "宮益坂デッキ",
+    "y": 6.5,
+    "why": "歩行者デッキ（車道の上 6.5 m、足元の敷地は予約済み）"
+   }
+  ],
+  "bridges": "道路が水面を渡る区間は橋（桁と欄干、長い区間は橋脚）"
+ },
+ "intentional bridges/viaducts recorded with heights": {
+  "result": "成功",
+  "detail": {
+   "rails": [
+    {
+     "id": "A",
+     "deck": 9,
+     "why": "高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"
+    },
+    {
+     "id": "B",
+     "deck": 9,
+     "why": "高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"
+    }
+   ],
+   "expressway": {
+    "y": 12,
+    "why": "首都高（河川上・護岸沖の橋脚）"
+   },
+   "decks": [
+    {
+     "name": "渋谷駅西口デッキ",
+     "y": 6.5,
+     "why": "歩行者デッキ（車道の上 6.5 m、足元の敷地は予約済み）"
+    },
+    {
+     "name": "渋谷駅南デッキ",
+     "y": 6.5,
+     "why": "歩行者デッキ（車道の上 6.5 m、足元の敷地は予約済み）"
+    },
+    {
+     "name": "宮益坂デッキ",
+     "y": 6.5,
+     "why": "歩行者デッキ（車道の上 6.5 m、足元の敷地は予約済み）"
+    }
+   ],
+   "bridges": "道路が水面を渡る区間は橋（桁と欄干、長い区間は橋脚）"
+  }
+ },
+ "facade UV not stretched (window bay ≤ 6 m, floor ≤ 5 m)": {
+  "result": "成功",
+  "detail": {
+   "maxBayM": 4.48,
+   "maxFloorM": 5,
+   "edges": 35184
+  }
+ },
+ "gen no JS errors": {
+  "result": "成功",
+  "detail": []
+ },
+ "nav[desktop] hq: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "経営（グループ）",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[desktop] exchange: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "株式取引",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[desktop] bank: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "融資・借入",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[desktop] company: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "企業詳細",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[desktop] realestate: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "物件一覧",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[desktop] search → facility": {
+  "result": "成功"
+ },
+ "nav[desktop] favourite listed in search": {
+  "result": "成功"
+ },
+ "nav[desktop] notification → facility": {
+  "result": "成功"
+ },
+ "nav[desktop] locked function via search shows the unlock condition (no bypass)": {
+  "result": "成功",
+  "detail": {
+   "lockedRow": "🔒 買収（TOB）試作（モック接続）",
+   "ms": 1926
+  }
+ },
+ "nav[desktop] intent sent directly is refused by the economy gate": {
+  "result": "成功",
+  "detail": "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+ },
+ "nav[desktop] world map → (London not built: stays) → Tokyo, camera restored": {
+  "result": "成功"
+ },
+ "nav[desktop] no JS errors": {
+  "result": "成功",
+  "detail": []
+ },
+ "nav[iphone] hq: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "経営（グループ）",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[iphone] exchange: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "株式取引",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[iphone] bank: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "融資・借入",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[iphone] company: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "企業詳細",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[iphone] realestate: building→panel→function→back→close restores camera & selection": {
+  "result": "成功",
+  "detail": {
+   "panel": true,
+   "fsOpen": "物件一覧",
+   "backPanel": true,
+   "sameSel": true,
+   "closed": true,
+   "camRestored": true
+  }
+ },
+ "nav[iphone] selected building stays visible above the bottom sheet": {
+  "result": "成功",
+  "detail": {
+   "buildingY": 136,
+   "sheetTop": 283
+  }
+ },
+ "nav[iphone] search → facility": {
+  "result": "成功"
+ },
+ "nav[iphone] favourite listed in search": {
+  "result": "成功"
+ },
+ "nav[iphone] notification → facility": {
+  "result": "成功"
+ },
+ "nav[iphone] locked function via search shows the unlock condition (no bypass)": {
+  "result": "成功",
+  "detail": {
+   "lockedRow": "🔒 買収（TOB）試作（モック接続）",
+   "ms": 1038
+  }
+ },
+ "nav[iphone] intent sent directly is refused by the economy gate": {
+  "result": "成功",
+  "detail": "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+ },
+ "nav[iphone] world map → (London not built: stays) → Tokyo, camera restored": {
+  "result": "成功"
+ },
+ "nav[iphone] no JS errors": {
+  "result": "成功",
+  "detail": []
+ },
+ "econ: acquisition (TOB) → owner group, logo becomes the group sign": {
+  "result": "成功",
+  "detail": {
+   "ok": true,
+   "applied": 2,
+   "parent": "ent.player",
+   "logo": {
+    "color": "#c9a227",
+    "mark": "キ",
+    "id": "ent.player"
+   }
+  }
+ },
+ "econ: property purchase → owner changes": {
+  "result": "成功",
+  "detail": {
+   "ok": true,
+   "owner": "ent.player"
+  }
+ },
+ "econ: failed purchase changes nothing (map and cash)": {
+  "result": "成功",
+  "detail": {
+   "ok": false,
+   "error": "現金が足りません（必要 100000億円）",
+   "unchanged": true
+  }
+ },
+ "econ: duplicate events are applied once": {
+  "result": "成功",
+  "detail": {
+   "dup": {
+    "reapplied": 0
+   },
+   "dup2": [
+    1,
+    0
+   ]
+  }
+ },
+ "econ: store open / close": {
+  "result": "成功",
+  "detail": {
+   "store": {
+    "ok": true,
+    "fid": "store:0004",
+    "brand": {
+     "brand": "キャピタリア・カフェ",
+     "color": "#1f7a5a",
+     "open": true,
+     "facilityId": "store:0004"
+    }
+   },
+   "close": {
+    "ok": true,
+    "open": false,
+    "listed": 0
+   }
+  }
+ },
+ "econ: HQ relocation": {
+  "result": "成功",
+  "detail": {
+   "ok": true,
+   "from": "tokyo.marunouchi.p0006",
+   "to": "tokyo.shinjuku.p0018"
+  }
+ },
+ "econ: construction → completion after 2 weeks (same parcel)": {
+  "result": "成功",
+  "detail": {
+   "ok": true,
+   "during": "construction/construction",
+   "after": "null/tower/30",
+   "sameBuildingIdDuringAndAfter": true,
+   "parcelKept": true,
+   "owner": "ent.player"
+  }
+ },
+ "econ: sale → owner changes away from player": {
+  "result": "成功",
+  "detail": {
+   "ok": true,
+   "owner": "ent.re.kyobashi"
+  }
+ },
+ "econ: state survives style / time / quality changes": {
+  "result": "成功"
+ },
+ "econ: state survives city re-entry from the world map": {
+  "result": "成功"
+ },
+ "econ: state survives WebGL context loss": {
+  "result": "成功"
+ },
+ "test state isolated from normal play (separate storage key)": {
+  "result": "成功",
+  "detail": "ok"
+ },
+ "econ no JS errors": {
+  "result": "成功",
+  "detail": []
+ },
+ "perf": {
+  "v-A-day-overview": {
+   "tris": 276613,
+   "calls": 129
+  },
+  "v-A-day-mid": {
+   "tris": 284216,
+   "calls": 124
+  },
+  "v-A-day-max": {
+   "tris": 303944,
+   "calls": 72
+  },
+  "v-B-day-overview": {
+   "tris": 282383,
+   "calls": 129
+  },
+  "v-B-day-mid": {
+   "tris": 289646,
+   "calls": 124
+  },
+  "v-B-day-max": {
+   "tris": 309004,
+   "calls": 71
+  },
+  "v-B-dusk-overview": {
+   "tris": 282383,
+   "calls": 129
+  },
+  "v-B-dusk-mid": {
+   "tris": 289646,
+   "calls": 124
+  },
+  "v-B-dusk-max": {
+   "tris": 309004,
+   "calls": 71
+  },
+  "v-B-night-overview": {
+   "tris": 282383,
+   "calls": 129
+  },
+  "v-B-night-mid": {
+   "tris": 289646,
+   "calls": 124
+  },
+  "v-B-night-max": {
+   "tris": 309004,
+   "calls": 71
+  },
+  "v-C-day-overview": {
+   "tris": 286265,
+   "calls": 127
+  },
+  "v-C-day-mid": {
+   "tris": 259542,
+   "calls": 122
+  },
+  "v-C-day-max": {
+   "tris": 228496,
+   "calls": 71
+  },
+  "d-marunouchi": {
+   "tris": 288152,
+   "calls": 138
+  },
+  "d-nihonbashi": {
+   "tris": 266633,
+   "calls": 119
+  },
+  "d-ginza": {
+   "tris": 212312,
+   "calls": 101
+  },
+  "d-shibuya": {
+   "tris": 285818,
+   "calls": 125
+  },
+  "d-shinjuku": {
+   "tris": 414890,
+   "calls": 137
+  },
+  "d-bay": {
+   "tris": 94085,
+   "calls": 95
+  },
+  "d-tama": {
+   "tris": 198286,
+   "calls": 102
+  },
+  "lm-tokyoTower": {
+   "tris": 236432,
+   "calls": 148
+  },
+  "lm-skytree": {
+   "tris": 169721,
+   "calls": 112
+  },
+  "lm-tocho": {
+   "tris": 245236,
+   "calls": 136
+  },
+  "lm-tokyoStation": {
+   "tris": 327176,
+   "calls": 95
+  },
+  "lm-rainbow": {
+   "tris": 134015,
+   "calls": 115
+  },
+  "edge-west": {
+   "tris": 194822,
+   "calls": 98
+  },
+  "edge-north": {
+   "tris": 175821,
+   "calls": 116
+  }
+ },
+ "visual matrix rendered (A/B/C, day/dusk/night, overview/mid/max, 7 districts, 5 landmarks, edges)": {
+  "result": "成功",
+  "detail": 29
+ },
+ "budgets in every captured view (overview/mid ≤300k, all ≤500k, calls ≤150)": {
+  "result": "成功",
+  "detail": []
+ },
+ "vis no JS errors": {
+  "result": "成功",
+  "detail": []
+ },
+ "no horizontal overflow portrait-iphone": {
+  "result": "成功",
+  "detail": {
+   "sw": 390,
+   "cw": 390
+  }
+ },
+ "portrait overview frames the city (most towers on screen, not a small diamond)": {
+  "result": "成功",
+  "detail": {
+   "tall": 51,
+   "onScreen": 40
+  }
+ },
+ "no horizontal overflow landscape-iphone": {
+  "result": "成功",
+  "detail": {
+   "sw": 844,
+   "cw": 844
+  }
+ },
+ "no horizontal overflow ipad": {
+  "result": "成功",
+  "detail": {
+   "sw": 820,
+   "cw": 820
+  }
+ },
+ "resources": {
+  "start": {
+   "geo": 422,
+   "tex": 3,
+   "prog": 13,
+   "heapMB": 240
+  },
+  "afterSelect100": {
+   "geo": 422,
+   "tex": 3,
+   "prog": 13,
+   "heapMB": 196
+  },
+  "afterStyle20": {
+   "geo": 130,
+   "tex": 4,
+   "prog": 13,
+   "heapMB": 336
+  },
+  "afterReentry5": {
+   "geo": 130,
+   "tex": 4,
+   "prog": 13,
+   "heapMB": 197
+  }
+ },
+ "resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries": {
+  "result": "成功",
+  "detail": {
+   "start": {
+    "geo": 422,
+    "tex": 3,
+    "prog": 13,
+    "heapMB": 240
+   },
+   "afterSelect100": {
+    "geo": 422,
+    "tex": 3,
+    "prog": 13,
+    "heapMB": 196
+   },
+   "afterStyle20": {
+    "geo": 130,
+    "tex": 4,
+    "prog": 13,
+    "heapMB": 336
+   },
+   "afterReentry5": {
+    "geo": 130,
+    "tex": 4,
+    "prog": 13,
+    "heapMB": 197
+   }
+  }
+ },
+ "res no JS errors": {
+  "result": "成功",
+  "detail": []
+ },
+ "bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts": {
+  "result": "成功",
+  "detail": [
+   "全景表示:2.3/1.4",
+   "中距離表示:2.2/1",
+   "最大ズーム:3/1.5",
+   "都市内の連続移動:2.7/1.1",
+   "カメラの連続回転:2.4/1.1",
+   "ランドマークへのフォーカス:2/1.3",
+   "建物の選択と解除:2.3/1.4",
+   "更地の選択（Phase 4）:3.1/1.7",
+   "複数工事＋週ごとの更新（Phase 4・試作の経済）:3.1/1",
+   "昼夜の切り替え:2.1/1.1"
+  ]
+ },
+ "bench: idle test shows render suppression (few renders while idle)": {
+  "result": "成功",
+  "detail": {
+   "id": "idle",
+   "name": "アイドル（操作なし・描画抑制あり）",
+   "idle": true,
+   "renderedFrames": 1,
+   "seconds": 1.6,
+   "rendersPerSec": 0.61,
+   "geometries": 348,
+   "textures": 3
+  }
+ },
+ "bench: no estimated temperature / GPU memory": {
+  "result": "成功"
+ },
+ "bench no JS errors": {
+  "result": "成功",
+  "detail": []
+ },
+ "no network requests (offline single file)": {
+  "result": "成功",
+  "detail": []
+ },
+ "iPhone / iPad on-device FPS, heat, memory": {
+  "result": "未検証",
+  "detail": "実機が使えないため未検証（実機検証モードで計測できる）"
+ }
+}

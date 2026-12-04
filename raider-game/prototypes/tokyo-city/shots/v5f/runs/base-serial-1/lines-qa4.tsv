@@ -1,0 +1,37 @@
+8.265	parcels {"fin":"tokyo.marunouchi.p0010","com":"tokyo.ginza.p0077","kanda":"tokyo.shitamachi.p0165","res":"tokyo.tama.p0283","pa":"tokyo.tama.p0485","pb":"tokyo.
+31.179	PASS LAND-01 建物のない売却可能な敷地をタップ {"parcels":[{"pid":"tokyo.marunouchi.p0010","focus":true,"sel":"tokyo.marunouchi.p0010","buildingId":null,"vacant":true,"panelHasS
+31.189	PASS LAND-02 道路・公園・水域・非売却地 {"pidB":"tokyo.nihonbashi.p0036","tries":{"building":null,"buyNoSite":false,"buyBuildingAsSite":false,"startNoDev":false,"splitBuildi
+39.062	PASS LAND-03 更地取得・権利調査 {"phaseBeforeBuy":"none","buy":{"ok":true,"applied":1,"phase":"dd","owner":"ent.player","paid":32.81},"startDuringDD":{"ok":false,"error"
+39.063	PASS LAND-04 資金不足・ロック・用途違反 {"lock":{"ok":false,"error":"投資部と不動産の機能が必要です（本社に投資部門を置き、「大株主」の段階で不動産が解放されます）","mapSame":true,"cashSame":true,"econSame":true,"phase":
+44.756	PASS LAND-05 建設プレビュー→取消 {"plan":{"gfa":11827,"cost":65.05,"weeks":123},"fit":{"ok":true,"capped":false,"typeAdjusted":false,"wantType":"office","type":"office",
+46.095	setup {"topUp":"モックの現金に +400億（テスト用。複数案件を同時に走らせるため）","buy_kanda":true,"buy_bay":true,"fit":{"fin":{"ok":true,"capped":false,"typeAdjusted":false,"wantType":"offi
+193.293	PASS LAND-06 更地から3種類以上の許容用途を着工・竣工 {"setup":{"topUp":"モックの現金に +400億（テスト用。複数案件を同時に走らせるため）","buy_kanda":true,"buy_bay":true,"fit":{"fin":{"ok":true,"capped":false,
+193.294	PASS LAND-07 工事段階の更新 {"seen":["found","frame","finish","done"],"samplesFin":[["build","found",0.008],["build","found",0.114],["build","found",0.211],["build","f
+193.295	PASS LAND-08 資金不足の工事中断→再開 {"before":{"prog":0.0909090909090909,"done":69,"cash":50129193749.34012},"during":[{"phase":"halt","prog":0.0909090909090909,"done":70
+200.201	PASS LAND-12 竣工物件を選択・保有/売却 {"prop":true,"sell":true,"cashUp":13.36,"after":{"phase":"sold","owner":"ent.buyer","prop":false},"kanda":{"phase":"sold","owner":"en
+200.208	PASS LAND-18 建設完了後の施設入口・看板 {"type":"office","links":["site:Ltyomarunouchi_p0010","dev:1","prop:D1"],"stores":[],"fns":["land.info","land.qa"],"panel":"\n    開発用
+200.215	PASS LAND-09 同じイベントの再送・順序逆転・旧世代 {"planEvents":0,"replaySame":0,"olderAcked":5,"olderNote":"古い rev は受理済み（eventId を記録）として扱い、状態は変えない","olderRejected":0,"after":"un
+207.500	PASS LAND-13 解体→更地→再建設（QA限定） {"bid0":"B:tokyo.marunouchi.p0010:1","demolish":{"ok":true,"pid":"tokyo.marunouchi.p0010","phase":"land","bid":null,"type":"vacant"
+213.278	PASS LAND-14 隣接更地の統合→大型建設 {"adj":true,"merge":true,"mid":"tokyo.tama.t1","area":{"a":315,"b":315,"merged":630,"econ":630},"retired":[true,true],"neighboursSame"
+220.205	PASS LAND-15 更地分割→一方に建設（QA限定） {"canSplit":{"ok":true,"error":null},"split":true,"parent":{"retired":true,"successors":["tokyo.ginza.t2","tokyo.ginza.t3"]},"chil
+220.328	PASS LAND-16 不正な分割/統合・非隣接 {"splitMerged":{"ok":false,"error":"未着工の保有地（権利調査済み）だけ分筆できます（QA）","mapSame":true,"econSame":true},"splitWithoutMapOk":{"ok":false,"erro
+221.303	PASS LAND-17 斜面・水際・鉄道・狭小敷地 {"check":{"road":0,"water":0,"rail":0,"overlap":0},"narrow":{"area":224,"w":16,"d":14,"built":"commercial","fit":{"ok":true,"bw":16,"
+222.014	PASS LAND-19 複数都市/同時案件・個人/法人所有 {"devs":[{"id":1,"site":"Ltyomarunouchi_p0010","own":"P","st":"done"},{"id":2,"site":"Ltyoshitamachi_p0165","own":"P","st":"sold"
+226.315	PASS LAND-22 地面師詐欺等の経済側での権利取消 {"before":"land","fraudReq":true,"fraudEvent":[{"parcels":["tokyo.tama.p0283"],"gone":true,"lost":1.51}],"after":{"target":"tokyo.
+226.568	PASS LAND-23 地図イベント適用失敗・再同期 {"rejected":[{"eventId":"bad-1","reason":"unknown-parcel"}],"econSame":true,"lostOk":true,"mapBefore":"land","econNow":"build","resy
+238.993	PASS LAND-11 A/B/C・昼夕夜・LOD・都市再入場 {"steps":{"styleA":true,"styleC":true,"styleB":true,"time":true,"lod":true,"reentry":true}}
+258.317	PASS LAND-10 着工中/中断中/完成後の保存・再読込 {"before":[{"id":"tokyo.ginza.t3","phase":"build","bid":"B:tokyo.ginza.t3:1","owner":"ent.player","prog":0.10344827586206898,"aa
+264.670	PASS LAND-20 連続建設・解体・分割/統合の負荷 {"growthGeo":0,"markerDelta":0,"cycles":[{"bid":"B:tokyo.marunouchi.p0010:3","geo":104,"tex":4,"prog":14,"markers":24,"heapMB":236
+268.617	PASS LAND-21 保存した旧版地図からの移行 {"v1":{"migratedNote":true,"layoutNote":true,"v":2,"ownerBefore":null,"ghostKept":true,"unplaced":["tokyo.ghost.p9999"],"ghostRendere
+268.618	PASS LAND-errors land: JS エラーなし []
+318.687	PASS ENG-01 同じプロファイル・複数シード {"tokyo:1868":{"same":true,"idsStable":true,"uniqueIds":true,"check":{"road":0,"water":0,"rail":0,"overlap":0},"lots":1308,"len":1413
+322.706	PASS ENG-02 左側通行と右側通行 {"drives":["left","right"],"lanePairs":102,"laneOpposite":102,"busPairs":22,"busOpposite":22,"sampleL":[{"k":"r0:1:general","off":1.63},{"
+370.181	PASS ENG-03 急斜面・不規則道路・回転格子 {"qa-ny":{"profile":{"ok":true,"errors":[],"name":"QA: NY風（右側通行・回転グリッド）"},"drive":"right","curves":20,"junctions":null,"walls":{"runs
+370.183	PASS ENG-04 東京景観・既存API・旧試作セーブ {"total":63,"pass":62,"fail":[],"unverified":["iPhone / iPad on-device FPS, heat, memory"]}
+370.184	PASS ENG-errors eng: JS エラーなし []
+450.554	PASS NAV-01 施設→機能→戻る、検索・通知 {"desktop":{"searchHits":7,"selectedAfterSearch":{"pid":"tokyo.shitamachi.p0165","vacant":true},"btns":["land.info","land.buy:locked"
+498.337	PASS IX-01 縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし {"portrait":{"drag":true,"pinch":true,"rotate":true,"tapAfterCancel":true,"landMark
+2120.562	PASS PERF-01 既存都市＋新築＋複数工事 {"bench":[{"label":"baseline","view":"overview","tris":282383,"calls":128,"msPerFrameSW":2.6},{"label":"baseline","view":"mid","tris":
+2120.563	NOTRUN PERF-02 実機iPhone/iPad "実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照"
+2120.564	PASS PERF-errors perf: JS エラーなし []
+2120.569	PASS NET ネットワーク要求なし（オフライン単一ファイル） []
