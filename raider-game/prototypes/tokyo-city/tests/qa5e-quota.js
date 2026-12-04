@@ -97,8 +97,10 @@ module.exports = async function quotaSection(browser, H) {
     await stepN(p, 1); const tA = await tight(p); await save(p); const A = await genOf(p), sA = await status(p), kA = await keys(p); await p.evaluate(() => window.__q.off());
     await stepN(p, 1); const rsBefore = (await econ(p)).rs; await p.evaluate(() => window.__q.log()); const setup = await failB(p, K); let threw = null, qlog = [], saved = null;
     const histBefore = await p.evaluate(() => { const m = window.__atlas.S.map; return m && m.alloc && m.alloc.tyo ? (m.alloc.tyo.history || []).length : null; });
-    try { [saved, qlog] = await p.evaluate(() => { const r = window.__atlas.save(); return [r, window.__q.log()]; }); } catch (e) { threw = String(e).slice(0, 120); }
-    const sB = await status(p), kB = await keys(p), B = await genOf(p), tB = await toast(p), rsAfter = (await econ(p)).rs;
+    /* Phase 6A (F2-03 root cause): rev85 retries a failed save every 2 s (setInterval). The status is read in the SAME synchronous call as the save, so a retry
+       can never replace the result under test (on a loaded machine the next round-trip came after the retry: shots/v5f/runs/fast-final-2, docs/PHASE6A.md §6) */
+    let sB0 = null; try { [saved, qlog, sB0] = await p.evaluate(() => { const r = window.__atlas.save(); return [r, window.__q.log(), window.__atlasMap.status()]; }); } catch (e) { threw = String(e).slice(0, 120); }
+    const sB = sB0 || await status(p), kB = await keys(p), B = await genOf(p), tB = await toast(p), rsAfter = (await econ(p)).rs;
     const xB = await p.evaluate(() => { const w = document.getElementById('b5warn'), S = window.__atlas.S, m = S.map, exp = window.__atlasMap.recoveryText(), e = exp ? JSON.parse(exp) : null, body = window.__q.dump()[window.__atlas.SAVE_KEY]; let sw = null; try { sw = JSON.parse(body).week; } catch (x) {}
       return { warn: w && !w.hidden ? w.dataset.kind : null, cause: w && !w.hidden ? w.dataset.cause || null : null, warnText: w && !w.hidden ? w.textContent.slice(0, 220) : null, memMapFull: !!(m && m.alloc && !m.evicted), histMem: m && m.alloc && m.alloc.tyo ? (m.alloc.tyo.history || []).length : null, week: S.week, storedWeek: sw,
         exportWeek: e ? e.week : null, exportIsMemoryMap: !!e && JSON.stringify(e.map) === JSON.stringify(m) }; }); xB.histBefore = histBefore;
