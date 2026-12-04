@@ -677,6 +677,6 @@
     render() { if (tw) { Object.assign(camS, tw.to); tw = null; applyCam(); } for (let k = 0; k < 3; k++) { while (LM.pending) updateLOD(); renderer.render(scene, cam); LM.other = Math.max(0, renderer.info.render.triangles - LM.stats.tris); if (LODMODE !== 'chunk' || st.forceLod != null || LM.stats.tris + LM.other <= LM.target + 8000 || LM.stats.tris <= 70000) break; updateLOD(); } placeMarkers(); }, ready: false,
   };
   /* boot */
-  $('#date').textContent = dateTxt(); syncSettings(); if (PROFILE.id !== 'tokyo') $('#cityname').textContent = PROFILE.name;
+  $('#date').textContent = dateTxt(); syncSettings(); if (PROFILE.id !== 'tokyo') { $('#cityname').textContent = PROFILE.name; if (PROFILE.name.length > 3) $('.city').classList.add('long'); }
   build(st.style).then(() => { resize(); if (portrait()) { Object.assign(camS, overviewCam()); Object.assign(HOME, camS); applyCam(); } requestAnimationFrame(frame); window.__cityReady = true; }).catch(e => fatal('都市の生成に失敗しました', String(e && e.stack || e)));
 })();

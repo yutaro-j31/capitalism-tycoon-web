@@ -220,7 +220,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     let h = head;
     switch (st.id) {
       case 'land.info': {
-        h += `<div class="kv"><div><span>都市</span><b>東京（本編 ${esc(g.gameCityId || '')}）</b></div><div><span>地区</span><b>${esc(rec.district || '')}</b></div><div><span>土地の所有</span><b>${esc(g.landOwner ? ownerName(g.landOwner) : '—')}</b></div><div><span>建物の所有</span><b>${esc(g.buildingOwner ? ownerName(g.buildingOwner) : '—（建物なし）')}</b></div>
+        h += `<div class="kv"><div><span>都市</span><b>${esc(M.getCity().name)}（本編 ${esc(g.gameCityId || '')}）</b></div><div><span>地区</span><b>${esc(rec.district || '')}</b></div><div><span>土地の所有</span><b>${esc(g.landOwner ? ownerName(g.landOwner) : '—')}</b></div><div><span>建物の所有</span><b>${esc(g.buildingOwner ? ownerName(g.buildingOwner) : '—（建物なし）')}</b></div>
           <div><span>売買</span><b>${ld.phase === 'none' ? (site ? `売り出し中 ${oku(G.sitePrice(site))}${CE.ECON ? '（本編の価格）' : '（試作）'}` : '売り出しなし') : ld.phase === 'sold' ? '売却済み' : '保有中'}</b></div><div><span>建てられる用途</span><b>${(CE.DEV_RULES.ZONE[ld.zone || g.zone] || { kinds: [] }).kinds.map(k => CE.DEV_RULES.DEVK[k].n).join('・')}</b></div></div>
           <p class="lbl">ID と経済側の対応</p><p class="ids"><small>parcelId ${esc(g.parcelId)}<br>buildingId ${esc(g.buildingId || 'null（建物なし）')}<br>${(g.links || []).map(esc).join('<br>') || (site ? 'site:' + esc(site.id) + '（売り出し中）' : '')}${g.origin ? '<br>元の区画 ' + esc([].concat(g.origin).join(' + ')) : ''}${g.group ? '<br>グループ ' + esc(g.group.parcels.join(' + ')) : ''}</small></p>`;
         if (ld.phase === 'group') h += `<p class="note">この区画は、離れた用地と経済上は統合されています（本編の devMerge は隣接を条件にしません）。地図は離れた土地を1区画にせず、グループとして表示し、建物は主区画 ${esc(g.group && g.group.primary || '')} に描きます。</p>`;
@@ -349,7 +349,9 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   }
   const dname = id => { const d = id && window.CityMap.getCity().districts.find(q => q.districtId === id); return d ? d.name : ''; };
   const facName = id => { const f = window.CityMap.findFacilities().find(q => q.facilityId === id); return f ? f.name : id; };
-  const DCAM = { marunouchi: [-90, -20, 300], nihonbashi: [120, -90, 280], ginza: [120, 85, 230], shibuya: [-290, 230, 300], shinjuku: [-330, -40, 380], bay: [480, -20, 420], tama: [-650, 150, 420] };
+  const DCAM = { marunouchi: [-90, -20, 300], nihonbashi: [120, -90, 280], ginza: [120, 85, 230], shibuya: [-290, 230, 300], shinjuku: [-330, -40, 380], bay: [480, -20, 420], tama: [-650, 150, 420],
+    /* Phase 6A: New York's districts (ids do not overlap Tokyo's) */
+    midtown: [-80, -20, 320], downtown: [-60, 370, 260], village: [-120, 200, 280], uws: [-280, -300, 320], ues: [60, -300, 320], waterfront: [430, 150, 300], brooklyn: [700, 300, 420], lic: [600, -350, 400] };
   function go(target) {
     document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; }); const [k, v] = target.split(/:(.*)/s);
     if (nav.screen === 'world') hideWorld(true);
