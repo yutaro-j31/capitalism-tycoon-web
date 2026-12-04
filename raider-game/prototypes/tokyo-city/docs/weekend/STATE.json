@@ -12,7 +12,7 @@
   "gates": {
     "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
     "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
-    "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:20 UTC, shots/v6b/runs/fast-2)",
+    "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:14 UTC, shots/v6b/runs/fast-2)",
     "6C": "not started",
     "7": "not started",
     "8": "not started",
@@ -30,7 +30,7 @@
   "findings": [
     "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
   ],
-  "updated_utc": "2026-12-04T20:28:00Z",
+  "updated_utc": "2026-12-04T20:17:00Z",
   "runs": [
     {
       "kind": "manual+autonomous",
@@ -138,7 +138,7 @@
     },
     {
       "start": "2026-12-04T18:59:46Z",
-      "end": "2026-12-04T20:25:00Z",
+      "end": "2026-12-04T20:16:00Z",
       "kind": "6B-regression+gate",
       "result": "fast-2 COMPLETE REGRESSION OK (272: 266 成功/0 失敗/3 未実施/3 未確認, 74.3 min); diffs vs 6A all classified; 6B Claude 自律ゲート通過・Owner 未承認",
       "implMin": 0,

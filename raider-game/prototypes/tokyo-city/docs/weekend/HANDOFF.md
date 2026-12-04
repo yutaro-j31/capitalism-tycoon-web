@@ -47,7 +47,7 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - 6A の全回帰の環境：スクラッチの `env6a.sh`（REV85・PREV_BRIDGE・PREV_MAP・PREV5E_BRIDGE・TOKYO_REF_MAP＝5F 地図 `ref5f-map.html`・PREV5F_BRIDGE＝5F 隔離コピー `ref5f-bridge.html`）。コンテナが作り直されたら 5F のビルドは `git worktree add <dir> 2504954` で作り直す。
 - ZIP は `mkzip.sh`（スクラッチ）：`KEEP_IMG_RUNS="<判定 run>" bash mkzip.sh <repo> <name> <base commit> shots/<v> <map 名> <bridge 名> "<status>" "<QA>"`。
 
-### 6B 結果（2026-12-04 20:20 UTC）
+### 6B 結果（2026-12-04 20:14 UTC）
 
 - **6B 香港：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE6B.md` §9）。fast-1 は qa5b-browser の B101 が負荷のもとで時間切れ（単独では 22 成功）→ 表示待ちを追加（判定は不変）→ fast-2 で COMPLETE REGRESSION OK（272 項目、失敗 0、74.3 分）。6A との差は全件分類済み（`shots/v6b/compare-6a-fast2.txt`）。
 
