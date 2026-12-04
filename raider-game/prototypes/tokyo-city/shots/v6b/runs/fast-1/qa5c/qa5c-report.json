@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-04T18:06:50.664Z",
+ "when": "2026-12-04T18:07:57.864Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac",
  "rev85": "cd350819-rev85-attached.html",
@@ -675,6 +675,29 @@
     "mapKeptByOldVersion": true,
     "backInNew": "restored",
     "measured": "measured on the attached rev85 31de292d"
+   }
+  },
+  {
+   "id": "G323",
+   "name": "経済の同一性：原本 rev85（無改造）と本作（地図を開いたまま／開かない）で、S の全キー（除外は ui と map だけ、明示）・乱数 S.rs・会計・現金・週が一致。S.map の投影は本作の 2 つで別に比較",
+   "status": "成功",
+   "detail": {
+    "comparedKeys": 77,
+    "excluded": [
+     "ui",
+     "map"
+    ],
+    "differingOpen": [],
+    "differingNever": [],
+    "keysOnlyInNew": [
+     "map"
+    ],
+    "mapProjectionSame": true,
+    "rs": [
+     -853372744,
+     -853372744
+    ],
+    "week": 63
    }
   }
  ],

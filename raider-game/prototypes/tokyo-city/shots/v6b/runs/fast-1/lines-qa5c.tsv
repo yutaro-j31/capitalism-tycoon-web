@@ -18,3 +18,4 @@
 185.661	G315 成功 地図の再入場（3 回）・見た目の切替（C/A）・本編側の都市切替：保存される S.map（投影・系統）と経済は変わらない — {"events":["reentry 0","style C","reentry 1","style A","reentry 2","game city switch"],"s
 187.809	G316 成功 地図の処理（同期・検証・全体再計算・分岐書き出し・セーブ書き込み）は本編の乱数 S.rs を進めず、Math.random も呼ばない（系統IDは crypto.getRandomValues） — {"rsSame":true,"hashSame":true,"mathRandom":0}
 191.510	G317 成功 旧版（原本 rev85、無改造）が新しいセーブを読み込める：経済は同一、S.map は未知の項目として保持されそのまま書き出される、戻すと本作は同じ系統で読める（旧版で進めた週は経済から追いつく） — {"importError":null,"differingKeys":[],"mapKeptByOl
+258.723	G323 成功 経済の同一性：原本 rev85（無改造）と本作（地図を開いたまま／開かない）で、S の全キー（除外は ui と map だけ、明示）・乱数 S.rs・会計・現金・週が一致。S.map の投影は本作の 2 つで別に比較 — {"comparedKeys":77,"excluded":["ui","map"
