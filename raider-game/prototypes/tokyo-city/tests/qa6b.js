@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+/* Phase 6B — three map cities (Tokyo + New York + Hong Kong) on the isolated game copy.   node tests/qa6b.js [all|short|map|look|game|ui|long]
+   env: GAME (bridge copy, default dist/atlas-rev85-bridge.html), MAP (default dist/tokyo-city.html), OUT (default shots/v6b/p),
+        REV85 (attached rev85, for P07), REF6A_MAP (the Phase 6A map build, for P02: Tokyo's and New York's generated worlds must not change),
+        N08_BEFORE (the Phase 6A bridge copy, for P08: the economy must not change)
+   The same design as qa6a (docs/PHASE6A.md §6), with Hong Kong added to every check; the city list is data (CITIES below).
+   HARNESS steps (never counted as natural behaviour): new game seed/cash (window.__atlas.newGame), investment department on, dialogs closed with the
+   game's closeModal, the development screen's city selector set with the game's own input handler (data-act-input="devcity"), cash added for the
+   long run. Every purchase is the game's own button. */
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { chromium } = require('playwright');
+const ROOT = path.resolve(__dirname, '..');
+const OUT = path.resolve(process.env.OUT || path.join(ROOT, 'shots/v6b/p')); fs.mkdirSync(OUT, { recursive: true });
+process.env.GAME = process.env.GAME || path.join(ROOT, 'dist/atlas-rev85-bridge.html');
+const GAME = path.resolve(process.env.GAME), MAP = path.resolve(process.env.MAP || path.join(ROOT, 'dist/tokyo-city.html')), REV85 = process.env.REV85 || null, REF = process.env.REF6A_MAP || null;
+const { PAGE_LIB, openGame, openMap } = require('./qa5b.js'), R = require('../src/econ-rev85-readonly.js');
+const SECTION = process.argv[2] || 'all', on = s => SECTION === 'all' || SECTION === s || (SECTION === 'short' && s !== 'long');
+const results = [], extra = {}, repFile = path.join(OUT, 'qa6b-report' + (SECTION === 'all' ? '' : '-' + SECTION) + '.json');
+const sha = f => { try { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); } catch (e) { return null; } };
+const T = (id, name, status, detail) => { results.push({ id, name, status, detail }); fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), game: path.basename(GAME), gameSha: sha(GAME), mapSha: sha(MAP), results, extra }, null, 1)); console.log(id, status, name, '—', JSON.stringify(detail).slice(0, 700)); };
+const ok = (id, name, cond, detail) => T(id, name, cond ? '成功' : '失敗', detail);
+const stable = R.stable, H = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
+const LAUNCH = { args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--enable-precise-memory-info'] };
+/* the map cities of this phase: rev85 id -> map id (the same pairs as GAME_TO_MAP; checked in P04) */
+const CITIES = [['tyo', 'tokyo'], ['nyc', 'newyork'], ['hkg', 'hongkong']], GC = CITIES.map(c => c[0]), MAPID = Object.fromEntries(CITIES);
+
+/* ---------- the map alone ---------- */
+async function mapPage(browser, file, city) {
+  const ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message)); await p.goto('file://' + file + (city ? '?city=' + city : ''), { timeout: 180000 });
+  await p.waitForFunction(() => window.__cityReady || document.querySelector('#fatal:not([hidden])'), null, { timeout: 240000 }); return { ctx, p, errs };
+}
+/* the generated world as data (records only; the generation time is left out) — the same reduction as qa6a */
+const worldOf = p => p.evaluate(() => { const g = window.__city.gen, r = x => typeof x === 'number' ? Math.round(x * 1000) / 1000 : x;
+  const strip = o => { const q = {}; for (const k in o) { const v = o[k]; if (v == null || typeof v === 'function' || (typeof v === 'object' && !Array.isArray(v))) continue; if (Array.isArray(v)) { try { q[k] = JSON.stringify(v).slice(0, 200); } catch (e) { q[k] = 'circ' + v.length; } } else q[k] = r(v); } return q; };
+  const out = {}; for (const k of ['buildings', 'landmarks', 'trees', 'cars', 'lamps', 'signals', 'lanes', 'busStops']) if (Array.isArray(g[k])) out[k] = g[k].map(strip);
+  const st = Object.assign({}, g.stats); delete st.ms; out.stats = st;
+  /* Hong Kong's own look, as data: the hillside, the forest backdrop, the retaining walls, the regional types per district */
+  const look = { hMid: +g.H(0, 330).toFixed(2), hFlat: +g.H(0, 150).toFixed(2), hKowloon: +g.H(0, -300).toFixed(2), forest: (g.outCells || []).filter(c => c.forest).length, walls: (g.retainingWalls || {}).segs || 0,
+    byDist: {} }; for (const b of g.buildings || []) { const d = look.byDist[b.district] || (look.byDist[b.district] = {}); d[b.kind] = (d[b.kind] || 0) + 1; }
+  return { world: out, look, check: window.__city.profileCheck, reserveErrors: g.reserveErrors, layout: CityMap.getCity().layoutVersion, cityId: CityMap.getCity().cityId, drive: g.drive, cands: CityMap.getDevCandidates() }; });
+const digest = w => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, H(JSON.stringify(v)) + (Array.isArray(v) ? ' n=' + v.length : '')]));
+
+async function mapTests(browser) {
+  const a = await mapPage(browser, MAP, 'hongkong'), wa = await worldOf(a.p); await a.ctx.close();
+  const b = await mapPage(browser, MAP, 'hongkong'), wb = await worldOf(b.p); await b.ctx.close();
+  const da = digest(wa.world), db = digest(wb.world), types = {}; for (const x of wa.world.buildings) types[x.kind] = (types[x.kind] || 0) + 1;
+  extra.hkWorld = { digest: da, types, look: wa.look };
+  ok('P01', '香港の地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的）・香港の素材 3 種が実際に建つ・左側通行', wa.check.ok && wa.reserveErrors.length === 0 && wa.cityId === 'hongkong' && wa.cands.filter(c => c.tier === 3).length === 46 && stable(da) === stable(db) && !a.errs.length && !b.errs.length && ['tonglau', 'pencil', 'estate'].every(t => types[t] > 0) && wa.drive === 'left',
+    { check: wa.check.errors, warnings: wa.check.warnings, reserveErrors: wa.reserveErrors, tier3: wa.cands.filter(c => c.tier === 3).length, same: stable(da) === stable(db), buildings: wa.world.buildings.length, hk: { tonglau: types.tonglau, pencil: types.pencil, estate: types.estate }, drive: wa.drive, errs: a.errs.concat(b.errs) });
+  const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/map/hongkong-candidates.json'), 'utf8')), ids = fx.candidates.map(c => c.id);
+  ok('P03', '香港 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）', fx.layoutVersion === wa.layout && stable(fx.candidates) === stable(wa.cands) && new Set(ids).size === ids.length,
+    { layout: [fx.layoutVersion, wa.layout], count: [fx.candidates.length, wa.cands.length], same: stable(fx.candidates) === stable(wa.cands), byTier: [1, 2, 3].map(t => fx.candidates.filter(c => (c.tier || 1) === t).length) });
+  /* P13: Hong Kong's look as data: the island's flat shore strip, the terraced Mid-Levels above it (retaining walls), the wooded Peak backdrop,
+     tong lau in Yau Ma Tei / Mong Kok, estate blocks in the estates district, towers in Central */
+  const L = wa.look, d = n => L.byDist[n] || {};
+  const tl = (d('油麻地').tonglau || 0) + (d('旺角').tonglau || 0), est = d('九龍の住宅団地').estate || 0, ctr = (d('中環').tower || 0) + (d('中環').curved || 0) + (d('中環').twin || 0), mid = d('ミッドレベル').pencil || 0;
+  ok('P13', '香港らしさ（データで確認）：島の北岸は平地（高さ 0）でミッドレベルは段地（高さ > 0・擁壁あり）、九龍は平地、ピーク側の郊外は森（建物なし）、唐樓は油麻地・旺角に、団地の住棟は住宅団地に、超高層は中環に、細長い高層住宅はミッドレベルに建つ',
+    L.hFlat === 0 && L.hMid > 0 && L.hKowloon === 0 && L.walls > 0 && L.forest > 0 && tl >= 40 && est >= 20 && ctr >= 3 && mid >= 40,
+    { hFlat: L.hFlat, hMid: L.hMid, hKowloon: L.hKowloon, walls: L.walls, forestCells: L.forest, tonglau: tl, estate: est, centralTowers: ctr, midlevelsPencil: mid, note: '正確な街区配置は主張しない（docs/PHASE6B.md §2）' });
+  /* P02: Tokyo's and New York's generated worlds are the Phase 6A ones, record for record (Hong Kong was added as data) */
+  if (!REF) T('P02', '東京と NY の生成結果が 6A と同一（全記録・候補）', '未検証', { why: 'REF6A_MAP not set' });
+  else { const rows = {}, diffAll = [];
+    for (const city of ['tokyo', 'newyork']) { const t = await mapPage(browser, MAP, city === 'tokyo' ? null : city), wt = await worldOf(t.p); await t.ctx.close(); const r = await mapPage(browser, REF, city === 'tokyo' ? null : city), wr = await worldOf(r.p); await r.ctx.close();
+      const dt = digest(wt.world), dr = digest(wr.world), diff = Object.keys(dr).filter(k => dt[k] !== dr[k]);
+      rows[city] = { diff, layout: [wt.layout, wr.layout], cands: [wt.cands.length, wr.cands.length], candsSame: stable(wt.cands) === stable(wr.cands), errs: t.errs.slice(0, 3), digest: dt };
+      if (diff.length || wt.layout !== wr.layout || !rows[city].candsSame || t.errs.length) diffAll.push(city); }
+    ok('P02', '東京と NY の生成結果が 6A と同一（全記録・候補）', !diffAll.length, { ref: path.basename(REF), refSha: sha(REF), rows, differ: diffAll }); }
+}
+
+/* ---------- P12: the three cities side by side (the same measurements and budgets as qa6a N12) ----------
+   SwiftShader (software GL in this container): triangles / draw calls / load seconds are this machine's numbers, NOT device FPS or device memory. */
+const VPS = { iphone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, ipad: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 } };
+async function lookTests(browser) {
+  const rows = {}, bad = [];
+  for (const city of CITIES.map(c => c[1])) for (const [vp, opt] of Object.entries(VPS)) {
+    const ctx = await browser.newContext(opt), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+    const t0 = Date.now(); await p.goto('file://' + MAP + (city === 'tokyo' ? '' : '?city=' + city), { timeout: 180000 });
+    await p.waitForFunction(() => window.__cityReady || document.querySelector('#fatal:not([hidden])'), null, { timeout: 240000 }); const loadMs = Date.now() - t0;
+    const o = { loadMs, city: await p.evaluate(() => CityMap.getCity().cityId), fatal: await p.evaluate(() => !!document.querySelector('#fatal:not([hidden])')), perf: {} };
+    for (const n of ['overview', 'mid', 'max']) { await p.evaluate(n => window.__city.view(n), n); await p.waitForTimeout(900);
+      o.perf[n] = await p.evaluate(() => { const c = window.__city; c.render(); c.render(); const R = c.renderer.info.render; return { tris: R.triangles, calls: R.calls }; });
+      if (vp !== 'desktop' || n !== 'overview') await p.screenshot({ path: path.join(OUT, `p12-${city}-${vp}-${n}.jpg`), type: 'jpeg', quality: 78 }); }
+    if (city === 'hongkong' && vp === 'desktop') for (const [n, v] of Object.entries({ island: { tx: -100, tz: 250, span: 520 }, kowloon: { tx: 0, tz: -300, span: 520 }, harbour: { tx: 0, tz: 120, span: 700, yaw: 3.3, pitch: 0.35 } })) {
+      await p.evaluate(v => window.__city.set(v), v); await p.waitForTimeout(900); await p.evaluate(() => window.__city.render()); await p.screenshot({ path: path.join(OUT, `p13-hongkong-${n}.jpg`), type: 'jpeg', quality: 80 }); }
+    await p.evaluate(() => window.__city.view('overview')); await p.waitForTimeout(600);
+    o.mem = await p.evaluate(() => { const i = window.__city.renderer.info; return { geometries: i.memory.geometries, textures: i.memory.textures, programs: (i.programs || []).length, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, dom: document.getElementsByTagName('*').length }; });
+    if (opt.hasTouch) { /* drag / pinch / tap a building, with Pointer Events as qa4 IX-01 does */
+      const cv = await p.evaluate(() => { const r = document.querySelector('canvas').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+      const ptr = (type, id, x, y) => p.evaluate(([type, id, x, y]) => document.querySelector('canvas').dispatchEvent(new PointerEvent(type, { pointerId: id, clientX: x, clientY: y, pointerType: 'touch', isPrimary: id === 1, bubbles: true, cancelable: true, buttons: type === 'pointerup' ? 0 : 1 })), [type, id, x, y]);
+      const cam = () => p.evaluate(() => JSON.parse(JSON.stringify(CityMap.camera())));
+      const c0 = await cam(); await ptr('pointerdown', 1, cv.x, cv.y); for (let i = 1; i <= 6; i++) await ptr('pointermove', 1, cv.x + i * 20, cv.y + i * 6); await ptr('pointerup', 1, cv.x + 120, cv.y + 36); await p.waitForTimeout(250); const c1 = await cam(); o.drag = c1.tx !== c0.tx || c1.tz !== c0.tz;
+      await ptr('pointerdown', 1, cv.x - 40, cv.y); await ptr('pointerdown', 2, cv.x + 40, cv.y); for (let i = 1; i <= 5; i++) { await ptr('pointermove', 1, cv.x - 40 - i * 15, cv.y); await ptr('pointermove', 2, cv.x + 40 + i * 15, cv.y); } await ptr('pointerup', 1, cv.x - 115, cv.y); await ptr('pointerup', 2, cv.x + 115, cv.y); await p.waitForTimeout(250); const c2 = await cam(); o.pinch = c2.span < c1.span;
+      await p.evaluate(() => window.__city.view('mid')); await p.waitForTimeout(900);
+      const hit = await p.evaluate(() => { const c = window.__city; c.render(); const W = innerWidth, Hh = innerHeight; for (let gy = 0.35; gy <= 0.65; gy += 0.05) for (let gx = 0.3; gx <= 0.7; gx += 0.05) { const x = Math.round(W * gx), y = Math.round(Hh * gy), el = document.elementFromPoint(x, y); if (!el || el.tagName !== 'CANVAS') continue; const id = c.pickAt(x, y); if (id) return { x, y, id }; } return null; });
+      if (hit) { await p.touchscreen.tap(hit.x, hit.y); await p.waitForTimeout(700); }
+      o.tap = hit && await p.evaluate(id => { const s = CityMap.selected; return { want: id, got: s && (s.id || s.parcelId || s.facilityId) || null, open: !!s, panel: !!document.querySelector('#panel:not([hidden])') }; }, hit.id);
+      await p.screenshot({ path: path.join(OUT, `p12-${city}-${vp}-tap.jpg`), type: 'jpeg', quality: 78 });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(300); o.closed = await p.evaluate(() => !CityMap.selected); }
+    const lodTarget = await p.evaluate(() => window.__city.LM.target);
+    o.errs = errs.slice(0, 3); await ctx.close(); rows[city + '/' + vp] = o;
+    o.lodCeiling = lodTarget + 8000;
+    const budget = n => n === 'max' ? 500000 : opt.hasTouch ? o.lodCeiling : 300000, over = Object.entries(o.perf).filter(([n, r]) => r.tris > budget(n) || r.calls > 225).map(([n, r]) => n + ':' + r.tris + '/' + r.calls);
+    const fail = [o.fatal && 'fatal', o.city !== city && 'city', over.length && 'budget ' + over, errs.length && 'errors', opt.hasTouch && !o.drag && 'drag', opt.hasTouch && !o.pinch && 'pinch', opt.hasTouch && !(o.tap && o.tap.open) && 'tap', opt.hasTouch && !o.closed && 'close'].filter(Boolean);
+    if (fail.length) bad.push(city + '/' + vp + ': ' + fail.join(', ')); }
+  ok('P12', '3 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）',
+    !bad.length, { bad, rows, shots: 'p12-{tokyo,newyork,hongkong}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg, p13-hongkong-{island,kowloon,harbour}.jpg', note: 'SwiftShader software rendering in a container; not device numbers' });
+}
+
+/* ---------- the game copy ---------- */
+const ui = (p, o) => p.evaluate(o => window.__qa.ui(o), o);
+const setCity = (p, c) => p.evaluate(c => { const d = document.querySelector('#devCity'); if (!d) return { ok: false, error: 'no #devCity' }; d.value = c; d.dispatchEvent(new Event('input', { bubbles: true })); d.dispatchEvent(new Event('change', { bubbles: true })); window.__qa.cm(); return { ok: window.__atlas.ui.devCity === c, harness: true }; }, c);
+const KIND = { com: 'office', res: 'resi', ind: 'logi' };
+const buyIn = async (p, city, site) => { const c = await setCity(p, city); if (!c.ok) return c; return ui(p, { op: 'buy', site }); };
+async function steps(p, n) { for (let i = 0; i < n; i++) { const r = await ui(p, { op: 'step' }); if (!r.ok) return r; } return { ok: true }; }
+const views = p => p.evaluate(GC => { const s = v => v.ok ? { placed: v.out.alloc.placements.map(q => [q.key, q.cand, q.state]).sort(), held: v.out.alloc.held.map(h => [h.key, h.state]).sort(), unplaced: v.out.alloc.unplaced.map(u => [u.key, u.reason]).sort() } : { error: v.error };
+  const o = { tyo0: s(window.__atlasMap.view('qa6b')) }; for (const c of GC) o[c] = s(window.__atlasMap.view('qa6b', c)); return o; }, GC);
+const stored = p => p.evaluate(() => JSON.parse(localStorage.getItem(window.__atlas.SAVE_KEY)));
+async function reload(p) { await p.reload({ timeout: 180000 }); await p.waitForFunction(() => window.__atlasBridge && window.__atlas && window.__atlas.S, null, { timeout: 180000 }); await p.evaluate(PAGE_LIB);
+  await p.evaluate(() => { const b = document.querySelector('[data-act="continue"]'); if (b) b.click(); window.__qa.cm(); window.__qa.both({ op: 'tab', v: 'pres', hq: 'inv' }); }); }
+/* the scenario of P04-P07: sites in all three cities bought with the game's buttons, a few weeks, a start in Hong Kong and one in New York */
+async function scenario(p) {
+  await p.evaluate(() => window.__qa.setup(24680, 6000)); const log = [];
+  log.push(['hkg0', await buyIn(p, 'hkg', 'Lhkg0')], ['hkg1', await buyIn(p, 'hkg', 'Lhkg1')], ['nyc0', await buyIn(p, 'nyc', 'Lnyc0')], ['tyo0', await buyIn(p, 'tyo', 'Ltyo0')]);
+  log.push(['weeks', await steps(p, 3)]);
+  for (const c of ['hkg', 'nyc']) { const dev = await p.evaluate(c => (window.__atlas.S.devp || []).filter(d => d.site.city === c && d.st === 'land').map(d => [d.id, d.site.zone])[0], c);
+    if (dev) { await setCity(p, c); log.push(['start-' + c, await ui(p, { op: 'start', id: dev[0], plan: { kind: KIND[dev[1]], grade: 'std', f: 0.9, how: 'hold' } })]); } }
+  log.push(['weeks2', await steps(p, 4)]); return { log };
+}
+
+async function gameTests(browser) {
+  const g = await openGame(browser), p = g.p; const sc = await scenario(p);
+  const econ = await p.evaluate(() => ({ devp: window.__atlas.S.devp.map(d => [d.id, d.site.id, d.site.city, d.st]), hash: window.__qa.hash() }));
+  const v = await views(p), ver = await p.evaluate(() => [window.__atlasMap.verify(), window.__atlasMap.verify(true)]), st0 = await p.evaluate(() => window.__atlasMap.status());
+  const keysOf = c => econ.devp.filter(d => d[2] === c).map(d => 'site:' + d[1]);
+  /* a candidate id names its parcels: 'tokyo.x.p1', or 'chain:a+b+c' / 'set:a+b' for joined parcels — every parcel must be the city's own */
+  const inCity = (cand, c) => cand.replace(/^[a-z]+:/, '').split('+').every(x => x.startsWith(MAPID[c] + '.'));
+  /* every city's sites sit on its own parcels; the other map cities' tables list them as 'other-map-city' */
+  const own = GC.every(c => keysOf(c).every(k => v[c].placed.some(q => q[0] === k && inCity(q[1], c)))) && GC.every(c => v[c].placed.every(q => inCity(q[1], c)));
+  const others = GC.every(c => GC.filter(o => o !== c).every(o => keysOf(o).every(k => v[c].unplaced.some(u => u[0] === k && u[1] === 'other-map-city'))));
+  const ids = GC.every(c => R.GAME_TO_MAP[c] === MAPID[c] && R.MAP_TO_GAME[MAPID[c]] === c) && Object.keys(st0.cities || {}).sort().join() === GC.filter(c => c !== 'tyo').sort().join(); /* status().cities lists the cities besides Tokyo (the primary city) */
+  ok('P04', '3 都市の割り当て：各都市の用地はその都市の区画に、ほかの 2 都市の表では「別の地図都市」。増分＝全再計算（3 都市、表あり）。都市 ID の表は明示（tyo/nyc/hkg）',
+    sc.log.every(([, r]) => r.ok) && keysOf('hkg').length >= 2 && keysOf('nyc').length >= 1 && own && others && ids && stable(v.tyo0) === stable(v.tyo) && ver[0].ok && ver[0].same && ver[0].allSame && !g.errs.length,
+    { log: sc.log.map(([k, r]) => [k, r.ok, r.error || null]), devp: econ.devp, hkg: v.hkg.placed, own, others, ids, cities: Object.keys(st0.cities || {}), verify: ver, errs: g.errs.slice(0, 5), note: 'verify(true)（表なしの再計算）は E04 と同じく記録のみ' });
+  /* P05: save and load (three tables) */
+  await p.evaluate(() => window.__atlas.save()); const s1 = await stored(p), t1 = await p.evaluate(GC => GC.map(c => window.__atlasMap.table(c)), GC);
+  await reload(p); const st2 = await p.evaluate(() => window.__atlasMap.status()), t2 = await p.evaluate(GC => GC.map(c => window.__atlasMap.table(c)), GC), v2 = await views(p);
+  const strip = t => t && Object.assign({}, t, { history: undefined });
+  ok('P05', 'セーブ／読み込み：S.map に 3 都市の表、読み込み後は 3 都市とも復元（表・配置が同一）', s1.map && GC.every(c => s1.map.alloc[c]) && s1.map.cities.hkg && s1.map.cities.hkg.layoutVersion === 'hongkong-L1.0' && st2.mode === 'restored' && ['nyc', 'hkg'].every(c => st2.cities[c].mode === 'restored')
+    && GC.every((c, i) => stable(strip(t1[i])) === stable(strip(t2[i])) && stable(v[c]) === stable(v2[c])),
+    { cities: s1.map && s1.map.cities, mode: st2.mode, modes: Object.fromEntries(GC.map(c => [c, st2.cities[c] && st2.cities[c].mode])), bytes: JSON.stringify(s1.map).length, hkgEntries: Object.keys((s1.map.alloc.hkg || {}).entries || {}).length });
+  /* P06: a save made in Phase 6A (S.map with Tokyo and New York only): Hong Kong is rebuilt from the economy; the two tables are untouched */
+  await p.evaluate(() => { const k = window.__atlas.SAVE_KEY, o = JSON.parse(localStorage.getItem(k)); delete o.map.alloc.hkg; delete o.map.cities.hkg; localStorage.setItem(k, JSON.stringify(o)); });
+  await reload(p); const st3 = await p.evaluate(() => window.__atlasMap.status()), v3 = await views(p), t3 = await p.evaluate(() => [window.__atlasMap.table('tyo'), window.__atlasMap.table('nyc')]);
+  await p.evaluate(() => window.__atlas.save()); const s3 = await stored(p);
+  ok('P06', '6A のセーブ（東京と NY の表だけ）：香港は経済から作り直し（配置は同一）、東京と NY の表は変わらない、次のセーブで香港の表が書かれる', st3.mode === 'restored' && st3.cities.hkg.mode === 'rebuilt-city' && st3.cities.nyc.mode === 'restored' && stable(v3.hkg.placed) === stable(v.hkg.placed) && stable(v3.hkg.unplaced) === stable(v.hkg.unplaced)
+    && stable(strip(t3[0])) === stable(strip(t1[0])) && stable(strip(t3[1])) === stable(strip(t1[1])) && !!(s3.map.alloc.hkg && s3.map.cities.hkg),
+    { mode: st3.mode, hkgMode: st3.cities.hkg.mode, nycMode: st3.cities.nyc.mode, placed: v3.hkg.placed, savedAgain: !!(s3.map.alloc.hkg) });
+  /* P09: a broken Hong Kong table: the map data is quarantined (named by city), the economy loads, nothing is overwritten */
+  const bad = await p.evaluate(() => { const k = window.__atlas.SAVE_KEY, o = JSON.parse(localStorage.getItem(k)), e = o.map.alloc.hkg.entries, ks = Object.keys(e).filter(x => e[x].state !== 'release' && e[x].state !== 'merged');
+    if (ks.length < 2) return { error: 'not enough entries' }; e[ks[1]].parcels = e[ks[0]].parcels.slice(); const why = window.__atlasMap.validate(o.map); localStorage.setItem(k, JSON.stringify(o)); return { why, week: o.week, raw: JSON.stringify(o.map) }; });
+  await reload(p); const st4 = await p.evaluate(() => window.__atlasMap.status()), wk = await p.evaluate(() => window.__atlas.S.week);
+  await p.evaluate(() => window.__atlas.save()); const s4 = await stored(p);
+  ok('P09', '香港の表が壊れたセーブ：検査が都市名つきで拒否（hkg:…）、地図データは隔離・上書きしない、経済は読み込み済み', /^hkg:duplicate-parcel:/.test(bad.why || '') && st4.mode === 'quarantined' && wk === bad.week && JSON.stringify(s4.map) === bad.raw,
+    { why: bad.why, mode: st4.mode, reason: st4.reason, week: wk, kept: JSON.stringify(s4.map) === bad.raw });
+  extra.p04 = { econHash: econ.hash };
+  await g.ctx.close();
+  /* P07: the economy is the original's: the same scenario on the attached rev85 (no map, no patch) gives the same economy (funds and accounting included in the hash) */
+  if (!REV85) T('P07', '経済は原本 rev85 と同一（香港・NY・東京の用地取得と着工を含む同じ操作）', '未検証', { why: 'REV85 not set' });
+  else { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), q = await ctx.newPage(), errs = []; q.on('pageerror', e => errs.push(e.message));
+    await q.goto('file://' + REV85, { timeout: 180000 }); await q.waitForFunction(() => window.__atlas && window.__atlas.S, null, { timeout: 180000 }); await q.evaluate(PAGE_LIB);
+    const so = await scenario(q), ho = await q.evaluate(() => window.__qa.hash()), cash = await q.evaluate(() => [window.__atlas.S.player.cash, (window.__atlas.S.ledger || []).length]); await ctx.close();
+    ok('P07', '経済は原本 rev85 と同一（香港・NY・東京の用地取得と着工を含む同じ操作）', ho === econ.hash && so.log.every(([, r]) => r.ok) && !errs.length, { original: ho, copy: econ.hash, originalCash: cash, errs: errs.slice(0, 3) }); }
+}
+
+/* ---------- P08: long runs in all three cities (Tokyo's E04 design: 5 seeds x 52/156/520 weeks) ----------
+   The developer of qa6a N08 (the game's own buttons: every 4 weeks buy the cheapest site it can afford, start every surveyed plot; sell at completion on
+   most weeks, hold on every 8th), done in EVERY map city: the dev screen's city selector (#devCity, a UI field outside the economy hash) is switched
+   to the city first, as a player does. The same steps on the 6A bridge copy (N08_BEFORE, no Hong Kong map) must give the same economy at every checkpoint. */
+const DEV3 = `(n, GC) => { const A = window.__atlas, Q = window.__qa, out = { saveMs: [], buys: {}, starts: {} }; for (const c of GC) { out.buys[c] = 0; out.starts[c] = 0; }
+  const city = c => { const d = document.querySelector('#devCity'); if (!d) return false; d.value = c; d.dispatchEvent(new Event('input', { bubbles: true })); d.dispatchEvent(new Event('change', { bubbles: true })); Q.cm(); return A.ui.devCity === c; };
+  for (let i = 0; i < n; i++) { const S = A.S;
+    if (S.week % 4 === 0) for (const c of GC) { if (!city(c)) return { error: 'no #devCity' };
+      const free = S.sites.filter(s => s.city === c).sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0];
+      if (free && A.sitePrice(free) * 1.3 < S.player.cash && Q.ui({ op: 'buy', site: free.id, dd: true }).ok) out.buys[c]++;
+      for (const d of S.devp.filter(d => d.own === 'P' && d.st === 'land' && d.site.city === c)) { const kind = d.site.zone === 'com' ? 'office' : d.site.zone === 'ind' ? 'logi' : 'resi'; if (Q.ui({ op: 'start', id: d.id, plan: { kind, grade: 'std', f: 0.9, how: S.week % 8 ? 'sell' : 'hold' } }).ok) out.starts[c]++; } }
+    const x = Q.ui({ op: 'step' }); if (!x.ok) return { error: 'week ' + S.week + ': ' + x.error };
+    const t = performance.now(); A.save(); out.saveMs.push(performance.now() - t); }
+  return out; }`;
+const CHECK3 = `(CITIES) => { const A = window.__atlas, M = window.__atlasMap, Q = window.__qa; if (!M) return { week: A.S.week, error: 'no __atlasMap' };
+  const zoneOf = e => e.site ? e.site.zone : ({ office: 'com', retail: 'com', hotel: 'com', resi: 'res', condo: 'res', logi: 'ind', factory: 'ind' })[e.building && e.building.kind] || '?';
+  const text = localStorage.getItem(A.SAVE_KEY), o = JSON.parse(text), out = { week: A.S.week, econHash: Q.hash(), saveBytes: text.length, mapBytes: o.map ? JSON.stringify(o.map).length : 0, mapMode: o.map && o.map.evicted ? 'evicted' : 'full', city: {} };
+  for (const [c, mc] of CITIES) { const v = M.view('qa6b-long', c); if (!v.ok) return { error: c + ':' + v.error };
+    const a = v.out.alloc, ents = v.out.model.entities.filter(e => e.city === c), placed = new Map(a.placements.map(q => [q.key, q])), z = {};
+    for (const e of ents) { const k = e.siteKey || e.key, zz = zoneOf(e), r = z[zz] || (z[zz] = { n: 0, placed: 0 }); r.n++; if (placed.has(k)) r.placed++; }
+    const used = new Map(), dup = []; for (const q of a.placements) for (const x of q.parcels.concat(...(q.group || []).map(g => g.parcels))) { if (used.has(x)) dup.push(x); used.set(x, q.key); }
+    const T = a.table, present = new Set(a.placements.map(q => q.key).concat(a.unplaced.map(u => u.key))), leak = Object.entries(T.entries).filter(([k, e]) => !present.has(k) && (e.state === 'reserve' || e.state === 'occupy') && !e.conflict).map(([k]) => k);
+    const tiers = {}; for (const q of a.placements) { const t = (T.entries[q.key] || {}).tier || 1; tiers[t] = (tiers[t] || 0) + 1; }
+    const pre = mc + '.', wrong = a.placements.filter(q => q.parcels.concat(...(q.group || []).map(g => g.parcels)).some(x => !x.startsWith(pre))).map(q => q.key);
+    out.city[c] = { n: ents.length, placed: a.placements.filter(q => ents.some(e => (e.siteKey || e.key) === q.key)).length, byZone: z, tiers, duplicates: dup.length, leak, wrongCity: wrong,
+      unplaced: a.unplaced.filter(u => u.reason !== 'city-not-built' && u.reason !== 'other-map-city').map(u => ({ key: u.key, reason: u.reason, zone: u.entity && u.entity.zone, area: u.entity && Math.round(u.entity.area || 0) })),
+      historyLen: o.map && o.map.alloc && o.map.alloc[c] ? (o.map.alloc[c].history || []).length : null }; }
+  const ver = M.verify(), verS = M.verify(true), s = M.info().stats, st = M.status();
+  Object.assign(out, { allSame: ver.allSame, allSameScratch: verS.allSame, mapErrors: s.errors.length, mode: st.mode, modes: Object.fromEntries(CITIES.map(([c]) => [c, (st.cities || {})[c] && st.cities[c].mode])) });
+  return out; }`;
+async function longOne(browser, game, seed, W, CHK, econOnly) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('console:' + m.text()); });
+  await p.goto('file://' + game, { timeout: 180000 }); await p.waitForFunction(() => window.__atlas && window.__atlas.S, null, { timeout: 180000 }); await p.evaluate(PAGE_LIB); await p.evaluate(s => window.__qa.setup(s, 3000), seed);
+  const rows = [], saveMs = [], ops = { buys: {}, starts: {} }, t0 = Date.now(); for (const c of GC) { ops.buys[c] = 0; ops.starts[c] = 0; }
+  for (let w = 0; w < W;) { const n = Math.min(26, W - w); const r = await p.evaluate(`(${DEV3})(${n}, ${JSON.stringify(GC)})`); if (r.error) { rows.push({ week: w, error: r.error }); break; }
+    saveMs.push(...r.saveMs); for (const c of GC) { ops.buys[c] += r.buys[c]; ops.starts[c] += r.starts[c]; } w += n;
+    if (CHK.includes(w)) rows.push(econOnly ? await p.evaluate(() => ({ week: window.__atlas.S.week, econHash: window.__qa.hash() })) : await p.evaluate(`(${CHECK3})(${JSON.stringify(CITIES)})`)); }
+  const z = saveMs.slice().sort((a, b) => a - b), pc = q => z.length ? +z[Math.min(z.length - 1, Math.floor(z.length * q))].toFixed(2) : null;
+  await ctx.close(); return { seed, weeks: W, gameSha: sha(game), rows, ops, saveMs: { p50: pc(0.5), p95: pc(0.95) }, sec: Math.round((Date.now() - t0) / 1000), jsErrors: errs.slice(0, 5) };
+}
+async function longTest(browser) {
+  const PAR = require('./qa-par.js'), W = +(process.env.N08_WEEKS || 520), SEEDS = (process.env.N08_SEEDS || '777,2468,9001,12345,31337').split(',').map(Number), CHK = [52, 156, 520].filter(w => w < W).concat([W]);
+  const BEFORE = process.env.N08_BEFORE ? path.resolve(process.env.N08_BEFORE) : null, jobs = [];
+  for (const seed of SEEDS) { jobs.push({ k: 'after', seed }); if (BEFORE) jobs.push({ k: 'before', seed }); }
+  const res = { after: {}, before: {} };
+  await PAR.each(jobs, async (j, i, br) => { const game = j.k === 'after' ? GAME : BEFORE; res[j.k][j.seed] = await longOne(br, game, j.seed, W, CHK, j.k === 'before');
+    console.log('P08', j.k, j.seed, JSON.stringify(res[j.k][j.seed].rows.map(r => r.city ? [r.week].concat(GC.map(c => r.city[c].placed + '/' + r.city[c].n)) : [r.week, r.error || r.econHash])), res[j.k][j.seed].sec + 's'); }, browser, () => chromium.launch(LAUNCH), { weight: j => j.k === 'after' ? 1 : 0 });
+  const rows = SEEDS.flatMap(sd => (res.after[sd] || { rows: [{ error: 'not run' }] }).rows), rate = c => c.n ? c.placed / c.n : 1;
+  /* the same contract as Tokyo's E04 and qa6a N08: the incremental table == a full recomputation from a copy of the table (verify(), all cities);
+     a recomputation from NO table (verify(true)) is recorded, not judged */
+  const bad = rows.filter(r => r.error || !r.city || r.mapErrors || !r.allSame || GC.some(c => r.city[c].duplicates || r.city[c].leak.length || r.city[c].wrongCity.length || (r.city[c].historyLen || 0) > 1000));
+  const full = SEEDS.every(sd => res.after[sd] && res.after[sd].rows.filter(r => !r.error).map(r => r.week).join() === CHK.join());
+  const act = SEEDS.every(sd => res.after[sd] && GC.every(c => res.after[sd].ops.buys[c] > 0 && res.after[sd].ops.starts[c] > 0));
+  const econSame = !BEFORE ? 'not run' : SEEDS.every(sd => res.before[sd] && res.before[sd].rows.length === res.after[sd].rows.length && res.before[sd].rows.every((r, i) => r.econHash === res.after[sd].rows[i].econHash));
+  const worst = c => Math.min(...rows.filter(r => r.city).map(r => rate(r.city[c])));
+  const maxSave = Math.max(0, ...rows.filter(r => r.city).map(r => r.saveBytes)), evicted = rows.filter(r => r.city && r.mapMode !== 'full').length;
+  ok('P08', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週、E04 と同じ操作を東京・NY・香港の 3 都市で）：各都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝表の写しからの全再計算（全都市）、履歴 1,000 件以内、セーブは地図ごと保存（退避なし）、経済は 6A の隔離コピーと同一`,
+    !bad.length && full && act && evicted === 0 && rows.every(r => r.city && GC.every(c => rate(r.city[c]) >= 0.9)) && (econSame === 'not run' || econSame === true) && SEEDS.every(sd => res.after[sd] && !res.after[sd].jsErrors.length),
+    { worst: Object.fromEntries(GC.map(c => [c, +worst(c).toFixed(3)])), econSameAsBefore: econSame, bad: bad.length, maxSaveBytes: maxSave, evicted, scratchSame: rows.filter(r => r.city).map(r => r.allSameScratch).reduce((a, x) => (a[x] = (a[x] || 0) + 1, a), {}),
+      badRows: bad.slice(0, 10).map(r => r.error ? { error: r.error } : { week: r.week, allSame: r.allSame, mapErrors: r.mapErrors, mode: r.mode, modes: r.modes, why: Object.fromEntries(GC.map(c => [c, { duplicates: r.city[c].duplicates, leak: r.city[c].leak.slice(0, 5), wrongCity: r.city[c].wrongCity.slice(0, 5), hist: r.city[c].historyLen }])) }),
+      perSeed: Object.fromEntries(SEEDS.map(sd => [sd, res.after[sd] && { ops: res.after[sd].ops, sec: res.after[sd].sec, saveMs: res.after[sd].saveMs, jsErrors: res.after[sd].jsErrors,
+        rows: res.after[sd].rows.map(r => r.city ? Object.assign({ week: r.week, saveBytes: r.saveBytes, mapBytes: r.mapBytes, mapMode: r.mapMode }, Object.fromEntries(GC.map(c => [c, { n: r.city[c].n, placed: r.city[c].placed, byZone: r.city[c].byZone, tiers: r.city[c].tiers, unplaced: r.city[c].unplaced, hist: r.city[c].historyLen }]))) : r) }])),
+      before: BEFORE ? Object.fromEntries(SEEDS.map(sd => [sd, res.before[sd] && res.before[sd].rows.map(r => [r.week, r.econHash])])) : null });
+}
+
+/* ---------- P10 / P11: switching between three cities; the hidden cities keep in sync ---------- */
+const frameCity = (p, id) => p.waitForFunction(id => { const fr = document.getElementById('b5frame'); try { return fr && fr.contentWindow.__b5Ready && fr.contentWindow.CityMap.getCity().cityId === id; } catch (e) { return false; } }, id, { timeout: 240000 });
+async function enterVia(p, f, gc, mc) { await f.click('.city'); await f.waitForSelector(`#worldmap [data-city="${gc}"]`, { state: 'visible', timeout: 30000 }); await f.click(`#worldmap [data-city="${gc}"] circle`); await frameCity(p, mc); return (await p.$('#b5frame')).contentFrame(); }
+async function uiTests(browser) {
+  const g = await openGame(browser), p = g.p; await p.evaluate(() => window.__qa.setup(24680, 6000)); await buyIn(p, 'hkg', 'Lhkg0'); await steps(p, 1); await p.evaluate(() => window.__qa.cm());
+  const { f } = await openMap(p); const c0 = await f.evaluate(() => CityMap.getCity().cityId);
+  await f.click('.city'); await f.waitForSelector('#worldmap [data-city="hkg"]', { state: 'visible', timeout: 30000 });
+  const pins = await f.evaluate(() => [...document.querySelectorAll('#worldmap .pin.on')].map(e => e.dataset.city).sort()); await p.screenshot({ path: path.join(OUT, 'p10-world.png') });
+  await f.click('#worldmap [data-city="hkg"] circle'); await frameCity(p, 'hongkong');
+  let fh = await (await p.$('#b5frame')).contentFrame(); await p.waitForTimeout(1200); await p.screenshot({ path: path.join(OUT, 'p10-hongkong.png') });
+  const hk = await fh.evaluate(async () => ({ city: CityMap.getCity().cityId, ready: await window.__b5Ready, title: window.frameElement && window.frameElement.title })), coH = await p.evaluate(() => window.__atlasMap.view('qa6b', 'hkg').out.alloc.placements.length);
+  /* hidden-city sync: while Hong Kong is on screen, buy in New York and Tokyo with the game's buttons and play a week; then enter New York:
+     its map shows the coordinator's New York placements, the new site included (the hidden city's table kept up to date) */
+  const stateOf = (c, k) => p.evaluate(([c, k]) => { const q = window.__atlasMap.view('qa6b', c).out.alloc.placements.find(x => x.key === k); return q ? q.state : null; }, [c, k]);
+  const before = { nyc: await stateOf('nyc', 'site:Lnyc0'), tyo: await stateOf('tyo', 'site:Ltyo0') }; /* an unbought site can already hold a reservation; buying it makes it 'occupy' */
+  const bN = await buyIn(p, 'nyc', 'Lnyc0'), bT = await buyIn(p, 'tyo', 'Ltyo0'); await steps(p, 1); await p.evaluate(() => window.__qa.cm());
+  const nycKey = 'site:Lnyc0', coN = await p.evaluate(() => { const v = window.__atlasMap.view('qa6b', 'nyc').out.alloc; return { n: v.placements.length, keys: v.placements.map(q => q.key) }; });
+  const after = { nyc: await stateOf('nyc', nycKey), tyo: await stateOf('tyo', 'site:Ltyo0') };
+  const verMid = await p.evaluate(() => window.__atlasMap.verify());
+  const fn = await enterVia(p, fh, 'nyc', 'newyork'); await p.waitForTimeout(1000); await p.screenshot({ path: path.join(OUT, 'p10-newyork.png') });
+  const ny = await fn.evaluate(async () => { const r = await window.__b5Ready, q = window.__b5.view.alloc.placements.find(x => x.key === 'site:Lnyc0'); return { city: CityMap.getCity().cityId, ready: r, title: window.frameElement && window.frameElement.title, lnyc0: q ? q.state : null }; });
+  const ft = await enterVia(p, fn, 'tyo', 'tokyo'); const ty = await ft.evaluate(async () => ({ city: CityMap.getCity().cityId, ready: await window.__b5Ready })), coT = await p.evaluate(() => window.__atlasMap.view('qa6b', 'tyo').out.alloc.placements.length);
+  const back = await p.evaluate(() => ({ city: window.__b5map.city, frames: document.querySelectorAll('#b5frame').length }));
+  ok('P10', '地図の都市切替（3 都市）：世界地図の入れる都市は東京・NY・香港の 3 つ、東京→香港→NY→東京（iframe は常に 1 つ）。香港を表示中に NY と東京で取得して週を進めると、表示していない都市の表も更新され、NY に入ると新しい用地を含む本編の割り当てが出る',
+    c0 === 'tokyo' && stable(pins) === stable(['hkg', 'nyc', 'tyo']) && hk.city === 'hongkong' && hk.ready.ok && hk.ready.placed === coH && /香港/.test(hk.title || '') && bN.ok && bT.ok && coN.keys.includes(nycKey) && after.nyc === 'occupy' && after.tyo === 'occupy' && verMid.ok && verMid.allSame
+      && ny.city === 'newyork' && ny.ready.ok && ny.ready.placed === coN.n && ny.lnyc0 === 'occupy' && ty.city === 'tokyo' && ty.ready.ok && ty.ready.placed === coT && back.city === 'tyo' && back.frames === 1 && !g.errs.length,
+    { start: c0, pins, hk: { placed: hk.ready.placed, coordinator: coH, title: hk.title }, hidden: { before, after, nycPlaced: coN.n, verify: verMid }, ny: { placed: ny.ready.placed, coordinator: coN.n, lnyc0: ny.lnyc0 }, tokyo: { placed: ty.ready.placed, coordinator: coT }, back, errs: g.errs.slice(0, 5) });
+  const unk = await p.evaluate(() => [window.__b5map.switchCity('xxx'), window.__atlasMap.view('qa6b', 'xxx'), window.__atlasMap.view('qa6b', 'lon')]);
+  ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ロンドンはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });
+  await g.ctx.close();
+}
+
+(async () => {
+  const browser = await chromium.launch(LAUNCH);
+  try { if (on('map')) await mapTests(browser); if (on('look')) await lookTests(browser); if (on('game')) await gameTests(browser); if (on('ui')) await uiTests(browser); if (on('long')) await longTest(browser); }
+  catch (e) { T('P99', '試験の実行', '失敗', { error: String(e && e.stack || e).slice(0, 600) }); }
+  await browser.close();
+  const bad = results.filter(r => r.status === '失敗').length; console.log('qa6b', results.length, 'tests,', bad, 'failed'); process.exit(bad ? 1 : 0);
+})();
