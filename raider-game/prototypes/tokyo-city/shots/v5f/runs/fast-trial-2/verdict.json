@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "partialOk": true,
+ "partial": false,
+ "summary": {
+  "tests": 247,
+  "成功": 241,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "expected": {
+  "tests": 247,
+  "成功": 241,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [],
+ "run": "shots/v5f/runs/fast-trial-2",
+ "checkedAt": "2026-12-04T12:26:10.524Z"
+}

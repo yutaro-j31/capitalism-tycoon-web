@@ -1,0 +1,92 @@
+{"tests":173,"成功":167,"失敗":2,"未実施":0,"未確認":3} NOT OK
+  problem: run.json says the run is not complete (interrupted)
+  problem: step qa5e-save exited with 1
+  problem: step qa5h did not run
+  problem: step qa5c did not run
+  problem: step qa5d did not run
+  problem: step qa4 did not run
+  problem: step qa5 did not run
+  problem: step qa5b-node did not run
+  problem: report missing: qa5d/qa5d-report.json
+  problem: report missing: qa5/qa5-report.json
+  problem: report missing: qa5b/qa5b-report-node.json
+  problem: qa5e-save F2-03: 失敗, the manifest expects 成功
+  problem: qa5e-save F2-03: 失敗 is not on the allow-list
+  problem: missing test: qa5e-save F2-11
+  problem: missing test: qa5e-save F2-12
+  problem: missing test: qa5e-save E07
+  problem: missing test: qa5e-save E08
+  problem: missing test: qa5h H01
+  problem: missing test: qa5h H03
+  problem: missing test: qa5h H04
+  problem: missing test: qa5h H05
+  problem: missing test: qa5h H06-390
+  problem: missing test: qa5h H06-1280
+  problem: missing test: qa5h H07
+  problem: missing test: qa5h H08
+  problem: missing test: qa5c G322
+  problem: missing test: qa5c G321
+  problem: missing test: qa5d G401
+  problem: missing test: qa5d G409
+  problem: missing test: qa5d G407
+  problem: missing test: qa5d G402
+  problem: missing test: qa5d G403
+  problem: missing test: qa5d G412
+  problem: missing test: qa5d G404
+  problem: missing test: qa5d G405
+  problem: missing test: qa5d G408
+  problem: missing test: qa5d G410
+  problem: missing test: qa5d G413
+  problem: missing test: qa5d G406
+  problem: missing test: qa5d G411
+  problem: missing test: qa4 PERF-01
+  problem: missing test: qa4 PERF-02
+  problem: missing test: qa4 PERF-errors
+  problem: missing test: qa4 NET
+  problem: missing test: qa5 CAND
+  problem: missing test: qa5 B0-19
+  problem: missing test: qa5 B0-18
+  problem: missing test: qa5 B0-23
+  problem: missing test: qa5 B0-13b
+  problem: missing test: qa5 B0-12
+  problem: missing test: qa5 B0-21b
+  problem: missing test: qa5 B0-20b
+  problem: missing test: qa5 B0-16
+  problem: missing test: qa5 P1-01
+  problem: missing test: qa5 B0-24b
+  problem: missing test: qa5 ERR
+  problem: missing test: qa5 B0-01
+  problem: missing test: qa5 B0-02
+  problem: missing test: qa5 B0-03
+  problem: missing test: qa5 B0-04
+  problem: missing test: qa5 B0-05
+  problem: missing test: qa5 B0-06
+  problem: missing test: qa5 B0-07
+  problem: missing test: qa5 B0-08
+  problem: missing test: qa5 B0-09
+  problem: missing test: qa5 B0-10
+  problem: missing test: qa5 B0-11
+  problem: missing test: qa5 B0-13a
+  problem: missing test: qa5 B0-14
+  problem: missing test: qa5 B0-15
+  problem: missing test: qa5 B0-17
+  problem: missing test: qa5 B0-20a
+  problem: missing test: qa5 B0-21a
+  problem: missing test: qa5 B0-24a
+  problem: missing test: qa5 B0-22
+  problem: missing test: qa5 B0-25
+  problem: missing test: qa5 B0-26
+  problem: missing test: qa5b A03
+  problem: missing test: qa5b A04
+  problem: missing test: qa5b A05
+  problem: missing test: qa5b A06
+  problem: missing test: qa5b A07
+  problem: missing test: qa5b A08
+  problem: missing test: qa5b A01
+  problem: missing test: qa5b A02
+  problem: qa5b B109: 失敗, the manifest expects 成功
+  problem: qa5b B109: 失敗 is not on the allow-list
+  problem: missing test: qa5b C03
+  problem: missing test: qa5b C01
+  problem: missing test: qa5b C04
+  problem: unknown test (not in the manifest): qa5b-browser RUN 失敗
