@@ -380,7 +380,9 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     [[-5, 50], [1, 51], [-2, 56], [-6, 58], [-5, 54]],
   ];
   function buildWorld() {
-    const pins = CE.MOCK_CITIES.map(c => { const [x, y] = proj(c.lon, c.lat); return `<g class="pin ${c.built ? 'on' : 'off'}" data-city="${c.id}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" role="button" tabindex="0" aria-label="${c.n}${c.built ? '（入る）' : '（未制作）'}"><circle r="${c.built ? 9 : 5}"/><text x="0" y="${c.built ? -15 : -9}">${c.n}</text></g>`; }).join('');
+    /* Phase 6C: the cities with a map are drawn last, on top. In Europe the pins crowd (London, Paris, Frankfurt, Zurich): drawn in table order,
+       Zurich's label lay over London's dot and took the tap (found by qa6c Q10 on the iPhone viewport). The order of the table is not changed. */
+    const pins = CE.MOCK_CITIES.slice().sort((a, b) => (a.built ? 1 : 0) - (b.built ? 1 : 0)).map(c => { const [x, y] = proj(c.lon, c.lat); return `<g class="pin ${c.built ? 'on' : 'off'}" data-city="${c.id}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" role="button" tabindex="0" aria-label="${c.n}${c.built ? '（入る）' : '（未制作）'}"><circle r="${c.built ? 9 : 5}"/><text x="0" y="${c.built ? -15 : -9}">${c.n}</text></g>`; }).join('');
     const land = LAND.map(p => `<path d="M${p.map(([lo, la]) => proj(lo, la).map(v => v.toFixed(1)).join(',')).join('L')}Z"/>`).join('');
     let grid = ''; for (let lo = -150; lo <= 180; lo += 30) { const [x] = proj(lo, 0); grid += `<line x1="${x}" y1="0" x2="${x}" y2="${Hh}"/>`; } for (let la = -60; la <= 60; la += 30) { const [, y] = proj(0, la); grid += `<line x1="0" y1="${y}" x2="${W}" y2="${y}"/>`; }
     $('#worldmap .wsvg').innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="xMidYMid meet"><g class="grid">${grid}</g><g class="land">${land}</g>${pins}</svg>`;
