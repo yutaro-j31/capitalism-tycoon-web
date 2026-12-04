@@ -1,0 +1,205 @@
+{
+ "section": "all",
+ "when": "2026-12-04T11:32:47.152Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77",
+ "results": [
+  {
+   "id": "H02",
+   "name": "生ログの保持（OD5B-07）：現行 epoch の直近52週・上限（試験は上限40で再現、本番10,000）、完全な週単位で破棄、欠落は truncated として明示、地図は全体再同期で同じ配置、未来rev・別epoch・新しいゲームは混ぜない",
+   "status": "成功",
+   "detail": {
+    "keptWeeks": [
+     21,
+     73
+    ],
+    "drops": {
+     "age": 125,
+     "week": 227,
+     "op": 0,
+     "epoch": 0
+    },
+    "floor": 352,
+    "capRun": {
+     "size": 39,
+     "weeks": {
+      "75": 4,
+      "76": 4,
+      "77": 4,
+      "78": 6,
+      "79": 3,
+      "80": 3,
+      "81": 3,
+      "82": 3,
+      "83": 3,
+      "84": 3,
+      "85": 3
+     }
+    },
+    "oldReader": {
+     "ok": false,
+     "gap": "truncated"
+    },
+    "future": {
+     "ok": false,
+     "gap": "reverse"
+    },
+    "oldEpoch": {
+     "ok": false,
+     "gap": "epoch"
+    },
+    "newGame": {
+     "epochBefore": 1,
+     "epochAfter": 2,
+     "sizeAfter": 26,
+     "dropsEpoch": 39,
+     "oldEvents": 0
+    },
+    "coordGaps": [
+     "first"
+    ],
+    "verify": {
+     "ok": true,
+     "same": true,
+     "placed": 4
+    },
+    "errs": [],
+    "note": "地図の正しさに必要な確定事実（統合・解放根拠・保留・売却竣工の建物）は B3 で S.map に保存する（qa5c G3xx）。ここでは生ログの破棄規則だけを確認"
+   }
+  }
+ ],
+ "extra": {
+  "h02": {
+   "a": {
+    "st": {
+     "size": 223,
+     "max": 10000,
+     "weeks": 52,
+     "dropped": 125,
+     "drops": {
+      "age": 125,
+      "week": 0,
+      "op": 0,
+      "epoch": 0
+     },
+     "floor": 125,
+     "epoch": 1,
+     "rev": 348,
+     "gen": 80,
+     "oldestWeek": 21
+    },
+    "oldest": 21,
+    "week": 73,
+    "weeks": 53,
+    "partialFirstWeek": false,
+    "fromZero": {
+     "ok": false,
+     "gap": "truncated",
+     "oldest": 126
+    }
+   },
+   "b": {
+    "size": 40,
+    "max": 40,
+    "weeks": 52,
+    "dropped": 308,
+    "drops": {
+     "age": 125,
+     "week": 183,
+     "op": 0,
+     "epoch": 0
+    },
+    "floor": 308,
+    "epoch": 1,
+    "rev": 348,
+    "gen": 80,
+    "oldestWeek": 65
+   },
+   "c": {
+    "st": {
+     "size": 39,
+     "max": 40,
+     "weeks": 52,
+     "dropped": 352,
+     "drops": {
+      "age": 125,
+      "week": 227,
+      "op": 0,
+      "epoch": 0
+     },
+     "floor": 352,
+     "epoch": 1,
+     "rev": 391,
+     "gen": 92,
+     "oldestWeek": 75
+    },
+    "gap": {
+     "ok": false,
+     "gap": "truncated",
+     "oldest": 353
+    },
+    "oldReader": {
+     "ok": false,
+     "gap": "truncated"
+    },
+    "weeks": {
+     "75": 4,
+     "76": 4,
+     "77": 4,
+     "78": 6,
+     "79": 3,
+     "80": 3,
+     "81": 3,
+     "82": 3,
+     "83": 3,
+     "84": 3,
+     "85": 3
+    },
+    "firstWeekWhole": true
+   },
+   "d": {
+    "future": {
+     "ok": false,
+     "gap": "reverse"
+    },
+    "oldEpoch": {
+     "ok": false,
+     "gap": "epoch"
+    }
+   },
+   "e": {
+    "epochBefore": 1,
+    "epochAfter": 2,
+    "sizeAfter": 26,
+    "dropsEpoch": 39,
+    "oldEvents": 0
+   },
+   "coordGaps": [
+    "first"
+   ],
+   "ver": {
+    "ok": true,
+    "same": true,
+    "placed": 4
+   },
+   "mapAfter": [
+    [
+     "site:Ltyo0",
+     "occupy"
+    ],
+    [
+     "site:Ltyo1",
+     "reserve"
+    ],
+    [
+     "site:Ltyo2",
+     "reserve"
+    ],
+    [
+     "site:Ltyo3",
+     "reserve"
+    ]
+   ]
+  }
+ }
+}

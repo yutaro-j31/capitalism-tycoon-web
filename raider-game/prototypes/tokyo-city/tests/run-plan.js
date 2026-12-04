@@ -3,9 +3,13 @@
    The numbers come from measurements on a 4-vCPU machine (docs/PHASE5F.md); on a machine with fewer cores use `serial`. */
 'use strict';
 module.exports = { plans: {
+  /* fast-trial-1 (shots/v5f/runs/fast-trial-1, kept as the record of a FAILED plan): 3 lanes plus jobs 2-5 inside steps = 6-8 browsers on 4 vCPU,
+     load average 13-14, every case 2-2.5x slower, and two timing-sensitive checks failed: qa5b B109 (the map treats two taps within 600 ms of
+     wall-clock as one; a week step that takes > 600 ms under load makes the second tap a new request) and qa5e-save (page.screenshot 30 s timeout).
+     Rule from it: at most ~4 browser processes at once, one per lane; the only step with jobs > 1 is qa4 (its PERF-01 section alone is ~27 min). */
   fast: [
-    ['qa3', ['qa4', 5], 'qa5', 'qa5b-node'], /* the chain of dependencies; PERF-01 of qa4 (one page, ~27 min) sets the floor */
-    ['qa5e-alloc', 'qa5e-look', ['qa5e-long', 2], 'qa5e-save', ['qa5c', 2]],
-    [['qa5b-browser', 2], ['qa5h', 2], ['qa5d', 2]],
+    ['qa3', ['qa4', 2], 'qa5', 'qa5b-node'],                                  /* the dependency chain, ~2,500 s */
+    ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c'],    /* ~2,200 s */
+    ['qa5b-browser', 'qa5d'],                                                 /* ~1,800 s */
   ],
 } };

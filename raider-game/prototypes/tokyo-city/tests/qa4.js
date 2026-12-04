@@ -468,7 +468,7 @@ const PAR = require('./qa-par.js'), ALS = new (require('async_hooks').AsyncLocal
     T('PERF-errors', 'perf: JS エラーなし', [], 'コンソールエラー 0', errs.length === 0, errs.slice(0, 5));
     await ctx.close();
   };
-  await PAR.each(['land', 'eng', 'nav', 'ix', 'perf'].filter(n => only === 'all' || only === n), (n, _i, br) => ALS.run(br, SECT[n]), b, LAUNCH);
+  await PAR.each(['land', 'eng', 'nav', 'ix', 'perf'].filter(n => only === 'all' || only === n), (n, _i, br) => ALS.run(br, SECT[n]), b, LAUNCH, { weight: n => n === 'perf' ? 1 : 0 }); /* QA_JOBS>1: PERF-01 (~27 min, one page) starts first */
   T('NET', 'ネットワーク要求なし（オフライン単一ファイル）', [], '外部要求 0', net.length === 0, net.slice(0, 3));
   fs.writeFileSync(OUT + 'qa-report' + (only === 'all' ? '' : '-' + only) + '.json', JSON.stringify(rep, null, 1));
   await b.close();
