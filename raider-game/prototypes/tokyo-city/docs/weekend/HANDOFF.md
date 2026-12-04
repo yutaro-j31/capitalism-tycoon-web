@@ -32,6 +32,10 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - F2-03 の原因を特定（rev85 の 2 秒ごとのセーブ再試行と、試験の別往復の読み取りの競合）。試験の修正は 6A の系統に入れた（5F の試験ファイルは不変）。
 - 6A：作業用の git worktree（スクラッチ内 `wt6a`）で実装し、ブランチに push 済み。NY の地図（プロファイル・地区・USA の素材・予備地 46）、2 都市のコーディネータ、都市切替、`tests/qa6a.js`、`docs/PHASE6A.md`（下書き）。
 
+### 2026-12-04 22:36 JST
+
+- 6A の試験を指示書 §4 に合わせて追加：N08 を東京の E04 と同じ設計（5 seed × 52/156/520 週）で両都市に、経済は 5F の隔離コピーと全時点で比較（`PREV5F_BRIDGE`）。N12（2 都市の比較：iPhone／iPad／デスクトップの画面サイズでロード・描画予算・メモリ・タッチ操作、SwiftShader の値）。runner は `qa6a`（短い試験）と `qa6a-long`（N08）の 2 手順。`docs/HANDOFF-6A.md`。いずれも未実行（5F の全回帰の最中なので）。
+
 ### 次の作業
 
 1. fast-final-3 が終わったら：`node tests/qa-verify.js shots/v5f/runs/fast-final-3`、`node tests/qa-compare.js shots/v5f/runs/base-serial-1 shots/v5f/runs/fast-final-3`、PHASE5F §5 の表、5F ゲート判定、`tokyo-city-phase5f.zip`（原本 rev85 は入れない）・BUILD-INFO.txt・SHA256SUMS を作って Owner に送る。
