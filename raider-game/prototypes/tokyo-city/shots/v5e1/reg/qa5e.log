@@ -1,0 +1,22 @@
+E02 成功 層より優先帯：tier1の優先帯外（300㎡）とtier2の優先帯内（1,000㎡）ではtier2、tier3のみ・tier4のみでも配置、同点は低い層、不正な層は無視、候補順の反転で同じ結果（旧コードの再現を併記） — {"t1OutVsT2In":"b.t2.fit","reversed":"b.t2.fit","oldCode":["a.t1.small"],"tier3Only":"c.t3.fit","oldTier3Only":"no-zone-candidate","tier4Only":"d.t4.fit","tieLowerTier":"y.t1","invalidTier":"unplaced:no-zone-candidate","bothInBand":"q.t3"}
+E02b 成功 決定論：同じ入力から同じ割当、候補の並び・経済の並びを反転・攪拌しても同じ（実データの全候補・東京の用地40件） — {"placed":40,"unplaced":0,"hash":"116cdf04b1c6cd5d"}
+E01 成功 旧候補（第1層60・第2層25）のID・区画・座標が前回と同一、第3層（予備区画、10件以上）は既存の区画と重ならず認識される、旧版で作った割当表を新版で開いても既存の配置は動かない（実データ6系列） — {"prevRef":"38c63a8","tier12Identical":true,"tier1":60,"tier2":25,"tier3":47,"t3disjoint":true,"moved":[],"lost":[],"gainedFromTier3":[],"gainedOther":0,"candSet":"tokyo-C3"}
+E03 成功 Ltyo4/5/7/8 を個別に評価：4件とも優先帯（0.5〜2倍）の中、用途適合、接道あり、縦横比8以下。4件同時でも区画の重複なし — {"individually":{"Ltyo4":{"zone":"res","area":3597,"cand":"tokyo.tama.p0411","tier":2,"candArea":4012,"ratio":1.115,"inBand":true,"frontage":68,"aspect":1.15,"candZone":"district:tama"},"Ltyo5":{"zone":"res","area":6800,"cand":"tokyo.tama.r14","tier":3,"candArea":6837,"ratio":1.005,"inBand":true,"frontage":93.5,"aspect":1.28,"candZone":"res"},"Ltyo7":{"zone":"ind","area":6395,"cand":"tokyo.tama.r05","tier":3,"candArea":6386,"ratio":0.999,"inBand":true,"frontage":95.2,"aspect":1.42,"candZone":"ind"},"Ltyo8":{"zone":"res","area":2788,"cand":"tokyo.tama.p0378","tier":1,"candArea":2516,"ratio":0.9
+E02c 成功 別都市の同じID・候補IDは東京に置かれない／別都市の割当表は拒否、未配置は確定イベントで空いた区画に再割当、読込後に候補を足すと既存は不動で未配置だけ新候補へ — {"otherCity":["site:Lnyc1:city-not-built"],"otherTable":"table-city-mismatch","beforeRelease":["site:Ltyo2:pool-exhausted"],"afterRelease":"only","afterAdd":["site:Ltyo1@old","site:Ltyo2@new"]}
+E02d 成功 大規模用地の枯渇（測定）：東京の用地列を先頭から保持し続ける最悪ケース（解放なし）。件数・用途別・第3層を小さい案件が使ったか — [{"sites":14,"placed":14,"rate":1,"smallOnT3":1,"unplaced":0},{"sites":28,"placed":28,"rate":1,"smallOnT3":1,"unplaced":0},{"sites":40,"placed":40,"rate":1,"smallOnT3":2,"unplaced":0},{"sites":55,"placed":55,"rate":1,"smallOnT3":4,"unplaced":0},{"sites":60,"placed":60,"rate":1,"smallOnT3":4,"unplaced":0}]
+
+6 checks: 成功 6, 失敗 0, 未実施 0  -> /home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/shots/v5e1/reg/qa5e/qa5e-report-alloc.json
+E09 成功 東京の景観・描画の負荷・既存の区画とランドマーク：既存の区画（ID・位置・大きさ・種類）とランドマークは前後で同一、追加は第 3 層の予備用地だけ、ページのエラー 0。三角形数は全景・中距離 30 万・最接近 50 万以内、描画呼び出しを記録（SwiftShader の数値。実機の FPS ではない）。前後の同じカメラの画像を保存 — {"lotsBefore":1261,"lotsAfter":1308,"added":47,"addedNotReserve":[],"gone":[],"changed":[],"landmarksSame":true,"landmarks":8,"buildings":[1058,1105],"trees":[5620,5404],"cars":[862,1020],"perf":{"overview":{"before":{"tris":248309,"calls":106},"after":{"tris":282383,"calls":128}},"mid":{"before":{"tris":288650,"calls":123},"after":{"tris":289876,"calls":123}},"max":{"before":{"tris":309750,"calls":70},"after":{"tris":309094,"calls":71}},"north":{"before":{"tris":204462,"calls":103},"after":{"tris":186886,"calls":91}},"west":{"before":{"tris":206062,"calls":100},"after":{"tris":209556,"calls":
+
+1 checks: 成功 1, 失敗 0, 未実施 0  -> /home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/shots/v5e1/reg/qa5e/qa5e-report-look.json
+E04 after seed 777 [[52,6,6],[156,14,14],[520,28,28]] 57653ms
+E04 before seed 777 [[52,6,6],[156,14,13],[520,28,13]] 60118ms
+E04 after seed 2468 [[52,6,6],[156,14,14],[520,28,28]] 60485ms
+E04 before seed 2468 [[52,6,6],[156,14,13],[520,28,13]] 60468ms
+E04 after seed 9001 [[52,6,6],[156,14,14],[520,28,28]] 59444ms
+E04 before seed 9001 [[52,6,6],[156,14,13],[520,28,13]] 59489ms
+E04 after seed 12345 [[52,6,6],[156,14,14],[520,28,28]] 65561ms
+E04 before seed 12345 [[52,6,6],[156,14,13],[520,28,13]] 63004ms
+E04 after seed 31337 [[52,6,6],[156,14,14],[520,28,28]] 59906ms
+E04 before seed 31337 [[52,6,6],[156,14,13],[520,28,13]] 61571ms
+E04 成功 長期（5 seed × 52/156/520 週、G322 と同じ操作）：東京の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・地図のエラー 0、増分＝全体再計算、経済状態は旧版（Phase 5C/5D の隔離コピー）と同一 — {"perSeed":{"777":[{"week":52,"tokyo":6,"placed":6,"rate":1,"byZone":{"res":{"n":4,"placed":4},"com":{"n":1,"placed":1},"ind":{"n":1,"placed":1}},"unplaced":[],"tiers":{"2":2,"3":4}},{"week":156,"tokyo":14,"placed":14,"rate":1,"byZone":{"com":{"n":3,"placed":3},"ind":{"n":4,"placed":4},"res":{"n":7,"placed":7}},"unplaced":[],"tiers":{"1":2,"2":3,"3":9}},{"week":520,"tokyo":28,"placed":28,"rate":1,"byZone":{"res":{"n":18,"placed":18},"com":{"n":7,"placed":7},"ind":{"n":3,"placed":3}},"unplaced":[],"tiers":{"1":3,"2":5,"3":20}}],"2468":[{"week":52,"tokyo":6,"placed":6,"rate":1,"byZone":{"res":{"

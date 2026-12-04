@@ -1,0 +1,7 @@
+Phase 5E.1 final build (2026-12-04T03:18:57Z), commit 1bddca2
+b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10  dist/tokyo-city.html
+3e46b7c2f401af9a53c13f2dad6e64948dabf24deb6ee84156b6eb71cac3afe2  dist/atlas-rev85-bridge.html
+a6774c66330f580fc063f7f03fd9e23f1b9d17bacacfabd96fe8a9e07f999048  bridge/patch-rev85.py
+3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385  fixtures/map/tokyo-candidates.json
+6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  ../../index.html
+31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683  /root/.claude/uploads/686fc33b-c112-5ade-b1d3-e361a6ac0420/cd350819-rev85-attached.html
