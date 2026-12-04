@@ -31,6 +31,22 @@
 - Designing Buildings Wiki, The Hong Kong shophouse https://www.designingbuildings.co.uk/wiki/The_Hong_Kong_shophouse
 - Wikipedia, Nos. 600–626 Shanghai Street https://en.wikipedia.org/wiki/Nos._600%E2%80%93626_Shanghai_Street
 
-## 3. 予定（未着手の項目を含む）
+## 3. 設計（実装前のメモ。生成器の既存の機能だけを使う）
+
+座標は 6A と同じ（m、+x 東、+z 南。画面の北＝−z）。生成器が持つもの：東の水際 `coast`（[z, x]、東が水）、西の水際 `coastW`（6A）、横切る川 `river`（pts [x, z]、幅 w、遊歩道）、`islands`（水の中の陸の矩形）、`terrain`（矩形の中の `band`／`hills`、縁で高さ 0、`step`・`fineFrom`）、`roads`（v／h、`a`・`b` に 'coast'／'coastW'）、`curves`、`parks`、`plazas`、`ports`（`edge: 'island'`）、`rails`、`reserveSites`（cell、zone、look）。
+
+- **ビクトリア・ハーバー**：`river` を港として使う（z ≈ 0 を東西に、幅 w ≈ 140、遊歩道あり）。北が九龍、南が香港島。
+- **西・東**：`coastW` を x ≈ −700（西の海、港の入口）、`coast` を x ≈ 900（鯉魚門〜九龍湾の側）。
+- **香港島**：北岸の埋め立ての帯 z ≈ 70〜260（中環・金鐘・灣仔・銅鑼灣を西から東へ）、その南に `terrain`（`band`：山すそ z ≈ 220 から上り、ミッドレベルの帯 h ≈ 15〜30、ピーク h ≈ 50〜60。縁で 0 なので南端は外へ）。山の上の方は建てない（公園／緑地扱い：`parks` の大きな矩形で覆う）。
+- **九龍**：z ≈ −90〜−700。尖沙咀（港沿い、商業・ホテル）、油麻地・旺角（唐樓の密集、細い街区）、その北・西に住宅団地、西の港沿い（x ≈ −600〜−400）に工業・物流（コンテナ港は未確認なので「物流ヤード」として一般的に）。
+- **道路**：香港島の北岸を東西に走る幹線（干諾道〜告士打道に相当、`h` を `coastW`〜`coast`）、皇后大道（`curves`、山すそに沿う）、九龍の南北の幹線（彌敦道に相当、`v`）と東西の数本。左側通行（`style.drive: 'left'`、東京と同じ）。
+- **地区**（`districts-hongkong.js`）：central（超高層の金融街）、admiralty（官庁・ホテル）、wanchai（住商混在の高層）、causewaybay（商業・百貨店）、midlevels（斜面の高層住宅、`res`）、tst（商業・ホテル）、mongkok（唐樓と商業、`res`／`com`）、estates（団地、`res`）、westkowloon（物流・工業、`ind`）。
+- **素材**（`assets-hk.js`、`CE.TYPE_EXTRA` に登録、6A の `assets-usa.js` と同じ形）：`tonglau`（4〜7 階、1 階の店・張り出したバルコニー・突き出した看板）、`pencil`（細長い高層住宅、30〜50 階、十字形の平面）、`estate`（団地の板状・十字形の住棟、25〜40 階）。看板は独自の形と色だけ（文字や実在の店名を写さない）。
+- **大規模予備地（tier 3）**：九龍の計画範囲の外の街区（北・西）を NY と同じ手順で総当たり（生成器の検査）して選ぶ。rev85 の用途の比（商業 1/4・住宅 1/2・工業 1/4）を目安に。
+- **地区×用途**（`DISTRICT_ZONES.hongkong`、Owner 承認の対象）：central・admiralty・tst は com 0、causewaybay は com 0、wanchai は com 1・res 1、midlevels・estates は res 0、mongkok は res 0・com 1、westkowloon は ind 0・com 2。
+- **カメラ**（`nav.js` の DCAM）：各地区の中心。
+- 実在のランドマーク（中銀タワー・IFC など）は置かない（6A と同じ扱い、Owner 判断）。
+
+## 4. 予定
 
 `docs/weekend/HANDOFF.md`「次の作業（6B：香港）」を参照。
