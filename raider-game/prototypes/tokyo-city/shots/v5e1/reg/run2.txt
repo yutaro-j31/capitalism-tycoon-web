@@ -1,1 +1,20 @@
 == qa3 start 04:02:44
+== qa3 exit 0 658s
+PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+PASS nav[iphone] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+== qa4 start 04:13:42
+== qa4 exit 0 2005s
+PASS LAND-12 竣工物件を選択・保有/売却 {"prop":true,"sell":true,"cashUp":13.36,"after":{"phase":"sold","owner":"ent.buyer","prop":false},"kanda":{"phase":"sold","owner":"ent.buyer"},"fin":{"phase":"done","owner":"ent.player","prop":true}}
+PASS LAND-19 複数都市/同時案件・個人/法人所有 {"devs":[{"id":1,"site":"Ltyomarunouchi_p0010","own":"P","st":"done"},{"id":2,"site":"Ltyoshitamachi_p0165","own":"P","st":"sold"},{"id":3,"site":"Ltyobay_p0027","own":"P","st":"sold"},{"id":4,"site":"Ltyotama_p0485","own":"P","st":"done"},{"id":6,"site":"Ltyoginza_p0077","own":"P","st":"done"},{"id":7,"site":"Ltyoginza_p0077-2","own":"P","st":"land"},{"id":8,"site":"Ltyoginza_p0077-2-2","own":"P"
+PASS NAV-01 施設→機能→戻る、検索・通知 {"desktop":{"searchHits":7,"selectedAfterSearch":{"pid":"tokyo.shitamachi.p0165","vacant":true},"btns":["land.info","land.buy:locked"],"lockedScreen":{"open":true,"text":"🔒 ロック中本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。試作データ（本編のデータではありません","gate":{"ok":false,"reason":"本社に投資部門を置くと使えます（本編 devBuy の条件：dept
+== qa5 start 04:47:07
+== qa5 exit 0 120s
+B0-16 成功 2 つのセーブ（シード・会社名が違う）の割り当て表が混ざらない — {"slots":["rev85:12345:テスト開発","rev85:2468:テスト開発"],"sameA":true,"differ":true}
+B0-08 成功 竣工・保有は D<devId> の物件として同じ区画に残る — {"cand":"tokyo.tama.r33","propId":"D1"}
+B0-14 成功 古いセーブ（項目なし）・未知の項目があっても落ちず、配置は同じ — {"unknownFields":["futureField"],"samePlacement":true,"note":"haltNeed が無い古い案件は中断なしとして扱う（rev85 も haltNeed==null で進行扱い）"}
+== qa5b start 04:49:07
+== qa5b exit 0 1225s
+B103b 成功 資金不足の着工は本編の文言で拒否され、案件・現金・乱数・週は変わらない（新しいゲームの読み込みでは地図が全体再同期） — {"load":{"loadGap":"first","buy":{"ok":true,"code":null},"week":0,"placed":["site:Ltyo0","site:Ltyo1","site:Ltyo2"]},"start":{"ok":false,"code":"refused","error":"着工には資金が要ります（建築費の20% 1,066,200,000円）"},"sameEcon":true,"sameHash":true,"note":""}
+B201 成功 確定イベントの流れ：取得→権利調査完了→統合→着工→工事→竣工保有→売却（EQ1）、着工→資金不足で中断→再開（EQ2）、竣工時売却（EQ1 案件3） — {"eq1_project1":["acquired","dd-done","merged","started","progress","completed-hold","prop-sold"],"eq1_project3":["acquired","started","progress","completed-sold"],"eq2_project1":["acquired","dd-done","started","progress","halted","resumed"]}
+B204 未確認 複数案件・他社・統合・会社消滅：自然発生とハーネスを分けて記録 — {"naturalRivalEvents":256,"naturalRivalTokyo":0,"rivalKinds":["acquired","started","progress","completed-sold"],"ownProjects":[1,2,3],"merge":1,"companyGoneNatural":0,"companyGoneNote":"会社消滅は今回の実行では自然に起きていない（未確認）。消えたときの区画の扱いは A08（確定／推定・用地段階／着工後）で確認","harness":["H1 新規ゲーム","H2 投資部","H3 ダイアログを閉じる","H4 同じ画面","H5 会社の支配（B106 のみ）","H6 画面にないボタンの挿入（EQ3・未使用）"]}

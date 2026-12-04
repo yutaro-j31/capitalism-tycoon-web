@@ -256,8 +256,28 @@ async function acceptTests(browser, runs) {
         dupIds: ids.filter((x, i) => ids.indexOf(x) !== i), overlap, parcels: new Set(c.flatMap(x => x.parcels)).size, bad, types, noFront: c.filter(x => !(x.frontage > 0)).map(x => x.id), ids: ids.slice().sort(),
         r02: r02 ? { id: r02.id, area: r02.area, frontage: r02.frontage, depth: r02.depth, parcels: r02.parcels } : null }; });
     const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/map/tokyo-candidates.json'), 'utf8')).candidates; r.sameIdsAsFixture = JSON.stringify(r.ids) === JSON.stringify(fx.map(x => x.id).sort()); delete r.ids;
-    ok('A05b', '候補の区画はすべて地図上の敷地（道路・水面・線路ではない）で、施設・所有者のある建物ではなく、道路に面している。東京の基準 第1層 60・第2層 25・第3層 47・計 132（OD5E-02）、未知の層 0、候補 ID の重複 0、候補間の区画の重複 0、地図の候補と固定の候補一覧の ID が同一。r02 は寸法だけの個別例外（OD5E-03）で、敷地・接道・重複の検査は他と同じ',
-      r.n === 132 && r.n === r.tier1 + r.tier2 + r.tier3 && r.tier1 === 60 && r.tier2 === 25 && r.tier3 === 47 && !r.unknownTier.length && !r.dupIds.length && !r.overlap.length && r.sameIdsAsFixture && !r.bad.length && !r.noFront.length && !!r.r02, r); }
+    /* overlaps the spec allows (instruction §4: "仕様上許容される重複があれば根拠を明記"): the Phase 5 / 5C design offers ALTERNATIVE groupings of the same lots —
+       tier 1 "set" (two lots as one) beside the single lots, tier 2 "chain" windows of 3–8 adjacent lots. Allowed only when both are in the same tier, both are in the
+       Phase 5C/5D baseline (38c63a8, byte-identical, protected by OD5E-02) and one of them is a set/chain. Any other overlap (across tiers, with tier 3, new) fails. */
+    let base = null; try { base = new Map(JSON.parse(require('child_process').execSync('git show 38c63a8:raider-game/prototypes/tokyo-city/fixtures/map/tokyo-candidates.json', { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 })).candidates.map(c => [c.id, JSON.stringify(c)])); } catch (e) { base = null; }
+    const byId = new Map(fx.map(c => [c.id, c])), alt = c => c && (c.kind === 'set' || c.kind === 'chain');
+    r.overlapClass = r.overlap.map(o => { const [, pair] = o.split(/:(.+)/); const [a, b] = pair.split('/'), A = byId.get(a), B = byId.get(b);
+      const ok = !!base && !!A && !!B && (A.tier || 1) === (B.tier || 1) && (A.tier || 1) !== 3 && base.get(a) === JSON.stringify(A) && base.get(b) === JSON.stringify(B) && (alt(A) || alt(B));
+      return { overlap: o, allowed: ok, why: ok ? 'alternative grouping of the same lots (tier ' + (A.tier || 1) + ' ' + A.kind + '/' + B.kind + ', 5C/5D baseline)' : 'NOT ALLOWED' }; });
+    r.overlapNotAllowed = r.overlapClass.filter(x => !x.allowed).map(x => x.overlap); r.overlapAllowed = r.overlapClass.length - r.overlapNotAllowed.length; r.baselineRead = !!base;
+    /* double allocation never happens: (1) the real rev85 snapshots allocated with the 132 candidates, every snapshot; (2) two overlapping chains that both fit */
+    const dbl = []; let snaps = 0; const FIX = path.join(ROOT, 'fixtures/rev85/real');
+    for (const fn of fs.readdirSync(FIX).filter(f => /^t\d.*\.json$/.test(f))) { const j = JSON.parse(fs.readFileSync(path.join(FIX, fn), 'utf8')); let t = null;
+      for (const snap of j.snapshots || [j]) { const o = R.run(snap, fx, t, {}); if (!o.ok) continue; t = o.alloc.table; snaps++; const u = new Map(); for (const q of o.alloc.placements) if (q.state !== 'release' && q.state !== 'merged') for (const x of q.parcels) { if (u.has(x)) dbl.push(fn + '@w' + snap.week + ':' + x + ' ' + u.get(x) + '/' + q.key); u.set(x, q.key); } } }
+    const chA = fx.find(c => c.id === 'chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436'), chB = fx.find(c => c.id === 'chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437');
+    let syn = null; if (chA && chB) { const site = (id, area) => ({ id, city: 'tyo', k: 0, n: id, zone: 'res', area, far: 4 }); const own = { role: 'player', id: 'P' };
+      const sn = { schema: 'rev85ro/1', week: 10, seed: 1, cos: [], props: [], sites: [], devp: [{ id: 1, own: 'P', st: 'land', site: site('LsynA', chA.area), ready: 0 }, { id: 2, own: 'P', st: 'land', site: site('LsynB', chB.area), ready: 0 }] };
+      const o = R.run(sn, [chA, chB], null, {}); const used = o.ok ? o.alloc.placements.flatMap(q => q.parcels) : null;
+      syn = { ok: o.ok, error: o.error || null, placed: o.ok ? o.alloc.placements.map(q => q.key + '@' + q.cand) : null, unplaced: o.ok ? o.alloc.unplaced.map(u => u.key + ':' + u.reason) : null, parcelTwice: used ? used.filter((x, i) => used.indexOf(x) !== i) : null }; }
+    r.doubleAllocation = { realSnapshots: snaps, duplicates: dbl, synthetic: syn };
+    ok('A05b', '候補の区画はすべて地図上の敷地（道路・水面・線路ではない）で、施設・所有者のある建物ではなく、道路に面している。東京の基準 第1層 60・第2層 25・第3層 47・計 132（OD5E-02）、未知の層 0、候補 ID の重複 0。候補間の区画の重複は、仕様上の別案（第 1 層の set・第 2 層の chain が同じ敷地を別のまとまりで示すもの、同じ層・5C/5D 基準のまま）だけを根拠つきで認め、それ以外は 0。二重割当は 0（実データの全スナップショットと、重なる 2 つの連結が両方入る合成の場合）。地図の候補と固定の候補一覧の ID が同一。r02 は寸法だけの個別例外（OD5E-03）で、敷地・接道・重複の検査は他と同じ',
+      r.n === 132 && r.n === r.tier1 + r.tier2 + r.tier3 && r.tier1 === 60 && r.tier2 === 25 && r.tier3 === 47 && !r.unknownTier.length && !r.dupIds.length && r.baselineRead && !r.overlapNotAllowed.length
+        && r.doubleAllocation.realSnapshots > 0 && !r.doubleAllocation.duplicates.length && !!r.doubleAllocation.synthetic && r.doubleAllocation.synthetic.ok && r.doubleAllocation.synthetic.parcelTwice.length === 0 && r.doubleAllocation.synthetic.placed.length === 1 && r.doubleAllocation.synthetic.unplaced.some(u => /pool-exhausted/.test(u)) && r.sameIdsAsFixture && !r.bad.length && !r.noFront.length && !!r.r02, r); }
   /* B101: acquisition through real taps on the map, with and without the title survey */
   let b101;
   { const h0 = await H(); const pid0 = await tapParcel('site:Ltyo0'); const okFn = pid0 && await openFnBtn('land.buy'); await shot('b101-buy-screen');
