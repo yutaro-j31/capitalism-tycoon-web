@@ -1,0 +1,153 @@
+{
+ "section": "all",
+ "when": "2026-12-04T18:07:19.388Z",
+ "results": [
+  {
+   "id": "CAND",
+   "name": "開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画）",
+   "status": "成功",
+   "detail": {
+    "n": 132,
+    "kinds": {
+     "chain": 14,
+     "set": 3,
+     "pool-parking": 45,
+     "pool2-warehouse": 5,
+     "qa-site": 7,
+     "pool2-yard": 1,
+     "pool-construction": 5,
+     "reserve-yard": 12,
+     "reserve-parking": 10,
+     "pool2-apartment": 5,
+     "reserve-construction": 25
+    },
+    "sameAsSavedFile": true
+   }
+  },
+  {
+   "id": "B0-19",
+   "name": "モックと読み取り専用の表示が区別され、QA ツールが読み取り専用に出ない・保存キーが分かれる",
+   "status": "成功",
+   "detail": {
+    "ro": {
+     "badge": "本編 rev85・読み取り専用",
+     "ro": true,
+     "next": "次の記録",
+     "keys": [],
+     "pid": "tokyo.tama.r33",
+     "mock": false
+    },
+    "panelFns": [
+     "land.progress",
+     "land.info",
+     "land.dev"
+    ],
+    "mock": {
+     "badge": "試作（モック）",
+     "ro": false,
+     "qa": true
+    }
+   }
+  },
+  {
+   "id": "B0-18",
+   "name": "読み取り専用では経済への直接の要求をすべて拒否し、地図も経済も変わらない（操作ボタンも出さない）",
+   "status": "成功",
+   "detail": {
+    "allRefused": true,
+    "msg": "読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち）",
+    "sameLand": true,
+    "rejected": 14,
+    "buttons": null,
+    "screen": {
+     "fs": true,
+     "ops": [],
+     "ro": true
+    }
+   }
+  },
+  {
+   "id": "B0-23",
+   "name": "施設 → 機能画面 → 戻る（読み取り専用では操作系の機能はロックし理由を表示）",
+   "status": "成功",
+   "detail": {
+    "fsClosed": true,
+    "panelOpen": true,
+    "hqLocked": true,
+    "reason": "読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち）",
+    "infoOpen": true
+   }
+  },
+  {
+   "id": "B0-13b",
+   "name": "unplaced は既存の「開発案件の一覧」から見られる",
+   "status": "成功",
+   "detail": {
+    "hasList": true,
+    "n": 64,
+    "sample": "地図に置けないもの（unplaced：データは消さずに保持）（64）\n\nムンバイ東の用地・地図未制作の都市\nsite:Lbom0・rev85 city bom has no map yet・—\n地図に位置なし\nムンバイ港南の用地・地図未制作の都市\nsite:Lbom1・rev85 city bom has no map"
+   }
+  },
+  {
+   "id": "B0-12",
+   "name": "統合：離れた用地はグループ表示、隣接する区画なら地図上で 1 区画にまとめる（本編の devMerge は隣接を条件にしない）",
+   "status": "成功",
+   "detail": {
+    "nonAdj": {
+     "groups": 2,
+     "parcels": [
+      "tokyo.tama.p0273",
+      "tokyo.tama.r33"
+     ]
+    },
+    "adjSet": "set:tokyo.tama.p0484+tokyo.tama.p0485",
+    "retired": true,
+    "merged": [
+     {
+      "id": "tokyo.tama.t1",
+      "origin": [
+       "tokyo.tama.p0484",
+       "tokyo.tama.p0485"
+      ],
+      "phase": "land"
+     }
+    ]
+   }
+  },
+  {
+   "id": "B0-21b",
+   "name": "同じ記録の二重適用・古い記録への戻り・再同期で地図が一致",
+   "status": "成功",
+   "detail": {
+    "dup": true,
+    "reverse": true,
+    "moved": true
+   }
+  },
+  {
+   "id": "B0-20b",
+   "name": "壊れた JSON を読み込んでも落ちず、誤った絵を出さない",
+   "status": "成功",
+   "detail": {
+    "a": "json-parse",
+    "b": "week-invalid",
+    "drawnAfterError": 0,
+    "alive": true
+   }
+  },
+  {
+   "id": "B0-16",
+   "name": "2 つのセーブ（シード・会社名が違う）の割り当て表が混ざらない",
+   "status": "成功",
+   "detail": {
+    "slots": [
+     "rev85:12345:テスト開発",
+     "rev85:2468:テスト開発"
+    ],
+    "sameA": true,
+    "differ": true
+   }
+  }
+ ],
+ "perf": {}
+}

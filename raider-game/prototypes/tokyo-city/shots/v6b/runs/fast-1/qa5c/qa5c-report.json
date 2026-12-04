@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-04T18:05:47.286Z",
+ "when": "2026-12-04T18:06:50.664Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac",
  "rev85": "cd350819-rev85-attached.html",
@@ -636,6 +636,45 @@
      "fatalShown": true,
      "text": "この端末・ブラウザでは WebGL を使えませんiPhone / iPad の場合: 設定 > アプリ > Safari > 詳細 > 機能フラグ で WebG"
     }
+   }
+  },
+  {
+   "id": "G315",
+   "name": "地図の再入場（3 回）・見た目の切替（C/A）・本編側の都市切替：保存される S.map（投影・系統）と経済は変わらない",
+   "status": "成功",
+   "detail": {
+    "events": [
+     "reentry 0",
+     "style C",
+     "reentry 1",
+     "style A",
+     "reentry 2",
+     "game city switch"
+    ],
+    "sameProj": true,
+    "sameEcon": true
+   }
+  },
+  {
+   "id": "G316",
+   "name": "地図の処理（同期・検証・全体再計算・分岐書き出し・セーブ書き込み）は本編の乱数 S.rs を進めず、Math.random も呼ばない（系統IDは crypto.getRandomValues）",
+   "status": "成功",
+   "detail": {
+    "rsSame": true,
+    "hashSame": true,
+    "mathRandom": 0
+   }
+  },
+  {
+   "id": "G317",
+   "name": "旧版（原本 rev85、無改造）が新しいセーブを読み込める：経済は同一、S.map は未知の項目として保持されそのまま書き出される、戻すと本作は同じ系統で読める（旧版で進めた週は経済から追いつく）",
+   "status": "成功",
+   "detail": {
+    "importError": null,
+    "differingKeys": [],
+    "mapKeptByOldVersion": true,
+    "backInNew": "restored",
+    "measured": "measured on the attached rev85 31de292d"
    }
   }
  ],

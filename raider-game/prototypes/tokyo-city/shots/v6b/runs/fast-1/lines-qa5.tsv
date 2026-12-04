@@ -1,0 +1,9 @@
+11.521	CAND 成功 開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画） — {"n":132,"kinds":{"chain":14,"set":3,"pool-parking":45,"pool2-warehouse":5,"qa-site":7,"pool2-yard":1,"pool-construction":
+49.942	B0-19 成功 モックと読み取り専用の表示が区別され、QA ツールが読み取り専用に出ない・保存キーが分かれる — {"ro":{"badge":"本編 rev85・読み取り専用","ro":true,"next":"次の記録","keys":[],"pid":"tokyo.tama.r33","mock":false
+54.737	B0-18 成功 読み取り専用では経済への直接の要求をすべて拒否し、地図も経済も変わらない（操作ボタンも出さない） — {"allRefused":true,"msg":"読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち
+62.336	B0-23 成功 施設 → 機能画面 → 戻る（読み取り専用では操作系の機能はロックし理由を表示） — {"fsClosed":true,"panelOpen":true,"hqLocked":true,"reason":"読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（
+70.884	B0-13b 成功 unplaced は既存の「開発案件の一覧」から見られる — {"hasList":true,"n":64,"sample":"地図に置けないもの（unplaced：データは消さずに保持）（64）\n\nムンバイ東の用地・地図未制作の都市\nsite:Lbom0・rev85 city bom has
+77.696	B0-12 成功 統合：離れた用地はグループ表示、隣接する区画なら地図上で 1 区画にまとめる（本編の devMerge は隣接を条件にしない） — {"nonAdj":{"groups":2,"parcels":["tokyo.tama.p0273","tokyo.tama.r33"]},"adjSet":"set:
+82.032	B0-21b 成功 同じ記録の二重適用・古い記録への戻り・再同期で地図が一致 — {"dup":true,"reverse":true,"moved":true}
+83.916	B0-20b 成功 壊れた JSON を読み込んでも落ちず、誤った絵を出さない — {"a":"json-parse","b":"week-invalid","drawnAfterError":0,"alive":true}
+85.110	B0-16 成功 2 つのセーブ（シード・会社名が違う）の割り当て表が混ざらない — {"slots":["rev85:12345:テスト開発","rev85:2468:テスト開発"],"sameA":true,"differ":true}
