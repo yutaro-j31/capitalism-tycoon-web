@@ -1,0 +1,22 @@
+23.309	PASS determinism seed 7: two generations identical (parcels/buildings/facilities normalised) {"lots":1321,"buildings":1096}
+23.309	PASS interference seed 7: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+23.309	PASS determinism seed 1868: two generations identical (parcels/buildings/facilities normalised) {"lots":1308,"buildings":1105}
+23.309	PASS interference seed 1868: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+23.309	PASS determinism seed 424242: two generations identical (parcels/buildings/facilities normalised) {"lots":1339,"buildings":1150}
+23.309	PASS interference seed 424242: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+23.309	PASS seed changes the city (1868 vs 7 differ)
+23.323	PASS intentional bridges/viaducts recorded with heights {"rails":[{"id":"A","deck":9,"why":"高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"},{"id":"B","deck":9,"why":"高架鉄道（道路・建物の上を
+23.383	PASS facade UV not stretched (window bay ≤ 6 m, floor ≤ 5 m) {"maxBayM":4.48,"maxFloorM":5,"edges":35184}
+23.383	PASS gen no JS errors []
+90.375	PASS nav[desktop] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":
+90.375	PASS nav[desktop] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed
+90.375	PASS nav[desktop] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":t
+90.376	PASS nav[desktop] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed"
+90.376	PASS nav[desktop] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"clos
+91.709	PASS nav[desktop] search → facility
+94.601	PASS nav[desktop] favourite listed in search
+97.039	PASS nav[desktop] notification → facility
+101.625	PASS nav[desktop] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":2214}
+102.671	PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+108.885	PASS nav[desktop] world map → (London not built: stays) → Tokyo, camera restored
+108.885	PASS nav[desktop] no JS errors []

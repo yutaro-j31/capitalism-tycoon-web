@@ -1,0 +1,108 @@
+{
+ "runId": "c578881ba3dc",
+ "plan": "fast",
+ "lanes": [
+  [
+   "qa3",
+   "qa4",
+   "qa5",
+   "qa5b-node"
+  ],
+  [
+   "qa5e-alloc",
+   "qa5e-look",
+   "qa5e-long",
+   "qa5e-save",
+   "qa5h",
+   "qa5c"
+  ],
+  [
+   "qa5b-browser",
+   "qa5d"
+  ]
+ ],
+ "partial": false,
+ "complete": false,
+ "tests": "tests",
+ "testsSha": {
+  "qa-compare.js": "efc7fd324aaf26e9c90d6628365a45fa1a5e4aad52a1fa6fd488477652f43e9c",
+  "qa-manifest.js": "dd1ecdf1bf646165d872965a37f8bf028b01166f9fe11a51edf1a380d60ee221",
+  "qa-par.js": "74e496549b4237b29604167ba1d1a70a0e32a838654a16251da1e809b1fe7da7",
+  "qa-reports.js": "cf738d7e96ec9cf464e5f66279a00934f9de4449daf94876b330fa00ba08de08",
+  "qa-verify-selftest.js": "c746104d0ab7c9e0b1a78ffeb9ee835331d0b81e346223e45db8dd0bf2b106de",
+  "qa-verify.js": "07bd4b0dfcc144f968734fe7fdb3759d1e2c51eb38273518d9f747d159e5d5f1",
+  "qa-volatile.js": "5348806ead058ca752ae65a655bc386fa63ad182ea502a1fec672fd592afcf1a",
+  "qa3.js": "8c2299b32b4a8a9cbed3c36a77387a320a16c9fd086167372b42f6fd79eaa29c",
+  "qa4.js": "33260b023678ba48a11400fe00a430de3c864c94e74b00b9b3d6c57b4d705b9e",
+  "qa5.js": "1473ca4a432a85925e1b81f1c4276cb3a0ef1a283c53352c54c585d590f2429b",
+  "qa5b.js": "5d7af3a4ea3832e547d6fd626c3858db6b69882384bada8e2a7e0c132954d04f",
+  "qa5c.js": "f2084ae80cd395407bc83c7c0727594ed1c51d72cfad835ca28c68a91be52f54",
+  "qa5d.js": "49b9116748bc54a5c205a8f268e07f3abf0808a0110d371aa3fd3a33727d1ecb",
+  "qa5e-quota.js": "5e4064f57a398e30b7a8404eac63af76dca25ebadc3187bd9acd85f10a09a9bb",
+  "qa5e.js": "d7a108ca88c22db29d37df1b09891a6c2c567e0a844a7734998cd241282747ba",
+  "qa5h.js": "0c9d90dd0298747bd160580623fc596f869338d9e6683f424edcac4a55b78d02",
+  "run-all.js": "731792733638c515cafa385779f5540e5fa3375f65e493a68445e7df99ee5ed5",
+  "run-plan.js": "249860f204a55facb94d52d46ff3d6f14d31da7c12dc64fcc27d023d7349ac9c",
+  "shots5b.js": "72bde348c81219d715bf9c9e8565e6b8e8036b156e8cd5d4352af4ee1cf10d4f"
+ },
+ "build": {
+  "map": "b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10",
+  "bridge": "1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77",
+  "patch": "d320a56b411c3fbc951d61cafd1f76cc62f3bb5b819675baca73348a15db0d9f",
+  "candidates": "3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385",
+  "index": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+  "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683",
+  "prevBridge": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
+  "prevMap": "7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf",
+  "prev5eBridge": "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9"
+ },
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux 6.18.44-fc-v1252",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memMB": 16087,
+  "python": "Python 3.13.18",
+  "playwright": "1.63.0",
+  "chromium": "chromium-1243"
+ },
+ "commit": "6c332f851155331ebc2914cdd7222f78e2a87c44",
+ "dirty": 0,
+ "fixtures": {
+  "before": "4d0dd1ff1bd52d3cfd689b0a9952f4d857e69cd19a6c63c96bfae751360db7b1",
+  "after": "4d0dd1ff1bd52d3cfd689b0a9952f4d857e69cd19a6c63c96bfae751360db7b1"
+ },
+ "protectedAfter": {
+  "index": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+  "map": "b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10",
+  "bridge": "1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77",
+  "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
+ },
+ "startedAt": "2026-12-04T12:31:34.595Z",
+ "wallSeconds": 0.3,
+ "machineCpuS": 0.9,
+ "steps": {
+  "qa5e-alloc": {
+   "step": "qa5e-alloc",
+   "cmd": "qa5e.js alloc",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-04T12:31:34.601Z",
+   "startS": 0,
+   "seconds": 0.3,
+   "machineCpuS": 0.9,
+   "treeCpuS": null,
+   "peakRssMB": null,
+   "peakProcs": null,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-alloc.json",
+     "exists": true,
+     "sha256": "479aed1e32023d39671045c1f6c80b2deed95b7f10f5baf5574832797abc749f"
+    }
+   ]
+  }
+ }
+}
