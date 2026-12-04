@@ -8,3 +8,4 @@
 143.066	PASS ENG-01 同じプロファイル・複数シード {"tokyo:1868":{"same":true,"idsStable":true,"uniqueIds":true,"check":{"road":0,"water":0,"rail":0,"overlap":0},"lots":1308,"len":1413
 148.894	PASS IX-01 縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし {"portrait":{"drag":true,"pinch":true,"rotate":true,"tapAfterCancel":true,"landMark
 154.017	PASS ENG-02 左側通行と右側通行 {"drives":["left","right"],"lanePairs":102,"laneOpposite":102,"busPairs":22,"busOpposite":22,"sampleL":[{"k":"r0:1:general","off":1.63},{"
+200.142	PASS NAV-01 施設→機能→戻る、検索・通知 {"desktop":{"searchHits":7,"selectedAfterSearch":{"pid":"tokyo.shitamachi.p0165","vacant":true},"btns":["land.info","land.buy:locked"

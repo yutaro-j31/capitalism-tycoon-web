@@ -1,6 +1,6 @@
 {
  "section": "save",
- "when": "2026-12-04T11:23:19.683Z",
+ "when": "2026-12-04T11:24:21.054Z",
  "adapter": "b0-3",
  "results": [
   {
@@ -306,6 +306,993 @@
      ]
     }
    }
+  },
+  {
+   "id": "E06b",
+   "name": "P0：B の本体が SecurityError／その他のエラーで失敗しても A が戻る。最初の書き込みが SecurityError なら控えも書かず削除もしない（容量不足として扱わない）",
+   "status": "成功",
+   "detail": {
+    "security": {
+     "tight": {
+      "full": 840223,
+      "eco": 836670,
+      "lim": 837070
+     },
+     "setup": null,
+     "A": {
+      "write": {
+       "economy": "saved",
+       "map": "recovery-copy",
+       "trade": "applied-in-memory",
+       "previous": "replaced",
+       "tx": "a813eb81a5a11284",
+       "cleanup": {
+        "removed": [],
+        "kept": [
+         {
+          "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+          "why": "body"
+         }
+        ],
+        "failed": []
+       },
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:ok"
+       ]
+      },
+      "recKeys": [
+       "_maprec.a813eb81a5a11284"
+      ]
+     },
+     "B": {
+      "saved": false,
+      "write": {
+       "economy": "not-saved",
+       "map": "not-written",
+       "trade": "applied-in-memory",
+       "previous": {
+        "kept": true,
+        "week": 121,
+        "map": "stub+copy",
+        "tx": "a813eb81a5a11284"
+       },
+       "tx": null,
+       "cleanup": null,
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:refused",
+        "new-copy-taken-back:ok"
+       ]
+      },
+      "failure": {
+       "stage": "economy-only",
+       "kind": "refused",
+       "message": "write refused (QA)"
+      },
+      "newCopy": {
+       "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.cf846c5f6822625a",
+       "written": true,
+       "verified": true,
+       "takenBack": true,
+       "takeBackError": null,
+       "orphan": null
+      },
+      "thrown": {
+       "name": "SecurityError",
+       "message": "save failed (economy-only: refused / write refused (QA)): full:quota, history-trimmed:quota, recovery-copy:ok, economy-only:refused, new-copy-taken-back:ok"
+      },
+      "x": {
+       "warn": "not-saved",
+       "cause": "refused",
+       "warnText": "今回のセーブはできませんでした（原因：ブラウザが書き込みを拒否しました（プライベートブラウズや保存の設定をご確認ください））。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+       "memMapFull": true,
+       "histMem": 2,
+       "week": 122,
+       "storedWeek": 121,
+       "exportWeek": 122,
+       "exportIsMemoryMap": true,
+       "histBefore": 2
+      },
+      "recKeys": [
+       "_maprec.a813eb81a5a11284"
+      ],
+      "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+      "threw": null,
+      "rngUntouched": true,
+      "ops": [
+       "set  FAIL quota",
+       "set  FAIL quota",
+       "set _maprec.82354ae9dc1bb977",
+       "set  FAIL security",
+       "rem _maprec.82354ae9dc1bb977"
+      ]
+     },
+     "restart": {
+      "econ": "A",
+      "map": "A",
+      "provisionalEquals": null,
+      "mode": "restored-from-recovery",
+      "reason": "map of week 121 from recovery-copy",
+      "recovered": {
+       "week": 121,
+       "from": "recovery-copy"
+      },
+      "stale": null,
+      "loadedStale": null,
+      "week": 121,
+      "warn": null
+     },
+     "keysAfterRestart": [
+      "_maprec.a813eb81a5a11284"
+     ],
+     "bodyValid": true,
+     "errs": [],
+     "keyList": {
+      "afterA": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "463227b8"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+        "len": 4279,
+        "h": "73177565"
+       }
+      ],
+      "afterB": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "463227b8"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+        "len": 4279,
+        "h": "73177565"
+       }
+      ],
+      "afterRestart": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 840223,
+        "h": "d8ded638"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+        "len": 836662,
+        "h": "463227b8"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+        "len": 4279,
+        "h": "73177565"
+       }
+      ]
+     }
+    },
+    "error": {
+     "tight": {
+      "full": 840223,
+      "eco": 836670,
+      "lim": 837070
+     },
+     "setup": null,
+     "A": {
+      "write": {
+       "economy": "saved",
+       "map": "recovery-copy",
+       "trade": "applied-in-memory",
+       "previous": "replaced",
+       "tx": "93a7397bd04460a9",
+       "cleanup": {
+        "removed": [],
+        "kept": [
+         {
+          "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+          "why": "body"
+         }
+        ],
+        "failed": []
+       },
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:ok"
+       ]
+      },
+      "recKeys": [
+       "_maprec.93a7397bd04460a9"
+      ]
+     },
+     "B": {
+      "saved": false,
+      "write": {
+       "economy": "not-saved",
+       "map": "not-written",
+       "trade": "applied-in-memory",
+       "previous": {
+        "kept": true,
+        "week": 121,
+        "map": "stub+copy",
+        "tx": "93a7397bd04460a9"
+       },
+       "tx": null,
+       "cleanup": null,
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:error",
+        "new-copy-taken-back:ok"
+       ]
+      },
+      "failure": {
+       "stage": "economy-only",
+       "kind": "error",
+       "message": "disk I/O error (QA)"
+      },
+      "newCopy": {
+       "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.c3ec7b5a928c8a73",
+       "written": true,
+       "verified": true,
+       "takenBack": true,
+       "takeBackError": null,
+       "orphan": null
+      },
+      "thrown": {
+       "name": "Error",
+       "message": "save failed (economy-only: error / disk I/O error (QA)): full:quota, history-trimmed:quota, recovery-copy:ok, economy-only:error, new-copy-taken-back:ok"
+      },
+      "x": {
+       "warn": "not-saved",
+       "cause": "error",
+       "warnText": "今回のセーブはできませんでした（原因：書き込み中にエラーが起きました）。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+       "memMapFull": true,
+       "histMem": 2,
+       "week": 122,
+       "storedWeek": 121,
+       "exportWeek": 122,
+       "exportIsMemoryMap": true,
+       "histBefore": 2
+      },
+      "recKeys": [
+       "_maprec.93a7397bd04460a9"
+      ],
+      "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+      "threw": null,
+      "rngUntouched": true,
+      "ops": [
+       "set  FAIL quota",
+       "set  FAIL quota",
+       "set _maprec.9d0f0e1c1c0f56a3",
+       "set  FAIL error",
+       "rem _maprec.9d0f0e1c1c0f56a3"
+      ]
+     },
+     "restart": {
+      "econ": "A",
+      "map": "A",
+      "provisionalEquals": null,
+      "mode": "restored-from-recovery",
+      "reason": "map of week 121 from recovery-copy",
+      "recovered": {
+       "week": 121,
+       "from": "recovery-copy"
+      },
+      "stale": null,
+      "loadedStale": null,
+      "week": 121,
+      "warn": null
+     },
+     "keysAfterRestart": [
+      "_maprec.93a7397bd04460a9"
+     ],
+     "bodyValid": true,
+     "errs": [],
+     "keyList": {
+      "afterA": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "531368db"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+        "len": 4279,
+        "h": "28223ea8"
+       }
+      ],
+      "afterB": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "531368db"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+        "len": 4279,
+        "h": "28223ea8"
+       }
+      ],
+      "afterRestart": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 840223,
+        "h": "d8ded638"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+        "len": 836662,
+        "h": "531368db"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+        "len": 4279,
+        "h": "28223ea8"
+       }
+      ]
+     }
+    },
+    "securityFirst": {
+     "tight": {
+      "full": 840223,
+      "eco": 836670,
+      "lim": 837070
+     },
+     "setup": null,
+     "A": {
+      "write": {
+       "economy": "saved",
+       "map": "recovery-copy",
+       "trade": "applied-in-memory",
+       "previous": "replaced",
+       "tx": "b32d72356694cacf",
+       "cleanup": {
+        "removed": [],
+        "kept": [
+         {
+          "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+          "why": "body"
+         }
+        ],
+        "failed": []
+       },
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:ok"
+       ]
+      },
+      "recKeys": [
+       "_maprec.b32d72356694cacf"
+      ]
+     },
+     "B": {
+      "saved": false,
+      "write": {
+       "economy": "not-saved",
+       "map": "not-written",
+       "trade": "applied-in-memory",
+       "previous": {
+        "kept": true,
+        "week": 121,
+        "map": "stub+copy",
+        "tx": "b32d72356694cacf"
+       },
+       "tx": null,
+       "cleanup": null,
+       "tries": [
+        "full:refused"
+       ]
+      },
+      "failure": {
+       "stage": "full",
+       "kind": "refused",
+       "message": "write refused (QA)"
+      },
+      "newCopy": null,
+      "thrown": {
+       "name": "SecurityError",
+       "message": "save failed (full: refused / write refused (QA)): full:refused"
+      },
+      "x": {
+       "warn": "not-saved",
+       "cause": "refused",
+       "warnText": "今回のセーブはできませんでした（原因：ブラウザが書き込みを拒否しました（プライベートブラウズや保存の設定をご確認ください））。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+       "memMapFull": true,
+       "histMem": 2,
+       "week": 122,
+       "storedWeek": 121,
+       "exportWeek": 122,
+       "exportIsMemoryMap": true,
+       "histBefore": 2
+      },
+      "recKeys": [
+       "_maprec.b32d72356694cacf"
+      ],
+      "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+      "threw": null,
+      "rngUntouched": true,
+      "ops": [
+       "set  FAIL security"
+      ]
+     },
+     "restart": {
+      "econ": "A",
+      "map": "A",
+      "provisionalEquals": null,
+      "mode": "restored-from-recovery",
+      "reason": "map of week 121 from recovery-copy",
+      "recovered": {
+       "week": 121,
+       "from": "recovery-copy"
+      },
+      "stale": null,
+      "loadedStale": null,
+      "week": 121,
+      "warn": null
+     },
+     "keysAfterRestart": [
+      "_maprec.b32d72356694cacf"
+     ],
+     "bodyValid": true,
+     "errs": [],
+     "keyList": {
+      "afterA": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "0bc698fe"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+        "len": 4279,
+        "h": "8fcc401d"
+       }
+      ],
+      "afterB": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "0bc698fe"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+        "len": 4279,
+        "h": "8fcc401d"
+       }
+      ],
+      "afterRestart": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 840223,
+        "h": "d8ded638"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+        "len": 836662,
+        "h": "0bc698fe"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+        "len": 4279,
+        "h": "8fcc401d"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "E06c",
+   "name": "B の控えも本体も失敗 → A が戻る。B は保存されていないと警告（ゲームの「セーブに失敗しました」、lastWrite は economy=not-saved・previous=kept）",
+   "status": "成功",
+   "detail": {
+    "tight": {
+     "full": 840223,
+     "eco": 836670,
+     "lim": 837070
+    },
+    "setup": null,
+    "A": {
+     "write": {
+      "economy": "saved",
+      "map": "recovery-copy",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": "47064150a4660208",
+      "cleanup": {
+       "removed": [],
+       "kept": [
+        {
+         "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+         "why": "body"
+        }
+       ],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:ok",
+       "economy-only:ok"
+      ]
+     },
+     "recKeys": [
+      "_maprec.47064150a4660208"
+     ]
+    },
+    "B": {
+     "saved": false,
+     "write": {
+      "economy": "not-saved",
+      "map": "not-written",
+      "trade": "applied-in-memory",
+      "previous": {
+       "kept": true,
+       "week": 121,
+       "map": "stub+copy",
+       "tx": "47064150a4660208"
+      },
+      "tx": null,
+      "cleanup": null,
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:quota"
+      ]
+     },
+     "failure": {
+      "stage": "economy-only",
+      "kind": "quota",
+      "message": "quota exceeded (QA)"
+     },
+     "newCopy": {
+      "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.dc601b8fecb4000e",
+      "written": false,
+      "verified": false,
+      "takenBack": null,
+      "takeBackError": null,
+      "orphan": null
+     },
+     "thrown": {
+      "name": "QuotaExceededError",
+      "message": "save failed (economy-only: quota / quota exceeded (QA)): full:quota, history-trimmed:quota, recovery-copy:quota, economy-only:quota"
+     },
+     "x": {
+      "warn": "not-saved",
+      "cause": "quota",
+      "warnText": "今回のセーブはできませんでした（原因：保存場所の空きが足りません）。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+      "memMapFull": true,
+      "histMem": 2,
+      "week": 122,
+      "storedWeek": 121,
+      "exportWeek": 122,
+      "exportIsMemoryMap": true,
+      "histBefore": 2
+     },
+     "recKeys": [
+      "_maprec.47064150a4660208"
+     ],
+     "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+     "threw": null,
+     "rngUntouched": true,
+     "ops": [
+      "set  FAIL quota",
+      "set  FAIL quota",
+      "set _maprec.dc601b8fecb4000e FAIL quota",
+      "set  FAIL quota"
+     ]
+    },
+    "restart": {
+     "econ": "A",
+     "map": "A",
+     "provisionalEquals": null,
+     "mode": "restored-from-recovery",
+     "reason": "map of week 121 from recovery-copy",
+     "recovered": {
+      "week": 121,
+      "from": "recovery-copy"
+     },
+     "stale": null,
+     "loadedStale": null,
+     "week": 121,
+     "warn": null
+    },
+    "keysAfterRestart": [
+     "_maprec.47064150a4660208"
+    ],
+    "bodyValid": true,
+    "errs": [],
+    "keyList": {
+     "afterA": [
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+       "len": 836662,
+       "h": "e7a6bd2c"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+       "len": 4279,
+       "h": "da6eae39"
+      }
+     ],
+     "afterB": [
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+       "len": 836662,
+       "h": "e7a6bd2c"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+       "len": 4279,
+       "h": "da6eae39"
+      }
+     ],
+     "afterRestart": [
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+       "len": 840223,
+       "h": "d8ded638"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+       "len": 836662,
+       "h": "e7a6bd2c"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+       "len": 4279,
+       "h": "da6eae39"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "E06d",
+   "name": "B の控えだけ失敗・B の経済のみ保存は成功 → 再起動で B の経済を読み、地図は明示の縮退（A の控えを B の地図と取り違えない）。保存直後は「保存できていない」警告と書き出し",
+   "status": "成功",
+   "detail": {
+    "B": {
+     "write": {
+      "economy": "saved",
+      "map": "lost",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [
+        "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.e8cf7aabd6019849"
+       ],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:ok"
+      ]
+     },
+     "warn": "evicted-lost",
+     "exportWeek": 122
+    },
+    "restart": {
+     "econ": "B",
+     "map": "provisional",
+     "provisionalEquals": "other",
+     "mode": "degraded",
+     "reason": "map-not-saved",
+     "recovered": null,
+     "stale": null,
+     "loadedStale": null,
+     "week": 122,
+     "warn": "degraded"
+    },
+    "keys": [],
+    "bodyValid": true
+   }
+  },
+  {
+   "id": "E06e",
+   "name": "A→B→C を保存、D の本体が失敗 → 再起動で C の経済と地図。本体（C）と _bak（A）が参照する控えは消さず、参照されない B の控えはコミット後に片付ける",
+   "status": "成功",
+   "detail": {
+    "txs": {
+     "A": "58fa005321d01705",
+     "B": "6edb8a58b4bc4d83",
+     "C": "e7506a74b1a8f116"
+    },
+    "bakRefersTo": {
+     "v": 2,
+     "tx": "58fa005321d01705",
+     "week": 121,
+     "gen": 3,
+     "reason": "quota",
+     "bytes": 3943,
+     "mapHash": "78a71364b4f4250f",
+     "recovery": "copy"
+    },
+    "afterC": [
+     "_maprec.58fa005321d01705",
+     "_maprec.e7506a74b1a8f116"
+    ],
+    "D": {
+     "write": {
+      "economy": "not-saved",
+      "map": "not-written",
+      "trade": "applied-in-memory",
+      "previous": {
+       "kept": true,
+       "week": 123,
+       "map": "stub+copy",
+       "tx": "e7506a74b1a8f116"
+      },
+      "tx": null,
+      "cleanup": null,
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:ok",
+       "economy-only:quota",
+       "new-copy-taken-back:ok",
+       "economy-only-no-copy:quota"
+      ]
+     },
+     "threw": null
+    },
+    "afterD": [
+     "_maprec.58fa005321d01705",
+     "_maprec.e7506a74b1a8f116"
+    ],
+    "restart": {
+     "econ": "C",
+     "map": "C",
+     "provisionalEquals": null,
+     "mode": "restored-from-recovery",
+     "reason": "map of week 123 from recovery-copy",
+     "recovered": {
+      "week": 123,
+      "from": "recovery-copy"
+     },
+     "stale": null,
+     "loadedStale": null,
+     "week": 123,
+     "warn": null
+    },
+    "keep": {
+     "A_bak": true,
+     "C_body": true,
+     "B_cleaned": true
+    },
+    "bodyValid": true,
+    "errs": []
+   }
+  },
+  {
+   "id": "E06f",
+   "name": "書き込みの各境界（控えの前後・本体の前後・片付けの前後）で強制終了 → コミット前は旧世代、コミット後は新世代が経済・地図とも完全に戻り、世代の混在 0",
+   "status": "成功",
+   "detail": {
+    "cases": [
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "start",
+      "expect": "A",
+      "econ": "A",
+      "map": "A",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "set BODY_maprec.1bcac1fd222b9a2b",
+      "expect": "A",
+      "econ": "A",
+      "map": "A",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "set BODY",
+      "expect": "B",
+      "econ": "B",
+      "map": "B",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "rem BODY_maprec.09c9e0ad346e7f99",
+      "expect": "B",
+      "econ": "B",
+      "map": "B",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "C (full again)",
+      "killedAfter": "start",
+      "expect": "B",
+      "econ": "B",
+      "map": "B",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "C (full again)",
+      "killedAfter": "set BODY",
+      "expect": "C",
+      "econ": "C",
+      "map": "C",
+      "mode": "restored",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "C (full again)",
+      "killedAfter": "rem BODY_maprec.1bcac1fd222b9a2b",
+      "expect": "C",
+      "econ": "C",
+      "map": "C",
+      "mode": "restored",
+      "mixed": false,
+      "errs": []
+     }
+    ],
+    "boundaries": 7
+   }
+  },
+  {
+   "id": "E06g",
+   "name": "生成元全体（全キー合計）の容量不足：履歴の削減 → 経済のみ＋地図は保存できていないと警告・書き出し → 再起動は B の経済で縮退（A の地図を混ぜない）→ 空きが戻れば読み込んだ記録から全体を保存し控えは残らない。控えは本体とは別に地図 1 つ分の空きが要る（定常状態の測定値を記録）",
+   "status": "成功",
+   "detail": {
+    "trim": {
+     "used": 838410,
+     "body": 838367,
+     "next": 840223,
+     "cap": 840265,
+     "write": {
+      "economy": "saved",
+      "map": "full-history-trimmed",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:ok"
+      ]
+     }
+    },
+    "lost": {
+     "used": 840083,
+     "body": 840040,
+     "eco": 838555,
+     "mapChars": 3942,
+     "historyChars": 185,
+     "cap": 838898,
+     "write": {
+      "economy": "saved",
+      "map": "lost",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:ok"
+      ]
+     },
+     "warn": "evicted-lost",
+     "exportWeek": 122,
+     "recKeys": [],
+     "restart": {
+      "econ": "G2",
+      "map": "provisional",
+      "provisionalEquals": "other",
+      "mode": "degraded",
+      "reason": "map-not-saved",
+      "recovered": null,
+      "stale": null,
+      "loadedStale": null,
+      "week": 122,
+      "warn": "degraded"
+     }
+    },
+    "recover": {
+     "import": {
+      "ok": true,
+      "week": 122
+     },
+     "write": {
+      "economy": "saved",
+      "map": "full",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:ok"
+      ]
+     },
+     "recKeys": [],
+     "warn": null,
+     "bodyValid": true
+    },
+    "steady": {
+     "used": 841051,
+     "mapChars": 3943,
+     "cap": 844051,
+     "afterA": [
+      "_maprec.fb5cc7086962b880"
+     ],
+     "write": {
+      "economy": "saved",
+      "map": "lost",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [
+        "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.fb5cc7086962b880"
+       ],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:ok"
+      ]
+     },
+     "afterB": [],
+     "restart": {
+      "econ": "B",
+      "map": "provisional",
+      "provisionalEquals": "other",
+      "mode": "degraded",
+      "reason": "map-not-saved",
+      "recovered": null,
+      "stale": null,
+      "loadedStale": null,
+      "week": 122,
+      "warn": "degraded"
+     }
+    }
+   }
   }
  ],
  "extra": {
@@ -604,6 +1591,963 @@
        "h": "073d0800"
       }
      ]
+    }
+   },
+   "E06b": {
+    "security": {
+     "tight": {
+      "full": 840223,
+      "eco": 836670,
+      "lim": 837070
+     },
+     "setup": null,
+     "A": {
+      "write": {
+       "economy": "saved",
+       "map": "recovery-copy",
+       "trade": "applied-in-memory",
+       "previous": "replaced",
+       "tx": "a813eb81a5a11284",
+       "cleanup": {
+        "removed": [],
+        "kept": [
+         {
+          "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+          "why": "body"
+         }
+        ],
+        "failed": []
+       },
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:ok"
+       ]
+      },
+      "recKeys": [
+       "_maprec.a813eb81a5a11284"
+      ]
+     },
+     "B": {
+      "saved": false,
+      "write": {
+       "economy": "not-saved",
+       "map": "not-written",
+       "trade": "applied-in-memory",
+       "previous": {
+        "kept": true,
+        "week": 121,
+        "map": "stub+copy",
+        "tx": "a813eb81a5a11284"
+       },
+       "tx": null,
+       "cleanup": null,
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:refused",
+        "new-copy-taken-back:ok"
+       ]
+      },
+      "failure": {
+       "stage": "economy-only",
+       "kind": "refused",
+       "message": "write refused (QA)"
+      },
+      "newCopy": {
+       "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.cf846c5f6822625a",
+       "written": true,
+       "verified": true,
+       "takenBack": true,
+       "takeBackError": null,
+       "orphan": null
+      },
+      "thrown": {
+       "name": "SecurityError",
+       "message": "save failed (economy-only: refused / write refused (QA)): full:quota, history-trimmed:quota, recovery-copy:ok, economy-only:refused, new-copy-taken-back:ok"
+      },
+      "x": {
+       "warn": "not-saved",
+       "cause": "refused",
+       "warnText": "今回のセーブはできませんでした（原因：ブラウザが書き込みを拒否しました（プライベートブラウズや保存の設定をご確認ください））。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+       "memMapFull": true,
+       "histMem": 2,
+       "week": 122,
+       "storedWeek": 121,
+       "exportWeek": 122,
+       "exportIsMemoryMap": true,
+       "histBefore": 2
+      },
+      "recKeys": [
+       "_maprec.a813eb81a5a11284"
+      ],
+      "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+      "threw": null,
+      "rngUntouched": true,
+      "ops": [
+       "set  FAIL quota",
+       "set  FAIL quota",
+       "set _maprec.82354ae9dc1bb977",
+       "set  FAIL security",
+       "rem _maprec.82354ae9dc1bb977"
+      ]
+     },
+     "restart": {
+      "econ": "A",
+      "map": "A",
+      "provisionalEquals": null,
+      "mode": "restored-from-recovery",
+      "reason": "map of week 121 from recovery-copy",
+      "recovered": {
+       "week": 121,
+       "from": "recovery-copy"
+      },
+      "stale": null,
+      "loadedStale": null,
+      "week": 121,
+      "warn": null
+     },
+     "keysAfterRestart": [
+      "_maprec.a813eb81a5a11284"
+     ],
+     "bodyValid": true,
+     "errs": [],
+     "keyList": {
+      "afterA": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "463227b8"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+        "len": 4279,
+        "h": "73177565"
+       }
+      ],
+      "afterB": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "463227b8"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+        "len": 4279,
+        "h": "73177565"
+       }
+      ],
+      "afterRestart": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 840223,
+        "h": "d8ded638"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+        "len": 836662,
+        "h": "463227b8"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.a813eb81a5a11284",
+        "len": 4279,
+        "h": "73177565"
+       }
+      ]
+     }
+    },
+    "error": {
+     "tight": {
+      "full": 840223,
+      "eco": 836670,
+      "lim": 837070
+     },
+     "setup": null,
+     "A": {
+      "write": {
+       "economy": "saved",
+       "map": "recovery-copy",
+       "trade": "applied-in-memory",
+       "previous": "replaced",
+       "tx": "93a7397bd04460a9",
+       "cleanup": {
+        "removed": [],
+        "kept": [
+         {
+          "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+          "why": "body"
+         }
+        ],
+        "failed": []
+       },
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:ok"
+       ]
+      },
+      "recKeys": [
+       "_maprec.93a7397bd04460a9"
+      ]
+     },
+     "B": {
+      "saved": false,
+      "write": {
+       "economy": "not-saved",
+       "map": "not-written",
+       "trade": "applied-in-memory",
+       "previous": {
+        "kept": true,
+        "week": 121,
+        "map": "stub+copy",
+        "tx": "93a7397bd04460a9"
+       },
+       "tx": null,
+       "cleanup": null,
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:error",
+        "new-copy-taken-back:ok"
+       ]
+      },
+      "failure": {
+       "stage": "economy-only",
+       "kind": "error",
+       "message": "disk I/O error (QA)"
+      },
+      "newCopy": {
+       "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.c3ec7b5a928c8a73",
+       "written": true,
+       "verified": true,
+       "takenBack": true,
+       "takeBackError": null,
+       "orphan": null
+      },
+      "thrown": {
+       "name": "Error",
+       "message": "save failed (economy-only: error / disk I/O error (QA)): full:quota, history-trimmed:quota, recovery-copy:ok, economy-only:error, new-copy-taken-back:ok"
+      },
+      "x": {
+       "warn": "not-saved",
+       "cause": "error",
+       "warnText": "今回のセーブはできませんでした（原因：書き込み中にエラーが起きました）。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+       "memMapFull": true,
+       "histMem": 2,
+       "week": 122,
+       "storedWeek": 121,
+       "exportWeek": 122,
+       "exportIsMemoryMap": true,
+       "histBefore": 2
+      },
+      "recKeys": [
+       "_maprec.93a7397bd04460a9"
+      ],
+      "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+      "threw": null,
+      "rngUntouched": true,
+      "ops": [
+       "set  FAIL quota",
+       "set  FAIL quota",
+       "set _maprec.9d0f0e1c1c0f56a3",
+       "set  FAIL error",
+       "rem _maprec.9d0f0e1c1c0f56a3"
+      ]
+     },
+     "restart": {
+      "econ": "A",
+      "map": "A",
+      "provisionalEquals": null,
+      "mode": "restored-from-recovery",
+      "reason": "map of week 121 from recovery-copy",
+      "recovered": {
+       "week": 121,
+       "from": "recovery-copy"
+      },
+      "stale": null,
+      "loadedStale": null,
+      "week": 121,
+      "warn": null
+     },
+     "keysAfterRestart": [
+      "_maprec.93a7397bd04460a9"
+     ],
+     "bodyValid": true,
+     "errs": [],
+     "keyList": {
+      "afterA": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "531368db"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+        "len": 4279,
+        "h": "28223ea8"
+       }
+      ],
+      "afterB": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "531368db"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+        "len": 4279,
+        "h": "28223ea8"
+       }
+      ],
+      "afterRestart": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 840223,
+        "h": "d8ded638"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+        "len": 836662,
+        "h": "531368db"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.93a7397bd04460a9",
+        "len": 4279,
+        "h": "28223ea8"
+       }
+      ]
+     }
+    },
+    "securityFirst": {
+     "tight": {
+      "full": 840223,
+      "eco": 836670,
+      "lim": 837070
+     },
+     "setup": null,
+     "A": {
+      "write": {
+       "economy": "saved",
+       "map": "recovery-copy",
+       "trade": "applied-in-memory",
+       "previous": "replaced",
+       "tx": "b32d72356694cacf",
+       "cleanup": {
+        "removed": [],
+        "kept": [
+         {
+          "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+          "why": "body"
+         }
+        ],
+        "failed": []
+       },
+       "tries": [
+        "full:quota",
+        "history-trimmed:quota",
+        "recovery-copy:ok",
+        "economy-only:ok"
+       ]
+      },
+      "recKeys": [
+       "_maprec.b32d72356694cacf"
+      ]
+     },
+     "B": {
+      "saved": false,
+      "write": {
+       "economy": "not-saved",
+       "map": "not-written",
+       "trade": "applied-in-memory",
+       "previous": {
+        "kept": true,
+        "week": 121,
+        "map": "stub+copy",
+        "tx": "b32d72356694cacf"
+       },
+       "tx": null,
+       "cleanup": null,
+       "tries": [
+        "full:refused"
+       ]
+      },
+      "failure": {
+       "stage": "full",
+       "kind": "refused",
+       "message": "write refused (QA)"
+      },
+      "newCopy": null,
+      "thrown": {
+       "name": "SecurityError",
+       "message": "save failed (full: refused / write refused (QA)): full:refused"
+      },
+      "x": {
+       "warn": "not-saved",
+       "cause": "refused",
+       "warnText": "今回のセーブはできませんでした（原因：ブラウザが書き込みを拒否しました（プライベートブラウズや保存の設定をご確認ください））。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+       "memMapFull": true,
+       "histMem": 2,
+       "week": 122,
+       "storedWeek": 121,
+       "exportWeek": 122,
+       "exportIsMemoryMap": true,
+       "histBefore": 2
+      },
+      "recKeys": [
+       "_maprec.b32d72356694cacf"
+      ],
+      "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+      "threw": null,
+      "rngUntouched": true,
+      "ops": [
+       "set  FAIL security"
+      ]
+     },
+     "restart": {
+      "econ": "A",
+      "map": "A",
+      "provisionalEquals": null,
+      "mode": "restored-from-recovery",
+      "reason": "map of week 121 from recovery-copy",
+      "recovered": {
+       "week": 121,
+       "from": "recovery-copy"
+      },
+      "stale": null,
+      "loadedStale": null,
+      "week": 121,
+      "warn": null
+     },
+     "keysAfterRestart": [
+      "_maprec.b32d72356694cacf"
+     ],
+     "bodyValid": true,
+     "errs": [],
+     "keyList": {
+      "afterA": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "0bc698fe"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+        "len": 4279,
+        "h": "8fcc401d"
+       }
+      ],
+      "afterB": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 836662,
+        "h": "0bc698fe"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+        "len": 4279,
+        "h": "8fcc401d"
+       }
+      ],
+      "afterRestart": [
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+        "len": 840223,
+        "h": "d8ded638"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+        "len": 836662,
+        "h": "0bc698fe"
+       },
+       {
+        "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.b32d72356694cacf",
+        "len": 4279,
+        "h": "8fcc401d"
+       }
+      ]
+     }
+    }
+   },
+   "E06c": {
+    "tight": {
+     "full": 840223,
+     "eco": 836670,
+     "lim": 837070
+    },
+    "setup": null,
+    "A": {
+     "write": {
+      "economy": "saved",
+      "map": "recovery-copy",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": "47064150a4660208",
+      "cleanup": {
+       "removed": [],
+       "kept": [
+        {
+         "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+         "why": "body"
+        }
+       ],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:ok",
+       "economy-only:ok"
+      ]
+     },
+     "recKeys": [
+      "_maprec.47064150a4660208"
+     ]
+    },
+    "B": {
+     "saved": false,
+     "write": {
+      "economy": "not-saved",
+      "map": "not-written",
+      "trade": "applied-in-memory",
+      "previous": {
+       "kept": true,
+       "week": 121,
+       "map": "stub+copy",
+       "tx": "47064150a4660208"
+      },
+      "tx": null,
+      "cleanup": null,
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:quota"
+      ]
+     },
+     "failure": {
+      "stage": "economy-only",
+      "kind": "quota",
+      "message": "quota exceeded (QA)"
+     },
+     "newCopy": {
+      "key": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.dc601b8fecb4000e",
+      "written": false,
+      "verified": false,
+      "takenBack": null,
+      "takeBackError": null,
+      "orphan": null
+     },
+     "thrown": {
+      "name": "QuotaExceededError",
+      "message": "save failed (economy-only: quota / quota exceeded (QA)): full:quota, history-trimmed:quota, recovery-copy:quota, economy-only:quota"
+     },
+     "x": {
+      "warn": "not-saved",
+      "cause": "quota",
+      "warnText": "今回のセーブはできませんでした（原因：保存場所の空きが足りません）。この画面での操作は反映されていますが、保存されているのは前回のセーブ（121 週）のままです。もう一度セーブするまで、この画面を閉じないでください。念のため地図データを書き出して保管できます。地図データを書き出す閉じる",
+      "memMapFull": true,
+      "histMem": 2,
+      "week": 122,
+      "storedWeek": 121,
+      "exportWeek": 122,
+      "exportIsMemoryMap": true,
+      "histBefore": 2
+     },
+     "recKeys": [
+      "_maprec.47064150a4660208"
+     ],
+     "toast": "セーブに失敗しました（容量不足やプライベートモードなど）。取引は成立していますが、このまま閉じると保存されていない操作は失われます。上の「未保存」からセーブを書き出しておけます（自動で保存を再試行します）",
+     "threw": null,
+     "rngUntouched": true,
+     "ops": [
+      "set  FAIL quota",
+      "set  FAIL quota",
+      "set _maprec.dc601b8fecb4000e FAIL quota",
+      "set  FAIL quota"
+     ]
+    },
+    "restart": {
+     "econ": "A",
+     "map": "A",
+     "provisionalEquals": null,
+     "mode": "restored-from-recovery",
+     "reason": "map of week 121 from recovery-copy",
+     "recovered": {
+      "week": 121,
+      "from": "recovery-copy"
+     },
+     "stale": null,
+     "loadedStale": null,
+     "week": 121,
+     "warn": null
+    },
+    "keysAfterRestart": [
+     "_maprec.47064150a4660208"
+    ],
+    "bodyValid": true,
+    "errs": [],
+    "keyList": {
+     "afterA": [
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+       "len": 836662,
+       "h": "e7a6bd2c"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+       "len": 4279,
+       "h": "da6eae39"
+      }
+     ],
+     "afterB": [
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+       "len": 836662,
+       "h": "e7a6bd2c"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+       "len": 4279,
+       "h": "da6eae39"
+      }
+     ],
+     "afterRestart": [
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy",
+       "len": 840223,
+       "h": "d8ded638"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_bak",
+       "len": 836662,
+       "h": "e7a6bd2c"
+      },
+      {
+       "k": "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.47064150a4660208",
+       "len": 4279,
+       "h": "da6eae39"
+      }
+     ]
+    }
+   },
+   "E06d": {
+    "B": {
+     "write": {
+      "economy": "saved",
+      "map": "lost",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [
+        "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.e8cf7aabd6019849"
+       ],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:ok"
+      ]
+     },
+     "warn": "evicted-lost",
+     "exportWeek": 122
+    },
+    "restart": {
+     "econ": "B",
+     "map": "provisional",
+     "provisionalEquals": "other",
+     "mode": "degraded",
+     "reason": "map-not-saved",
+     "recovered": null,
+     "stale": null,
+     "loadedStale": null,
+     "week": 122,
+     "warn": "degraded"
+    },
+    "keys": [],
+    "bodyValid": true
+   },
+   "E06e": {
+    "txs": {
+     "A": "58fa005321d01705",
+     "B": "6edb8a58b4bc4d83",
+     "C": "e7506a74b1a8f116"
+    },
+    "bakRefersTo": {
+     "v": 2,
+     "tx": "58fa005321d01705",
+     "week": 121,
+     "gen": 3,
+     "reason": "quota",
+     "bytes": 3943,
+     "mapHash": "78a71364b4f4250f",
+     "recovery": "copy"
+    },
+    "afterC": [
+     "_maprec.58fa005321d01705",
+     "_maprec.e7506a74b1a8f116"
+    ],
+    "D": {
+     "write": {
+      "economy": "not-saved",
+      "map": "not-written",
+      "trade": "applied-in-memory",
+      "previous": {
+       "kept": true,
+       "week": 123,
+       "map": "stub+copy",
+       "tx": "e7506a74b1a8f116"
+      },
+      "tx": null,
+      "cleanup": null,
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:ok",
+       "economy-only:quota",
+       "new-copy-taken-back:ok",
+       "economy-only-no-copy:quota"
+      ]
+     },
+     "threw": null
+    },
+    "afterD": [
+     "_maprec.58fa005321d01705",
+     "_maprec.e7506a74b1a8f116"
+    ],
+    "restart": {
+     "econ": "C",
+     "map": "C",
+     "provisionalEquals": null,
+     "mode": "restored-from-recovery",
+     "reason": "map of week 123 from recovery-copy",
+     "recovered": {
+      "week": 123,
+      "from": "recovery-copy"
+     },
+     "stale": null,
+     "loadedStale": null,
+     "week": 123,
+     "warn": null
+    },
+    "keep": {
+     "A_bak": true,
+     "C_body": true,
+     "B_cleaned": true
+    },
+    "bodyValid": true,
+    "errs": []
+   },
+   "E06f": {
+    "cases": [
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "start",
+      "expect": "A",
+      "econ": "A",
+      "map": "A",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "set BODY_maprec.1bcac1fd222b9a2b",
+      "expect": "A",
+      "econ": "A",
+      "map": "A",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "set BODY",
+      "expect": "B",
+      "econ": "B",
+      "map": "B",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "B (economy-first)",
+      "killedAfter": "rem BODY_maprec.09c9e0ad346e7f99",
+      "expect": "B",
+      "econ": "B",
+      "map": "B",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "C (full again)",
+      "killedAfter": "start",
+      "expect": "B",
+      "econ": "B",
+      "map": "B",
+      "mode": "restored-from-recovery",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "C (full again)",
+      "killedAfter": "set BODY",
+      "expect": "C",
+      "econ": "C",
+      "map": "C",
+      "mode": "restored",
+      "mixed": false,
+      "errs": []
+     },
+     {
+      "phase": "C (full again)",
+      "killedAfter": "rem BODY_maprec.1bcac1fd222b9a2b",
+      "expect": "C",
+      "econ": "C",
+      "map": "C",
+      "mode": "restored",
+      "mixed": false,
+      "errs": []
+     }
+    ],
+    "boundaries": 7
+   },
+   "E06g": {
+    "trim": {
+     "used": 838410,
+     "body": 838367,
+     "next": 840223,
+     "cap": 840265,
+     "write": {
+      "economy": "saved",
+      "map": "full-history-trimmed",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:ok"
+      ]
+     }
+    },
+    "lost": {
+     "used": 840083,
+     "body": 840040,
+     "eco": 838555,
+     "mapChars": 3942,
+     "historyChars": 185,
+     "cap": 838898,
+     "write": {
+      "economy": "saved",
+      "map": "lost",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:ok"
+      ]
+     },
+     "warn": "evicted-lost",
+     "exportWeek": 122,
+     "recKeys": [],
+     "restart": {
+      "econ": "G2",
+      "map": "provisional",
+      "provisionalEquals": "other",
+      "mode": "degraded",
+      "reason": "map-not-saved",
+      "recovered": null,
+      "stale": null,
+      "loadedStale": null,
+      "week": 122,
+      "warn": "degraded"
+     }
+    },
+    "recover": {
+     "import": {
+      "ok": true,
+      "week": 122
+     },
+     "write": {
+      "economy": "saved",
+      "map": "full",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:ok"
+      ]
+     },
+     "recKeys": [],
+     "warn": null,
+     "bodyValid": true
+    },
+    "steady": {
+     "used": 841051,
+     "mapChars": 3943,
+     "cap": 844051,
+     "afterA": [
+      "_maprec.fb5cc7086962b880"
+     ],
+     "write": {
+      "economy": "saved",
+      "map": "lost",
+      "trade": "applied-in-memory",
+      "previous": "replaced",
+      "tx": null,
+      "cleanup": {
+       "removed": [
+        "atlas_capital_save_v1__phase5cd_bridge_copy_maprec.fb5cc7086962b880"
+       ],
+       "kept": [],
+       "failed": []
+      },
+      "tries": [
+       "full:quota",
+       "history-trimmed:quota",
+       "recovery-copy:quota",
+       "economy-only:ok"
+      ]
+     },
+     "afterB": [],
+     "restart": {
+      "econ": "B",
+      "map": "provisional",
+      "provisionalEquals": "other",
+      "mode": "degraded",
+      "reason": "map-not-saved",
+      "recovered": null,
+      "stale": null,
+      "loadedStale": null,
+      "week": 122,
+      "warn": "degraded"
+     }
     }
    }
   }

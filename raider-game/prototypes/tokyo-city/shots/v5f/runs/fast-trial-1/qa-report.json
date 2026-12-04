@@ -546,5 +546,81 @@
    ]
   },
   "shots": []
+ },
+ "NAV-01": {
+  "id": "NAV-01",
+  "title": "施設→機能→戻る、検索・通知",
+  "steps": [
+   "デスクトップ・iPhone 縦で：検索「更地」→ 区画",
+   "ロック中の「用地を取得」を開き理由が gate() と一致",
+   "戻る",
+   "本社→投資部門（PE/VC より先）→ 設置",
+   "UI から取得 → 計画・プレビュー → 取消（差分なし）",
+   "通知"
+  ],
+  "expected": "既存の導線、カメラ、権限チェックを維持",
+  "result": "成功",
+  "actual": {
+   "desktop": {
+    "searchHits": 7,
+    "selectedAfterSearch": {
+     "pid": "tokyo.shitamachi.p0165",
+     "vacant": true
+    },
+    "btns": [
+     "land.info",
+     "land.buy:locked"
+    ],
+    "lockedScreen": {
+     "open": true,
+     "text": "🔒 ロック中本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。試作データ（本編のデータではありません",
+     "gate": {
+      "ok": false,
+      "reason": "本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）"
+     }
+    },
+    "backClosed": true,
+    "hqInvEntrance": true,
+    "invOpened": true,
+    "phaseAfterUiBuy": "land",
+    "previewShown": true,
+    "cancelNoChange": true,
+    "notifications": true,
+    "errors": []
+   },
+   "iphone": {
+    "searchHits": 7,
+    "selectedAfterSearch": {
+     "pid": "tokyo.shitamachi.p0165",
+     "vacant": true
+    },
+    "btns": [
+     "land.info",
+     "land.buy:locked"
+    ],
+    "lockedScreen": {
+     "open": true,
+     "text": "🔒 ロック中本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。試作データ（本編のデータではありません",
+     "gate": {
+      "ok": false,
+      "reason": "本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）"
+     }
+    },
+    "backClosed": true,
+    "hqInvEntrance": true,
+    "invOpened": true,
+    "phaseAfterUiBuy": "land",
+    "previewShown": true,
+    "cancelNoChange": true,
+    "notifications": true,
+    "errors": []
+   }
+  },
+  "shots": [
+   "NAV-01-desktop-locked.jpg",
+   "NAV-01-desktop-plan.jpg",
+   "NAV-01-iphone-locked.jpg",
+   "NAV-01-iphone-plan.jpg"
+  ]
  }
 }
