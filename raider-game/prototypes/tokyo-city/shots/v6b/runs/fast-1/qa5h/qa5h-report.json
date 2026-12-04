@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-04T17:58:13.583Z",
+ "when": "2026-12-04T18:03:38.894Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac",
  "results": [
@@ -304,6 +304,266 @@
      },
      "runs": 0
     }
+   }
+  },
+  {
+   "id": "H05",
+   "name": "同じ seed・同じ社名の新規ゲーム／ロード（本編の importText）では、前のゲームの地図状態（割当表・統合系譜）を混ぜない：前のゲームを遊ばなかったページと地図が完全に同一",
+   "status": "成功",
+   "detail": {
+    "game1": {
+     "placed": 2,
+     "held": [
+      [
+       "site:Ltyo1",
+       "merged",
+       null,
+       "site:Ltyo0"
+      ]
+     ]
+    },
+    "newGame": {
+     "sameAsFresh": true,
+     "held": 0
+    },
+    "loaded": {
+     "sameAsFresh": true,
+     "held": [
+      [
+       "site:Ltyo1",
+       "merged",
+       null,
+       "site:Ltyo0"
+      ]
+     ],
+     "samePlacementAsGame1": true
+    },
+    "gapAtNewGame": {
+     "week": 0,
+     "gap": "first",
+     "reason": "save"
+    },
+    "note": "ロード後の統合系譜（held の merged）は生ログが新しい epoch で空のため、現時点では復元されない → B3 で S.map に保存して復元する（qa5c G3xx）。改名・複製は B3 の lineage で検証"
+   }
+  },
+  {
+   "id": "H06-390",
+   "name": "子会社（開発会社）の通常UI経路（画面幅 390px）：本編の TOB で支配→直接経営→事業タブ→東京で取得・着工。通常UIの実タップと地図の要求で、各段階の状態ハッシュ（会社現金・本社現金・個人現金・所有・会計・乱数を含む）が一致、本社と個人のお金は動かない",
+   "status": "成功",
+   "detail": {
+    "navAllVisibleInWidth": true,
+    "sameEveryStep": true,
+    "steps": [
+     [
+      "direct+tokyo",
+      true
+     ],
+     [
+      "buy",
+      true
+     ],
+     [
+      "3 weeks",
+      true
+     ],
+     [
+      "start",
+      true
+     ],
+     [
+      "4 weeks",
+      true
+     ]
+    ],
+    "company": [
+     [
+      "direct+tokyo",
+      572.582
+     ],
+     [
+      "buy",
+      548.512
+     ],
+     [
+      "3 weeks",
+      593.819
+     ],
+     [
+      "start",
+      593.819
+     ],
+     [
+      "4 weeks",
+      659.256
+     ]
+    ],
+    "buyCost": 24.07,
+    "hq": [
+     7097.529806616731,
+     7097.529806616731
+    ],
+    "pres": [
+     0,
+     0
+    ],
+    "project": [
+     1,
+     "C53",
+     "build",
+     "Ltyo0",
+     23.95,
+     1.5806666666666667,
+     11282
+    ],
+    "cause": "5B の「狭い画面でボタンが見えない」は試験側の誤り（会社ボタンの属性を data-v で探していた／正しくは data-id。ctrl を手で変えたため recomputeCtrl で戻った）。本編の画面は 390px でも全ボタンが幅内に表示される。本編・隔離コピーとも修正不要"
+   }
+  },
+  {
+   "id": "H06-1280",
+   "name": "子会社（開発会社）の通常UI経路（画面幅 1280px）：本編の TOB で支配→直接経営→事業タブ→東京で取得・着工。通常UIの実タップと地図の要求で、各段階の状態ハッシュ（会社現金・本社現金・個人現金・所有・会計・乱数を含む）が一致、本社と個人のお金は動かない",
+   "status": "成功",
+   "detail": {
+    "navAllVisibleInWidth": true,
+    "sameEveryStep": true,
+    "steps": [
+     [
+      "direct+tokyo",
+      true
+     ],
+     [
+      "buy",
+      true
+     ],
+     [
+      "3 weeks",
+      true
+     ],
+     [
+      "start",
+      true
+     ],
+     [
+      "4 weeks",
+      true
+     ]
+    ],
+    "company": [
+     [
+      "direct+tokyo",
+      572.582
+     ],
+     [
+      "buy",
+      548.512
+     ],
+     [
+      "3 weeks",
+      593.819
+     ],
+     [
+      "start",
+      593.819
+     ],
+     [
+      "4 weeks",
+      659.256
+     ]
+    ],
+    "buyCost": 24.07,
+    "hq": [
+     7097.529806616731,
+     7097.529806616731
+    ],
+    "pres": [
+     0,
+     0
+    ],
+    "project": [
+     1,
+     "C53",
+     "build",
+     "Ltyo0",
+     23.95,
+     1.5806666666666667,
+     11282
+    ],
+    "cause": "5B の「狭い画面でボタンが見えない」は試験側の誤り（会社ボタンの属性を data-v で探していた／正しくは data-id。ctrl を手で変えたため recomputeCtrl で戻った）。本編の画面は 390px でも全ボタンが幅内に表示される。本編・隔離コピーとも修正不要"
+   }
+  },
+  {
+   "id": "H07",
+   "name": "保存キーは実装から取得して文書と一致（隔離コピー専用・実セーブ名と別）、原本（リポジトリ rev85・添付 rev85）のハッシュは不変",
+   "status": "成功",
+   "detail": {
+    "saveKey": "atlas_capital_save_v1__phase5cd_bridge_copy",
+    "localStorage": [
+     "atlas_capital_save_v1__phase5cd_bridge_copy"
+    ],
+    "iframe": [
+     "atlas_capital_save_v1__phase5cd_bridge_copy"
+    ],
+    "keyInDoc": true,
+    "repoSha": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+    "attachedSha": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
+   }
+  },
+  {
+   "id": "H08",
+   "name": "会社消滅：工事中の現場は地図に残り（所有者なし・止まった工事）、区画は60週後も他の用地に使われない。竣工物件の会社が消えた場合は本編の扱い（物件の残存）どおりに描画。論理保留だけでなく CityMap の実体と画像で確認、解体はしない",
+   "status": "成功",
+   "detail": {
+    "construction": {
+     "before": {
+      "pid": "tokyo.tama.p0273",
+      "phase": "build",
+      "owner": "rev85.co:C30",
+      "progress": 0.1449275362318841,
+      "kind": "resi",
+      "buildingId": "B:tokyo.tama.p0273:1",
+      "stage": null,
+      "cause": "rev85-snapshot"
+     },
+     "after": {
+      "pid": "tokyo.tama.p0273",
+      "phase": "halt",
+      "owner": null,
+      "progress": 0.1449275362318841,
+      "kind": "resi",
+      "buildingId": "B:tokyo.tama.p0273:1",
+      "stage": null,
+      "cause": "company-gone-building-stands"
+     },
+     "after60w": {
+      "pid": "tokyo.tama.p0273",
+      "phase": "halt",
+      "owner": null,
+      "progress": 0.1449275362318841,
+      "kind": "resi",
+      "buildingId": "B:tokyo.tama.p0273:1",
+      "stage": null,
+      "cause": "company-gone-building-stands"
+     },
+     "parcels": [
+      "tokyo.tama.p0273"
+     ],
+     "reusedBy": []
+    },
+    "completed": {
+     "prop": "D2",
+     "before": null,
+     "after": null,
+     "gameAfter": {
+      "own": "C36"
+     }
+    },
+    "held": [
+     [
+      "site:Ltyo1",
+      "quarantine",
+      "company-gone-building-stands"
+     ]
+    ],
+    "harness": "他社の devBuy/devStart/delist（本編関数）"
    }
   }
  ],
@@ -2096,6 +2356,2544 @@
     },
     "runs": 0
    }
+  },
+  "h05": {
+   "s1": {
+    "placements": [
+     [
+      "site:Ltyo0",
+      "tokyo.tama.r33",
+      "occupy"
+     ],
+     [
+      "site:Ltyo2",
+      "tokyo.minato.r09",
+      "reserve"
+     ]
+    ],
+    "held": [
+     [
+      "site:Ltyo1",
+      "merged",
+      null,
+      "site:Ltyo0"
+     ]
+    ],
+    "unplaced": [
+     [
+      "site:Lbom0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbom1",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi0",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi2",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb1",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra1",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg0",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg1",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg2",
+      "other-map-city"
+     ],
+     [
+      "site:Ljnb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ljnb1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon0",
+      "city-not-built"
+     ],
+     [
+      "site:Llon1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon2",
+      "city-not-built"
+     ],
+     [
+      "site:Llos0",
+      "city-not-built"
+     ],
+     [
+      "site:Llos1",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex0",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex1",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc0",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc1",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc2",
+      "other-map-city"
+     ],
+     [
+      "site:Losa0",
+      "city-not-built"
+     ],
+     [
+      "site:Losa1",
+      "city-not-built"
+     ],
+     [
+      "site:Losa2",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar0",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar1",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin2",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd2",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor0",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur0",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur2",
+      "city-not-built"
+     ]
+    ],
+    "land": [
+     [
+      "tokyo.minato.r09",
+      "site:Ltyo2",
+      "none",
+      null
+     ],
+     [
+      "tokyo.tama.p0273",
+      "site:Ltyo0",
+      "group",
+      null
+     ],
+     [
+      "tokyo.tama.r33",
+      "site:Ltyo0",
+      "land",
+      "ent.player"
+     ]
+    ],
+    "cursor": {
+     "epoch": 1,
+     "rev": 74,
+     "gen": 8
+    }
+   },
+   "s2": {
+    "placements": [
+     [
+      "site:Ltyo0",
+      "tokyo.tama.r33",
+      "reserve"
+     ],
+     [
+      "site:Ltyo1",
+      "tokyo.tama.p0273",
+      "reserve"
+     ],
+     [
+      "site:Ltyo2",
+      "tokyo.minato.r09",
+      "reserve"
+     ]
+    ],
+    "held": [],
+    "unplaced": [
+     [
+      "site:Lbom0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbom1",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi0",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi2",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb1",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra1",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg0",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg1",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg2",
+      "other-map-city"
+     ],
+     [
+      "site:Ljnb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ljnb1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon0",
+      "city-not-built"
+     ],
+     [
+      "site:Llon1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon2",
+      "city-not-built"
+     ],
+     [
+      "site:Llos0",
+      "city-not-built"
+     ],
+     [
+      "site:Llos1",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex0",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex1",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc0",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc1",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc2",
+      "other-map-city"
+     ],
+     [
+      "site:Losa0",
+      "city-not-built"
+     ],
+     [
+      "site:Losa1",
+      "city-not-built"
+     ],
+     [
+      "site:Losa2",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar0",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar1",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin2",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd2",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor0",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur0",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur2",
+      "city-not-built"
+     ]
+    ],
+    "land": [
+     [
+      "tokyo.minato.r09",
+      "site:Ltyo2",
+      "none",
+      null
+     ],
+     [
+      "tokyo.tama.p0273",
+      "site:Ltyo1",
+      "none",
+      null
+     ],
+     [
+      "tokyo.tama.r33",
+      "site:Ltyo0",
+      "none",
+      null
+     ]
+    ],
+    "cursor": {
+     "epoch": 2,
+     "rev": 141,
+     "gen": 10
+    }
+   },
+   "s3": {
+    "placements": [
+     [
+      "site:Ltyo0",
+      "tokyo.tama.r33",
+      "occupy"
+     ],
+     [
+      "site:Ltyo2",
+      "tokyo.minato.r09",
+      "reserve"
+     ]
+    ],
+    "held": [
+     [
+      "site:Ltyo1",
+      "merged",
+      null,
+      "site:Ltyo0"
+     ]
+    ],
+    "unplaced": [
+     [
+      "site:Lbom0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbom1",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi0",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi2",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb1",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra1",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg0",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg1",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg2",
+      "other-map-city"
+     ],
+     [
+      "site:Ljnb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ljnb1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon0",
+      "city-not-built"
+     ],
+     [
+      "site:Llon1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon2",
+      "city-not-built"
+     ],
+     [
+      "site:Llos0",
+      "city-not-built"
+     ],
+     [
+      "site:Llos1",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex0",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex1",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc0",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc1",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc2",
+      "other-map-city"
+     ],
+     [
+      "site:Losa0",
+      "city-not-built"
+     ],
+     [
+      "site:Losa1",
+      "city-not-built"
+     ],
+     [
+      "site:Losa2",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar0",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar1",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin2",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd2",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor0",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur0",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur2",
+      "city-not-built"
+     ]
+    ],
+    "land": [
+     [
+      "tokyo.minato.r09",
+      "site:Ltyo2",
+      "none",
+      null
+     ],
+     [
+      "tokyo.tama.p0273",
+      "site:Ltyo0",
+      "group",
+      null
+     ],
+     [
+      "tokyo.tama.r33",
+      "site:Ltyo0",
+      "land",
+      "ent.player"
+     ]
+    ],
+    "cursor": {
+     "epoch": 3,
+     "rev": 141,
+     "gen": 14
+    }
+   },
+   "c2": {
+    "placements": [
+     [
+      "site:Ltyo0",
+      "tokyo.tama.r33",
+      "reserve"
+     ],
+     [
+      "site:Ltyo1",
+      "tokyo.tama.p0273",
+      "reserve"
+     ],
+     [
+      "site:Ltyo2",
+      "tokyo.minato.r09",
+      "reserve"
+     ]
+    ],
+    "held": [],
+    "unplaced": [
+     [
+      "site:Lbom0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbom1",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi0",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi2",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb1",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra1",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg0",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg1",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg2",
+      "other-map-city"
+     ],
+     [
+      "site:Ljnb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ljnb1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon0",
+      "city-not-built"
+     ],
+     [
+      "site:Llon1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon2",
+      "city-not-built"
+     ],
+     [
+      "site:Llos0",
+      "city-not-built"
+     ],
+     [
+      "site:Llos1",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex0",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex1",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc0",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc1",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc2",
+      "other-map-city"
+     ],
+     [
+      "site:Losa0",
+      "city-not-built"
+     ],
+     [
+      "site:Losa1",
+      "city-not-built"
+     ],
+     [
+      "site:Losa2",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar0",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar1",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin2",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd2",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor0",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur0",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur2",
+      "city-not-built"
+     ]
+    ],
+    "land": [
+     [
+      "tokyo.minato.r09",
+      "site:Ltyo2",
+      "none",
+      null
+     ],
+     [
+      "tokyo.tama.p0273",
+      "site:Ltyo1",
+      "none",
+      null
+     ],
+     [
+      "tokyo.tama.r33",
+      "site:Ltyo0",
+      "none",
+      null
+     ]
+    ],
+    "cursor": {
+     "epoch": 1,
+     "rev": 67,
+     "gen": 2
+    }
+   },
+   "c3": {
+    "placements": [
+     [
+      "site:Ltyo0",
+      "tokyo.tama.r33",
+      "occupy"
+     ],
+     [
+      "site:Ltyo2",
+      "tokyo.minato.r09",
+      "reserve"
+     ]
+    ],
+    "held": [
+     [
+      "site:Ltyo1",
+      "merged",
+      null,
+      "site:Ltyo0"
+     ]
+    ],
+    "unplaced": [
+     [
+      "site:Lbom0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbom1",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue0",
+      "city-not-built"
+     ],
+     [
+      "site:Lbue1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi0",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi1",
+      "city-not-built"
+     ],
+     [
+      "site:Lchi2",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb1",
+      "city-not-built"
+     ],
+     [
+      "site:Ldxb2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra1",
+      "city-not-built"
+     ],
+     [
+      "site:Lfra2",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lfuk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lhkg0",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg1",
+      "other-map-city"
+     ],
+     [
+      "site:Lhkg2",
+      "other-map-city"
+     ],
+     [
+      "site:Ljnb0",
+      "city-not-built"
+     ],
+     [
+      "site:Ljnb1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon0",
+      "city-not-built"
+     ],
+     [
+      "site:Llon1",
+      "city-not-built"
+     ],
+     [
+      "site:Llon2",
+      "city-not-built"
+     ],
+     [
+      "site:Llos0",
+      "city-not-built"
+     ],
+     [
+      "site:Llos1",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex0",
+      "city-not-built"
+     ],
+     [
+      "site:Lmex1",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lngo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lnyc0",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc1",
+      "other-map-city"
+     ],
+     [
+      "site:Lnyc2",
+      "other-map-city"
+     ],
+     [
+      "site:Losa0",
+      "city-not-built"
+     ],
+     [
+      "site:Losa1",
+      "city-not-built"
+     ],
+     [
+      "site:Losa2",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar0",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar1",
+      "city-not-built"
+     ],
+     [
+      "site:Lpar2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsao1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsel2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsfo2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsha2",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsin2",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk0",
+      "city-not-built"
+     ],
+     [
+      "site:Lspk1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsto1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd0",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd1",
+      "city-not-built"
+     ],
+     [
+      "site:Lsyd2",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor0",
+      "city-not-built"
+     ],
+     [
+      "site:Ltor1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur0",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur1",
+      "city-not-built"
+     ],
+     [
+      "site:Lzur2",
+      "city-not-built"
+     ]
+    ],
+    "land": [
+     [
+      "tokyo.minato.r09",
+      "site:Ltyo2",
+      "none",
+      null
+     ],
+     [
+      "tokyo.tama.p0273",
+      "site:Ltyo0",
+      "group",
+      null
+     ],
+     [
+      "tokyo.tama.r33",
+      "site:Ltyo0",
+      "land",
+      "ent.player"
+     ]
+    ],
+    "cursor": {
+     "epoch": 2,
+     "rev": 67,
+     "gen": 6
+    }
+   },
+   "t1": [
+    "site:Ltyo0",
+    "site:Ltyo1",
+    "site:Ltyo2"
+   ],
+   "t2": [
+    "site:Ltyo0",
+    "site:Ltyo1",
+    "site:Ltyo2"
+   ],
+   "imp": {
+    "r": null,
+    "week": 3,
+    "devp": [
+     1
+    ]
+   },
+   "gaps": [
+    {
+     "week": 0,
+     "gap": "first",
+     "reason": "save"
+    },
+    {
+     "week": 0,
+     "gap": "first",
+     "reason": "save"
+    },
+    {
+     "week": 3,
+     "gap": "load",
+     "reason": "save"
+    }
+   ]
+  },
+  "h06": {
+   "390ui": {
+    "nav": [
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     }
+    ],
+    "op": [
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     }
+    ],
+    "steps": [
+     {
+      "label": "direct+tokyo",
+      "hash": "c9df58751b75e53c",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 572.581971524396,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": []
+      }
+     },
+     {
+      "label": "buy",
+      "hash": "461371a4c253f5f5",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 548.5119715243959,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "dd",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "3 weeks",
+      "hash": "81a774ffc1b34c1a",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "land",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "start",
+      "hash": "2dc1c14f3627e806",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         0,
+         11282
+        ]
+       ]
+      }
+     },
+     {
+      "label": "4 weeks",
+      "hash": "7ad6c70f67345432",
+      "m": {
+       "week": 12,
+       "rs": -2087841198,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 659.2558660880036,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         1.5806666666666667,
+         11282
+        ]
+       ]
+      }
+     }
+    ],
+    "errs": []
+   },
+   "390map": {
+    "nav": [
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     }
+    ],
+    "op": [
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     }
+    ],
+    "steps": [
+     {
+      "label": "direct+tokyo",
+      "hash": "c9df58751b75e53c",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 572.581971524396,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": []
+      }
+     },
+     {
+      "label": "buy",
+      "hash": "461371a4c253f5f5",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 548.5119715243959,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "dd",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "3 weeks",
+      "hash": "81a774ffc1b34c1a",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "land",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "start",
+      "hash": "2dc1c14f3627e806",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         0,
+         11282
+        ]
+       ]
+      }
+     },
+     {
+      "label": "4 weeks",
+      "hash": "7ad6c70f67345432",
+      "m": {
+       "week": 12,
+       "rs": -2087841198,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 659.2558660880036,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         1.5806666666666667,
+         11282
+        ]
+       ]
+      }
+     }
+    ],
+    "errs": []
+   },
+   "1280ui": {
+    "nav": [
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     }
+    ],
+    "op": [
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     }
+    ],
+    "steps": [
+     {
+      "label": "direct+tokyo",
+      "hash": "c9df58751b75e53c",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 572.581971524396,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": []
+      }
+     },
+     {
+      "label": "buy",
+      "hash": "461371a4c253f5f5",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 548.5119715243959,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "dd",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "3 weeks",
+      "hash": "81a774ffc1b34c1a",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "land",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "start",
+      "hash": "2dc1c14f3627e806",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         0,
+         11282
+        ]
+       ]
+      }
+     },
+     {
+      "label": "4 weeks",
+      "hash": "7ad6c70f67345432",
+      "m": {
+       "week": 12,
+       "rs": -2087841198,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 659.2558660880036,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         1.5806666666666667,
+         11282
+        ]
+       ]
+      }
+     }
+    ],
+    "errs": []
+   },
+   "1280map": {
+    "nav": [
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     },
+     {
+      "ok": true,
+      "vis": true,
+      "inWidth": true
+     }
+    ],
+    "op": [
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     },
+     {
+      "ok": true,
+      "code": null,
+      "error": null
+     }
+    ],
+    "steps": [
+     {
+      "label": "direct+tokyo",
+      "hash": "c9df58751b75e53c",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 572.581971524396,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": []
+      }
+     },
+     {
+      "label": "buy",
+      "hash": "461371a4c253f5f5",
+      "m": {
+       "week": 5,
+       "rs": -580813552,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 548.5119715243959,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "dd",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "3 weeks",
+      "hash": "81a774ffc1b34c1a",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "land",
+         "Ltyo0",
+         23.95,
+         0,
+         null
+        ]
+       ]
+      }
+     },
+     {
+      "label": "start",
+      "hash": "2dc1c14f3627e806",
+      "m": {
+       "week": 8,
+       "rs": -1067198137,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 593.8193504746042,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         0,
+         11282
+        ]
+       ]
+      }
+     },
+     {
+      "label": "4 weeks",
+      "hash": "7ad6c70f67345432",
+      "m": {
+       "week": 12,
+       "rs": -2087841198,
+       "hq": 7097.529806616731,
+       "pres": 0,
+       "co": 659.2558660880036,
+       "ctrl": "P",
+       "mode": "direct",
+       "ownP": 284.5493031767881,
+       "devp": [
+        [
+         1,
+         "C53",
+         "build",
+         "Ltyo0",
+         23.95,
+         1.5806666666666667,
+         11282
+        ]
+       ]
+      }
+     }
+    ],
+    "errs": []
+   }
+  },
+  "h07": {
+   "keys": {
+    "SAVE_KEY": "atlas_capital_save_v1__phase5cd_bridge_copy",
+    "ls": [
+     "atlas_capital_save_v1__phase5cd_bridge_copy"
+    ],
+    "bridge": "atlas_capital_save_v1__phase5cd_bridge_copy"
+   },
+   "iframeKeys": [
+    "atlas_capital_save_v1__phase5cd_bridge_copy"
+   ],
+   "decl": "(DEMO_BUILD ? 'atlas_capital_demo_v1' : CS_HELD ? 'atlas_capital_save_v1_trial' : 'atlas_capital_save_v1') + '__phase5cd_bridge_copy'",
+   "keyInDoc": true,
+   "repoSha": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+   "attachedSha": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
+  },
+  "h08": {
+   "mk": [
+    {
+     "co": "C30",
+     "site": "Ltyo1",
+     "r": "ok",
+     "devId": 1
+    },
+    {
+     "co": "C36",
+     "site": "Ltyo0",
+     "r": "ok",
+     "devId": 2
+    }
+   ],
+   "st": [
+    "build:resi",
+    "build:resi"
+   ],
+   "A0": {
+    "pid": "tokyo.tama.p0273",
+    "phase": "build",
+    "owner": "rev85.co:C30",
+    "progress": 0.1449275362318841,
+    "kind": "resi",
+    "buildingId": "B:tokyo.tama.p0273:1",
+    "stage": null,
+    "cause": "rev85-snapshot"
+   },
+   "A1": {
+    "pid": "tokyo.tama.p0273",
+    "phase": "halt",
+    "owner": null,
+    "progress": 0.1449275362318841,
+    "kind": "resi",
+    "buildingId": "B:tokyo.tama.p0273:1",
+    "stage": null,
+    "cause": "company-gone-building-stands"
+   },
+   "A2": {
+    "pid": "tokyo.tama.p0273",
+    "phase": "halt",
+    "owner": null,
+    "progress": 0.1449275362318841,
+    "kind": "resi",
+    "buildingId": "B:tokyo.tama.p0273:1",
+    "stage": null,
+    "cause": "company-gone-building-stands"
+   },
+   "B0": null,
+   "B1": null,
+   "prop": "D2",
+   "propAfter": {
+    "own": "C36"
+   },
+   "pidsA": [
+    "tokyo.tama.p0273"
+   ],
+   "reuse": [],
+   "held": [
+    [
+     "site:Ltyo1",
+     "quarantine",
+     "company-gone-building-stands"
+    ]
+   ]
   }
  }
 }
