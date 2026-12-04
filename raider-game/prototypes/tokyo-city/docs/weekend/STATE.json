@@ -7,11 +7,11 @@
  "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
- "phase": "6A full regression",
- "step": "v6a/fast-1 FAILED (N08 test design: set-candidate city check, from-scratch equality); N08 aligned with E04, manifest regenerated; v6a/fast-2 running since ~15:36 UTC. Pending: E09 south view 30 triangles fewer in 6A (to probe after the run).",
+ "phase": "6B (Hong Kong) — starting",
+ "step": "6A gate passed (fast-2 259 tests 253/0/3/3). ZIP tokyo-city-phase6a.zip sent (sha256 c0a24894...73c2). Next: 6B Hong Kong as data (profile, districts, regional asset kit, candidates, DISTRICT_ZONES, EXTRA_CITIES), then a 6B regression.",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
-  "6A": "implemented; smoke N08 (1 seed x 52 w) and N12 passed; full regression running",
+  "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
   "6B": "not started",
   "6C": "not started",
   "7": "not started",
@@ -25,12 +25,12 @@
   "fast-final-2": "INVALID: 6A browsers ran beside it (my error); F2-03 failed; 3273 s",
   "fast-final-3": "complete 241/0/3/3, 3165 s, verify OK — 5F gate run",
   "v6a/fast-1": "FAILED 252/1/3/3 (N08), 3771 s — recorded",
-  "v6a/fast-2": "running"
+  "v6a/fast-2": "complete 253/0/3/3, 3920 s, verify OK — 6A gate run"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-04T16:08:00Z",
+ "updated_utc": "2026-12-04T16:50:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -81,6 +81,15 @@
    "rev85": "31de292d ok",
    "index": "6d7cb406 ok",
    "result": "SKIPPED_BUSY (v6a/fast-2 running, 1738 s, finished steps exit 0)"
+  },
+  {
+   "kind": "autonomous",
+   "start": "2026-12-04T14:45:00Z",
+   "end": "2026-12-04T16:50:00Z",
+   "impl_min": 40,
+   "qa_min": 70,
+   "admin_min": 15,
+   "result": "6A: run 1 failed (N08 test design, recorded), fixed, run 2 passed; gate + ZIP"
   }
  ]
 }

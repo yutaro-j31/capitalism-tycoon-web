@@ -41,8 +41,16 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - **5F：Claude 自律ゲート通過・Owner 未承認**。最終判定の run `shots/v5f/runs/fast-final-3`（3,165 秒、241/0/3/3、判定器 OK）。`tokyo-city-phase5f.zip`（sha256 e3f5736b…b024）を送付済み。
 - 6A を本体の作業ツリーに取り込み（スクラッチの `wt6a` はもう使わない）、ビルド（地図 `b00f7817…`、隔離コピー `6f7a1f6a…`）。6A の manifest（`docs/QA-MANIFEST-6A.json`、259 項目＝5F の 247 ＋ N01〜N12、全回帰の前に作成）。全回帰 `shots/v6a/runs/fast-1` を実行中（比較ビルドの環境はスクラッチの `env6a.sh`）。
 
-### 次の作業
+### 2026-12-05 01:50 JST
 
-1. `shots/v6a/runs/fast-1` が終わったら：判定（runner の verdict、`node tests/qa-verify.js shots/v6a/runs/fast-1 --manifest docs/QA-MANIFEST-6A.json`）、`node tests/qa-compare.js shots/v5f/runs/fast-final-3 shots/v6a/runs/fast-1`（変えた 4 件の試験と NY のための差だけのはず）、PHASE6A §7、6A ゲート、ZIP。
-2. 6A を通ったら 6B（香港）。
-3. **全回帰の間は、他のブラウザ試験を同じ機械で動かさない**。
+- **6A：Claude 自律ゲート通過・Owner 未承認**。判定の run `shots/v6a/runs/fast-2`（3,920 秒、259 項目・253/0/3/3、判定器 OK）。1 回目 `fast-1` は N08 の私の試験の書き方で失敗（記録、`docs/PHASE6A.md` §6）。`tokyo-city-phase6a.zip`（sha256 c0a24894…73c2）送付済み。
+- 6A の全回帰の環境：スクラッチの `env6a.sh`（REV85・PREV_BRIDGE・PREV_MAP・PREV5E_BRIDGE・TOKYO_REF_MAP＝5F 地図 `ref5f-map.html`・PREV5F_BRIDGE＝5F 隔離コピー `ref5f-bridge.html`）。コンテナが作り直されたら 5F のビルドは `git worktree add <dir> 2504954` で作り直す。
+- ZIP は `mkzip.sh`（スクラッチ）：`KEEP_IMG_RUNS="<判定 run>" bash mkzip.sh <repo> <name> <base commit> shots/<v> <map 名> <bridge 名> "<status>" "<QA>"`。
+
+### 次の作業（6B：香港）
+
+1. 都市の追加はデータで：`src/profile-hongkong.js`・`src/districts-hongkong.js`・地域素材（必要なら `src/assets-hk.js`、`CE.TYPE_EXTRA` に登録）・`build.py` の ORDER・`src/profile-schema.js` の `CITY_ID_MAP`（hongkong:'hkg' — 本編 rev85 の都市 ID を必ず確認）・`econ-rev85-readonly.js` の `GAME_TO_MAP`／`MAP_TO_GAME`／`DISTRICT_ZONES.hongkong`・`bridge/patch-rev85.py` の `EXTRA_CITIES`・`fixtures/map/hongkong-candidates.json`（地図から書き出す）・`nav.js` の DCAM・`econ-mock.js` の built。
+2. 調査（ウェブで出典を確認して §2 に書く）：香港島北岸（中環・金鐘・灣仔・銅鑼灣）、ビクトリア・ハーバー、九龍（尖沙咀・旺角・油麻地）、急な斜面（ミッドレベル）、埋め立て地、高密度の住宅塔。正確な配置を断定しない。
+3. 試験：`tests/qa6b.js`（qa6a と同じ形：地図の検査・東京と NY の生成結果が 6A と同一・候補の固定ファイル・3 都市の割り当て・保存／復元・6B より前のセーブ・経済が原本と同一・長期 5 seed × 520 週を 3 都市で・壊れた表・都市切替・2〜3 都市の比較 N12 相当）。既存の試験で「香港は地図なし」を前提にしたものを確認（qa5 B0-03 の `other-map-city` の数、qa5b C02 の built の数、qa5e E02c など）。qa5b C01 の記録 `unplacedTokyo` は東京以外の理由も除く（判定外の記録の直し、PHASE6A §6）。
+4. manifest 6B（6A の 259 ＋ 新しい項目、run の前に作る）、全回帰（`--plan fast --manifest docs/QA-MANIFEST-6B.json`、比較ビルドに 6A の地図と隔離コピー）、PHASE6B.md、ゲート、ZIP。
+5. **全回帰の間は、他のブラウザ試験を同じ機械で動かさない**。
