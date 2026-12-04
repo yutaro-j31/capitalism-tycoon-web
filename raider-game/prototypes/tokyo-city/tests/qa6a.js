@@ -12,7 +12,7 @@ const OUT = path.resolve(process.env.OUT || path.join(ROOT, 'shots/v6a/n')); fs.
 process.env.GAME = process.env.GAME || path.join(ROOT, 'dist/atlas-rev85-bridge.html');
 const GAME = path.resolve(process.env.GAME), MAP = path.resolve(process.env.MAP || path.join(ROOT, 'dist/tokyo-city.html')), REV85 = process.env.REV85 || null, REF = process.env.TOKYO_REF_MAP || null;
 const { PAGE_LIB, openGame, openMap } = require('./qa5b.js'), R = require('../src/econ-rev85-readonly.js');
-const SECTION = process.argv[2] || 'all', on = s => SECTION === 'all' || SECTION === s;
+const SECTION = process.argv[2] || 'all', on = s => SECTION === 'all' || SECTION === s || (SECTION === 'short' && s !== 'long'); /* short = map + game + ui (the runner runs long as its own step) */
 const results = [], extra = {}, repFile = path.join(OUT, 'qa6a-report' + (SECTION === 'all' ? '' : '-' + SECTION) + '.json');
 const sha = f => { try { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); } catch (e) { return null; } };
 const T = (id, name, status, detail) => { results.push({ id, name, status, detail }); fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), game: path.basename(GAME), gameSha: sha(GAME), mapSha: sha(MAP), results, extra }, null, 1)); console.log(id, status, name, '—', JSON.stringify(detail).slice(0, 700)); };
@@ -110,23 +110,68 @@ async function gameTests(browser) {
     ok('N07', '経済は原本 rev85 と同一（NY の用地取得を含む同じ操作）', ho === econ.hash && so.log.every(([, r]) => r.ok) && !errs.length, { original: ho, copy: econ.hash, errs: errs.slice(0, 3) }); }
 }
 
-/* ---------- N08: a long run in both cities ---------- */
+/* ---------- N08: long runs in both cities (the Tokyo long gate E04 has 5 seeds x 52/156/520 weeks; New York gets the same design) ----------
+   The developer is qa5c G322 / qa5e E04's (normal UI buttons: every 4 weeks buy the cheapest site it can afford, start every surveyed plot; sell at
+   completion on most weeks, hold on every 8th), done in BOTH cities: the dev screen's city selector (#devCity, a UI field outside the economy hash)
+   is switched to the city first, as a player does. Rival companies act on their own. The same steps on the 5F bridge copy (N08_BEFORE, no NY map)
+   must give the same economy at every checkpoint: the second city's map never changes the economy. */
+const DEV2 = `(n) => { const A = window.__atlas, Q = window.__qa, out = { saveMs: [], buys: { tyo: 0, nyc: 0 }, starts: { tyo: 0, nyc: 0 } };
+  const city = c => { const d = document.querySelector('#devCity'); if (!d) return false; d.value = c; d.dispatchEvent(new Event('input', { bubbles: true })); d.dispatchEvent(new Event('change', { bubbles: true })); Q.cm(); return A.ui.devCity === c; };
+  for (let i = 0; i < n; i++) { const S = A.S;
+    if (S.week % 4 === 0) for (const c of ['tyo', 'nyc']) { if (!city(c)) return { error: 'no #devCity' };
+      const free = S.sites.filter(s => s.city === c).sort((a, b) => A.sitePrice(a) - A.sitePrice(b))[0];
+      if (free && A.sitePrice(free) * 1.3 < S.player.cash && Q.ui({ op: 'buy', site: free.id, dd: true }).ok) out.buys[c]++;
+      for (const d of S.devp.filter(d => d.own === 'P' && d.st === 'land' && d.site.city === c)) { const kind = d.site.zone === 'com' ? 'office' : d.site.zone === 'ind' ? 'logi' : 'resi'; if (Q.ui({ op: 'start', id: d.id, plan: { kind, grade: 'std', f: 0.9, how: S.week % 8 ? 'sell' : 'hold' } }).ok) out.starts[c]++; } }
+    const x = Q.ui({ op: 'step' }); if (!x.ok) return { error: 'week ' + S.week + ': ' + x.error };
+    const t = performance.now(); A.save(); out.saveMs.push(performance.now() - t); }
+  return out; }`;
+const CHECK2 = `() => { const A = window.__atlas, M = window.__atlasMap, Q = window.__qa; if (!M) return { week: A.S.week, error: 'no __atlasMap' };
+  const zoneOf = e => e.site ? e.site.zone : ({ office: 'com', retail: 'com', hotel: 'com', resi: 'res', condo: 'res', logi: 'ind', factory: 'ind' })[e.building && e.building.kind] || '?';
+  const text = localStorage.getItem(A.SAVE_KEY), o = JSON.parse(text), out = { week: A.S.week, econHash: Q.hash(), saveBytes: text.length, mapBytes: o.map ? JSON.stringify(o.map).length : 0, mapMode: o.map && o.map.evicted ? 'evicted' : 'full', city: {} };
+  for (const c of ['tyo', 'nyc']) { const v = M.view('qa6a-long', c); if (!v.ok) return { error: c + ':' + v.error };
+    const a = v.out.alloc, ents = v.out.model.entities.filter(e => e.city === c), placed = new Map(a.placements.map(q => [q.key, q])), z = {};
+    for (const e of ents) { const k = e.siteKey || e.key, zz = zoneOf(e), r = z[zz] || (z[zz] = { n: 0, placed: 0 }); r.n++; if (placed.has(k)) r.placed++; }
+    const used = new Map(), dup = []; for (const q of a.placements) for (const x of q.parcels.concat(...(q.group || []).map(g => g.parcels))) { if (used.has(x)) dup.push(x); used.set(x, q.key); }
+    const T = a.table, present = new Set(a.placements.map(q => q.key).concat(a.unplaced.map(u => u.key))), leak = Object.entries(T.entries).filter(([k, e]) => !present.has(k) && (e.state === 'reserve' || e.state === 'occupy') && !e.conflict).map(([k]) => k);
+    const tiers = {}; for (const q of a.placements) { const t = (T.entries[q.key] || {}).tier || 1; tiers[t] = (tiers[t] || 0) + 1; }
+    const wrong = a.placements.filter(q => !q.cand.startsWith(c === 'tyo' ? 'tokyo.' : 'newyork.')).map(q => q.key);
+    out.city[c] = { n: ents.length, placed: a.placements.filter(q => ents.some(e => (e.siteKey || e.key) === q.key)).length, byZone: z, tiers, duplicates: dup.length, leak, wrongCity: wrong,
+      unplaced: a.unplaced.filter(u => u.reason !== 'city-not-built' && u.reason !== 'other-map-city').map(u => ({ key: u.key, reason: u.reason, zone: u.entity && u.entity.zone, area: u.entity && Math.round(u.entity.area || 0) })),
+      historyLen: o.map && o.map.alloc && o.map.alloc[c] ? (o.map.alloc[c].history || []).length : null }; }
+  /* one parcel never used by both cities (the parcel ids carry the map city) */
+  const ver = M.verify(), verS = M.verify(true), s = M.info().stats;
+  Object.assign(out, { allSame: ver.allSame, allSameScratch: verS.allSame, mapErrors: s.errors.length, mode: M.status().mode, nycMode: (M.status().cities || {}).nyc && M.status().cities.nyc.mode });
+  return out; }`;
+async function longOne(browser, game, seed, W, CHK, econOnly) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
+  p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('console:' + m.text()); });
+  await p.goto('file://' + game, { timeout: 180000 }); await p.waitForFunction(() => window.__atlas && window.__atlas.S, null, { timeout: 180000 }); await p.evaluate(PAGE_LIB); await p.evaluate(s => window.__qa.setup(s, 3000), seed);
+  const rows = [], saveMs = [], ops = { buys: { tyo: 0, nyc: 0 }, starts: { tyo: 0, nyc: 0 } }, t0 = Date.now();
+  for (let w = 0; w < W;) { const n = Math.min(26, W - w); const r = await p.evaluate(`(${DEV2})(${n})`); if (r.error) { rows.push({ week: w, error: r.error }); break; }
+    saveMs.push(...r.saveMs); for (const c of ['tyo', 'nyc']) { ops.buys[c] += r.buys[c]; ops.starts[c] += r.starts[c]; } w += n;
+    if (CHK.includes(w)) rows.push(econOnly ? await p.evaluate(() => ({ week: window.__atlas.S.week, econHash: window.__qa.hash() })) : await p.evaluate(`(${CHECK2})()`)); }
+  const z = saveMs.slice().sort((a, b) => a - b), pc = q => z.length ? +z[Math.min(z.length - 1, Math.floor(z.length * q))].toFixed(2) : null;
+  await ctx.close(); return { seed, weeks: W, gameSha: sha(game), rows, ops, saveMs: { p50: pc(0.5), p95: pc(0.95) }, sec: Math.round((Date.now() - t0) / 1000), jsErrors: errs.slice(0, 5) };
+}
 async function longTest(browser) {
-  const g = await openGame(browser), p = g.p, W = +(process.env.N08_WEEKS || 260); await p.evaluate(() => window.__qa.setup(13579, 9000));
-  let bought = 0, started = 0; const t0 = Date.now();
-  for (let w = 0; w < W; w++) {
-    if (w % 13 === 0) { await p.evaluate(() => window.__qa.both({ op: 'cash', add: 3000 }));
-      for (const c of ['nyc', 'tyo']) { await setCity(p, c); const ids = await p.evaluate(c => (window.__atlas.S.sites || []).filter(s => s.city === c).map(s => s.id), c); for (const id of ids.slice(0, 2)) { const r = await ui(p, { op: 'buy', site: id }); if (r.ok) bought++; } }
-      const land = await p.evaluate(() => (window.__atlas.S.devp || []).filter(d => d.st === 'land' && d.own === 'P').map(d => [d.id, d.site.city, d.site.zone]));
-      for (const [id, c, z] of land) { await setCity(p, c); const kind = KIND[z]; const r = await ui(p, { op: 'start', id, plan: { kind, grade: 'std', f: 0.9, how: 'hold' } }); if (r.ok) started++; } }
-    const r = await ui(p, { op: 'step' }); if (!r.ok) break; }
-  const v = await views(p), ver = await p.evaluate(() => window.__atlasMap.verify()), info = await p.evaluate(() => window.__atlasMap.info()), week = await p.evaluate(() => window.__atlas.S.week);
-  const lost = c => v[c].unplaced.filter(u => !['other-map-city', 'city-not-built'].includes(u[1]));
-  const nyKeys = await p.evaluate(() => (window.__atlas.S.devp || []).filter(d => d.site.city === 'nyc').length + (window.__atlas.S.props || []).filter(q => /^D\d+$/.test(q.id) && q.city === 'nyc').length);
-  await p.evaluate(() => window.__atlas.save()); const bytes = await p.evaluate(() => localStorage.getItem(window.__atlas.SAVE_KEY).length);
-  ok('N08', `長期 ${W} 週（東京と NY で取得・着工を繰り返す）：両都市で置けない用地 0、増分＝全再計算、エラーなし`, week === W && lost('nyc').length === 0 && lost('tyo').length === 0 && ver.allSame && info.stats.errors.length === 0 && nyKeys > 0 && !g.errs.length,
-    { week, bought, started, nycPlaced: v.nyc.placed.length, tyoPlaced: v.tyo.placed.length, lostNyc: lost('nyc').slice(0, 5), lostTyo: lost('tyo').slice(0, 5), verify: ver, syncMaxMs: +info.stats.maxMs.toFixed(1), nycSync: info.stats.city.nyc, saveBytes: bytes, sec: Math.round((Date.now() - t0) / 1000) });
-  await g.ctx.close();
+  const PAR = require('./qa-par.js'), W = +(process.env.N08_WEEKS || 520), SEEDS = (process.env.N08_SEEDS || '777,2468,9001,12345,31337').split(',').map(Number), CHK = [52, 156, 520].filter(w => w < W).concat([W]);
+  const BEFORE = process.env.N08_BEFORE ? path.resolve(process.env.N08_BEFORE) : null, jobs = [];
+  for (const seed of SEEDS) { jobs.push({ k: 'after', seed }); if (BEFORE) jobs.push({ k: 'before', seed }); }
+  const res = { after: {}, before: {} };
+  await PAR.each(jobs, async (j, i, br) => { const game = j.k === 'after' ? GAME : BEFORE; res[j.k][j.seed] = await longOne(br, game, j.seed, W, CHK, j.k === 'before');
+    console.log('N08', j.k, j.seed, JSON.stringify(res[j.k][j.seed].rows.map(r => r.city ? [r.week, r.city.tyo.placed + '/' + r.city.tyo.n, r.city.nyc.placed + '/' + r.city.nyc.n] : [r.week, r.error || r.econHash])), res[j.k][j.seed].sec + 's'); }, browser, () => chromium.launch(LAUNCH), { weight: j => j.k === 'after' ? 1 : 0 });
+  const rows = SEEDS.flatMap(sd => (res.after[sd] || { rows: [{ error: 'not run' }] }).rows), rate = c => c.n ? c.placed / c.n : 1;
+  const bad = rows.filter(r => r.error || !r.city || r.mapErrors || !r.allSame || !r.allSameScratch || ['tyo', 'nyc'].some(c => r.city[c].duplicates || r.city[c].leak.length || r.city[c].wrongCity.length || (r.city[c].historyLen || 0) > 1000));
+  const full = SEEDS.every(sd => res.after[sd] && res.after[sd].rows.filter(r => !r.error).map(r => r.week).join() === CHK.join());
+  const nyAct = SEEDS.every(sd => res.after[sd] && res.after[sd].ops.buys.nyc > 0 && res.after[sd].ops.starts.nyc > 0);
+  const econSame = !BEFORE ? 'not run' : SEEDS.every(sd => res.before[sd] && res.before[sd].rows.length === res.after[sd].rows.length && res.before[sd].rows.every((r, i) => r.econHash === res.after[sd].rows[i].econHash));
+  const worst = c => Math.min(...rows.filter(r => r.city).map(r => rate(r.city[c])));
+  ok('N08', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週、E04 と同じ操作を東京と NY の両方で）：両都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝全再計算（全都市）、履歴 1,000 件以内、経済は 5F の隔離コピーと同一`,
+    !bad.length && full && nyAct && rows.every(r => r.city && rate(r.city.tyo) >= 0.9 && rate(r.city.nyc) >= 0.9) && (econSame === 'not run' || econSame === true) && SEEDS.every(sd => res.after[sd] && !res.after[sd].jsErrors.length),
+    { worst: { tyo: +worst('tyo').toFixed(3), nyc: +worst('nyc').toFixed(3) }, econSameAsBefore: econSame, bad: bad.length,
+      perSeed: Object.fromEntries(SEEDS.map(sd => [sd, res.after[sd] && { ops: res.after[sd].ops, sec: res.after[sd].sec, saveMs: res.after[sd].saveMs, jsErrors: res.after[sd].jsErrors,
+        rows: res.after[sd].rows.map(r => r.city ? { week: r.week, saveBytes: r.saveBytes, mapBytes: r.mapBytes, mapMode: r.mapMode, tyo: { n: r.city.tyo.n, placed: r.city.tyo.placed, byZone: r.city.tyo.byZone, tiers: r.city.tyo.tiers, unplaced: r.city.tyo.unplaced, hist: r.city.tyo.historyLen }, nyc: { n: r.city.nyc.n, placed: r.city.nyc.placed, byZone: r.city.nyc.byZone, tiers: r.city.nyc.tiers, unplaced: r.city.nyc.unplaced, hist: r.city.nyc.historyLen } } : r) }])),
+      before: BEFORE ? Object.fromEntries(SEEDS.map(sd => [sd, res.before[sd] && res.before[sd].rows.map(r => [r.week, r.econHash])])) : null });
 }
 
 /* ---------- N10 / N11: switching city on the map (the world view) ---------- */

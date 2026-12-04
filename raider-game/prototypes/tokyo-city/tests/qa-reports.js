@@ -9,7 +9,7 @@ const STEPS = [ /* step, suite, report (relative to the run directory), log, kin
   ['qa3', 'qa3', 'reg3/qa-report.json', 'qa3'], ['qa4', 'qa4', 'qa-report.json', 'qa4'],
   ['qa5', 'qa5', 'qa5/qa5-report.json', 'results'], ['qa5b', 'qa5b', 'qa5b/qa5b-report.json', 'results'],
   ['qa5b-browser', 'qa5b', 'qa5b/qa5b-report-browser.json', 'results'], ['qa5b-node', 'qa5b', 'qa5b/qa5b-report-node.json', 'results'], /* qa5b in two processes (tests/run-all.js ALT) */
-  ['qa6a', 'qa6a', 'qa6a/qa6a-report.json', 'results'], /* Phase 6A */
+  ['qa6a', 'qa6a', 'qa6a/qa6a-report-short.json', 'results'], ['qa6a-long', 'qa6a', 'qa6a/qa6a-report-long.json', 'results'], /* Phase 6A (N08 is its own step) */
 ].map(([step, suite, report, kind]) => ({ step, suite, report, kind }));
 const WORD = { PASS: '成功', FAIL: '失敗', NOTRUN: '未実施', UNVERIFIED: '未検証' };
 function readStep(run, S) {
