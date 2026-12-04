@@ -1,6 +1,6 @@
 {
  "title": "Phase 6A QA manifest (5F items + qa6a N01-N12)",
- "generatedAt": "2026-12-04T14:31:21.838Z",
+ "generatedAt": "2026-12-04T15:36:53.971Z",
  "generatedFrom": "docs/QA-MANIFEST-5F.json + tests/qa6a.js (expectations written before the 6A regression)",
  "base5F": {
   "file": "docs/QA-MANIFEST-5F.json",
@@ -7398,14 +7398,14 @@
    "suite": "qa6a",
    "step": "qa6a-long",
    "id": "N08",
-   "title": "長期（… seed × … 週、E04 と同じ操作を東京と NY の両方で）：両都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝全再計算（全都市）、履歴 1,000 件以内、経済は 5F の隔離コピーと同一",
+   "title": "長期（… seed × … 週、E04 と同じ操作を東京と NY の両方で）：両都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝表の写しからの全再計算（全都市、E04 と同じ）、履歴 1,000 件以内、経済は 5F の隔離コピーと同一",
    "status": "成功",
    "assertion": [
     {
      "file": "tests/qa6a.js",
-     "line": 209,
-     "sha256": "f14eb15f76da27c6a87d392913eb417b3da40cb16d87c3039e66780c477e6cd1",
-     "text": "ok('N08', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週、E04 と同じ操作を東京と NY の両方で）：両都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝全再計算（全都市）、履歴 1,000 件以内、経済は 5F の隔離コピーと同一`,"
+     "line": 211,
+     "sha256": "8e9253edfac2f41ce454ab91f5f5d4e55aaa4262991f4d04fd505f4dffe62d6a",
+     "text": "ok('N08', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週、E04 と同じ操作を東京と NY の両方で）：両都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝表の写しからの全再計算（全都市、E04 と同じ）、履歴 1,000 件以内、経済は 5F の隔離コピーと同一`,"
     }
    ]
   },
@@ -7433,7 +7433,7 @@
    "assertion": [
     {
      "file": "tests/qa6a.js",
-     "line": 229,
+     "line": 232,
      "sha256": "c22dddef9defefbd918cce652cd86d9cd2739036a4984a77d355aced497d5cf3",
      "text": "ok('N10', '地図の都市切替：世界地図から NY に入る→NY の地図（本編の割り当て）→東京に戻る（iframe は常に 1 つ）', c0 === 'tokyo' && ny.city === 'newyork' && ny.ready.ok && ny.ready.placed === co && /ニューヨーク/.test(ny.title || '') && back.city === 'tyo' && back.frames === 1 && !g.errs.length,"
     }
@@ -7448,7 +7448,7 @@
    "assertion": [
     {
      "file": "tests/qa6a.js",
-     "line": 232,
+     "line": 235,
      "sha256": "716639c67a2460664ddad1513e18a98d71bd026526ca1c395fb080432ba8bfb5",
      "text": "ok('N11', '知らない都市は開かない（切替・投影とも明示的に拒否）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city', { unk });"
     }

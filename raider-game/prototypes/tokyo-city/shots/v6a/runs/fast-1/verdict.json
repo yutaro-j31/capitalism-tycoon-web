@@ -1,0 +1,26 @@
+{
+ "ok": false,
+ "partialOk": false,
+ "partial": false,
+ "summary": {
+  "tests": 259,
+  "成功": 252,
+  "失敗": 1,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "expected": {
+  "tests": 259,
+  "成功": 253,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [
+  "step qa6a-long exited with 1",
+  "qa6a-long N08: 失敗, the manifest expects 成功",
+  "qa6a-long N08: 失敗 is not on the allow-list"
+ ],
+ "run": "shots/v6a/runs/fast-1",
+ "checkedAt": "2026-12-04T15:34:26.969Z"
+}

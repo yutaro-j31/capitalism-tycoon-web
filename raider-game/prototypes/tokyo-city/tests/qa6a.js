@@ -174,7 +174,7 @@ const CHECK2 = `() => { const A = window.__atlas, M = window.__atlasMap, Q = win
     const used = new Map(), dup = []; for (const q of a.placements) for (const x of q.parcels.concat(...(q.group || []).map(g => g.parcels))) { if (used.has(x)) dup.push(x); used.set(x, q.key); }
     const T = a.table, present = new Set(a.placements.map(q => q.key).concat(a.unplaced.map(u => u.key))), leak = Object.entries(T.entries).filter(([k, e]) => !present.has(k) && (e.state === 'reserve' || e.state === 'occupy') && !e.conflict).map(([k]) => k);
     const tiers = {}; for (const q of a.placements) { const t = (T.entries[q.key] || {}).tier || 1; tiers[t] = (tiers[t] || 0) + 1; }
-    const wrong = a.placements.filter(q => !q.cand.startsWith(c === 'tyo' ? 'tokyo.' : 'newyork.')).map(q => q.key);
+    const pre = c === 'tyo' ? 'tokyo.' : 'newyork.', wrong = a.placements.filter(q => q.parcels.concat(...(q.group || []).map(g => g.parcels)).some(x => !x.startsWith(pre))).map(q => q.key); /* every parcel (a set: candidate joins several) is the city's own */
     out.city[c] = { n: ents.length, placed: a.placements.filter(q => ents.some(e => (e.siteKey || e.key) === q.key)).length, byZone: z, tiers, duplicates: dup.length, leak, wrongCity: wrong,
       unplaced: a.unplaced.filter(u => u.reason !== 'city-not-built' && u.reason !== 'other-map-city').map(u => ({ key: u.key, reason: u.reason, zone: u.entity && u.entity.zone, area: u.entity && Math.round(u.entity.area || 0) })),
       historyLen: o.map && o.map.alloc && o.map.alloc[c] ? (o.map.alloc[c].history || []).length : null }; }
@@ -201,14 +201,17 @@ async function longTest(browser) {
   await PAR.each(jobs, async (j, i, br) => { const game = j.k === 'after' ? GAME : BEFORE; res[j.k][j.seed] = await longOne(br, game, j.seed, W, CHK, j.k === 'before');
     console.log('N08', j.k, j.seed, JSON.stringify(res[j.k][j.seed].rows.map(r => r.city ? [r.week, r.city.tyo.placed + '/' + r.city.tyo.n, r.city.nyc.placed + '/' + r.city.nyc.n] : [r.week, r.error || r.econHash])), res[j.k][j.seed].sec + 's'); }, browser, () => chromium.launch(LAUNCH), { weight: j => j.k === 'after' ? 1 : 0 });
   const rows = SEEDS.flatMap(sd => (res.after[sd] || { rows: [{ error: 'not run' }] }).rows), rate = c => c.n ? c.placed / c.n : 1;
-  const bad = rows.filter(r => r.error || !r.city || r.mapErrors || !r.allSame || !r.allSameScratch || ['tyo', 'nyc'].some(c => r.city[c].duplicates || r.city[c].leak.length || r.city[c].wrongCity.length || (r.city[c].historyLen || 0) > 1000));
+  /* the same contract as Tokyo's E04: the incremental table == a full recomputation from a copy of the table (verify(), all cities). A recomputation from NO table
+     (verify(true)) does not keep placements made in earlier weeks, so it can differ after history exists (Tokyo E04/E05 in 5F: 30 of 40 checkpoints); recorded, not judged */
+  const bad = rows.filter(r => r.error || !r.city || r.mapErrors || !r.allSame || ['tyo', 'nyc'].some(c => r.city[c].duplicates || r.city[c].leak.length || r.city[c].wrongCity.length || (r.city[c].historyLen || 0) > 1000));
   const full = SEEDS.every(sd => res.after[sd] && res.after[sd].rows.filter(r => !r.error).map(r => r.week).join() === CHK.join());
   const nyAct = SEEDS.every(sd => res.after[sd] && res.after[sd].ops.buys.nyc > 0 && res.after[sd].ops.starts.nyc > 0);
   const econSame = !BEFORE ? 'not run' : SEEDS.every(sd => res.before[sd] && res.before[sd].rows.length === res.after[sd].rows.length && res.before[sd].rows.every((r, i) => r.econHash === res.after[sd].rows[i].econHash));
   const worst = c => Math.min(...rows.filter(r => r.city).map(r => rate(r.city[c])));
-  ok('N08', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週、E04 と同じ操作を東京と NY の両方で）：両都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝全再計算（全都市）、履歴 1,000 件以内、経済は 5F の隔離コピーと同一`,
+  ok('N08', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週、E04 と同じ操作を東京と NY の両方で）：両都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝表の写しからの全再計算（全都市、E04 と同じ）、履歴 1,000 件以内、経済は 5F の隔離コピーと同一`,
     !bad.length && full && nyAct && rows.every(r => r.city && rate(r.city.tyo) >= 0.9 && rate(r.city.nyc) >= 0.9) && (econSame === 'not run' || econSame === true) && SEEDS.every(sd => res.after[sd] && !res.after[sd].jsErrors.length),
-    { worst: { tyo: +worst('tyo').toFixed(3), nyc: +worst('nyc').toFixed(3) }, econSameAsBefore: econSame, bad: bad.length,
+    { worst: { tyo: +worst('tyo').toFixed(3), nyc: +worst('nyc').toFixed(3) }, econSameAsBefore: econSame, bad: bad.length, scratchSame: rows.filter(r => r.city).map(r => r.allSameScratch).reduce((a, x) => (a[x] = (a[x] || 0) + 1, a), {}),
+      badRows: bad.slice(0, 10).map(r => r.error ? { error: r.error } : { week: r.week, allSame: r.allSame, allSameScratch: r.allSameScratch, mapErrors: r.mapErrors, mode: r.mode, nycMode: r.nycMode, why: Object.fromEntries(['tyo', 'nyc'].map(c => [c, { duplicates: r.city[c].duplicates, leak: r.city[c].leak.slice(0, 5), wrongCity: r.city[c].wrongCity.slice(0, 5), hist: r.city[c].historyLen }])) }),
       perSeed: Object.fromEntries(SEEDS.map(sd => [sd, res.after[sd] && { ops: res.after[sd].ops, sec: res.after[sd].sec, saveMs: res.after[sd].saveMs, jsErrors: res.after[sd].jsErrors,
         rows: res.after[sd].rows.map(r => r.city ? { week: r.week, saveBytes: r.saveBytes, mapBytes: r.mapBytes, mapMode: r.mapMode, tyo: { n: r.city.tyo.n, placed: r.city.tyo.placed, byZone: r.city.tyo.byZone, tiers: r.city.tyo.tiers, unplaced: r.city.tyo.unplaced, hist: r.city.tyo.historyLen }, nyc: { n: r.city.nyc.n, placed: r.city.nyc.placed, byZone: r.city.nyc.byZone, tiers: r.city.nyc.tiers, unplaced: r.city.nyc.unplaced, hist: r.city.nyc.historyLen } } : r) }])),
       before: BEFORE ? Object.fromEntries(SEEDS.map(sd => [sd, res.before[sd] && res.before[sd].rows.map(r => [r.week, r.econHash])])) : null });

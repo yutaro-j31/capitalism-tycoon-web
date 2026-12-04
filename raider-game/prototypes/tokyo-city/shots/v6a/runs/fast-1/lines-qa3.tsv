@@ -1,0 +1,63 @@
+24.824	PASS determinism seed 7: two generations identical (parcels/buildings/facilities normalised) {"lots":1321,"buildings":1096}
+24.825	PASS interference seed 7: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+24.825	PASS determinism seed 1868: two generations identical (parcels/buildings/facilities normalised) {"lots":1308,"buildings":1105}
+24.825	PASS interference seed 1868: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+24.825	PASS determinism seed 424242: two generations identical (parcels/buildings/facilities normalised) {"lots":1339,"buildings":1150}
+24.825	PASS interference seed 424242: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+24.826	PASS seed changes the city (1868 vs 7 differ)
+24.842	PASS intentional bridges/viaducts recorded with heights {"rails":[{"id":"A","deck":9,"why":"高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"},{"id":"B","deck":9,"why":"高架鉄道（道路・建物の上を
+24.855	PASS facade UV not stretched (window bay ≤ 6 m, floor ≤ 5 m) {"maxBayM":4.48,"maxFloorM":5,"edges":35184}
+24.856	PASS gen no JS errors []
+91.925	PASS nav[desktop] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":
+91.925	PASS nav[desktop] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed
+91.925	PASS nav[desktop] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":t
+91.925	PASS nav[desktop] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed"
+91.925	PASS nav[desktop] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"clos
+93.242	PASS nav[desktop] search → facility
+96.118	PASS nav[desktop] favourite listed in search
+97.487	PASS nav[desktop] notification → facility
+103.623	PASS nav[desktop] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":1950}
+104.487	PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+110.224	PASS nav[desktop] world map → (London not built: stays) → Tokyo, camera restored
+110.224	PASS nav[desktop] no JS errors []
+151.178	PASS nav[iphone] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":t
+151.178	PASS nav[iphone] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed"
+151.178	PASS nav[iphone] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":tr
+151.178	PASS nav[iphone] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed":
+151.178	PASS nav[iphone] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"close
+154.107	PASS nav[iphone] selected building stays visible above the bottom sheet {"buildingY":136,"sheetTop":283}
+156.649	PASS nav[iphone] search → facility
+158.211	PASS nav[iphone] favourite listed in search
+159.848	PASS nav[iphone] notification → facility
+162.555	PASS nav[iphone] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":1249}
+162.867	PASS nav[iphone] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+166.250	PASS nav[iphone] world map → (London not built: stays) → Tokyo, camera restored
+166.250	PASS nav[iphone] no JS errors []
+178.545	PASS econ: acquisition (TOB) → owner group, logo becomes the group sign {"ok":true,"applied":2,"parent":"ent.player","logo":{"color":"#c9a227","mark":"キ","id":"
+178.551	PASS econ: property purchase → owner changes {"ok":true,"owner":"ent.player"}
+178.551	PASS econ: failed purchase changes nothing (map and cash) {"ok":false,"error":"現金が足りません（必要 100000億円）","unchanged":true}
+178.551	PASS econ: duplicate events are applied once {"dup":{"reapplied":0},"dup2":[1,0]}
+178.551	PASS econ: store open / close {"store":{"ok":true,"fid":"store:0004","brand":{"brand":"キャピタリア・カフェ","color":"#1f7a5a","open":true,"facilityId":"store:0004"}},"cl
+178.551	PASS econ: HQ relocation {"ok":true,"from":"tokyo.marunouchi.p0006","to":"tokyo.shinjuku.p0018"}
+178.551	PASS econ: construction → completion after 2 weeks (same parcel) {"ok":true,"during":"construction/construction","after":"null/tower/30","sameBuildingIdDuringAn
+178.551	PASS econ: sale → owner changes away from player {"ok":true,"owner":"ent.re.kyobashi"}
+192.938	PASS econ: state survives style / time / quality changes
+194.558	PASS econ: state survives city re-entry from the world map
+199.983	PASS econ: state survives WebGL context loss
+199.991	PASS test state isolated from normal play (separate storage key) "ok"
+199.992	PASS econ no JS errors []
+311.955	PASS visual matrix rendered (A/B/C, day/dusk/night, overview/mid/max, 7 districts, 5 landmarks, edges) 29
+311.955	PASS budgets in every captured view (overview/mid ≤300k, all ≤500k, calls ≤150) []
+311.955	PASS vis no JS errors []
+319.310	PASS no horizontal overflow portrait-iphone {"sw":390,"cw":390}
+319.314	PASS portrait overview frames the city (most towers on screen, not a small diamond) {"tall":51,"onScreen":40}
+327.388	PASS no horizontal overflow landscape-iphone {"sw":844,"cw":844}
+337.164	PASS no horizontal overflow ipad {"sw":820,"cw":820}
+696.066	PASS resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries {"start":{"geo":422,"tex":3,"prog":13,"heapMB":240},"afterSelect100":{"ge
+696.066	PASS res no JS errors []
+742.724	PASS bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts ["全景表示:2.1/1","中距離表示:2.1/0.8","最大ズーム:2.1/1","都市内の連続移動:2.4/1","カメラの
+742.724	PASS bench: idle test shows render suppression (few renders while idle) {"id":"idle","name":"アイドル（操作なし・描画抑制あり）","idle":true,"renderedFrames":1,"seconds":1.7,"re
+742.724	PASS bench: no estimated temperature / GPU memory
+742.724	PASS bench no JS errors []
+742.730	PASS no network requests (offline single file) []
+742.730	UNVERIFIED iPhone / iPad on-device FPS, heat, memory "実機が使えないため未検証（実機検証モードで計測できる）"

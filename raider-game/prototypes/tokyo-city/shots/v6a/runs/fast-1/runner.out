@@ -1,0 +1,34 @@
+run 4856ad5b3bea plan=fast tests=tests lanes=[["qa3","qa4","qa5","qa5b-node"],["qa5e-alloc","qa5e-look","qa5e-long","qa5e-save","qa5h","qa5c"],["qa5b-browser","qa5d","qa6a","qa6a-long"]]
+[    0s] start qa3
+[    0s] start qa5e-alloc
+[    0s] start qa5b-browser
+[    0s] done  qa5e-alloc exit 0 0s
+[    1s] start qa5e-look
+[  118s] done  qa5e-look exit 0 118s
+[  118s] start qa5e-long
+[  743s] done  qa3 exit 0 743s
+[  743s] start qa4
+[ 1532s] done  qa5e-long exit 0 1414s
+[ 1532s] start qa5e-save
+[ 1734s] done  qa5e-save exit 0 202s
+[ 1734s] start qa5h
+[ 1842s] done  qa5b-browser exit 0 1842s
+[ 1842s] start qa5d
+[ 2334s] done  qa5h exit 0 601s
+[ 2335s] start qa5c
+[ 2396s] done  qa4 exit 0 1653s
+[ 2396s] start qa5
+[ 2527s] done  qa5 exit 0 131s
+[ 2527s] start qa5b-node
+[ 2528s] done  qa5b-node exit 0 1s
+[ 2529s] done  qa5d exit 0 687s
+[ 2529s] start qa6a
+[ 2840s] done  qa6a exit 0 311s
+[ 2840s] start qa6a-long
+[ 2926s] done  qa5c exit 0 591s
+[ 3771s] done  qa6a-long exit 1 931s
+wall 3771s (62.8 min)  verdict: NOT OK {"tests":259,"成功":252,"失敗":1,"未実施":3,"未確認":3}
+  problem: step qa6a-long exited with 1
+  problem: qa6a-long N08: 失敗, the manifest expects 成功
+  problem: qa6a-long N08: 失敗 is not on the allow-list
+exit 1
