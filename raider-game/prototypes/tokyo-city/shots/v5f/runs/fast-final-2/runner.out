@@ -1,0 +1,33 @@
+run c578881ba3dc plan=fast tests=tests lanes=[["qa3","qa4","qa5","qa5b-node"],["qa5e-alloc","qa5e-look","qa5e-long","qa5e-save","qa5h","qa5c"],["qa5b-browser","qa5d"]]
+[    0s] start qa3
+[    0s] start qa5e-alloc
+[    0s] start qa5b-browser
+[    0s] done  qa5e-alloc exit 0 0s
+[    0s] start qa5e-look
+[  119s] done  qa5e-look exit 0 119s
+[  119s] start qa5e-long
+[  781s] done  qa3 exit 0 781s
+[  781s] start qa4
+[ 1673s] done  qa5e-long exit 0 1554s
+[ 1674s] start qa5e-save
+[ 1893s] done  qa5e-save exit 1 219s
+[ 1893s] start qa5h
+[ 2249s] done  qa5b-browser exit 0 2249s
+[ 2249s] start qa5d
+[ 2572s] done  qa5h exit 0 679s
+[ 2572s] start qa5c
+[ 2679s] done  qa4 exit 0 1898s
+[ 2679s] start qa5
+[ 2829s] done  qa5 exit 0 150s
+[ 2829s] start qa5b-node
+[ 2830s] done  qa5b-node exit 0 1s
+[ 3012s] done  qa5d exit 0 763s
+[ 3273s] done  qa5c exit 0 701s
+wall 3273s (54.5 min)  verdict: NOT OK {"tests":243,"成功":236,"失敗":1,"未実施":3,"未確認":3}
+  problem: step qa5e-save exited with 1
+  problem: qa5e-save F2-03: 失敗, the manifest expects 成功
+  problem: qa5e-save F2-03: 失敗 is not on the allow-list
+  problem: missing test: qa5e-save F2-11
+  problem: missing test: qa5e-save F2-12
+  problem: missing test: qa5e-save E07
+  problem: missing test: qa5e-save E08

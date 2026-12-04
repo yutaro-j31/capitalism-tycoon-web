@@ -1,0 +1,1131 @@
+{
+ "section": "all",
+ "when": "2026-12-04T13:21:46.296Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77",
+ "results": [
+  {
+   "id": "G401",
+   "name": "地図の施設 → 本編の既存画面（本社 5 種・子会社・市場・資産・銀行・投資・ニュース・社長）：地図の実タップで本編の画面が開き、地図は隠れる（失敗は 0 件）",
+   "status": "成功",
+   "detail": [
+    [
+     "hq.grp",
+     true,
+     "本社 › グループ"
+    ],
+    [
+     "hq.acc",
+     true,
+     "本社 › 経理"
+    ],
+    [
+     "hq.hr",
+     true,
+     "本社 › 人事"
+    ],
+    [
+     "hq.board",
+     true,
+     "本社 › CXO・取締役"
+    ],
+    [
+     "hq.inv",
+     true,
+     "本社 › 投資"
+    ],
+    [
+     "hq.subs",
+     true,
+     "資産・企業群"
+    ],
+    [
+     "ex.list",
+     true,
+     "市場（銘柄一覧）"
+    ],
+    [
+     "ex.port",
+     true,
+     "資産・企業群"
+    ],
+    [
+     "bank.loan",
+     true,
+     "銀行"
+    ],
+    [
+     "pe.funds",
+     true,
+     "投資"
+    ],
+    [
+     "news.list",
+     true,
+     "ニュース"
+    ],
+    [
+     "home.pres",
+     true,
+     "本社 › 社長"
+    ]
+   ]
+  },
+  {
+   "id": "G409",
+   "name": "地図から開いた画面は、本編のボタンを実際にタップして開いた画面と同じ（ui の状態・画面の文字の内容）",
+   "status": "成功",
+   "detail": [
+    [
+     "hq.grp",
+     true
+    ],
+    [
+     "hq.acc",
+     true
+    ],
+    [
+     "hq.hr",
+     true
+    ],
+    [
+     "hq.board",
+     true
+    ],
+    [
+     "hq.inv",
+     true
+    ],
+    [
+     "hq.subs",
+     true
+    ],
+    [
+     "ex.list",
+     true
+    ],
+    [
+     "ex.port",
+     true
+    ],
+    [
+     "bank.loan",
+     true
+    ],
+    [
+     "pe.funds",
+     true
+    ],
+    [
+     "news.list",
+     true
+    ],
+    [
+     "home.pres",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "G407",
+   "name": "画面を開くことによる経済の変化（act の後処理・セーブ）が、通常 UI のタップと完全に同じ（経済ハッシュ一致）",
+   "status": "成功",
+   "detail": [
+    [
+     "hq.grp",
+     true
+    ],
+    [
+     "hq.acc",
+     true
+    ],
+    [
+     "hq.hr",
+     true
+    ],
+    [
+     "hq.board",
+     true
+    ],
+    [
+     "hq.inv",
+     true
+    ],
+    [
+     "hq.subs",
+     true
+    ],
+    [
+     "ex.list",
+     true
+    ],
+    [
+     "ex.port",
+     true
+    ],
+    [
+     "bank.loan",
+     true
+    ],
+    [
+     "pe.funds",
+     true
+    ],
+    [
+     "news.list",
+     true
+    ],
+    [
+     "home.pres",
+     true
+    ]
+   ]
+  },
+  {
+   "id": "G402",
+   "name": "権限・ロック：本編のタブ表示条件そのもの（個人の段階の本社・銀行・投資、経営権のない会社の経営タブ、地図だけの架空施設）で開けないものは理由を出して代わりの画面へ。ロックを迂回して開いたものは 0 件",
+   "status": "成功",
+   "detail": {
+    "individual": {
+     "tabs": [
+      "market",
+      "port",
+      "pres",
+      "cal",
+      "news",
+      "inbox",
+      "rivals"
+     ],
+     "hq": [
+      true,
+      "home.pres",
+      "会社を創業していないため、本編に本社の画面がありません（本編の renderHQ は個人の画面を出します）"
+     ],
+     "bank": [
+      true,
+      "home.pres",
+      "本編の銀行タブはまだ出ていません（個人の段階では「大株主」から。renderTabs と同じ条件）",
+      false
+     ],
+     "land": [
+      true,
+      "home.pres",
+      "開発は会社の本社 › 投資部からです（会社を創業していません）"
+     ],
+     "pe": [
+      true,
+      "home.pres",
+      "本編の投資タブは投資部門の机があるときだけです（peDesk）",
+      false
+     ]
+    },
+    "company": {
+     "manage": [
+      true,
+      "co.detail",
+      "経営権がない（または「経営者」の段階前の）ため、本編に「経営」タブがありません"
+     ],
+     "mockCo": [
+      true,
+      "ex.list",
+      "この建物は地図の試作の施設で、本編の企業と対応していません"
+     ],
+     "factory": [
+      true,
+      "hq.grp",
+      "この施設は地図の試作だけのもので、本編に対応する画面がありません"
+     ],
+     "mapRival": [
+      true,
+      "ex.list",
+      "この建物は地図の試作の施設で、本編の企業と対応していません"
+     ],
+     "toastShown": true
+    }
+   }
+  },
+  {
+   "id": "G403",
+   "name": "戻る：地図から本編へ行って「地図に戻る」でカメラと選択がそのまま（iframe は生きたまま）、「本編の画面に戻る」で本編の画面とスクロール位置が地図を開いた時のまま",
+   "status": "成功",
+   "detail": {
+    "opened": true,
+    "mapBack": true,
+    "cameraSame": true,
+    "camera": "{\"cam\":{\"tx\":183.707,\"tz\":-125.908,\"yaw\":1.251,\"pitch\":0.615,\"span\":170},\"sel\":\"exchange\",\"panel\":\"panel glass open\"}",
+    "gameScroll": [
+     600,
+     600
+    ],
+    "screen": [
+     "market",
+     "market"
+    ]
+   }
+  },
+  {
+   "id": "G412",
+   "name": "往復 24 回（8 経路 × 3）：すべて開いて戻れる、iframe とオーバーレイは常に 1 つ、エラーなし、経済は同じ 24 回を本編のボタンで開いた場合と一致（地図が足すものはない）",
+   "status": "成功",
+   "detail": {
+    "trips": 24,
+    "ok": 24,
+    "frames": 1,
+    "overlays": 1,
+    "errors": [],
+    "startSame": true,
+    "endSame": true,
+    "gameRenderInit": true
+   }
+  },
+  {
+   "id": "G404",
+   "name": "地図に置けないもの（他都市・候補なし）も、地図の一覧の「本編で開く」から本編の開発画面（その都市）で開け、行が強調される",
+   "status": "成功",
+   "detail": {
+    "key": "site:Lbom0",
+    "route": {
+     "used": "land.game",
+     "label": "本社 › 投資 › 不動産開発",
+     "focused": true
+    },
+    "devCity": "bom"
+   }
+  },
+  {
+   "id": "G405",
+   "name": "地図のない都市：東京駅「都市間移動」は本編の市場（都市の一覧）を開く。地図側の世界地図では未制作の都市として表示（経済には触れない）",
+   "status": "成功",
+   "detail": {
+    "listKeptOnReturn": true,
+    "route": [
+     true,
+     "市場（都市の一覧）"
+    ],
+    "screen": {
+     "tab": "market",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "devCity": "bom",
+     "textHash": -807299072,
+     "textLen": 2957
+    },
+    "worldCity": "ニューヨーク | ニューヨーク（未制作）"
+   }
+  },
+  {
+   "id": "G408",
+   "name": "ダイアログ（OD5B-03）：本編のダイアログは地図の上に出て最前面、その間は地図がロック（inert・暗転・案内文）、地図からの要求と画面移動は modal-open で断られ、閉じるとロック解除",
+   "status": "成功",
+   "detail": {
+    "how": "weekly report (the game's own wantReport)",
+    "during": {
+     "modal": true,
+     "modalOnTop": true,
+     "z": [
+      "2147483300",
+      "2147483100"
+     ],
+     "locked": true,
+     "inert": true
+    },
+    "mapRequest": "modal-open",
+    "navigation": "modal-open",
+    "after": {
+     "locked": false,
+     "inert": false,
+     "modal": false
+    }
+   }
+  },
+  {
+   "id": "G410",
+   "name": "ショートカット（本社・市場・資産・銀行・投資・ニュース）は本編のタブを開き、出ていないタブは理由つきで代わりの画面。「地図をメイン画面に」を入れると再読み込み後に地図が先に開き、外すと開かない",
+   "status": "成功",
+   "detail": {
+    "rows": [
+     {
+      "v": "pres",
+      "tab": "pres",
+      "opened": true,
+      "unavailable": null,
+      "gameShowsTab": true,
+      "sameAsGameTab": true
+     },
+     {
+      "v": "market",
+      "tab": "market",
+      "opened": true,
+      "unavailable": null,
+      "gameShowsTab": true,
+      "sameAsGameTab": true
+     },
+     {
+      "v": "port",
+      "tab": "port",
+      "opened": true,
+      "unavailable": null,
+      "gameShowsTab": true,
+      "sameAsGameTab": true
+     },
+     {
+      "v": "bank",
+      "tab": "bank",
+      "opened": true,
+      "unavailable": null,
+      "gameShowsTab": true,
+      "sameAsGameTab": true
+     },
+     {
+      "v": "pe",
+      "tab": "pe",
+      "opened": true,
+      "unavailable": null,
+      "gameShowsTab": true,
+      "sameAsGameTab": true
+     },
+     {
+      "v": "news",
+      "tab": "news",
+      "opened": true,
+      "unavailable": null,
+      "gameShowsTab": true,
+      "sameAsGameTab": true
+     }
+    ],
+    "mainOn": true,
+    "mainOff": false,
+    "lockedOnStart": true
+   }
+  },
+  {
+   "id": "G413",
+   "name": "sitesEnsure（OD5B-02 で維持）：週を進める前の新しいゲームで、地図から開発画面を開くと通常のタップと同じく本編が用地を一覧に出し（同じ用地・同じ乱数・同じ経済ハッシュ）、それが確定イベント site-listed として記録され、地図に戻ると東京の用地が描かれる",
+   "status": "成功",
+   "detail": {
+    "map": {
+     "before": {
+      "sites": 0,
+      "tyo": 0
+     },
+     "after": {
+      "sites": 67,
+      "tyo": 3,
+      "ids": [
+       "Ltyo0",
+       "Ltyo1",
+       "Ltyo2"
+      ],
+      "rs": -883539194,
+      "listed": 67
+     },
+     "hash": "98589789fa220cb6",
+     "drawn": [
+      "site:Ltyo0",
+      "site:Ltyo1",
+      "site:Ltyo2"
+     ]
+    },
+    "normal": {
+     "before": {
+      "sites": 0,
+      "tyo": 0
+     },
+     "after": {
+      "sites": 67,
+      "tyo": 3,
+      "ids": [
+       "Ltyo0",
+       "Ltyo1",
+       "Ltyo2"
+      ],
+      "rs": -883539194,
+      "listed": 67
+     },
+     "hash": "98589789fa220cb6",
+     "drawn": null
+    }
+   }
+  },
+  {
+   "id": "G406",
+   "name": "縦画面・片手・セーフエリア（合成）：390×844 と 375×667 で地図の操作ボタンはすべて 44px 以上・画面内（下端の 2 つは片手の届く下側の帯、上下の帯はセーフエリア env() 込み、帯は地図の操作部に重ならない）、横スクロールなし",
+   "status": "成功",
+   "detail": [
+    {
+     "name": "iPhone 390x844",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 390,
+     "vh": 844,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 717
+    },
+    {
+     "name": "iPhone SE 375x667",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 17
+     },
+     "back": true,
+     "vw": 375,
+     "vh": 667,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 540
+    }
+   ]
+  },
+  {
+   "id": "G411",
+   "name": "画面サイズ 5 種（iPhone 390×844・SE 375×667・iPad 820×1180・PC 1280×800・横向き 844×390、すべて合成。実機ではない）で、地図 → 本編 → 地図 が動き、ボタンは 44px 以上で画面内",
+   "status": "成功",
+   "detail": [
+    {
+     "name": "iPhone 390x844",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 390,
+     "vh": 844,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 717
+    },
+    {
+     "name": "iPhone SE 375x667",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 17
+     },
+     "back": true,
+     "vw": 375,
+     "vh": 667,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 540
+    },
+    {
+     "name": "iPad 820x1180",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 820,
+     "vh": 1180,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 1053
+    },
+    {
+     "name": "PC 1280x800",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 0
+     },
+     "back": true,
+     "vw": 1280,
+     "vh": 800,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 673
+    },
+    {
+     "name": "landscape 844x390",
+     "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+     "route": true,
+     "hit": {
+      "inView": true,
+      "hits": true,
+      "w": 118,
+      "h": 44,
+      "scrolled": 234
+     },
+     "back": true,
+     "vw": 844,
+     "vh": 390,
+     "small": [],
+     "out": [],
+     "hScroll": false,
+     "safeArea": true,
+     "overlap": false,
+     "frameH": 280
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "g401": [
+   {
+    "fn": "hq.grp",
+    "opened": true,
+    "used": "hq.grp",
+    "label": "本社 › グループ",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "pres",
+     "hqTab": "grp",
+     "sel": null,
+     "ctab": "info",
+     "textHash": 377967185,
+     "textLen": 969
+    }
+   },
+   {
+    "fn": "hq.acc",
+    "opened": true,
+    "used": "hq.acc",
+    "label": "本社 › 経理",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "pres",
+     "hqTab": "acc",
+     "sel": null,
+     "ctab": "info",
+     "textHash": 469833125,
+     "textLen": 1249
+    }
+   },
+   {
+    "fn": "hq.hr",
+    "opened": true,
+    "used": "hq.hr",
+    "label": "本社 › 人事",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "pres",
+     "hqTab": "hr",
+     "sel": null,
+     "ctab": "info",
+     "textHash": -1779624513,
+     "textLen": 905
+    }
+   },
+   {
+    "fn": "hq.board",
+    "opened": true,
+    "used": "hq.board",
+    "label": "本社 › CXO・取締役",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "pres",
+     "hqTab": "board",
+     "sel": null,
+     "ctab": "info",
+     "textHash": -1840316742,
+     "textLen": 1861
+    }
+   },
+   {
+    "fn": "hq.inv",
+    "opened": true,
+    "used": "hq.inv",
+    "label": "本社 › 投資",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "pres",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "textHash": 1045921303,
+     "textLen": 1427
+    }
+   },
+   {
+    "fn": "hq.subs",
+    "opened": true,
+    "used": "hq.subs",
+    "label": "資産・企業群",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "port",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "textHash": -1520667106,
+     "textLen": 3545
+    }
+   },
+   {
+    "fn": "ex.list",
+    "opened": true,
+    "used": "ex.list",
+    "label": "市場（銘柄一覧）",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "market",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "textHash": -807299072,
+     "textLen": 2957
+    }
+   },
+   {
+    "fn": "ex.port",
+    "opened": true,
+    "used": "ex.port",
+    "label": "資産・企業群",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "port",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "textHash": -1520667106,
+     "textLen": 3545
+    }
+   },
+   {
+    "fn": "bank.loan",
+    "opened": true,
+    "used": "bank.loan",
+    "label": "銀行",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "bank",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "textHash": -1690947918,
+     "textLen": 743
+    }
+   },
+   {
+    "fn": "pe.funds",
+    "opened": true,
+    "used": "pe.funds",
+    "label": "投資",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "pe",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "textHash": 1419548919,
+     "textLen": 436
+    }
+   },
+   {
+    "fn": "news.list",
+    "opened": true,
+    "used": "news.list",
+    "label": "ニュース",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "news",
+     "hqTab": "inv",
+     "sel": null,
+     "ctab": "info",
+     "textHash": -1296828128,
+     "textLen": 281
+    }
+   },
+   {
+    "fn": "home.pres",
+    "opened": true,
+    "used": "home.pres",
+    "label": "本社 › 社長",
+    "unavailable": null,
+    "mapHidden": true,
+    "expect": true,
+    "normalOk": true,
+    "sameScreen": true,
+    "sameEconomy": true,
+    "screen": {
+     "tab": "pres",
+     "hqTab": "me",
+     "sel": null,
+     "ctab": "info",
+     "textHash": 325414409,
+     "textLen": 2129
+    }
+   }
+  ],
+  "g402": {
+   "individual": {
+    "tabs": [
+     "market",
+     "port",
+     "pres",
+     "cal",
+     "news",
+     "inbox",
+     "rivals"
+    ],
+    "hq": [
+     true,
+     "home.pres",
+     "会社を創業していないため、本編に本社の画面がありません（本編の renderHQ は個人の画面を出します）"
+    ],
+    "bank": [
+     true,
+     "home.pres",
+     "本編の銀行タブはまだ出ていません（個人の段階では「大株主」から。renderTabs と同じ条件）",
+     false
+    ],
+    "land": [
+     true,
+     "home.pres",
+     "開発は会社の本社 › 投資部からです（会社を創業していません）"
+    ],
+    "pe": [
+     true,
+     "home.pres",
+     "本編の投資タブは投資部門の机があるときだけです（peDesk）",
+     false
+    ]
+   },
+   "company": {
+    "manage": [
+     true,
+     "co.detail",
+     "経営権がない（または「経営者」の段階前の）ため、本編に「経営」タブがありません"
+    ],
+    "mockCo": [
+     true,
+     "ex.list",
+     "この建物は地図の試作の施設で、本編の企業と対応していません"
+    ],
+    "factory": [
+     true,
+     "hq.grp",
+     "この施設は地図の試作だけのもので、本編に対応する画面がありません"
+    ],
+    "mapRival": [
+     true,
+     "ex.list",
+     "この建物は地図の試作の施設で、本編の企業と対応していません"
+    ],
+    "toastShown": true
+   }
+  },
+  "g412": {
+   "trips": 24,
+   "ok": 24,
+   "frames": 1,
+   "overlays": 1,
+   "errors": [],
+   "startSame": true,
+   "endSame": true,
+   "gameRenderInit": true
+  },
+  "g410": {
+   "rows": [
+    {
+     "v": "pres",
+     "tab": "pres",
+     "opened": true,
+     "unavailable": null,
+     "gameShowsTab": true,
+     "sameAsGameTab": true
+    },
+    {
+     "v": "market",
+     "tab": "market",
+     "opened": true,
+     "unavailable": null,
+     "gameShowsTab": true,
+     "sameAsGameTab": true
+    },
+    {
+     "v": "port",
+     "tab": "port",
+     "opened": true,
+     "unavailable": null,
+     "gameShowsTab": true,
+     "sameAsGameTab": true
+    },
+    {
+     "v": "bank",
+     "tab": "bank",
+     "opened": true,
+     "unavailable": null,
+     "gameShowsTab": true,
+     "sameAsGameTab": true
+    },
+    {
+     "v": "pe",
+     "tab": "pe",
+     "opened": true,
+     "unavailable": null,
+     "gameShowsTab": true,
+     "sameAsGameTab": true
+    },
+    {
+     "v": "news",
+     "tab": "news",
+     "opened": true,
+     "unavailable": null,
+     "gameShowsTab": true,
+     "sameAsGameTab": true
+    }
+   ],
+   "mainOn": true,
+   "mainOff": false,
+   "lockedOnStart": true
+  },
+  "g413": {
+   "map": {
+    "before": {
+     "sites": 0,
+     "tyo": 0
+    },
+    "after": {
+     "sites": 67,
+     "tyo": 3,
+     "ids": [
+      "Ltyo0",
+      "Ltyo1",
+      "Ltyo2"
+     ],
+     "rs": -883539194,
+     "listed": 67
+    },
+    "hash": "98589789fa220cb6",
+    "drawn": [
+     "site:Ltyo0",
+     "site:Ltyo1",
+     "site:Ltyo2"
+    ]
+   },
+   "normal": {
+    "before": {
+     "sites": 0,
+     "tyo": 0
+    },
+    "after": {
+     "sites": 67,
+     "tyo": 3,
+     "ids": [
+      "Ltyo0",
+      "Ltyo1",
+      "Ltyo2"
+     ],
+     "rs": -883539194,
+     "listed": 67
+    },
+    "hash": "98589789fa220cb6",
+    "drawn": null
+   }
+  },
+  "g411": [
+   {
+    "name": "iPhone 390x844",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 0
+    },
+    "back": true,
+    "vw": 390,
+    "vh": 844,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 717
+   },
+   {
+    "name": "iPhone SE 375x667",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 17
+    },
+    "back": true,
+    "vw": 375,
+    "vh": 667,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 540
+   },
+   {
+    "name": "iPad 820x1180",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 0
+    },
+    "back": true,
+    "vw": 820,
+    "vh": 1180,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 1053
+   },
+   {
+    "name": "PC 1280x800",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 0
+    },
+    "back": true,
+    "vw": 1280,
+    "vh": 800,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 673
+   },
+   {
+    "name": "landscape 844x390",
+    "kind": "合成（ヘッドレス Chromium のエミュレーション）",
+    "route": true,
+    "hit": {
+     "inView": true,
+     "hits": true,
+     "w": 118,
+     "h": 44,
+     "scrolled": 234
+    },
+    "back": true,
+    "vw": 844,
+    "vh": 390,
+    "small": [],
+    "out": [],
+    "hScroll": false,
+    "safeArea": true,
+    "overlap": false,
+    "frameH": 280
+   }
+  ]
+ }
+}
