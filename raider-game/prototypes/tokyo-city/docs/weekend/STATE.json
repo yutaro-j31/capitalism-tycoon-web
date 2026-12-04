@@ -126,6 +126,15 @@
       "implMin": 0,
       "qaMin": 0,
       "adminMin": 2
+    },
+    {
+      "start": "2026-12-04T20:07:47Z",
+      "end": "2026-12-04T20:09:00Z",
+      "kind": "hourly-check",
+      "result": "SKIPPED_BUSY (6B fast-2: only qa6b-long left); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
+      "implMin": 0,
+      "qaMin": 0,
+      "adminMin": 2
     }
   ],
   "current": "6B (Hong Kong): implemented, qa6b P01-P11/P13 pass in partial runs, P12 running; next: manifest 6B and full regression"

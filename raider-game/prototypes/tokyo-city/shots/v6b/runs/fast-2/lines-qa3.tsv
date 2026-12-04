@@ -53,3 +53,11 @@
 315.080	PASS portrait overview frames the city (most towers on screen, not a small diamond) {"tall":51,"onScreen":40}
 323.103	PASS no horizontal overflow landscape-iphone {"sw":844,"cw":844}
 332.907	PASS no horizontal overflow ipad {"sw":820,"cw":820}
+672.628	PASS resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries {"start":{"geo":422,"tex":3,"prog":13,"heapMB":240},"afterSelect100":{"ge
+672.628	PASS res no JS errors []
+719.518	PASS bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts ["全景表示:2.4/1.1","中距離表示:1.9/0.8","最大ズーム:2.2/1.1","都市内の連続移動:2.2/1","
+719.549	PASS bench: idle test shows render suppression (few renders while idle) {"id":"idle","name":"アイドル（操作なし・描画抑制あり）","idle":true,"renderedFrames":2,"seconds":1.7,"re
+719.549	PASS bench: no estimated temperature / GPU memory
+719.549	PASS bench no JS errors []
+719.584	PASS no network requests (offline single file) []
+719.584	UNVERIFIED iPhone / iPad on-device FPS, heat, memory "実機が使えないため未検証（実機検証モードで計測できる）"
