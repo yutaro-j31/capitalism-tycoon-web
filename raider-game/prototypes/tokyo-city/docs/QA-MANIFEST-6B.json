@@ -1,6 +1,6 @@
 {
  "title": "Phase 6B QA manifest (6A items + qa6b P01-P13)",
- "generatedAt": "2026-12-04T17:26:14.862Z",
+ "generatedAt": "2026-12-04T18:59:39.262Z",
  "generatedFrom": "docs/QA-MANIFEST-6A.json + tests/qa6b.js (expectations written before the 6B regression)",
  "base6A": {
   "file": "docs/QA-MANIFEST-6A.json",
@@ -259,6 +259,11 @@
    "step": "qa5b-browser",
    "id": "C01",
    "why": "record only (not judged): unplacedTokyo no longer counts the other map cities' sites (other-map-city), as found in 6A (docs/PHASE6A.md §8)"
+  },
+  {
+   "step": "qa5b-browser",
+   "id": "B101 (harness)",
+   "why": "openFnBtn waits for the panel button to be visible before the same click (fast-1 timed out once under parallel load; the step passed alone). No assertion changed; an invisible button still fails B101"
   },
   {
    "step": "qa5c",

@@ -239,7 +239,9 @@ async function acceptTests(browser, runs) {
   const { f, r: r0 } = await openMap(p);
   const H = () => p.evaluate(() => window.__qa.hash()), E = () => p.evaluate(() => window.__qa.econ());
   const tapParcel = async siteKey => { const pid = await f.evaluate(k => { const x = CityMap.getSiteParcels().find(q => q.land && q.land.siteId === k); return x && x.parcelId; }, siteKey); if (!pid) return null; await f.evaluate(pid => CityMap.focus(pid), pid); await W(900); return pid; };
-  const openFnBtn = async fn => { const b = await f.$('#panel [data-fn="' + fn + '"]'); if (!b) return false; await b.click(); await W(350); return true; };
+  /* Phase 6B: wait until the panel button is visible before the click (under parallel load the panel can still be opening after
+     the focus; fast-1 timed out here once while the same step passed alone). Same button, same click, same assertions. */
+  const openFnBtn = async fn => { const sel = '#panel [data-fn="' + fn + '"]'; if (!await f.$(sel)) return false; const b = await f.waitForSelector(sel, { state: 'visible', timeout: 20000 }).catch(() => null); if (!b) return false; await b.click(); await W(350); return true; };
   const fsClose = async () => { await f.evaluate(() => { const c = document.getElementById('fs-close'); if (c && !document.getElementById('fs').hidden) c.click(); }); await W(200); };
   const settle = async () => { await f.evaluate(() => window.__b5.pending); await p.evaluate(() => window.__qa.cm()); };
   const shot = async n => { await p.screenshot({ path: path.join(OUT, n + '.png') }); };

@@ -33,6 +33,7 @@ const man = { title: 'Phase 6B QA manifest (6A items + qa6b P01-P13)', generated
   changedIn6B: [
     { step: 'qa5b-browser', id: 'C02', why: 'Hong Kong has a map now: built cities 3 (tyo, nyc, hkg), the site is taken from a city still without a map; the title says 26 cities, 23 without a map' },
     { step: 'qa5b-browser', id: 'C01', why: 'record only (not judged): unplacedTokyo no longer counts the other map cities\' sites (other-map-city), as found in 6A (docs/PHASE6A.md §8)' },
+    { step: 'qa5b-browser', id: 'B101 (harness)', why: 'openFnBtn waits for the panel button to be visible before the same click (fast-1 timed out once under parallel load; the step passed alone). No assertion changed; an invisible button still fails B101' },
     { step: 'qa5c', id: '(long-run records)', why: 'record only (not judged): the same unplacedTokyo correction' } ],
   notes: ['Statuses and the allow-list are the 6A ones (= 5F); no item removed or re-classified.', 'qa6a / qa6b numbers about rendering are SwiftShader values, not device values.'],
   items };
