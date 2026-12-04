@@ -51,7 +51,7 @@ OUT=<reg>/qa5b REG=<reg> node tests/qa5b.js all         # 約 20 分（REG/BUILD
 
 - 結果と仕様：`docs/PHASE5E.md`
 - 保存の形（控えのキー・縮退・stale）：`docs/SAVE-MAP-SCHEMA.md`
-- Owner の判断待ち：`docs/OWNER-DECISIONS.md` の Phase 5E 1〜6。**6（qa5c G301・G302・G324 の期待条件）が出るまで Phase 5E の論理ゲートは保留**で、Phase 6A に入っていません
+- Owner の判断待ち：`docs/OWNER-DECISIONS.md` の Phase 5E 1〜6。**6（qa5c G301・G302・G324、qa5b A05b の期待条件）が出るまで Phase 5E の論理ゲートは保留**で、Phase 6A に入っていません
 - 確かめていないこと：`docs/NOT-VERIFIED.txt`
 
 ## 4. 次のフェーズの前に気をつけること
