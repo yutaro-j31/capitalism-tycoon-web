@@ -36,15 +36,19 @@ const STEPS = {
   'qa3': { cmd: ['qa3.js'], env: { OUT: D('reg3') + '/' }, reports: ['reg3/qa-report.json'], render: true },
   'qa4': { cmd: ['qa4.js', 'all'], env: { OUT: RUN + '/', REG3: D('reg3/qa-report.json') }, reports: ['qa-report.json'], after: ['qa3'], render: true },
   'qa5': { cmd: ['qa5.js', 'all'], env: { OUT: D('qa5') }, reports: ['qa5/qa5-report.json'], after: ['qa3', 'qa4'] },
-  'qa5b': { cmd: ['qa5b.js', 'all'], env: { OUT: D('qa5b') }, reports: ['qa5b/qa5b-report.json'] },
+  'qa5b': { cmd: ['qa5b.js', 'all'], env: { OUT: D('qa5b') }, reports: ['qa5b/qa5b-report.json'], after: ['qa3', 'qa4', 'qa5'] },
+  /* the same suite in two processes (a plan uses either qa5b, or both of these): the browser sections do not read other suites' reports, so they need not wait for them */
+  'qa5b-browser': { cmd: ['qa5b.js', 'browser'], env: { OUT: D('qa5b') }, reports: ['qa5b/qa5b-report-browser.json'] },
+  'qa5b-node': { cmd: ['qa5b.js', 'node'], env: { OUT: D('qa5b') }, reports: ['qa5b/qa5b-report-node.json'], after: ['qa3', 'qa4', 'qa5'] },
 };
+const ALT = { qa5b: ['qa5b-browser', 'qa5b-node'] };
 const ORDER = ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c', 'qa5d', 'qa3', 'qa4', 'qa5', 'qa5b'];
 /* lanes run side by side, the steps of a lane one after another. Filled in from measurements (docs/PHASE5F.md §5). */
 const PLANFILE = require('./run-plan.js'), PLANS = Object.assign({ serial: [ORDER] }, PLANFILE.plans);
 if (!PLANS[PLAN]) { console.error('unknown plan ' + PLAN + ' (known: ' + Object.keys(PLANS).join(', ') + ')'); process.exit(2); }
 /* a lane entry is a step name, or [step, jobs]: jobs = QA_JOBS of that step (how many of its independent cases run at once; 1 = the Fix2 order) */
 const JOBS = {}; const lanes = PLANS[PLAN].map(l => l.map(e => { const [s, j] = Array.isArray(e) ? e : [e, 1]; JOBS[s] = j; return s; }).filter(s => !ONLY || ONLY.includes(s))).filter(l => l.length);
-{ const flat = lanes.flat(), miss = ONLY ? [] : ORDER.filter(s => !flat.includes(s)), dup = flat.filter((s, i) => flat.indexOf(s) !== i); if (miss.length || dup.length) { console.error('plan ' + PLAN + ' is not a full regression: missing ' + miss + ' twice ' + dup); process.exit(2); } }
+{ const flat = lanes.flat(), miss = ONLY ? [] : ORDER.filter(s => !(flat.includes(s) !== !!(ALT[s] && ALT[s].every(a => flat.includes(a))))), dup = flat.filter((s, i) => flat.indexOf(s) !== i); if (miss.length || dup.length) { console.error('plan ' + PLAN + ' is not a full regression: missing ' + miss + ' twice ' + dup); process.exit(2); } }
 for (const s of lanes.flat()) if (!STEPS[s]) { console.error('unknown step ' + s); process.exit(2); }
 
 /* ---- the build under test, written BEFORE any suite runs (qa5b A02 and qa5 B0-26 read it) ---- */
@@ -102,8 +106,9 @@ process.on('SIGINT', () => stop('SIGINT')); process.on('SIGTERM', () => stop('SI
 
 (async () => {
   console.log(`run ${runId} plan=${PLAN} tests=${path.relative(ROOT, TESTS)} lanes=${JSON.stringify(lanes)}`);
-  const done = new Map(); /* step -> promise; "after" waits for its dependencies inside this run, never for an old log */
-  const start = name => { if (!done.has(name)) done.set(name, (async () => { for (const d of STEPS[name].after || []) if (done.has(d)) await done.get(d); return runStep(name); })()); return done.get(name); };
+  const inPlan = new Set(lanes.flat()); const done = new Map(); /* step -> promise; "after" waits for its dependencies inside this run, never for an old log */
+  const fin = {}, ended = {}; for (const s of inPlan) ended[s] = new Promise(r => { fin[s] = r; }); /* a dependency in another lane is waited for, never started early */
+  const start = name => { if (!done.has(name)) done.set(name, (async () => { for (const d of STEPS[name].after || []) if (inPlan.has(d)) await ended[d]; const ok = await runStep(name); fin[name](); return ok; })()); return done.get(name); };
   await Promise.all(lanes.map(async lane => { for (const s of lane) await start(s); }));
   clearInterval(sampler); writeRun(true);
   let verdict = { ok: false, note: 'verification skipped' };

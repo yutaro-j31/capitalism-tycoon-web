@@ -8,6 +8,7 @@ const STEPS = [ /* step, suite, report (relative to the run directory), log, kin
   ['qa5h', 'qa5h', 'qa5h/qa5h-report.json', 'results'], ['qa5c', 'qa5c', 'qa5c/qa5c-report.json', 'results'], ['qa5d', 'qa5d', 'qa5d/qa5d-report.json', 'results'],
   ['qa3', 'qa3', 'reg3/qa-report.json', 'qa3'], ['qa4', 'qa4', 'qa-report.json', 'qa4'],
   ['qa5', 'qa5', 'qa5/qa5-report.json', 'results'], ['qa5b', 'qa5b', 'qa5b/qa5b-report.json', 'results'],
+  ['qa5b-browser', 'qa5b', 'qa5b/qa5b-report-browser.json', 'results'], ['qa5b-node', 'qa5b', 'qa5b/qa5b-report-node.json', 'results'], /* qa5b in two processes (tests/run-all.js ALT) */
 ].map(([step, suite, report, kind]) => ({ step, suite, report, kind }));
 const WORD = { PASS: '成功', FAIL: '失敗', NOTRUN: '未実施', UNVERIFIED: '未検証' };
 function readStep(run, S) {
@@ -28,5 +29,9 @@ function readLog(run, S, logName) {
     else if ((m = /^(PASS|FAIL|UNVERIFIED) (.*)$/.exec(l))) out.push({ line: m[2], status: WORD[m[1]] }); }
   return out;
 }
-function readRun(run) { const steps = {}; for (const S of STEPS) steps[S.step] = Object.assign({ S }, readStep(run, S), { log: readLog(run, S) }); return steps; }
-module.exports = { STEPS, readStep, readLog, readRun };
+/* the steps of a run: what run.json says its plan was; without run.json (shots/v5e2/reg) the Fix2 steps */
+const ALT = ['qa5b-browser', 'qa5b-node'];
+function stepsOf(run) { let lanes = null; try { lanes = JSON.parse(fs.readFileSync(path.join(run, 'run.json'), 'utf8')).lanes.flat(); } catch (e) { }
+  return STEPS.filter(S => lanes ? lanes.includes(S.step) : !ALT.includes(S.step)); }
+function readRun(run) { const steps = {}; for (const S of stepsOf(run)) steps[S.step] = Object.assign({ S }, readStep(run, S), { log: readLog(run, S) }); return steps; }
+module.exports = { STEPS, stepsOf, readStep, readLog, readRun };

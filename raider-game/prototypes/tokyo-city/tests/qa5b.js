@@ -503,11 +503,17 @@ module.exports = { PAGE_LIB, SCEN, openGame, openMap, mapOp, expand };
 if (require.main === module) (async () => {
   const { chromium } = require('playwright'); const browser = await chromium.launch();
   try {
-    if (SECTION === 'all' || SECTION === 'node') nodeTests();
-    if (SECTION === 'all' || SECTION === 'node') regressionCheck();
-    let runs = null; if (SECTION === 'all' || SECTION === 'equiv') { runs = await equivTests(browser); extra.runs = Object.keys(runs); }
-    if (SECTION === 'all' || SECTION === 'accept') await acceptTests(browser, runs);
-    if (SECTION === 'all' || SECTION === 'capacity') await capacityTests(browser);
+    /* Phase 5F: SECTION=browser = equiv + accept + capacity (the sections that do not read other suites' reports); node = the rest */
+    const SEC = n => SECTION === 'all' || SECTION === n || (SECTION === 'browser' && n !== 'node');
+    if (SEC('node')) nodeTests();
+    if (SEC('node')) regressionCheck();
+    /* QA_JOBS>1: the capacity seeds (own browsers) run beside equiv -> accept; an error on either side is still reported as RUN 失敗 */
+    let capErr = null; const cap = PAR.JOBS > 1 && SEC('capacity') && SEC('equiv') ? capacityTests(browser).catch(e => { capErr = e || new Error('capacity'); }) : null;
+    let runs = null; let seqErr = null;
+    try { if (SEC('equiv')) { runs = await equivTests(browser); extra.runs = Object.keys(runs); }
+      if (SEC('accept')) await acceptTests(browser, runs); } catch (e) { seqErr = e || new Error('equiv/accept'); }
+    if (cap) await cap; if (seqErr) throw seqErr; if (capErr) throw capErr;
+    if (!cap && SEC('capacity')) await capacityTests(browser);
   } catch (e) { T('RUN', 'テストの実行', '失敗', String(e && e.stack || e).slice(0, 1500)); }
   await browser.close();
   const cnt = results.reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {}); console.log('SUMMARY', JSON.stringify(cnt));
