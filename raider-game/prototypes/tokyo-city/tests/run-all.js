@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /* Phase 5F — full regression runner for the isolated Tokyo prototype.
-   node tests/run-all.js --run <dir> [--plan serial|fast|<name>] [--tests <dir>] [--only a,b] [--no-verify] [--manifest docs/QA-MANIFEST-6A.json]
+   node tests/run-all.js --run <dir> [--plan serial|fast|<name>] [--tests <dir>] [--only a,b] [--no-verify] [--manifest docs/QA-MANIFEST-6B.json]
      --run    output directory of THIS run (must not exist, or be empty): logs, reports, images, run.json, timing.csv
      --plan   serial = one step at a time in the Fix2 order (the reference path, always kept)
               fast   = the lanes of tests/run-plan.js (only what docs/PHASE5F.md measured as safe); other plans of that file by name
      --tests  directory of the suite scripts (default tests/; tests-fix2/ = the untouched Fix2 scripts)
      --only   run a subset of steps. A subset is NEVER a full regression: the verdict says "partial".
-   env: REV85, PREV_BRIDGE, PREV_MAP, PREV5E_BRIDGE, PREV5F_BRIDGE, TOKYO_REF_MAP (comparison builds; see docs/HANDOFF-5F.md, docs/HANDOFF-6A.md). GAME defaults to dist/atlas-rev85-bridge.html.
+   env: REV85, PREV_BRIDGE, PREV_MAP, PREV5E_BRIDGE, PREV5F_BRIDGE, TOKYO_REF_MAP, PREV6A_BRIDGE, REF6A_MAP (comparison builds; see docs/HANDOFF-5F.md, docs/HANDOFF-6A.md, docs/HANDOFF-6B.md). GAME defaults to dist/atlas-rev85-bridge.html.
    The runner never retries a step. Exit code 0 only for a complete, verified regression (tests/qa-verify.js).
    Timing uses the monotonic clock (process.hrtime); nothing here touches game time or the economy RNG. */
 'use strict';
@@ -44,9 +44,12 @@ const STEPS = {
   'qa6a': { cmd: ['qa6a.js', 'short'], env: { OUT: D('qa6a') }, reports: ['qa6a/qa6a-report-short.json'], render: true },
   /* N08: 5 seeds x 520 weeks in both cities; with PREV5F_BRIDGE (the Phase 5F bridge copy) the same steps there must give the same economy */
   'qa6a-long': { cmd: ['qa6a.js', 'long'], env: Object.assign({ OUT: D('qa6a') }, process.env.PREV5F_BRIDGE ? { N08_BEFORE: process.env.PREV5F_BRIDGE } : {}), reports: ['qa6a/qa6a-report-long.json'] },
+  /* Phase 6B: three map cities (P01-P07, P09-P13); P08 = 5 seeds x 520 weeks in all three cities, with PREV6A_BRIDGE (the Phase 6A bridge copy) for the economy */
+  'qa6b': { cmd: ['qa6b.js', 'short'], env: { OUT: D('qa6b') }, reports: ['qa6b/qa6b-report-short.json'], render: true },
+  'qa6b-long': { cmd: ['qa6b.js', 'long'], env: Object.assign({ OUT: D('qa6b') }, process.env.PREV6A_BRIDGE ? { N08_BEFORE: process.env.PREV6A_BRIDGE } : {}), reports: ['qa6b/qa6b-report-long.json'] },
 };
 const ALT = { qa5b: ['qa5b-browser', 'qa5b-node'] };
-const ORDER = ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c', 'qa5d', 'qa3', 'qa4', 'qa5', 'qa5b', 'qa6a', 'qa6a-long'];
+const ORDER = ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c', 'qa5d', 'qa3', 'qa4', 'qa5', 'qa5b', 'qa6a', 'qa6a-long', 'qa6b', 'qa6b-long'];
 /* lanes run side by side, the steps of a lane one after another. Filled in from measurements (docs/PHASE5F.md §5). */
 const PLANFILE = require('./run-plan.js'), PLANS = Object.assign({ serial: [ORDER] }, PLANFILE.plans);
 if (!PLANS[PLAN]) { console.error('unknown plan ' + PLAN + ' (known: ' + Object.keys(PLANS).join(', ') + ')'); process.exit(2); }
@@ -60,7 +63,8 @@ for (const s of lanes.flat()) if (!STEPS[s]) { console.error('unknown step ' + s
 const build = { map: sha(path.join(ROOT, 'dist/tokyo-city.html')), bridge: sha(GAME), patch: sha(path.join(ROOT, 'bridge/patch-rev85.py')), candidates: sha(path.join(ROOT, 'fixtures/map/tokyo-candidates.json')),
   index: sha(path.join(ROOT, '../../index.html')), rev85: process.env.REV85 ? sha(process.env.REV85) : null,
   prevBridge: process.env.PREV_BRIDGE ? sha(process.env.PREV_BRIDGE) : null, prevMap: process.env.PREV_MAP ? sha(process.env.PREV_MAP) : null, prev5eBridge: process.env.PREV5E_BRIDGE ? sha(process.env.PREV5E_BRIDGE) : null, prev5fBridge: process.env.PREV5F_BRIDGE ? sha(process.env.PREV5F_BRIDGE) : null,
-  candidatesNy: sha(path.join(ROOT, 'fixtures/map/newyork-candidates.json')), tokyoRefMap: process.env.TOKYO_REF_MAP ? sha(process.env.TOKYO_REF_MAP) : null };
+  candidatesNy: sha(path.join(ROOT, 'fixtures/map/newyork-candidates.json')), tokyoRefMap: process.env.TOKYO_REF_MAP ? sha(process.env.TOKYO_REF_MAP) : null,
+  candidatesHk: sha(path.join(ROOT, 'fixtures/map/hongkong-candidates.json')), prev6aBridge: process.env.PREV6A_BRIDGE ? sha(process.env.PREV6A_BRIDGE) : null, ref6aMap: process.env.REF6A_MAP ? sha(process.env.REF6A_MAP) : null };
 const testFiles = fs.readdirSync(TESTS).filter(f => /\.js$/.test(f)).sort(); const testsSha = {}; for (const f of testFiles) testsSha[f] = sha(path.join(TESTS, f));
 /* every fixture file, before and after: a run must not change them (qa5 regenerates two of them; the bytes must come out the same) */
 const fixtureTree = () => { const o = {}; const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((x, y) => x.name < y.name ? -1 : 1)) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else o[path.relative(ROOT, f)] = sha(f); } }; walk(path.join(ROOT, 'fixtures')); return crypto.createHash('sha256').update(JSON.stringify(o)).digest('hex'); };
@@ -68,7 +72,7 @@ const fixturesBefore = fixtureTree();
 const runId = crypto.randomBytes(6).toString('hex');
 fs.writeFileSync(D('BUILD.txt'), ['Phase 5F run ' + runId + ' (' + new Date().toISOString() + '), commit ' + (sh('git rev-parse HEAD') || 'n/a'),
   build.map + '  dist/tokyo-city.html', build.bridge + '  ' + path.relative(ROOT, GAME), build.patch + '  bridge/patch-rev85.py', build.candidates + '  fixtures/map/tokyo-candidates.json', build.index + '  ../../index.html',
-  (build.rev85 || 'not given') + '  REV85', 'comparison builds:', (build.prevBridge || 'not given') + '  PREV_BRIDGE', (build.prevMap || 'not given') + '  PREV_MAP', (build.prev5eBridge || 'not given') + '  PREV5E_BRIDGE', (build.prev5fBridge || 'not given') + '  PREV5F_BRIDGE (Phase 5F bridge, qa6a N08)', (build.tokyoRefMap || 'not given') + '  TOKYO_REF_MAP (Phase 5F map, qa6a N02)', (build.candidatesNy || 'missing') + '  fixtures/map/newyork-candidates.json', ''].join('\n'));
+  (build.rev85 || 'not given') + '  REV85', 'comparison builds:', (build.prevBridge || 'not given') + '  PREV_BRIDGE', (build.prevMap || 'not given') + '  PREV_MAP', (build.prev5eBridge || 'not given') + '  PREV5E_BRIDGE', (build.prev5fBridge || 'not given') + '  PREV5F_BRIDGE (Phase 5F bridge, qa6a N08)', (build.tokyoRefMap || 'not given') + '  TOKYO_REF_MAP (Phase 5F map, qa6a N02)', (build.prev6aBridge || 'not given') + '  PREV6A_BRIDGE (Phase 6A bridge, qa6b P08)', (build.ref6aMap || 'not given') + '  REF6A_MAP (Phase 6A map, qa6b P02)', build.candidatesHk + '  fixtures/map/hongkong-candidates.json', (build.candidatesNy || 'missing') + '  fixtures/map/newyork-candidates.json', ''].join('\n'));
 const envInfo = { node: process.version, platform: os.platform() + ' ' + os.release(), cpus: os.cpus().length, cpuModel: (os.cpus()[0] || {}).model, memMB: Math.round(os.totalmem() / 1048576),
   python: sh('python3 -V'), playwright: (() => { try { return require('playwright/package.json').version; } catch (e) { return null; } })(),
   chromium: (() => { try { return path.basename(path.dirname(path.dirname(require('playwright').chromium.executablePath()))); } catch (e) { return null; } })() };

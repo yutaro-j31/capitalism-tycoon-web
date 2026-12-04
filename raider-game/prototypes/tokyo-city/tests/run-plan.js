@@ -8,8 +8,8 @@ module.exports = { plans: {
      wall-clock as one; a week step that takes > 600 ms under load makes the second tap a new request) and qa5e-save (page.screenshot 30 s timeout).
      Rule from it: at most ~4 browser processes at once, one per lane; the only step with jobs > 1 is qa4 (its PERF-01 section alone is ~27 min). */
   fast: [
-    ['qa3', ['qa4', 2], 'qa5', 'qa5b-node'],                                  /* the dependency chain, ~2,500 s */
-    ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c'],    /* ~2,200 s */
+    ['qa3', ['qa4', 2], 'qa5', 'qa5b-node', 'qa6b'],                          /* the dependency chain, ~2,500 s + qa6b (Phase 6B) */
+    ['qa5e-alloc', 'qa5e-look', 'qa5e-long', 'qa5e-save', 'qa5h', 'qa5c', 'qa6b-long'], /* ~3,000 s in 6A + qa6b-long (Phase 6B, P08) */
     ['qa5b-browser', 'qa5d', 'qa6a', 'qa6a-long'],                            /* ~1,800 s + qa6a + qa6a-long (Phase 6A, N08) */
   ],
 } };
