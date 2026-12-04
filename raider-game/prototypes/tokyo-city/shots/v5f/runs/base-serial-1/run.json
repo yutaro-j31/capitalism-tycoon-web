@@ -1,0 +1,102 @@
+{
+ "runId": "e513379f5457",
+ "plan": "serial",
+ "lanes": [
+  [
+   "qa5e-alloc",
+   "qa5e-look",
+   "qa5e-long",
+   "qa5e-save",
+   "qa5h",
+   "qa5c",
+   "qa5d",
+   "qa3",
+   "qa4",
+   "qa5",
+   "qa5b"
+  ]
+ ],
+ "partial": false,
+ "complete": false,
+ "tests": "tests-fix2",
+ "testsSha": {
+  "qa3.js": "8c2299b32b4a8a9cbed3c36a77387a320a16c9fd086167372b42f6fd79eaa29c",
+  "qa4.js": "5011660dc12199dd2c0d6bd819be6522802a6bec2b602494e91f40094f5ae2c0",
+  "qa5.js": "da121e0cba19844abce73215b614495f25077bc5402b3c3eadbbf1266f15f5d3",
+  "qa5b.js": "98b6533ad3d707abc70018f465b7ee4b265543b34a3d519da8c0ed60b047b9a8",
+  "qa5c.js": "247ec2a0afc4078afe79556bad858b7ded175be67687bbff270a89910dcd28fd",
+  "qa5d.js": "30ee96d0d188f9061b04d35053197764c272e818afd8eb5fec8c21e7f2d161c2",
+  "qa5e-quota.js": "5e4064f57a398e30b7a8404eac63af76dca25ebadc3187bd9acd85f10a09a9bb",
+  "qa5e.js": "d00cffc4af3c9f169257778ca6c59c85dd187dfcf7dc3e42125ab469c82f4c53",
+  "qa5h.js": "3fa51d5da1705606789f8cf61d215bde6afec19939b8763aba238c9238dd27c1",
+  "shots5b.js": "72bde348c81219d715bf9c9e8565e6b8e8036b156e8cd5d4352af4ee1cf10d4f"
+ },
+ "build": {
+  "map": "b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10",
+  "bridge": "1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77",
+  "patch": "d320a56b411c3fbc951d61cafd1f76cc62f3bb5b819675baca73348a15db0d9f",
+  "candidates": "3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385",
+  "index": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+  "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683",
+  "prevBridge": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
+  "prevMap": "7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf",
+  "prev5eBridge": "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9"
+ },
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux 6.18.44-fc-v1252",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memMB": 16087,
+  "python": "Python 3.13.18",
+  "playwright": "1.63.0",
+  "chromium": "chromium-1243"
+ },
+ "commit": "24a481e1467efae8af6e6c48130e7dc765959054",
+ "dirty": 2,
+ "startedAt": "2026-12-04T09:00:52.692Z",
+ "wallSeconds": 115.3,
+ "machineCpuS": 136.7,
+ "steps": {
+  "qa5e-alloc": {
+   "step": "qa5e-alloc",
+   "cmd": "qa5e.js alloc",
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-04T09:00:52.693Z",
+   "startS": 0,
+   "seconds": 0.3,
+   "machineCpuS": 0.5,
+   "treeCpuS": null,
+   "peakRssMB": null,
+   "peakProcs": null,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-alloc.json",
+     "exists": true,
+     "sha256": "f057518bd1ba6dcd207bc671a8f33085debb27a682f11ab42270167c213601c1"
+    }
+   ]
+  },
+  "qa5e-look": {
+   "step": "qa5e-look",
+   "cmd": "qa5e.js look",
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-04T09:00:52.974Z",
+   "startS": 0.3,
+   "seconds": 115,
+   "machineCpuS": 136.2,
+   "treeCpuS": 120,
+   "peakRssMB": 1283,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-look.json",
+     "exists": true,
+     "sha256": "0f4c7330716a4d41c3463801499c8650bcefaa2563f8ed5d3df36a549b8e8255"
+    }
+   ]
+  }
+ }
+}

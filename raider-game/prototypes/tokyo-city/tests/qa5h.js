@@ -320,17 +320,22 @@ async function h07(browser) {
   await g.ctx.close();
 }
 
+const PAR = require('./qa-par.js'), LAUNCH = () => chromium.launch(); /* Phase 5F: the launch of this suite */
 (async () => {
   const browser = await chromium.launch();
   try {
-    if (on('h01')) await h01(browser);
-    if (on('h02')) await h02(browser);
-    if (on('h03')) await h03(browser);
-    if (on('h04')) await h04(browser);
-    if (on('h05')) await h05(browser);
-    if (on('h06')) await h06(browser);
-    if (on('h07')) await h07(browser);
-    if (on('h08')) await h08(browser);
+    /* Phase 5F: each case opens its own contexts and shares nothing but the report (tests/qa-par.js). QA_JOBS=1 = this order on this browser (Fix2);
+       QA_JOBS=N = N cases at a time, each on its own browser process. */
+    await PAR.each([
+      [() => on('h01'), br => h01(br)],
+      [() => on('h02'), br => h02(br)],
+      [() => on('h03'), br => h03(br)],
+      [() => on('h04'), br => h04(br)],
+      [() => on('h05'), br => h05(br)],
+      [() => on('h06'), br => h06(br)],
+      [() => on('h07'), br => h07(br)],
+      [() => on('h08'), br => h08(br)],
+    ].filter(c => c[0]()), (c, _i, br) => c[1](br), browser, LAUNCH);
   } catch (e) { T('H-ERR', '試験の実行エラー', '失敗', String(e && e.stack || e).slice(0, 800)); }
   const sum = results.reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {}); console.log('SUMMARY', JSON.stringify(sum));
   await browser.close();

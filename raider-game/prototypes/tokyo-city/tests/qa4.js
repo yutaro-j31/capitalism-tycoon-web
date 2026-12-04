@@ -15,10 +15,16 @@ const T = (id, title, steps, expected, pass, actual, shots) => {
   console.log((pass === null ? 'NOTRUN ' : pass ? 'PASS ' : 'FAIL ') + id + ' ' + title + ' ' + JSON.stringify(actual).slice(0, 400));
 };
 const wait = ms => new Promise(r => setTimeout(r, ms));
+const FLAGS = ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--js-flags=--expose-gc', '--enable-precise-memory-info'];
+const PAR = require('./qa-par.js'), ALS = new (require('async_hooks').AsyncLocalStorage)(), LAUNCH = () => chromium.launch({ args: FLAGS });
 (async () => {
-  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--js-flags=--expose-gc', '--enable-precise-memory-info'] });
+  const b = await chromium.launch({ args: FLAGS });
+  /* Phase 5F: the five sections (land / eng / nav / ix / perf) are independent: each opens its own contexts and pages and shares nothing but the report.
+     They run through tests/qa-par.js: QA_JOBS=1 = the Fix2 order on the one browser `b`; QA_JOBS=N = N sections at a time, each on its OWN browser process (same flags).
+     B() is the browser of the section that is running (AsyncLocalStorage follows the awaits of that section). */
+  const SECT = {}, B = () => ALS.getStore() || b;
   const open = async (hash, ctxo, keep) => {
-    const ctx = await b.newContext(ctxo || { viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const errs = [];
+    const ctx = await B().newContext(ctxo || { viewport: { width: 1280, height: 800 } }); const p = await ctx.newPage(); const errs = [];
     p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('error: ' + m.text()); });
     p.on('request', r => { if (!/^(file|data|blob):/.test(r.url())) net.push(r.url()); });
     await p.addInitScript(() => { window.__keepBuffer = true; });
@@ -56,7 +62,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   });
 
   /* =============================== LAND =============================== */
-  if (only === 'all' || only === 'land') {
+  SECT.land = async () => {
     const { ctx, p, errs } = await open('style=B'); await helpers(p);
     const ids = await p.evaluate(() => { const q = window.__qa; return { fin: q.byQa('qa-fin'), com: q.byQa('qa-com'), kanda: q.byQa('qa-kanda'), res: q.byQa('qa-res'), pa: q.byQa('qa-pair-a'), pb: q.byQa('qa-pair-b'), bay: q.byQa('qa-bay') }; });
     console.log('parcels', JSON.stringify(ids));
@@ -299,10 +305,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     }
     T('LAND-errors', 'land: JS エラーなし', [], 'コンソールエラー 0', errs.length === 0, errs.slice(0, 5));
     await ctx.close();
-  }
+  };
 
   /* =============================== ENG =============================== */
-  if (only === 'all' || only === 'eng') {
+  SECT.eng = async () => {
     const { ctx, p, errs } = await open('style=B'); await helpers(p);
     /* ENG-01 */
     const g = await p.evaluate(async () => { const C = window.__city, out = {};
@@ -341,10 +347,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     if (reg) { const vals = Object.entries(reg).filter(([k, v]) => v && v.result); const fail = vals.filter(([k, v]) => v.result === '失敗').map(([k]) => k); T('ENG-04', '東京景観・既存API・旧試作セーブ', ['Phase 3 のテスト（tests/qa3.js）を v4 ビルドに対して再実行', '旧試作セーブの読込は LAND-21'], 'Phase 3 との回帰比較、既存テスト再実行', fail.length === 0, { total: vals.length, pass: vals.filter(([k, v]) => v.result === '成功').length, fail, unverified: vals.filter(([k, v]) => v.result === '未検証').map(([k]) => k) }); }
     else T('ENG-04', '東京景観・既存API・旧試作セーブ', ['tests/qa3.js を実行し REG3=<qa-report.json> を渡す'], 'Phase 3 との回帰比較、既存テスト再実行', null, 'REG3 未指定');
     T('ENG-errors', 'eng: JS エラーなし', [], 'コンソールエラー 0', errs.length === 0, errs.slice(0, 5));
-  }
+  };
 
   /* =============================== NAV =============================== */
-  if (only === 'all' || only === 'nav') {
+  SECT.nav = async () => {
     const res = {}; const shotsN = [];
     for (const [tag, vp] of [['desktop', { viewport: { width: 1280, height: 800 } }], ['iphone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }]]) {
       const { ctx, p, errs } = await open('style=B', vp); await helpers(p); const o = {};
@@ -383,10 +389,10 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     }
     const okv = o => o.searchHits > 0 && o.btns.includes('land.buy:locked') && o.lockedScreen.open && !o.lockedScreen.gate.ok && o.lockedScreen.text.includes(o.lockedScreen.gate.reason.slice(0, 10)) && o.backClosed && o.hqInvEntrance && o.invOpened && o.phaseAfterUiBuy === 'land' && o.previewShown && o.cancelNoChange && o.errors.length === 0;
     T('NAV-01', '施設→機能→戻る、検索・通知', ['デスクトップ・iPhone 縦で：検索「更地」→ 区画', 'ロック中の「用地を取得」を開き理由が gate() と一致', '戻る', '本社→投資部門（PE/VC より先）→ 設置', 'UI から取得 → 計画・プレビュー → 取消（差分なし）', '通知'], '既存の導線、カメラ、権限チェックを維持', okv(res.desktop) && okv(res.iphone), res, shotsN);
-  }
+  };
 
   /* ======================= interaction (portrait / landscape / gestures / no-WebGL) ======================= */
-  if (only === 'all' || only === 'ix') {
+  SECT.ix = async () => {
     const out = {};
     for (const [tag, vp] of [['portrait', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ['landscape', { viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true }]]) {
       const { ctx, p, errs } = await open('style=B', vp); await helpers(p); const o = {};
@@ -417,13 +423,13 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     /* re-entry: world map -> city */
     { const { ctx, p, errs } = await open('style=B'); const r = await p.evaluate(async () => { const st = window.CityMap.exportState(); await window.__city.rebuild(); return { same: JSON.stringify(window.CityMap.exportState()) === JSON.stringify(st), vacant: window.CityMap.getVacantParcels().length }; }); out.reentry = r; await ctx.close(); }
     /* no WebGL */
-    { const ctx = await b.newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); await p.addInitScript(() => { const o = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, a) { if (/webgl/.test(t)) return null; return o.call(this, t, a); }; }); await p.goto(URL + '#qa&fresh'); await p.waitForFunction(() => !document.getElementById('fatal').hidden || (window.__city && window.__city.ready), null, { timeout: 120000 }).catch(() => { }); out.noWebGL = await p.evaluate(() => ({ fatal: !document.getElementById('fatal').hidden, text: document.getElementById('fatal').textContent.slice(0, 120) })); await p.screenshot({ path: OUT + 'IX-nowebgl.jpg', type: 'jpeg', quality: 80 }); await ctx.close(); }
+    { const ctx = await B().newContext({ viewport: { width: 390, height: 844 } }); const p = await ctx.newPage(); await p.addInitScript(() => { const o = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, a) { if (/webgl/.test(t)) return null; return o.call(this, t, a); }; }); await p.goto(URL + '#qa&fresh'); await p.waitForFunction(() => !document.getElementById('fatal').hidden || (window.__city && window.__city.ready), null, { timeout: 120000 }).catch(() => { }); out.noWebGL = await p.evaluate(() => ({ fatal: !document.getElementById('fatal').hidden, text: document.getElementById('fatal').textContent.slice(0, 120) })); await p.screenshot({ path: OUT + 'IX-nowebgl.jpg', type: 'jpeg', quality: 80 }); await ctx.close(); }
     const okT = o => o.drag && o.pinch && o.tapAfterCancel && o.landMarkerHit && o.landMarkerHit.min44 && o.backClosesPanel && o.background.ready && !o.background.fatal && o.errors.length === 0;
     T('IX-01', '縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし', ['iPhone 縦 390×844 / 横 844×390 で Pointer Events を合成', 'ドラッグ・2 本指ピンチ・回転ボタン・pointercancel 後のタップ・Escape・visibilitychange', '再生成（再入場）・WebGL 無効のページ'], 'すべての操作が効き、固まらない。WebGL なしは理由を表示', okT(out.portrait) && okT(out.landscape) && out.reentry.same && out.noWebGL.fatal, out, ['IX-portrait.jpg', 'IX-landscape.jpg', 'IX-nowebgl.jpg']);
-  }
+  };
 
   /* =============================== PERF =============================== */
-  if (only === 'all' || only === 'perf') {
+  SECT.perf = async () => {
     const { ctx, p, errs } = await open('style=B'); await helpers(p);
     const measure = async (label, cam) => p.evaluate(async ([label, cam]) => { const C = window.__city; if (cam) C.view(cam); await new Promise(r => setTimeout(r, 300)); C.render(); const i = C.renderer.info.render; const t0 = performance.now(); for (let k = 0; k < 5; k++) C.render(); return { label, view: cam, tris: i.triangles, calls: i.calls, msPerFrameSW: +((performance.now() - t0) / 5).toFixed(1) }; }, [label, cam]);
     const bench = []; const views = ['overview', 'mid', 'max'];
@@ -461,7 +467,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     T('PERF-02', '実機iPhone/iPad', ['実機での計測'], '測れる場合のみ実測。未実施なら未承認のまま', null, '実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照');
     T('PERF-errors', 'perf: JS エラーなし', [], 'コンソールエラー 0', errs.length === 0, errs.slice(0, 5));
     await ctx.close();
-  }
+  };
+  await PAR.each(['land', 'eng', 'nav', 'ix', 'perf'].filter(n => only === 'all' || only === n), (n, _i, br) => ALS.run(br, SECT[n]), b, LAUNCH);
   T('NET', 'ネットワーク要求なし（オフライン単一ファイル）', [], '外部要求 0', net.length === 0, net.slice(0, 3));
   fs.writeFileSync(OUT + 'qa-report' + (only === 'all' ? '' : '-' + only) + '.json', JSON.stringify(rep, null, 1));
   await b.close();

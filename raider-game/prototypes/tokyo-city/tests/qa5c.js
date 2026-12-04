@@ -345,10 +345,12 @@ async function g317(browser) {
 }
 
 /* ============ G322: long runs (52/156/520 weeks x 5 seeds) with an aggressive developer ============ */
+const PAR = require('./qa-par.js'), LAUNCH = () => require('playwright').chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); /* Phase 5F: the launch flags of this suite */
 async function g322(browser) {
   const SEEDS = (process.env.SEEDS || '12345,2468,777,31337,9001').split(',').map(Number), WEEKS = +(process.env.WEEKS || 520), CHK = [52, 156, 520].filter(w => w <= WEEKS), all = {};
-  for (const seed of SEEDS) {
-    const g = await openGame(browser), p = g.p; await p.evaluate(s => window.__qa.setup(s, 3000), seed); const rows = [], saveMs = []; const t0 = Date.now();
+  /* Phase 5F: the seeds are independent pages (tests/qa-par.js): QA_JOBS=1 = the Fix2 order on this browser; QA_JOBS=N = N at a time, each on its own browser process */
+  await PAR.each(SEEDS, async (seed, _i, br) => {
+    const g = await openGame(br), p = g.p; await p.evaluate(s => window.__qa.setup(s, 3000), seed); const rows = [], saveMs = []; const t0 = Date.now();
     for (let w = 0; w < WEEKS;) {
       const n = Math.min(26, WEEKS - w);
       const r = await p.evaluate(n => { const A = window.__atlas, Q = window.__qa, out = { saveMs: [], buys: 0, starts: 0 };
@@ -374,7 +376,7 @@ async function g322(browser) {
     const last = rows[rows.length - 1] || {}; all[seed] = { rows, saveMs: { p50: pct(saveMs, 0.5), p95: pct(saveMs, 0.95) }, ms: Date.now() - t0, errs: g.errs.slice(0, 3) };
     console.log('G322 seed', seed, JSON.stringify(last).slice(0, 500), JSON.stringify(all[seed].saveMs));
     await g.ctx.close();
-  }
+  }, browser, LAUNCH);
   extra.g322 = all;
   const rows = Object.values(all).flatMap(a => a.rows), bad = rows.filter(r => r.error || r.duplicates || r.errors || !r.verify || r.historyLen > 1000);
   ok('G322', `長期（${SEEDS.length} seed × ${CHK.join('/')} 週・積極的な開発）：区画の二重使用なし・増分＝全体再計算・履歴 1,000 件以内・同期/保存の時間とセーブ容量を記録（ヘッドレス Chromium の参考値）`,
@@ -481,19 +483,23 @@ function g324b() {
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
-    if (on('g301')) await g301(browser);
-    if (on('g303')) await g303(browser);
-    if (on('g304')) await g304(browser);
-    if (on('g305')) await g305(browser);
-    if (on('g306')) await g306(browser);
-    if (on('lineage')) await lineageTests(browser);
-    if (on('g313')) await g313(browser);
-    if (on('g314')) await g314(browser);
-    if (on('modes')) await mapModes(browser);
-    if (on('g316')) await g316(browser);
-    if (on('g317')) await g317(browser);
-    if (on('g323')) await g323(browser);
-    if (on('g324')) await g324(browser);
+    /* Phase 5F: each case opens its own contexts and shares nothing but the report (tests/qa-par.js). QA_JOBS=1 = this order on this browser (Fix2);
+       QA_JOBS=N = N cases at a time, each on its own browser process. G322 sends its seeds through the same pool, so it stays last and on its own (as in Fix2). */
+    await PAR.each([
+      [() => on('g301'), br => g301(br)],
+      [() => on('g303'), br => g303(br)],
+      [() => on('g304'), br => g304(br)],
+      [() => on('g305'), br => g305(br)],
+      [() => on('g306'), br => g306(br)],
+      [() => on('lineage'), br => lineageTests(br)],
+      [() => on('g313'), br => g313(br)],
+      [() => on('g314'), br => g314(br)],
+      [() => on('modes'), br => mapModes(br)],
+      [() => on('g316'), br => g316(br)],
+      [() => on('g317'), br => g317(br)],
+      [() => on('g323'), br => g323(br)],
+      [() => on('g324'), br => g324(br)],
+    ].filter(c => c[0]()), (c, _i, br) => c[1](br), browser, LAUNCH);
     if (on('g324') || on('g324b')) g324b();
     if (on('g322')) await g322(browser);
     if (SECTION === 'all') { /* G321 is the union of the lineage cases measured above */

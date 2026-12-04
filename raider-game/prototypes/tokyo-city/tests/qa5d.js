@@ -217,17 +217,22 @@ async function g413(browser) {
     a.after.sites > a.before.sites && a.after.sites === b.after.sites && JSON.stringify(a.after.ids) === JSON.stringify(b.after.ids) && a.after.rs === b.after.rs && a.hash === b.hash && a.after.listed === a.after.sites - a.before.sites && Array.isArray(a.drawn) && a.drawn.length === a.after.tyo, extra.g413);
 }
 
+const PAR = require('./qa-par.js'), LAUNCH = () => chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); /* Phase 5F: the launch flags of this suite */
 (async () => {
   const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   try {
-    if (on('g401')) await g401(browser);
-    if (on('g402')) await g402(browser);
-    if (on('g403')) await g403(browser);
-    if (on('g404')) await g404(browser);
-    if (on('g408')) await g408(browser);
-    if (on('g410')) await g410(browser);
-    if (on('g413')) await g413(browser);
-    if (on('g411')) await g411(browser);
+    /* Phase 5F: each case opens its own contexts and shares nothing but the report (tests/qa-par.js). QA_JOBS=1 = this order on this browser (Fix2);
+       QA_JOBS=N = N cases at a time, each on its own browser process. */
+    await PAR.each([
+      [() => on('g401'), br => g401(br)],
+      [() => on('g402'), br => g402(br)],
+      [() => on('g403'), br => g403(br)],
+      [() => on('g404'), br => g404(br)],
+      [() => on('g408'), br => g408(br)],
+      [() => on('g410'), br => g410(br)],
+      [() => on('g413'), br => g413(br)],
+      [() => on('g411'), br => g411(br)],
+    ].filter(c => c[0]()), (c, _i, br) => c[1](br), browser, LAUNCH);
   } catch (e) { console.error(e); T('RUN', 'テストの実行', '失敗', String(e && e.stack || e).slice(0, 800)); }
   await browser.close();
   const sum = results.reduce((m, r) => (m[r.status] = (m[r.status] || 0) + 1, m), {}); console.log('SUMMARY', JSON.stringify(sum));

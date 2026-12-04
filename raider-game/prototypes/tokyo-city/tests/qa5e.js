@@ -10,6 +10,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(process.env.OUT || path.join(ROOT, 'shots/v5e/qa')); fs.mkdirSync(OUT, { recursive: true });
 const R = require(path.join(ROOT, 'src/econ-rev85-readonly.js'));
 const SECTION = process.argv[2] || 'all';
+const PAR = require('./qa-par.js'), LAUNCH = () => require('playwright').chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] }); /* Phase 5F: same launch flags as below */
 const results = [], extra = {}, repFile = path.join(OUT, 'qa5e-report' + (SECTION === 'all' ? '' : '-' + SECTION) + '.json');
 const sha = f => { try { return crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex'); } catch (e) { return null; } };
 const T = (id, name, status, detail) => { results.push({ id, name, status, detail }); fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), adapter: R.VERSION, results, extra }, null, 1)); console.log(id, status, name, '—', JSON.stringify(detail).slice(0, 600)); };
@@ -283,11 +284,21 @@ async function longSection(browser) {
   const prevB = process.env.PREV_BRIDGE && fs.existsSync(process.env.PREV_BRIDGE) ? path.resolve(process.env.PREV_BRIDGE) : null;
   const res = { after: {}, before: {}, e05: {} }; extra.long = res;
   const flush = () => fs.writeFileSync(repFile, JSON.stringify({ section: SECTION, when: new Date().toISOString(), adapter: R.VERSION, results, extra }, null, 1));
-  for (const seed of SEEDS) {
-    res.after[seed] = await longRun(browser, GAME, seed, WEEKS, CHK, false); for (const r of res.after[seed].rows) if (!r.error) { r.capacity = capacity(r); delete r.usedParcels; delete r.heldParcels; }
-    console.log('E04 after seed', seed, JSON.stringify(res.after[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.after[seed].ms + 'ms'); flush();
-    if (prevB && !process.env.SKIP_BEFORE) { res.before[seed] = await longRun(browser, prevB, seed, WEEKS, CHK, false); for (const r of res.before[seed].rows) { delete r.usedParcels; delete r.heldParcels; }
-      console.log('E04 before seed', seed, JSON.stringify(res.before[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.before[seed].ms + 'ms'); flush(); } }
+  /* Phase 5F: the 12 runs (5 seeds x this build / the old build, 2 seeds x 1,040 weeks) are independent pages. They go through tests/qa-par.js:
+     QA_JOBS=1 runs them in the Fix2 order on this browser; QA_JOBS=N runs N at a time, each on its own browser process. Same seeds, weeks, checkpoints, verdicts. */
+  const LONG = +(process.env.LONG_WEEKS || 1040), S5 = (process.env.SEEDS5 || '12345,777').split(',').map(Number), CH5 = [52, 156, 520, 780, 1040].filter(w => w <= LONG);
+  const jobs = []; for (const seed of SEEDS) { jobs.push({ k: 'after', seed }); if (prevB && !process.env.SKIP_BEFORE) jobs.push({ k: 'before', seed }); }
+  for (const seed of S5) jobs.push({ k: 'e05', seed });
+  await PAR.each(jobs, async (j, i, br) => { const seed = j.seed;
+    if (j.k === 'after') { res.after[seed] = await longRun(br, GAME, seed, WEEKS, CHK, false); for (const r of res.after[seed].rows) if (!r.error) { r.capacity = capacity(r); delete r.usedParcels; delete r.heldParcels; }
+      console.log('E04 after seed', seed, JSON.stringify(res.after[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.after[seed].ms + 'ms'); flush(); }
+    else if (j.k === 'before') { res.before[seed] = await longRun(br, prevB, seed, WEEKS, CHK, false); for (const r of res.before[seed].rows) { delete r.usedParcels; delete r.heldParcels; }
+      console.log('E04 before seed', seed, JSON.stringify(res.before[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.before[seed].ms + 'ms'); flush(); }
+    else { res.e05[seed] = await longRun(br, GAME, seed, LONG, CH5, true); for (const r of res.e05[seed].rows) if (!r.error) { r.capacity = capacity(r); delete r.usedParcels; delete r.heldParcels; }
+      console.log('E05 seed', seed, JSON.stringify(res.e05[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.e05[seed].ms + 'ms'); flush(); }
+  }, browser, LAUNCH, { weight: j => j.k === 'e05' ? LONG : WEEKS });
+  /* the report keeps the Fix2 key order (seed order), whatever order the runs finished in */
+  for (const k of ['after', 'before', 'e05']) { const o = res[k], want = (k === 'e05' ? S5 : SEEDS).map(String); res[k] = {}; for (const sd of want) if (sd in o) res[k][sd] = o[sd]; }
   const rowsA = Object.values(res.after).flatMap(a => a.rows), at520 = Object.values(res.after).map(a => a.rows.find(r => r.week === 520)).filter(Boolean);
   const bad = rowsA.filter(r => r.error || r.duplicates || r.leak.length || r.mapErrors || !r.verify);
   const econSame = Object.keys(res.before).every(sd => res.before[sd].rows.every((r, i) => res.after[sd].rows[i] && r.econHash === res.after[sd].rows[i].econHash));
@@ -296,10 +307,7 @@ async function longSection(browser) {
     !bad.length && at520.length === SEEDS.length && rowsA.every(r => rate(r) >= 0.9) && (!Object.keys(res.before).length || econSame) && Object.values(res.after).every(a => !a.jsErrors.length),
     { perSeed: Object.fromEntries(Object.entries(res.after).map(([sd, a]) => [sd, a.rows.map(r => ({ week: r.week, tokyo: r.tokyo, placed: r.placed, rate: +rate(r).toFixed(3), byZone: r.byZone, unplaced: r.unplaced, tiers: r.tiers }))])),
       before: Object.fromEntries(Object.entries(res.before).map(([sd, a]) => [sd, a.rows.map(r => [r.week, r.tokyo, r.placed])])), worst520: worst, econSameAsBefore: Object.keys(res.before).length ? econSame : 'not run', bad: bad.length });
-  /* E05: 1,040 weeks with land assembly, on two seeds (time budget), every 52 weeks a check */
-  const LONG = +(process.env.LONG_WEEKS || 1040), S5 = (process.env.SEEDS5 || '12345,777').split(',').map(Number), CH5 = [52, 156, 520, 780, 1040].filter(w => w <= LONG);
-  for (const seed of S5) { res.e05[seed] = await longRun(browser, GAME, seed, LONG, CH5, true); for (const r of res.e05[seed].rows) if (!r.error) { r.capacity = capacity(r); delete r.usedParcels; delete r.heldParcels; }
-    console.log('E05 seed', seed, JSON.stringify(res.e05[seed].rows.map(r => [r.week, r.tokyo, r.placed])), res.e05[seed].ms + 'ms'); flush(); }
+  /* E05: 1,040 weeks with land assembly, on two seeds (time budget), every 52 weeks a check (run above, with the E04 runs) */
   const r5 = Object.values(res.e05).flatMap(a => a.rows), bad5 = r5.filter(r => r.error || r.duplicates || r.leak.length || r.mapErrors || !r.verify || (r.historyLen || 0) > 1000);
   T('E05', `${LONG} 週（${S5.length} seed、統合あり）：区画の二重使用・予約リーク・地図のエラー 0、増分＝全体、履歴 1,000 件以内。配置率・用途別の大規模用地の空き・売却/統合/会社消滅の件数を記録（配置率の合否は E04 で判定、ここは測定）`,
     bad5.length || r5.some(r => r.error) || Object.values(res.e05).some(a => a.jsErrors.length) ? '失敗' : '成功',

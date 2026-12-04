@@ -418,11 +418,14 @@ async function acceptTests(browser, runs) {
 
 
 /* ================= capacity: C01 (5 seeds x 52/156/520 weeks) and C03 (drawing load) ================= */
+const PAR = require('./qa-par.js'), LAUNCH = () => require('playwright').chromium.launch(); /* Phase 5F: the launch of this suite (no extra flags) */
 async function capacityTests(browser) {
   const SEEDS = (process.env.SEEDS || '12345,2468,777,31337,9001').split(',').map(Number), WEEKS = +(process.env.WEEKS || 520), CHK = [52, 156, 520].filter(w => w <= WEEKS);
   const all = {}; let perfDone = false;
-  for (const seed of SEEDS) {
-    const g = await openGame(browser), p = g.p; await p.evaluate(s => window.__qa.setup(s, 300), seed);
+  /* Phase 5F: the seeds are independent pages (tests/qa-par.js): QA_JOBS=1 = the Fix2 order on this browser; QA_JOBS=N = N at a time, each on its own browser process.
+     C03 is still measured on the FIRST seed (in SEEDS order) that ended without an error: a seed waits for the earlier seeds before it decides. */
+  await PAR.each(SEEDS, async (seed, _i, br, before) => {
+    const g = await openGame(br), p = g.p; await p.evaluate(s => window.__qa.setup(s, 300), seed);
     await p.evaluate(() => window.__qa.both({ op: 'tab', v: 'port' })); /* the game screen is not on the development page: replenishment happens in the week */
     const { f } = await openMap(p); const rows = []; const t0 = Date.now();
     await f.evaluate(() => { window.__cap = { anchors: {}, changes: [], refreshMs: [], botLog: [] }; });
@@ -455,6 +458,7 @@ async function capacityTests(browser) {
     }
     all[seed] = { rows, ms: Date.now() - t0, errors: g.errs.slice(0, 5) };
     console.log('C01 seed', seed, JSON.stringify(rows[rows.length - 1]).slice(0, 600));
+    await before();
     if (!perfDone && rows.length && !rows[rows.length - 1].error) { perfDone = true;
       /* C03: drawing load with this end state (many projects / buildings): overview, mid and a close view; headless Chromium (SwiftShader / CPU) — a reference only, NOT an iPhone measurement */
       const perf = await f.evaluate(async () => { const M = window.CityMap, C = window.__city, out = {}; const draw = () => { C.forceDirty && C.forceDirty(); C.render && C.render(); const i = C.renderer.info.render; return { tris: i.triangles, calls: i.calls }; };
@@ -471,7 +475,7 @@ async function capacityTests(browser) {
       ok('C03', '工事・竣工が多い状態での描画量（全体・中間・近景）が予算内：三角形 30万（全体/中間）・50万（ピーク）・描画呼び出し150（ヘッドレス Chromium の参考値。iPhone の FPS ではない）', perf.overview.tris <= 300000 && perf.mid.tris <= 300000 && perf.peak.tris <= 500000 && perf.peak.calls <= 150, perf);
     }
     await g.ctx.close();
-  }
+  }, browser, LAUNCH);
   extra.capacity = all;
   const last = Object.values(all).map(a => a.rows[a.rows.length - 1] || {}), allRows = Object.values(all).flatMap(a => a.rows);
   const bad = allRows.filter(r => r.error || r.duplicates || r.conflicts || r.assignmentChanges || r.leaks || r.renderErrors);
