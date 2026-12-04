@@ -2,7 +2,7 @@
 
 資本主義物語のホーム画面候補として作った、東京の3D都市マップです。ゲーム本体とは切り離した単独の試作で、経済エンジン・セーブ・各機能には触れていません。
 
-- 遊ぶファイル：`dist/tokyo-city.html`（Phase 5。配布用の写しは zip に同梱の `tokyo-city-v5.html`。v4 以前の写しは上書きしていません。本編 rev85 の読み取り専用表示は `?econ=rev85ro`）（`python3 build.py` で作る単一ファイル。three.js を内蔵しているので通信なしで動く）
+- 遊ぶファイル：`dist/tokyo-city.html`（Phase 5E。本編の隔離コピーは `dist/atlas-rev85-bridge.html`（`bridge/patch-rev85.py` で作る）。配布用の写しは zip に同梱の `tokyo-city-v5.html`。v4 以前の写しは上書きしていません。本編 rev85 の読み取り専用表示は `?econ=rev85ro`）（`python3 build.py` で作る単一ファイル。three.js を内蔵しているので通信なしで動く）
 - 画像：`shots/`（下の一覧）
 - 検証の記録：`shots/v5/qa5-report-*.json`（Phase 5）、`shots/v4/qa-report.json`（Phase 4）、`shots/qa-report.json`（Phase 1〜2）
 
@@ -13,6 +13,18 @@
 3. 1本指でドラッグして移動、2本指でつまんで拡大・縮小、ひねって回転、2本指を上下に動かしてカメラ角度を変えます。建物をタップすると施設のパネルが開き、閉じるとタップ前のカメラ位置に戻ります。
 
 WebGL が使えない場合は、何も映らないままにはせず、原因と対処を画面に出します。
+
+## Phase 5E（2026-12）：東京の大規模用地・アロケータ・容量不足での地図の保全（隔離コピー）
+
+> **隔離された試作です。** 原本の rev85（`31de292d…1683`）・main・配布版・Capitalism Tycoon Web は変えていません（`raider-game/index.html` は `6d7cb406…9023`）。正式統合は Phase 8。Phase 6A（NY）は未着手（理由は `docs/PHASE5E.md` §9）。
+
+- **大規模用地（第 3 層）：** 計画の街区のすぐ外の郊外の格子に予備用地 47 件（3,216〜10,692㎡、工業 12・商業 10・住宅 25）。水面・道路・鉄道・公園には重ねない。第 1・2 層 85 件と既存の 1,261 区画・ランドマークは不変
+- **アロケータ：** すべての層を 1 回で比べ、優先帯（0.5〜2 倍）を層より先に（層は同点のときだけ）。tier3 以上も認識
+- **長期の配置率：** 520 週で東京 28 件中 13 件 → **28/28（5 seed とも）**。1,040 週（統合あり）で 94.6%・93.5%
+- **容量不足：** 地図を黙って捨てない。同じ世代の地図の控え（別キー）・縮退状態・控えのファイルの読み込み。同期の失敗で古い表に今週の印を付けない
+- **結果：** <!-- README-RESULTS -->
+- 詳細：`docs/PHASE5E.md`。Owner の確認事項：`docs/OWNER-DECISIONS.md`（Phase 5E の 1〜6）。保存の形：`docs/SAVE-MAP-SCHEMA.md`。確かめていないこと：`docs/NOT-VERIFIED.txt`。次のチャット用：`docs/HANDOFF-5E.md`
+- **テスト：** `node tests/qa5e.js alloc|save|long|look`（`docs/PHASE5E.md` §4）
 
 ## Phase 5C / 5D（2026-12）：地図の保存（B3）と、地図から本編の画面へ（B4）（隔離コピー）
 
