@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Phase 5F — full regression runner for the isolated Tokyo prototype.
-   node tests/run-all.js --run <dir> [--plan serial|fast|<name>] [--tests <dir>] [--only a,b] [--no-verify]
+   node tests/run-all.js --run <dir> [--plan serial|fast|<name>] [--tests <dir>] [--only a,b] [--no-verify] [--manifest docs/QA-MANIFEST-6A.json]
      --run    output directory of THIS run (must not exist, or be empty): logs, reports, images, run.json, timing.csv
      --plan   serial = one step at a time in the Fix2 order (the reference path, always kept)
               fast   = the lanes of tests/run-plan.js (only what docs/PHASE5F.md measured as safe); other plans of that file by name
@@ -119,7 +119,7 @@ process.on('SIGINT', () => stop('SIGINT')); process.on('SIGTERM', () => stop('SI
   await Promise.all(lanes.map(async lane => { for (const s of lane) await start(s); }));
   clearInterval(sampler); writeRun(true);
   let verdict = { ok: false, note: 'verification skipped' };
-  if (!arg('no-verify')) { try { verdict = require('./qa-verify.js').verify(RUN, { partial: ONLY }); } catch (e) { verdict = { ok: false, note: 'verifier crashed: ' + e.message }; } fs.writeFileSync(D('verdict.json'), JSON.stringify(verdict, null, 1)); }
+  if (!arg('no-verify')) { try { verdict = require('./qa-verify.js').verify(RUN, { partial: ONLY, manifest: arg('manifest') || null }); } catch (e) { verdict = { ok: false, note: 'verifier crashed: ' + e.message }; } fs.writeFileSync(D('verdict.json'), JSON.stringify(verdict, null, 1)); }
   const wall = now() - t00; console.log(`wall ${wall.toFixed(0)}s (${(wall / 60).toFixed(1)} min)  verdict: ${verdict.ok ? 'COMPLETE REGRESSION OK' : 'NOT OK'} ${verdict.summary ? JSON.stringify(verdict.summary) : verdict.note || ''}`);
   for (const p of verdict.problems || []) console.log('  problem: ' + p);
   process.exit(verdict.ok && !ONLY ? 0 : ONLY && verdict.partialOk ? 3 : 1);

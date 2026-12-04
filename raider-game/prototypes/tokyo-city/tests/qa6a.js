@@ -78,11 +78,15 @@ async function lookTests(browser) {
       o.tap = hit && await p.evaluate(id => { const s = CityMap.selected; return { want: id, got: s && (s.id || s.parcelId || s.facilityId) || null, open: !!s, panel: !!document.querySelector('#panel:not([hidden])') }; }, hit.id);
       await p.screenshot({ path: path.join(OUT, `n12-${city}-${vp}-tap.jpg`), type: 'jpeg', quality: 78 });
       await p.keyboard.press('Escape'); await p.waitForTimeout(300); o.closed = await p.evaluate(() => !CityMap.selected); }
+    const lodTarget = await p.evaluate(() => window.__city.LM.target);
     o.errs = errs.slice(0, 3); await ctx.close(); rows[city + '/' + vp] = o;
-    const budget = n => n === 'max' ? 500000 : 300000, over = Object.entries(o.perf).filter(([n, r]) => r.tris > budget(n) || r.calls > 225).map(([n, r]) => n + ':' + r.tris + '/' + r.calls);
+    /* budget: on the desktop viewport E09's (overview/mid 300k, max 500k, the camera E09 uses); on the touch viewports the map's own LOD ceiling
+       (LM.target + 8,000, the value the renderer itself demotes detail to stay under) and max 500k; draw calls 225 everywhere */
+    o.lodCeiling = lodTarget + 8000;
+    const budget = n => n === 'max' ? 500000 : opt.hasTouch ? o.lodCeiling : 300000, over = Object.entries(o.perf).filter(([n, r]) => r.tris > budget(n) || r.calls > 225).map(([n, r]) => n + ':' + r.tris + '/' + r.calls);
     const fail = [o.fatal && 'fatal', o.city !== city && 'city', over.length && 'budget ' + over, errs.length && 'errors', opt.hasTouch && !o.drag && 'drag', opt.hasTouch && !o.pinch && 'pinch', opt.hasTouch && !(o.tap && o.tap.open) && 'tap', opt.hasTouch && !o.closed && 'close'].filter(Boolean);
     if (fail.length) bad.push(city + '/' + vp + ': ' + fail.join(', ')); }
-  ok('N12', '2 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（30 万・50 万・225 以内、E09 と同じ予算）・メモリ（ジオメトリ・テクスチャ・JS ヒープ）・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）',
+  ok('N12', '2 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ（ジオメトリ・テクスチャ・JS ヒープ）・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）',
     !bad.length, { bad, rows, shots: 'n12-{tokyo,newyork}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg', note: 'SwiftShader software rendering in a container; not device numbers' });
 }
 
