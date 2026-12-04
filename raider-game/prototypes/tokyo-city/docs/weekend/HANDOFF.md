@@ -51,6 +51,12 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 
 - **6B 香港：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE6B.md` §9）。fast-1 は qa5b-browser の B101 が負荷のもとで時間切れ（単独では 22 成功）→ 表示待ちを追加（判定は不変）→ fast-2 で COMPLETE REGRESSION OK（272 項目、失敗 0、74.3 分）。6A との差は全件分類済み（`shots/v6b/compare-6a-fast2.txt`）。
 
+### 6C 進行状況（2026-12-04 20:45 UTC）
+
+- 実装済み：ロンドンの地図（`profile-london.js`・`districts-london.js`・`assets-uk.js`・候補地 296 件・配線）、生成器の地区 `fallback`、世界地図のピンの重なり順（地図のある都市を上に）。詳細は `docs/PHASE6C.md`。
+- 試験：`tests/qa6c.js`（Q01〜Q14）、runner の段 `qa6c`／`qa6c-long`、`docs/QA-MANIFEST-6C.json`（286 項目）。3 都市前提の試験の変更は PHASE6C §5。
+- 全回帰 `shots/v6c/runs/fast-1` 実行中（20:43 UTC 開始、環境 `$S/env6c.sh`：PREV6B_BRIDGE `dea43d23…`、REF6B_MAP `37656bcc…`）。終わったら `node tests/qa-verify.js shots/v6c/runs/fast-1 --manifest docs/QA-MANIFEST-6C.json`、6B fast-2 との比較（`cmp-group.js`）、PHASE6C §7〜§9、README、HANDOFF-6C、ZIP。
+
 ### 次の作業（6C：ロンドン）
 
 1. 6B と同じ手順（`docs/HANDOFF-6B.md`、`docs/PHASE6B.md` §4）：`profile-london.js`・`districts-london.js`・必要なら `assets-uk.js`、`CITY_ID_MAP`（本編 rev85 のロンドンの都市 ID を確認）、`GAME_TO_MAP`／`DISTRICT_ZONES.london`、`EXTRA_CITIES`、候補地の固定ファイル、nav の DCAM、econ-mock の built。

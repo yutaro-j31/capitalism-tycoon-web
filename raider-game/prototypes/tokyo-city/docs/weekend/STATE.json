@@ -1,150 +1,160 @@
 {
-  "task": "Atlas Capital Claude — Weekend Phase 5F–9 20261204",
-  "window_utc": [
-    "2026-12-04T12:00:00Z",
-    "2026-12-06T07:00:00Z"
-  ],
-  "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
-  "branch": "claude/new-session-l5qfhl",
-  "status": "RUNNING",
-  "phase": "6C (London) — starting",
-  "step": "6B gate passed (fast-2 272 tests 266/0/3/3). ZIP tokyo-city-phase6b.zip sent (sha256 7af059f6...a1ce). Next: 6C London as data.",
-  "gates": {
-    "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
-    "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
-    "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:14 UTC, shots/v6b/runs/fast-2)",
-    "6C": "in progress",
-    "7": "not started",
-    "8": "not started",
-    "9": "not started"
+ "task": "Atlas Capital Claude — Weekend Phase 5F–9 20261204",
+ "window_utc": [
+  "2026-12-04T12:00:00Z",
+  "2026-12-06T07:00:00Z"
+ ],
+ "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
+ "branch": "claude/new-session-l5qfhl",
+ "status": "RUNNING",
+ "phase": "6C (London) — full 4-city regression running",
+ "step": "London implemented and tested in parts; full regression v6c/fast-1 running; PHASE6C.md drafted.",
+ "gates": {
+  "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
+  "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
+  "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:14 UTC, shots/v6b/runs/fast-2)",
+  "6C": "in progress",
+  "7": "not started",
+  "8": "not started",
+  "9": "not started"
+ },
+ "qa_runs": {
+  "base-serial-1": "complete 241/0/3/3, 6938 s",
+  "fast-trial-1": "failed (overload, recorded)",
+  "fast-trial-2": "complete 241/0/3/3, 2988 s, verify OK, 0 unexplained diffs",
+  "fast-final-2": "INVALID: 6A browsers ran beside it (my error); F2-03 failed; 3273 s",
+  "fast-final-3": "complete 241/0/3/3, 3165 s, verify OK — 5F gate run",
+  "v6a/fast-1": "FAILED 252/1/3/3 (N08), 3771 s — recorded",
+  "v6a/fast-2": "complete 253/0/3/3, 3920 s, verify OK — 6A gate run",
+  "v6c/fast-1": "running (started 2026-12-04T20:44Z, plan fast, manifest 6C)"
+ },
+ "findings": [
+  "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
+ ],
+ "updated_utc": "2026-12-04T20:44:42Z",
+ "runs": [
+  {
+   "kind": "manual+autonomous",
+   "start": "2026-12-04T12:00:00Z",
+   "end": "2026-12-04T14:45:00Z",
+   "impl_min": 95,
+   "qa_min": 45,
+   "admin_min": 25,
+   "result": "5F gate passed + ZIP; 6A tests N08/N12, manifest 6A, 6A regression started"
   },
-  "qa_runs": {
-    "base-serial-1": "complete 241/0/3/3, 6938 s",
-    "fast-trial-1": "failed (overload, recorded)",
-    "fast-trial-2": "complete 241/0/3/3, 2988 s, verify OK, 0 unexplained diffs",
-    "fast-final-2": "INVALID: 6A browsers ran beside it (my error); F2-03 failed; 3273 s",
-    "fast-final-3": "complete 241/0/3/3, 3165 s, verify OK — 5F gate run",
-    "v6a/fast-1": "FAILED 252/1/3/3 (N08), 3771 s — recorded",
-    "v6a/fast-2": "complete 253/0/3/3, 3920 s, verify OK — 6A gate run"
+  {
+   "kind": "scheduled",
+   "fired": "2026-12-04T12:08:16Z",
+   "result": "SKIPPED_BUSY (session was working; checks done at 13:16)"
   },
-  "findings": [
-    "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
-  ],
-  "updated_utc": "2026-12-04T20:19:00Z",
-  "runs": [
-    {
-      "kind": "manual+autonomous",
-      "start": "2026-12-04T12:00:00Z",
-      "end": "2026-12-04T14:45:00Z",
-      "impl_min": 95,
-      "qa_min": 45,
-      "admin_min": 25,
-      "result": "5F gate passed + ZIP; 6A tests N08/N12, manifest 6A, 6A regression started"
-    },
-    {
-      "kind": "scheduled",
-      "fired": "2026-12-04T12:08:16Z",
-      "result": "SKIPPED_BUSY (session was working; checks done at 13:16)"
-    },
-    {
-      "kind": "scheduled",
-      "fired": "2026-12-04T13:07:50Z",
-      "checked": "2026-12-04T13:16:18Z",
-      "model": "claude-opus-5-5",
-      "rev85": "31de292d ok",
-      "index": "6d7cb406 ok",
-      "result": "SKIPPED_BUSY (fast-final-2 running)"
-    },
-    {
-      "kind": "scheduled",
-      "fired": "2026-12-04T14:07:59Z",
-      "checked": "2026-12-04T14:08:04Z",
-      "model": "claude-opus-5-5",
-      "rev85": "31de292d ok",
-      "index": "6d7cb406 ok",
-      "result": "SKIPPED_BUSY (fast-final-3 running, 2105 s: qa3 qa5e-long qa5e-save qa5b-browser done exit 0)"
-    },
-    {
-      "kind": "scheduled",
-      "fired": "2026-12-04T15:07:52Z",
-      "checked": "2026-12-04T15:07:57Z",
-      "model": "claude-opus-5-5",
-      "rev85": "31de292d ok",
-      "index": "6d7cb406 ok",
-      "result": "SKIPPED_BUSY (v6a/fast-1 running, 1842 s, all finished steps exit 0)"
-    },
-    {
-      "kind": "scheduled",
-      "fired": "2026-12-04T16:07:40Z",
-      "checked": "2026-12-04T16:07:45Z",
-      "model": "claude-opus-5-5",
-      "rev85": "31de292d ok",
-      "index": "6d7cb406 ok",
-      "result": "SKIPPED_BUSY (v6a/fast-2 running, 1738 s, finished steps exit 0)"
-    },
-    {
-      "kind": "autonomous",
-      "start": "2026-12-04T14:45:00Z",
-      "end": "2026-12-04T16:50:00Z",
-      "impl_min": 40,
-      "qa_min": 70,
-      "admin_min": 15,
-      "result": "6A: run 1 failed (N08 test design, recorded), fixed, run 2 passed; gate + ZIP"
-    },
-    {
-      "start": "2026-12-04T17:08:04Z",
-      "end": "2026-12-04T17:17:00Z",
-      "kind": "hourly-check",
-      "result": "SKIPPED_BUSY (qa6b P12 running); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
-      "implMin": 0,
-      "qaMin": 0,
-      "adminMin": 2
-    },
-    {
-      "start": "2026-12-04T18:07:38Z",
-      "end": "2026-12-04T18:09:00Z",
-      "kind": "hourly-check",
-      "result": "SKIPPED_BUSY (6B full regression fast-1 running; 10/16 steps done, all exit 0); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
-      "implMin": 0,
-      "qaMin": 0,
-      "adminMin": 2
-    },
-    {
-      "start": "2026-12-04T18:28:00Z",
-      "end": "2026-12-04T19:00:00Z",
-      "kind": "6B-regression",
-      "result": "fast-1 NOT OK: qa5b-browser RUN 失敗 at B101 (button not visible under parallel load); isolated rerun 22 成功/0 失敗; harness wait added (assertions unchanged), fast-2 started 19:00",
-      "implMin": 8,
-      "qaMin": 20,
-      "adminMin": 4
-    },
-    {
-      "start": "2026-12-04T19:07:53Z",
-      "end": "2026-12-04T19:09:00Z",
-      "kind": "hourly-check",
-      "result": "SKIPPED_BUSY (6B fast-2 running); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
-      "implMin": 0,
-      "qaMin": 0,
-      "adminMin": 2
-    },
-    {
-      "start": "2026-12-04T20:07:47Z",
-      "end": "2026-12-04T20:09:00Z",
-      "kind": "hourly-check",
-      "result": "SKIPPED_BUSY (6B fast-2: only qa6b-long left); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
-      "implMin": 0,
-      "qaMin": 0,
-      "adminMin": 2
-    },
-    {
-      "start": "2026-12-04T18:59:46Z",
-      "end": "2026-12-04T20:16:00Z",
-      "kind": "6B-regression+gate",
-      "result": "fast-2 COMPLETE REGRESSION OK (272: 266 成功/0 失敗/3 未実施/3 未確認, 74.3 min); diffs vs 6A all classified; 6B Claude 自律ゲート通過・Owner 未承認",
-      "implMin": 0,
-      "qaMin": 75,
-      "adminMin": 15
-    }
-  ],
-  "current": "6C (London): starting"
+  {
+   "kind": "scheduled",
+   "fired": "2026-12-04T13:07:50Z",
+   "checked": "2026-12-04T13:16:18Z",
+   "model": "claude-opus-5-5",
+   "rev85": "31de292d ok",
+   "index": "6d7cb406 ok",
+   "result": "SKIPPED_BUSY (fast-final-2 running)"
+  },
+  {
+   "kind": "scheduled",
+   "fired": "2026-12-04T14:07:59Z",
+   "checked": "2026-12-04T14:08:04Z",
+   "model": "claude-opus-5-5",
+   "rev85": "31de292d ok",
+   "index": "6d7cb406 ok",
+   "result": "SKIPPED_BUSY (fast-final-3 running, 2105 s: qa3 qa5e-long qa5e-save qa5b-browser done exit 0)"
+  },
+  {
+   "kind": "scheduled",
+   "fired": "2026-12-04T15:07:52Z",
+   "checked": "2026-12-04T15:07:57Z",
+   "model": "claude-opus-5-5",
+   "rev85": "31de292d ok",
+   "index": "6d7cb406 ok",
+   "result": "SKIPPED_BUSY (v6a/fast-1 running, 1842 s, all finished steps exit 0)"
+  },
+  {
+   "kind": "scheduled",
+   "fired": "2026-12-04T16:07:40Z",
+   "checked": "2026-12-04T16:07:45Z",
+   "model": "claude-opus-5-5",
+   "rev85": "31de292d ok",
+   "index": "6d7cb406 ok",
+   "result": "SKIPPED_BUSY (v6a/fast-2 running, 1738 s, finished steps exit 0)"
+  },
+  {
+   "kind": "autonomous",
+   "start": "2026-12-04T14:45:00Z",
+   "end": "2026-12-04T16:50:00Z",
+   "impl_min": 40,
+   "qa_min": 70,
+   "admin_min": 15,
+   "result": "6A: run 1 failed (N08 test design, recorded), fixed, run 2 passed; gate + ZIP"
+  },
+  {
+   "start": "2026-12-04T17:08:04Z",
+   "end": "2026-12-04T17:17:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY (qa6b P12 running); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 2
+  },
+  {
+   "start": "2026-12-04T18:07:38Z",
+   "end": "2026-12-04T18:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY (6B full regression fast-1 running; 10/16 steps done, all exit 0); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 2
+  },
+  {
+   "start": "2026-12-04T18:28:00Z",
+   "end": "2026-12-04T19:00:00Z",
+   "kind": "6B-regression",
+   "result": "fast-1 NOT OK: qa5b-browser RUN 失敗 at B101 (button not visible under parallel load); isolated rerun 22 成功/0 失敗; harness wait added (assertions unchanged), fast-2 started 19:00",
+   "implMin": 8,
+   "qaMin": 20,
+   "adminMin": 4
+  },
+  {
+   "start": "2026-12-04T19:07:53Z",
+   "end": "2026-12-04T19:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY (6B fast-2 running); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 2
+  },
+  {
+   "start": "2026-12-04T20:07:47Z",
+   "end": "2026-12-04T20:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY (6B fast-2: only qa6b-long left); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 2
+  },
+  {
+   "start": "2026-12-04T18:59:46Z",
+   "end": "2026-12-04T20:16:00Z",
+   "kind": "6B-regression+gate",
+   "result": "fast-2 COMPLETE REGRESSION OK (272: 266 成功/0 失敗/3 未実施/3 未確認, 74.3 min); diffs vs 6A all classified; 6B Claude 自律ゲート通過・Owner 未承認",
+   "implMin": 0,
+   "qaMin": 75,
+   "adminMin": 15
+  },
+  {
+   "start": "2026-12-04T20:19:00Z",
+   "end": "2026-12-04T20:44:00Z",
+   "kind": "6C-impl+tests",
+   "result": "London map as data (b3609b4); qa6c Q01-Q14 + runner steps + manifest 6C (286 items); 3-city tests updated for London (qa5b C02, qa3 world-map click, qa6b P04/P10/P11); trial: map/game/ui sections pass after fixing world-map pin order (London's pin was under Zurich's label on iPhone)",
+   "implMin": 20,
+   "qaMin": 5,
+   "adminMin": 0
+  }
+ ],
+ "current": "6C: fast-1 running"
 }
