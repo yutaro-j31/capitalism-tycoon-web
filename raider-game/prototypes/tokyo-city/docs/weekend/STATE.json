@@ -7,11 +7,11 @@
  "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
- "phase": "5F gate run + 6A implementation in a worktree",
- "step": "fast-final-3 running (main tree, since 13:26 UTC). 6A line: N08 redesigned as 5 seeds x 52/156/520 weeks in both cities (economy vs 5F copy), N12 two-city look/budget/memory/touch E2E, runner steps qa6a + qa6a-long, HANDOFF-6A. Next: 5F verdict + ZIP, then 6A full regression.",
+ "phase": "6A full regression",
+ "step": "5F gate passed (Claude autonomous, Owner not approved) on fast-final-3; ZIP tokyo-city-phase5f.zip sent (sha256 e3f5736b...b024). 6A merged into the main tree, built (map b00f7817, bridge 6f7a1f6a), manifest 6A (259 items) written before the run; full regression shots/v6a/runs/fast-1 running since 14:4x UTC.",
  "gates": {
-  "5F": "pending fast-final-3",
-  "6A": "implemented; N01-N07 N09-N11 passed on a scratch build; N08 (new design) and N12 not run yet; full regression not run",
+  "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
+  "6A": "implemented; smoke N08 (1 seed x 52 w) and N12 passed; full regression running",
   "6B": "not started",
   "6C": "not started",
   "7": "not started",
@@ -23,21 +23,22 @@
   "fast-trial-1": "failed (overload, recorded)",
   "fast-trial-2": "complete 241/0/3/3, 2988 s, verify OK, 0 unexplained diffs",
   "fast-final-2": "INVALID: 6A browsers ran beside it (my error); F2-03 failed; 3273 s",
-  "fast-final-3": "running (5F build b04b056a / 1ea2c836)"
+  "fast-final-3": "complete 241/0/3/3, 3165 s, verify OK — 5F gate run",
+  "v6a/fast-1": "running (6A build b00f7817 / 6f7a1f6a, manifest 6A)"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-04T14:08:30Z",
+ "updated_utc": "2026-12-04T14:45:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
    "start": "2026-12-04T12:00:00Z",
-   "end": null,
-   "impl_min": 50,
-   "qa_min": 15,
-   "admin_min": 10,
-   "result": "6A NY map, coordinator, qa6a; fast-final-2 invalid; F2-03 root cause"
+   "end": "2026-12-04T14:45:00Z",
+   "impl_min": 95,
+   "qa_min": 45,
+   "admin_min": 25,
+   "result": "5F gate passed + ZIP; 6A tests N08/N12, manifest 6A, 6A regression started"
   },
   {
    "kind": "scheduled",

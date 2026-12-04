@@ -36,9 +36,13 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 
 - 6A の試験を指示書 §4 に合わせて追加：N08 を東京の E04 と同じ設計（5 seed × 52/156/520 週）で両都市に、経済は 5F の隔離コピーと全時点で比較（`PREV5F_BRIDGE`）。N12（2 都市の比較：iPhone／iPad／デスクトップの画面サイズでロード・描画予算・メモリ・タッチ操作、SwiftShader の値）。runner は `qa6a`（短い試験）と `qa6a-long`（N08）の 2 手順。`docs/HANDOFF-6A.md`。いずれも未実行（5F の全回帰の最中なので）。
 
+### 2026-12-04 23:45 JST
+
+- **5F：Claude 自律ゲート通過・Owner 未承認**。最終判定の run `shots/v5f/runs/fast-final-3`（3,165 秒、241/0/3/3、判定器 OK）。`tokyo-city-phase5f.zip`（sha256 e3f5736b…b024）を送付済み。
+- 6A を本体の作業ツリーに取り込み（スクラッチの `wt6a` はもう使わない）、ビルド（地図 `b00f7817…`、隔離コピー `6f7a1f6a…`）。6A の manifest（`docs/QA-MANIFEST-6A.json`、259 項目＝5F の 247 ＋ N01〜N12、全回帰の前に作成）。全回帰 `shots/v6a/runs/fast-1` を実行中（比較ビルドの環境はスクラッチの `env6a.sh`）。
+
 ### 次の作業
 
-1. fast-final-3 が終わったら：`node tests/qa-verify.js shots/v5f/runs/fast-final-3`、`node tests/qa-compare.js shots/v5f/runs/base-serial-1 shots/v5f/runs/fast-final-3`、PHASE5F §5 の表、5F ゲート判定、`tokyo-city-phase5f.zip`（原本 rev85 は入れない）・BUILD-INFO.txt・SHA256SUMS を作って Owner に送る。
-2. 本体の作業ツリーを `git pull --ff-only`（6A を取り込む）→ ビルド → 6A の全回帰（`--plan fast`、qa6a を含む、`TOKYO_REF_MAP` に 5F の地図）→ 6A 用 manifest（`docs/QA-MANIFEST-6A.json`）→ 6A ゲート。
-3. **全回帰の間は、他のブラウザ試験を同じ機械で動かさない**（同時 4 まで。fast-final-2 の教訓）。
-4. 6A を通ったら 6B（指示書 §4）。
+1. `shots/v6a/runs/fast-1` が終わったら：判定（runner の verdict、`node tests/qa-verify.js shots/v6a/runs/fast-1 --manifest docs/QA-MANIFEST-6A.json`）、`node tests/qa-compare.js shots/v5f/runs/fast-final-3 shots/v6a/runs/fast-1`（変えた 4 件の試験と NY のための差だけのはず）、PHASE6A §7、6A ゲート、ZIP。
+2. 6A を通ったら 6B（香港）。
+3. **全回帰の間は、他のブラウザ試験を同じ機械で動かさない**。
