@@ -264,7 +264,8 @@ CE.generate = function (profile, styleId, opts) {
     const mix = Object.assign({}, l.zd.mix); let t = null; /* big landlocked lots are reached by a private drive and still built on */
     if (l.frontage < 4) delete mix.parking;
     for (let k = 0; k < 8 && !t; k++) { const c = CE.wpick(R, mix); if (fitK(c, l)) t = c; else delete mix[c]; if (!Object.keys(mix).length) break; }
-    if (!t) { const order = l.zd.res ? ['house', 'apartment', 'restaurant', 'konbini', 'parking'] : ['commercial', 'zakkyo', 'office', 'restaurant', 'parking']; t = order.find(x => fitK(x, l)) || 'green'; }
+    /* Phase 6C: a district may name its own fallback order (London has no 雑居ビル or konbini); without it, the order is the original one */
+    if (!t) { const order = l.zd.fallback || (l.zd.res ? ['house', 'apartment', 'restaurant', 'konbini', 'parking'] : ['commercial', 'zakkyo', 'office', 'restaurant', 'parking']); t = order.find(x => fitK(x, l)) || 'green'; }
     l.type = t;
   }
   /* 商店街: the lots along the shopping street become shop-houses and eateries */

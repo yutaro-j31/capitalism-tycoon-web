@@ -17,8 +17,8 @@
 (function (root) {
   const VERSION = 'b0-3'; /* b0-3 (Phase 5E): one pass over all tiers, preferred band before tier */
   const SCHEMA = 'rev85ro/1';
-  /* explicit city-ID table (never guessed from names). Phase 6A: Tokyo and New York have a map; Phase 6B: Hong Kong. */
-  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg' };
+  /* explicit city-ID table (never guessed from names). Phase 6A: Tokyo and New York have a map; Phase 6B: Hong Kong; Phase 6C: London. */
+  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon' };
   const ZONE_N = { com: '商業地', res: '住宅地', ind: '工業地' };
   /* which map districts can host which rev85 zoning, with a preference rank (0 = best). Unlisted = not compatible.
      Owner-approvable table (docs/B0-ADAPTER.md §3). */
@@ -34,6 +34,10 @@
     /* Phase 6B (Owner-approvable, docs/PHASE6B.md §4) */
     hongkong: { central: { com: 0 }, admiralty: { com: 0 }, wanchai: { com: 1, res: 1 }, causewaybay: { com: 0 }, midlevels: { res: 0 },
       tst: { com: 0 }, mongkok: { res: 0, com: 1 }, estates: { res: 0, com: 1 }, kowloonbay: { ind: 0, com: 1 }, westkowloon: { ind: 0, com: 2 } },
+    /* Phase 6C (Owner-approvable, docs/PHASE6C.md §4) */
+    london: { city: { com: 0 }, canarywharf: { com: 0 }, westend: { com: 0 }, mayfair: { com: 0, res: 1 }, bloomsbury: { res: 0, com: 1 },
+      southbank: { com: 1, res: 1 }, eastend: { res: 0, com: 1, ind: 1 }, docklands: { res: 0, com: 1 }, eastind: { ind: 0, com: 2 },
+      westres: { res: 0 }, northres: { res: 0 }, southres: { res: 0, com: 2 } },
   };
   /* B0 proposal: the drawn area may be from 1/4 to 4x the economy's area. Outside that the entity is unplaced.
      The economy's area, price, FAR and schedule are never changed (only reported beside the drawing). */
