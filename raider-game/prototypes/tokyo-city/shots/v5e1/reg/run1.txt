@@ -1,1 +1,6 @@
 == qa5e start 03:18:57
+== qa5e exit 0 1093s
+2 checks: 成功 2, 失敗 0, 未実施 0  -> /home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/shots/v5e1/reg/qa5e/qa5e-report-long.json
+E06l 成功 2 タブ：互いの控えを壊さない（相手のタブが直前に書いた控えは片付けない・自分の古い控えと古い孤児は片付ける）。最後にコミットした本体の世代が経済・地図とも戻る。削除が拒否されてもセーブは成立し、次のコミットで片付ける。経済の本体は最後に書いたタブが勝つ（単一書き手の前提、rev85 と同じ） — {"twoTabs":{"tx1":"05fb6d8a36abc3c6","tx2":"590b85ff9c12511c","tx1b":"cfe8743160e6e002","afterTab2":["_maprec.05fb6d8a36abc3c6","_maprec.590b85ff9c12511c"],"afterTab1again":["_maprec.05fb6d8a36abc3c6","_maprec.590b85ff9c12511c","_maprec.cfe8743160e6e002"],"tab2CopyKeptWhileRecent":true,"tab1FirstCopyCleaned":false},"crafted":{"cleanup":{"removed":["atlas_capital_save_v1__phase5cd_bridge_copy_maprec.bbbbbbbbbbbbbbbb","atlas_capital_save_v1__phase5cd_bridge_copy_maprec.cfe8743160e6e002"],"kept":[{"key":"atlas_capital_save_v1__phase5cd_bridge_copy_maprec.590b85ff9c12511c","why":"other-tab-recent"
+15 checks: 成功 15, 失敗 0, 未実施 0  -> /home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/shots/v5e1/reg/qa5e/qa5e-report-save.json
+== qa5h start 03:37:10
