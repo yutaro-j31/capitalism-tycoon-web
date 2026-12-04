@@ -8,3 +8,6 @@
 448.076	P06 成功 6A のセーブ（東京と NY の表だけ）：香港は経済から作り直し（配置は同一）、東京と NY の表は変わらない、次のセーブで香港の表が書かれる — {"mode":"restored","hkgMode":"rebuilt-city","nycMode":"restored","placed":[["si
 449.135	P09 成功 香港の表が壊れたセーブ：検査が都市名つきで拒否（hkg:…）、地図データは隔離・上書きしない、経済は読み込み済み — {"why":"hkg:duplicate-parcel:hongkong.kowloonbay.p0010","mode":"quarantined","reason":"hkg:dup
 451.038	P07 成功 経済は原本 rev85 と同一（香港・NY・東京の用地取得と着工を含む同じ操作） — {"original":"488b51e3fce257f2","copy":"488b51e3fce257f2","originalCash":[5724.574800872885,0],"errs":[]}
+538.144	P10 成功 地図の都市切替（3 都市）：世界地図の入れる都市は東京・NY・香港の 3 つ、東京→香港→NY→東京（iframe は常に 1 つ）。香港を表示中に NY と東京で取得して週を進めると、表示していない都市の表も更新され、NY に入ると新しい用地を含む本編の割り当てが出る — {"start":"tokyo
+538.354	P11 成功 知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ロンドンはまだ地図がない） — {"unk":[{"ok":false,"error":"unknown-city"},{"ok":false,"error":"unknown-city"},{"ok":false,"error":"un
+538.441	qa6b 12 tests, 0 failed

@@ -1,6 +1,6 @@
 {
  "section": "short",
- "when": "2026-12-04T18:15:41.044Z",
+ "when": "2026-12-04T18:17:08.359Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac",
  "mapSha": "37656bcc45c5b8348ae5efed4fb9281062c1e029fa52a3de7e0c83257b7837bd",
@@ -660,6 +660,88 @@
      0
     ],
     "errs": []
+   }
+  },
+  {
+   "id": "P10",
+   "name": "地図の都市切替（3 都市）：世界地図の入れる都市は東京・NY・香港の 3 つ、東京→香港→NY→東京（iframe は常に 1 つ）。香港を表示中に NY と東京で取得して週を進めると、表示していない都市の表も更新され、NY に入ると新しい用地を含む本編の割り当てが出る",
+   "status": "成功",
+   "detail": {
+    "start": "tokyo",
+    "pins": [
+     "hkg",
+     "nyc",
+     "tyo"
+    ],
+    "hk": {
+     "placed": 3,
+     "coordinator": 3,
+     "title": "香港の地図（本編接続の試作）"
+    },
+    "hidden": {
+     "before": {
+      "nyc": "reserve",
+      "tyo": "reserve"
+     },
+     "after": {
+      "nyc": "occupy",
+      "tyo": "occupy"
+     },
+     "nycPlaced": 3,
+     "verify": {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    },
+    "ny": {
+     "placed": 3,
+     "coordinator": 3,
+     "lnyc0": "occupy"
+    },
+    "tokyo": {
+     "placed": 3,
+     "coordinator": 3
+    },
+    "back": {
+     "city": "tyo",
+     "frames": 1
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "P11",
+   "name": "知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ロンドンはまだ地図がない）",
+   "status": "成功",
+   "detail": {
+    "unk": [
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     }
+    ]
    }
   }
  ],
