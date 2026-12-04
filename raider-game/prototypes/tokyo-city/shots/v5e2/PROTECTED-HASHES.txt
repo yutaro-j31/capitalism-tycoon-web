@@ -1,0 +1,10 @@
+Protected files (Phase 5E Fix2). before = at the base commit 059ebf893e365786533e92f8f5efe3313dd61f59, after = now
+raider-game/index.html  before 6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  after 6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023
+original rev85 (attached, not in the repo)  recorded at start 31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683  after 31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683
+fixtures/map/tokyo-candidates.json  before 3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385  after 3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385
+dist/tokyo-city.html (map, rebuilt)  Fix1 b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10  after b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10
+dist/atlas-rev85-bridge.html (isolated copy; expected to change)  Fix1 3e46b7c2f401af9a53c13f2dad6e64948dabf24deb6ee84156b6eb71cac3afe2  after 1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77
+git diff 059ebf893e365786533e92f8f5efe3313dd61f59 -- ../../index.html: 0 lines (0 = unchanged)
+git diff 059ebf893e365786533e92f8f5efe3313dd61f59 -- src build.py fixtures: 0 lines (0 = unchanged)
+files changed outside raider-game/prototypes/tokyo-city since base (incl. working tree): 0
+tests removed since base: 0
