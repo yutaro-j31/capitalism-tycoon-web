@@ -138,7 +138,7 @@ async function gameTests(browser) {
   /* every city's sites sit on its own parcels; the other map cities' tables list them as 'other-map-city' */
   const own = GC.every(c => keysOf(c).every(k => v[c].placed.some(q => q[0] === k && inCity(q[1], c)))) && GC.every(c => v[c].placed.every(q => inCity(q[1], c)));
   const others = GC.every(c => GC.filter(o => o !== c).every(o => keysOf(o).every(k => v[c].unplaced.some(u => u[0] === k && u[1] === 'other-map-city'))));
-  const ids = GC.every(c => R.GAME_TO_MAP[c] === MAPID[c] && R.MAP_TO_GAME[MAPID[c]] === c) && Object.keys(st0.cities || {}).sort().join() === GC.filter(c => c !== 'tyo').sort().join(); /* status().cities lists the cities besides Tokyo (the primary city) */
+  const ids = GC.every(c => R.GAME_TO_MAP[c] === MAPID[c] && R.MAP_TO_GAME[MAPID[c]] === c) && GC.filter(c => c !== 'tyo').every(c => (st0.cities || {})[c]) && Object.keys(st0.cities || {}).every(c => c !== 'tyo' && R.GAME_TO_MAP[c]); /* status().cities lists the map cities besides Tokyo (the primary city); Phase 6C: London is listed too */
   ok('P04', '3 都市の割り当て：各都市の用地はその都市の区画に、ほかの 2 都市の表では「別の地図都市」。増分＝全再計算（3 都市、表あり）。都市 ID の表は明示（tyo/nyc/hkg）',
     sc.log.every(([, r]) => r.ok) && keysOf('hkg').length >= 2 && keysOf('nyc').length >= 1 && own && others && ids && stable(v.tyo0) === stable(v.tyo) && ver[0].ok && ver[0].same && ver[0].allSame && !g.errs.length,
     { log: sc.log.map(([k, r]) => [k, r.ok, r.error || null]), devp: econ.devp, hkg: v.hkg.placed, own, others, ids, cities: Object.keys(st0.cities || {}), verify: ver, errs: g.errs.slice(0, 5), note: 'verify(true)（表なしの再計算）は E04 と同じく記録のみ' });
@@ -262,12 +262,12 @@ async function uiTests(browser) {
   const ny = await fn.evaluate(async () => { const r = await window.__b5Ready, q = window.__b5.view.alloc.placements.find(x => x.key === 'site:Lnyc0'); return { city: CityMap.getCity().cityId, ready: r, title: window.frameElement && window.frameElement.title, lnyc0: q ? q.state : null }; });
   const ft = await enterVia(p, fn, 'tyo', 'tokyo'); const ty = await ft.evaluate(async () => ({ city: CityMap.getCity().cityId, ready: await window.__b5Ready })), coT = await p.evaluate(() => window.__atlasMap.view('qa6b', 'tyo').out.alloc.placements.length);
   const back = await p.evaluate(() => ({ city: window.__b5map.city, frames: document.querySelectorAll('#b5frame').length }));
-  ok('P10', '地図の都市切替（3 都市）：世界地図の入れる都市は東京・NY・香港の 3 つ、東京→香港→NY→東京（iframe は常に 1 つ）。香港を表示中に NY と東京で取得して週を進めると、表示していない都市の表も更新され、NY に入ると新しい用地を含む本編の割り当てが出る',
-    c0 === 'tokyo' && stable(pins) === stable(['hkg', 'nyc', 'tyo']) && hk.city === 'hongkong' && hk.ready.ok && hk.ready.placed === coH && /香港/.test(hk.title || '') && bN.ok && bT.ok && coN.keys.includes(nycKey) && after.nyc === 'occupy' && after.tyo === 'occupy' && verMid.ok && verMid.allSame
+  ok('P10', '地図の都市切替（3 都市）：世界地図の入れる都市は東京・NY・香港を含み、どれも地図のある都市（6C からロンドンも）、東京→香港→NY→東京（iframe は常に 1 つ）。香港を表示中に NY と東京で取得して週を進めると、表示していない都市の表も更新され、NY に入ると新しい用地を含む本編の割り当てが出る',
+    c0 === 'tokyo' && ['hkg', 'nyc', 'tyo'].every(c => pins.includes(c)) && pins.every(c => R.GAME_TO_MAP[c]) /* Phase 6C: London's pin is on too; every pin on is a mapped city */ && hk.city === 'hongkong' && hk.ready.ok && hk.ready.placed === coH && /香港/.test(hk.title || '') && bN.ok && bT.ok && coN.keys.includes(nycKey) && after.nyc === 'occupy' && after.tyo === 'occupy' && verMid.ok && verMid.allSame
       && ny.city === 'newyork' && ny.ready.ok && ny.ready.placed === coN.n && ny.lnyc0 === 'occupy' && ty.city === 'tokyo' && ty.ready.ok && ty.ready.placed === coT && back.city === 'tyo' && back.frames === 1 && !g.errs.length,
     { start: c0, pins, hk: { placed: hk.ready.placed, coordinator: coH, title: hk.title }, hidden: { before, after, nycPlaced: coN.n, verify: verMid }, ny: { placed: ny.ready.placed, coordinator: coN.n, lnyc0: ny.lnyc0 }, tokyo: { placed: ty.ready.placed, coordinator: coT }, back, errs: g.errs.slice(0, 5) });
-  const unk = await p.evaluate(() => [window.__b5map.switchCity('xxx'), window.__atlasMap.view('qa6b', 'xxx'), window.__atlasMap.view('qa6b', 'lon')]);
-  ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ロンドンはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });
+  const unk = await p.evaluate(() => [window.__b5map.switchCity('xxx'), window.__atlasMap.view('qa6b', 'xxx'), window.__atlasMap.view('qa6b', 'par')]); /* Phase 6C: London has a map now; Paris still has none */
+  ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });
   await g.ctx.close();
 }
 
