@@ -57,7 +57,20 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - 試験：`tests/qa6c.js`（Q01〜Q14）、runner の段 `qa6c`／`qa6c-long`、`docs/QA-MANIFEST-6C.json`（286 項目）。3 都市前提の試験の変更は PHASE6C §5。
 - 全回帰 `shots/v6c/runs/fast-1` 実行中（20:43 UTC 開始、環境 `$S/env6c.sh`：PREV6B_BRIDGE `dea43d23…`、REF6B_MAP `37656bcc…`）。終わったら `node tests/qa-verify.js shots/v6c/runs/fast-1 --manifest docs/QA-MANIFEST-6C.json`、6B fast-2 との比較（`cmp-group.js`）、PHASE6C §7〜§9、README、HANDOFF-6C、ZIP。
 
-### 次の作業（6C：ロンドン）
+### 2026-12-05 00:40 UTC：6C 完了
+
+- **6C ロンドン：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE6C.md` §9）。完全回帰 `shots/v6c/runs/fast-3`：286 項目・280 成功・失敗 0・未実施 3・未確認 3。
+- fast-1（デスクトップの三角形の予算超過）と fast-2（共通素材の変更で以前の都市の統計 `lodTris` が変わった）は記録して直した。ロンドンのデータと英国素材だけで調整。
+- 6C の最終ビルドの写し：スクラッチの `ref6c-map.html`（`14bc3859…`）と `ref6c-bridge.html`（`de5b4516…`）＝ Phase 7 の比較の基準（REF_PREV_MAP／N08_BEFORE）。
+
+### 次の作業（Phase 7a：シカゴ＋ブエノスアイレス）
+
+1. スクラッチの下書き（`chi-wip/`・`bue-wip/`：プロファイル・地区・素材・配線スクリプト・qa7.js・qa-manifest-7.js）を src・tests に入れる（全回帰の間はしない）。
+2. 都市ごとに予備地 46（ind 14・com 12・res 20）を生成器の検査で選び、候補の固定ファイルを地図から書き出す。本編の用地 Lchi0/Lchi2・Lbue0/Lbue2 の用途を確認。
+3. qa7（S01〜S14）と manifest 7、runner の手順（qa7・qa7-long）。三角形とヒープはロンドンと同じ予算で確認（共通素材は変えない）。
+4. 全回帰 → PHASE7.md → ZIP。22 都市すべては期限内に終わらない見込み：Phase 7 は都市ごとの状態（実装済み・一部・未着手）を一覧で報告する。
+
+### （参考）6C の作業手順
 
 1. 6B と同じ手順（`docs/HANDOFF-6B.md`、`docs/PHASE6B.md` §4）：`profile-london.js`・`districts-london.js`・必要なら `assets-uk.js`、`CITY_ID_MAP`（本編 rev85 のロンドンの都市 ID を確認）、`GAME_TO_MAP`／`DISTRICT_ZONES.london`、`EXTRA_CITIES`、候補地の固定ファイル、nav の DCAM、econ-mock の built。
 2. 調査メモ（出典つき）：シティの不規則な中世の街路、ジョージアン期のスクエアと連棟住宅、テムズ川の蛇行、ドックランズ（旧西インド・ドック、カナリー・ワーフ）。正確な配置は断定しない。

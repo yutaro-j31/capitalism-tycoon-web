@@ -7,13 +7,13 @@
  "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
- "phase": "6C (London) — full 4-city regression running",
- "step": "6C fast-3 regression running (started 23:31Z)",
+ "phase": "7",
+ "step": "Phase 7a (Chicago + Buenos Aires) starting",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
   "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:14 UTC, shots/v6b/runs/fast-2)",
-  "6C": "in progress",
+  "6C": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T00:38Z, shots/v6c/runs/fast-3)",
   "7": "not started",
   "8": "not started",
   "9": "not started"
@@ -31,7 +31,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T00:09:00Z",
+ "updated_utc": "2026-12-05T00:55:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -208,6 +208,15 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 2
+  },
+  {
+   "start": "2026-12-04T23:31:00Z",
+   "end": "2026-12-05T00:55:00Z",
+   "kind": "6C-gate",
+   "result": "v6c/fast-3 COMPLETE REGRESSION OK (286: 280/0/3/3, 67.3 min). Compared with 6B fast-2: 521 grouped differences all classified (London tables, other-map-city reasons, save sizes, hashes, intended test changes, pin order G405, volatiles). 6C gate: Claude 自律ゲート通過・Owner 未承認. PHASE6C, HANDOFF-6C, README updated",
+   "implMin": 0,
+   "qaMin": 67,
+   "adminMin": 17
   }
  ],
  "current": "6C: fast-1 running"

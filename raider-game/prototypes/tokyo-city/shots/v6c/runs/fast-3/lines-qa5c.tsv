@@ -21,3 +21,11 @@
 228.169	G323 成功 経済の同一性：原本 rev85（無改造）と本作（地図を開いたまま／開かない）で、S の全キー（除外は ui と map だけ、明示）・乱数 S.rs・会計・現金・週が一致。S.map の投影は本作の 2 つで別に比較 — {"comparedKeys":77,"excluded":["ui","map"
 245.643	G324 成功 保存済みの割当の維持（OD5E-06）：第1層 60・第2層 25 は 5C/5D 基準（38c63a8）とバイト単位で同一、第3層は第1・2層と区画が重ならない、連結 3〜8・隣接・縦横比 8 以下。旧版（b0-2・85 候補）で保存した割当表を現行（132 候補）に読み込むと既存配置の移動 0 件（
 246.037	G324b 成功 新規割当の旧新比較（保存表なし・OD5E-06）：差は全件を理由つきで出す（同一アルゴリズムでの候補差＝旧 G324 の延べ 130 件・4 用地の再照合／旧アルゴリズム＋旧候補 対 新アルゴリズム＋新候補）。優先帯内→帯外の悪化 0、絶対帯 0.25〜4 外への配置 0、配置→未配置 0、重複・不正
+318.216	G322 seed 12345 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":59,"other-map-city":9},"duplicates":0,"
+387.027	G322 seed 2468 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":59,"other-map-city":9},"duplicates":0,"t
+456.548	G322 seed 777 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":59,"other-map-city":9},"duplicates":0,"ti
+531.086	G322 seed 31337 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":57,"other-map-city":9},"duplicates":0,"
+599.332	G322 seed 9001 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":56,"other-map-city":9},"duplicates":0,"t
+599.386	G322 成功 長期（5 seed × 52/156/520 週・積極的な開発）：区画の二重使用なし・増分＝全体再計算・履歴 1,000 件以内・同期/保存の時間とセーブ容量を記録（ヘッドレス Chromium の参考値） — {"777":{"last":{"week":520,"tokyo":28,"placedT
+599.451	G321 成功 系統の総合：同名・同シード／分岐／改名／書き出し→読み込み→再セーブ／旧版との互換（G309・G311・G310・G312・G317 の結果） — [["G309","成功"],["G311","成功"],["G310","成功"],["G312","成功"],["G317","成功"]]
+599.508	SUMMARY {"成功":25}
