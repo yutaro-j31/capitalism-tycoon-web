@@ -32,7 +32,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T07:08:00Z",
+ "updated_utc": "2026-12-05T07:32:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -308,7 +308,16 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T05:23:00Z",
+   "end": "2026-12-05T07:30:00Z",
+   "kind": "7b-fast-2",
+   "result": "NOT OK (300: 292/2/3/3, 119.6 min): qa5b B101/B104 failed (second map purchase skipped: openFnBtn's immediate presence check found the previous parcel's panel under load; same build passed in 7a-fast-1 and 7b-fast-1). Helper now waits for the button (same 20 s limit, same assertions). Manifest 7B regenerated with the change recorded. 7b-fast-3 next.",
+   "implMin": 5,
+   "qaMin": 120,
+   "adminMin": 5
   }
  ],
- "current": "7b-fast-2 regression running (detached, started 05:23)."
+ "current": "7b-fast-3 regression (detached) after the openFnBtn wait fix."
 }

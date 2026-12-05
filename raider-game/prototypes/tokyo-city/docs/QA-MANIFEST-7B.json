@@ -1,6 +1,6 @@
 {
  "title": "Phase 7b QA manifest (docs/QA-MANIFEST-7A.json items + qa7 S01-S14)",
- "generatedAt": "2026-12-05T03:21:51.633Z",
+ "generatedAt": "2026-12-05T07:24:11.622Z",
  "generatedFrom": "docs/QA-MANIFEST-7A.json + tests/qa7.js (expectations written before the 7b regression)",
  "batch": "7b",
  "base": {
@@ -386,6 +386,11 @@
    "step": "qa5b-browser",
    "id": "C02",
    "why": "Sydney has a map now: built cities 7, the site is still taken from a city without a map; the title says 26 cities, 19 without a map"
+  },
+  {
+   "step": "qa5b-browser",
+   "id": "B101/B102/B104 (helper openFnBtn)",
+   "why": "wait for the panel button instead of an immediate presence check (7b-fast-2: under load the panel still showed the previous parcel, so the second purchase was skipped); same button, click and assertions"
   }
  ],
  "notes": [
