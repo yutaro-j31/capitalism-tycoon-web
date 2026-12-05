@@ -1,0 +1,8 @@
+0.059	E02 成功 層より優先帯：tier1の優先帯外（300㎡）とtier2の優先帯内（1,000㎡）ではtier2、tier3のみ・tier4のみでも配置、同点は低い層、不正な層は無視、候補順の反転で同じ結果（旧コードの再現を併記） — {"t1OutVsT2In":"b.t2.fit","reversed":"b.t2
+0.076	E02b 成功 決定論：同じ入力から同じ割当、候補の並び・経済の並びを反転・攪拌しても同じ（実データの全候補・東京の用地40件） — {"placed":40,"unplaced":0,"hash":"116cdf04b1c6cd5d"}
+0.205	E01 成功 旧候補（第1層60・第2層25）のID・区画・座標が前回と同一、第3層（予備区画、10件以上）は既存の区画と重ならず認識される、旧版で作った割当表を新版で開いても既存の配置は動かない（実データ6系列） — {"prevRef":"38c63a8","tier12Identical":true,"tier1
+0.213	E03 成功 Ltyo4/5/7/8 を個別に評価：4件とも優先帯（0.5〜2倍）の中、用途適合、接道あり、縦横比8以下。4件同時でも区画の重複なし — {"individually":{"Ltyo4":{"zone":"res","area":3597,"cand":"tokyo.tama.p0411","tier"
+0.214	E02c 成功 別都市の同じID・候補IDは東京に置かれない／別都市の割当表は拒否、未配置は確定イベントで空いた区画に再割当、読込後に候補を足すと既存は不動で未配置だけ新候補へ — {"otherCity":["site:Lnyc1:other-map-city"],"otherTable":"table-city-m
+0.261	E02d 成功 大規模用地の枯渇（測定）：東京の用地列を先頭から保持し続ける最悪ケース（解放なし）。件数・用途別・第3層を小さい案件が使ったか — [{"sites":14,"placed":14,"rate":1,"smallOnT3":1,"unplaced":0},{"sites":28,"placed":28,
+0.268	
+0.268	6 checks: 成功 6, 失敗 0, 未実施 0  -> /home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/shots/v7/runs/7b-fast-3/qa5e/qa5e-report-alloc.json
