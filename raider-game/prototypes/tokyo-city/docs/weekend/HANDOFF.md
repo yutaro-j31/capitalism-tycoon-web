@@ -74,11 +74,18 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - 7b-fast-1 はツールのバックグラウンドの上限（2 時間）で中断、7b-fast-2 は試験の補助関数 `openFnBtn` の待ち不足で B101/B104 失敗（記録して直した、判定は不変）。以後 runner は切り離して起動する。
 - 7b の最終ビルドの写し：スクラッチの `ref7b-map.html`（`11c2c31d…`）と `ref7b-bridge.html`（`ae94be07…`）＝ 7c の比較の基準。引き継ぎ `docs/HANDOFF-7B.md`。
 
-### 次の作業（Phase 7c：大阪）
+### 2026-12-05 14:15 UTC：7c 完了
 
-1. rev85 の用地 Losa* を確認（スクラッチ `sites.js`）、`osa-wip/`（プロファイル・地区・大阪城の素材・apply.py）を src に入れる。西の海（coastW）と計画の外の東の海岸で生成できるかを試す。
-2. 予備地 46（probe `r00` で列挙）、候補の固定ファイル、三角形・ヒープ・らしさ、qa7 に osa（`P7`・`BATCH`）、qa5b C02 を 8 都市に。
-3. manifest 7C（`--base docs/QA-MANIFEST-7B.json`）→ 切り離した全回帰（env に PREV_BATCH_BRIDGE=ref7b-bridge、REF_PREV_MAP=ref7b-map）→ PHASE7 → ZIP。
+- **7c 大阪：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE7.md` §10）。完全回帰 `shots/v7/runs/7c-fast-2`：300 項目・294 成功・失敗 0・未実施 3・未確認 3（126.6 分）。7b との差 430 件を全件分類（`shots/v7/compare-7b-7c.txt`）。
+- 7c-fast-1 は qa4 の NAV のボタン待ち不足で中断（記録して直した、判定は不変）。
+- 7c の最終ビルドの写し：スクラッチの `ref7c-map.html`（`b335954e…`）と `ref7c-bridge.html`（`69b74243…`）＝ 7d の比較の基準（env7d.sh を作る）。引き継ぎ `docs/HANDOFF-7C.md`。
+
+### 次の作業（Phase 7d：札幌）
+
+1. rev85 の用地 Lspk* を確認（スクラッチ `sites.js`、フィルタを spk に）、`spk-wip/apply.py` を適用、probe r00 で予備地を列挙。
+2. 予備地 46、候補の固定ファイル、三角形（デスクトップ全景 30 万以下）・らしさ、qa7 に spk（`P7`・`BATCH`）、qa5b C02 を 9 都市に。
+3. manifest 7D（`--base docs/QA-MANIFEST-7C.json`）→ 切り離した全回帰（env7d：ref7c）→ PHASE7 → ZIP。
+4. 期限：UTC 2026-12-06 06:00 以降は長い試験を新しく始めない。全回帰は約 2 時間 10 分なので、最後の全回帰の開始は 03:30 UTC ごろまで。
 
 ### （参考）Phase 7a の作業手順
 
