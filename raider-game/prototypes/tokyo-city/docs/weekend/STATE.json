@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7e (Frankfurt): regression 7e-fast-2 running",
+ "step": "7f (Paris): scratch checks (reserves, sites, tris/look, candidates)",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -20,7 +20,8 @@
   "7a": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T02:50Z, shots/v7/runs/7a-fast-1)",
   "7b": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T09:30Z, shots/v7/runs/7b-fast-3)",
   "7c": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T14:15Z, shots/v7/runs/7c-fast-2)",
-  "7d": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T16:55Z, shots/v7/runs/7d-fast-1)"
+  "7d": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T16:55Z, shots/v7/runs/7d-fast-1)",
+  "7e": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T21:00Z, shots/v7/runs/7e-fast-2)"
  },
  "qa_runs": {
   "base-serial-1": "complete 241/0/3/3, 6938 s",
@@ -30,12 +31,14 @@
   "fast-final-3": "complete 241/0/3/3, 3165 s, verify OK — 5F gate run",
   "v6a/fast-1": "FAILED 252/1/3/3 (N08), 3771 s — recorded",
   "v6a/fast-2": "complete 253/0/3/3, 3920 s, verify OK — 6A gate run",
-  "v6c/fast-1": "running (started 2026-12-04T20:44Z, plan fast, manifest 6C)"
+  "v6c/fast-1": "running (started 2026-12-04T20:44Z, plan fast, manifest 6C)",
+  "v7/7e-fast-1": "NOT OK: 300 tests, 292 pass, 2 fail (qa5b B101/B104 second map tap under load), 3 not run, 3 unconfirmed; 107.1 min. Fixed qa5b tapParcel selection wait (helper only).",
+  "v7/7e-fast-2": "COMPLETE REGRESSION OK: 294 pass, 0 fail, 3 not run, 3 unconfirmed; 102.9 min; qa-verify OK; compare 7d->7e 437 diffs, 0 regressions."
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T19:12:00Z",
+ "updated_utc": "2026-12-05T21:00:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -563,7 +566,16 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T19:11:00Z",
+   "end": "2026-12-05T21:00:00Z",
+   "kind": "7e regression + gate docs",
+   "result": "7e-fast-2 COMPLETE REGRESSION OK; 7e gate passed (Claude autonomous gate, Owner not approved)",
+   "implMin": 0,
+   "qaMin": 103,
+   "adminMin": 6
   }
  ],
- "current": "7e-fast-2 running since 19:11Z; do not run browsers or edit src/tests until it ends."
+ "current": "7e gate written; ZIP Phase7e-Frankfurt next; then Paris in scratch, apply, regression 7f."
 }

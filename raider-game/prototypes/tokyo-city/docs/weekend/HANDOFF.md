@@ -85,11 +85,17 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - **7d 札幌：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE7.md` §10）。完全回帰 `shots/v7/runs/7d-fast-1`：300 項目・294 成功・失敗 0・未実施 3・未確認 3（134.6 分）。7c との差 434 件を全件分類（`shots/v7/compare-7c-7d.txt`）。
 - 7d の最終ビルドの写し：スクラッチの `ref7d-map.html`（`832d0e34…`）と `ref7d-bridge.html`（`9ddf3be9…`）＝ 7e の比較の基準（`env7e.sh`）。引き継ぎ `docs/HANDOFF-7D.md`。
 
-### 次の作業（Phase 7e：フランクフルト）
+### 2026-12-05 21:00 UTC：7e 完了
 
-1. スクラッチ `fra-wip/` の `apply.py`（src・build・bridge の配線）と `apply-tests.py`（qa7 の fra、C02 を 10 都市、run-all の候補 SHA、候補ファイル）を適用。下書きはスクラッチのコピー（`fra/raider-game/prototypes/tokyo-city`）で検査済み：予備地 46 のエラー 0、デスクトップ全景 282.8k・126 呼び出し、iPhone 191k、rev85 の用地 Lfra0 ind・Lfra1 com・Lfra2 res、候補 261。
-2. ビルド → qa7 短い試行（`OUT=$S/qa7-trial-x node tests/qa7.js short`、env7e）→ manifest 7E（`--base docs/QA-MANIFEST-7D.json`）→ 切り離した全回帰 → PHASE7 → ZIP。
-3. 期限：UTC 2026-12-06 06:00 以降は長い試験を新しく始めない。全回帰は約 2 時間 20 分なので、最後の全回帰の開始は 03:30 UTC ごろまで。
+- **7e フランクフルト：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE7.md` §10）。完全回帰 `shots/v7/runs/7e-fast-2`：300 項目・294 成功・失敗 0・未実施 3・未確認 3（102.9 分）。7d との差 437 件を全件分類（`shots/v7/compare-7d-7e.txt`）。
+- 7e-fast-1 は qa5b B101/B104（負荷のもとで 2 回目の地図タップが何も買わない）で NOT OK。`tapParcel` の選択待ち（補助だけ、判定は不変）で直した。
+- 7e の最終ビルドの写し：スクラッチの `ref7e-map.html`（`b56dc4c9…`）と `ref7e-bridge.html`（`443b999d…`）＝ 7f の比較の基準（`env7f.sh`）。引き継ぎ `docs/HANDOFF-7E.md`。
+
+### 次の作業（Phase 7f：パリ）
+
+1. スクラッチ `par-wip/`（プロファイル・地区・素材・apply.py、スクラッチのビルドは成功）：予備地 46 を probe（r00）→ rsv-enum2 → rsv-err で選ぶ、rev85 の用地 Lpar* の確認、三角形とらしさ、候補地、apply-tests.py（C02 を 11 都市・26 都市中 15）。
+2. 適用 → ビルド → qa7 短い試行（env7f）→ manifest 7F（`--base docs/QA-MANIFEST-7E.json`）→ 切り離した全回帰 → PHASE7 → ZIP。
+3. 7g ソウル（`sel-wip/`）は時間があれば同じ流れ。最後の全回帰の開始は 2026-12-06 03:30 UTC ごろまで。06:00 以降は最終報告と ZIP。
 
 ### （参考）Phase 7a の作業手順
 
