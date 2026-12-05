@@ -38,7 +38,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T21:21:00Z",
+ "updated_utc": "2026-12-05T21:44:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -584,6 +584,15 @@
    "implMin": 18,
    "qaMin": 0,
    "adminMin": 3
+  },
+  {
+   "start": "2026-12-05T21:43:00Z",
+   "end": "2026-12-05T21:44:00Z",
+   "kind": "hourly-check",
+   "result": "Model claude-opus-5-5 OK; hashes OK. qa7 short trial for Paris+Seoul running in scratch (no full regression running); 7g (San Francisco + Dubai) drafted in scratch, triangles within budget (SF 297k, Dubai 240k desktop overview).",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
   }
  ],
  "current": "Scratch only (no repo src/tests change yet). Next: apply to repo, manifest 7F, regression 7f-fast-1."
