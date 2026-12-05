@@ -32,7 +32,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T04:08:00Z",
+ "updated_utc": "2026-12-05T05:09:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -272,6 +272,15 @@
    "implMin": 25,
    "qaMin": 0,
    "adminMin": 3
+  },
+  {
+   "start": "2026-12-05T05:08:00Z",
+   "end": "2026-12-05T05:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: 7b-fast-1 running (~114 min; qa7 done exit 0, qa7-long remaining). Model claude-opus-5-5 OK; hashes OK.",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
   }
  ],
  "current": "7b-fast-1 regression running; Osaka (7c) drafted in scratch."
