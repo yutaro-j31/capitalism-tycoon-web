@@ -1,0 +1,6247 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout osaka-L1.0); Phase 7c first Osaka set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-osaka.js reserveSites)",
+ "layoutVersion": "osaka-L1.0",
+ "candSet": "osaka-C1",
+ "candidates": [
+  {
+   "id": "chain:osaka.fukushima.p0065+osaka.fukushima.p0028+osaka.fukushima.p0014",
+   "parcels": [
+    "osaka.fukushima.p0065",
+    "osaka.fukushima.p0028",
+    "osaka.fukushima.p0014"
+   ],
+   "area": 1113,
+   "frontage": 53,
+   "depth": 21,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0072+osaka.fukushima.p0066+osaka.fukushima.p0029",
+   "parcels": [
+    "osaka.fukushima.p0072",
+    "osaka.fukushima.p0066",
+    "osaka.fukushima.p0029"
+   ],
+   "area": 1320,
+   "frontage": 55,
+   "depth": 24,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0114+osaka.fukushima.p0072+osaka.fukushima.p0066",
+   "parcels": [
+    "osaka.fukushima.p0114",
+    "osaka.fukushima.p0072",
+    "osaka.fukushima.p0066"
+   ],
+   "area": 1656,
+   "frontage": 69,
+   "depth": 24,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0114+osaka.fukushima.p0072+osaka.fukushima.p0066+osaka.fukushima.p0029",
+   "parcels": [
+    "osaka.fukushima.p0114",
+    "osaka.fukushima.p0072",
+    "osaka.fukushima.p0066",
+    "osaka.fukushima.p0029"
+   ],
+   "area": 2088,
+   "frontage": 87,
+   "depth": 24,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0141+osaka.fukushima.p0142+osaka.fukushima.p0143",
+   "parcels": [
+    "osaka.fukushima.p0141",
+    "osaka.fukushima.p0142",
+    "osaka.fukushima.p0143"
+   ],
+   "area": 742,
+   "frontage": 53,
+   "depth": 14,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0181+osaka.fukushima.p0182+osaka.fukushima.p0183",
+   "parcels": [
+    "osaka.fukushima.p0181",
+    "osaka.fukushima.p0182",
+    "osaka.fukushima.p0183"
+   ],
+   "area": 1560,
+   "frontage": 60,
+   "depth": 26,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0275+osaka.fukushima.p0276+osaka.fukushima.p0277",
+   "parcels": [
+    "osaka.fukushima.p0275",
+    "osaka.fukushima.p0276",
+    "osaka.fukushima.p0277"
+   ],
+   "area": 1767,
+   "frontage": 57,
+   "depth": 31,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0286+osaka.fukushima.p0284+osaka.fukushima.p0253",
+   "parcels": [
+    "osaka.fukushima.p0286",
+    "osaka.fukushima.p0284",
+    "osaka.fukushima.p0253"
+   ],
+   "area": 1909,
+   "frontage": 83,
+   "depth": 23,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0304+osaka.fukushima.p0305+osaka.fukushima.p0306",
+   "parcels": [
+    "osaka.fukushima.p0304",
+    "osaka.fukushima.p0305",
+    "osaka.fukushima.p0306"
+   ],
+   "area": 1560,
+   "frontage": 52,
+   "depth": 30,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0304+osaka.fukushima.p0305+osaka.fukushima.p0306+osaka.fukushima.p0307",
+   "parcels": [
+    "osaka.fukushima.p0304",
+    "osaka.fukushima.p0305",
+    "osaka.fukushima.p0306",
+    "osaka.fukushima.p0307"
+   ],
+   "area": 2280,
+   "frontage": 76,
+   "depth": 30,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0305+osaka.fukushima.p0306+osaka.fukushima.p0307",
+   "parcels": [
+    "osaka.fukushima.p0305",
+    "osaka.fukushima.p0306",
+    "osaka.fukushima.p0307"
+   ],
+   "area": 1800,
+   "frontage": 60,
+   "depth": 30,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0320+osaka.fukushima.p0321+osaka.fukushima.p0322",
+   "parcels": [
+    "osaka.fukushima.p0320",
+    "osaka.fukushima.p0321",
+    "osaka.fukushima.p0322"
+   ],
+   "area": 2112,
+   "frontage": 66,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0320+osaka.fukushima.p0321+osaka.fukushima.p0322+osaka.fukushima.p0323",
+   "parcels": [
+    "osaka.fukushima.p0320",
+    "osaka.fukushima.p0321",
+    "osaka.fukushima.p0322",
+    "osaka.fukushima.p0323"
+   ],
+   "area": 2720,
+   "frontage": 85,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0320+osaka.fukushima.p0321+osaka.fukushima.p0322+osaka.fukushima.p0323+osaka.fukushima.p0324",
+   "parcels": [
+    "osaka.fukushima.p0320",
+    "osaka.fukushima.p0321",
+    "osaka.fukushima.p0322",
+    "osaka.fukushima.p0323",
+    "osaka.fukushima.p0324"
+   ],
+   "area": 3584,
+   "frontage": 112,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0321+osaka.fukushima.p0322+osaka.fukushima.p0323",
+   "parcels": [
+    "osaka.fukushima.p0321",
+    "osaka.fukushima.p0322",
+    "osaka.fukushima.p0323"
+   ],
+   "area": 2176,
+   "frontage": 68,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0321+osaka.fukushima.p0322+osaka.fukushima.p0323+osaka.fukushima.p0324",
+   "parcels": [
+    "osaka.fukushima.p0321",
+    "osaka.fukushima.p0322",
+    "osaka.fukushima.p0323",
+    "osaka.fukushima.p0324"
+   ],
+   "area": 3040,
+   "frontage": 95,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0322+osaka.fukushima.p0323+osaka.fukushima.p0324",
+   "parcels": [
+    "osaka.fukushima.p0322",
+    "osaka.fukushima.p0323",
+    "osaka.fukushima.p0324"
+   ],
+   "area": 2048,
+   "frontage": 64,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0382+osaka.fukushima.p0345+osaka.fukushima.p0338",
+   "parcels": [
+    "osaka.fukushima.p0382",
+    "osaka.fukushima.p0345",
+    "osaka.fukushima.p0338"
+   ],
+   "area": 1541,
+   "frontage": 67,
+   "depth": 23,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0393+osaka.fukushima.p0382+osaka.fukushima.p0345",
+   "parcels": [
+    "osaka.fukushima.p0393",
+    "osaka.fukushima.p0382",
+    "osaka.fukushima.p0345"
+   ],
+   "area": 1426,
+   "frontage": 62,
+   "depth": 23,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0393+osaka.fukushima.p0382+osaka.fukushima.p0345+osaka.fukushima.p0338",
+   "parcels": [
+    "osaka.fukushima.p0393",
+    "osaka.fukushima.p0382",
+    "osaka.fukushima.p0345",
+    "osaka.fukushima.p0338"
+   ],
+   "area": 1909,
+   "frontage": 83,
+   "depth": 23,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.fukushima.p0410+osaka.fukushima.p0411+osaka.fukushima.p0412",
+   "parcels": [
+    "osaka.fukushima.p0410",
+    "osaka.fukushima.p0411",
+    "osaka.fukushima.p0412"
+   ],
+   "area": 1728,
+   "frontage": 54,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0033+osaka.kitaku.p0034+osaka.kitaku.p0035",
+   "parcels": [
+    "osaka.kitaku.p0033",
+    "osaka.kitaku.p0034",
+    "osaka.kitaku.p0035"
+   ],
+   "area": 1200,
+   "frontage": 50,
+   "depth": 24,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0148+osaka.kitaku.p0147+osaka.kitaku.p0146",
+   "parcels": [
+    "osaka.kitaku.p0148",
+    "osaka.kitaku.p0147",
+    "osaka.kitaku.p0146"
+   ],
+   "area": 1562,
+   "frontage": 71,
+   "depth": 22,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0153+osaka.kitaku.p0152+osaka.kitaku.p0151",
+   "parcels": [
+    "osaka.kitaku.p0153",
+    "osaka.kitaku.p0152",
+    "osaka.kitaku.p0151"
+   ],
+   "area": 1105,
+   "frontage": 65,
+   "depth": 17,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0160+osaka.kitaku.p0159+osaka.kitaku.p0158",
+   "parcels": [
+    "osaka.kitaku.p0160",
+    "osaka.kitaku.p0159",
+    "osaka.kitaku.p0158"
+   ],
+   "area": 1292,
+   "frontage": 68,
+   "depth": 19,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0207+osaka.kitaku.p0208+osaka.kitaku.p0209",
+   "parcels": [
+    "osaka.kitaku.p0207",
+    "osaka.kitaku.p0208",
+    "osaka.kitaku.p0209"
+   ],
+   "area": 1210,
+   "frontage": 55,
+   "depth": 22,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0271+osaka.kitaku.p0272+osaka.kitaku.p0273",
+   "parcels": [
+    "osaka.kitaku.p0271",
+    "osaka.kitaku.p0272",
+    "osaka.kitaku.p0273"
+   ],
+   "area": 530,
+   "frontage": 53,
+   "depth": 10,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0271+osaka.kitaku.p0272+osaka.kitaku.p0273+osaka.kitaku.p0274",
+   "parcels": [
+    "osaka.kitaku.p0271",
+    "osaka.kitaku.p0272",
+    "osaka.kitaku.p0273",
+    "osaka.kitaku.p0274"
+   ],
+   "area": 710,
+   "frontage": 71,
+   "depth": 10,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0272+osaka.kitaku.p0273+osaka.kitaku.p0274",
+   "parcels": [
+    "osaka.kitaku.p0272",
+    "osaka.kitaku.p0273",
+    "osaka.kitaku.p0274"
+   ],
+   "area": 530,
+   "frontage": 53,
+   "depth": 10,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0319+osaka.kitaku.p0320+osaka.kitaku.p0321",
+   "parcels": [
+    "osaka.kitaku.p0319",
+    "osaka.kitaku.p0320",
+    "osaka.kitaku.p0321"
+   ],
+   "area": 984,
+   "frontage": 41,
+   "depth": 24,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.kitaku.p0339+osaka.kitaku.p0338+osaka.kitaku.p0337",
+   "parcels": [
+    "osaka.kitaku.p0339",
+    "osaka.kitaku.p0338",
+    "osaka.kitaku.p0337"
+   ],
+   "area": 1120,
+   "frontage": 56,
+   "depth": 20,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.tenma.p0211+osaka.tenma.p0212+osaka.tenma.p0213",
+   "parcels": [
+    "osaka.tenma.p0211",
+    "osaka.tenma.p0212",
+    "osaka.tenma.p0213"
+   ],
+   "area": 500,
+   "frontage": 50,
+   "depth": 10,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.tenma.p0425+osaka.tenma.p0394+osaka.tenma.p0386",
+   "parcels": [
+    "osaka.tenma.p0425",
+    "osaka.tenma.p0394",
+    "osaka.tenma.p0386"
+   ],
+   "area": 1012,
+   "frontage": 46,
+   "depth": 22,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.tenma.p0455+osaka.tenma.p0456+osaka.tenma.p0457",
+   "parcels": [
+    "osaka.tenma.p0455",
+    "osaka.tenma.p0456",
+    "osaka.tenma.p0457"
+   ],
+   "area": 817,
+   "frontage": 43,
+   "depth": 19,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0031+osaka.uemachi.p0032+osaka.uemachi.p0033",
+   "parcels": [
+    "osaka.uemachi.p0031",
+    "osaka.uemachi.p0032",
+    "osaka.uemachi.p0033"
+   ],
+   "area": 528,
+   "frontage": 44,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0161+osaka.uemachi.p0160+osaka.uemachi.p0159",
+   "parcels": [
+    "osaka.uemachi.p0161",
+    "osaka.uemachi.p0160",
+    "osaka.uemachi.p0159"
+   ],
+   "area": 1098,
+   "frontage": 61,
+   "depth": 18,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0417+osaka.uemachi.p0416+osaka.uemachi.p0415",
+   "parcels": [
+    "osaka.uemachi.p0417",
+    "osaka.uemachi.p0416",
+    "osaka.uemachi.p0415"
+   ],
+   "area": 765,
+   "frontage": 45,
+   "depth": 17,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0432+osaka.uemachi.p0433+osaka.uemachi.p0434",
+   "parcels": [
+    "osaka.uemachi.p0432",
+    "osaka.uemachi.p0433",
+    "osaka.uemachi.p0434"
+   ],
+   "area": 779,
+   "frontage": 41,
+   "depth": 19,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0451+osaka.uemachi.p0450+osaka.uemachi.p0449",
+   "parcels": [
+    "osaka.uemachi.p0451",
+    "osaka.uemachi.p0450",
+    "osaka.uemachi.p0449"
+   ],
+   "area": 756,
+   "frontage": 54,
+   "depth": 14,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0452+osaka.uemachi.p0451+osaka.uemachi.p0450",
+   "parcels": [
+    "osaka.uemachi.p0452",
+    "osaka.uemachi.p0451",
+    "osaka.uemachi.p0450"
+   ],
+   "area": 770,
+   "frontage": 55,
+   "depth": 14,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0452+osaka.uemachi.p0451+osaka.uemachi.p0450+osaka.uemachi.p0449",
+   "parcels": [
+    "osaka.uemachi.p0452",
+    "osaka.uemachi.p0451",
+    "osaka.uemachi.p0450",
+    "osaka.uemachi.p0449"
+   ],
+   "area": 1050,
+   "frontage": 75,
+   "depth": 14,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0455+osaka.uemachi.p0456+osaka.uemachi.p0457",
+   "parcels": [
+    "osaka.uemachi.p0455",
+    "osaka.uemachi.p0456",
+    "osaka.uemachi.p0457"
+   ],
+   "area": 884,
+   "frontage": 52,
+   "depth": 17,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:osaka.uemachi.p0482+osaka.uemachi.p0483+osaka.uemachi.p0484",
+   "parcels": [
+    "osaka.uemachi.p0482",
+    "osaka.uemachi.p0483",
+    "osaka.uemachi.p0484"
+   ],
+   "area": 990,
+   "frontage": 55,
+   "depth": 18,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "osaka.abeno.r15",
+   "parcels": [
+    "osaka.abeno.r15"
+   ],
+   "area": 6293,
+   "frontage": 76.3,
+   "depth": 82.5,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r16",
+   "parcels": [
+    "osaka.abeno.r16"
+   ],
+   "area": 6776,
+   "frontage": 76.3,
+   "depth": 88.9,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r17",
+   "parcels": [
+    "osaka.abeno.r17"
+   ],
+   "area": 7065,
+   "frontage": 76.3,
+   "depth": 92.7,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r18",
+   "parcels": [
+    "osaka.abeno.r18"
+   ],
+   "area": 9040,
+   "frontage": 109.5,
+   "depth": 82.5,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r19",
+   "parcels": [
+    "osaka.abeno.r19"
+   ],
+   "area": 9733,
+   "frontage": 109.5,
+   "depth": 88.9,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r20",
+   "parcels": [
+    "osaka.abeno.r20"
+   ],
+   "area": 10148,
+   "frontage": 109.5,
+   "depth": 92.7,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r21",
+   "parcels": [
+    "osaka.abeno.r21"
+   ],
+   "area": 6254,
+   "frontage": 75.8,
+   "depth": 82.5,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r22",
+   "parcels": [
+    "osaka.abeno.r22"
+   ],
+   "area": 6806,
+   "frontage": 76.6,
+   "depth": 88.9,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r23",
+   "parcels": [
+    "osaka.abeno.r23"
+   ],
+   "area": 7021,
+   "frontage": 75.8,
+   "depth": 92.7,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r24",
+   "parcels": [
+    "osaka.abeno.r24"
+   ],
+   "area": 6735,
+   "frontage": 81.6,
+   "depth": 82.5,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r25",
+   "parcels": [
+    "osaka.abeno.r25"
+   ],
+   "area": 7252,
+   "frontage": 81.6,
+   "depth": 88.9,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.abeno.r26",
+   "parcels": [
+    "osaka.abeno.r26"
+   ],
+   "area": 7561,
+   "frontage": 81.6,
+   "depth": 92.7,
+   "district": "abeno",
+   "zone": "com",
+   "heightCap": 50,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.p0002",
+   "parcels": [
+    "osaka.bayside.p0002"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0007",
+   "parcels": [
+    "osaka.bayside.p0007"
+   ],
+   "area": 1200,
+   "frontage": 50,
+   "depth": 24,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0008",
+   "parcels": [
+    "osaka.bayside.p0008"
+   ],
+   "area": 1008,
+   "frontage": 42,
+   "depth": 24,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0011",
+   "parcels": [
+    "osaka.bayside.p0011"
+   ],
+   "area": 1536,
+   "frontage": 64,
+   "depth": 24,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0013",
+   "parcels": [
+    "osaka.bayside.p0013"
+   ],
+   "area": 1978,
+   "frontage": 46,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0014",
+   "parcels": [
+    "osaka.bayside.p0014"
+   ],
+   "area": 2256,
+   "frontage": 48,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0015",
+   "parcels": [
+    "osaka.bayside.p0015"
+   ],
+   "area": 1792,
+   "frontage": 56,
+   "depth": 32,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0016",
+   "parcels": [
+    "osaka.bayside.p0016"
+   ],
+   "area": 1960,
+   "frontage": 56,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0018",
+   "parcels": [
+    "osaka.bayside.p0018"
+   ],
+   "area": 2070,
+   "frontage": 46,
+   "depth": 45,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0019",
+   "parcels": [
+    "osaka.bayside.p0019"
+   ],
+   "area": 2150,
+   "frontage": 50,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0020",
+   "parcels": [
+    "osaka.bayside.p0020"
+   ],
+   "area": 2365,
+   "frontage": 55,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0021",
+   "parcels": [
+    "osaka.bayside.p0021"
+   ],
+   "area": 2700,
+   "frontage": 60,
+   "depth": 45,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0022",
+   "parcels": [
+    "osaka.bayside.p0022"
+   ],
+   "area": 1980,
+   "frontage": 45,
+   "depth": 44,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0023",
+   "parcels": [
+    "osaka.bayside.p0023"
+   ],
+   "area": 1748,
+   "frontage": 46,
+   "depth": 38,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0024",
+   "parcels": [
+    "osaka.bayside.p0024"
+   ],
+   "area": 2520,
+   "frontage": 60,
+   "depth": 42,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0025",
+   "parcels": [
+    "osaka.bayside.p0025"
+   ],
+   "area": 1632,
+   "frontage": 48,
+   "depth": 34,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0026",
+   "parcels": [
+    "osaka.bayside.p0026"
+   ],
+   "area": 1664,
+   "frontage": 52,
+   "depth": 32,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0027",
+   "parcels": [
+    "osaka.bayside.p0027"
+   ],
+   "area": 1820,
+   "frontage": 52,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0029",
+   "parcels": [
+    "osaka.bayside.p0029"
+   ],
+   "area": 2420,
+   "frontage": 44,
+   "depth": 55,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0030",
+   "parcels": [
+    "osaka.bayside.p0030"
+   ],
+   "area": 1656,
+   "frontage": 46,
+   "depth": 36,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0032",
+   "parcels": [
+    "osaka.bayside.p0032"
+   ],
+   "area": 1848,
+   "frontage": 44,
+   "depth": 42,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0034",
+   "parcels": [
+    "osaka.bayside.p0034"
+   ],
+   "area": 2914,
+   "frontage": 62,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0035",
+   "parcels": [
+    "osaka.bayside.p0035"
+   ],
+   "area": 2162,
+   "frontage": 47,
+   "depth": 46,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0036",
+   "parcels": [
+    "osaka.bayside.p0036"
+   ],
+   "area": 2256,
+   "frontage": 48,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0037",
+   "parcels": [
+    "osaka.bayside.p0037"
+   ],
+   "area": 1365,
+   "frontage": 35,
+   "depth": 39,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0039",
+   "parcels": [
+    "osaka.bayside.p0039"
+   ],
+   "area": 2030,
+   "frontage": 58,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0040",
+   "parcels": [
+    "osaka.bayside.p0040"
+   ],
+   "area": 3245,
+   "frontage": 59,
+   "depth": 55,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0041",
+   "parcels": [
+    "osaka.bayside.p0041"
+   ],
+   "area": 2438,
+   "frontage": 53,
+   "depth": 46,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0042",
+   "parcels": [
+    "osaka.bayside.p0042"
+   ],
+   "area": 1599,
+   "frontage": 41,
+   "depth": 39,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0044",
+   "parcels": [
+    "osaka.bayside.p0044"
+   ],
+   "area": 1500,
+   "frontage": 50,
+   "depth": 30,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0046",
+   "parcels": [
+    "osaka.bayside.p0046"
+   ],
+   "area": 1530,
+   "frontage": 51,
+   "depth": 30,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0047",
+   "parcels": [
+    "osaka.bayside.p0047"
+   ],
+   "area": 1590,
+   "frontage": 53,
+   "depth": 30,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0048",
+   "parcels": [
+    "osaka.bayside.p0048"
+   ],
+   "area": 1380,
+   "frontage": 46,
+   "depth": 30,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0049",
+   "parcels": [
+    "osaka.bayside.p0049"
+   ],
+   "area": 1440,
+   "frontage": 48,
+   "depth": 30,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0050",
+   "parcels": [
+    "osaka.bayside.p0050"
+   ],
+   "area": 1575,
+   "frontage": 45,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0052",
+   "parcels": [
+    "osaka.bayside.p0052"
+   ],
+   "area": 2365,
+   "frontage": 55,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0053",
+   "parcels": [
+    "osaka.bayside.p0053"
+   ],
+   "area": 1935,
+   "frontage": 45,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0054",
+   "parcels": [
+    "osaka.bayside.p0054"
+   ],
+   "area": 2021,
+   "frontage": 47,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0055",
+   "parcels": [
+    "osaka.bayside.p0055"
+   ],
+   "area": 1978,
+   "frontage": 46,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0056",
+   "parcels": [
+    "osaka.bayside.p0056"
+   ],
+   "area": 1824,
+   "frontage": 48,
+   "depth": 38,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0057",
+   "parcels": [
+    "osaka.bayside.p0057"
+   ],
+   "area": 1813,
+   "frontage": 49,
+   "depth": 37,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0059",
+   "parcels": [
+    "osaka.bayside.p0059"
+   ],
+   "area": 3087,
+   "frontage": 63,
+   "depth": 49,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0060",
+   "parcels": [
+    "osaka.bayside.p0060"
+   ],
+   "area": 3717,
+   "frontage": 63,
+   "depth": 59,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0062",
+   "parcels": [
+    "osaka.bayside.p0062"
+   ],
+   "area": 1400,
+   "frontage": 40,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0063",
+   "parcels": [
+    "osaka.bayside.p0063"
+   ],
+   "area": 1218,
+   "frontage": 42,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0064",
+   "parcels": [
+    "osaka.bayside.p0064"
+   ],
+   "area": 1596,
+   "frontage": 42,
+   "depth": 38,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0065",
+   "parcels": [
+    "osaka.bayside.p0065"
+   ],
+   "area": 2736,
+   "frontage": 57,
+   "depth": 48,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0066",
+   "parcels": [
+    "osaka.bayside.p0066"
+   ],
+   "area": 2448,
+   "frontage": 51,
+   "depth": 48,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0067",
+   "parcels": [
+    "osaka.bayside.p0067"
+   ],
+   "area": 2352,
+   "frontage": 56,
+   "depth": 42,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0068",
+   "parcels": [
+    "osaka.bayside.p0068"
+   ],
+   "area": 3080,
+   "frontage": 56,
+   "depth": 55,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0069",
+   "parcels": [
+    "osaka.bayside.p0069"
+   ],
+   "area": 2520,
+   "frontage": 56,
+   "depth": 45,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0070",
+   "parcels": [
+    "osaka.bayside.p0070"
+   ],
+   "area": 2632,
+   "frontage": 56,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0071",
+   "parcels": [
+    "osaka.bayside.p0071"
+   ],
+   "area": 2576,
+   "frontage": 56,
+   "depth": 46,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0072",
+   "parcels": [
+    "osaka.bayside.p0072"
+   ],
+   "area": 2208,
+   "frontage": 48,
+   "depth": 46,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0074",
+   "parcels": [
+    "osaka.bayside.p0074"
+   ],
+   "area": 700,
+   "frontage": 35,
+   "depth": 20,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0076",
+   "parcels": [
+    "osaka.bayside.p0076"
+   ],
+   "area": 1798,
+   "frontage": 62,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0077",
+   "parcels": [
+    "osaka.bayside.p0077"
+   ],
+   "area": 1334,
+   "frontage": 46,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0078",
+   "parcels": [
+    "osaka.bayside.p0078"
+   ],
+   "area": 1218,
+   "frontage": 42,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0079",
+   "parcels": [
+    "osaka.bayside.p0079"
+   ],
+   "area": 1595,
+   "frontage": 55,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0080",
+   "parcels": [
+    "osaka.bayside.p0080"
+   ],
+   "area": 1305,
+   "frontage": 45,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0081",
+   "parcels": [
+    "osaka.bayside.p0081"
+   ],
+   "area": 1363,
+   "frontage": 47,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0083",
+   "parcels": [
+    "osaka.bayside.p0083"
+   ],
+   "area": 1392,
+   "frontage": 48,
+   "depth": 29,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0085",
+   "parcels": [
+    "osaka.bayside.p0085"
+   ],
+   "area": 1225,
+   "frontage": 35,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0086",
+   "parcels": [
+    "osaka.bayside.p0086"
+   ],
+   "area": 1292,
+   "frontage": 38,
+   "depth": 34,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0088",
+   "parcels": [
+    "osaka.bayside.p0088"
+   ],
+   "area": 2392,
+   "frontage": 52,
+   "depth": 46,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0089",
+   "parcels": [
+    "osaka.bayside.p0089"
+   ],
+   "area": 1786,
+   "frontage": 47,
+   "depth": 38,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0090",
+   "parcels": [
+    "osaka.bayside.p0090"
+   ],
+   "area": 2576,
+   "frontage": 56,
+   "depth": 46,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0091",
+   "parcels": [
+    "osaka.bayside.p0091"
+   ],
+   "area": 2800,
+   "frontage": 56,
+   "depth": 50,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0092",
+   "parcels": [
+    "osaka.bayside.p0092"
+   ],
+   "area": 2352,
+   "frontage": 56,
+   "depth": 42,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0094",
+   "parcels": [
+    "osaka.bayside.p0094"
+   ],
+   "area": 2520,
+   "frontage": 56,
+   "depth": 45,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0095",
+   "parcels": [
+    "osaka.bayside.p0095"
+   ],
+   "area": 2632,
+   "frontage": 56,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0096",
+   "parcels": [
+    "osaka.bayside.p0096"
+   ],
+   "area": 1216,
+   "frontage": 32,
+   "depth": 38,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0097",
+   "parcels": [
+    "osaka.bayside.p0097"
+   ],
+   "area": 1248,
+   "frontage": 48,
+   "depth": 26,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0098",
+   "parcels": [
+    "osaka.bayside.p0098"
+   ],
+   "area": 1610,
+   "frontage": 46,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0099",
+   "parcels": [
+    "osaka.bayside.p0099"
+   ],
+   "area": 2288,
+   "frontage": 52,
+   "depth": 44,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0100",
+   "parcels": [
+    "osaka.bayside.p0100"
+   ],
+   "area": 2444,
+   "frontage": 52,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0102",
+   "parcels": [
+    "osaka.bayside.p0102"
+   ],
+   "area": 2150,
+   "frontage": 50,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0103",
+   "parcels": [
+    "osaka.bayside.p0103"
+   ],
+   "area": 1806,
+   "frontage": 43,
+   "depth": 42,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0104",
+   "parcels": [
+    "osaka.bayside.p0104"
+   ],
+   "area": 2420,
+   "frontage": 55,
+   "depth": 44,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0105",
+   "parcels": [
+    "osaka.bayside.p0105"
+   ],
+   "area": 1755,
+   "frontage": 45,
+   "depth": 39,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0106",
+   "parcels": [
+    "osaka.bayside.p0106"
+   ],
+   "area": 2021,
+   "frontage": 47,
+   "depth": 43,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0107",
+   "parcels": [
+    "osaka.bayside.p0107"
+   ],
+   "area": 1628,
+   "frontage": 37,
+   "depth": 44,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0108",
+   "parcels": [
+    "osaka.bayside.p0108"
+   ],
+   "area": 1554,
+   "frontage": 42,
+   "depth": 37,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0111",
+   "parcels": [
+    "osaka.bayside.p0111"
+   ],
+   "area": 2183,
+   "frontage": 37,
+   "depth": 59,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0112",
+   "parcels": [
+    "osaka.bayside.p0112"
+   ],
+   "area": 2295,
+   "frontage": 51,
+   "depth": 45,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0113",
+   "parcels": [
+    "osaka.bayside.p0113"
+   ],
+   "area": 2255,
+   "frontage": 55,
+   "depth": 41,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0114",
+   "parcels": [
+    "osaka.bayside.p0114"
+   ],
+   "area": 2475,
+   "frontage": 45,
+   "depth": 55,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0116",
+   "parcels": [
+    "osaka.bayside.p0116"
+   ],
+   "area": 1610,
+   "frontage": 46,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0117",
+   "parcels": [
+    "osaka.bayside.p0117"
+   ],
+   "area": 2350,
+   "frontage": 50,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0118",
+   "parcels": [
+    "osaka.bayside.p0118"
+   ],
+   "area": 1470,
+   "frontage": 42,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0120",
+   "parcels": [
+    "osaka.bayside.p0120"
+   ],
+   "area": 1645,
+   "frontage": 47,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0121",
+   "parcels": [
+    "osaka.bayside.p0121"
+   ],
+   "area": 1600,
+   "frontage": 40,
+   "depth": 40,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0122",
+   "parcels": [
+    "osaka.bayside.p0122"
+   ],
+   "area": 1829,
+   "frontage": 59,
+   "depth": 31,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0123",
+   "parcels": [
+    "osaka.bayside.p0123"
+   ],
+   "area": 1258,
+   "frontage": 37,
+   "depth": 34,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0124",
+   "parcels": [
+    "osaka.bayside.p0124"
+   ],
+   "area": 1786,
+   "frontage": 47,
+   "depth": 38,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0126",
+   "parcels": [
+    "osaka.bayside.p0126"
+   ],
+   "area": 1254,
+   "frontage": 38,
+   "depth": 33,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0128",
+   "parcels": [
+    "osaka.bayside.p0128"
+   ],
+   "area": 1271,
+   "frontage": 41,
+   "depth": 31,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0130",
+   "parcels": [
+    "osaka.bayside.p0130"
+   ],
+   "area": 1824,
+   "frontage": 38,
+   "depth": 48,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0131",
+   "parcels": [
+    "osaka.bayside.p0131"
+   ],
+   "area": 1968,
+   "frontage": 48,
+   "depth": 41,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0133",
+   "parcels": [
+    "osaka.bayside.p0133"
+   ],
+   "area": 1950,
+   "frontage": 39,
+   "depth": 50,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0134",
+   "parcels": [
+    "osaka.bayside.p0134"
+   ],
+   "area": 2460,
+   "frontage": 60,
+   "depth": 41,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0135",
+   "parcels": [
+    "osaka.bayside.p0135"
+   ],
+   "area": 2052,
+   "frontage": 57,
+   "depth": 36,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0137",
+   "parcels": [
+    "osaka.bayside.p0137"
+   ],
+   "area": 476,
+   "frontage": 34,
+   "depth": 14,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0138",
+   "parcels": [
+    "osaka.bayside.p0138"
+   ],
+   "area": 234,
+   "frontage": 18,
+   "depth": 13,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0140",
+   "parcels": [
+    "osaka.bayside.p0140"
+   ],
+   "area": 429,
+   "frontage": 33,
+   "depth": 13,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0142",
+   "parcels": [
+    "osaka.bayside.p0142"
+   ],
+   "area": 1435,
+   "frontage": 41,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0143",
+   "parcels": [
+    "osaka.bayside.p0143"
+   ],
+   "area": 893,
+   "frontage": 47,
+   "depth": 19,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0144",
+   "parcels": [
+    "osaka.bayside.p0144"
+   ],
+   "area": 1833,
+   "frontage": 39,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0147",
+   "parcels": [
+    "osaka.bayside.p0147"
+   ],
+   "area": 432,
+   "frontage": 24,
+   "depth": 18,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0151",
+   "parcels": [
+    "osaka.bayside.p0151"
+   ],
+   "area": 1325,
+   "frontage": 53,
+   "depth": 25,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0156",
+   "parcels": [
+    "osaka.bayside.p0156"
+   ],
+   "area": 1364,
+   "frontage": 31,
+   "depth": 44,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0157",
+   "parcels": [
+    "osaka.bayside.p0157"
+   ],
+   "area": 2050,
+   "frontage": 50,
+   "depth": 41,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0160",
+   "parcels": [
+    "osaka.bayside.p0160"
+   ],
+   "area": 1269,
+   "frontage": 27,
+   "depth": 47,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0163",
+   "parcels": [
+    "osaka.bayside.p0163"
+   ],
+   "area": 1820,
+   "frontage": 52,
+   "depth": 35,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0168",
+   "parcels": [
+    "osaka.bayside.p0168"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0170",
+   "parcels": [
+    "osaka.bayside.p0170"
+   ],
+   "area": 580,
+   "frontage": 29,
+   "depth": 20,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0174",
+   "parcels": [
+    "osaka.bayside.p0174"
+   ],
+   "area": 594,
+   "frontage": 27,
+   "depth": 22,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0178",
+   "parcels": [
+    "osaka.bayside.p0178"
+   ],
+   "area": 1300,
+   "frontage": 52,
+   "depth": 25,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0179",
+   "parcels": [
+    "osaka.bayside.p0179"
+   ],
+   "area": 2030,
+   "frontage": 35,
+   "depth": 58,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0182",
+   "parcels": [
+    "osaka.bayside.p0182"
+   ],
+   "area": 575,
+   "frontage": 23,
+   "depth": 25,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0186",
+   "parcels": [
+    "osaka.bayside.p0186"
+   ],
+   "area": 559,
+   "frontage": 43,
+   "depth": 13,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0189",
+   "parcels": [
+    "osaka.bayside.p0189"
+   ],
+   "area": 1518,
+   "frontage": 46,
+   "depth": 33,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0190",
+   "parcels": [
+    "osaka.bayside.p0190"
+   ],
+   "area": 1900,
+   "frontage": 38,
+   "depth": 50,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0191",
+   "parcels": [
+    "osaka.bayside.p0191"
+   ],
+   "area": 2050,
+   "frontage": 50,
+   "depth": 41,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0192",
+   "parcels": [
+    "osaka.bayside.p0192"
+   ],
+   "area": 945,
+   "frontage": 35,
+   "depth": 27,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0194",
+   "parcels": [
+    "osaka.bayside.p0194"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.p0197",
+   "parcels": [
+    "osaka.bayside.p0197"
+   ],
+   "area": 1647,
+   "frontage": 61,
+   "depth": 27,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "osaka.bayside.p0198",
+   "parcels": [
+    "osaka.bayside.p0198"
+   ],
+   "area": 522,
+   "frontage": 29,
+   "depth": 18,
+   "district": "bayside",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.bayside.r01",
+   "parcels": [
+    "osaka.bayside.r01"
+   ],
+   "area": 8800,
+   "frontage": 108,
+   "depth": 81.5,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r02",
+   "parcels": [
+    "osaka.bayside.r02"
+   ],
+   "area": 10405,
+   "frontage": 108,
+   "depth": 96.4,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r03",
+   "parcels": [
+    "osaka.bayside.r03"
+   ],
+   "area": 8909,
+   "frontage": 108,
+   "depth": 82.5,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r04",
+   "parcels": [
+    "osaka.bayside.r04"
+   ],
+   "area": 9593,
+   "frontage": 108,
+   "depth": 88.9,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r05",
+   "parcels": [
+    "osaka.bayside.r05"
+   ],
+   "area": 10002,
+   "frontage": 108,
+   "depth": 92.7,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r06",
+   "parcels": [
+    "osaka.bayside.r06"
+   ],
+   "area": 9422,
+   "frontage": 108,
+   "depth": 87.3,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r07",
+   "parcels": [
+    "osaka.bayside.r07"
+   ],
+   "area": 10927,
+   "frontage": 108,
+   "depth": 101.2,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r08",
+   "parcels": [
+    "osaka.bayside.r08"
+   ],
+   "area": 6635,
+   "frontage": 81.4,
+   "depth": 81.5,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r09",
+   "parcels": [
+    "osaka.bayside.r09"
+   ],
+   "area": 7846,
+   "frontage": 81.4,
+   "depth": 96.4,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r10",
+   "parcels": [
+    "osaka.bayside.r10"
+   ],
+   "area": 6718,
+   "frontage": 81.4,
+   "depth": 82.5,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r11",
+   "parcels": [
+    "osaka.bayside.r11"
+   ],
+   "area": 6592,
+   "frontage": 80.9,
+   "depth": 81.5,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r12",
+   "parcels": [
+    "osaka.bayside.r12"
+   ],
+   "area": 7542,
+   "frontage": 81.4,
+   "depth": 92.7,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r13",
+   "parcels": [
+    "osaka.bayside.r13"
+   ],
+   "area": 7104,
+   "frontage": 81.4,
+   "depth": 87.3,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.bayside.r14",
+   "parcels": [
+    "osaka.bayside.r14"
+   ],
+   "area": 8239,
+   "frontage": 81.4,
+   "depth": 101.2,
+   "district": "bayside",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "osaka.fukushima.p0001",
+   "parcels": [
+    "osaka.fukushima.p0001"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0004",
+   "parcels": [
+    "osaka.fukushima.p0004"
+   ],
+   "area": 448,
+   "frontage": 32,
+   "depth": 14,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0005",
+   "parcels": [
+    "osaka.fukushima.p0005"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0007",
+   "parcels": [
+    "osaka.fukushima.p0007"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0008",
+   "parcels": [
+    "osaka.fukushima.p0008"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0036",
+   "parcels": [
+    "osaka.fukushima.p0036"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0037",
+   "parcels": [
+    "osaka.fukushima.p0037"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0047",
+   "parcels": [
+    "osaka.fukushima.p0047"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0069",
+   "parcels": [
+    "osaka.fukushima.p0069"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0085",
+   "parcels": [
+    "osaka.fukushima.p0085"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0092",
+   "parcels": [
+    "osaka.fukushima.p0092"
+   ],
+   "area": 384,
+   "frontage": 32,
+   "depth": 12,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0125",
+   "parcels": [
+    "osaka.fukushima.p0125"
+   ],
+   "area": 1600,
+   "frontage": 50,
+   "depth": 32,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.fukushima.p0139",
+   "parcels": [
+    "osaka.fukushima.p0139"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0285",
+   "parcels": [
+    "osaka.fukushima.p0285"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0350",
+   "parcels": [
+    "osaka.fukushima.p0350"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0364",
+   "parcels": [
+    "osaka.fukushima.p0364"
+   ],
+   "area": 338,
+   "frontage": 26,
+   "depth": 13,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0388",
+   "parcels": [
+    "osaka.fukushima.p0388"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0422",
+   "parcels": [
+    "osaka.fukushima.p0422"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0426",
+   "parcels": [
+    "osaka.fukushima.p0426"
+   ],
+   "area": 377,
+   "frontage": 13,
+   "depth": 29,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.fukushima.p0432",
+   "parcels": [
+    "osaka.fukushima.p0432"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0006",
+   "parcels": [
+    "osaka.kitaku.p0006"
+   ],
+   "area": 675,
+   "frontage": 25,
+   "depth": 27,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0009",
+   "parcels": [
+    "osaka.kitaku.p0009"
+   ],
+   "area": 405,
+   "frontage": 15,
+   "depth": 27,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0010",
+   "parcels": [
+    "osaka.kitaku.p0010"
+   ],
+   "area": 378,
+   "frontage": 14,
+   "depth": 27,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0012",
+   "parcels": [
+    "osaka.kitaku.p0012"
+   ],
+   "area": 675,
+   "frontage": 25,
+   "depth": 27,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0023",
+   "parcels": [
+    "osaka.kitaku.p0023"
+   ],
+   "area": 338,
+   "frontage": 13,
+   "depth": 26,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0075",
+   "parcels": [
+    "osaka.kitaku.p0075"
+   ],
+   "area": 266,
+   "frontage": 19,
+   "depth": 14,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0081",
+   "parcels": [
+    "osaka.kitaku.p0081"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0082",
+   "parcels": [
+    "osaka.kitaku.p0082"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0089",
+   "parcels": [
+    "osaka.kitaku.p0089"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0107",
+   "parcels": [
+    "osaka.kitaku.p0107"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0117",
+   "parcels": [
+    "osaka.kitaku.p0117"
+   ],
+   "area": 228,
+   "frontage": 12,
+   "depth": 19,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0149",
+   "parcels": [
+    "osaka.kitaku.p0149"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0150",
+   "parcels": [
+    "osaka.kitaku.p0150"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0163",
+   "parcels": [
+    "osaka.kitaku.p0163"
+   ],
+   "area": 357,
+   "frontage": 17,
+   "depth": 21,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0165",
+   "parcels": [
+    "osaka.kitaku.p0165"
+   ],
+   "area": 441,
+   "frontage": 21,
+   "depth": 21,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0176",
+   "parcels": [
+    "osaka.kitaku.p0176"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0182",
+   "parcels": [
+    "osaka.kitaku.p0182"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0186",
+   "parcels": [
+    "osaka.kitaku.p0186"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0187",
+   "parcels": [
+    "osaka.kitaku.p0187"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0193",
+   "parcels": [
+    "osaka.kitaku.p0193"
+   ],
+   "area": 550,
+   "frontage": 25,
+   "depth": 22,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0223",
+   "parcels": [
+    "osaka.kitaku.p0223"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0227",
+   "parcels": [
+    "osaka.kitaku.p0227"
+   ],
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0228",
+   "parcels": [
+    "osaka.kitaku.p0228"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0230",
+   "parcels": [
+    "osaka.kitaku.p0230"
+   ],
+   "area": 403,
+   "frontage": 31,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0237",
+   "parcels": [
+    "osaka.kitaku.p0237"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0241",
+   "parcels": [
+    "osaka.kitaku.p0241"
+   ],
+   "area": 210,
+   "frontage": 14,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0243",
+   "parcels": [
+    "osaka.kitaku.p0243"
+   ],
+   "area": 342,
+   "frontage": 19,
+   "depth": 18,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0249",
+   "parcels": [
+    "osaka.kitaku.p0249"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0251",
+   "parcels": [
+    "osaka.kitaku.p0251"
+   ],
+   "area": 360,
+   "frontage": 20,
+   "depth": 18,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0258",
+   "parcels": [
+    "osaka.kitaku.p0258"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0286",
+   "parcels": [
+    "osaka.kitaku.p0286"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0288",
+   "parcels": [
+    "osaka.kitaku.p0288"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0308",
+   "parcels": [
+    "osaka.kitaku.p0308"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0316",
+   "parcels": [
+    "osaka.kitaku.p0316"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0318",
+   "parcels": [
+    "osaka.kitaku.p0318"
+   ],
+   "area": 312,
+   "frontage": 13,
+   "depth": 24,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0329",
+   "parcels": [
+    "osaka.kitaku.p0329"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0331",
+   "parcels": [
+    "osaka.kitaku.p0331"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0332",
+   "parcels": [
+    "osaka.kitaku.p0332"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0333",
+   "parcels": [
+    "osaka.kitaku.p0333"
+   ],
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0334",
+   "parcels": [
+    "osaka.kitaku.p0334"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0342",
+   "parcels": [
+    "osaka.kitaku.p0342"
+   ],
+   "area": 682,
+   "frontage": 31,
+   "depth": 22,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0345",
+   "parcels": [
+    "osaka.kitaku.p0345"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0362",
+   "parcels": [
+    "osaka.kitaku.p0362"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0368",
+   "parcels": [
+    "osaka.kitaku.p0368"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0369",
+   "parcels": [
+    "osaka.kitaku.p0369"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0376",
+   "parcels": [
+    "osaka.kitaku.p0376"
+   ],
+   "area": 224,
+   "frontage": 16,
+   "depth": 14,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0384",
+   "parcels": [
+    "osaka.kitaku.p0384"
+   ],
+   "area": 1400,
+   "frontage": 35,
+   "depth": 40,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0385",
+   "parcels": [
+    "osaka.kitaku.p0385"
+   ],
+   "area": 2226,
+   "frontage": 53,
+   "depth": 42,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0386",
+   "parcels": [
+    "osaka.kitaku.p0386"
+   ],
+   "area": 1305,
+   "frontage": 45,
+   "depth": 29,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0388",
+   "parcels": [
+    "osaka.kitaku.p0388"
+   ],
+   "area": 1470,
+   "frontage": 49,
+   "depth": 30,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.kitaku.p0392",
+   "parcels": [
+    "osaka.kitaku.p0392"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0393",
+   "parcels": [
+    "osaka.kitaku.p0393"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0398",
+   "parcels": [
+    "osaka.kitaku.p0398"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0399",
+   "parcels": [
+    "osaka.kitaku.p0399"
+   ],
+   "area": 240,
+   "frontage": 16,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0408",
+   "parcels": [
+    "osaka.kitaku.p0408"
+   ],
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0441",
+   "parcels": [
+    "osaka.kitaku.p0441"
+   ],
+   "area": 870,
+   "frontage": 30,
+   "depth": 29,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0450",
+   "parcels": [
+    "osaka.kitaku.p0450"
+   ],
+   "area": 285,
+   "frontage": 15,
+   "depth": 19,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.p0456",
+   "parcels": [
+    "osaka.kitaku.p0456"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.kitaku.r27",
+   "parcels": [
+    "osaka.kitaku.r27"
+   ],
+   "area": 9672,
+   "frontage": 108,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r28",
+   "parcels": [
+    "osaka.kitaku.r28"
+   ],
+   "area": 10453,
+   "frontage": 108,
+   "depth": 96.8,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r29",
+   "parcels": [
+    "osaka.kitaku.r29"
+   ],
+   "area": 9640,
+   "frontage": 108,
+   "depth": 89.3,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r30",
+   "parcels": [
+    "osaka.kitaku.r30"
+   ],
+   "area": 9669,
+   "frontage": 108,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r31",
+   "parcels": [
+    "osaka.kitaku.r31"
+   ],
+   "area": 7293,
+   "frontage": 81.4,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r32",
+   "parcels": [
+    "osaka.kitaku.r32"
+   ],
+   "area": 7063,
+   "frontage": 78.8,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r33",
+   "parcels": [
+    "osaka.kitaku.r33"
+   ],
+   "area": 7269,
+   "frontage": 81.4,
+   "depth": 89.3,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r34",
+   "parcels": [
+    "osaka.kitaku.r34"
+   ],
+   "area": 7291,
+   "frontage": 81.4,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r35",
+   "parcels": [
+    "osaka.kitaku.r35"
+   ],
+   "area": 7245,
+   "frontage": 80.9,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r36",
+   "parcels": [
+    "osaka.kitaku.r36"
+   ],
+   "area": 7829,
+   "frontage": 80.9,
+   "depth": 96.8,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r37",
+   "parcels": [
+    "osaka.kitaku.r37"
+   ],
+   "area": 7221,
+   "frontage": 80.9,
+   "depth": 89.3,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r38",
+   "parcels": [
+    "osaka.kitaku.r38"
+   ],
+   "area": 7242,
+   "frontage": 80.9,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r39",
+   "parcels": [
+    "osaka.kitaku.r39"
+   ],
+   "area": 8572,
+   "frontage": 95.7,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r40",
+   "parcels": [
+    "osaka.kitaku.r40"
+   ],
+   "area": 9264,
+   "frontage": 95.7,
+   "depth": 96.8,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r41",
+   "parcels": [
+    "osaka.kitaku.r41"
+   ],
+   "area": 8543,
+   "frontage": 95.7,
+   "depth": 89.3,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r42",
+   "parcels": [
+    "osaka.kitaku.r42"
+   ],
+   "area": 8569,
+   "frontage": 95.7,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r43",
+   "parcels": [
+    "osaka.kitaku.r43"
+   ],
+   "area": 8324,
+   "frontage": 92.9,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r44",
+   "parcels": [
+    "osaka.kitaku.r44"
+   ],
+   "area": 8996,
+   "frontage": 92.9,
+   "depth": 96.8,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r45",
+   "parcels": [
+    "osaka.kitaku.r45"
+   ],
+   "area": 8296,
+   "frontage": 92.9,
+   "depth": 89.3,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.kitaku.r46",
+   "parcels": [
+    "osaka.kitaku.r46"
+   ],
+   "area": 8321,
+   "frontage": 92.9,
+   "depth": 89.6,
+   "district": "kitaku",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "osaka.minami.p0027",
+   "parcels": [
+    "osaka.minami.p0027"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0049",
+   "parcels": [
+    "osaka.minami.p0049"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0051",
+   "parcels": [
+    "osaka.minami.p0051"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0052",
+   "parcels": [
+    "osaka.minami.p0052"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0057",
+   "parcels": [
+    "osaka.minami.p0057"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0061",
+   "parcels": [
+    "osaka.minami.p0061"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0064",
+   "parcels": [
+    "osaka.minami.p0064"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0065",
+   "parcels": [
+    "osaka.minami.p0065"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0067",
+   "parcels": [
+    "osaka.minami.p0067"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0068",
+   "parcels": [
+    "osaka.minami.p0068"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0069",
+   "parcels": [
+    "osaka.minami.p0069"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0070",
+   "parcels": [
+    "osaka.minami.p0070"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0073",
+   "parcels": [
+    "osaka.minami.p0073"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0090",
+   "parcels": [
+    "osaka.minami.p0090"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0113",
+   "parcels": [
+    "osaka.minami.p0113"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0131",
+   "parcels": [
+    "osaka.minami.p0131"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0163",
+   "parcels": [
+    "osaka.minami.p0163"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0172",
+   "parcels": [
+    "osaka.minami.p0172"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0186",
+   "parcels": [
+    "osaka.minami.p0186"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0192",
+   "parcels": [
+    "osaka.minami.p0192"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0211",
+   "parcels": [
+    "osaka.minami.p0211"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0216",
+   "parcels": [
+    "osaka.minami.p0216"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0219",
+   "parcels": [
+    "osaka.minami.p0219"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0239",
+   "parcels": [
+    "osaka.minami.p0239"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0242",
+   "parcels": [
+    "osaka.minami.p0242"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0245",
+   "parcels": [
+    "osaka.minami.p0245"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0247",
+   "parcels": [
+    "osaka.minami.p0247"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0277",
+   "parcels": [
+    "osaka.minami.p0277"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0321",
+   "parcels": [
+    "osaka.minami.p0321"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0336",
+   "parcels": [
+    "osaka.minami.p0336"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0355",
+   "parcels": [
+    "osaka.minami.p0355"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0373",
+   "parcels": [
+    "osaka.minami.p0373"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0390",
+   "parcels": [
+    "osaka.minami.p0390"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0430",
+   "parcels": [
+    "osaka.minami.p0430"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0434",
+   "parcels": [
+    "osaka.minami.p0434"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0436",
+   "parcels": [
+    "osaka.minami.p0436"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0437",
+   "parcels": [
+    "osaka.minami.p0437"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0458",
+   "parcels": [
+    "osaka.minami.p0458"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0489",
+   "parcels": [
+    "osaka.minami.p0489"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0513",
+   "parcels": [
+    "osaka.minami.p0513"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0526",
+   "parcels": [
+    "osaka.minami.p0526"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0534",
+   "parcels": [
+    "osaka.minami.p0534"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0539",
+   "parcels": [
+    "osaka.minami.p0539"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0540",
+   "parcels": [
+    "osaka.minami.p0540"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0544",
+   "parcels": [
+    "osaka.minami.p0544"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.minami.p0548",
+   "parcels": [
+    "osaka.minami.p0548"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.nakanoshima.p0003",
+   "parcels": [
+    "osaka.nakanoshima.p0003"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "nakanoshima",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.nakanoshima.p0007",
+   "parcels": [
+    "osaka.nakanoshima.p0007"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "nakanoshima",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.nakanoshima.p0011",
+   "parcels": [
+    "osaka.nakanoshima.p0011"
+   ],
+   "area": 240,
+   "frontage": 20,
+   "depth": 12,
+   "district": "nakanoshima",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.nakanoshima.p0019",
+   "parcels": [
+    "osaka.nakanoshima.p0019"
+   ],
+   "area": 195,
+   "frontage": 15,
+   "depth": 13,
+   "district": "nakanoshima",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.nakanoshima.p0020",
+   "parcels": [
+    "osaka.nakanoshima.p0020"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "nakanoshima",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.nakanoshima.p0038",
+   "parcels": [
+    "osaka.nakanoshima.p0038"
+   ],
+   "area": 195,
+   "frontage": 15,
+   "depth": 13,
+   "district": "nakanoshima",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.nakanoshima.p0039",
+   "parcels": [
+    "osaka.nakanoshima.p0039"
+   ],
+   "area": 520,
+   "frontage": 26,
+   "depth": 20,
+   "district": "nakanoshima",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0006",
+   "parcels": [
+    "osaka.semba.p0006"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0012",
+   "parcels": [
+    "osaka.semba.p0012"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0013",
+   "parcels": [
+    "osaka.semba.p0013"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0047",
+   "parcels": [
+    "osaka.semba.p0047"
+   ],
+   "area": 644,
+   "frontage": 28,
+   "depth": 23,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0071",
+   "parcels": [
+    "osaka.semba.p0071"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0125",
+   "parcels": [
+    "osaka.semba.p0125"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0139",
+   "parcels": [
+    "osaka.semba.p0139"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0146",
+   "parcels": [
+    "osaka.semba.p0146"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0147",
+   "parcels": [
+    "osaka.semba.p0147"
+   ],
+   "area": 390,
+   "frontage": 39,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0148",
+   "parcels": [
+    "osaka.semba.p0148"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0149",
+   "parcels": [
+    "osaka.semba.p0149"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0151",
+   "parcels": [
+    "osaka.semba.p0151"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0152",
+   "parcels": [
+    "osaka.semba.p0152"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0155",
+   "parcels": [
+    "osaka.semba.p0155"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0177",
+   "parcels": [
+    "osaka.semba.p0177"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0191",
+   "parcels": [
+    "osaka.semba.p0191"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0213",
+   "parcels": [
+    "osaka.semba.p0213"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0222",
+   "parcels": [
+    "osaka.semba.p0222"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.semba.p0224",
+   "parcels": [
+    "osaka.semba.p0224"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0032",
+   "parcels": [
+    "osaka.tenma.p0032"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0076",
+   "parcels": [
+    "osaka.tenma.p0076"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0096",
+   "parcels": [
+    "osaka.tenma.p0096"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0097",
+   "parcels": [
+    "osaka.tenma.p0097"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0115",
+   "parcels": [
+    "osaka.tenma.p0115"
+   ],
+   "area": 1640,
+   "frontage": 40,
+   "depth": 41,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.tenma.p0116",
+   "parcels": [
+    "osaka.tenma.p0116"
+   ],
+   "area": 1320,
+   "frontage": 44,
+   "depth": 30,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.tenma.p0156",
+   "parcels": [
+    "osaka.tenma.p0156"
+   ],
+   "area": 294,
+   "frontage": 21,
+   "depth": 14,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0175",
+   "parcels": [
+    "osaka.tenma.p0175"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0183",
+   "parcels": [
+    "osaka.tenma.p0183"
+   ],
+   "area": 312,
+   "frontage": 13,
+   "depth": 24,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0189",
+   "parcels": [
+    "osaka.tenma.p0189"
+   ],
+   "area": 1276,
+   "frontage": 44,
+   "depth": 29,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "osaka.tenma.p0205",
+   "parcels": [
+    "osaka.tenma.p0205"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0206",
+   "parcels": [
+    "osaka.tenma.p0206"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0292",
+   "parcels": [
+    "osaka.tenma.p0292"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0302",
+   "parcels": [
+    "osaka.tenma.p0302"
+   ],
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0320",
+   "parcels": [
+    "osaka.tenma.p0320"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0359",
+   "parcels": [
+    "osaka.tenma.p0359"
+   ],
+   "area": 294,
+   "frontage": 21,
+   "depth": 14,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0398",
+   "parcels": [
+    "osaka.tenma.p0398"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0417",
+   "parcels": [
+    "osaka.tenma.p0417"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0430",
+   "parcels": [
+    "osaka.tenma.p0430"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0436",
+   "parcels": [
+    "osaka.tenma.p0436"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0446",
+   "parcels": [
+    "osaka.tenma.p0446"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0448",
+   "parcels": [
+    "osaka.tenma.p0448"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0495",
+   "parcels": [
+    "osaka.tenma.p0495"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0529",
+   "parcels": [
+    "osaka.tenma.p0529"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0566",
+   "parcels": [
+    "osaka.tenma.p0566"
+   ],
+   "area": 338,
+   "frontage": 13,
+   "depth": 26,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0571",
+   "parcels": [
+    "osaka.tenma.p0571"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0593",
+   "parcels": [
+    "osaka.tenma.p0593"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0598",
+   "parcels": [
+    "osaka.tenma.p0598"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0599",
+   "parcels": [
+    "osaka.tenma.p0599"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0612",
+   "parcels": [
+    "osaka.tenma.p0612"
+   ],
+   "area": 286,
+   "frontage": 13,
+   "depth": 22,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.tenma.p0626",
+   "parcels": [
+    "osaka.tenma.p0626"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0024",
+   "parcels": [
+    "osaka.uemachi.p0024"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0026",
+   "parcels": [
+    "osaka.uemachi.p0026"
+   ],
+   "area": 300,
+   "frontage": 25,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0027",
+   "parcels": [
+    "osaka.uemachi.p0027"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0028",
+   "parcels": [
+    "osaka.uemachi.p0028"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0030",
+   "parcels": [
+    "osaka.uemachi.p0030"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0034",
+   "parcels": [
+    "osaka.uemachi.p0034"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0039",
+   "parcels": [
+    "osaka.uemachi.p0039"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0053",
+   "parcels": [
+    "osaka.uemachi.p0053"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0065",
+   "parcels": [
+    "osaka.uemachi.p0065"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0081",
+   "parcels": [
+    "osaka.uemachi.p0081"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0109",
+   "parcels": [
+    "osaka.uemachi.p0109"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0113",
+   "parcels": [
+    "osaka.uemachi.p0113"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0121",
+   "parcels": [
+    "osaka.uemachi.p0121"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0125",
+   "parcels": [
+    "osaka.uemachi.p0125"
+   ],
+   "area": 351,
+   "frontage": 13,
+   "depth": 27,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0163",
+   "parcels": [
+    "osaka.uemachi.p0163"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0199",
+   "parcels": [
+    "osaka.uemachi.p0199"
+   ],
+   "area": 336,
+   "frontage": 28,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0261",
+   "parcels": [
+    "osaka.uemachi.p0261"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0324",
+   "parcels": [
+    "osaka.uemachi.p0324"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0328",
+   "parcels": [
+    "osaka.uemachi.p0328"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0340",
+   "parcels": [
+    "osaka.uemachi.p0340"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0359",
+   "parcels": [
+    "osaka.uemachi.p0359"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0371",
+   "parcels": [
+    "osaka.uemachi.p0371"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0375",
+   "parcels": [
+    "osaka.uemachi.p0375"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0398",
+   "parcels": [
+    "osaka.uemachi.p0398"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0399",
+   "parcels": [
+    "osaka.uemachi.p0399"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0420",
+   "parcels": [
+    "osaka.uemachi.p0420"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0422",
+   "parcels": [
+    "osaka.uemachi.p0422"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0447",
+   "parcels": [
+    "osaka.uemachi.p0447"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0490",
+   "parcels": [
+    "osaka.uemachi.p0490"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0500",
+   "parcels": [
+    "osaka.uemachi.p0500"
+   ],
+   "area": 312,
+   "frontage": 26,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.uemachi.p0533",
+   "parcels": [
+    "osaka.uemachi.p0533"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "osaka.umeda.p0108",
+   "parcels": [
+    "osaka.umeda.p0108"
+   ],
+   "area": 480,
+   "frontage": 24,
+   "depth": 20,
+   "district": "umeda",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "set:osaka.fukushima.p0007+osaka.fukushima.p0008",
+   "parcels": [
+    "osaka.fukushima.p0007",
+    "osaka.fukushima.p0008"
+   ],
+   "area": 510,
+   "frontage": 51,
+   "depth": 10,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.fukushima.p0036+osaka.fukushima.p0037",
+   "parcels": [
+    "osaka.fukushima.p0036",
+    "osaka.fukushima.p0037"
+   ],
+   "area": 500,
+   "frontage": 50,
+   "depth": 10,
+   "district": "fukushima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.kitaku.p0009+osaka.kitaku.p0010",
+   "parcels": [
+    "osaka.kitaku.p0009",
+    "osaka.kitaku.p0010"
+   ],
+   "area": 783,
+   "frontage": 29,
+   "depth": 27,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.kitaku.p0149+osaka.kitaku.p0150",
+   "parcels": [
+    "osaka.kitaku.p0149",
+    "osaka.kitaku.p0150"
+   ],
+   "area": 611,
+   "frontage": 47,
+   "depth": 13,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.kitaku.p0227+osaka.kitaku.p0228",
+   "parcels": [
+    "osaka.kitaku.p0227",
+    "osaka.kitaku.p0228"
+   ],
+   "area": 735,
+   "frontage": 49,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.kitaku.p0331+osaka.kitaku.p0332",
+   "parcels": [
+    "osaka.kitaku.p0331",
+    "osaka.kitaku.p0332"
+   ],
+   "area": 705,
+   "frontage": 47,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.kitaku.p0332+osaka.kitaku.p0333",
+   "parcels": [
+    "osaka.kitaku.p0332",
+    "osaka.kitaku.p0333"
+   ],
+   "area": 765,
+   "frontage": 51,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.kitaku.p0333+osaka.kitaku.p0334",
+   "parcels": [
+    "osaka.kitaku.p0333",
+    "osaka.kitaku.p0334"
+   ],
+   "area": 735,
+   "frontage": 49,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.kitaku.p0398+osaka.kitaku.p0399",
+   "parcels": [
+    "osaka.kitaku.p0398",
+    "osaka.kitaku.p0399"
+   ],
+   "area": 585,
+   "frontage": 39,
+   "depth": 15,
+   "district": "kitaku",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0064+osaka.minami.p0065",
+   "parcels": [
+    "osaka.minami.p0064",
+    "osaka.minami.p0065"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0067+osaka.minami.p0068",
+   "parcels": [
+    "osaka.minami.p0067",
+    "osaka.minami.p0068"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0068+osaka.minami.p0069",
+   "parcels": [
+    "osaka.minami.p0068",
+    "osaka.minami.p0069"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0069+osaka.minami.p0070",
+   "parcels": [
+    "osaka.minami.p0069",
+    "osaka.minami.p0070"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0131+osaka.minami.p0172",
+   "parcels": [
+    "osaka.minami.p0131",
+    "osaka.minami.p0172"
+   ],
+   "area": 310,
+   "frontage": 31,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0211+osaka.minami.p0242",
+   "parcels": [
+    "osaka.minami.p0211",
+    "osaka.minami.p0242"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0245+osaka.minami.p0277",
+   "parcels": [
+    "osaka.minami.p0245",
+    "osaka.minami.p0277"
+   ],
+   "area": 420,
+   "frontage": 42,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0355+osaka.minami.p0390",
+   "parcels": [
+    "osaka.minami.p0355",
+    "osaka.minami.p0390"
+   ],
+   "area": 300,
+   "frontage": 30,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0436+osaka.minami.p0437",
+   "parcels": [
+    "osaka.minami.p0436",
+    "osaka.minami.p0437"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.minami.p0513+osaka.minami.p0548",
+   "parcels": [
+    "osaka.minami.p0513",
+    "osaka.minami.p0548"
+   ],
+   "area": 400,
+   "frontage": 40,
+   "depth": 10,
+   "district": "minami",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.semba.p0125+osaka.semba.p0155",
+   "parcels": [
+    "osaka.semba.p0125",
+    "osaka.semba.p0155"
+   ],
+   "area": 770,
+   "frontage": 70,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.semba.p0155+osaka.semba.p0177",
+   "parcels": [
+    "osaka.semba.p0155",
+    "osaka.semba.p0177"
+   ],
+   "area": 759,
+   "frontage": 69,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.semba.p0177+osaka.semba.p0191",
+   "parcels": [
+    "osaka.semba.p0177",
+    "osaka.semba.p0191"
+   ],
+   "area": 616,
+   "frontage": 56,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.semba.p0191+osaka.semba.p0213",
+   "parcels": [
+    "osaka.semba.p0191",
+    "osaka.semba.p0213"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "semba",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.tenma.p0205+osaka.tenma.p0206",
+   "parcels": [
+    "osaka.tenma.p0205",
+    "osaka.tenma.p0206"
+   ],
+   "area": 450,
+   "frontage": 45,
+   "depth": 10,
+   "district": "tenma",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.uemachi.p0026+osaka.uemachi.p0027",
+   "parcels": [
+    "osaka.uemachi.p0026",
+    "osaka.uemachi.p0027"
+   ],
+   "area": 564,
+   "frontage": 47,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:osaka.uemachi.p0027+osaka.uemachi.p0028",
+   "parcels": [
+    "osaka.uemachi.p0027",
+    "osaka.uemachi.p0028"
+   ],
+   "area": 552,
+   "frontage": 46,
+   "depth": 12,
+   "district": "uemachi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  }
+ ]
+}

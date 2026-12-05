@@ -32,6 +32,7 @@ const UNMAPPED = REV85_CITIES.find(c => !R.GAME_TO_MAP[c]);
    (L = { byDist: {district name: {type: n}}, tall: {district name: m}, river }; d(n) = byDist[n] || {}; docs/PHASE7.md §2 for each city's sources) */
 /* every Phase 7 city (cumulative: a later batch keeps the earlier batches' map, look and render checks) */
 const SYD_SITES = ['Lsyd0', 'Lsyd2']; /* rev85: Lsyd0 res, Lsyd1 res, Lsyd2 com (one res + the com, like Chicago) */
+const OSA_SITES = ['Losa0', 'Losa2']; /* rev85: Losa0 res, Losa1 res, Losa2 ind (one res + the ind) */
 const P7 = {
   chi: { map: 'chicago', name: 'シカゴ', layout: 'chicago-L1.0', sites: ['Lchi0', 'Lchi2'] /* rev85: com, res */, types: ['greystone', 'bungalow'], tier3: 46, drive: 'right',
     shots: { loop: { tx: 40, tz: 20, span: 420 }, rivernorth: { tx: 0, tz: -420, span: 480 }, lakefront: { tx: 600, tz: 0, span: 700, yaw: 3.3, pitch: 0.35 } },
@@ -63,9 +64,19 @@ const P7 = {
       return { pass: fi >= 150 && terTop[0] === 'filigree' && cbdT >= 8 && nsT >= 2 && tallCBD > 4 * tallTer && nsTop === 'house' && jp === 0 && !!L.river,
         title: 'シドニーらしさ：パディントン・サリー・ヒルズと東部の住宅地で一番多い型はフィリグリー様式のテラスハウス（150 以上）、CBD は超高層の集まり（8 以上、テラスハウスの地区のどの建物の 4 倍より高い）、橋の北のノース・シドニーにも高層（2 以上）、ノース・ショアで一番多い型は戸建て、日本の雑居ビル・コンビニなし、港（ポート・ジャクソン）あり（左側通行は S01）',
         data: { filigree: fi, terraceTop: terTop, cbdTowers: cbdT, northSydneyTowers: nsT, tallest: { cbd: tallCBD, terraces: tallTer }, northShoreTop: nsTop, northShoreHouses: nsHouses, japaneseTypes: jp, river: L.river } }; } },
+  osa: { map: 'osaka', name: '大阪', layout: 'osaka-L1.0', sites: OSA_SITES, types: ['zakkyo', 'konbini'] /* the shared Japanese kit (no kit of its own) */, tier3: 46, drive: 'left',
+    shots: { umeda: { tx: 20, tz: -440, span: 420 }, castle: { tx: 700, tz: -60, span: 420, yaw: 3.3, pitch: 0.35 }, minami: { tx: 60, tz: 450, span: 420 } },
+    look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
+      const UM = '梅田（キタ）', MI = 'ミナミ（心斎橋・難波）', SE = '船場・淀屋橋・本町', RES = ['天満・天神橋', '上町台地・天王寺', '北の住宅地（十三・淀川の南）'];
+      const umT = (d(UM).tower || 0) + (d(UM).twin || 0) + (d(UM).curved || 0), tallUm = L.tall[UM] || 0, tallLow = Math.max(...RES.slice(0, 2).concat([MI]).map(n => L.tall[n] || 0));
+      const miShops = sum([MI], 'commercial') + sum([MI], 'restaurant') + sum([MI], 'zakkyo'), miTop = (top([MI])[0] || [])[0], seTop = (top([SE])[0] || [])[0];
+      const resTop = RES.map(n => (top([n])[0] || [])[0]), jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0), castle = (L.landmarks || []).includes('osakaCastle');
+      return { pass: umT >= 15 && tallUm > 3 * tallLow && miShops >= 200 && miTop === 'commercial' && seTop === 'office' && resTop.every(k => k === 'house' || k === 'apartment') && jp >= 30 && castle && !!L.river,
+        title: '大阪らしさ：梅田は超高層の集まり（15 以上、天満・上町・ミナミのどの建物の 3 倍より高い）、ミナミで一番多い型は商店（商店・飲食店・雑居ビルで 200 以上）、船場で一番多い型はオフィス、天満・上町・北の住宅地で一番多い型は戸建てか集合住宅、日本の雑居ビル・コンビニあり（30 以上）、大阪城あり、川（堂島川・大川）あり（左側通行は S01）',
+        data: { umedaTowers: umT, tallest: { umeda: tallUm, low: tallLow }, minamiShops: miShops, minamiTop: miTop, sembaTop: seTop, residentialTop: resTop, japaneseTypes: jp, castle, river: L.river } }; } },
 };
 /* the cities this batch adds (batch-specific checks: S02's "earlier cities", the purchases of S04, S06, S09, S10) */
-const BATCH = ['syd'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
+const BATCH = ['osa'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
 /* ---------- the map alone ---------- */
 async function mapPage(browser, file, city) {
   const ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
@@ -81,6 +92,7 @@ const worldOf = p => p.evaluate(() => { const g = window.__city.gen, r = x => ty
   const look = { byDist: {}, tall: {}, river: null }; for (const b of g.buildings || []) { const d = look.byDist[b.district] || (look.byDist[b.district] = {}); d[b.kind] = (d[b.kind] || 0) + 1;
     const h = b.h || 0; if (h > (look.tall[b.district] || 0)) look.tall[b.district] = Math.round(h); }
   const pf = typeof CE !== "undefined" && CE.PROFILES[CityMap.getCity().cityId], rv = pf && pf.river; if (rv) look.river = { pts: (rv.pts || []).length, w: rv.w };
+  look.landmarks = (g.landmarks || []).filter(l => l.kind === 'landmark').map(l => l.id); /* the city's own landmarks (Osaka's castle, 7c) */
   return { world: out, look, check: window.__city.profileCheck, reserveErrors: g.reserveErrors, layout: CityMap.getCity().layoutVersion, cityId: CityMap.getCity().cityId, drive: g.drive, cands: CityMap.getDevCandidates() }; });
 const digest = w => Object.fromEntries(Object.entries(w).map(([k, v]) => [k, H(JSON.stringify(v)) + (Array.isArray(v) ? ' n=' + v.length : '')]));
 
