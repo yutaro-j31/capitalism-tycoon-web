@@ -1,0 +1,281 @@
+{
+ "section": "short",
+ "when": "2026-12-05T02:07:53.145Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "2f5b7dbaa1b8d145d51e6eba00b9afc658fa04fc6ce74490ae9d5bb5599c039c",
+ "mapSha": "59e975266d40043d6c29cdc2c3e61bf38d20a1634ede92f9e02909923413a00d",
+ "results": [
+  {
+   "id": "Q01",
+   "name": "ロンドンの地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的）・英国の素材 4 種が実際に建つ・左側通行",
+   "status": "成功",
+   "detail": {
+    "check": [],
+    "warnings": [],
+    "reserveErrors": [],
+    "tier3": 46,
+    "same": true,
+    "buildings": 2281,
+    "uk": {
+     "victorian": 772,
+     "georgian": 237,
+     "mansion": 62,
+     "slimtower": 20
+    },
+    "drive": "left",
+    "errs": []
+   }
+  },
+  {
+   "id": "Q03",
+   "name": "ロンドン 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）",
+   "status": "成功",
+   "detail": {
+    "layout": [
+     "london-L1.0",
+     "london-L1.0"
+    ],
+    "count": [
+     288,
+     288
+    ],
+    "same": true,
+    "byTier": [
+     175,
+     67,
+     46
+    ]
+   }
+  },
+  {
+   "id": "Q13",
+   "name": "ロンドンらしさ（データで確認）：連棟住宅は北・南の住宅地とイースト・エンドに、ジョージアン様式はブルームズベリー・メイフェア・ウエスト・エンドに、シティには細い超高層、カナリー・ワーフは超高層の集まりで一番高い、シティとカナリー・ワーフの連棟住宅は地区の境の混ざり（blend）だけ（その 2 地区の建物の 2% 未満）、日本の雑居ビル・コンビニなし、川（テムズ）あり",
+   "status": "成功",
+   "detail": {
+    "victorian": 563,
+    "georgian": 171,
+    "citySlimtower": 15,
+    "canaryTowers": 12,
+    "tallest": {
+     "canaryWharf": 248,
+     "westEndGeorgian": 34
+    },
+    "vicInCityOrCW": 3,
+    "cityAndCWBuildings": 162,
+    "japaneseTypes": 0,
+    "river": {
+     "pts": 18,
+     "w": 70
+    },
+    "note": "正確な街区配置は主張しない（docs/PHASE6C.md §2）"
+   }
+  },
+  {
+   "id": "Q14",
+   "name": "地域素材の型名は新しい名前だけ（共通・他都市の型を上書きしない、TYPE_EXTRA も重複なし・定義あり）",
+   "status": "成功",
+   "detail": {
+    "files": [
+     "assets-chicago.js",
+     "assets-common.js",
+     "assets-hk.js",
+     "assets-japan.js",
+     "assets-latam.js",
+     "assets-tokyo.js",
+     "assets-uk.js",
+     "assets-usa.js"
+    ],
+    "twice": [],
+    "extraTwice": [],
+    "extraUndefined": [],
+    "n": 48
+   }
+  }
+ ],
+ "extra": {
+  "lonWorld": {
+   "digest": {
+    "buildings": "8927c9d3f9bb25e8 n=2281",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "2a8993e1e4c8d9ec n=6846",
+    "cars": "bcc1086ac4176b84 n=1660",
+    "lamps": "c5c00443ef60d798 n=1360",
+    "signals": "47e794acd66fba3e n=600",
+    "lanes": "08d446125b67e226 n=132",
+    "busStops": "9764373a5c4e1ab0 n=36",
+    "stats": "749ad702017a33a9"
+   },
+   "types": {
+    "commercial": 214,
+    "georgian": 237,
+    "office": 184,
+    "parking": 168,
+    "restaurant": 63,
+    "historic": 9,
+    "slimtower": 20,
+    "exchange": 1,
+    "public": 3,
+    "victorian": 772,
+    "mansion": 62,
+    "apartment": 341,
+    "house": 92,
+    "bank": 3,
+    "construction": 20,
+    "yard": 19,
+    "factory": 7,
+    "warehouse": 34,
+    "tower": 7,
+    "condo": 24,
+    "hq": 1
+   },
+   "look": {
+    "byDist": {
+     "メイフェア": {
+      "commercial": 14,
+      "georgian": 46,
+      "office": 18,
+      "parking": 22,
+      "mansion": 5,
+      "restaurant": 4,
+      "victorian": 2
+     },
+     "ウエスト・エンド": {
+      "commercial": 27,
+      "georgian": 26,
+      "restaurant": 30,
+      "parking": 20,
+      "office": 9,
+      "victorian": 1
+     },
+     "シティ": {
+      "historic": 8,
+      "slimtower": 15,
+      "exchange": 1,
+      "public": 2,
+      "restaurant": 8,
+      "parking": 23,
+      "office": 35,
+      "bank": 3,
+      "commercial": 12,
+      "georgian": 1,
+      "house": 1
+     },
+     "サウスバンク": {
+      "commercial": 21,
+      "victorian": 43,
+      "office": 29,
+      "restaurant": 8,
+      "apartment": 29,
+      "parking": 21,
+      "public": 1,
+      "hq": 1
+     },
+     "ドックランズ": {
+      "apartment": 37,
+      "office": 14,
+      "victorian": 33,
+      "house": 12,
+      "georgian": 1,
+      "condo": 16,
+      "commercial": 8,
+      "parking": 2,
+      "warehouse": 2
+     },
+     "ブルームズベリー": {
+      "georgian": 99,
+      "office": 8,
+      "victorian": 41,
+      "house": 9,
+      "parking": 3,
+      "historic": 1,
+      "apartment": 2
+     },
+     "南ロンドンの住宅地": {
+      "apartment": 117,
+      "house": 28,
+      "victorian": 217,
+      "parking": 11,
+      "commercial": 52,
+      "mansion": 7,
+      "office": 7,
+      "georgian": 7,
+      "condo": 4,
+      "warehouse": 2,
+      "construction": 16
+     },
+     "イースト・エンド": {
+      "commercial": 33,
+      "victorian": 144,
+      "office": 21,
+      "apartment": 27,
+      "mansion": 6,
+      "house": 1,
+      "restaurant": 13,
+      "parking": 2
+     },
+     "北ロンドンの住宅地": {
+      "house": 4,
+      "apartment": 46,
+      "victorian": 202,
+      "mansion": 19,
+      "commercial": 29,
+      "construction": 4,
+      "parking": 14,
+      "georgian": 1,
+      "office": 1,
+      "yard": 1
+     },
+     "東ロンドンの工業地帯": {
+      "mansion": 3,
+      "yard": 18,
+      "factory": 7,
+      "apartment": 3,
+      "warehouse": 28,
+      "office": 23,
+      "commercial": 2,
+      "parking": 44
+     },
+     "ケンジントン・チェルシー": {
+      "apartment": 70,
+      "house": 36,
+      "victorian": 86,
+      "commercial": 15,
+      "georgian": 56,
+      "mansion": 22,
+      "parking": 5
+     },
+     "カナリー・ワーフ": {
+      "victorian": 3,
+      "tower": 7,
+      "office": 19,
+      "condo": 4,
+      "apartment": 10,
+      "slimtower": 5,
+      "warehouse": 2,
+      "house": 1,
+      "parking": 1,
+      "commercial": 1
+     }
+    },
+    "tall": {
+     "メイフェア": 30,
+     "ウエスト・エンド": 34,
+     "シティ": 178,
+     "サウスバンク": 102,
+     "ドックランズ": 125,
+     "ブルームズベリー": 26,
+     "南ロンドンの住宅地": 64,
+     "イースト・エンド": 41,
+     "北ロンドンの住宅地": 56,
+     "東ロンドンの工業地帯": 54,
+     "ケンジントン・チェルシー": 33,
+     "カナリー・ワーフ": 248
+    },
+    "river": {
+     "pts": 18,
+     "w": 70
+    }
+   }
+  }
+ }
+}
