@@ -18,11 +18,14 @@ const build = { map: sha(path.join(ROOT, 'dist/tokyo-city.html')), bridge: sha(p
 for (const [k, v] of Object.entries(build)) if (!v) { console.error('missing build input: ' + k + ' (set the environment as for the regression)'); process.exit(2); }
 /* the qa7 reporting calls: ok('Sxx', ...) / T('Sxx', ...) */
 const src = fs.readFileSync(path.join(ROOT, 'tests/qa7.js'), 'utf8'), N = [];
-const re = /\b(ok|T)\('(S\d\d)',\s*(['`])((?:[^\\]|\\.)*?)\3/g; let m;
+/* the title may be a literal or a concatenation of literals and data (e.g. GC.length + ' 都市…'): take the expression up to the first comma
+   outside a string; literals are kept, the rest is written … */
+const re = /\b(ok|T)\('(S\d\d)',\s*((?:[^,'`\n]|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)*)/g; let m;
+const titleOf = e => e.split(/('(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/).map(x => /^['`]/.test(x) ? x.slice(1, -1) : (x.replace(/[\s+]/g, '') ? '…' : '')).join('').replace(/\$\{[^}]*\}/g, '…');
 while ((m = re.exec(src))) { const id = m[2]; if (id === 'S99') continue;
   const line = src.slice(0, m.index).split('\n').length, text = src.slice(m.index, src.indexOf('\n', m.index));
   const prev = N.find(x => x.id === id); const a = { file: 'tests/qa7.js', line, sha256: h(text), text: text.slice(0, 400) };
-  if (prev) prev.assertion.push(a); else N.push({ suite: 'qa7', step: id === 'S08' ? 'qa7-long' : 'qa7', id, title: m[4].replace(/\$\{[^}]*\}/g, '…'), status: '成功', assertion: [a] }); }
+  if (prev) prev.assertion.push(a); else N.push({ suite: 'qa7', step: id === 'S08' ? 'qa7-long' : 'qa7', id, title: titleOf(m[3]), status: '成功', assertion: [a] }); }
 const want = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12', 'S13', 'S14'];
 const ids = N.map(x => x.id).sort(); if (ids.join() !== want.join()) { console.error('qa7 ids found: ' + ids.join()); process.exit(3); }
 const items = base.items.filter(x => x.suite !== 'qa7').map(x => Object.assign({}, x)).concat(N.sort((a, b) => a.id.localeCompare(b.id)));
