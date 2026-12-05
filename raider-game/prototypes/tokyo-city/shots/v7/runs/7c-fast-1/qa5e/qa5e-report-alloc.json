@@ -1,0 +1,439 @@
+{
+ "section": "alloc",
+ "when": "2026-12-05T09:53:04.276Z",
+ "adapter": "b0-3",
+ "results": [
+  {
+   "id": "E02",
+   "name": "層より優先帯：tier1の優先帯外（300㎡）とtier2の優先帯内（1,000㎡）ではtier2、tier3のみ・tier4のみでも配置、同点は低い層、不正な層は無視、候補順の反転で同じ結果（旧コードの再現を併記）",
+   "status": "成功",
+   "detail": {
+    "t1OutVsT2In": "b.t2.fit",
+    "reversed": "b.t2.fit",
+    "oldCode": [
+     "a.t1.small"
+    ],
+    "tier3Only": "c.t3.fit",
+    "oldTier3Only": "no-zone-candidate",
+    "tier4Only": "d.t4.fit",
+    "tieLowerTier": "y.t1",
+    "invalidTier": "unplaced:no-zone-candidate",
+    "bothInBand": "q.t3"
+   }
+  },
+  {
+   "id": "E02b",
+   "name": "決定論：同じ入力から同じ割当、候補の並び・経済の並びを反転・攪拌しても同じ（実データの全候補・東京の用地40件）",
+   "status": "成功",
+   "detail": {
+    "placed": 40,
+    "unplaced": 0,
+    "hash": "116cdf04b1c6cd5d"
+   }
+  },
+  {
+   "id": "E01",
+   "name": "旧候補（第1層60・第2層25）のID・区画・座標が前回と同一、第3層（予備区画、10件以上）は既存の区画と重ならず認識される、旧版で作った割当表を新版で開いても既存の配置は動かない（実データ6系列）",
+   "status": "成功",
+   "detail": {
+    "prevRef": "38c63a8",
+    "tier12Identical": true,
+    "tier1": 60,
+    "tier2": 25,
+    "tier3": 47,
+    "t3disjoint": true,
+    "moved": [],
+    "lost": [],
+    "gainedFromTier3": [],
+    "gainedOther": 0,
+    "candSet": "tokyo-C3"
+   }
+  },
+  {
+   "id": "E03",
+   "name": "Ltyo4/5/7/8 を個別に評価：4件とも優先帯（0.5〜2倍）の中、用途適合、接道あり、縦横比8以下。4件同時でも区画の重複なし",
+   "status": "成功",
+   "detail": {
+    "individually": {
+     "Ltyo4": {
+      "zone": "res",
+      "area": 3597,
+      "cand": "tokyo.tama.p0411",
+      "tier": 2,
+      "candArea": 4012,
+      "ratio": 1.115,
+      "inBand": true,
+      "frontage": 68,
+      "aspect": 1.15,
+      "candZone": "district:tama"
+     },
+     "Ltyo5": {
+      "zone": "res",
+      "area": 6800,
+      "cand": "tokyo.tama.r14",
+      "tier": 3,
+      "candArea": 6837,
+      "ratio": 1.005,
+      "inBand": true,
+      "frontage": 93.5,
+      "aspect": 1.28,
+      "candZone": "res"
+     },
+     "Ltyo7": {
+      "zone": "ind",
+      "area": 6395,
+      "cand": "tokyo.tama.r05",
+      "tier": 3,
+      "candArea": 6386,
+      "ratio": 0.999,
+      "inBand": true,
+      "frontage": 95.2,
+      "aspect": 1.42,
+      "candZone": "ind"
+     },
+     "Ltyo8": {
+      "zone": "res",
+      "area": 2788,
+      "cand": "tokyo.tama.p0378",
+      "tier": 1,
+      "candArea": 2516,
+      "ratio": 0.902,
+      "inBand": true,
+      "frontage": 37,
+      "aspect": 1.84,
+      "candZone": "district:tama"
+     }
+    },
+    "together": [
+     "site:Ltyo4@tokyo.tama.p0411",
+     "site:Ltyo5@tokyo.tama.r14",
+     "site:Ltyo7@tokyo.tama.r05",
+     "site:Ltyo8@tokyo.tama.p0378"
+    ],
+    "duplicates": []
+   }
+  },
+  {
+   "id": "E02c",
+   "name": "別都市の同じID・候補IDは東京に置かれない／別都市の割当表は拒否、未配置は確定イベントで空いた区画に再割当、読込後に候補を足すと既存は不動で未配置だけ新候補へ",
+   "status": "成功",
+   "detail": {
+    "otherCity": [
+     "site:Lnyc1:other-map-city"
+    ],
+    "otherTable": "table-city-mismatch",
+    "beforeRelease": [
+     "site:Ltyo2:pool-exhausted"
+    ],
+    "afterRelease": "only",
+    "afterAdd": [
+     "site:Ltyo1@old",
+     "site:Ltyo2@new"
+    ]
+   }
+  },
+  {
+   "id": "E02d",
+   "name": "大規模用地の枯渇（測定）：東京の用地列を先頭から保持し続ける最悪ケース（解放なし）。件数・用途別・第3層を小さい案件が使ったか",
+   "status": "成功",
+   "detail": [
+    {
+     "sites": 14,
+     "placed": 14,
+     "rate": 1,
+     "smallOnT3": 1,
+     "unplaced": 0
+    },
+    {
+     "sites": 28,
+     "placed": 28,
+     "rate": 1,
+     "smallOnT3": 1,
+     "unplaced": 0
+    },
+    {
+     "sites": 40,
+     "placed": 40,
+     "rate": 1,
+     "smallOnT3": 2,
+     "unplaced": 0
+    },
+    {
+     "sites": 55,
+     "placed": 55,
+     "rate": 1,
+     "smallOnT3": 4,
+     "unplaced": 0
+    },
+    {
+     "sites": 60,
+     "placed": 60,
+     "rate": 1,
+     "smallOnT3": 4,
+     "unplaced": 0
+    }
+   ]
+  }
+ ],
+ "extra": {
+  "exhaustion": [
+   {
+    "sites": 14,
+    "placed": 14,
+    "rate": 1,
+    "byZone": {
+     "res": {
+      "n": 8,
+      "placed": 8,
+      "big": 5,
+      "bigPlaced": 5
+     },
+     "com": {
+      "n": 3,
+      "placed": 3,
+      "big": 2,
+      "bigPlaced": 2
+     },
+     "ind": {
+      "n": 3,
+      "placed": 3,
+      "big": 2,
+      "bigPlaced": 2
+     }
+    },
+    "unplaced": [],
+    "smallSitesOnTier3": [
+     "site:Ltyo6(3193)@tokyo.minato.r08"
+    ],
+    "freeTier3": [
+     "tokyo.bay.r01:ind:4409",
+     "tokyo.bay.r02:ind:3216",
+     "tokyo.shitamachi.r10:com:3916",
+     "tokyo.tama.r04:ind:6041",
+     "tokyo.tama.r06:ind:9962",
+     "tokyo.tama.r07:ind:8281",
+     "tokyo.tama.r11:com:8428",
+     "tokyo.tama.r12:com:9396",
+     "tokyo.tama.r13:res:6567",
+     "tokyo.tama.r17:res:6471",
+     "tokyo.tama.r18:res:7972",
+     "tokyo.tama.r19:res:9590",
+     "tokyo.tama.r20:res:4903",
+     "tokyo.tama.r21:ind:8260",
+     "tokyo.tama.r22:ind:6721",
+     "tokyo.tama.r23:ind:8755",
+     "tokyo.tama.r24:com:6025",
+     "tokyo.tama.r25:com:10692",
+     "tokyo.tama.r26:res:8069",
+     "tokyo.tama.r27:res:8401",
+     "tokyo.tama.r28:res:7516",
+     "tokyo.tama.r29:res:6233",
+     "tokyo.tama.r30:res:7952",
+     "tokyo.tama.r31:res:8865",
+     "tokyo.tama.r32:res:7214",
+     "tokyo.tama.r34:res:4296",
+     "tokyo.tama.r35:com:8702",
+     "tokyo.tama.r36:ind:8584",
+     "tokyo.tama.r37:ind:8387",
+     "tokyo.tama.r38:res:8732",
+     "tokyo.tama.r39:res:7812",
+     "tokyo.tama.r40:res:6478",
+     "tokyo.tama.r41:res:8264",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r43:res:8533",
+     "tokyo.tama.r44:res:8210",
+     "tokyo.tama.r45:res:6681",
+     "tokyo.tama.r46:com:8231",
+     "tokyo.tama.r47:com:9902"
+    ]
+   },
+   {
+    "sites": 28,
+    "placed": 28,
+    "rate": 1,
+    "byZone": {
+     "res": {
+      "n": 14,
+      "placed": 14,
+      "big": 10,
+      "bigPlaced": 10
+     },
+     "com": {
+      "n": 7,
+      "placed": 7,
+      "big": 4,
+      "bigPlaced": 4
+     },
+     "ind": {
+      "n": 7,
+      "placed": 7,
+      "big": 6,
+      "bigPlaced": 6
+     }
+    },
+    "unplaced": [],
+    "smallSitesOnTier3": [
+     "site:Ltyo6(3193)@tokyo.minato.r08"
+    ],
+    "freeTier3": [
+     "tokyo.bay.r02:ind:3216",
+     "tokyo.tama.r06:ind:9962",
+     "tokyo.tama.r07:ind:8281",
+     "tokyo.tama.r11:com:8428",
+     "tokyo.tama.r12:com:9396",
+     "tokyo.tama.r13:res:6567",
+     "tokyo.tama.r17:res:6471",
+     "tokyo.tama.r18:res:7972",
+     "tokyo.tama.r19:res:9590",
+     "tokyo.tama.r23:ind:8755",
+     "tokyo.tama.r24:com:6025",
+     "tokyo.tama.r25:com:10692",
+     "tokyo.tama.r26:res:8069",
+     "tokyo.tama.r27:res:8401",
+     "tokyo.tama.r30:res:7952",
+     "tokyo.tama.r31:res:8865",
+     "tokyo.tama.r32:res:7214",
+     "tokyo.tama.r35:com:8702",
+     "tokyo.tama.r36:ind:8584",
+     "tokyo.tama.r37:ind:8387",
+     "tokyo.tama.r38:res:8732",
+     "tokyo.tama.r39:res:7812",
+     "tokyo.tama.r40:res:6478",
+     "tokyo.tama.r41:res:8264",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r43:res:8533",
+     "tokyo.tama.r44:res:8210",
+     "tokyo.tama.r47:com:9902"
+    ]
+   },
+   {
+    "sites": 40,
+    "placed": 40,
+    "rate": 1,
+    "byZone": {
+     "res": {
+      "n": 20,
+      "placed": 20,
+      "big": 15,
+      "bigPlaced": 15
+     },
+     "com": {
+      "n": 10,
+      "placed": 10,
+      "big": 6,
+      "bigPlaced": 6
+     },
+     "ind": {
+      "n": 10,
+      "placed": 10,
+      "big": 8,
+      "bigPlaced": 8
+     }
+    },
+    "unplaced": [],
+    "smallSitesOnTier3": [
+     "site:Ltyo6(3193)@tokyo.minato.r08",
+     "site:Ltyo39(3063)@tokyo.tama.r30"
+    ],
+    "freeTier3": [
+     "tokyo.tama.r06:ind:9962",
+     "tokyo.tama.r12:com:9396",
+     "tokyo.tama.r18:res:7972",
+     "tokyo.tama.r19:res:9590",
+     "tokyo.tama.r23:ind:8755",
+     "tokyo.tama.r25:com:10692",
+     "tokyo.tama.r26:res:8069",
+     "tokyo.tama.r27:res:8401",
+     "tokyo.tama.r31:res:8865",
+     "tokyo.tama.r35:com:8702",
+     "tokyo.tama.r36:ind:8584",
+     "tokyo.tama.r37:ind:8387",
+     "tokyo.tama.r38:res:8732",
+     "tokyo.tama.r41:res:8264",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r43:res:8533",
+     "tokyo.tama.r44:res:8210",
+     "tokyo.tama.r47:com:9902"
+    ]
+   },
+   {
+    "sites": 55,
+    "placed": 55,
+    "rate": 1,
+    "byZone": {
+     "res": {
+      "n": 28,
+      "placed": 28,
+      "big": 20,
+      "bigPlaced": 20
+     },
+     "com": {
+      "n": 13,
+      "placed": 13,
+      "big": 8,
+      "bigPlaced": 8
+     },
+     "ind": {
+      "n": 14,
+      "placed": 14,
+      "big": 11,
+      "bigPlaced": 11
+     }
+    },
+    "unplaced": [],
+    "smallSitesOnTier3": [
+     "site:Ltyo6(3193)@tokyo.minato.r08",
+     "site:Ltyo39(3063)@tokyo.tama.r30",
+     "site:Ltyo48(2796)@tokyo.tama.r41",
+     "site:Ltyo52(2857)@tokyo.tama.r43"
+    ],
+    "freeTier3": [
+     "tokyo.tama.r06:ind:9962",
+     "tokyo.tama.r12:com:9396",
+     "tokyo.tama.r19:res:9590",
+     "tokyo.tama.r25:com:10692",
+     "tokyo.tama.r31:res:8865",
+     "tokyo.tama.r42:res:9213",
+     "tokyo.tama.r47:com:9902"
+    ]
+   },
+   {
+    "sites": 60,
+    "placed": 60,
+    "rate": 1,
+    "byZone": {
+     "res": {
+      "n": 30,
+      "placed": 30,
+      "big": 22,
+      "bigPlaced": 22
+     },
+     "com": {
+      "n": 15,
+      "placed": 15,
+      "big": 10,
+      "bigPlaced": 10
+     },
+     "ind": {
+      "n": 15,
+      "placed": 15,
+      "big": 12,
+      "bigPlaced": 12
+     }
+    },
+    "unplaced": [],
+    "smallSitesOnTier3": [
+     "site:Ltyo6(3193)@tokyo.minato.r08",
+     "site:Ltyo39(3063)@tokyo.tama.r30",
+     "site:Ltyo48(2796)@tokyo.tama.r41",
+     "site:Ltyo52(2857)@tokyo.tama.r43"
+    ],
+    "freeTier3": [
+     "tokyo.tama.r19:res:9590",
+     "tokyo.tama.r25:com:10692",
+     "tokyo.tama.r47:com:9902"
+    ]
+   }
+  ]
+ }
+}
