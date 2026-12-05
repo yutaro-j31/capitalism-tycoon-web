@@ -1,0 +1,4530 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout sapporo-L1.0); Phase 7d first Sapporo set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-sapporo.js reserveSites)",
+ "layoutVersion": "sapporo-L1.0",
+ "candSet": "sapporo-C1",
+ "candidates": [
+  {
+   "id": "chain:sapporo.maruyama.p0006+sapporo.maruyama.p0007+sapporo.maruyama.p0008",
+   "parcels": [
+    "sapporo.maruyama.p0006",
+    "sapporo.maruyama.p0007",
+    "sapporo.maruyama.p0008"
+   ],
+   "area": 944,
+   "frontage": 59,
+   "depth": 16,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0013+sapporo.maruyama.p0014+sapporo.maruyama.p0015",
+   "parcels": [
+    "sapporo.maruyama.p0013",
+    "sapporo.maruyama.p0014",
+    "sapporo.maruyama.p0015"
+   ],
+   "area": 1003,
+   "frontage": 59,
+   "depth": 17,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0055+sapporo.maruyama.p0056+sapporo.maruyama.p0057",
+   "parcels": [
+    "sapporo.maruyama.p0055",
+    "sapporo.maruyama.p0056",
+    "sapporo.maruyama.p0057"
+   ],
+   "area": 1500,
+   "frontage": 60,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0216+sapporo.maruyama.p0212+sapporo.maruyama.p0201",
+   "parcels": [
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212",
+    "sapporo.maruyama.p0201"
+   ],
+   "area": 1550,
+   "frontage": 62,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212",
+   "parcels": [
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212"
+   ],
+   "area": 1350,
+   "frontage": 54,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212+sapporo.maruyama.p0201",
+   "parcels": [
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212",
+    "sapporo.maruyama.p0201"
+   ],
+   "area": 2000,
+   "frontage": 80,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216",
+   "parcels": [
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216"
+   ],
+   "area": 1200,
+   "frontage": 48,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212",
+   "parcels": [
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212"
+   ],
+   "area": 1775,
+   "frontage": 71,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212+sapporo.maruyama.p0201",
+   "parcels": [
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212",
+    "sapporo.maruyama.p0201"
+   ],
+   "area": 2425,
+   "frontage": 97,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231",
+   "parcels": [
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231"
+   ],
+   "area": 1275,
+   "frontage": 51,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216",
+   "parcels": [
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216"
+   ],
+   "area": 1600,
+   "frontage": 64,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212",
+   "parcels": [
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212"
+   ],
+   "area": 2175,
+   "frontage": 87,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212+sapporo.maruyama.p0201",
+   "parcels": [
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212",
+    "sapporo.maruyama.p0201"
+   ],
+   "area": 2825,
+   "frontage": 113,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234",
+   "parcels": [
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234"
+   ],
+   "area": 1375,
+   "frontage": 55,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231",
+   "parcels": [
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231"
+   ],
+   "area": 1825,
+   "frontage": 73,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216",
+   "parcels": [
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216"
+   ],
+   "area": 2150,
+   "frontage": 86,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212",
+   "parcels": [
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212"
+   ],
+   "area": 2725,
+   "frontage": 109,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212+sapporo.maruyama.p0201",
+   "parcels": [
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212",
+    "sapporo.maruyama.p0201"
+   ],
+   "area": 3375,
+   "frontage": 135,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244",
+   "parcels": [
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244"
+   ],
+   "area": 1625,
+   "frontage": 65,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234",
+   "parcels": [
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234"
+   ],
+   "area": 2050,
+   "frontage": 82,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231",
+   "parcels": [
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231"
+   ],
+   "area": 2500,
+   "frontage": 100,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216",
+   "parcels": [
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216"
+   ],
+   "area": 2825,
+   "frontage": 113,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212",
+   "parcels": [
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212"
+   ],
+   "area": 3400,
+   "frontage": 136,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212+sapporo.maruyama.p0201",
+   "parcels": [
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212",
+    "sapporo.maruyama.p0201"
+   ],
+   "area": 4050,
+   "frontage": 162,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0275+sapporo.maruyama.p0266+sapporo.maruyama.p0256",
+   "parcels": [
+    "sapporo.maruyama.p0275",
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256"
+   ],
+   "area": 1675,
+   "frontage": 67,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0275+sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244",
+   "parcels": [
+    "sapporo.maruyama.p0275",
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244"
+   ],
+   "area": 2075,
+   "frontage": 83,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0275+sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234",
+   "parcels": [
+    "sapporo.maruyama.p0275",
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234"
+   ],
+   "area": 2500,
+   "frontage": 100,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0275+sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231",
+   "parcels": [
+    "sapporo.maruyama.p0275",
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231"
+   ],
+   "area": 2950,
+   "frontage": 118,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0275+sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216",
+   "parcels": [
+    "sapporo.maruyama.p0275",
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216"
+   ],
+   "area": 3275,
+   "frontage": 131,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0275+sapporo.maruyama.p0266+sapporo.maruyama.p0256+sapporo.maruyama.p0244+sapporo.maruyama.p0234+sapporo.maruyama.p0231+sapporo.maruyama.p0216+sapporo.maruyama.p0212",
+   "parcels": [
+    "sapporo.maruyama.p0275",
+    "sapporo.maruyama.p0266",
+    "sapporo.maruyama.p0256",
+    "sapporo.maruyama.p0244",
+    "sapporo.maruyama.p0234",
+    "sapporo.maruyama.p0231",
+    "sapporo.maruyama.p0216",
+    "sapporo.maruyama.p0212"
+   ],
+   "area": 3850,
+   "frontage": 154,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0350+sapporo.maruyama.p0351+sapporo.maruyama.p0352",
+   "parcels": [
+    "sapporo.maruyama.p0350",
+    "sapporo.maruyama.p0351",
+    "sapporo.maruyama.p0352"
+   ],
+   "area": 1050,
+   "frontage": 50,
+   "depth": 21,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0350+sapporo.maruyama.p0351+sapporo.maruyama.p0352+sapporo.maruyama.p0353",
+   "parcels": [
+    "sapporo.maruyama.p0350",
+    "sapporo.maruyama.p0351",
+    "sapporo.maruyama.p0352",
+    "sapporo.maruyama.p0353"
+   ],
+   "area": 1575,
+   "frontage": 75,
+   "depth": 21,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0351+sapporo.maruyama.p0352+sapporo.maruyama.p0353",
+   "parcels": [
+    "sapporo.maruyama.p0351",
+    "sapporo.maruyama.p0352",
+    "sapporo.maruyama.p0353"
+   ],
+   "area": 1218,
+   "frontage": 58,
+   "depth": 21,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0479+sapporo.maruyama.p0480+sapporo.maruyama.p0481",
+   "parcels": [
+    "sapporo.maruyama.p0479",
+    "sapporo.maruyama.p0480",
+    "sapporo.maruyama.p0481"
+   ],
+   "area": 658,
+   "frontage": 47,
+   "depth": 14,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0509+sapporo.maruyama.p0510+sapporo.maruyama.p0511",
+   "parcels": [
+    "sapporo.maruyama.p0509",
+    "sapporo.maruyama.p0510",
+    "sapporo.maruyama.p0511"
+   ],
+   "area": 1272,
+   "frontage": 53,
+   "depth": 24,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0509+sapporo.maruyama.p0510+sapporo.maruyama.p0511+sapporo.maruyama.p0512",
+   "parcels": [
+    "sapporo.maruyama.p0509",
+    "sapporo.maruyama.p0510",
+    "sapporo.maruyama.p0511",
+    "sapporo.maruyama.p0512"
+   ],
+   "area": 1728,
+   "frontage": 72,
+   "depth": 24,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0510+sapporo.maruyama.p0511+sapporo.maruyama.p0512",
+   "parcels": [
+    "sapporo.maruyama.p0510",
+    "sapporo.maruyama.p0511",
+    "sapporo.maruyama.p0512"
+   ],
+   "area": 1248,
+   "frontage": 52,
+   "depth": 24,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0525+sapporo.maruyama.p0526+sapporo.maruyama.p0527",
+   "parcels": [
+    "sapporo.maruyama.p0525",
+    "sapporo.maruyama.p0526",
+    "sapporo.maruyama.p0527"
+   ],
+   "area": 1375,
+   "frontage": 55,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0525+sapporo.maruyama.p0526+sapporo.maruyama.p0527+sapporo.maruyama.p0528",
+   "parcels": [
+    "sapporo.maruyama.p0525",
+    "sapporo.maruyama.p0526",
+    "sapporo.maruyama.p0527",
+    "sapporo.maruyama.p0528"
+   ],
+   "area": 1800,
+   "frontage": 72,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.maruyama.p0526+sapporo.maruyama.p0527+sapporo.maruyama.p0528",
+   "parcels": [
+    "sapporo.maruyama.p0526",
+    "sapporo.maruyama.p0527",
+    "sapporo.maruyama.p0528"
+   ],
+   "area": 1375,
+   "frontage": 55,
+   "depth": 25,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p0127+sapporo.saphigashi.p0126+sapporo.saphigashi.p0125",
+   "parcels": [
+    "sapporo.saphigashi.p0127",
+    "sapporo.saphigashi.p0126",
+    "sapporo.saphigashi.p0125"
+   ],
+   "area": 510,
+   "frontage": 51,
+   "depth": 10,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p0250+sapporo.saphigashi.p0249+sapporo.saphigashi.p0248",
+   "parcels": [
+    "sapporo.saphigashi.p0250",
+    "sapporo.saphigashi.p0249",
+    "sapporo.saphigashi.p0248"
+   ],
+   "area": 1280,
+   "frontage": 64,
+   "depth": 20,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p0909+sapporo.saphigashi.p0881+sapporo.saphigashi.p0865",
+   "parcels": [
+    "sapporo.saphigashi.p0909",
+    "sapporo.saphigashi.p0881",
+    "sapporo.saphigashi.p0865"
+   ],
+   "area": 552,
+   "frontage": 46,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p1020+sapporo.saphigashi.p1021+sapporo.saphigashi.p1022",
+   "parcels": [
+    "sapporo.saphigashi.p1020",
+    "sapporo.saphigashi.p1021",
+    "sapporo.saphigashi.p1022"
+   ],
+   "area": 1625,
+   "frontage": 65,
+   "depth": 25,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p1020+sapporo.saphigashi.p1021+sapporo.saphigashi.p1022+sapporo.saphigashi.p1023",
+   "parcels": [
+    "sapporo.saphigashi.p1020",
+    "sapporo.saphigashi.p1021",
+    "sapporo.saphigashi.p1022",
+    "sapporo.saphigashi.p1023"
+   ],
+   "area": 2175,
+   "frontage": 87,
+   "depth": 25,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p1021+sapporo.saphigashi.p1022+sapporo.saphigashi.p1023",
+   "parcels": [
+    "sapporo.saphigashi.p1021",
+    "sapporo.saphigashi.p1022",
+    "sapporo.saphigashi.p1023"
+   ],
+   "area": 1725,
+   "frontage": 69,
+   "depth": 25,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p1145+sapporo.saphigashi.p1146+sapporo.saphigashi.p1147",
+   "parcels": [
+    "sapporo.saphigashi.p1145",
+    "sapporo.saphigashi.p1146",
+    "sapporo.saphigashi.p1147"
+   ],
+   "area": 1360,
+   "frontage": 85,
+   "depth": 16,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p1192+sapporo.saphigashi.p1165+sapporo.saphigashi.p1142",
+   "parcels": [
+    "sapporo.saphigashi.p1192",
+    "sapporo.saphigashi.p1165",
+    "sapporo.saphigashi.p1142"
+   ],
+   "area": 1400,
+   "frontage": 70,
+   "depth": 20,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.saphigashi.p1226+sapporo.saphigashi.p1227+sapporo.saphigashi.p1228",
+   "parcels": [
+    "sapporo.saphigashi.p1226",
+    "sapporo.saphigashi.p1227",
+    "sapporo.saphigashi.p1228"
+   ],
+   "area": 2178,
+   "frontage": 66,
+   "depth": 33,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.sapkita.p0011+sapporo.sapkita.p0012+sapporo.sapkita.p0013",
+   "parcels": [
+    "sapporo.sapkita.p0011",
+    "sapporo.sapkita.p0012",
+    "sapporo.sapkita.p0013"
+   ],
+   "area": 1800,
+   "frontage": 72,
+   "depth": 25,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sapporo.sapnaebo.p0009+sapporo.sapnaebo.p0010+sapporo.sapnaebo.p0011",
+   "parcels": [
+    "sapporo.sapnaebo.p0009",
+    "sapporo.sapnaebo.p0010",
+    "sapporo.sapnaebo.p0011"
+   ],
+   "area": 5831,
+   "frontage": 119,
+   "depth": 49,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.maruyama.p0004",
+   "parcels": [
+    "sapporo.maruyama.p0004"
+   ],
+   "area": 304,
+   "frontage": 16,
+   "depth": 19,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0044",
+   "parcels": [
+    "sapporo.maruyama.p0044"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0049",
+   "parcels": [
+    "sapporo.maruyama.p0049"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0053",
+   "parcels": [
+    "sapporo.maruyama.p0053"
+   ],
+   "area": 247,
+   "frontage": 13,
+   "depth": 19,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0090",
+   "parcels": [
+    "sapporo.maruyama.p0090"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0107",
+   "parcels": [
+    "sapporo.maruyama.p0107"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0134",
+   "parcels": [
+    "sapporo.maruyama.p0134"
+   ],
+   "area": 336,
+   "frontage": 12,
+   "depth": 28,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0139",
+   "parcels": [
+    "sapporo.maruyama.p0139"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0143",
+   "parcels": [
+    "sapporo.maruyama.p0143"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0173",
+   "parcels": [
+    "sapporo.maruyama.p0173"
+   ],
+   "area": 300,
+   "frontage": 25,
+   "depth": 12,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0174",
+   "parcels": [
+    "sapporo.maruyama.p0174"
+   ],
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0175",
+   "parcels": [
+    "sapporo.maruyama.p0175"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0179",
+   "parcels": [
+    "sapporo.maruyama.p0179"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0192",
+   "parcels": [
+    "sapporo.maruyama.p0192"
+   ],
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0202",
+   "parcels": [
+    "sapporo.maruyama.p0202"
+   ],
+   "area": 324,
+   "frontage": 27,
+   "depth": 12,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0238",
+   "parcels": [
+    "sapporo.maruyama.p0238"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0239",
+   "parcels": [
+    "sapporo.maruyama.p0239"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0246",
+   "parcels": [
+    "sapporo.maruyama.p0246"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0267",
+   "parcels": [
+    "sapporo.maruyama.p0267"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0287",
+   "parcels": [
+    "sapporo.maruyama.p0287"
+   ],
+   "area": 350,
+   "frontage": 25,
+   "depth": 14,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0289",
+   "parcels": [
+    "sapporo.maruyama.p0289"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0305",
+   "parcels": [
+    "sapporo.maruyama.p0305"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0313",
+   "parcels": [
+    "sapporo.maruyama.p0313"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0361",
+   "parcels": [
+    "sapporo.maruyama.p0361"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0371",
+   "parcels": [
+    "sapporo.maruyama.p0371"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0375",
+   "parcels": [
+    "sapporo.maruyama.p0375"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0377",
+   "parcels": [
+    "sapporo.maruyama.p0377"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0385",
+   "parcels": [
+    "sapporo.maruyama.p0385"
+   ],
+   "area": 405,
+   "frontage": 27,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0393",
+   "parcels": [
+    "sapporo.maruyama.p0393"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0396",
+   "parcels": [
+    "sapporo.maruyama.p0396"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0403",
+   "parcels": [
+    "sapporo.maruyama.p0403"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0416",
+   "parcels": [
+    "sapporo.maruyama.p0416"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0417",
+   "parcels": [
+    "sapporo.maruyama.p0417"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0434",
+   "parcels": [
+    "sapporo.maruyama.p0434"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0448",
+   "parcels": [
+    "sapporo.maruyama.p0448"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0456",
+   "parcels": [
+    "sapporo.maruyama.p0456"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0462",
+   "parcels": [
+    "sapporo.maruyama.p0462"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0476",
+   "parcels": [
+    "sapporo.maruyama.p0476"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0482",
+   "parcels": [
+    "sapporo.maruyama.p0482"
+   ],
+   "area": 322,
+   "frontage": 23,
+   "depth": 14,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.maruyama.p0524",
+   "parcels": [
+    "sapporo.maruyama.p0524"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0033",
+   "parcels": [
+    "sapporo.nakajima.p0033"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0041",
+   "parcels": [
+    "sapporo.nakajima.p0041"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0044",
+   "parcels": [
+    "sapporo.nakajima.p0044"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0047",
+   "parcels": [
+    "sapporo.nakajima.p0047"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0058",
+   "parcels": [
+    "sapporo.nakajima.p0058"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0071",
+   "parcels": [
+    "sapporo.nakajima.p0071"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0085",
+   "parcels": [
+    "sapporo.nakajima.p0085"
+   ],
+   "area": 420,
+   "frontage": 28,
+   "depth": 15,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0162",
+   "parcels": [
+    "sapporo.nakajima.p0162"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0174",
+   "parcels": [
+    "sapporo.nakajima.p0174"
+   ],
+   "area": 350,
+   "frontage": 25,
+   "depth": 14,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0177",
+   "parcels": [
+    "sapporo.nakajima.p0177"
+   ],
+   "area": 225,
+   "frontage": 9,
+   "depth": 25,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0183",
+   "parcels": [
+    "sapporo.nakajima.p0183"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0253",
+   "parcels": [
+    "sapporo.nakajima.p0253"
+   ],
+   "area": 364,
+   "frontage": 13,
+   "depth": 28,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0277",
+   "parcels": [
+    "sapporo.nakajima.p0277"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.p0334",
+   "parcels": [
+    "sapporo.nakajima.p0334"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "nakajima",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.nakajima.r15",
+   "parcels": [
+    "sapporo.nakajima.r15"
+   ],
+   "area": 10291,
+   "frontage": 105.5,
+   "depth": 97.5,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r16",
+   "parcels": [
+    "sapporo.nakajima.r16"
+   ],
+   "area": 8303,
+   "frontage": 105.5,
+   "depth": 78.7,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r17",
+   "parcels": [
+    "sapporo.nakajima.r17"
+   ],
+   "area": 9258,
+   "frontage": 94.9,
+   "depth": 97.5,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r18",
+   "parcels": [
+    "sapporo.nakajima.r18"
+   ],
+   "area": 8589,
+   "frontage": 88,
+   "depth": 97.5,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r19",
+   "parcels": [
+    "sapporo.nakajima.r19"
+   ],
+   "area": 6929,
+   "frontage": 88,
+   "depth": 78.7,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r20",
+   "parcels": [
+    "sapporo.nakajima.r20"
+   ],
+   "area": 8139,
+   "frontage": 88,
+   "depth": 92.4,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r21",
+   "parcels": [
+    "sapporo.nakajima.r21"
+   ],
+   "area": 8959,
+   "frontage": 91.8,
+   "depth": 97.5,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r22",
+   "parcels": [
+    "sapporo.nakajima.r22"
+   ],
+   "area": 7228,
+   "frontage": 91.8,
+   "depth": 78.7,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r23",
+   "parcels": [
+    "sapporo.nakajima.r23"
+   ],
+   "area": 8490,
+   "frontage": 91.8,
+   "depth": 92.4,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r24",
+   "parcels": [
+    "sapporo.nakajima.r24"
+   ],
+   "area": 6765,
+   "frontage": 69.3,
+   "depth": 97.5,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r25",
+   "parcels": [
+    "sapporo.nakajima.r25"
+   ],
+   "area": 5458,
+   "frontage": 69.3,
+   "depth": 78.7,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.nakajima.r26",
+   "parcels": [
+    "sapporo.nakajima.r26"
+   ],
+   "area": 6411,
+   "frontage": 69.3,
+   "depth": 92.4,
+   "district": "nakajima",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapekimae.p0008",
+   "parcels": [
+    "sapporo.sapekimae.p0008"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "sapekimae",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapekimae.p0034",
+   "parcels": [
+    "sapporo.sapekimae.p0034"
+   ],
+   "area": 2832,
+   "frontage": 59,
+   "depth": 48,
+   "district": "sapekimae",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapekimae.p0036",
+   "parcels": [
+    "sapporo.sapekimae.p0036"
+   ],
+   "area": 1728,
+   "frontage": 36,
+   "depth": 48,
+   "district": "sapekimae",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapekimae.p0064",
+   "parcels": [
+    "sapporo.sapekimae.p0064"
+   ],
+   "area": 2592,
+   "frontage": 54,
+   "depth": 48,
+   "district": "sapekimae",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapekimae.p0077",
+   "parcels": [
+    "sapporo.sapekimae.p0077"
+   ],
+   "area": 780,
+   "frontage": 60,
+   "depth": 13,
+   "district": "sapekimae",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapekimae.p0078",
+   "parcels": [
+    "sapporo.sapekimae.p0078"
+   ],
+   "area": 624,
+   "frontage": 48,
+   "depth": 13,
+   "district": "sapekimae",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0002",
+   "parcels": [
+    "sapporo.saphigashi.p0002"
+   ],
+   "area": 1500,
+   "frontage": 60,
+   "depth": 25,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.saphigashi.p0197",
+   "parcels": [
+    "sapporo.saphigashi.p0197"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0199",
+   "parcels": [
+    "sapporo.saphigashi.p0199"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0200",
+   "parcels": [
+    "sapporo.saphigashi.p0200"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0202",
+   "parcels": [
+    "sapporo.saphigashi.p0202"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0203",
+   "parcels": [
+    "sapporo.saphigashi.p0203"
+   ],
+   "area": 429,
+   "frontage": 33,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0205",
+   "parcels": [
+    "sapporo.saphigashi.p0205"
+   ],
+   "area": 429,
+   "frontage": 33,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0206",
+   "parcels": [
+    "sapporo.saphigashi.p0206"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0207",
+   "parcels": [
+    "sapporo.saphigashi.p0207"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0209",
+   "parcels": [
+    "sapporo.saphigashi.p0209"
+   ],
+   "area": 338,
+   "frontage": 26,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0211",
+   "parcels": [
+    "sapporo.saphigashi.p0211"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0212",
+   "parcels": [
+    "sapporo.saphigashi.p0212"
+   ],
+   "area": 338,
+   "frontage": 26,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0213",
+   "parcels": [
+    "sapporo.saphigashi.p0213"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0216",
+   "parcels": [
+    "sapporo.saphigashi.p0216"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0219",
+   "parcels": [
+    "sapporo.saphigashi.p0219"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0220",
+   "parcels": [
+    "sapporo.saphigashi.p0220"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0225",
+   "parcels": [
+    "sapporo.saphigashi.p0225"
+   ],
+   "area": 338,
+   "frontage": 26,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0226",
+   "parcels": [
+    "sapporo.saphigashi.p0226"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0227",
+   "parcels": [
+    "sapporo.saphigashi.p0227"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0229",
+   "parcels": [
+    "sapporo.saphigashi.p0229"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0426",
+   "parcels": [
+    "sapporo.saphigashi.p0426"
+   ],
+   "area": 462,
+   "frontage": 33,
+   "depth": 14,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0601",
+   "parcels": [
+    "sapporo.saphigashi.p0601"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0623",
+   "parcels": [
+    "sapporo.saphigashi.p0623"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0637",
+   "parcels": [
+    "sapporo.saphigashi.p0637"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0651",
+   "parcels": [
+    "sapporo.saphigashi.p0651"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0654",
+   "parcels": [
+    "sapporo.saphigashi.p0654"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0683",
+   "parcels": [
+    "sapporo.saphigashi.p0683"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0737",
+   "parcels": [
+    "sapporo.saphigashi.p0737"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0738",
+   "parcels": [
+    "sapporo.saphigashi.p0738"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0795",
+   "parcels": [
+    "sapporo.saphigashi.p0795"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0814",
+   "parcels": [
+    "sapporo.saphigashi.p0814"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0825",
+   "parcels": [
+    "sapporo.saphigashi.p0825"
+   ],
+   "area": 377,
+   "frontage": 13,
+   "depth": 29,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0838",
+   "parcels": [
+    "sapporo.saphigashi.p0838"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0873",
+   "parcels": [
+    "sapporo.saphigashi.p0873"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0876",
+   "parcels": [
+    "sapporo.saphigashi.p0876"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0911",
+   "parcels": [
+    "sapporo.saphigashi.p0911"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0919",
+   "parcels": [
+    "sapporo.saphigashi.p0919"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0941",
+   "parcels": [
+    "sapporo.saphigashi.p0941"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0946",
+   "parcels": [
+    "sapporo.saphigashi.p0946"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0952",
+   "parcels": [
+    "sapporo.saphigashi.p0952"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0972",
+   "parcels": [
+    "sapporo.saphigashi.p0972"
+   ],
+   "area": 324,
+   "frontage": 27,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0990",
+   "parcels": [
+    "sapporo.saphigashi.p0990"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p0994",
+   "parcels": [
+    "sapporo.saphigashi.p0994"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1000",
+   "parcels": [
+    "sapporo.saphigashi.p1000"
+   ],
+   "area": 429,
+   "frontage": 33,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1001",
+   "parcels": [
+    "sapporo.saphigashi.p1001"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1031",
+   "parcels": [
+    "sapporo.saphigashi.p1031"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1032",
+   "parcels": [
+    "sapporo.saphigashi.p1032"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1077",
+   "parcels": [
+    "sapporo.saphigashi.p1077"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1085",
+   "parcels": [
+    "sapporo.saphigashi.p1085"
+   ],
+   "area": 360,
+   "frontage": 30,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1088",
+   "parcels": [
+    "sapporo.saphigashi.p1088"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1103",
+   "parcels": [
+    "sapporo.saphigashi.p1103"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1152",
+   "parcels": [
+    "sapporo.saphigashi.p1152"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1154",
+   "parcels": [
+    "sapporo.saphigashi.p1154"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1155",
+   "parcels": [
+    "sapporo.saphigashi.p1155"
+   ],
+   "area": 416,
+   "frontage": 32,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1193",
+   "parcels": [
+    "sapporo.saphigashi.p1193"
+   ],
+   "area": 390,
+   "frontage": 30,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1241",
+   "parcels": [
+    "sapporo.saphigashi.p1241"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1262",
+   "parcels": [
+    "sapporo.saphigashi.p1262"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1314",
+   "parcels": [
+    "sapporo.saphigashi.p1314"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1315",
+   "parcels": [
+    "sapporo.saphigashi.p1315"
+   ],
+   "area": 406,
+   "frontage": 29,
+   "depth": 14,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1337",
+   "parcels": [
+    "sapporo.saphigashi.p1337"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saphigashi.p1350",
+   "parcels": [
+    "sapporo.saphigashi.p1350"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0043",
+   "parcels": [
+    "sapporo.sapkita.p0043"
+   ],
+   "area": 322,
+   "frontage": 23,
+   "depth": 14,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0052",
+   "parcels": [
+    "sapporo.sapkita.p0052"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0054",
+   "parcels": [
+    "sapporo.sapkita.p0054"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0076",
+   "parcels": [
+    "sapporo.sapkita.p0076"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0141",
+   "parcels": [
+    "sapporo.sapkita.p0141"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0146",
+   "parcels": [
+    "sapporo.sapkita.p0146"
+   ],
+   "area": 405,
+   "frontage": 27,
+   "depth": 15,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0149",
+   "parcels": [
+    "sapporo.sapkita.p0149"
+   ],
+   "area": 338,
+   "frontage": 26,
+   "depth": 13,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0152",
+   "parcels": [
+    "sapporo.sapkita.p0152"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0155",
+   "parcels": [
+    "sapporo.sapkita.p0155"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0156",
+   "parcels": [
+    "sapporo.sapkita.p0156"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0160",
+   "parcels": [
+    "sapporo.sapkita.p0160"
+   ],
+   "area": 338,
+   "frontage": 13,
+   "depth": 26,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0167",
+   "parcels": [
+    "sapporo.sapkita.p0167"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0172",
+   "parcels": [
+    "sapporo.sapkita.p0172"
+   ],
+   "area": 2394,
+   "frontage": 57,
+   "depth": 42,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapkita.p0175",
+   "parcels": [
+    "sapporo.sapkita.p0175"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapkita.p0180",
+   "parcels": [
+    "sapporo.sapkita.p0180"
+   ],
+   "area": 2408,
+   "frontage": 43,
+   "depth": 56,
+   "district": "sapkita",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapkita.r27",
+   "parcels": [
+    "sapporo.sapkita.r27"
+   ],
+   "area": 8506,
+   "frontage": 80.7,
+   "depth": 105.5,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r28",
+   "parcels": [
+    "sapporo.sapkita.r28"
+   ],
+   "area": 6645,
+   "frontage": 80.7,
+   "depth": 82.4,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r29",
+   "parcels": [
+    "sapporo.sapkita.r29"
+   ],
+   "area": 6349,
+   "frontage": 80.7,
+   "depth": 78.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r30",
+   "parcels": [
+    "sapporo.sapkita.r30"
+   ],
+   "area": 7235,
+   "frontage": 80.7,
+   "depth": 89.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r31",
+   "parcels": [
+    "sapporo.sapkita.r31"
+   ],
+   "area": 9930,
+   "frontage": 94.2,
+   "depth": 105.5,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r32",
+   "parcels": [
+    "sapporo.sapkita.r32"
+   ],
+   "area": 7757,
+   "frontage": 94.2,
+   "depth": 82.4,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r33",
+   "parcels": [
+    "sapporo.sapkita.r33"
+   ],
+   "area": 7412,
+   "frontage": 94.2,
+   "depth": 78.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r34",
+   "parcels": [
+    "sapporo.sapkita.r34"
+   ],
+   "area": 8446,
+   "frontage": 94.2,
+   "depth": 89.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r35",
+   "parcels": [
+    "sapporo.sapkita.r35"
+   ],
+   "area": 9257,
+   "frontage": 87.8,
+   "depth": 105.5,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r36",
+   "parcels": [
+    "sapporo.sapkita.r36"
+   ],
+   "area": 7801,
+   "frontage": 74,
+   "depth": 105.5,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r37",
+   "parcels": [
+    "sapporo.sapkita.r37"
+   ],
+   "area": 6910,
+   "frontage": 87.8,
+   "depth": 78.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r38",
+   "parcels": [
+    "sapporo.sapkita.r38"
+   ],
+   "area": 7874,
+   "frontage": 87.8,
+   "depth": 89.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r39",
+   "parcels": [
+    "sapporo.sapkita.r39"
+   ],
+   "area": 7577,
+   "frontage": 71.9,
+   "depth": 105.5,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r40",
+   "parcels": [
+    "sapporo.sapkita.r40"
+   ],
+   "area": 5919,
+   "frontage": 71.9,
+   "depth": 82.4,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r41",
+   "parcels": [
+    "sapporo.sapkita.r41"
+   ],
+   "area": 5656,
+   "frontage": 71.9,
+   "depth": 78.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r42",
+   "parcels": [
+    "sapporo.sapkita.r42"
+   ],
+   "area": 6445,
+   "frontage": 71.9,
+   "depth": 89.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r43",
+   "parcels": [
+    "sapporo.sapkita.r43"
+   ],
+   "area": 10627,
+   "frontage": 100.8,
+   "depth": 105.5,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r44",
+   "parcels": [
+    "sapporo.sapkita.r44"
+   ],
+   "area": 8302,
+   "frontage": 100.8,
+   "depth": 82.4,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r45",
+   "parcels": [
+    "sapporo.sapkita.r45"
+   ],
+   "area": 7933,
+   "frontage": 100.8,
+   "depth": 78.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapkita.r46",
+   "parcels": [
+    "sapporo.sapkita.r46"
+   ],
+   "area": 9039,
+   "frontage": 100.8,
+   "depth": 89.7,
+   "district": "sapkita",
+   "zone": "res",
+   "heightCap": 40,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.p0001",
+   "parcels": [
+    "sapporo.sapnaebo.p0001"
+   ],
+   "area": 1064,
+   "frontage": 28,
+   "depth": 38,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapnaebo.p0007",
+   "parcels": [
+    "sapporo.sapnaebo.p0007"
+   ],
+   "area": 784,
+   "frontage": 16,
+   "depth": 49,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapnaebo.p0009",
+   "parcels": [
+    "sapporo.sapnaebo.p0009"
+   ],
+   "area": 1764,
+   "frontage": 36,
+   "depth": 49,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0010",
+   "parcels": [
+    "sapporo.sapnaebo.p0010"
+   ],
+   "area": 2401,
+   "frontage": 49,
+   "depth": 49,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0011",
+   "parcels": [
+    "sapporo.sapnaebo.p0011"
+   ],
+   "area": 1666,
+   "frontage": 34,
+   "depth": 49,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0012",
+   "parcels": [
+    "sapporo.sapnaebo.p0012"
+   ],
+   "area": 1813,
+   "frontage": 49,
+   "depth": 37,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0013",
+   "parcels": [
+    "sapporo.sapnaebo.p0013"
+   ],
+   "area": 1862,
+   "frontage": 49,
+   "depth": 38,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0014",
+   "parcels": [
+    "sapporo.sapnaebo.p0014"
+   ],
+   "area": 2499,
+   "frontage": 51,
+   "depth": 49,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0016",
+   "parcels": [
+    "sapporo.sapnaebo.p0016"
+   ],
+   "area": 1862,
+   "frontage": 38,
+   "depth": 49,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0017",
+   "parcels": [
+    "sapporo.sapnaebo.p0017"
+   ],
+   "area": 650,
+   "frontage": 25,
+   "depth": 26,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapnaebo.p0018",
+   "parcels": [
+    "sapporo.sapnaebo.p0018"
+   ],
+   "area": 416,
+   "frontage": 16,
+   "depth": 26,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapnaebo.p0020",
+   "parcels": [
+    "sapporo.sapnaebo.p0020"
+   ],
+   "area": 725,
+   "frontage": 29,
+   "depth": 25,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapnaebo.p0023",
+   "parcels": [
+    "sapporo.sapnaebo.p0023"
+   ],
+   "area": 2106,
+   "frontage": 39,
+   "depth": 54,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapnaebo.p0024",
+   "parcels": [
+    "sapporo.sapnaebo.p0024"
+   ],
+   "area": 2430,
+   "frontage": 54,
+   "depth": 45,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0026",
+   "parcels": [
+    "sapporo.sapnaebo.p0026"
+   ],
+   "area": 2214,
+   "frontage": 41,
+   "depth": 54,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.p0030",
+   "parcels": [
+    "sapporo.sapnaebo.p0030"
+   ],
+   "area": 1620,
+   "frontage": 30,
+   "depth": 54,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapnaebo.r01",
+   "parcels": [
+    "sapporo.sapnaebo.r01"
+   ],
+   "area": 10659,
+   "frontage": 101.1,
+   "depth": 105.5,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r02",
+   "parcels": [
+    "sapporo.sapnaebo.r02"
+   ],
+   "area": 8327,
+   "frontage": 101.1,
+   "depth": 82.4,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r03",
+   "parcels": [
+    "sapporo.sapnaebo.r03"
+   ],
+   "area": 7956,
+   "frontage": 101.1,
+   "depth": 78.7,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r04",
+   "parcels": [
+    "sapporo.sapnaebo.r04"
+   ],
+   "area": 9066,
+   "frontage": 101.1,
+   "depth": 89.7,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r05",
+   "parcels": [
+    "sapporo.sapnaebo.r05"
+   ],
+   "area": 7753,
+   "frontage": 98.5,
+   "depth": 78.7,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r06",
+   "parcels": [
+    "sapporo.sapnaebo.r06"
+   ],
+   "area": 6862,
+   "frontage": 101.1,
+   "depth": 67.9,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r07",
+   "parcels": [
+    "sapporo.sapnaebo.r07"
+   ],
+   "area": 10386,
+   "frontage": 98.5,
+   "depth": 105.5,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r08",
+   "parcels": [
+    "sapporo.sapnaebo.r08"
+   ],
+   "area": 8834,
+   "frontage": 98.5,
+   "depth": 89.7,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r09",
+   "parcels": [
+    "sapporo.sapnaebo.r09"
+   ],
+   "area": 5993,
+   "frontage": 72.8,
+   "depth": 82.4,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r10",
+   "parcels": [
+    "sapporo.sapnaebo.r10"
+   ],
+   "area": 5727,
+   "frontage": 72.8,
+   "depth": 78.7,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r11",
+   "parcels": [
+    "sapporo.sapnaebo.r11"
+   ],
+   "area": 6526,
+   "frontage": 72.8,
+   "depth": 89.7,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r12",
+   "parcels": [
+    "sapporo.sapnaebo.r12"
+   ],
+   "area": 7559,
+   "frontage": 72.8,
+   "depth": 103.9,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r13",
+   "parcels": [
+    "sapporo.sapnaebo.r13"
+   ],
+   "area": 4939,
+   "frontage": 72.8,
+   "depth": 67.9,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapnaebo.r14",
+   "parcels": [
+    "sapporo.sapnaebo.r14"
+   ],
+   "area": 8113,
+   "frontage": 98.5,
+   "depth": 82.4,
+   "district": "sapnaebo",
+   "zone": "ind",
+   "heightCap": 36,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sapporo.sapodori.p0007",
+   "parcels": [
+    "sapporo.sapodori.p0007"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0008",
+   "parcels": [
+    "sapporo.sapodori.p0008"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0019",
+   "parcels": [
+    "sapporo.sapodori.p0019"
+   ],
+   "area": 432,
+   "frontage": 16,
+   "depth": 27,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0021",
+   "parcels": [
+    "sapporo.sapodori.p0021"
+   ],
+   "area": 324,
+   "frontage": 18,
+   "depth": 18,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0039",
+   "parcels": [
+    "sapporo.sapodori.p0039"
+   ],
+   "area": 342,
+   "frontage": 18,
+   "depth": 19,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0043",
+   "parcels": [
+    "sapporo.sapodori.p0043"
+   ],
+   "area": 306,
+   "frontage": 18,
+   "depth": 17,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0058",
+   "parcels": [
+    "sapporo.sapodori.p0058"
+   ],
+   "area": 352,
+   "frontage": 16,
+   "depth": 22,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0069",
+   "parcels": [
+    "sapporo.sapodori.p0069"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0073",
+   "parcels": [
+    "sapporo.sapodori.p0073"
+   ],
+   "area": 234,
+   "frontage": 13,
+   "depth": 18,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0074",
+   "parcels": [
+    "sapporo.sapodori.p0074"
+   ],
+   "area": 240,
+   "frontage": 15,
+   "depth": 16,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0080",
+   "parcels": [
+    "sapporo.sapodori.p0080"
+   ],
+   "area": 1536,
+   "frontage": 48,
+   "depth": 32,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0095",
+   "parcels": [
+    "sapporo.sapodori.p0095"
+   ],
+   "area": 403,
+   "frontage": 31,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0104",
+   "parcels": [
+    "sapporo.sapodori.p0104"
+   ],
+   "area": 520,
+   "frontage": 40,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0139",
+   "parcels": [
+    "sapporo.sapodori.p0139"
+   ],
+   "area": 468,
+   "frontage": 36,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0145",
+   "parcels": [
+    "sapporo.sapodori.p0145"
+   ],
+   "area": 390,
+   "frontage": 30,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0159",
+   "parcels": [
+    "sapporo.sapodori.p0159"
+   ],
+   "area": 338,
+   "frontage": 26,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0161",
+   "parcels": [
+    "sapporo.sapodori.p0161"
+   ],
+   "area": 650,
+   "frontage": 50,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0162",
+   "parcels": [
+    "sapporo.sapodori.p0162"
+   ],
+   "area": 432,
+   "frontage": 48,
+   "depth": 9,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0167",
+   "parcels": [
+    "sapporo.sapodori.p0167"
+   ],
+   "area": 1323,
+   "frontage": 49,
+   "depth": 27,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0182",
+   "parcels": [
+    "sapporo.sapodori.p0182"
+   ],
+   "area": 598,
+   "frontage": 46,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0183",
+   "parcels": [
+    "sapporo.sapodori.p0183"
+   ],
+   "area": 416,
+   "frontage": 32,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0191",
+   "parcels": [
+    "sapporo.sapodori.p0191"
+   ],
+   "area": 1344,
+   "frontage": 48,
+   "depth": 28,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0195",
+   "parcels": [
+    "sapporo.sapodori.p0195"
+   ],
+   "area": 2304,
+   "frontage": 48,
+   "depth": 48,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0196",
+   "parcels": [
+    "sapporo.sapodori.p0196"
+   ],
+   "area": 1296,
+   "frontage": 48,
+   "depth": 27,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0197",
+   "parcels": [
+    "sapporo.sapodori.p0197"
+   ],
+   "area": 1392,
+   "frontage": 48,
+   "depth": 29,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0203",
+   "parcels": [
+    "sapporo.sapodori.p0203"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0211",
+   "parcels": [
+    "sapporo.sapodori.p0211"
+   ],
+   "area": 2064,
+   "frontage": 48,
+   "depth": 43,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0222",
+   "parcels": [
+    "sapporo.sapodori.p0222"
+   ],
+   "area": 1968,
+   "frontage": 48,
+   "depth": 41,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0228",
+   "parcels": [
+    "sapporo.sapodori.p0228"
+   ],
+   "area": 533,
+   "frontage": 41,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0231",
+   "parcels": [
+    "sapporo.sapodori.p0231"
+   ],
+   "area": 2304,
+   "frontage": 48,
+   "depth": 48,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0237",
+   "parcels": [
+    "sapporo.sapodori.p0237"
+   ],
+   "area": 1584,
+   "frontage": 48,
+   "depth": 33,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.sapodori.p0247",
+   "parcels": [
+    "sapporo.sapodori.p0247"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0248",
+   "parcels": [
+    "sapporo.sapodori.p0248"
+   ],
+   "area": 507,
+   "frontage": 39,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.sapodori.p0252",
+   "parcels": [
+    "sapporo.sapodori.p0252"
+   ],
+   "area": 1872,
+   "frontage": 48,
+   "depth": 39,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sapporo.saptanuki.p0020",
+   "parcels": [
+    "sapporo.saptanuki.p0020"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "saptanuki",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saptanuki.p0068",
+   "parcels": [
+    "sapporo.saptanuki.p0068"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "saptanuki",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saptanuki.p0146",
+   "parcels": [
+    "sapporo.saptanuki.p0146"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "saptanuki",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saptanuki.p0159",
+   "parcels": [
+    "sapporo.saptanuki.p0159"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "saptanuki",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saptanuki.p0168",
+   "parcels": [
+    "sapporo.saptanuki.p0168"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "saptanuki",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.saptanuki.p0226",
+   "parcels": [
+    "sapporo.saptanuki.p0226"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "saptanuki",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0003",
+   "parcels": [
+    "sapporo.susukino.p0003"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0013",
+   "parcels": [
+    "sapporo.susukino.p0013"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0046",
+   "parcels": [
+    "sapporo.susukino.p0046"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0055",
+   "parcels": [
+    "sapporo.susukino.p0055"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0065",
+   "parcels": [
+    "sapporo.susukino.p0065"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0070",
+   "parcels": [
+    "sapporo.susukino.p0070"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0074",
+   "parcels": [
+    "sapporo.susukino.p0074"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0085",
+   "parcels": [
+    "sapporo.susukino.p0085"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0124",
+   "parcels": [
+    "sapporo.susukino.p0124"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0128",
+   "parcels": [
+    "sapporo.susukino.p0128"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0139",
+   "parcels": [
+    "sapporo.susukino.p0139"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0141",
+   "parcels": [
+    "sapporo.susukino.p0141"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0143",
+   "parcels": [
+    "sapporo.susukino.p0143"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0158",
+   "parcels": [
+    "sapporo.susukino.p0158"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0175",
+   "parcels": [
+    "sapporo.susukino.p0175"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0223",
+   "parcels": [
+    "sapporo.susukino.p0223"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0280",
+   "parcels": [
+    "sapporo.susukino.p0280"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sapporo.susukino.p0321",
+   "parcels": [
+    "sapporo.susukino.p0321"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "susukino",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "set:sapporo.maruyama.p0174+sapporo.maruyama.p0175",
+   "parcels": [
+    "sapporo.maruyama.p0174",
+    "sapporo.maruyama.p0175"
+   ],
+   "area": 765,
+   "frontage": 51,
+   "depth": 15,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.maruyama.p0305+sapporo.maruyama.p0313",
+   "parcels": [
+    "sapporo.maruyama.p0305",
+    "sapporo.maruyama.p0313"
+   ],
+   "area": 450,
+   "frontage": 45,
+   "depth": 10,
+   "district": "maruyama",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.sapekimae.p0077+sapporo.sapekimae.p0078",
+   "parcels": [
+    "sapporo.sapekimae.p0077",
+    "sapporo.sapekimae.p0078"
+   ],
+   "area": 1404,
+   "frontage": 108,
+   "depth": 13,
+   "district": "sapekimae",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0199+sapporo.saphigashi.p0200",
+   "parcels": [
+    "sapporo.saphigashi.p0199",
+    "sapporo.saphigashi.p0200"
+   ],
+   "area": 611,
+   "frontage": 47,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0206+sapporo.saphigashi.p0207",
+   "parcels": [
+    "sapporo.saphigashi.p0206",
+    "sapporo.saphigashi.p0207"
+   ],
+   "area": 624,
+   "frontage": 48,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0211+sapporo.saphigashi.p0212",
+   "parcels": [
+    "sapporo.saphigashi.p0211",
+    "sapporo.saphigashi.p0212"
+   ],
+   "area": 663,
+   "frontage": 51,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0212+sapporo.saphigashi.p0213",
+   "parcels": [
+    "sapporo.saphigashi.p0212",
+    "sapporo.saphigashi.p0213"
+   ],
+   "area": 637,
+   "frontage": 49,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0219+sapporo.saphigashi.p0220",
+   "parcels": [
+    "sapporo.saphigashi.p0219",
+    "sapporo.saphigashi.p0220"
+   ],
+   "area": 611,
+   "frontage": 47,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0225+sapporo.saphigashi.p0226",
+   "parcels": [
+    "sapporo.saphigashi.p0225",
+    "sapporo.saphigashi.p0226"
+   ],
+   "area": 611,
+   "frontage": 47,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0226+sapporo.saphigashi.p0227",
+   "parcels": [
+    "sapporo.saphigashi.p0226",
+    "sapporo.saphigashi.p0227"
+   ],
+   "area": 559,
+   "frontage": 43,
+   "depth": 13,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0941+sapporo.saphigashi.p0972",
+   "parcels": [
+    "sapporo.saphigashi.p0941",
+    "sapporo.saphigashi.p0972"
+   ],
+   "area": 576,
+   "frontage": 48,
+   "depth": 12,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0946+sapporo.saphigashi.p0990",
+   "parcels": [
+    "sapporo.saphigashi.p0946",
+    "sapporo.saphigashi.p0990"
+   ],
+   "area": 616,
+   "frontage": 56,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.saphigashi.p0952+sapporo.saphigashi.p0994",
+   "parcels": [
+    "sapporo.saphigashi.p0952",
+    "sapporo.saphigashi.p0994"
+   ],
+   "area": 561,
+   "frontage": 51,
+   "depth": 11,
+   "district": "saphigashi",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.sapnaebo.p0017+sapporo.sapnaebo.p0018",
+   "parcels": [
+    "sapporo.sapnaebo.p0017",
+    "sapporo.sapnaebo.p0018"
+   ],
+   "area": 1066,
+   "frontage": 41,
+   "depth": 26,
+   "district": "sapnaebo",
+   "zone": null,
+   "heightCap": 36,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.sapodori.p0145+sapporo.sapodori.p0161",
+   "parcels": [
+    "sapporo.sapodori.p0145",
+    "sapporo.sapodori.p0161"
+   ],
+   "area": 1040,
+   "frontage": 80,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.sapodori.p0161+sapporo.sapodori.p0182",
+   "parcels": [
+    "sapporo.sapodori.p0161",
+    "sapporo.sapodori.p0182"
+   ],
+   "area": 1248,
+   "frontage": 96,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.sapodori.p0182+sapporo.sapodori.p0203",
+   "parcels": [
+    "sapporo.sapodori.p0182",
+    "sapporo.sapodori.p0203"
+   ],
+   "area": 975,
+   "frontage": 75,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:sapporo.sapodori.p0228+sapporo.sapodori.p0248",
+   "parcels": [
+    "sapporo.sapodori.p0228",
+    "sapporo.sapodori.p0248"
+   ],
+   "area": 1040,
+   "frontage": 80,
+   "depth": 13,
+   "district": "sapodori",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  }
+ ]
+}

@@ -396,7 +396,7 @@ async function acceptTests(browser, runs) {
       const x = B.request({ reqId: 'far-1', expect: B.cursor(), kind: 'devBuy', own: 'P', siteId: s.id, dd: true }); await fr.__b5.refresh('c02');
       const v = fr.__b5.view, u = v.alloc.unplaced.find(q => q.key === 'site:' + s.id), cities = B.snapshot().cities;
       return { site: s.id, city: s.city, ok: x.ok, inGame: A.S.devp.some(d => d.site.id === s.id), unplaced: u && u.reason, cities: cities.length, cityIds: cities.map(c => c.id), inboxLine: fr.__bridge.snapshot().inbox.slice(-1)[0] }; });
-    ok('C02', '地図未制作の都市（26都市中18）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る', r.ok && r.inGame && r.unplaced === 'city-not-built' && r.cities === 26 && r.cityIds.filter(c => R.GAME_TO_MAP[c]).length === 8 && !R.GAME_TO_MAP[r.city], /* Phase 7c: tyo, nyc, hkg, lon, chi, bue, syd, osa have a map */ Object.assign(r, { built: r.cityIds.filter(c => R.GAME_TO_MAP[c]), unbuilt: r.cityIds.filter(c => !R.GAME_TO_MAP[c]).length })); }
+    ok('C02', '地図未制作の都市（26都市中17）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る', r.ok && r.inGame && r.unplaced === 'city-not-built' && r.cities === 26 && r.cityIds.filter(c => R.GAME_TO_MAP[c]).length === 9 && !R.GAME_TO_MAP[r.city], /* Phase 7d: tyo, nyc, hkg, lon, chi, bue, syd, osa, spk have a map */ Object.assign(r, { built: r.cityIds.filter(c => R.GAME_TO_MAP[c]), unbuilt: r.cityIds.filter(c => !R.GAME_TO_MAP[c]).length })); }
   await shot('accept-end');
   /* B103b: not enough money, naturally (a new game with 30 億 — also a new epoch: the map must resync, never mix games) */
   { const s0 = await p.evaluate(() => window.__qa.setup(12345, 30));

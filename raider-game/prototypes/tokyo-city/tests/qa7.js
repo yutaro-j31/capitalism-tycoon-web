@@ -33,6 +33,7 @@ const UNMAPPED = REV85_CITIES.find(c => !R.GAME_TO_MAP[c]);
 /* every Phase 7 city (cumulative: a later batch keeps the earlier batches' map, look and render checks) */
 const SYD_SITES = ['Lsyd0', 'Lsyd2']; /* rev85: Lsyd0 res, Lsyd1 res, Lsyd2 com (one res + the com, like Chicago) */
 const OSA_SITES = ['Losa0', 'Losa2']; /* rev85: Losa0 res, Losa1 res, Losa2 ind (one res + the ind) */
+const SPK_SITES = ['Lspk0', 'Lspk1']; /* rev85 has two sites in Sapporo, both res (like Buenos Aires) */
 const P7 = {
   chi: { map: 'chicago', name: 'シカゴ', layout: 'chicago-L1.0', sites: ['Lchi0', 'Lchi2'] /* rev85: com, res */, types: ['greystone', 'bungalow'], tier3: 46, drive: 'right',
     shots: { loop: { tx: 40, tz: 20, span: 420 }, rivernorth: { tx: 0, tz: -420, span: 480 }, lakefront: { tx: 600, tz: 0, span: 700, yaw: 3.3, pitch: 0.35 } },
@@ -74,9 +75,20 @@ const P7 = {
       return { pass: umT >= 15 && tallUm > 3 * tallLow && miShops >= 200 && miTop === 'commercial' && seTop === 'office' && resTop.every(k => k === 'house' || k === 'apartment') && jp >= 30 && castle && !!L.river,
         title: '大阪らしさ：梅田は超高層の集まり（15 以上、天満・上町・ミナミのどの建物の 3 倍より高い）、ミナミで一番多い型は商店（商店・飲食店・雑居ビルで 200 以上）、船場で一番多い型はオフィス、天満・上町・北の住宅地で一番多い型は戸建てか集合住宅、日本の雑居ビル・コンビニあり（30 以上）、大阪城あり、川（堂島川・大川）あり（左側通行は S01）',
         data: { umedaTowers: umT, tallest: { umeda: tallUm, low: tallLow }, minamiShops: miShops, minamiTop: miTop, sembaTop: seTop, residentialTop: resTop, japaneseTypes: jp, castle, river: L.river } }; } },
+  spk: { map: 'sapporo', name: '札幌', layout: 'sapporo-L1.0', sites: SPK_SITES, types: ['zakkyo', 'konbini'] /* the shared Japanese kit (no kit of its own) */, tier3: 46, drive: 'left',
+    shots: { odori: { tx: -380, tz: 0, span: 420 }, station: { tx: -60, tz: -580, span: 420 }, susukino: { tx: -240, tz: 360, span: 420, yaw: 3.3, pitch: 0.35 } },
+    look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
+      const EK = '札幌駅前', OD = '大通・駅前通', SHOP = ['狸小路・南 1〜3 条', 'すすきの'], RES = ['円山・西の住宅地', '中島公園・南の住宅地'];
+      const ekT = (d(EK).tower || 0) + (d(EK).twin || 0) + (d(EK).curved || 0), tallEk = L.tall[EK] || 0, tallLow = Math.max(...RES.concat(SHOP).map(n => L.tall[n] || 0));
+      const odTop = (top([OD])[0] || [])[0], shops = sum(SHOP, 'commercial') + sum(SHOP, 'restaurant') + sum(SHOP, 'zakkyo'), shopTop = (top(SHOP)[0] || [])[0];
+      const resTop = RES.map(n => (top([n])[0] || [])[0]), jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0), lm = L.landmarks || [];
+      const tv = lm.includes('sapporoTvTower'), clock = lm.includes('sapporoClockTower');
+      return { pass: ekT >= 5 && tallEk > 2 * tallLow && odTop === 'office' && shops >= 250 && shopTop === 'commercial' && resTop.every(k => k === 'house' || k === 'apartment') && jp >= 30 && tv && clock && !!L.river,
+        title: '札幌らしさ：駅前は超高層の集まり（5 以上、商店街・住宅地のどの建物の 2 倍より高い）、大通・駅前通で一番多い型はオフィス、狸小路とすすきので一番多い型は商店（商店・飲食店・雑居ビルで 250 以上）、円山と中島の住宅地で一番多い型は戸建てか集合住宅、日本の雑居ビル・コンビニあり（30 以上）、テレビ塔と時計台あり、川（豊平川）あり（左側通行は S01）',
+        data: { stationTowers: ekT, tallest: { station: tallEk, low: tallLow }, odoriTop: odTop, shops, shopTop, residentialTop: resTop, japaneseTypes: jp, tvTower: tv, clockTower: clock, river: L.river } }; } },
 };
 /* the cities this batch adds (batch-specific checks: S02's "earlier cities", the purchases of S04, S06, S09, S10) */
-const BATCH = ['osa'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
+const BATCH = ['spk'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
 /* ---------- the map alone ---------- */
 async function mapPage(browser, file, city) {
   const ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];

@@ -369,7 +369,10 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     eastsub: [640, -60, 380], sydsouth: [-300, 500, 400], innerwest: [-800, -50, 400], northshore: [-300, -700, 420],
     /* Phase 7: Osaka's districts */
     nakanoshima: [100, -160, 300], umeda: [20, -440, 340], semba: [100, 80, 320], minami: [60, 450, 340], tenma: [600, -450, 380],
-    uemachi: [700, 200, 400], bayside: [-650, 300, 420], fukushima: [-600, -450, 380], abeno: [100, 800, 420], kitaku: [0, -900, 420] };
+    uemachi: [700, 200, 400], bayside: [-650, 300, 420], fukushima: [-600, -450, 380], abeno: [100, 800, 420], kitaku: [0, -900, 420],
+    /* Phase 7: Sapporo's districts */
+    sapekimae: [-60, -580, 320], sapodori: [-380, -250, 360], saptanuki: [-260, 100, 320], susukino: [-240, 360, 320], saphigashi: [420, -200, 420],
+    maruyama: [-900, 0, 420], sapnaebo: [600, -950, 420], sapkita: [-200, -950, 420], nakajima: [-200, 700, 420] };
   function go(target) {
     document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; }); const [k, v] = target.split(/:(.*)/s);
     if (nav.screen === 'world') hideWorld(true);
@@ -403,7 +406,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   function hideWorld(quiet) { const w = $('#worldmap'); w.classList.remove('open'); setTimeout(() => { if (!w.classList.contains('open')) w.hidden = true; }, 300); nav.screen = 'city'; nav.log.push('city'); if (!quiet && nav.worldCam) M.setCamera(nav.worldCam); }
   /* Phase 6A: entering another built city. Inside the game copy the overlay rebuilds the map on that city (the coordinator keeps both tables);
      the stand-alone prototype reloads itself with ?city=. Entering the city on screen only closes the world view, as before. */
-  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka' };
+  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka', spk: 'sapporo' };
   const hereCity = () => GAME_CITY[M.getCity().cityId] || 'tyo';
   function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; }
     if (id === hereCity()) { hideWorld(false); return; }
