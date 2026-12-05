@@ -1,0 +1,8102 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout sydney-L1.0); Phase 7b first Sydney set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-sydney.js reserveSites)",
+ "layoutVersion": "sydney-L1.0",
+ "candSet": "sydney-C1",
+ "candidates": [
+  {
+   "id": "chain:sydney.eastsub.p0346+sydney.eastsub.p0347+sydney.eastsub.p0348",
+   "parcels": [
+    "sydney.eastsub.p0346",
+    "sydney.eastsub.p0347",
+    "sydney.eastsub.p0348"
+   ],
+   "area": 470,
+   "frontage": 47,
+   "depth": 10,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.eastsub.p0346+sydney.eastsub.p0347+sydney.eastsub.p0348+sydney.eastsub.p0349",
+   "parcels": [
+    "sydney.eastsub.p0346",
+    "sydney.eastsub.p0347",
+    "sydney.eastsub.p0348",
+    "sydney.eastsub.p0349"
+   ],
+   "area": 660,
+   "frontage": 66,
+   "depth": 10,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.eastsub.p0347+sydney.eastsub.p0348+sydney.eastsub.p0349",
+   "parcels": [
+    "sydney.eastsub.p0347",
+    "sydney.eastsub.p0348",
+    "sydney.eastsub.p0349"
+   ],
+   "area": 510,
+   "frontage": 51,
+   "depth": 10,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.eastsub.p0347+sydney.eastsub.p0348+sydney.eastsub.p0349+sydney.eastsub.p0350",
+   "parcels": [
+    "sydney.eastsub.p0347",
+    "sydney.eastsub.p0348",
+    "sydney.eastsub.p0349",
+    "sydney.eastsub.p0350"
+   ],
+   "area": 670,
+   "frontage": 67,
+   "depth": 10,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.eastsub.p0348+sydney.eastsub.p0349+sydney.eastsub.p0350",
+   "parcels": [
+    "sydney.eastsub.p0348",
+    "sydney.eastsub.p0349",
+    "sydney.eastsub.p0350"
+   ],
+   "area": 540,
+   "frontage": 54,
+   "depth": 10,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.innerwest.p0170+sydney.innerwest.p0171+sydney.innerwest.p0172",
+   "parcels": [
+    "sydney.innerwest.p0170",
+    "sydney.innerwest.p0171",
+    "sydney.innerwest.p0172"
+   ],
+   "area": 969,
+   "frontage": 51,
+   "depth": 19,
+   "district": "innerwest",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0032+sydney.northshore.p0033+sydney.northshore.p0034",
+   "parcels": [
+    "sydney.northshore.p0032",
+    "sydney.northshore.p0033",
+    "sydney.northshore.p0034"
+   ],
+   "area": 1020,
+   "frontage": 51,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0032+sydney.northshore.p0033+sydney.northshore.p0034+sydney.northshore.p0035",
+   "parcels": [
+    "sydney.northshore.p0032",
+    "sydney.northshore.p0033",
+    "sydney.northshore.p0034",
+    "sydney.northshore.p0035"
+   ],
+   "area": 1580,
+   "frontage": 79,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0033+sydney.northshore.p0034+sydney.northshore.p0035",
+   "parcels": [
+    "sydney.northshore.p0033",
+    "sydney.northshore.p0034",
+    "sydney.northshore.p0035"
+   ],
+   "area": 1180,
+   "frontage": 59,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0037+sydney.northshore.p0038+sydney.northshore.p0039",
+   "parcels": [
+    "sydney.northshore.p0037",
+    "sydney.northshore.p0038",
+    "sydney.northshore.p0039"
+   ],
+   "area": 1340,
+   "frontage": 67,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0042+sydney.northshore.p0043+sydney.northshore.p0044",
+   "parcels": [
+    "sydney.northshore.p0042",
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044"
+   ],
+   "area": 1240,
+   "frontage": 62,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0042+sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045",
+   "parcels": [
+    "sydney.northshore.p0042",
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045"
+   ],
+   "area": 1580,
+   "frontage": 79,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0042+sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046",
+   "parcels": [
+    "sydney.northshore.p0042",
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046"
+   ],
+   "area": 1920,
+   "frontage": 96,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0042+sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047",
+   "parcels": [
+    "sydney.northshore.p0042",
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047"
+   ],
+   "area": 2360,
+   "frontage": 118,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0042+sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048",
+   "parcels": [
+    "sydney.northshore.p0042",
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048"
+   ],
+   "area": 2880,
+   "frontage": 144,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045",
+   "parcels": [
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045"
+   ],
+   "area": 1160,
+   "frontage": 58,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046",
+   "parcels": [
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046"
+   ],
+   "area": 1500,
+   "frontage": 75,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047",
+   "parcels": [
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047"
+   ],
+   "area": 1940,
+   "frontage": 97,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048",
+   "parcels": [
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048"
+   ],
+   "area": 2460,
+   "frontage": 123,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0043+sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048+sydney.northshore.p0049",
+   "parcels": [
+    "sydney.northshore.p0043",
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048",
+    "sydney.northshore.p0049"
+   ],
+   "area": 3020,
+   "frontage": 151,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046",
+   "parcels": [
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046"
+   ],
+   "area": 1000,
+   "frontage": 50,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047",
+   "parcels": [
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047"
+   ],
+   "area": 1440,
+   "frontage": 72,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048",
+   "parcels": [
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048"
+   ],
+   "area": 1960,
+   "frontage": 98,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0044+sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048+sydney.northshore.p0049",
+   "parcels": [
+    "sydney.northshore.p0044",
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048",
+    "sydney.northshore.p0049"
+   ],
+   "area": 2520,
+   "frontage": 126,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047",
+   "parcels": [
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047"
+   ],
+   "area": 1120,
+   "frontage": 56,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048",
+   "parcels": [
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048"
+   ],
+   "area": 1640,
+   "frontage": 82,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0045+sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048+sydney.northshore.p0049",
+   "parcels": [
+    "sydney.northshore.p0045",
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048",
+    "sydney.northshore.p0049"
+   ],
+   "area": 2200,
+   "frontage": 110,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048",
+   "parcels": [
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048"
+   ],
+   "area": 1300,
+   "frontage": 65,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0046+sydney.northshore.p0047+sydney.northshore.p0048+sydney.northshore.p0049",
+   "parcels": [
+    "sydney.northshore.p0046",
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048",
+    "sydney.northshore.p0049"
+   ],
+   "area": 1860,
+   "frontage": 93,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0047+sydney.northshore.p0048+sydney.northshore.p0049",
+   "parcels": [
+    "sydney.northshore.p0047",
+    "sydney.northshore.p0048",
+    "sydney.northshore.p0049"
+   ],
+   "area": 1520,
+   "frontage": 76,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0052+sydney.northshore.p0053+sydney.northshore.p0054",
+   "parcels": [
+    "sydney.northshore.p0052",
+    "sydney.northshore.p0053",
+    "sydney.northshore.p0054"
+   ],
+   "area": 1300,
+   "frontage": 65,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0052+sydney.northshore.p0053+sydney.northshore.p0054+sydney.northshore.p0055",
+   "parcels": [
+    "sydney.northshore.p0052",
+    "sydney.northshore.p0053",
+    "sydney.northshore.p0054",
+    "sydney.northshore.p0055"
+   ],
+   "area": 1840,
+   "frontage": 92,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0053+sydney.northshore.p0054+sydney.northshore.p0055",
+   "parcels": [
+    "sydney.northshore.p0053",
+    "sydney.northshore.p0054",
+    "sydney.northshore.p0055"
+   ],
+   "area": 1240,
+   "frontage": 62,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0075+sydney.northshore.p0076+sydney.northshore.p0077",
+   "parcels": [
+    "sydney.northshore.p0075",
+    "sydney.northshore.p0076",
+    "sydney.northshore.p0077"
+   ],
+   "area": 1620,
+   "frontage": 81,
+   "depth": 20,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0153+sydney.northshore.p0154+sydney.northshore.p0155",
+   "parcels": [
+    "sydney.northshore.p0153",
+    "sydney.northshore.p0154",
+    "sydney.northshore.p0155"
+   ],
+   "area": 1770,
+   "frontage": 59,
+   "depth": 30,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0225+sydney.northshore.p0226+sydney.northshore.p0227",
+   "parcels": [
+    "sydney.northshore.p0225",
+    "sydney.northshore.p0226",
+    "sydney.northshore.p0227"
+   ],
+   "area": 1026,
+   "frontage": 57,
+   "depth": 18,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0225+sydney.northshore.p0226+sydney.northshore.p0227+sydney.northshore.p0228",
+   "parcels": [
+    "sydney.northshore.p0225",
+    "sydney.northshore.p0226",
+    "sydney.northshore.p0227",
+    "sydney.northshore.p0228"
+   ],
+   "area": 1512,
+   "frontage": 84,
+   "depth": 18,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0226+sydney.northshore.p0227+sydney.northshore.p0228",
+   "parcels": [
+    "sydney.northshore.p0226",
+    "sydney.northshore.p0227",
+    "sydney.northshore.p0228"
+   ],
+   "area": 1188,
+   "frontage": 66,
+   "depth": 18,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0300+sydney.northshore.p0299+sydney.northshore.p0298",
+   "parcels": [
+    "sydney.northshore.p0300",
+    "sydney.northshore.p0299",
+    "sydney.northshore.p0298"
+   ],
+   "area": 855,
+   "frontage": 57,
+   "depth": 15,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0304+sydney.northshore.p0303+sydney.northshore.p0302",
+   "parcels": [
+    "sydney.northshore.p0304",
+    "sydney.northshore.p0303",
+    "sydney.northshore.p0302"
+   ],
+   "area": 660,
+   "frontage": 44,
+   "depth": 15,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0364+sydney.northshore.p0365+sydney.northshore.p0366",
+   "parcels": [
+    "sydney.northshore.p0364",
+    "sydney.northshore.p0365",
+    "sydney.northshore.p0366"
+   ],
+   "area": 1488,
+   "frontage": 62,
+   "depth": 24,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0364+sydney.northshore.p0365+sydney.northshore.p0366+sydney.northshore.p0367",
+   "parcels": [
+    "sydney.northshore.p0364",
+    "sydney.northshore.p0365",
+    "sydney.northshore.p0366",
+    "sydney.northshore.p0367"
+   ],
+   "area": 2040,
+   "frontage": 85,
+   "depth": 24,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0365+sydney.northshore.p0366+sydney.northshore.p0367",
+   "parcels": [
+    "sydney.northshore.p0365",
+    "sydney.northshore.p0366",
+    "sydney.northshore.p0367"
+   ],
+   "area": 1440,
+   "frontage": 60,
+   "depth": 24,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0419+sydney.northshore.p0418+sydney.northshore.p0417",
+   "parcels": [
+    "sydney.northshore.p0419",
+    "sydney.northshore.p0418",
+    "sydney.northshore.p0417"
+   ],
+   "area": 470,
+   "frontage": 47,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0472+sydney.northshore.p0473+sydney.northshore.p0474",
+   "parcels": [
+    "sydney.northshore.p0472",
+    "sydney.northshore.p0473",
+    "sydney.northshore.p0474"
+   ],
+   "area": 1342,
+   "frontage": 61,
+   "depth": 22,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0626+sydney.northshore.p0627+sydney.northshore.p0628",
+   "parcels": [
+    "sydney.northshore.p0626",
+    "sydney.northshore.p0627",
+    "sydney.northshore.p0628"
+   ],
+   "area": 1860,
+   "frontage": 60,
+   "depth": 31,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0653+sydney.northshore.p0654+sydney.northshore.p0655",
+   "parcels": [
+    "sydney.northshore.p0653",
+    "sydney.northshore.p0654",
+    "sydney.northshore.p0655"
+   ],
+   "area": 1116,
+   "frontage": 62,
+   "depth": 18,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0653+sydney.northshore.p0654+sydney.northshore.p0655+sydney.northshore.p0656",
+   "parcels": [
+    "sydney.northshore.p0653",
+    "sydney.northshore.p0654",
+    "sydney.northshore.p0655",
+    "sydney.northshore.p0656"
+   ],
+   "area": 1566,
+   "frontage": 87,
+   "depth": 18,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0654+sydney.northshore.p0655+sydney.northshore.p0656",
+   "parcels": [
+    "sydney.northshore.p0654",
+    "sydney.northshore.p0655",
+    "sydney.northshore.p0656"
+   ],
+   "area": 1062,
+   "frontage": 59,
+   "depth": 18,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0765+sydney.northshore.p0766+sydney.northshore.p0767",
+   "parcels": [
+    "sydney.northshore.p0765",
+    "sydney.northshore.p0766",
+    "sydney.northshore.p0767"
+   ],
+   "area": 1140,
+   "frontage": 60,
+   "depth": 19,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0851+sydney.northshore.p0850+sydney.northshore.p0849",
+   "parcels": [
+    "sydney.northshore.p0851",
+    "sydney.northshore.p0850",
+    "sydney.northshore.p0849"
+   ],
+   "area": 702,
+   "frontage": 54,
+   "depth": 13,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0852+sydney.northshore.p0851+sydney.northshore.p0850",
+   "parcels": [
+    "sydney.northshore.p0852",
+    "sydney.northshore.p0851",
+    "sydney.northshore.p0850"
+   ],
+   "area": 728,
+   "frontage": 56,
+   "depth": 13,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p0852+sydney.northshore.p0851+sydney.northshore.p0850+sydney.northshore.p0849",
+   "parcels": [
+    "sydney.northshore.p0852",
+    "sydney.northshore.p0851",
+    "sydney.northshore.p0850",
+    "sydney.northshore.p0849"
+   ],
+   "area": 936,
+   "frontage": 72,
+   "depth": 13,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northshore.p1008+sydney.northshore.p1009+sydney.northshore.p1010",
+   "parcels": [
+    "sydney.northshore.p1008",
+    "sydney.northshore.p1009",
+    "sydney.northshore.p1010"
+   ],
+   "area": 960,
+   "frontage": 60,
+   "depth": 16,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.northsydney.p0038+sydney.northsydney.p0039+sydney.northsydney.p0040",
+   "parcels": [
+    "sydney.northsydney.p0038",
+    "sydney.northsydney.p0039",
+    "sydney.northsydney.p0040"
+   ],
+   "area": 2756,
+   "frontage": 106,
+   "depth": 26,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.paddington.p0187+sydney.paddington.p0188+sydney.paddington.p0189",
+   "parcels": [
+    "sydney.paddington.p0187",
+    "sydney.paddington.p0188",
+    "sydney.paddington.p0189"
+   ],
+   "area": 986,
+   "frontage": 58,
+   "depth": 17,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.paddington.p0228+sydney.paddington.p0229+sydney.paddington.p0230",
+   "parcels": [
+    "sydney.paddington.p0228",
+    "sydney.paddington.p0229",
+    "sydney.paddington.p0230"
+   ],
+   "area": 1440,
+   "frontage": 60,
+   "depth": 24,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.pyrmont.p0044+sydney.pyrmont.p0045+sydney.pyrmont.p0046",
+   "parcels": [
+    "sydney.pyrmont.p0044",
+    "sydney.pyrmont.p0045",
+    "sydney.pyrmont.p0046"
+   ],
+   "area": 2295,
+   "frontage": 85,
+   "depth": 27,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.pyrmont.p0085+sydney.pyrmont.p0071+sydney.pyrmont.p0064",
+   "parcels": [
+    "sydney.pyrmont.p0085",
+    "sydney.pyrmont.p0071",
+    "sydney.pyrmont.p0064"
+   ],
+   "area": 2352,
+   "frontage": 84,
+   "depth": 28,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.pyrmont.p0101+sydney.pyrmont.p0085+sydney.pyrmont.p0071",
+   "parcels": [
+    "sydney.pyrmont.p0101",
+    "sydney.pyrmont.p0085",
+    "sydney.pyrmont.p0071"
+   ],
+   "area": 2520,
+   "frontage": 90,
+   "depth": 28,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.pyrmont.p0101+sydney.pyrmont.p0085+sydney.pyrmont.p0071+sydney.pyrmont.p0064",
+   "parcels": [
+    "sydney.pyrmont.p0101",
+    "sydney.pyrmont.p0085",
+    "sydney.pyrmont.p0071",
+    "sydney.pyrmont.p0064"
+   ],
+   "area": 3136,
+   "frontage": 112,
+   "depth": 28,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0235+sydney.sydsouth.p0236+sydney.sydsouth.p0237",
+   "parcels": [
+    "sydney.sydsouth.p0235",
+    "sydney.sydsouth.p0236",
+    "sydney.sydsouth.p0237"
+   ],
+   "area": 6556,
+   "frontage": 149,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0235+sydney.sydsouth.p0236+sydney.sydsouth.p0237+sydney.sydsouth.p0238",
+   "parcels": [
+    "sydney.sydsouth.p0235",
+    "sydney.sydsouth.p0236",
+    "sydney.sydsouth.p0237",
+    "sydney.sydsouth.p0238"
+   ],
+   "area": 8536,
+   "frontage": 194,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0235+sydney.sydsouth.p0236+sydney.sydsouth.p0237+sydney.sydsouth.p0238+sydney.sydsouth.p0239",
+   "parcels": [
+    "sydney.sydsouth.p0235",
+    "sydney.sydsouth.p0236",
+    "sydney.sydsouth.p0237",
+    "sydney.sydsouth.p0238",
+    "sydney.sydsouth.p0239"
+   ],
+   "area": 10032,
+   "frontage": 228,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0236+sydney.sydsouth.p0237+sydney.sydsouth.p0238",
+   "parcels": [
+    "sydney.sydsouth.p0236",
+    "sydney.sydsouth.p0237",
+    "sydney.sydsouth.p0238"
+   ],
+   "area": 6556,
+   "frontage": 149,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0236+sydney.sydsouth.p0237+sydney.sydsouth.p0238+sydney.sydsouth.p0239",
+   "parcels": [
+    "sydney.sydsouth.p0236",
+    "sydney.sydsouth.p0237",
+    "sydney.sydsouth.p0238",
+    "sydney.sydsouth.p0239"
+   ],
+   "area": 8052,
+   "frontage": 183,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0237+sydney.sydsouth.p0238+sydney.sydsouth.p0239",
+   "parcels": [
+    "sydney.sydsouth.p0237",
+    "sydney.sydsouth.p0238",
+    "sydney.sydsouth.p0239"
+   ],
+   "area": 5280,
+   "frontage": 120,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0279+sydney.sydsouth.p0280+sydney.sydsouth.p0281",
+   "parcels": [
+    "sydney.sydsouth.p0279",
+    "sydney.sydsouth.p0280",
+    "sydney.sydsouth.p0281"
+   ],
+   "area": 6072,
+   "frontage": 138,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sydney.sydsouth.p0285+sydney.sydsouth.p0286+sydney.sydsouth.p0287",
+   "parcels": [
+    "sydney.sydsouth.p0285",
+    "sydney.sydsouth.p0286",
+    "sydney.sydsouth.p0287"
+   ],
+   "area": 5808,
+   "frontage": 132,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "set:sydney.northshore.p0273+sydney.northshore.p0274",
+   "parcels": [
+    "sydney.northshore.p0273",
+    "sydney.northshore.p0274"
+   ],
+   "area": 620,
+   "frontage": 62,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northshore.p0414+sydney.northshore.p0415",
+   "parcels": [
+    "sydney.northshore.p0414",
+    "sydney.northshore.p0415"
+   ],
+   "area": 460,
+   "frontage": 46,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northshore.p0467+sydney.northshore.p0528",
+   "parcels": [
+    "sydney.northshore.p0467",
+    "sydney.northshore.p0528"
+   ],
+   "area": 580,
+   "frontage": 58,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northshore.p0593+sydney.northshore.p0594",
+   "parcels": [
+    "sydney.northshore.p0593",
+    "sydney.northshore.p0594"
+   ],
+   "area": 550,
+   "frontage": 55,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northshore.p0857+sydney.northshore.p0926",
+   "parcels": [
+    "sydney.northshore.p0857",
+    "sydney.northshore.p0926"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northsydney.p0095+sydney.northsydney.p0113",
+   "parcels": [
+    "sydney.northsydney.p0095",
+    "sydney.northsydney.p0113"
+   ],
+   "area": 390,
+   "frontage": 39,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northsydney.p0111+sydney.northsydney.p0112",
+   "parcels": [
+    "sydney.northsydney.p0111",
+    "sydney.northsydney.p0112"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northsydney.p0123+sydney.northsydney.p0140",
+   "parcels": [
+    "sydney.northsydney.p0123",
+    "sydney.northsydney.p0140"
+   ],
+   "area": 610,
+   "frontage": 61,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.northsydney.p0140+sydney.northsydney.p0156",
+   "parcels": [
+    "sydney.northsydney.p0140",
+    "sydney.northsydney.p0156"
+   ],
+   "area": 630,
+   "frontage": 63,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0253+sydney.paddington.p0254",
+   "parcels": [
+    "sydney.paddington.p0253",
+    "sydney.paddington.p0254"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0254+sydney.paddington.p0255",
+   "parcels": [
+    "sydney.paddington.p0254",
+    "sydney.paddington.p0255"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0255+sydney.paddington.p0256",
+   "parcels": [
+    "sydney.paddington.p0255",
+    "sydney.paddington.p0256"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0326+sydney.paddington.p0327",
+   "parcels": [
+    "sydney.paddington.p0326",
+    "sydney.paddington.p0327"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0400+sydney.paddington.p0401",
+   "parcels": [
+    "sydney.paddington.p0400",
+    "sydney.paddington.p0401"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0520+sydney.paddington.p0521",
+   "parcels": [
+    "sydney.paddington.p0520",
+    "sydney.paddington.p0521"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0521+sydney.paddington.p0522",
+   "parcels": [
+    "sydney.paddington.p0521",
+    "sydney.paddington.p0522"
+   ],
+   "area": 400,
+   "frontage": 40,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.paddington.p0522+sydney.paddington.p0523",
+   "parcels": [
+    "sydney.paddington.p0522",
+    "sydney.paddington.p0523"
+   ],
+   "area": 520,
+   "frontage": 52,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0008+sydney.pyrmont.p0024",
+   "parcels": [
+    "sydney.pyrmont.p0008",
+    "sydney.pyrmont.p0024"
+   ],
+   "area": 616,
+   "frontage": 56,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0024+sydney.pyrmont.p0036",
+   "parcels": [
+    "sydney.pyrmont.p0024",
+    "sydney.pyrmont.p0036"
+   ],
+   "area": 748,
+   "frontage": 68,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0062+sydney.pyrmont.p0069",
+   "parcels": [
+    "sydney.pyrmont.p0062",
+    "sydney.pyrmont.p0069"
+   ],
+   "area": 638,
+   "frontage": 58,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0069+sydney.pyrmont.p0081",
+   "parcels": [
+    "sydney.pyrmont.p0069",
+    "sydney.pyrmont.p0081"
+   ],
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0081+sydney.pyrmont.p0092",
+   "parcels": [
+    "sydney.pyrmont.p0081",
+    "sydney.pyrmont.p0092"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0092+sydney.pyrmont.p0102",
+   "parcels": [
+    "sydney.pyrmont.p0092",
+    "sydney.pyrmont.p0102"
+   ],
+   "area": 583,
+   "frontage": 53,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0102+sydney.pyrmont.p0114",
+   "parcels": [
+    "sydney.pyrmont.p0102",
+    "sydney.pyrmont.p0114"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0114+sydney.pyrmont.p0121",
+   "parcels": [
+    "sydney.pyrmont.p0114",
+    "sydney.pyrmont.p0121"
+   ],
+   "area": 638,
+   "frontage": 58,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0179+sydney.pyrmont.p0180",
+   "parcels": [
+    "sydney.pyrmont.p0179",
+    "sydney.pyrmont.p0180"
+   ],
+   "area": 840,
+   "frontage": 35,
+   "depth": 24,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.pyrmont.p0198+sydney.pyrmont.p0199",
+   "parcels": [
+    "sydney.pyrmont.p0198",
+    "sydney.pyrmont.p0199"
+   ],
+   "area": 1064,
+   "frontage": 38,
+   "depth": 28,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0027+sydney.sydsouth.p0051",
+   "parcels": [
+    "sydney.sydsouth.p0027",
+    "sydney.sydsouth.p0051"
+   ],
+   "area": 430,
+   "frontage": 43,
+   "depth": 10,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0047+sydney.sydsouth.p0048",
+   "parcels": [
+    "sydney.sydsouth.p0047",
+    "sydney.sydsouth.p0048"
+   ],
+   "area": 572,
+   "frontage": 52,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0048+sydney.sydsouth.p0049",
+   "parcels": [
+    "sydney.sydsouth.p0048",
+    "sydney.sydsouth.p0049"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0049+sydney.sydsouth.p0050",
+   "parcels": [
+    "sydney.sydsouth.p0049",
+    "sydney.sydsouth.p0050"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0060+sydney.sydsouth.p0061",
+   "parcels": [
+    "sydney.sydsouth.p0060",
+    "sydney.sydsouth.p0061"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0063+sydney.sydsouth.p0064",
+   "parcels": [
+    "sydney.sydsouth.p0063",
+    "sydney.sydsouth.p0064"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0064+sydney.sydsouth.p0065",
+   "parcels": [
+    "sydney.sydsouth.p0064",
+    "sydney.sydsouth.p0065"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0065+sydney.sydsouth.p0066",
+   "parcels": [
+    "sydney.sydsouth.p0065",
+    "sydney.sydsouth.p0066"
+   ],
+   "area": 616,
+   "frontage": 56,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0066+sydney.sydsouth.p0067",
+   "parcels": [
+    "sydney.sydsouth.p0066",
+    "sydney.sydsouth.p0067"
+   ],
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0067+sydney.sydsouth.p0068",
+   "parcels": [
+    "sydney.sydsouth.p0067",
+    "sydney.sydsouth.p0068"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0070+sydney.sydsouth.p0071",
+   "parcels": [
+    "sydney.sydsouth.p0070",
+    "sydney.sydsouth.p0071"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0071+sydney.sydsouth.p0072",
+   "parcels": [
+    "sydney.sydsouth.p0071",
+    "sydney.sydsouth.p0072"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0072+sydney.sydsouth.p0073",
+   "parcels": [
+    "sydney.sydsouth.p0072",
+    "sydney.sydsouth.p0073"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0073+sydney.sydsouth.p0074",
+   "parcels": [
+    "sydney.sydsouth.p0073",
+    "sydney.sydsouth.p0074"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0074+sydney.sydsouth.p0075",
+   "parcels": [
+    "sydney.sydsouth.p0074",
+    "sydney.sydsouth.p0075"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0077+sydney.sydsouth.p0078",
+   "parcels": [
+    "sydney.sydsouth.p0077",
+    "sydney.sydsouth.p0078"
+   ],
+   "area": 924,
+   "frontage": 84,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0078+sydney.sydsouth.p0079",
+   "parcels": [
+    "sydney.sydsouth.p0078",
+    "sydney.sydsouth.p0079"
+   ],
+   "area": 957,
+   "frontage": 87,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0079+sydney.sydsouth.p0080",
+   "parcels": [
+    "sydney.sydsouth.p0079",
+    "sydney.sydsouth.p0080"
+   ],
+   "area": 792,
+   "frontage": 72,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0085+sydney.sydsouth.p0086",
+   "parcels": [
+    "sydney.sydsouth.p0085",
+    "sydney.sydsouth.p0086"
+   ],
+   "area": 1012,
+   "frontage": 92,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0087+sydney.sydsouth.p0088",
+   "parcels": [
+    "sydney.sydsouth.p0087",
+    "sydney.sydsouth.p0088"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0088+sydney.sydsouth.p0089",
+   "parcels": [
+    "sydney.sydsouth.p0088",
+    "sydney.sydsouth.p0089"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0164+sydney.sydsouth.p0165",
+   "parcels": [
+    "sydney.sydsouth.p0164",
+    "sydney.sydsouth.p0165"
+   ],
+   "area": 1144,
+   "frontage": 104,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0172+sydney.sydsouth.p0173",
+   "parcels": [
+    "sydney.sydsouth.p0172",
+    "sydney.sydsouth.p0173"
+   ],
+   "area": 825,
+   "frontage": 75,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0175+sydney.sydsouth.p0176",
+   "parcels": [
+    "sydney.sydsouth.p0175",
+    "sydney.sydsouth.p0176"
+   ],
+   "area": 1012,
+   "frontage": 92,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0176+sydney.sydsouth.p0177",
+   "parcels": [
+    "sydney.sydsouth.p0176",
+    "sydney.sydsouth.p0177"
+   ],
+   "area": 1100,
+   "frontage": 100,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0181+sydney.sydsouth.p0182",
+   "parcels": [
+    "sydney.sydsouth.p0181",
+    "sydney.sydsouth.p0182"
+   ],
+   "area": 1012,
+   "frontage": 92,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0188+sydney.sydsouth.p0189",
+   "parcels": [
+    "sydney.sydsouth.p0188",
+    "sydney.sydsouth.p0189"
+   ],
+   "area": 630,
+   "frontage": 45,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0196+sydney.sydsouth.p0197",
+   "parcels": [
+    "sydney.sydsouth.p0196",
+    "sydney.sydsouth.p0197"
+   ],
+   "area": 1050,
+   "frontage": 75,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0197+sydney.sydsouth.p0198",
+   "parcels": [
+    "sydney.sydsouth.p0197",
+    "sydney.sydsouth.p0198"
+   ],
+   "area": 910,
+   "frontage": 65,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0198+sydney.sydsouth.p0199",
+   "parcels": [
+    "sydney.sydsouth.p0198",
+    "sydney.sydsouth.p0199"
+   ],
+   "area": 1442,
+   "frontage": 103,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0199+sydney.sydsouth.p0200",
+   "parcels": [
+    "sydney.sydsouth.p0199",
+    "sydney.sydsouth.p0200"
+   ],
+   "area": 1554,
+   "frontage": 111,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0212+sydney.sydsouth.p0257",
+   "parcels": [
+    "sydney.sydsouth.p0212",
+    "sydney.sydsouth.p0257"
+   ],
+   "area": 1775,
+   "frontage": 71,
+   "depth": 25,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0215+sydney.sydsouth.p0216",
+   "parcels": [
+    "sydney.sydsouth.p0215",
+    "sydney.sydsouth.p0216"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0291+sydney.sydsouth.p0292",
+   "parcels": [
+    "sydney.sydsouth.p0291",
+    "sydney.sydsouth.p0292"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0295+sydney.sydsouth.p0296",
+   "parcels": [
+    "sydney.sydsouth.p0295",
+    "sydney.sydsouth.p0296"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0297+sydney.sydsouth.p0298",
+   "parcels": [
+    "sydney.sydsouth.p0297",
+    "sydney.sydsouth.p0298"
+   ],
+   "area": 572,
+   "frontage": 44,
+   "depth": 13,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0299+sydney.sydsouth.p0300",
+   "parcels": [
+    "sydney.sydsouth.p0299",
+    "sydney.sydsouth.p0300"
+   ],
+   "area": 507,
+   "frontage": 39,
+   "depth": 13,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0301+sydney.sydsouth.p0302",
+   "parcels": [
+    "sydney.sydsouth.p0301",
+    "sydney.sydsouth.p0302"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0305+sydney.sydsouth.p0306",
+   "parcels": [
+    "sydney.sydsouth.p0305",
+    "sydney.sydsouth.p0306"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0306+sydney.sydsouth.p0307",
+   "parcels": [
+    "sydney.sydsouth.p0306",
+    "sydney.sydsouth.p0307"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0307+sydney.sydsouth.p0308",
+   "parcels": [
+    "sydney.sydsouth.p0307",
+    "sydney.sydsouth.p0308"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0310+sydney.sydsouth.p0311",
+   "parcels": [
+    "sydney.sydsouth.p0310",
+    "sydney.sydsouth.p0311"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0312+sydney.sydsouth.p0313",
+   "parcels": [
+    "sydney.sydsouth.p0312",
+    "sydney.sydsouth.p0313"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0313+sydney.sydsouth.p0314",
+   "parcels": [
+    "sydney.sydsouth.p0313",
+    "sydney.sydsouth.p0314"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0314+sydney.sydsouth.p0315",
+   "parcels": [
+    "sydney.sydsouth.p0314",
+    "sydney.sydsouth.p0315"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0316+sydney.sydsouth.p0317",
+   "parcels": [
+    "sydney.sydsouth.p0316",
+    "sydney.sydsouth.p0317"
+   ],
+   "area": 880,
+   "frontage": 80,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0317+sydney.sydsouth.p0318",
+   "parcels": [
+    "sydney.sydsouth.p0317",
+    "sydney.sydsouth.p0318"
+   ],
+   "area": 737,
+   "frontage": 67,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0318+sydney.sydsouth.p0319",
+   "parcels": [
+    "sydney.sydsouth.p0318",
+    "sydney.sydsouth.p0319"
+   ],
+   "area": 759,
+   "frontage": 69,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0319+sydney.sydsouth.p0320",
+   "parcels": [
+    "sydney.sydsouth.p0319",
+    "sydney.sydsouth.p0320"
+   ],
+   "area": 913,
+   "frontage": 83,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0320+sydney.sydsouth.p0321",
+   "parcels": [
+    "sydney.sydsouth.p0320",
+    "sydney.sydsouth.p0321"
+   ],
+   "area": 880,
+   "frontage": 80,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0321+sydney.sydsouth.p0322",
+   "parcels": [
+    "sydney.sydsouth.p0321",
+    "sydney.sydsouth.p0322"
+   ],
+   "area": 913,
+   "frontage": 83,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0323+sydney.sydsouth.p0324",
+   "parcels": [
+    "sydney.sydsouth.p0323",
+    "sydney.sydsouth.p0324"
+   ],
+   "area": 847,
+   "frontage": 77,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0324+sydney.sydsouth.p0325",
+   "parcels": [
+    "sydney.sydsouth.p0324",
+    "sydney.sydsouth.p0325"
+   ],
+   "area": 1034,
+   "frontage": 94,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0326+sydney.sydsouth.p0327",
+   "parcels": [
+    "sydney.sydsouth.p0326",
+    "sydney.sydsouth.p0327"
+   ],
+   "area": 1012,
+   "frontage": 92,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0328+sydney.sydsouth.p0329",
+   "parcels": [
+    "sydney.sydsouth.p0328",
+    "sydney.sydsouth.p0329"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:sydney.sydsouth.p0329+sydney.sydsouth.p0330",
+   "parcels": [
+    "sydney.sydsouth.p0329",
+    "sydney.sydsouth.p0330"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "sydney.eastsub.p0008",
+   "parcels": [
+    "sydney.eastsub.p0008"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0023",
+   "parcels": [
+    "sydney.eastsub.p0023"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0047",
+   "parcels": [
+    "sydney.eastsub.p0047"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0050",
+   "parcels": [
+    "sydney.eastsub.p0050"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0053",
+   "parcels": [
+    "sydney.eastsub.p0053"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0058",
+   "parcels": [
+    "sydney.eastsub.p0058"
+   ],
+   "area": 420,
+   "frontage": 28,
+   "depth": 15,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0120",
+   "parcels": [
+    "sydney.eastsub.p0120"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0128",
+   "parcels": [
+    "sydney.eastsub.p0128"
+   ],
+   "area": 406,
+   "frontage": 29,
+   "depth": 14,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0142",
+   "parcels": [
+    "sydney.eastsub.p0142"
+   ],
+   "area": 420,
+   "frontage": 28,
+   "depth": 15,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0154",
+   "parcels": [
+    "sydney.eastsub.p0154"
+   ],
+   "area": 406,
+   "frontage": 29,
+   "depth": 14,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0176",
+   "parcels": [
+    "sydney.eastsub.p0176"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0189",
+   "parcels": [
+    "sydney.eastsub.p0189"
+   ],
+   "area": 348,
+   "frontage": 29,
+   "depth": 12,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0190",
+   "parcels": [
+    "sydney.eastsub.p0190"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0245",
+   "parcels": [
+    "sydney.eastsub.p0245"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0299",
+   "parcels": [
+    "sydney.eastsub.p0299"
+   ],
+   "area": 322,
+   "frontage": 23,
+   "depth": 14,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0310",
+   "parcels": [
+    "sydney.eastsub.p0310"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0328",
+   "parcels": [
+    "sydney.eastsub.p0328"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.eastsub.p0336",
+   "parcels": [
+    "sydney.eastsub.p0336"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "eastsub",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.innerwest.p0004",
+   "parcels": [
+    "sydney.innerwest.p0004"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "innerwest",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.innerwest.p0180",
+   "parcels": [
+    "sydney.innerwest.p0180"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "innerwest",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.innerwest.p0222",
+   "parcels": [
+    "sydney.innerwest.p0222"
+   ],
+   "area": 580,
+   "frontage": 20,
+   "depth": 29,
+   "district": "innerwest",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.innerwest.p0272",
+   "parcels": [
+    "sydney.innerwest.p0272"
+   ],
+   "area": 384,
+   "frontage": 24,
+   "depth": 16,
+   "district": "innerwest",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0023",
+   "parcels": [
+    "sydney.northshore.p0023"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0082",
+   "parcels": [
+    "sydney.northshore.p0082"
+   ],
+   "area": 224,
+   "frontage": 16,
+   "depth": 14,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0156",
+   "parcels": [
+    "sydney.northshore.p0156"
+   ],
+   "area": 300,
+   "frontage": 30,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0174",
+   "parcels": [
+    "sydney.northshore.p0174"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0273",
+   "parcels": [
+    "sydney.northshore.p0273"
+   ],
+   "area": 300,
+   "frontage": 30,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0274",
+   "parcels": [
+    "sydney.northshore.p0274"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0306",
+   "parcels": [
+    "sydney.northshore.p0306"
+   ],
+   "area": 1320,
+   "frontage": 44,
+   "depth": 30,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northshore.p0357",
+   "parcels": [
+    "sydney.northshore.p0357"
+   ],
+   "area": 1638,
+   "frontage": 39,
+   "depth": 42,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northshore.p0358",
+   "parcels": [
+    "sydney.northshore.p0358"
+   ],
+   "area": 1472,
+   "frontage": 32,
+   "depth": 46,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northshore.p0360",
+   "parcels": [
+    "sydney.northshore.p0360"
+   ],
+   "area": 1254,
+   "frontage": 33,
+   "depth": 38,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northshore.p0361",
+   "parcels": [
+    "sydney.northshore.p0361"
+   ],
+   "area": 1216,
+   "frontage": 38,
+   "depth": 32,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northshore.p0414",
+   "parcels": [
+    "sydney.northshore.p0414"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0415",
+   "parcels": [
+    "sydney.northshore.p0415"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0452",
+   "parcels": [
+    "sydney.northshore.p0452"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0467",
+   "parcels": [
+    "sydney.northshore.p0467"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0505",
+   "parcels": [
+    "sydney.northshore.p0505"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0510",
+   "parcels": [
+    "sydney.northshore.p0510"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0528",
+   "parcels": [
+    "sydney.northshore.p0528"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0536",
+   "parcels": [
+    "sydney.northshore.p0536"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0581",
+   "parcels": [
+    "sydney.northshore.p0581"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0593",
+   "parcels": [
+    "sydney.northshore.p0593"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0594",
+   "parcels": [
+    "sydney.northshore.p0594"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0625",
+   "parcels": [
+    "sydney.northshore.p0625"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0629",
+   "parcels": [
+    "sydney.northshore.p0629"
+   ],
+   "area": 1312,
+   "frontage": 41,
+   "depth": 32,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northshore.p0729",
+   "parcels": [
+    "sydney.northshore.p0729"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0743",
+   "parcels": [
+    "sydney.northshore.p0743"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0803",
+   "parcels": [
+    "sydney.northshore.p0803"
+   ],
+   "area": 310,
+   "frontage": 31,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0857",
+   "parcels": [
+    "sydney.northshore.p0857"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0861",
+   "parcels": [
+    "sydney.northshore.p0861"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0926",
+   "parcels": [
+    "sydney.northshore.p0926"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p0936",
+   "parcels": [
+    "sydney.northshore.p0936"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p1037",
+   "parcels": [
+    "sydney.northshore.p1037"
+   ],
+   "area": 310,
+   "frontage": 31,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p1053",
+   "parcels": [
+    "sydney.northshore.p1053"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p1071",
+   "parcels": [
+    "sydney.northshore.p1071"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p1080",
+   "parcels": [
+    "sydney.northshore.p1080"
+   ],
+   "area": 240,
+   "frontage": 30,
+   "depth": 8,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.p1082",
+   "parcels": [
+    "sydney.northshore.p1082"
+   ],
+   "area": 414,
+   "frontage": 23,
+   "depth": 18,
+   "district": "northshore",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northshore.r27",
+   "parcels": [
+    "sydney.northshore.r27"
+   ],
+   "area": 7001,
+   "frontage": 89.3,
+   "depth": 78.4,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r28",
+   "parcels": [
+    "sydney.northshore.r28"
+   ],
+   "area": 8225,
+   "frontage": 89.3,
+   "depth": 92.1,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r29",
+   "parcels": [
+    "sydney.northshore.r29"
+   ],
+   "area": 8247,
+   "frontage": 89.3,
+   "depth": 92.3,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r30",
+   "parcels": [
+    "sydney.northshore.r30"
+   ],
+   "area": 7524,
+   "frontage": 89.3,
+   "depth": 84.2,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r31",
+   "parcels": [
+    "sydney.northshore.r31"
+   ],
+   "area": 6473,
+   "frontage": 82.6,
+   "depth": 78.4,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r32",
+   "parcels": [
+    "sydney.northshore.r32"
+   ],
+   "area": 7605,
+   "frontage": 82.6,
+   "depth": 92.1,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r33",
+   "parcels": [
+    "sydney.northshore.r33"
+   ],
+   "area": 7625,
+   "frontage": 82.6,
+   "depth": 92.3,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r34",
+   "parcels": [
+    "sydney.northshore.r34"
+   ],
+   "area": 6957,
+   "frontage": 82.6,
+   "depth": 84.2,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r35",
+   "parcels": [
+    "sydney.northshore.r35"
+   ],
+   "area": 7343,
+   "frontage": 93.7,
+   "depth": 78.4,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r36",
+   "parcels": [
+    "sydney.northshore.r36"
+   ],
+   "area": 8626,
+   "frontage": 93.7,
+   "depth": 92.1,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r37",
+   "parcels": [
+    "sydney.northshore.r37"
+   ],
+   "area": 8650,
+   "frontage": 93.7,
+   "depth": 92.3,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r38",
+   "parcels": [
+    "sydney.northshore.r38"
+   ],
+   "area": 7891,
+   "frontage": 93.7,
+   "depth": 84.2,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r39",
+   "parcels": [
+    "sydney.northshore.r39"
+   ],
+   "area": 6507,
+   "frontage": 83,
+   "depth": 78.4,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r40",
+   "parcels": [
+    "sydney.northshore.r40"
+   ],
+   "area": 7644,
+   "frontage": 83,
+   "depth": 92.1,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r41",
+   "parcels": [
+    "sydney.northshore.r41"
+   ],
+   "area": 7665,
+   "frontage": 83,
+   "depth": 92.3,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r42",
+   "parcels": [
+    "sydney.northshore.r42"
+   ],
+   "area": 6993,
+   "frontage": 83,
+   "depth": 84.2,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r43",
+   "parcels": [
+    "sydney.northshore.r43"
+   ],
+   "area": 7230,
+   "frontage": 92.2,
+   "depth": 78.4,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r44",
+   "parcels": [
+    "sydney.northshore.r44"
+   ],
+   "area": 8493,
+   "frontage": 92.2,
+   "depth": 92.1,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r45",
+   "parcels": [
+    "sydney.northshore.r45"
+   ],
+   "area": 8516,
+   "frontage": 92.2,
+   "depth": 92.3,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northshore.r46",
+   "parcels": [
+    "sydney.northshore.r46"
+   ],
+   "area": 7769,
+   "frontage": 92.2,
+   "depth": 84.2,
+   "district": "northshore",
+   "zone": "res",
+   "heightCap": 16,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sydney.northsydney.p0018",
+   "parcels": [
+    "sydney.northsydney.p0018"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0030",
+   "parcels": [
+    "sydney.northsydney.p0030"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0036",
+   "parcels": [
+    "sydney.northsydney.p0036"
+   ],
+   "area": 1520,
+   "frontage": 40,
+   "depth": 38,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0037",
+   "parcels": [
+    "sydney.northsydney.p0037"
+   ],
+   "area": 1330,
+   "frontage": 38,
+   "depth": 35,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0040",
+   "parcels": [
+    "sydney.northsydney.p0040"
+   ],
+   "area": 1222,
+   "frontage": 47,
+   "depth": 26,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0044",
+   "parcels": [
+    "sydney.northsydney.p0044"
+   ],
+   "area": 638,
+   "frontage": 22,
+   "depth": 29,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0047",
+   "parcels": [
+    "sydney.northsydney.p0047"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0051",
+   "parcels": [
+    "sydney.northsydney.p0051"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0064",
+   "parcels": [
+    "sydney.northsydney.p0064"
+   ],
+   "area": 1344,
+   "frontage": 32,
+   "depth": 42,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0095",
+   "parcels": [
+    "sydney.northsydney.p0095"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0096",
+   "parcels": [
+    "sydney.northsydney.p0096"
+   ],
+   "area": 1755,
+   "frontage": 45,
+   "depth": 39,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0111",
+   "parcels": [
+    "sydney.northsydney.p0111"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0112",
+   "parcels": [
+    "sydney.northsydney.p0112"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0113",
+   "parcels": [
+    "sydney.northsydney.p0113"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0123",
+   "parcels": [
+    "sydney.northsydney.p0123"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0127",
+   "parcels": [
+    "sydney.northsydney.p0127"
+   ],
+   "area": 1292,
+   "frontage": 38,
+   "depth": 34,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0128",
+   "parcels": [
+    "sydney.northsydney.p0128"
+   ],
+   "area": 1598,
+   "frontage": 47,
+   "depth": 34,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0138",
+   "parcels": [
+    "sydney.northsydney.p0138"
+   ],
+   "area": 1968,
+   "frontage": 48,
+   "depth": 41,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0139",
+   "parcels": [
+    "sydney.northsydney.p0139"
+   ],
+   "area": 1786,
+   "frontage": 38,
+   "depth": 47,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0140",
+   "parcels": [
+    "sydney.northsydney.p0140"
+   ],
+   "area": 400,
+   "frontage": 40,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0144",
+   "parcels": [
+    "sydney.northsydney.p0144"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0148",
+   "parcels": [
+    "sydney.northsydney.p0148"
+   ],
+   "area": 1404,
+   "frontage": 39,
+   "depth": 36,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 16,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.northsydney.p0156",
+   "parcels": [
+    "sydney.northsydney.p0156"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.northsydney.p0162",
+   "parcels": [
+    "sydney.northsydney.p0162"
+   ],
+   "area": 627,
+   "frontage": 33,
+   "depth": 19,
+   "district": "northsydney",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0015",
+   "parcels": [
+    "sydney.paddington.p0015"
+   ],
+   "area": 315,
+   "frontage": 21,
+   "depth": 15,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0029",
+   "parcels": [
+    "sydney.paddington.p0029"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0031",
+   "parcels": [
+    "sydney.paddington.p0031"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0055",
+   "parcels": [
+    "sydney.paddington.p0055"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0115",
+   "parcels": [
+    "sydney.paddington.p0115"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0178",
+   "parcels": [
+    "sydney.paddington.p0178"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0193",
+   "parcels": [
+    "sydney.paddington.p0193"
+   ],
+   "area": 275,
+   "frontage": 11,
+   "depth": 25,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0219",
+   "parcels": [
+    "sydney.paddington.p0219"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0227",
+   "parcels": [
+    "sydney.paddington.p0227"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0234",
+   "parcels": [
+    "sydney.paddington.p0234"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0242",
+   "parcels": [
+    "sydney.paddington.p0242"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0249",
+   "parcels": [
+    "sydney.paddington.p0249"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0253",
+   "parcels": [
+    "sydney.paddington.p0253"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0254",
+   "parcels": [
+    "sydney.paddington.p0254"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0255",
+   "parcels": [
+    "sydney.paddington.p0255"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0256",
+   "parcels": [
+    "sydney.paddington.p0256"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0299",
+   "parcels": [
+    "sydney.paddington.p0299"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0304",
+   "parcels": [
+    "sydney.paddington.p0304"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0326",
+   "parcels": [
+    "sydney.paddington.p0326"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0327",
+   "parcels": [
+    "sydney.paddington.p0327"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0400",
+   "parcels": [
+    "sydney.paddington.p0400"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0401",
+   "parcels": [
+    "sydney.paddington.p0401"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0403",
+   "parcels": [
+    "sydney.paddington.p0403"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0404",
+   "parcels": [
+    "sydney.paddington.p0404"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0482",
+   "parcels": [
+    "sydney.paddington.p0482"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0520",
+   "parcels": [
+    "sydney.paddington.p0520"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0521",
+   "parcels": [
+    "sydney.paddington.p0521"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0522",
+   "parcels": [
+    "sydney.paddington.p0522"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0523",
+   "parcels": [
+    "sydney.paddington.p0523"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0552",
+   "parcels": [
+    "sydney.paddington.p0552"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0562",
+   "parcels": [
+    "sydney.paddington.p0562"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0567",
+   "parcels": [
+    "sydney.paddington.p0567"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0583",
+   "parcels": [
+    "sydney.paddington.p0583"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0586",
+   "parcels": [
+    "sydney.paddington.p0586"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0597",
+   "parcels": [
+    "sydney.paddington.p0597"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.paddington.p0598",
+   "parcels": [
+    "sydney.paddington.p0598"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "paddington",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0001",
+   "parcels": [
+    "sydney.pyrmont.p0001"
+   ],
+   "area": 336,
+   "frontage": 28,
+   "depth": 12,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0008",
+   "parcels": [
+    "sydney.pyrmont.p0008"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0009",
+   "parcels": [
+    "sydney.pyrmont.p0009"
+   ],
+   "area": 360,
+   "frontage": 30,
+   "depth": 12,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0011",
+   "parcels": [
+    "sydney.pyrmont.p0011"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0024",
+   "parcels": [
+    "sydney.pyrmont.p0024"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0033",
+   "parcels": [
+    "sydney.pyrmont.p0033"
+   ],
+   "area": 666,
+   "frontage": 37,
+   "depth": 18,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0036",
+   "parcels": [
+    "sydney.pyrmont.p0036"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0062",
+   "parcels": [
+    "sydney.pyrmont.p0062"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0069",
+   "parcels": [
+    "sydney.pyrmont.p0069"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0081",
+   "parcels": [
+    "sydney.pyrmont.p0081"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0086",
+   "parcels": [
+    "sydney.pyrmont.p0086"
+   ],
+   "area": 672,
+   "frontage": 28,
+   "depth": 24,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0092",
+   "parcels": [
+    "sydney.pyrmont.p0092"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0102",
+   "parcels": [
+    "sydney.pyrmont.p0102"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0114",
+   "parcels": [
+    "sydney.pyrmont.p0114"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0121",
+   "parcels": [
+    "sydney.pyrmont.p0121"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0149",
+   "parcels": [
+    "sydney.pyrmont.p0149"
+   ],
+   "area": 289,
+   "frontage": 17,
+   "depth": 17,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0150",
+   "parcels": [
+    "sydney.pyrmont.p0150"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0152",
+   "parcels": [
+    "sydney.pyrmont.p0152"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0153",
+   "parcels": [
+    "sydney.pyrmont.p0153"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0154",
+   "parcels": [
+    "sydney.pyrmont.p0154"
+   ],
+   "area": 252,
+   "frontage": 14,
+   "depth": 18,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0155",
+   "parcels": [
+    "sydney.pyrmont.p0155"
+   ],
+   "area": 494,
+   "frontage": 19,
+   "depth": 26,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0166",
+   "parcels": [
+    "sydney.pyrmont.p0166"
+   ],
+   "area": 506,
+   "frontage": 22,
+   "depth": 23,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0168",
+   "parcels": [
+    "sydney.pyrmont.p0168"
+   ],
+   "area": 460,
+   "frontage": 23,
+   "depth": 20,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0170",
+   "parcels": [
+    "sydney.pyrmont.p0170"
+   ],
+   "area": 540,
+   "frontage": 18,
+   "depth": 30,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0172",
+   "parcels": [
+    "sydney.pyrmont.p0172"
+   ],
+   "area": 320,
+   "frontage": 20,
+   "depth": 16,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0175",
+   "parcels": [
+    "sydney.pyrmont.p0175"
+   ],
+   "area": 285,
+   "frontage": 19,
+   "depth": 15,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0179",
+   "parcels": [
+    "sydney.pyrmont.p0179"
+   ],
+   "area": 528,
+   "frontage": 22,
+   "depth": 24,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0180",
+   "parcels": [
+    "sydney.pyrmont.p0180"
+   ],
+   "area": 312,
+   "frontage": 13,
+   "depth": 24,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0188",
+   "parcels": [
+    "sydney.pyrmont.p0188"
+   ],
+   "area": 525,
+   "frontage": 25,
+   "depth": 21,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0191",
+   "parcels": [
+    "sydney.pyrmont.p0191"
+   ],
+   "area": 342,
+   "frontage": 19,
+   "depth": 18,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0195",
+   "parcels": [
+    "sydney.pyrmont.p0195"
+   ],
+   "area": 247,
+   "frontage": 13,
+   "depth": 19,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0198",
+   "parcels": [
+    "sydney.pyrmont.p0198"
+   ],
+   "area": 560,
+   "frontage": 20,
+   "depth": 28,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0199",
+   "parcels": [
+    "sydney.pyrmont.p0199"
+   ],
+   "area": 504,
+   "frontage": 18,
+   "depth": 28,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0202",
+   "parcels": [
+    "sydney.pyrmont.p0202"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.pyrmont.p0203",
+   "parcels": [
+    "sydney.pyrmont.p0203"
+   ],
+   "area": 437,
+   "frontage": 19,
+   "depth": 23,
+   "district": "pyrmont",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydcbd.p0037",
+   "parcels": [
+    "sydney.sydcbd.p0037"
+   ],
+   "area": 494,
+   "frontage": 26,
+   "depth": 19,
+   "district": "sydcbd",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0002",
+   "parcels": [
+    "sydney.sydsouth.p0002"
+   ],
+   "area": 525,
+   "frontage": 21,
+   "depth": 25,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0008",
+   "parcels": [
+    "sydney.sydsouth.p0008"
+   ],
+   "area": 2350,
+   "frontage": 50,
+   "depth": 47,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0009",
+   "parcels": [
+    "sydney.sydsouth.p0009"
+   ],
+   "area": 1250,
+   "frontage": 50,
+   "depth": 25,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0010",
+   "parcels": [
+    "sydney.sydsouth.p0010"
+   ],
+   "area": 1250,
+   "frontage": 25,
+   "depth": 50,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0011",
+   "parcels": [
+    "sydney.sydsouth.p0011"
+   ],
+   "area": 2400,
+   "frontage": 48,
+   "depth": 50,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0012",
+   "parcels": [
+    "sydney.sydsouth.p0012"
+   ],
+   "area": 1650,
+   "frontage": 50,
+   "depth": 33,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0014",
+   "parcels": [
+    "sydney.sydsouth.p0014"
+   ],
+   "area": 520,
+   "frontage": 26,
+   "depth": 20,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0016",
+   "parcels": [
+    "sydney.sydsouth.p0016"
+   ],
+   "area": 1032,
+   "frontage": 43,
+   "depth": 24,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0018",
+   "parcels": [
+    "sydney.sydsouth.p0018"
+   ],
+   "area": 676,
+   "frontage": 26,
+   "depth": 26,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0021",
+   "parcels": [
+    "sydney.sydsouth.p0021"
+   ],
+   "area": 713,
+   "frontage": 31,
+   "depth": 23,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0022",
+   "parcels": [
+    "sydney.sydsouth.p0022"
+   ],
+   "area": 486,
+   "frontage": 18,
+   "depth": 27,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0024",
+   "parcels": [
+    "sydney.sydsouth.p0024"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0027",
+   "parcels": [
+    "sydney.sydsouth.p0027"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0033",
+   "parcels": [
+    "sydney.sydsouth.p0033"
+   ],
+   "area": 260,
+   "frontage": 13,
+   "depth": 20,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0043",
+   "parcels": [
+    "sydney.sydsouth.p0043"
+   ],
+   "area": 315,
+   "frontage": 15,
+   "depth": 21,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0044",
+   "parcels": [
+    "sydney.sydsouth.p0044"
+   ],
+   "area": 336,
+   "frontage": 21,
+   "depth": 16,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0045",
+   "parcels": [
+    "sydney.sydsouth.p0045"
+   ],
+   "area": 418,
+   "frontage": 22,
+   "depth": 19,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0046",
+   "parcels": [
+    "sydney.sydsouth.p0046"
+   ],
+   "area": 550,
+   "frontage": 25,
+   "depth": 22,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0047",
+   "parcels": [
+    "sydney.sydsouth.p0047"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0048",
+   "parcels": [
+    "sydney.sydsouth.p0048"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0049",
+   "parcels": [
+    "sydney.sydsouth.p0049"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0050",
+   "parcels": [
+    "sydney.sydsouth.p0050"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0051",
+   "parcels": [
+    "sydney.sydsouth.p0051"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0056",
+   "parcels": [
+    "sydney.sydsouth.p0056"
+   ],
+   "area": 408,
+   "frontage": 24,
+   "depth": 17,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0060",
+   "parcels": [
+    "sydney.sydsouth.p0060"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0061",
+   "parcels": [
+    "sydney.sydsouth.p0061"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0063",
+   "parcels": [
+    "sydney.sydsouth.p0063"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0064",
+   "parcels": [
+    "sydney.sydsouth.p0064"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0065",
+   "parcels": [
+    "sydney.sydsouth.p0065"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0066",
+   "parcels": [
+    "sydney.sydsouth.p0066"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0067",
+   "parcels": [
+    "sydney.sydsouth.p0067"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0068",
+   "parcels": [
+    "sydney.sydsouth.p0068"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0069",
+   "parcels": [
+    "sydney.sydsouth.p0069"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0070",
+   "parcels": [
+    "sydney.sydsouth.p0070"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0071",
+   "parcels": [
+    "sydney.sydsouth.p0071"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0072",
+   "parcels": [
+    "sydney.sydsouth.p0072"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0073",
+   "parcels": [
+    "sydney.sydsouth.p0073"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0074",
+   "parcels": [
+    "sydney.sydsouth.p0074"
+   ],
+   "area": 154,
+   "frontage": 14,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0075",
+   "parcels": [
+    "sydney.sydsouth.p0075"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0076",
+   "parcels": [
+    "sydney.sydsouth.p0076"
+   ],
+   "area": 594,
+   "frontage": 54,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0077",
+   "parcels": [
+    "sydney.sydsouth.p0077"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0078",
+   "parcels": [
+    "sydney.sydsouth.p0078"
+   ],
+   "area": 572,
+   "frontage": 52,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0079",
+   "parcels": [
+    "sydney.sydsouth.p0079"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0080",
+   "parcels": [
+    "sydney.sydsouth.p0080"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0081",
+   "parcels": [
+    "sydney.sydsouth.p0081"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0082",
+   "parcels": [
+    "sydney.sydsouth.p0082"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0083",
+   "parcels": [
+    "sydney.sydsouth.p0083"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0084",
+   "parcels": [
+    "sydney.sydsouth.p0084"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0085",
+   "parcels": [
+    "sydney.sydsouth.p0085"
+   ],
+   "area": 561,
+   "frontage": 51,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0086",
+   "parcels": [
+    "sydney.sydsouth.p0086"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0087",
+   "parcels": [
+    "sydney.sydsouth.p0087"
+   ],
+   "area": 154,
+   "frontage": 14,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0088",
+   "parcels": [
+    "sydney.sydsouth.p0088"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0089",
+   "parcels": [
+    "sydney.sydsouth.p0089"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0091",
+   "parcels": [
+    "sydney.sydsouth.p0091"
+   ],
+   "area": 552,
+   "frontage": 46,
+   "depth": 12,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0093",
+   "parcels": [
+    "sydney.sydsouth.p0093"
+   ],
+   "area": 1276,
+   "frontage": 44,
+   "depth": 29,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0094",
+   "parcels": [
+    "sydney.sydsouth.p0094"
+   ],
+   "area": 2068,
+   "frontage": 47,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0095",
+   "parcels": [
+    "sydney.sydsouth.p0095"
+   ],
+   "area": 2478,
+   "frontage": 59,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0096",
+   "parcels": [
+    "sydney.sydsouth.p0096"
+   ],
+   "area": 1680,
+   "frontage": 42,
+   "depth": 40,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0097",
+   "parcels": [
+    "sydney.sydsouth.p0097"
+   ],
+   "area": 2688,
+   "frontage": 64,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0098",
+   "parcels": [
+    "sydney.sydsouth.p0098"
+   ],
+   "area": 1722,
+   "frontage": 42,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0099",
+   "parcels": [
+    "sydney.sydsouth.p0099"
+   ],
+   "area": 1890,
+   "frontage": 45,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0100",
+   "parcels": [
+    "sydney.sydsouth.p0100"
+   ],
+   "area": 1722,
+   "frontage": 42,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0101",
+   "parcels": [
+    "sydney.sydsouth.p0101"
+   ],
+   "area": 2100,
+   "frontage": 50,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0102",
+   "parcels": [
+    "sydney.sydsouth.p0102"
+   ],
+   "area": 2016,
+   "frontage": 48,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0103",
+   "parcels": [
+    "sydney.sydsouth.p0103"
+   ],
+   "area": 1974,
+   "frontage": 47,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0104",
+   "parcels": [
+    "sydney.sydsouth.p0104"
+   ],
+   "area": 1596,
+   "frontage": 42,
+   "depth": 38,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0105",
+   "parcels": [
+    "sydney.sydsouth.p0105"
+   ],
+   "area": 1554,
+   "frontage": 42,
+   "depth": 37,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0106",
+   "parcels": [
+    "sydney.sydsouth.p0106"
+   ],
+   "area": 1806,
+   "frontage": 43,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0107",
+   "parcels": [
+    "sydney.sydsouth.p0107"
+   ],
+   "area": 1428,
+   "frontage": 42,
+   "depth": 34,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0108",
+   "parcels": [
+    "sydney.sydsouth.p0108"
+   ],
+   "area": 1806,
+   "frontage": 43,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0109",
+   "parcels": [
+    "sydney.sydsouth.p0109"
+   ],
+   "area": 1271,
+   "frontage": 41,
+   "depth": 31,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0110",
+   "parcels": [
+    "sydney.sydsouth.p0110"
+   ],
+   "area": 2058,
+   "frontage": 49,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0111",
+   "parcels": [
+    "sydney.sydsouth.p0111"
+   ],
+   "area": 1806,
+   "frontage": 43,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0115",
+   "parcels": [
+    "sydney.sydsouth.p0115"
+   ],
+   "area": 1836,
+   "frontage": 36,
+   "depth": 51,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0116",
+   "parcels": [
+    "sydney.sydsouth.p0116"
+   ],
+   "area": 1050,
+   "frontage": 42,
+   "depth": 25,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0117",
+   "parcels": [
+    "sydney.sydsouth.p0117"
+   ],
+   "area": 1763,
+   "frontage": 43,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0118",
+   "parcels": [
+    "sydney.sydsouth.p0118"
+   ],
+   "area": 2184,
+   "frontage": 52,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0119",
+   "parcels": [
+    "sydney.sydsouth.p0119"
+   ],
+   "area": 1829,
+   "frontage": 59,
+   "depth": 31,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0120",
+   "parcels": [
+    "sydney.sydsouth.p0120"
+   ],
+   "area": 896,
+   "frontage": 32,
+   "depth": 28,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0121",
+   "parcels": [
+    "sydney.sydsouth.p0121"
+   ],
+   "area": 2898,
+   "frontage": 63,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0122",
+   "parcels": [
+    "sydney.sydsouth.p0122"
+   ],
+   "area": 1886,
+   "frontage": 46,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0123",
+   "parcels": [
+    "sydney.sydsouth.p0123"
+   ],
+   "area": 1886,
+   "frontage": 46,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0124",
+   "parcels": [
+    "sydney.sydsouth.p0124"
+   ],
+   "area": 2475,
+   "frontage": 55,
+   "depth": 45,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0125",
+   "parcels": [
+    "sydney.sydsouth.p0125"
+   ],
+   "area": 2300,
+   "frontage": 50,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0126",
+   "parcels": [
+    "sydney.sydsouth.p0126"
+   ],
+   "area": 2162,
+   "frontage": 47,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0127",
+   "parcels": [
+    "sydney.sydsouth.p0127"
+   ],
+   "area": 1840,
+   "frontage": 46,
+   "depth": 40,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0128",
+   "parcels": [
+    "sydney.sydsouth.p0128"
+   ],
+   "area": 1610,
+   "frontage": 46,
+   "depth": 35,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0129",
+   "parcels": [
+    "sydney.sydsouth.p0129"
+   ],
+   "area": 1978,
+   "frontage": 46,
+   "depth": 43,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0130",
+   "parcels": [
+    "sydney.sydsouth.p0130"
+   ],
+   "area": 702,
+   "frontage": 18,
+   "depth": 39,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0131",
+   "parcels": [
+    "sydney.sydsouth.p0131"
+   ],
+   "area": 1734,
+   "frontage": 51,
+   "depth": 34,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0132",
+   "parcels": [
+    "sydney.sydsouth.p0132"
+   ],
+   "area": 1564,
+   "frontage": 46,
+   "depth": 34,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0133",
+   "parcels": [
+    "sydney.sydsouth.p0133"
+   ],
+   "area": 1978,
+   "frontage": 46,
+   "depth": 43,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0134",
+   "parcels": [
+    "sydney.sydsouth.p0134"
+   ],
+   "area": 1610,
+   "frontage": 46,
+   "depth": 35,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0135",
+   "parcels": [
+    "sydney.sydsouth.p0135"
+   ],
+   "area": 2622,
+   "frontage": 57,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0136",
+   "parcels": [
+    "sydney.sydsouth.p0136"
+   ],
+   "area": 1536,
+   "frontage": 48,
+   "depth": 32,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0139",
+   "parcels": [
+    "sydney.sydsouth.p0139"
+   ],
+   "area": 1722,
+   "frontage": 41,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0141",
+   "parcels": [
+    "sydney.sydsouth.p0141"
+   ],
+   "area": 1886,
+   "frontage": 46,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0142",
+   "parcels": [
+    "sydney.sydsouth.p0142"
+   ],
+   "area": 2898,
+   "frontage": 63,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0143",
+   "parcels": [
+    "sydney.sydsouth.p0143"
+   ],
+   "area": 1886,
+   "frontage": 46,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0144",
+   "parcels": [
+    "sydney.sydsouth.p0144"
+   ],
+   "area": 2205,
+   "frontage": 49,
+   "depth": 45,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0145",
+   "parcels": [
+    "sydney.sydsouth.p0145"
+   ],
+   "area": 2501,
+   "frontage": 61,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0146",
+   "parcels": [
+    "sydney.sydsouth.p0146"
+   ],
+   "area": 2300,
+   "frontage": 50,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0147",
+   "parcels": [
+    "sydney.sydsouth.p0147"
+   ],
+   "area": 1932,
+   "frontage": 46,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0148",
+   "parcels": [
+    "sydney.sydsouth.p0148"
+   ],
+   "area": 2162,
+   "frontage": 47,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0149",
+   "parcels": [
+    "sydney.sydsouth.p0149"
+   ],
+   "area": 1978,
+   "frontage": 46,
+   "depth": 43,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0150",
+   "parcels": [
+    "sydney.sydsouth.p0150"
+   ],
+   "area": 1472,
+   "frontage": 46,
+   "depth": 32,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0152",
+   "parcels": [
+    "sydney.sydsouth.p0152"
+   ],
+   "area": 1794,
+   "frontage": 46,
+   "depth": 39,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0153",
+   "parcels": [
+    "sydney.sydsouth.p0153"
+   ],
+   "area": 2254,
+   "frontage": 49,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0154",
+   "parcels": [
+    "sydney.sydsouth.p0154"
+   ],
+   "area": 1840,
+   "frontage": 40,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0156",
+   "parcels": [
+    "sydney.sydsouth.p0156"
+   ],
+   "area": 1564,
+   "frontage": 46,
+   "depth": 34,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0157",
+   "parcels": [
+    "sydney.sydsouth.p0157"
+   ],
+   "area": 1978,
+   "frontage": 46,
+   "depth": 43,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0158",
+   "parcels": [
+    "sydney.sydsouth.p0158"
+   ],
+   "area": 1426,
+   "frontage": 46,
+   "depth": 31,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0159",
+   "parcels": [
+    "sydney.sydsouth.p0159"
+   ],
+   "area": 2300,
+   "frontage": 50,
+   "depth": 46,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0160",
+   "parcels": [
+    "sydney.sydsouth.p0160"
+   ],
+   "area": 1932,
+   "frontage": 46,
+   "depth": 42,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0161",
+   "parcels": [
+    "sydney.sydsouth.p0161"
+   ],
+   "area": 1536,
+   "frontage": 48,
+   "depth": 32,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0162",
+   "parcels": [
+    "sydney.sydsouth.p0162"
+   ],
+   "area": 1400,
+   "frontage": 50,
+   "depth": 28,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0164",
+   "parcels": [
+    "sydney.sydsouth.p0164"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0165",
+   "parcels": [
+    "sydney.sydsouth.p0165"
+   ],
+   "area": 627,
+   "frontage": 57,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0166",
+   "parcels": [
+    "sydney.sydsouth.p0166"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0167",
+   "parcels": [
+    "sydney.sydsouth.p0167"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0168",
+   "parcels": [
+    "sydney.sydsouth.p0168"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0169",
+   "parcels": [
+    "sydney.sydsouth.p0169"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0170",
+   "parcels": [
+    "sydney.sydsouth.p0170"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0171",
+   "parcels": [
+    "sydney.sydsouth.p0171"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0172",
+   "parcels": [
+    "sydney.sydsouth.p0172"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0173",
+   "parcels": [
+    "sydney.sydsouth.p0173"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0174",
+   "parcels": [
+    "sydney.sydsouth.p0174"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0175",
+   "parcels": [
+    "sydney.sydsouth.p0175"
+   ],
+   "area": 583,
+   "frontage": 53,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0176",
+   "parcels": [
+    "sydney.sydsouth.p0176"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0177",
+   "parcels": [
+    "sydney.sydsouth.p0177"
+   ],
+   "area": 671,
+   "frontage": 61,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0178",
+   "parcels": [
+    "sydney.sydsouth.p0178"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0179",
+   "parcels": [
+    "sydney.sydsouth.p0179"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0180",
+   "parcels": [
+    "sydney.sydsouth.p0180"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0181",
+   "parcels": [
+    "sydney.sydsouth.p0181"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0182",
+   "parcels": [
+    "sydney.sydsouth.p0182"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0183",
+   "parcels": [
+    "sydney.sydsouth.p0183"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0184",
+   "parcels": [
+    "sydney.sydsouth.p0184"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0185",
+   "parcels": [
+    "sydney.sydsouth.p0185"
+   ],
+   "area": 518,
+   "frontage": 37,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0187",
+   "parcels": [
+    "sydney.sydsouth.p0187"
+   ],
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0188",
+   "parcels": [
+    "sydney.sydsouth.p0188"
+   ],
+   "area": 210,
+   "frontage": 15,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0189",
+   "parcels": [
+    "sydney.sydsouth.p0189"
+   ],
+   "area": 420,
+   "frontage": 30,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0190",
+   "parcels": [
+    "sydney.sydsouth.p0190"
+   ],
+   "area": 700,
+   "frontage": 50,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0192",
+   "parcels": [
+    "sydney.sydsouth.p0192"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0194",
+   "parcels": [
+    "sydney.sydsouth.p0194"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0196",
+   "parcels": [
+    "sydney.sydsouth.p0196"
+   ],
+   "area": 686,
+   "frontage": 49,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0197",
+   "parcels": [
+    "sydney.sydsouth.p0197"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0198",
+   "parcels": [
+    "sydney.sydsouth.p0198"
+   ],
+   "area": 546,
+   "frontage": 39,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0199",
+   "parcels": [
+    "sydney.sydsouth.p0199"
+   ],
+   "area": 896,
+   "frontage": 64,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0200",
+   "parcels": [
+    "sydney.sydsouth.p0200"
+   ],
+   "area": 658,
+   "frontage": 47,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0203",
+   "parcels": [
+    "sydney.sydsouth.p0203"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0206",
+   "parcels": [
+    "sydney.sydsouth.p0206"
+   ],
+   "area": 714,
+   "frontage": 51,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0211",
+   "parcels": [
+    "sydney.sydsouth.p0211"
+   ],
+   "area": 1640,
+   "frontage": 41,
+   "depth": 40,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0212",
+   "parcels": [
+    "sydney.sydsouth.p0212"
+   ],
+   "area": 950,
+   "frontage": 38,
+   "depth": 25,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0214",
+   "parcels": [
+    "sydney.sydsouth.p0214"
+   ],
+   "area": 518,
+   "frontage": 37,
+   "depth": 14,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0215",
+   "parcels": [
+    "sydney.sydsouth.p0215"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0216",
+   "parcels": [
+    "sydney.sydsouth.p0216"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0220",
+   "parcels": [
+    "sydney.sydsouth.p0220"
+   ],
+   "area": 272,
+   "frontage": 17,
+   "depth": 16,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0221",
+   "parcels": [
+    "sydney.sydsouth.p0221"
+   ],
+   "area": 240,
+   "frontage": 16,
+   "depth": 15,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0222",
+   "parcels": [
+    "sydney.sydsouth.p0222"
+   ],
+   "area": 480,
+   "frontage": 30,
+   "depth": 16,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0224",
+   "parcels": [
+    "sydney.sydsouth.p0224"
+   ],
+   "area": 600,
+   "frontage": 30,
+   "depth": 20,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0226",
+   "parcels": [
+    "sydney.sydsouth.p0226"
+   ],
+   "area": 520,
+   "frontage": 26,
+   "depth": 20,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0227",
+   "parcels": [
+    "sydney.sydsouth.p0227"
+   ],
+   "area": 506,
+   "frontage": 23,
+   "depth": 22,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0228",
+   "parcels": [
+    "sydney.sydsouth.p0228"
+   ],
+   "area": 792,
+   "frontage": 22,
+   "depth": 36,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0230",
+   "parcels": [
+    "sydney.sydsouth.p0230"
+   ],
+   "area": 529,
+   "frontage": 23,
+   "depth": 23,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0233",
+   "parcels": [
+    "sydney.sydsouth.p0233"
+   ],
+   "area": 1518,
+   "frontage": 46,
+   "depth": 33,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0234",
+   "parcels": [
+    "sydney.sydsouth.p0234"
+   ],
+   "area": 1312,
+   "frontage": 32,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0235",
+   "parcels": [
+    "sydney.sydsouth.p0235"
+   ],
+   "area": 1980,
+   "frontage": 45,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0236",
+   "parcels": [
+    "sydney.sydsouth.p0236"
+   ],
+   "area": 2772,
+   "frontage": 63,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0237",
+   "parcels": [
+    "sydney.sydsouth.p0237"
+   ],
+   "area": 1804,
+   "frontage": 41,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0238",
+   "parcels": [
+    "sydney.sydsouth.p0238"
+   ],
+   "area": 1980,
+   "frontage": 45,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0239",
+   "parcels": [
+    "sydney.sydsouth.p0239"
+   ],
+   "area": 1496,
+   "frontage": 34,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0240",
+   "parcels": [
+    "sydney.sydsouth.p0240"
+   ],
+   "area": 2200,
+   "frontage": 50,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0241",
+   "parcels": [
+    "sydney.sydsouth.p0241"
+   ],
+   "area": 2508,
+   "frontage": 57,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0244",
+   "parcels": [
+    "sydney.sydsouth.p0244"
+   ],
+   "area": 2205,
+   "frontage": 49,
+   "depth": 45,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0245",
+   "parcels": [
+    "sydney.sydsouth.p0245"
+   ],
+   "area": 2303,
+   "frontage": 49,
+   "depth": 47,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0249",
+   "parcels": [
+    "sydney.sydsouth.p0249"
+   ],
+   "area": 1110,
+   "frontage": 37,
+   "depth": 30,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0255",
+   "parcels": [
+    "sydney.sydsouth.p0255"
+   ],
+   "area": 414,
+   "frontage": 23,
+   "depth": 18,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0256",
+   "parcels": [
+    "sydney.sydsouth.p0256"
+   ],
+   "area": 589,
+   "frontage": 31,
+   "depth": 19,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0257",
+   "parcels": [
+    "sydney.sydsouth.p0257"
+   ],
+   "area": 825,
+   "frontage": 33,
+   "depth": 25,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0263",
+   "parcels": [
+    "sydney.sydsouth.p0263"
+   ],
+   "area": 902,
+   "frontage": 41,
+   "depth": 22,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0266",
+   "parcels": [
+    "sydney.sydsouth.p0266"
+   ],
+   "area": 1221,
+   "frontage": 37,
+   "depth": 33,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0268",
+   "parcels": [
+    "sydney.sydsouth.p0268"
+   ],
+   "area": 493,
+   "frontage": 29,
+   "depth": 17,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0269",
+   "parcels": [
+    "sydney.sydsouth.p0269"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0271",
+   "parcels": [
+    "sydney.sydsouth.p0271"
+   ],
+   "area": 1230,
+   "frontage": 30,
+   "depth": 41,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0275",
+   "parcels": [
+    "sydney.sydsouth.p0275"
+   ],
+   "area": 1386,
+   "frontage": 42,
+   "depth": 33,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0276",
+   "parcels": [
+    "sydney.sydsouth.p0276"
+   ],
+   "area": 2754,
+   "frontage": 54,
+   "depth": 51,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0277",
+   "parcels": [
+    "sydney.sydsouth.p0277"
+   ],
+   "area": 1938,
+   "frontage": 51,
+   "depth": 38,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0278",
+   "parcels": [
+    "sydney.sydsouth.p0278"
+   ],
+   "area": 1496,
+   "frontage": 44,
+   "depth": 34,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0279",
+   "parcels": [
+    "sydney.sydsouth.p0279"
+   ],
+   "area": 1672,
+   "frontage": 38,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0280",
+   "parcels": [
+    "sydney.sydsouth.p0280"
+   ],
+   "area": 2200,
+   "frontage": 50,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0281",
+   "parcels": [
+    "sydney.sydsouth.p0281"
+   ],
+   "area": 2200,
+   "frontage": 50,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0284",
+   "parcels": [
+    "sydney.sydsouth.p0284"
+   ],
+   "area": 1760,
+   "frontage": 44,
+   "depth": 40,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0285",
+   "parcels": [
+    "sydney.sydsouth.p0285"
+   ],
+   "area": 2244,
+   "frontage": 51,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0286",
+   "parcels": [
+    "sydney.sydsouth.p0286"
+   ],
+   "area": 1364,
+   "frontage": 31,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0287",
+   "parcels": [
+    "sydney.sydsouth.p0287"
+   ],
+   "area": 2200,
+   "frontage": 50,
+   "depth": 44,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "sydney.sydsouth.p0288",
+   "parcels": [
+    "sydney.sydsouth.p0288"
+   ],
+   "area": 540,
+   "frontage": 27,
+   "depth": 20,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0289",
+   "parcels": [
+    "sydney.sydsouth.p0289"
+   ],
+   "area": 351,
+   "frontage": 13,
+   "depth": 27,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0291",
+   "parcels": [
+    "sydney.sydsouth.p0291"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0292",
+   "parcels": [
+    "sydney.sydsouth.p0292"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0293",
+   "parcels": [
+    "sydney.sydsouth.p0293"
+   ],
+   "area": 432,
+   "frontage": 24,
+   "depth": 18,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0295",
+   "parcels": [
+    "sydney.sydsouth.p0295"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0296",
+   "parcels": [
+    "sydney.sydsouth.p0296"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0297",
+   "parcels": [
+    "sydney.sydsouth.p0297"
+   ],
+   "area": 208,
+   "frontage": 16,
+   "depth": 13,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0298",
+   "parcels": [
+    "sydney.sydsouth.p0298"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0299",
+   "parcels": [
+    "sydney.sydsouth.p0299"
+   ],
+   "area": 260,
+   "frontage": 20,
+   "depth": 13,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0300",
+   "parcels": [
+    "sydney.sydsouth.p0300"
+   ],
+   "area": 247,
+   "frontage": 19,
+   "depth": 13,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0301",
+   "parcels": [
+    "sydney.sydsouth.p0301"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0302",
+   "parcels": [
+    "sydney.sydsouth.p0302"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0304",
+   "parcels": [
+    "sydney.sydsouth.p0304"
+   ],
+   "area": 900,
+   "frontage": 36,
+   "depth": 25,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0305",
+   "parcels": [
+    "sydney.sydsouth.p0305"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0306",
+   "parcels": [
+    "sydney.sydsouth.p0306"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0307",
+   "parcels": [
+    "sydney.sydsouth.p0307"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0308",
+   "parcels": [
+    "sydney.sydsouth.p0308"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0309",
+   "parcels": [
+    "sydney.sydsouth.p0309"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0310",
+   "parcels": [
+    "sydney.sydsouth.p0310"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0311",
+   "parcels": [
+    "sydney.sydsouth.p0311"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0312",
+   "parcels": [
+    "sydney.sydsouth.p0312"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0313",
+   "parcels": [
+    "sydney.sydsouth.p0313"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0314",
+   "parcels": [
+    "sydney.sydsouth.p0314"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0315",
+   "parcels": [
+    "sydney.sydsouth.p0315"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0316",
+   "parcels": [
+    "sydney.sydsouth.p0316"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0317",
+   "parcels": [
+    "sydney.sydsouth.p0317"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0318",
+   "parcels": [
+    "sydney.sydsouth.p0318"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0319",
+   "parcels": [
+    "sydney.sydsouth.p0319"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0320",
+   "parcels": [
+    "sydney.sydsouth.p0320"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0321",
+   "parcels": [
+    "sydney.sydsouth.p0321"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0322",
+   "parcels": [
+    "sydney.sydsouth.p0322"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0323",
+   "parcels": [
+    "sydney.sydsouth.p0323"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0324",
+   "parcels": [
+    "sydney.sydsouth.p0324"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0325",
+   "parcels": [
+    "sydney.sydsouth.p0325"
+   ],
+   "area": 605,
+   "frontage": 55,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0326",
+   "parcels": [
+    "sydney.sydsouth.p0326"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0327",
+   "parcels": [
+    "sydney.sydsouth.p0327"
+   ],
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0328",
+   "parcels": [
+    "sydney.sydsouth.p0328"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0329",
+   "parcels": [
+    "sydney.sydsouth.p0329"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.p0330",
+   "parcels": [
+    "sydney.sydsouth.p0330"
+   ],
+   "area": 154,
+   "frontage": 14,
+   "depth": 11,
+   "district": "sydsouth",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sydney.sydsouth.r01",
+   "parcels": [
+    "sydney.sydsouth.r01"
+   ],
+   "area": 8134,
+   "frontage": 89.3,
+   "depth": 91.1,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r02",
+   "parcels": [
+    "sydney.sydsouth.r02"
+   ],
+   "area": 7851,
+   "frontage": 89.3,
+   "depth": 87.9,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r03",
+   "parcels": [
+    "sydney.sydsouth.r03"
+   ],
+   "area": 6580,
+   "frontage": 89.3,
+   "depth": 73.7,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r04",
+   "parcels": [
+    "sydney.sydsouth.r04"
+   ],
+   "area": 8762,
+   "frontage": 89.3,
+   "depth": 98.1,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r05",
+   "parcels": [
+    "sydney.sydsouth.r05"
+   ],
+   "area": 8242,
+   "frontage": 89.3,
+   "depth": 92.3,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r06",
+   "parcels": [
+    "sydney.sydsouth.r06"
+   ],
+   "area": 6671,
+   "frontage": 89.3,
+   "depth": 74.7,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r07",
+   "parcels": [
+    "sydney.sydsouth.r07"
+   ],
+   "area": 7255,
+   "frontage": 89.3,
+   "depth": 81.2,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r08",
+   "parcels": [
+    "sydney.sydsouth.r08"
+   ],
+   "area": 7521,
+   "frontage": 82.6,
+   "depth": 91.1,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r09",
+   "parcels": [
+    "sydney.sydsouth.r09"
+   ],
+   "area": 7259,
+   "frontage": 82.6,
+   "depth": 87.9,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r10",
+   "parcels": [
+    "sydney.sydsouth.r10"
+   ],
+   "area": 6084,
+   "frontage": 82.6,
+   "depth": 73.7,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r11",
+   "parcels": [
+    "sydney.sydsouth.r11"
+   ],
+   "area": 8531,
+   "frontage": 93.7,
+   "depth": 91.1,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r12",
+   "parcels": [
+    "sydney.sydsouth.r12"
+   ],
+   "area": 7621,
+   "frontage": 82.6,
+   "depth": 92.3,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r13",
+   "parcels": [
+    "sydney.sydsouth.r13"
+   ],
+   "area": 8234,
+   "frontage": 93.7,
+   "depth": 87.9,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r14",
+   "parcels": [
+    "sydney.sydsouth.r14"
+   ],
+   "area": 6708,
+   "frontage": 82.6,
+   "depth": 81.2,
+   "district": "sydsouth",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r15",
+   "parcels": [
+    "sydney.sydsouth.r15"
+   ],
+   "area": 5802,
+   "frontage": 78.8,
+   "depth": 73.7,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r16",
+   "parcels": [
+    "sydney.sydsouth.r16"
+   ],
+   "area": 7726,
+   "frontage": 78.8,
+   "depth": 98.1,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r17",
+   "parcels": [
+    "sydney.sydsouth.r17"
+   ],
+   "area": 7267,
+   "frontage": 78.8,
+   "depth": 92.3,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r18",
+   "parcels": [
+    "sydney.sydsouth.r18"
+   ],
+   "area": 6858,
+   "frontage": 93.1,
+   "depth": 73.7,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r19",
+   "parcels": [
+    "sydney.sydsouth.r19"
+   ],
+   "area": 9132,
+   "frontage": 93.1,
+   "depth": 98.1,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r20",
+   "parcels": [
+    "sydney.sydsouth.r20"
+   ],
+   "area": 8590,
+   "frontage": 93.1,
+   "depth": 92.3,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r21",
+   "parcels": [
+    "sydney.sydsouth.r21"
+   ],
+   "area": 6430,
+   "frontage": 87.3,
+   "depth": 73.7,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r22",
+   "parcels": [
+    "sydney.sydsouth.r22"
+   ],
+   "area": 8563,
+   "frontage": 87.3,
+   "depth": 98.1,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r23",
+   "parcels": [
+    "sydney.sydsouth.r23"
+   ],
+   "area": 8055,
+   "frontage": 87.3,
+   "depth": 92.3,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r24",
+   "parcels": [
+    "sydney.sydsouth.r24"
+   ],
+   "area": 7331,
+   "frontage": 99.5,
+   "depth": 73.7,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r25",
+   "parcels": [
+    "sydney.sydsouth.r25"
+   ],
+   "area": 8155,
+   "frontage": 83.1,
+   "depth": 98.1,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sydney.sydsouth.r26",
+   "parcels": [
+    "sydney.sydsouth.r26"
+   ],
+   "area": 7671,
+   "frontage": 83.1,
+   "depth": 92.3,
+   "district": "sydsouth",
+   "zone": "com",
+   "heightCap": 40,
+   "kind": "reserve-parking",
+   "tier": 3
+  }
+ ]
+}

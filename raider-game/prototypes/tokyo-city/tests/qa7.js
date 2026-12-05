@@ -30,7 +30,9 @@ const CITIES = [['tyo', 'tokyo']].concat(Object.entries(R.GAME_TO_MAP).filter(([
 const UNMAPPED = REV85_CITIES.find(c => !R.GAME_TO_MAP[c]);
 /* the cities added by the current batch: their kit's types, tier-3 sites, traffic side, layout, the views for the look shots and their look as data
    (L = { byDist: {district name: {type: n}}, tall: {district name: m}, river }; d(n) = byDist[n] || {}; docs/PHASE7.md §2 for each city's sources) */
-const NEW = {
+/* every Phase 7 city (cumulative: a later batch keeps the earlier batches' map, look and render checks) */
+const SYD_SITES = ['Lsyd0', 'Lsyd2']; /* rev85: Lsyd0 res, Lsyd1 res, Lsyd2 com (one res + the com, like Chicago) */
+const P7 = {
   chi: { map: 'chicago', name: 'シカゴ', layout: 'chicago-L1.0', sites: ['Lchi0', 'Lchi2'] /* rev85: com, res */, types: ['greystone', 'bungalow'], tier3: 46, drive: 'right',
     shots: { loop: { tx: 40, tz: 20, span: 420 }, rivernorth: { tx: 0, tz: -420, span: 480 }, lakefront: { tx: 600, tz: 0, span: 700, yaw: 3.3, pitch: 0.35 } },
     look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
@@ -51,8 +53,19 @@ const NEW = {
       return { pass: cc >= 150 && ba >= 60 && pmT >= 3 && tallPM > 3 * tallST && coreCC < Math.max(1, coreN * 0.02) && jp === 0 && !!L.river,
         title: 'ブエノスアイレスらしさ：カサ・チョリソは南と西の住宅地に、古典様式の集合住宅はレコレタ・モンセラート・ミクロセントロに、プエルト・マデロは超高層の集まり（サン・テルモの 3 倍より高い）、中心にカサ・チョリソは境の混ざりだけ（2% 未満）、日本の雑居ビル・コンビニなし、川（リアチュエロ）あり',
         data: { casachorizo: cc, beauxarts: ba, maderoTowers: pmT, tallest: { madero: tallPM, santelmo: tallST }, coreCasas: coreCC, coreBuildings: coreN, japaneseTypes: jp, river: L.river } }; } },
+  syd: { map: 'sydney', name: 'シドニー', layout: 'sydney-L1.0', sites: SYD_SITES, types: ['filigree'], tier3: 46, drive: 'left',
+    shots: { cbd: { tx: 40, tz: -100, span: 420 }, harbour: { tx: 40, tz: -330, span: 700, yaw: 3.3, pitch: 0.35 }, paddington: { tx: 560, tz: 330, span: 420 } },
+    look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
+      const TER = ['パディントン・サリー・ヒルズ', '東部の住宅地（ウーララ）'], fi = sum(TER, 'filigree'), terTop = top(TER)[0] || [];
+      const towers = n => (d(n).tower || 0) + (d(n).slimtower || 0) + (d(n).curved || 0), cbdT = towers('CBD（中心業務地区）'), nsT = towers('ノース・シドニー');
+      const tallCBD = L.tall['CBD（中心業務地区）'] || 0, tallTer = Math.max(...TER.map(n => L.tall[n] || 0)), nsHouses = (d('ノース・ショア').house || 0), nsTop = (top(['ノース・ショア'])[0] || [])[0];
+      const jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0);
+      return { pass: fi >= 150 && terTop[0] === 'filigree' && cbdT >= 8 && nsT >= 2 && tallCBD > 4 * tallTer && nsTop === 'house' && jp === 0 && !!L.river,
+        title: 'シドニーらしさ：パディントン・サリー・ヒルズと東部の住宅地で一番多い型はフィリグリー様式のテラスハウス（150 以上）、CBD は超高層の集まり（8 以上、テラスハウスの地区のどの建物の 4 倍より高い）、橋の北のノース・シドニーにも高層（2 以上）、ノース・ショアで一番多い型は戸建て、日本の雑居ビル・コンビニなし、港（ポート・ジャクソン）あり（左側通行は S01）',
+        data: { filigree: fi, terraceTop: terTop, cbdTowers: cbdT, northSydneyTowers: nsT, tallest: { cbd: tallCBD, terraces: tallTer }, northShoreTop: nsTop, northShoreHouses: nsHouses, japaneseTypes: jp, river: L.river } }; } },
 };
-const NC = Object.keys(NEW);
+/* the cities this batch adds (batch-specific checks: S02's "earlier cities", the purchases of S04, S06, S09, S10) */
+const BATCH = ['syd'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
 /* ---------- the map alone ---------- */
 async function mapPage(browser, file, city) {
   const ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
@@ -88,7 +101,7 @@ function kitNames() {
 
 async function mapTests(browser) {
   const rows = {}, looks = {}, fxRows = {};
-  for (const c of NC) { const N = NEW[c];
+  for (const c of PC) { const N = P7[c];
     const a = await mapPage(browser, MAP, N.map), wa = await worldOf(a.p); await a.ctx.close();
     const b = await mapPage(browser, MAP, N.map), wb = await worldOf(b.p); await b.ctx.close();
     const da = digest(wa.world), db = digest(wb.world), types = {}; for (const x of wa.world.buildings) types[x.kind] = (types[x.kind] || 0) + 1;
@@ -98,9 +111,9 @@ async function mapTests(browser) {
     const fx = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/map/' + N.map + '-candidates.json'), 'utf8')), ids = fx.candidates.map(q => q.id);
     fxRows[c] = { pass: fx.layoutVersion === wa.layout && stable(fx.candidates) === stable(wa.cands) && new Set(ids).size === ids.length, layout: [fx.layoutVersion, wa.layout], count: [fx.candidates.length, wa.cands.length], byTier: [1, 2, 3].map(t => fx.candidates.filter(q => (q.tier || 1) === t).length) };
     looks[c] = N.look(wa.look); }
-  ok('S01', '新しい都市の地図（' + NC.map(c => NEW[c].name).join('・') + '）：プロファイル検査・予備区画（tier 3）がすべて置ける・2 回の生成が同一（決定的）・その都市の素材が実際に建つ・通行の側', NC.every(c => rows[c].pass), rows);
-  ok('S03', '新しい都市の候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）', NC.every(c => fxRows[c].pass), fxRows);
-  ok('S13', '新しい都市らしさ（データで確認、正確な街区配置は主張しない：docs/PHASE7.md §2）：' + NC.map(c => looks[c].title).join(' ／ '), NC.every(c => looks[c].pass), Object.fromEntries(NC.map(c => [c, looks[c].data])));
+  ok('S01', 'Phase 7 の都市の地図（' + PC.map(c => P7[c].name).join('・') + '）：プロファイル検査・予備区画（tier 3）がすべて置ける・2 回の生成が同一（決定的）・その都市の素材が実際に建つ・通行の側', PC.every(c => rows[c].pass), rows);
+  ok('S03', 'Phase 7 の都市の候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）', PC.every(c => fxRows[c].pass), fxRows);
+  ok('S13', 'Phase 7 の都市らしさ（データで確認、正確な街区配置は主張しない：docs/PHASE7.md §2）：' + PC.map(c => looks[c].title).join(' ／ '), PC.every(c => looks[c].pass), Object.fromEntries(PC.map(c => [c, looks[c].data])));
   const kn = kitNames();
   ok('S14', '地域素材の型名は新しい名前だけ（共通・他都市の型を上書きしない、TYPE_EXTRA も重複なし・定義あり）、地区 ID は全都市で重複なし（地区のカメラの表も）', !kn.twice.length && !kn.extraTwice.length && !kn.extraUndefined.length && kn.n > 30 && !kn.districtTwice.length && !kn.camTwice.length, kn);
   /* S02: the earlier cities' generated worlds are the previous batch's, record for record (the new cities were added as data) */
@@ -119,7 +132,7 @@ async function mapTests(browser) {
 const VPS = { iphone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, ipad: { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1 }, desktop: { viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 } };
 async function lookTests(browser) {
   const rows = {}, bad = [];
-  for (const city of NC.map(c => NEW[c].map)) for (const [vp, opt] of Object.entries(VPS)) {
+  for (const city of PC.map(c => P7[c].map)) for (const [vp, opt] of Object.entries(VPS)) {
     const ctx = await browser.newContext(opt), p = await ctx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
     const t0 = Date.now(); await p.goto('file://' + MAP + (city === 'tokyo' ? '' : '?city=' + city), { timeout: 180000 });
     await p.waitForFunction(() => window.__cityReady || document.querySelector('#fatal:not([hidden])'), null, { timeout: 240000 }); const loadMs = Date.now() - t0;
@@ -127,8 +140,8 @@ async function lookTests(browser) {
     for (const n of ['overview', 'mid', 'max']) { await p.evaluate(n => window.__city.view(n), n); await p.waitForTimeout(900);
       o.perf[n] = await p.evaluate(() => { const c = window.__city; c.render(); c.render(); const R = c.renderer.info.render; return { tris: R.triangles, calls: R.calls }; });
       if (vp !== 'desktop' || n !== 'overview') await p.screenshot({ path: path.join(OUT, `s12-${city}-${vp}-${n}.jpg`), type: 'jpeg', quality: 78 }); }
-    const nc = NC.find(c => NEW[c].map === city);
-    if (vp === 'desktop') for (const [n, v] of Object.entries(NEW[nc].shots)) {
+    const nc = PC.find(c => P7[c].map === city);
+    if (vp === 'desktop') for (const [n, v] of Object.entries(P7[nc].shots)) {
       await p.evaluate(v => window.__city.set(v), v); await p.waitForTimeout(900); await p.evaluate(() => window.__city.render()); await p.screenshot({ path: path.join(OUT, `s13-${city}-${n}.jpg`), type: 'jpeg', quality: 80 }); }
     await p.evaluate(() => window.__city.view('overview')); await p.waitForTimeout(600);
     o.mem = await p.evaluate(() => { const i = window.__city.renderer.info; return { geometries: i.memory.geometries, textures: i.memory.textures, programs: (i.programs || []).length, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, dom: document.getElementsByTagName('*').length }; });
@@ -150,7 +163,7 @@ async function lookTests(browser) {
     const budget = n => n === 'max' ? 500000 : opt.hasTouch ? o.lodCeiling : 300000, over = Object.entries(o.perf).filter(([n, r]) => r.tris > budget(n) || r.calls > 225).map(([n, r]) => n + ':' + r.tris + '/' + r.calls);
     const fail = [o.fatal && 'fatal', o.city !== city && 'city', over.length && 'budget ' + over, errs.length && 'errors', opt.hasTouch && !o.drag && 'drag', opt.hasTouch && !o.pinch && 'pinch', opt.hasTouch && !(o.tap && o.tap.open) && 'tap', opt.hasTouch && !o.closed && 'close'].filter(Boolean);
     if (fail.length) bad.push(city + '/' + vp + ': ' + fail.join(', ')); }
-  ok('S12', '新しい都市（' + NC.map(c => NEW[c].name).join('・') + '）の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）',
+  ok('S12', 'Phase 7 の都市（' + PC.map(c => P7[c].name).join('・') + '）の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）',
     !bad.length, { bad, rows, shots: 's12-{city}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg, s13-{city}-{view}.jpg', note: 'SwiftShader software rendering in a container; not device numbers' });
 }
 
