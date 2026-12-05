@@ -1,0 +1,21 @@
+{
+ "section": "browser",
+ "when": "2026-12-05T21:58:57.674Z",
+ "game": "atlas-rev85-bridge.html",
+ "results": [
+  {
+   "id": "B206a",
+   "name": "対照の前提：通常UI経路を2回（別コンテキスト）実行して状態ハッシュが全手順で一致（非決定的な項目がない）",
+   "status": "成功",
+   "detail": {
+    "steps": 87,
+    "differingSteps": 0,
+    "differingFields": [],
+    "excluded": [
+     "ui（画面の状態：タブ・選択・表示設定。経済ではない）"
+    ]
+   }
+  }
+ ],
+ "extra": {}
+}

@@ -1,0 +1,10 @@
+19.758	PASS determinism seed 7: two generations identical (parcels/buildings/facilities normalised) {"lots":1321,"buildings":1096}
+19.758	PASS interference seed 7: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+19.758	PASS determinism seed 1868: two generations identical (parcels/buildings/facilities normalised) {"lots":1308,"buildings":1105}
+19.758	PASS interference seed 1868: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+19.758	PASS determinism seed 424242: two generations identical (parcels/buildings/facilities normalised) {"lots":1339,"buildings":1150}
+19.758	PASS interference seed 424242: 0 {"road":0,"water":0,"rail":0,"overlap":0}
+19.758	PASS seed changes the city (1868 vs 7 differ)
+19.759	PASS intentional bridges/viaducts recorded with heights {"rails":[{"id":"A","deck":9,"why":"高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"},{"id":"B","deck":9,"why":"高架鉄道（道路・建物の上を
+19.776	PASS facade UV not stretched (window bay ≤ 6 m, floor ≤ 5 m) {"maxBayM":4.48,"maxFloorM":5,"edges":35184}
+19.776	PASS gen no JS errors []
