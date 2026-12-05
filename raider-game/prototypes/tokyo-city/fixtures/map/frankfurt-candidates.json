@@ -1,0 +1,3582 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout frankfurt-L1.0); Phase 7e first Frankfurt set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-frankfurt.js reserveSites)",
+ "layoutVersion": "frankfurt-L1.0",
+ "candSet": "frankfurt-C1",
+ "candidates": [
+  {
+   "id": "chain:frankfurt.fraaltsachs.p0007+frankfurt.fraaltsachs.p0008+frankfurt.fraaltsachs.p0009",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0007",
+    "frankfurt.fraaltsachs.p0008",
+    "frankfurt.fraaltsachs.p0009"
+   ],
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.fraaltsachs.p0007+frankfurt.fraaltsachs.p0008+frankfurt.fraaltsachs.p0009+frankfurt.fraaltsachs.p0010",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0007",
+    "frankfurt.fraaltsachs.p0008",
+    "frankfurt.fraaltsachs.p0009",
+    "frankfurt.fraaltsachs.p0010"
+   ],
+   "area": 660,
+   "frontage": 60,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.fraaltsachs.p0008+frankfurt.fraaltsachs.p0009+frankfurt.fraaltsachs.p0010",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0008",
+    "frankfurt.fraaltsachs.p0009",
+    "frankfurt.fraaltsachs.p0010"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.franordend.p0011+frankfurt.franordend.p0012+frankfurt.franordend.p0013",
+   "parcels": [
+    "frankfurt.franordend.p0011",
+    "frankfurt.franordend.p0012",
+    "frankfurt.franordend.p0013"
+   ],
+   "area": 1140,
+   "frontage": 60,
+   "depth": 19,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.franordend.p0022+frankfurt.franordend.p0023+frankfurt.franordend.p0024",
+   "parcels": [
+    "frankfurt.franordend.p0022",
+    "frankfurt.franordend.p0023",
+    "frankfurt.franordend.p0024"
+   ],
+   "area": 1080,
+   "frontage": 60,
+   "depth": 18,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.franordend.p0022+frankfurt.franordend.p0023+frankfurt.franordend.p0024+frankfurt.franordend.p0025",
+   "parcels": [
+    "frankfurt.franordend.p0022",
+    "frankfurt.franordend.p0023",
+    "frankfurt.franordend.p0024",
+    "frankfurt.franordend.p0025"
+   ],
+   "area": 1494,
+   "frontage": 83,
+   "depth": 18,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.franordend.p0023+frankfurt.franordend.p0024+frankfurt.franordend.p0025",
+   "parcels": [
+    "frankfurt.franordend.p0023",
+    "frankfurt.franordend.p0024",
+    "frankfurt.franordend.p0025"
+   ],
+   "area": 1008,
+   "frontage": 56,
+   "depth": 18,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.franordend.p0061+frankfurt.franordend.p0062+frankfurt.franordend.p0063",
+   "parcels": [
+    "frankfurt.franordend.p0061",
+    "frankfurt.franordend.p0062",
+    "frankfurt.franordend.p0063"
+   ],
+   "area": 1680,
+   "frontage": 60,
+   "depth": 28,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0450+frankfurt.frasachsen.p0449+frankfurt.frasachsen.p0448",
+   "parcels": [
+    "frankfurt.frasachsen.p0450",
+    "frankfurt.frasachsen.p0449",
+    "frankfurt.frasachsen.p0448"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450+frankfurt.frasachsen.p0449",
+   "parcels": [
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450",
+    "frankfurt.frasachsen.p0449"
+   ],
+   "area": 561,
+   "frontage": 51,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450+frankfurt.frasachsen.p0449+frankfurt.frasachsen.p0448",
+   "parcels": [
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450",
+    "frankfurt.frasachsen.p0449",
+    "frankfurt.frasachsen.p0448"
+   ],
+   "area": 726,
+   "frontage": 66,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450",
+   "parcels": [
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450+frankfurt.frasachsen.p0449",
+   "parcels": [
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450",
+    "frankfurt.frasachsen.p0449"
+   ],
+   "area": 715,
+   "frontage": 65,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450+frankfurt.frasachsen.p0449+frankfurt.frasachsen.p0448",
+   "parcels": [
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450",
+    "frankfurt.frasachsen.p0449",
+    "frankfurt.frasachsen.p0448"
+   ],
+   "area": 880,
+   "frontage": 80,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0453+frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451",
+   "parcels": [
+    "frankfurt.frasachsen.p0453",
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451"
+   ],
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0453+frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450",
+   "parcels": [
+    "frankfurt.frasachsen.p0453",
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450"
+   ],
+   "area": 715,
+   "frontage": 65,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0453+frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450+frankfurt.frasachsen.p0449",
+   "parcels": [
+    "frankfurt.frasachsen.p0453",
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450",
+    "frankfurt.frasachsen.p0449"
+   ],
+   "area": 913,
+   "frontage": 83,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0454+frankfurt.frasachsen.p0453+frankfurt.frasachsen.p0452",
+   "parcels": [
+    "frankfurt.frasachsen.p0454",
+    "frankfurt.frasachsen.p0453",
+    "frankfurt.frasachsen.p0452"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0454+frankfurt.frasachsen.p0453+frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451",
+   "parcels": [
+    "frankfurt.frasachsen.p0454",
+    "frankfurt.frasachsen.p0453",
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451"
+   ],
+   "area": 715,
+   "frontage": 65,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0454+frankfurt.frasachsen.p0453+frankfurt.frasachsen.p0452+frankfurt.frasachsen.p0451+frankfurt.frasachsen.p0450",
+   "parcels": [
+    "frankfurt.frasachsen.p0454",
+    "frankfurt.frasachsen.p0453",
+    "frankfurt.frasachsen.p0452",
+    "frankfurt.frasachsen.p0451",
+    "frankfurt.frasachsen.p0450"
+   ],
+   "area": 902,
+   "frontage": 82,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0459+frankfurt.frasachsen.p0458+frankfurt.frasachsen.p0457",
+   "parcels": [
+    "frankfurt.frasachsen.p0459",
+    "frankfurt.frasachsen.p0458",
+    "frankfurt.frasachsen.p0457"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0784+frankfurt.frasachsen.p0785+frankfurt.frasachsen.p0786+frankfurt.frasachsen.p0787",
+   "parcels": [
+    "frankfurt.frasachsen.p0784",
+    "frankfurt.frasachsen.p0785",
+    "frankfurt.frasachsen.p0786",
+    "frankfurt.frasachsen.p0787"
+   ],
+   "area": 550,
+   "frontage": 55,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p0956+frankfurt.frasachsen.p0957+frankfurt.frasachsen.p0958",
+   "parcels": [
+    "frankfurt.frasachsen.p0956",
+    "frankfurt.frasachsen.p0957",
+    "frankfurt.frasachsen.p0958"
+   ],
+   "area": 520,
+   "frontage": 52,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p1013+frankfurt.frasachsen.p1012+frankfurt.frasachsen.p1011",
+   "parcels": [
+    "frankfurt.frasachsen.p1013",
+    "frankfurt.frasachsen.p1012",
+    "frankfurt.frasachsen.p1011"
+   ],
+   "area": 572,
+   "frontage": 52,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:frankfurt.frasachsen.p1307+frankfurt.frasachsen.p1308+frankfurt.frasachsen.p1309",
+   "parcels": [
+    "frankfurt.frasachsen.p1307",
+    "frankfurt.frasachsen.p1308",
+    "frankfurt.frasachsen.p1309"
+   ],
+   "area": 816,
+   "frontage": 51,
+   "depth": 16,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0005",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0005"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0014",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0014"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0019",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0019"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0022",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0022"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0052",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0052"
+   ],
+   "area": 234,
+   "frontage": 13,
+   "depth": 18,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0098",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0098"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0121",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0121"
+   ],
+   "area": 323,
+   "frontage": 19,
+   "depth": 17,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0133",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0133"
+   ],
+   "area": 288,
+   "frontage": 16,
+   "depth": 18,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0163",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0163"
+   ],
+   "area": 240,
+   "frontage": 12,
+   "depth": 20,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltsachs.p0188",
+   "parcels": [
+    "frankfurt.fraaltsachs.p0188"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "fraaltsachs",
+   "zone": null,
+   "heightCap": 25,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0011",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0011"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0017",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0017"
+   ],
+   "area": 600,
+   "frontage": 25,
+   "depth": 24,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0052",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0052"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0092",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0092"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0165",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0165"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0166",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0166"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0178",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0178"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraaltstadt.p0192",
+   "parcels": [
+    "frankfurt.fraaltstadt.p0192"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "fraaltstadt",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frabanken.p0017",
+   "parcels": [
+    "frankfurt.frabanken.p0017"
+   ],
+   "area": 1720,
+   "frontage": 43,
+   "depth": 40,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.frabanken.p0018",
+   "parcels": [
+    "frankfurt.frabanken.p0018"
+   ],
+   "area": 2200,
+   "frontage": 55,
+   "depth": 40,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.frabanken.p0025",
+   "parcels": [
+    "frankfurt.frabanken.p0025"
+   ],
+   "area": 2322,
+   "frontage": 43,
+   "depth": 54,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.frabanken.p0031",
+   "parcels": [
+    "frankfurt.frabanken.p0031"
+   ],
+   "area": 1722,
+   "frontage": 42,
+   "depth": 41,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.frabanken.p0046",
+   "parcels": [
+    "frankfurt.frabanken.p0046"
+   ],
+   "area": 2205,
+   "frontage": 49,
+   "depth": 45,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.frabanken.p0062",
+   "parcels": [
+    "frankfurt.frabanken.p0062"
+   ],
+   "area": 540,
+   "frontage": 45,
+   "depth": 12,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frabanken.p0063",
+   "parcels": [
+    "frankfurt.frabanken.p0063"
+   ],
+   "area": 468,
+   "frontage": 39,
+   "depth": 12,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frabanken.p0064",
+   "parcels": [
+    "frankfurt.frabanken.p0064"
+   ],
+   "area": 564,
+   "frontage": 47,
+   "depth": 12,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frabanken.p0066",
+   "parcels": [
+    "frankfurt.frabanken.p0066"
+   ],
+   "area": 564,
+   "frontage": 47,
+   "depth": 12,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frabanken.p0067",
+   "parcels": [
+    "frankfurt.frabanken.p0067"
+   ],
+   "area": 540,
+   "frontage": 45,
+   "depth": 12,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frabanken.p0113",
+   "parcels": [
+    "frankfurt.frabanken.p0113"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frabanken.p0142",
+   "parcels": [
+    "frankfurt.frabanken.p0142"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "frabanken",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0170",
+   "parcels": [
+    "frankfurt.frainnen.p0170"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0183",
+   "parcels": [
+    "frankfurt.frainnen.p0183"
+   ],
+   "area": 528,
+   "frontage": 24,
+   "depth": 22,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0204",
+   "parcels": [
+    "frankfurt.frainnen.p0204"
+   ],
+   "area": 462,
+   "frontage": 21,
+   "depth": 22,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0208",
+   "parcels": [
+    "frankfurt.frainnen.p0208"
+   ],
+   "area": 644,
+   "frontage": 28,
+   "depth": 23,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0209",
+   "parcels": [
+    "frankfurt.frainnen.p0209"
+   ],
+   "area": 624,
+   "frontage": 24,
+   "depth": 26,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0211",
+   "parcels": [
+    "frankfurt.frainnen.p0211"
+   ],
+   "area": 575,
+   "frontage": 23,
+   "depth": 25,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0212",
+   "parcels": [
+    "frankfurt.frainnen.p0212"
+   ],
+   "area": 350,
+   "frontage": 14,
+   "depth": 25,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0213",
+   "parcels": [
+    "frankfurt.frainnen.p0213"
+   ],
+   "area": 648,
+   "frontage": 27,
+   "depth": 24,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0244",
+   "parcels": [
+    "frankfurt.frainnen.p0244"
+   ],
+   "area": 552,
+   "frontage": 24,
+   "depth": 23,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0247",
+   "parcels": [
+    "frankfurt.frainnen.p0247"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0306",
+   "parcels": [
+    "frankfurt.frainnen.p0306"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frainnen.p0307",
+   "parcels": [
+    "frankfurt.frainnen.p0307"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.framesse.p0007",
+   "parcels": [
+    "frankfurt.framesse.p0007"
+   ],
+   "area": 1470,
+   "frontage": 49,
+   "depth": 30,
+   "district": "framesse",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.framesse.p0017",
+   "parcels": [
+    "frankfurt.framesse.p0017"
+   ],
+   "area": 2240,
+   "frontage": 56,
+   "depth": 40,
+   "district": "framesse",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.framesse.p0023",
+   "parcels": [
+    "frankfurt.framesse.p0023"
+   ],
+   "area": 1496,
+   "frontage": 34,
+   "depth": 44,
+   "district": "framesse",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.framesse.p0034",
+   "parcels": [
+    "frankfurt.framesse.p0034"
+   ],
+   "area": 1664,
+   "frontage": 52,
+   "depth": 32,
+   "district": "framesse",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.framesse.p0035",
+   "parcels": [
+    "frankfurt.framesse.p0035"
+   ],
+   "area": 2640,
+   "frontage": 55,
+   "depth": 48,
+   "district": "framesse",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.framesse.p0036",
+   "parcels": [
+    "frankfurt.framesse.p0036"
+   ],
+   "area": 1568,
+   "frontage": 56,
+   "depth": 28,
+   "district": "framesse",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.framesse.p0040",
+   "parcels": [
+    "frankfurt.framesse.p0040"
+   ],
+   "area": 1224,
+   "frontage": 36,
+   "depth": 34,
+   "district": "framesse",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.framesse.r15",
+   "parcels": [
+    "frankfurt.framesse.r15"
+   ],
+   "area": 6944,
+   "frontage": 86,
+   "depth": 80.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r16",
+   "parcels": [
+    "frankfurt.framesse.r16"
+   ],
+   "area": 8062,
+   "frontage": 86,
+   "depth": 93.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r17",
+   "parcels": [
+    "frankfurt.framesse.r17"
+   ],
+   "area": 7752,
+   "frontage": 86,
+   "depth": 90.1,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r18",
+   "parcels": [
+    "frankfurt.framesse.r18"
+   ],
+   "area": 8231,
+   "frontage": 101.9,
+   "depth": 80.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r19",
+   "parcels": [
+    "frankfurt.framesse.r19"
+   ],
+   "area": 9556,
+   "frontage": 101.9,
+   "depth": 93.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r20",
+   "parcels": [
+    "frankfurt.framesse.r20"
+   ],
+   "area": 9329,
+   "frontage": 101.9,
+   "depth": 91.5,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r21",
+   "parcels": [
+    "frankfurt.framesse.r21"
+   ],
+   "area": 5569,
+   "frontage": 69,
+   "depth": 80.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r22",
+   "parcels": [
+    "frankfurt.framesse.r22"
+   ],
+   "area": 6466,
+   "frontage": 69,
+   "depth": 93.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r23",
+   "parcels": [
+    "frankfurt.framesse.r23"
+   ],
+   "area": 6312,
+   "frontage": 69,
+   "depth": 91.5,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r24",
+   "parcels": [
+    "frankfurt.framesse.r24"
+   ],
+   "area": 8975,
+   "frontage": 111.2,
+   "depth": 80.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r25",
+   "parcels": [
+    "frankfurt.framesse.r25"
+   ],
+   "area": 10420,
+   "frontage": 111.2,
+   "depth": 93.7,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.framesse.r26",
+   "parcels": [
+    "frankfurt.framesse.r26"
+   ],
+   "area": 10173,
+   "frontage": 111.2,
+   "depth": 91.5,
+   "district": "framesse",
+   "zone": "com",
+   "heightCap": 120,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.p0007",
+   "parcels": [
+    "frankfurt.franordend.p0007"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0009",
+   "parcels": [
+    "frankfurt.franordend.p0009"
+   ],
+   "area": 247,
+   "frontage": 13,
+   "depth": 19,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0021",
+   "parcels": [
+    "frankfurt.franordend.p0021"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0038",
+   "parcels": [
+    "frankfurt.franordend.p0038"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0058",
+   "parcels": [
+    "frankfurt.franordend.p0058"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0059",
+   "parcels": [
+    "frankfurt.franordend.p0059"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0089",
+   "parcels": [
+    "frankfurt.franordend.p0089"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0090",
+   "parcels": [
+    "frankfurt.franordend.p0090"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0223",
+   "parcels": [
+    "frankfurt.franordend.p0223"
+   ],
+   "area": 1344,
+   "frontage": 48,
+   "depth": 28,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.franordend.p0224",
+   "parcels": [
+    "frankfurt.franordend.p0224"
+   ],
+   "area": 315,
+   "frontage": 15,
+   "depth": 21,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0272",
+   "parcels": [
+    "frankfurt.franordend.p0272"
+   ],
+   "area": 1596,
+   "frontage": 38,
+   "depth": 42,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.franordend.p0273",
+   "parcels": [
+    "frankfurt.franordend.p0273"
+   ],
+   "area": 1288,
+   "frontage": 46,
+   "depth": 28,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.franordend.p0321",
+   "parcels": [
+    "frankfurt.franordend.p0321"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0388",
+   "parcels": [
+    "frankfurt.franordend.p0388"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.franordend.p0623",
+   "parcels": [
+    "frankfurt.franordend.p0623"
+   ],
+   "area": 1534,
+   "frontage": 59,
+   "depth": 26,
+   "district": "franordend",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.franordend.r35",
+   "parcels": [
+    "frankfurt.franordend.r35"
+   ],
+   "area": 8889,
+   "frontage": 87.8,
+   "depth": 101.2,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.r36",
+   "parcels": [
+    "frankfurt.franordend.r36"
+   ],
+   "area": 6451,
+   "frontage": 87.8,
+   "depth": 73.5,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.r37",
+   "parcels": [
+    "frankfurt.franordend.r37"
+   ],
+   "area": 7851,
+   "frontage": 77.5,
+   "depth": 101.2,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.r38",
+   "parcels": [
+    "frankfurt.franordend.r38"
+   ],
+   "area": 5697,
+   "frontage": 77.5,
+   "depth": 73.5,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.r39",
+   "parcels": [
+    "frankfurt.franordend.r39"
+   ],
+   "area": 8793,
+   "frontage": 86.9,
+   "depth": 101.2,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.r40",
+   "parcels": [
+    "frankfurt.franordend.r40"
+   ],
+   "area": 7622,
+   "frontage": 103.7,
+   "depth": 73.5,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.r41",
+   "parcels": [
+    "frankfurt.franordend.r41"
+   ],
+   "area": 8106,
+   "frontage": 80.1,
+   "depth": 101.2,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.franordend.r42",
+   "parcels": [
+    "frankfurt.franordend.r42"
+   ],
+   "area": 5882,
+   "frontage": 80.1,
+   "depth": 73.5,
+   "district": "franordend",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraostend.p0003",
+   "parcels": [
+    "frankfurt.fraostend.p0003"
+   ],
+   "area": 680,
+   "frontage": 40,
+   "depth": 17,
+   "district": "fraostend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraostend.p0017",
+   "parcels": [
+    "frankfurt.fraostend.p0017"
+   ],
+   "area": 2100,
+   "frontage": 50,
+   "depth": 42,
+   "district": "fraostend",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraostend.p0024",
+   "parcels": [
+    "frankfurt.fraostend.p0024"
+   ],
+   "area": 1260,
+   "frontage": 42,
+   "depth": 30,
+   "district": "fraostend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0003",
+   "parcels": [
+    "frankfurt.fraosthafen.p0003"
+   ],
+   "area": 2600,
+   "frontage": 52,
+   "depth": 50,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0004",
+   "parcels": [
+    "frankfurt.fraosthafen.p0004"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0006",
+   "parcels": [
+    "frankfurt.fraosthafen.p0006"
+   ],
+   "area": 1188,
+   "frontage": 44,
+   "depth": 27,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0007",
+   "parcels": [
+    "frankfurt.fraosthafen.p0007"
+   ],
+   "area": 1960,
+   "frontage": 49,
+   "depth": 40,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0013",
+   "parcels": [
+    "frankfurt.fraosthafen.p0013"
+   ],
+   "area": 420,
+   "frontage": 15,
+   "depth": 28,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0014",
+   "parcels": [
+    "frankfurt.fraosthafen.p0014"
+   ],
+   "area": 1650,
+   "frontage": 55,
+   "depth": 30,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0015",
+   "parcels": [
+    "frankfurt.fraosthafen.p0015"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0021",
+   "parcels": [
+    "frankfurt.fraosthafen.p0021"
+   ],
+   "area": 425,
+   "frontage": 25,
+   "depth": 17,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0022",
+   "parcels": [
+    "frankfurt.fraosthafen.p0022"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0023",
+   "parcels": [
+    "frankfurt.fraosthafen.p0023"
+   ],
+   "area": 612,
+   "frontage": 36,
+   "depth": 17,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0024",
+   "parcels": [
+    "frankfurt.fraosthafen.p0024"
+   ],
+   "area": 714,
+   "frontage": 34,
+   "depth": 21,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0027",
+   "parcels": [
+    "frankfurt.fraosthafen.p0027"
+   ],
+   "area": 360,
+   "frontage": 36,
+   "depth": 10,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0030",
+   "parcels": [
+    "frankfurt.fraosthafen.p0030"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0031",
+   "parcels": [
+    "frankfurt.fraosthafen.p0031"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0034",
+   "parcels": [
+    "frankfurt.fraosthafen.p0034"
+   ],
+   "area": 2880,
+   "frontage": 48,
+   "depth": 60,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0039",
+   "parcels": [
+    "frankfurt.fraosthafen.p0039"
+   ],
+   "area": 600,
+   "frontage": 24,
+   "depth": 25,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0042",
+   "parcels": [
+    "frankfurt.fraosthafen.p0042"
+   ],
+   "area": 204,
+   "frontage": 17,
+   "depth": 12,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0044",
+   "parcels": [
+    "frankfurt.fraosthafen.p0044"
+   ],
+   "area": 2176,
+   "frontage": 34,
+   "depth": 64,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0045",
+   "parcels": [
+    "frankfurt.fraosthafen.p0045"
+   ],
+   "area": 660,
+   "frontage": 30,
+   "depth": 22,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0048",
+   "parcels": [
+    "frankfurt.fraosthafen.p0048"
+   ],
+   "area": 1457,
+   "frontage": 31,
+   "depth": 47,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0053",
+   "parcels": [
+    "frankfurt.fraosthafen.p0053"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0066",
+   "parcels": [
+    "frankfurt.fraosthafen.p0066"
+   ],
+   "area": 516,
+   "frontage": 43,
+   "depth": 12,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0068",
+   "parcels": [
+    "frankfurt.fraosthafen.p0068"
+   ],
+   "area": 806,
+   "frontage": 26,
+   "depth": 31,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0069",
+   "parcels": [
+    "frankfurt.fraosthafen.p0069"
+   ],
+   "area": 456,
+   "frontage": 38,
+   "depth": 12,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0071",
+   "parcels": [
+    "frankfurt.fraosthafen.p0071"
+   ],
+   "area": 1320,
+   "frontage": 44,
+   "depth": 30,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0072",
+   "parcels": [
+    "frankfurt.fraosthafen.p0072"
+   ],
+   "area": 1440,
+   "frontage": 36,
+   "depth": 40,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0076",
+   "parcels": [
+    "frankfurt.fraosthafen.p0076"
+   ],
+   "area": 1440,
+   "frontage": 36,
+   "depth": 40,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0077",
+   "parcels": [
+    "frankfurt.fraosthafen.p0077"
+   ],
+   "area": 1305,
+   "frontage": 29,
+   "depth": 45,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0079",
+   "parcels": [
+    "frankfurt.fraosthafen.p0079"
+   ],
+   "area": 1599,
+   "frontage": 41,
+   "depth": 39,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0086",
+   "parcels": [
+    "frankfurt.fraosthafen.p0086"
+   ],
+   "area": 544,
+   "frontage": 16,
+   "depth": 34,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0088",
+   "parcels": [
+    "frankfurt.fraosthafen.p0088"
+   ],
+   "area": 1892,
+   "frontage": 44,
+   "depth": 43,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0090",
+   "parcels": [
+    "frankfurt.fraosthafen.p0090"
+   ],
+   "area": 880,
+   "frontage": 40,
+   "depth": 22,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0092",
+   "parcels": [
+    "frankfurt.fraosthafen.p0092"
+   ],
+   "area": 2107,
+   "frontage": 49,
+   "depth": 43,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0093",
+   "parcels": [
+    "frankfurt.fraosthafen.p0093"
+   ],
+   "area": 1221,
+   "frontage": 33,
+   "depth": 37,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0094",
+   "parcels": [
+    "frankfurt.fraosthafen.p0094"
+   ],
+   "area": 1369,
+   "frontage": 37,
+   "depth": 37,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0095",
+   "parcels": [
+    "frankfurt.fraosthafen.p0095"
+   ],
+   "area": 2496,
+   "frontage": 52,
+   "depth": 48,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0097",
+   "parcels": [
+    "frankfurt.fraosthafen.p0097"
+   ],
+   "area": 2288,
+   "frontage": 52,
+   "depth": 44,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0098",
+   "parcels": [
+    "frankfurt.fraosthafen.p0098"
+   ],
+   "area": 1870,
+   "frontage": 34,
+   "depth": 55,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0099",
+   "parcels": [
+    "frankfurt.fraosthafen.p0099"
+   ],
+   "area": 1980,
+   "frontage": 36,
+   "depth": 55,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0100",
+   "parcels": [
+    "frankfurt.fraosthafen.p0100"
+   ],
+   "area": 380,
+   "frontage": 38,
+   "depth": 10,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0101",
+   "parcels": [
+    "frankfurt.fraosthafen.p0101"
+   ],
+   "area": 840,
+   "frontage": 60,
+   "depth": 14,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.p0102",
+   "parcels": [
+    "frankfurt.fraosthafen.p0102"
+   ],
+   "area": 860,
+   "frontage": 43,
+   "depth": 20,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.fraosthafen.r01",
+   "parcels": [
+    "frankfurt.fraosthafen.r01"
+   ],
+   "area": 7568,
+   "frontage": 94,
+   "depth": 80.6,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r02",
+   "parcels": [
+    "frankfurt.fraosthafen.r02"
+   ],
+   "area": 7702,
+   "frontage": 94,
+   "depth": 82,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r03",
+   "parcels": [
+    "frankfurt.fraosthafen.r03"
+   ],
+   "area": 9354,
+   "frontage": 94,
+   "depth": 99.6,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r04",
+   "parcels": [
+    "frankfurt.fraosthafen.r04"
+   ],
+   "area": 7028,
+   "frontage": 94,
+   "depth": 74.8,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r05",
+   "parcels": [
+    "frankfurt.fraosthafen.r05"
+   ],
+   "area": 9512,
+   "frontage": 94,
+   "depth": 101.2,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r06",
+   "parcels": [
+    "frankfurt.fraosthafen.r06"
+   ],
+   "area": 6903,
+   "frontage": 94,
+   "depth": 73.5,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r07",
+   "parcels": [
+    "frankfurt.fraosthafen.r07"
+   ],
+   "area": 7172,
+   "frontage": 89,
+   "depth": 80.6,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r08",
+   "parcels": [
+    "frankfurt.fraosthafen.r08"
+   ],
+   "area": 7298,
+   "frontage": 89,
+   "depth": 82,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r09",
+   "parcels": [
+    "frankfurt.fraosthafen.r09"
+   ],
+   "area": 8864,
+   "frontage": 89,
+   "depth": 99.6,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r10",
+   "parcels": [
+    "frankfurt.fraosthafen.r10"
+   ],
+   "area": 6660,
+   "frontage": 89,
+   "depth": 74.8,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r11",
+   "parcels": [
+    "frankfurt.fraosthafen.r11"
+   ],
+   "area": 4355,
+   "frontage": 43,
+   "depth": 101.2,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r12",
+   "parcels": [
+    "frankfurt.fraosthafen.r12"
+   ],
+   "area": 4355,
+   "frontage": 43,
+   "depth": 101.2,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r13",
+   "parcels": [
+    "frankfurt.fraosthafen.r13"
+   ],
+   "area": 3160,
+   "frontage": 43,
+   "depth": 73.5,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.fraosthafen.r14",
+   "parcels": [
+    "frankfurt.fraosthafen.r14"
+   ],
+   "area": 3160,
+   "frontage": 43,
+   "depth": 73.5,
+   "district": "fraosthafen",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frasachsen.p0010",
+   "parcels": [
+    "frankfurt.frasachsen.p0010"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0045",
+   "parcels": [
+    "frankfurt.frasachsen.p0045"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0128",
+   "parcels": [
+    "frankfurt.frasachsen.p0128"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0173",
+   "parcels": [
+    "frankfurt.frasachsen.p0173"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0246",
+   "parcels": [
+    "frankfurt.frasachsen.p0246"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0274",
+   "parcels": [
+    "frankfurt.frasachsen.p0274"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0347",
+   "parcels": [
+    "frankfurt.frasachsen.p0347"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0351",
+   "parcels": [
+    "frankfurt.frasachsen.p0351"
+   ],
+   "area": 364,
+   "frontage": 13,
+   "depth": 28,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0392",
+   "parcels": [
+    "frankfurt.frasachsen.p0392"
+   ],
+   "area": 240,
+   "frontage": 16,
+   "depth": 15,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0416",
+   "parcels": [
+    "frankfurt.frasachsen.p0416"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0420",
+   "parcels": [
+    "frankfurt.frasachsen.p0420"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0440",
+   "parcels": [
+    "frankfurt.frasachsen.p0440"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0455",
+   "parcels": [
+    "frankfurt.frasachsen.p0455"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0456",
+   "parcels": [
+    "frankfurt.frasachsen.p0456"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0461",
+   "parcels": [
+    "frankfurt.frasachsen.p0461"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0543",
+   "parcels": [
+    "frankfurt.frasachsen.p0543"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0547",
+   "parcels": [
+    "frankfurt.frasachsen.p0547"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0554",
+   "parcels": [
+    "frankfurt.frasachsen.p0554"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0653",
+   "parcels": [
+    "frankfurt.frasachsen.p0653"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0657",
+   "parcels": [
+    "frankfurt.frasachsen.p0657"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0680",
+   "parcels": [
+    "frankfurt.frasachsen.p0680"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0694",
+   "parcels": [
+    "frankfurt.frasachsen.p0694"
+   ],
+   "area": 377,
+   "frontage": 13,
+   "depth": 29,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0721",
+   "parcels": [
+    "frankfurt.frasachsen.p0721"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0754",
+   "parcels": [
+    "frankfurt.frasachsen.p0754"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0765",
+   "parcels": [
+    "frankfurt.frasachsen.p0765"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0777",
+   "parcels": [
+    "frankfurt.frasachsen.p0777"
+   ],
+   "area": 300,
+   "frontage": 30,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0778",
+   "parcels": [
+    "frankfurt.frasachsen.p0778"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0779",
+   "parcels": [
+    "frankfurt.frasachsen.p0779"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0788",
+   "parcels": [
+    "frankfurt.frasachsen.p0788"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0790",
+   "parcels": [
+    "frankfurt.frasachsen.p0790"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0791",
+   "parcels": [
+    "frankfurt.frasachsen.p0791"
+   ],
+   "area": 300,
+   "frontage": 30,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0819",
+   "parcels": [
+    "frankfurt.frasachsen.p0819"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0845",
+   "parcels": [
+    "frankfurt.frasachsen.p0845"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0846",
+   "parcels": [
+    "frankfurt.frasachsen.p0846"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0847",
+   "parcels": [
+    "frankfurt.frasachsen.p0847"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0850",
+   "parcels": [
+    "frankfurt.frasachsen.p0850"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0939",
+   "parcels": [
+    "frankfurt.frasachsen.p0939"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0945",
+   "parcels": [
+    "frankfurt.frasachsen.p0945"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0959",
+   "parcels": [
+    "frankfurt.frasachsen.p0959"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0972",
+   "parcels": [
+    "frankfurt.frasachsen.p0972"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0978",
+   "parcels": [
+    "frankfurt.frasachsen.p0978"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0980",
+   "parcels": [
+    "frankfurt.frasachsen.p0980"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p0983",
+   "parcels": [
+    "frankfurt.frasachsen.p0983"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1009",
+   "parcels": [
+    "frankfurt.frasachsen.p1009"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1010",
+   "parcels": [
+    "frankfurt.frasachsen.p1010"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1014",
+   "parcels": [
+    "frankfurt.frasachsen.p1014"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1025",
+   "parcels": [
+    "frankfurt.frasachsen.p1025"
+   ],
+   "area": 350,
+   "frontage": 25,
+   "depth": 14,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1027",
+   "parcels": [
+    "frankfurt.frasachsen.p1027"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1122",
+   "parcels": [
+    "frankfurt.frasachsen.p1122"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1124",
+   "parcels": [
+    "frankfurt.frasachsen.p1124"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1138",
+   "parcels": [
+    "frankfurt.frasachsen.p1138"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1150",
+   "parcels": [
+    "frankfurt.frasachsen.p1150"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1159",
+   "parcels": [
+    "frankfurt.frasachsen.p1159"
+   ],
+   "area": 420,
+   "frontage": 28,
+   "depth": 15,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1200",
+   "parcels": [
+    "frankfurt.frasachsen.p1200"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1215",
+   "parcels": [
+    "frankfurt.frasachsen.p1215"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1300",
+   "parcels": [
+    "frankfurt.frasachsen.p1300"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.p1315",
+   "parcels": [
+    "frankfurt.frasachsen.p1315"
+   ],
+   "area": 294,
+   "frontage": 21,
+   "depth": 14,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frasachsen.r43",
+   "parcels": [
+    "frankfurt.frasachsen.r43"
+   ],
+   "area": 7414,
+   "frontage": 101.9,
+   "depth": 72.7,
+   "district": "frasachsen",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frasachsen.r44",
+   "parcels": [
+    "frankfurt.frasachsen.r44"
+   ],
+   "area": 10901,
+   "frontage": 101.9,
+   "depth": 106.9,
+   "district": "frasachsen",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frasachsen.r45",
+   "parcels": [
+    "frankfurt.frasachsen.r45"
+   ],
+   "area": 5016,
+   "frontage": 69,
+   "depth": 72.7,
+   "district": "frasachsen",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frasachsen.r46",
+   "parcels": [
+    "frankfurt.frasachsen.r46"
+   ],
+   "area": 7376,
+   "frontage": 69,
+   "depth": 106.9,
+   "district": "frasachsen",
+   "zone": "res",
+   "heightCap": 30,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.p0037",
+   "parcels": [
+    "frankfurt.frawestend.p0037"
+   ],
+   "area": 448,
+   "frontage": 32,
+   "depth": 14,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0052",
+   "parcels": [
+    "frankfurt.frawestend.p0052"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0063",
+   "parcels": [
+    "frankfurt.frawestend.p0063"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0115",
+   "parcels": [
+    "frankfurt.frawestend.p0115"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0131",
+   "parcels": [
+    "frankfurt.frawestend.p0131"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0152",
+   "parcels": [
+    "frankfurt.frawestend.p0152"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0153",
+   "parcels": [
+    "frankfurt.frawestend.p0153"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0196",
+   "parcels": [
+    "frankfurt.frawestend.p0196"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0215",
+   "parcels": [
+    "frankfurt.frawestend.p0215"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0217",
+   "parcels": [
+    "frankfurt.frawestend.p0217"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.p0230",
+   "parcels": [
+    "frankfurt.frawestend.p0230"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "frankfurt.frawestend.r27",
+   "parcels": [
+    "frankfurt.frawestend.r27"
+   ],
+   "area": 10232,
+   "frontage": 101.9,
+   "depth": 100.4,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.r28",
+   "parcels": [
+    "frankfurt.frawestend.r28"
+   ],
+   "area": 8156,
+   "frontage": 101.9,
+   "depth": 80,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.r29",
+   "parcels": [
+    "frankfurt.frawestend.r29"
+   ],
+   "area": 10080,
+   "frontage": 101.9,
+   "depth": 98.9,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.r30",
+   "parcels": [
+    "frankfurt.frawestend.r30"
+   ],
+   "area": 6923,
+   "frontage": 69,
+   "depth": 100.4,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.r31",
+   "parcels": [
+    "frankfurt.frawestend.r31"
+   ],
+   "area": 5519,
+   "frontage": 69,
+   "depth": 80,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.r32",
+   "parcels": [
+    "frankfurt.frawestend.r32"
+   ],
+   "area": 6820,
+   "frontage": 69,
+   "depth": 98.9,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.r33",
+   "parcels": [
+    "frankfurt.frawestend.r33"
+   ],
+   "area": 11157,
+   "frontage": 111.2,
+   "depth": 100.4,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "frankfurt.frawestend.r34",
+   "parcels": [
+    "frankfurt.frawestend.r34"
+   ],
+   "area": 8894,
+   "frontage": 111.2,
+   "depth": 80,
+   "district": "frawestend",
+   "zone": "res",
+   "heightCap": 60,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "set:frankfurt.frainnen.p0211+frankfurt.frainnen.p0212",
+   "parcels": [
+    "frankfurt.frainnen.p0211",
+    "frankfurt.frainnen.p0212"
+   ],
+   "area": 925,
+   "frontage": 37,
+   "depth": 25,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frainnen.p0306+frankfurt.frainnen.p0307",
+   "parcels": [
+    "frankfurt.frainnen.p0306",
+    "frankfurt.frainnen.p0307"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "frainnen",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.fraosthafen.p0015+frankfurt.fraosthafen.p0022",
+   "parcels": [
+    "frankfurt.fraosthafen.p0015",
+    "frankfurt.fraosthafen.p0022"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.fraosthafen.p0030+frankfurt.fraosthafen.p0031",
+   "parcels": [
+    "frankfurt.fraosthafen.p0030",
+    "frankfurt.fraosthafen.p0031"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.fraosthafen.p0066+frankfurt.fraosthafen.p0069",
+   "parcels": [
+    "frankfurt.fraosthafen.p0066",
+    "frankfurt.fraosthafen.p0069"
+   ],
+   "area": 972,
+   "frontage": 81,
+   "depth": 12,
+   "district": "fraosthafen",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frasachsen.p0455+frankfurt.frasachsen.p0456",
+   "parcels": [
+    "frankfurt.frasachsen.p0455",
+    "frankfurt.frasachsen.p0456"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frasachsen.p0777+frankfurt.frasachsen.p0778",
+   "parcels": [
+    "frankfurt.frasachsen.p0777",
+    "frankfurt.frasachsen.p0778"
+   ],
+   "area": 540,
+   "frontage": 54,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frasachsen.p0778+frankfurt.frasachsen.p0779",
+   "parcels": [
+    "frankfurt.frasachsen.p0778",
+    "frankfurt.frasachsen.p0779"
+   ],
+   "area": 450,
+   "frontage": 45,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frasachsen.p0790+frankfurt.frasachsen.p0791",
+   "parcels": [
+    "frankfurt.frasachsen.p0790",
+    "frankfurt.frasachsen.p0791"
+   ],
+   "area": 550,
+   "frontage": 55,
+   "depth": 10,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frasachsen.p0845+frankfurt.frasachsen.p0846",
+   "parcels": [
+    "frankfurt.frasachsen.p0845",
+    "frankfurt.frasachsen.p0846"
+   ],
+   "area": 594,
+   "frontage": 54,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frasachsen.p0846+frankfurt.frasachsen.p0847",
+   "parcels": [
+    "frankfurt.frasachsen.p0846",
+    "frankfurt.frasachsen.p0847"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frasachsen.p1009+frankfurt.frasachsen.p1010",
+   "parcels": [
+    "frankfurt.frasachsen.p1009",
+    "frankfurt.frasachsen.p1010"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "frasachsen",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:frankfurt.frawestend.p0152+frankfurt.frawestend.p0153",
+   "parcels": [
+    "frankfurt.frawestend.p0152",
+    "frankfurt.frawestend.p0153"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "frawestend",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  }
+ ]
+}
