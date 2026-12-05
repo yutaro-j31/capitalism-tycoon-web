@@ -23,7 +23,7 @@ CE.PROFILES.chicago.districts = [
     setback: { front: [1, 3], side: [1, 2], rear: [1, 2] }, yard: 'plaza', res: true,
     height: { mul: 1.4, cap: 260 }, roads: { local: { spacing: 46, axis: 'h', jitter: 1, drop: 0.05 } }, green: { street: 'street', density: 0.7 }, blend: 20 },
   { id: 'goldcoast', core: true, fallback: ['greystone', 'bungalow', 'house', 'apartment', 'parking'], name: 'ゴールド・コースト／リンカーン・パーク', role: '湖畔の高層住宅と石造りの住宅', area: [-200, -1200, 900, -720],
-    mix: { greystone: 3.6, brownstone: 1.2, condo: 0.6, apartment: 0.8, restaurant: 0.4 }, lot: [8, 32], res: true,
+    mix: { greystone: 3.6, brownstone: 1.2, condo: 0.6, apartment: 0.4, restaurant: 0.4 }, lot: [8, 32], res: true,
     setback: { front: [2, 4], side: [0, 0.6], rear: [2, 5] }, yard: 'garden',
     height: { mul: 0.8, cap: 120 }, roads: { local: { spacing: 40, axis: 'h', jitter: 1, drop: 0.05 } }, green: { street: 'street', yard: 'park', density: 1.1 }, blend: 20 },
   { id: 'westloop', core: true, fallback: ['commercial', 'office', 'restaurant', 'parking'], name: 'ウエスト・ループ', role: '倉庫を転用したオフィス・飲食（旧市場の街）', area: [-900, -250, -400, 300],
@@ -36,7 +36,7 @@ CE.PROFILES.chicago.districts = [
     height: { mul: 1.0, cap: 160 }, roads: { local: { spacing: 44, axis: 'h', jitter: 1, drop: 0.06 } }, green: { street: 'street', density: 0.7 }, blend: 20 },
   /* ---------- the inner neighbourhoods and the outer belt ---------- */
   { id: 'northwest', core: true, fallback: ['greystone', 'bungalow', 'house', 'apartment', 'parking'], name: 'ウィッカー・パーク／ローガン・スクエア', role: 'グレーストーンの二世帯住宅と商店街', area: [-700, -1200, -200, -250],
-    mix: { greystone: 5, apartment: 0.8, commercial: 0.6, restaurant: 0.5, bungalow: 0.6 }, lot: [8, 32], res: true,
+    mix: { greystone: 5, apartment: 0.4, commercial: 0.6, restaurant: 0.5, bungalow: 0.6 }, lot: [8, 32], res: true,
     setback: { front: [2, 4], side: [0, 0.8], rear: [2, 6] }, yard: 'garden',
     height: { mul: 0.6, cap: 30 }, roads: { local: { spacing: 40, axis: 'h', jitter: 1, drop: 0.05 } }, green: { street: 'street', yard: 'park', density: 1.2 }, blend: 20 },
   /* the bungalow belt reaches into the plan on its west edge (the farthest from the Loop in this compressed layout) */
@@ -45,7 +45,7 @@ CE.PROFILES.chicago.districts = [
     setback: { front: [3, 5], side: [0.8, 1.6], rear: [3, 6] }, yard: 'garden',
     height: { mul: 0.5, cap: 14 }, roads: { local: { spacing: 40, axis: 'h', jitter: 1, drop: 0.05 } }, green: { street: 'street', yard: 'park', density: 1.0 }, blend: 20 },
   { id: 'westside', core: true, fallback: ['greystone', 'bungalow', 'house', 'apartment', 'parking'], name: 'ウエスト・サイド', role: 'グレーストーンの二世帯住宅と集合住宅', area: [-2000, -250, -900, 300],
-    mix: { greystone: 4.5, apartment: 0.8, bungalow: 0.8, commercial: 0.4, warehouse: 0.3 }, lot: [8, 32], res: true,
+    mix: { greystone: 4.5, apartment: 0.4, bungalow: 0.8, commercial: 0.4, warehouse: 0.3 }, lot: [8, 32], res: true,
     setback: { front: [2, 4], side: [0, 0.8], rear: [2, 6] }, yard: 'garden',
     height: { mul: 0.55, cap: 28 }, roads: { local: { spacing: 40, axis: 'h', jitter: 1, drop: 0.05 } }, green: { street: 'street', yard: 'park', density: 1.2 }, blend: 20 },
   { id: 'southind', core: true, fallback: ['warehouse', 'yard', 'office', 'parking'], name: '南西の工業地帯', role: '工業・物流（旧運河と川の沿い）', area: [-2000, 300, -400, 1000],

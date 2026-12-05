@@ -1,0 +1,38 @@
+#!/usr/bin/env node
+/* Phase 7 — build docs/QA-MANIFEST-7<batch>.json BEFORE a Phase 7 batch's regression runs (the expectations are not learned from the run under test).
+   = the previous manifest's items with the SAME expected statuses and allow-list (nothing removed, nothing re-classified; for the first batch
+     the Phase 6C manifest, later the previous batch's with its qa7 items replaced by this batch's)
+   + the tests S01-S14 of tests/qa7.js for this batch, every one expected 成功 (S08 is its own runner step, qa7-long)
+   + the builds of this tree (dist/) and the comparison builds given in the environment (as the runner records them).
+   node tests/qa-manifest-7.js --batch 7a --base docs/QA-MANIFEST-6C.json [--out file]
+   env: REV85, PREV_BRIDGE, PREV_MAP, PREV5E_BRIDGE, PREV5F_BRIDGE, TOKYO_REF_MAP, PREV6A_BRIDGE, REF6A_MAP, PREV6B_BRIDGE, REF6B_MAP, PREV_BATCH_BRIDGE, REF_PREV_MAP (the same files the regression will use) */
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const ROOT = path.resolve(__dirname, '..'), h = s => crypto.createHash('sha256').update(s).digest('hex'), sha = f => { try { return h(fs.readFileSync(f)); } catch (e) { return null; } };
+const args = process.argv.slice(2), arg = k => args.includes(k) ? args[args.indexOf(k) + 1] : null, BATCH = arg('--batch'), BASE = arg('--base');
+if (!BATCH || !BASE) { console.error('usage: --batch 7a --base docs/QA-MANIFEST-6C.json'); process.exit(2); }
+const out = arg('--out') || path.join(ROOT, 'docs/QA-MANIFEST-' + BATCH.toUpperCase() + '.json');
+const base = JSON.parse(fs.readFileSync(path.join(ROOT, BASE), 'utf8'));
+const env = k => process.env[k] ? sha(process.env[k]) : null;
+const build = { map: sha(path.join(ROOT, 'dist/tokyo-city.html')), bridge: sha(path.join(ROOT, 'dist/atlas-rev85-bridge.html')), prevBridge: env('PREV_BRIDGE'), prevMap: env('PREV_MAP'), prev5eBridge: env('PREV5E_BRIDGE'), prev5fBridge: env('PREV5F_BRIDGE'), tokyoRefMap: env('TOKYO_REF_MAP'), prev6aBridge: env('PREV6A_BRIDGE'), ref6aMap: env('REF6A_MAP'), prev6bBridge: env('PREV6B_BRIDGE'), ref6bMap: env('REF6B_MAP'), prevBatchBridge: env('PREV_BATCH_BRIDGE'), refPrevMap: env('REF_PREV_MAP'), rev85: env('REV85') };
+for (const [k, v] of Object.entries(build)) if (!v) { console.error('missing build input: ' + k + ' (set the environment as for the regression)'); process.exit(2); }
+/* the qa7 reporting calls: ok('Sxx', ...) / T('Sxx', ...) */
+const src = fs.readFileSync(path.join(ROOT, 'tests/qa7.js'), 'utf8'), N = [];
+const re = /\b(ok|T)\('(S\d\d)',\s*(['`])((?:[^\\]|\\.)*?)\3/g; let m;
+while ((m = re.exec(src))) { const id = m[2]; if (id === 'S99') continue;
+  const line = src.slice(0, m.index).split('\n').length, text = src.slice(m.index, src.indexOf('\n', m.index));
+  const prev = N.find(x => x.id === id); const a = { file: 'tests/qa7.js', line, sha256: h(text), text: text.slice(0, 400) };
+  if (prev) prev.assertion.push(a); else N.push({ suite: 'qa7', step: id === 'S08' ? 'qa7-long' : 'qa7', id, title: m[4].replace(/\$\{[^}]*\}/g, '…'), status: '成功', assertion: [a] }); }
+const want = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12', 'S13', 'S14'];
+const ids = N.map(x => x.id).sort(); if (ids.join() !== want.join()) { console.error('qa7 ids found: ' + ids.join()); process.exit(3); }
+const items = base.items.filter(x => x.suite !== 'qa7').map(x => Object.assign({}, x)).concat(N.sort((a, b) => a.id.localeCompare(b.id)));
+const totals = { tests: items.length }; for (const s of ['成功', '失敗', '未実施', '未確認']) totals[s] = items.filter(x => x.status === s || (s === '未確認' && x.status === '未検証')).length;
+const bySuite = {}; for (const x of items) { const b = bySuite[x.suite] || (bySuite[x.suite] = { tests: 0 }); b.tests++; b[x.status] = (b[x.status] || 0) + 1; }
+const man = { title: 'Phase ' + BATCH + ' QA manifest (' + BASE + ' items + qa7 S01-S14)', generatedAt: new Date().toISOString(), generatedFrom: BASE + ' + tests/qa7.js (expectations written before the ' + BATCH + ' regression)', batch: BATCH,
+  base: { file: BASE, sha256: sha(path.join(ROOT, BASE)), items: base.items.length, totals: base.totals },
+  build, totals, bySuite, notPassedAllowed: base.notPassedAllowed,
+  parameters: Object.assign({}, base.parameters, { 'qa7 long (S08)': { seeds: [777, 2468, 9001, 12345, 31337], weeks: 520, checkpoints: [52, 156, 520], cities: 'every map city (R.GAME_TO_MAP)', builds: ['GAME (this build)', 'PREV_BATCH_BRIDGE (the previous batch), same seeds: economy hash equal at every checkpoint'] }, 'qa7 S02': { builds: ['REF_PREV_MAP (the previous batch map): every earlier city equal record for record, candidates equal'] } }),
+  changedIn6A: base.changedIn6A, changedIn6B: base.changedIn6B, changedIn6C: base.changedIn6C, changedIn7: (base.changedIn7 || []).concat(JSON.parse(arg('--changed') || '[]')),
+  notes: ['Statuses and the allow-list are the previous manifest\'s; no item removed or re-classified (the previous batch\'s qa7 items are replaced by this batch\'s qa7, which covers every map city).', 'qa6a / qa6b / qa6c / qa7 numbers about rendering are SwiftShader values, not device values.'],
+  items };
+fs.writeFileSync(out, JSON.stringify(man, null, 1) + '\n'); console.log('wrote', path.relative(ROOT, out), JSON.stringify(totals));

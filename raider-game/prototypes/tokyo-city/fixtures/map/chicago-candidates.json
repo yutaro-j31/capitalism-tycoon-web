@@ -20,104 +20,6 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.bungalowwest.p0266+chicago.bungalowwest.p0267+chicago.bungalowwest.p0268",
-   "parcels": [
-    "chicago.bungalowwest.p0266",
-    "chicago.bungalowwest.p0267",
-    "chicago.bungalowwest.p0268"
-   ],
-   "area": 1540,
-   "frontage": 55,
-   "depth": 28,
-   "district": "bungalowwest",
-   "zone": null,
-   "heightCap": 14,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "chain:chicago.bungalowwest.p0266+chicago.bungalowwest.p0267+chicago.bungalowwest.p0268+chicago.bungalowwest.p0269",
-   "parcels": [
-    "chicago.bungalowwest.p0266",
-    "chicago.bungalowwest.p0267",
-    "chicago.bungalowwest.p0268",
-    "chicago.bungalowwest.p0269"
-   ],
-   "area": 2352,
-   "frontage": 84,
-   "depth": 28,
-   "district": "bungalowwest",
-   "zone": null,
-   "heightCap": 14,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "chain:chicago.bungalowwest.p0267+chicago.bungalowwest.p0268+chicago.bungalowwest.p0269",
-   "parcels": [
-    "chicago.bungalowwest.p0267",
-    "chicago.bungalowwest.p0268",
-    "chicago.bungalowwest.p0269"
-   ],
-   "area": 1736,
-   "frontage": 62,
-   "depth": 28,
-   "district": "bungalowwest",
-   "zone": null,
-   "heightCap": 14,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "chain:chicago.goldcoast.p0056+chicago.goldcoast.p0057+chicago.goldcoast.p0058",
-   "parcels": [
-    "chicago.goldcoast.p0056",
-    "chicago.goldcoast.p0057",
-    "chicago.goldcoast.p0058"
-   ],
-   "area": 1633,
-   "frontage": 71,
-   "depth": 23,
-   "district": "goldcoast",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "chain:chicago.goldcoast.p0056+chicago.goldcoast.p0057+chicago.goldcoast.p0058+chicago.goldcoast.p0059",
-   "parcels": [
-    "chicago.goldcoast.p0056",
-    "chicago.goldcoast.p0057",
-    "chicago.goldcoast.p0058",
-    "chicago.goldcoast.p0059"
-   ],
-   "area": 2346,
-   "frontage": 102,
-   "depth": 23,
-   "district": "goldcoast",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "chain:chicago.goldcoast.p0057+chicago.goldcoast.p0058+chicago.goldcoast.p0059",
-   "parcels": [
-    "chicago.goldcoast.p0057",
-    "chicago.goldcoast.p0058",
-    "chicago.goldcoast.p0059"
-   ],
-   "area": 1679,
-   "frontage": 73,
-   "depth": 23,
-   "district": "goldcoast",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
    "id": "chain:chicago.southind.p0025+chicago.southind.p0026+chicago.southind.p0027",
    "parcels": [
     "chicago.southind.p0025",
@@ -167,6 +69,55 @@
    "tier": 2
   },
   {
+   "id": "chain:chicago.southind.p0029+chicago.southind.p0030+chicago.southind.p0031",
+   "parcels": [
+    "chicago.southind.p0029",
+    "chicago.southind.p0030",
+    "chicago.southind.p0031"
+   ],
+   "area": 6477,
+   "frontage": 127,
+   "depth": 51,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:chicago.southind.p0029+chicago.southind.p0030+chicago.southind.p0031+chicago.southind.p0032",
+   "parcels": [
+    "chicago.southind.p0029",
+    "chicago.southind.p0030",
+    "chicago.southind.p0031",
+    "chicago.southind.p0032"
+   ],
+   "area": 8517,
+   "frontage": 167,
+   "depth": 51,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:chicago.southind.p0030+chicago.southind.p0031+chicago.southind.p0032",
+   "parcels": [
+    "chicago.southind.p0030",
+    "chicago.southind.p0031",
+    "chicago.southind.p0032"
+   ],
+   "area": 5661,
+   "frontage": 111,
+   "depth": 51,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
    "id": "chain:chicago.southind.p0041+chicago.southind.p0042+chicago.southind.p0043",
    "parcels": [
     "chicago.southind.p0041",
@@ -208,6 +159,22 @@
    ],
    "area": 9350,
    "frontage": 170,
+   "depth": 55,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:chicago.southind.p0046+chicago.southind.p0047+chicago.southind.p0048",
+   "parcels": [
+    "chicago.southind.p0046",
+    "chicago.southind.p0047",
+    "chicago.southind.p0048"
+   ],
+   "area": 7590,
+   "frontage": 138,
    "depth": 55,
    "district": "southind",
    "zone": null,
@@ -332,14 +299,14 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.southind.p0069+chicago.southind.p0070+chicago.southind.p0071",
+   "id": "chain:chicago.southind.p0068+chicago.southind.p0069+chicago.southind.p0070",
    "parcels": [
+    "chicago.southind.p0068",
     "chicago.southind.p0069",
-    "chicago.southind.p0070",
-    "chicago.southind.p0071"
+    "chicago.southind.p0070"
    ],
-   "area": 7950,
-   "frontage": 150,
+   "area": 8321,
+   "frontage": 157,
    "depth": 53,
    "district": "southind",
    "zone": null,
@@ -348,15 +315,14 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.southind.p0069+chicago.southind.p0070+chicago.southind.p0071+chicago.southind.p0072",
+   "id": "chain:chicago.southind.p0074+chicago.southind.p0075+chicago.southind.p0076",
    "parcels": [
-    "chicago.southind.p0069",
-    "chicago.southind.p0070",
-    "chicago.southind.p0071",
-    "chicago.southind.p0072"
+    "chicago.southind.p0074",
+    "chicago.southind.p0075",
+    "chicago.southind.p0076"
    ],
-   "area": 11024,
-   "frontage": 208,
+   "area": 7314,
+   "frontage": 138,
    "depth": 53,
    "district": "southind",
    "zone": null,
@@ -365,14 +331,15 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.southind.p0070+chicago.southind.p0071+chicago.southind.p0072",
+   "id": "chain:chicago.southind.p0074+chicago.southind.p0075+chicago.southind.p0076+chicago.southind.p0077",
    "parcels": [
-    "chicago.southind.p0070",
-    "chicago.southind.p0071",
-    "chicago.southind.p0072"
+    "chicago.southind.p0074",
+    "chicago.southind.p0075",
+    "chicago.southind.p0076",
+    "chicago.southind.p0077"
    ],
-   "area": 8215,
-   "frontage": 155,
+   "area": 10547,
+   "frontage": 199,
    "depth": 53,
    "district": "southind",
    "zone": null,
@@ -397,79 +364,46 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.southloop.p0017+chicago.southloop.p0018+chicago.southloop.p0019",
+   "id": "chain:chicago.southind.p0085+chicago.southind.p0084+chicago.southind.p0083",
    "parcels": [
-    "chicago.southloop.p0017",
-    "chicago.southloop.p0018",
-    "chicago.southloop.p0019"
+    "chicago.southind.p0085",
+    "chicago.southind.p0084",
+    "chicago.southind.p0083"
    ],
-   "area": 2976,
-   "frontage": 96,
-   "depth": 31,
-   "district": "southloop",
+   "area": 8580,
+   "frontage": 132,
+   "depth": 65,
+   "district": "southind",
    "zone": null,
-   "heightCap": 160,
+   "heightCap": 50,
    "kind": "chain",
    "tier": 2
   },
   {
-   "id": "chain:chicago.southloop.p0017+chicago.southloop.p0018+chicago.southloop.p0019+chicago.southloop.p0020",
+   "id": "chain:chicago.southind.p0091+chicago.southind.p0090+chicago.southind.p0089",
    "parcels": [
-    "chicago.southloop.p0017",
-    "chicago.southloop.p0018",
-    "chicago.southloop.p0019",
-    "chicago.southloop.p0020"
+    "chicago.southind.p0091",
+    "chicago.southind.p0090",
+    "chicago.southind.p0089"
    ],
-   "area": 4154,
-   "frontage": 134,
-   "depth": 31,
-   "district": "southloop",
+   "area": 10140,
+   "frontage": 156,
+   "depth": 65,
+   "district": "southind",
    "zone": null,
-   "heightCap": 160,
+   "heightCap": 50,
    "kind": "chain",
    "tier": 2
   },
   {
-   "id": "chain:chicago.southloop.p0018+chicago.southloop.p0019+chicago.southloop.p0020",
+   "id": "chain:chicago.southloop.p0051+chicago.southloop.p0052+chicago.southloop.p0053",
    "parcels": [
-    "chicago.southloop.p0018",
-    "chicago.southloop.p0019",
-    "chicago.southloop.p0020"
+    "chicago.southloop.p0051",
+    "chicago.southloop.p0052",
+    "chicago.southloop.p0053"
    ],
-   "area": 3410,
-   "frontage": 110,
-   "depth": 31,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "chain:chicago.southloop.p0025+chicago.southloop.p0026+chicago.southloop.p0027",
-   "parcels": [
-    "chicago.southloop.p0025",
-    "chicago.southloop.p0026",
-    "chicago.southloop.p0027"
-   ],
-   "area": 3255,
-   "frontage": 105,
-   "depth": 31,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "chain",
-   "tier": 2
-  },
-  {
-   "id": "chain:chicago.southloop.p0065+chicago.southloop.p0066+chicago.southloop.p0067",
-   "parcels": [
-    "chicago.southloop.p0065",
-    "chicago.southloop.p0066",
-    "chicago.southloop.p0067"
-   ],
-   "area": 3861,
-   "frontage": 117,
+   "area": 3828,
+   "frontage": 116,
    "depth": 33,
    "district": "southloop",
    "zone": null,
@@ -478,14 +412,14 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.southloop.p0154+chicago.southloop.p0155+chicago.southloop.p0156",
+   "id": "chain:chicago.southloop.p0055+chicago.southloop.p0056+chicago.southloop.p0057",
    "parcels": [
-    "chicago.southloop.p0154",
-    "chicago.southloop.p0155",
-    "chicago.southloop.p0156"
+    "chicago.southloop.p0055",
+    "chicago.southloop.p0056",
+    "chicago.southloop.p0057"
    ],
-   "area": 3168,
-   "frontage": 96,
+   "area": 3333,
+   "frontage": 101,
    "depth": 33,
    "district": "southloop",
    "zone": null,
@@ -494,14 +428,47 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.southloop.p0187+chicago.southloop.p0188+chicago.southloop.p0189",
+   "id": "chain:chicago.southloop.p0159+chicago.southloop.p0160+chicago.southloop.p0161",
    "parcels": [
-    "chicago.southloop.p0187",
-    "chicago.southloop.p0188",
-    "chicago.southloop.p0189"
+    "chicago.southloop.p0159",
+    "chicago.southloop.p0160",
+    "chicago.southloop.p0161"
    ],
-   "area": 3200,
-   "frontage": 100,
+   "area": 2970,
+   "frontage": 90,
+   "depth": 33,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:chicago.southloop.p0196+chicago.southloop.p0197+chicago.southloop.p0198",
+   "parcels": [
+    "chicago.southloop.p0196",
+    "chicago.southloop.p0197",
+    "chicago.southloop.p0198"
+   ],
+   "area": 3040,
+   "frontage": 95,
+   "depth": 32,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:chicago.southloop.p0196+chicago.southloop.p0197+chicago.southloop.p0198+chicago.southloop.p0199",
+   "parcels": [
+    "chicago.southloop.p0196",
+    "chicago.southloop.p0197",
+    "chicago.southloop.p0198",
+    "chicago.southloop.p0199"
+   ],
+   "area": 4352,
+   "frontage": 136,
    "depth": 32,
    "district": "southloop",
    "zone": null,
@@ -526,14 +493,14 @@
    "tier": 2
   },
   {
-   "id": "chain:chicago.southloop.p0274+chicago.southloop.p0273+chicago.southloop.p0272",
+   "id": "chain:chicago.southloop.p0254+chicago.southloop.p0253+chicago.southloop.p0252",
    "parcels": [
-    "chicago.southloop.p0274",
-    "chicago.southloop.p0273",
-    "chicago.southloop.p0272"
+    "chicago.southloop.p0254",
+    "chicago.southloop.p0253",
+    "chicago.southloop.p0252"
    ],
-   "area": 2254,
-   "frontage": 98,
+   "area": 2392,
+   "frontage": 104,
    "depth": 23,
    "district": "southloop",
    "zone": null,
@@ -939,6 +906,19 @@
    "kind": "pool-parking"
   },
   {
+   "id": "chicago.bungalowwest.p0192",
+   "parcels": [
+    "chicago.bungalowwest.p0192"
+   ],
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "bungalowwest",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
    "id": "chicago.bungalowwest.p0211",
    "parcels": [
     "chicago.bungalowwest.p0211"
@@ -962,6 +942,19 @@
    "district": "bungalowwest",
    "zone": null,
    "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.goldcoast.p0020",
+   "parcels": [
+    "chicago.goldcoast.p0020"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "goldcoast",
+   "zone": null,
+   "heightCap": 120,
    "kind": "pool-parking"
   },
   {
@@ -991,16 +984,16 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.goldcoast.p0089",
+   "id": "chicago.goldcoast.p0092",
    "parcels": [
-    "chicago.goldcoast.p0089"
+    "chicago.goldcoast.p0092"
    ],
-   "area": 1612,
-   "frontage": 52,
+   "area": 1271,
+   "frontage": 41,
    "depth": 31,
    "district": "goldcoast",
    "zone": null,
-   "heightCap": 120,
+   "heightCap": 260,
    "kind": "pool2-apartment",
    "tier": 2
   },
@@ -1012,20 +1005,6 @@
    "area": 1209,
    "frontage": 31,
    "depth": 39,
-   "district": "goldcoast",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.goldcoast.p0100",
-   "parcels": [
-    "chicago.goldcoast.p0100"
-   ],
-   "area": 1640,
-   "frontage": 41,
-   "depth": 40,
    "district": "goldcoast",
    "zone": null,
    "heightCap": 120,
@@ -1072,6 +1051,33 @@
    "kind": "pool-parking"
   },
   {
+   "id": "chicago.loop.p0026",
+   "parcels": [
+    "chicago.loop.p0026"
+   ],
+   "area": 513,
+   "frontage": 27,
+   "depth": 19,
+   "district": "loop",
+   "zone": null,
+   "heightCap": 320,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.loop.p0263",
+   "parcels": [
+    "chicago.loop.p0263"
+   ],
+   "area": 1485,
+   "frontage": 27,
+   "depth": 55,
+   "district": "loop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
    "id": "chicago.northwest.p0046",
    "parcels": [
     "chicago.northwest.p0046"
@@ -1079,6 +1085,20 @@
    "area": 1406,
    "frontage": 38,
    "depth": 37,
+   "district": "northwest",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.northwest.p0049",
+   "parcels": [
+    "chicago.northwest.p0049"
+   ],
+   "area": 1292,
+   "frontage": 34,
+   "depth": 38,
    "district": "northwest",
    "zone": null,
    "heightCap": 30,
@@ -1100,12 +1120,12 @@
    "tier": 2
   },
   {
-   "id": "chicago.northwest.p0059",
+   "id": "chicago.northwest.p0058",
    "parcels": [
-    "chicago.northwest.p0059"
+    "chicago.northwest.p0058"
    ],
-   "area": 1248,
-   "frontage": 26,
+   "area": 1632,
+   "frontage": 34,
    "depth": 48,
    "district": "northwest",
    "zone": null,
@@ -1114,41 +1134,13 @@
    "tier": 2
   },
   {
-   "id": "chicago.northwest.p0094",
+   "id": "chicago.northwest.p0068",
    "parcels": [
-    "chicago.northwest.p0094"
+    "chicago.northwest.p0068"
    ],
-   "area": 1672,
-   "frontage": 38,
-   "depth": 44,
-   "district": "northwest",
-   "zone": null,
-   "heightCap": 30,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.northwest.p0099",
-   "parcels": [
-    "chicago.northwest.p0099"
-   ],
-   "area": 1330,
+   "area": 1365,
    "frontage": 35,
-   "depth": 38,
-   "district": "northwest",
-   "zone": null,
-   "heightCap": 30,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.northwest.p0112",
-   "parcels": [
-    "chicago.northwest.p0112"
-   ],
-   "area": 1596,
-   "frontage": 42,
-   "depth": 38,
+   "depth": 39,
    "district": "northwest",
    "zone": null,
    "heightCap": 30,
@@ -1170,13 +1162,13 @@
    "tier": 2
   },
   {
-   "id": "chicago.northwest.p0118",
+   "id": "chicago.northwest.p0119",
    "parcels": [
-    "chicago.northwest.p0118"
+    "chicago.northwest.p0119"
    ],
-   "area": 1260,
+   "area": 1680,
    "frontage": 42,
-   "depth": 30,
+   "depth": 40,
    "district": "northwest",
    "zone": null,
    "heightCap": 30,
@@ -1184,13 +1176,13 @@
    "tier": 2
   },
   {
-   "id": "chicago.northwest.p0128",
+   "id": "chicago.northwest.p0123",
    "parcels": [
-    "chicago.northwest.p0128"
+    "chicago.northwest.p0123"
    ],
-   "area": 1554,
-   "frontage": 42,
-   "depth": 37,
+   "area": 1290,
+   "frontage": 43,
+   "depth": 30,
    "district": "northwest",
    "zone": null,
    "heightCap": 30,
@@ -1237,27 +1229,27 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.rivernorth.p0006",
+   "id": "chicago.northwest.p0185",
    "parcels": [
-    "chicago.rivernorth.p0006"
+    "chicago.northwest.p0185"
    ],
-   "area": 1218,
-   "frontage": 42,
-   "depth": 29,
-   "district": "rivernorth",
+   "area": 1271,
+   "frontage": 41,
+   "depth": 31,
+   "district": "northwest",
    "zone": null,
-   "heightCap": 30,
-   "kind": "pool2-apartment",
+   "heightCap": 120,
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
-   "id": "chicago.rivernorth.p0037",
+   "id": "chicago.rivernorth.p0042",
    "parcels": [
-    "chicago.rivernorth.p0037"
+    "chicago.rivernorth.p0042"
    ],
-   "area": 1334,
-   "frontage": 29,
-   "depth": 46,
+   "area": 1232,
+   "frontage": 44,
+   "depth": 28,
    "district": "rivernorth",
    "zone": null,
    "heightCap": 30,
@@ -1285,6 +1277,19 @@
    "area": 468,
    "frontage": 26,
    "depth": 18,
+   "district": "rivernorth",
+   "zone": null,
+   "heightCap": 240,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.rivernorth.p0124",
+   "parcels": [
+    "chicago.rivernorth.p0124"
+   ],
+   "area": 442,
+   "frontage": 26,
+   "depth": 17,
    "district": "rivernorth",
    "zone": null,
    "heightCap": 240,
@@ -1354,6 +1359,20 @@
    "zone": null,
    "heightCap": 30,
    "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.rivernorth.p0184",
+   "parcels": [
+    "chicago.rivernorth.p0184"
+   ],
+   "area": 1443,
+   "frontage": 37,
+   "depth": 39,
+   "district": "rivernorth",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
   },
   {
    "id": "chicago.rivernorth.p0230",
@@ -1461,25 +1480,25 @@
    "tier": 2
   },
   {
-   "id": "chicago.southind.p0003",
-   "parcels": [
-    "chicago.southind.p0003"
-   ],
-   "area": 957,
-   "frontage": 33,
-   "depth": 29,
-   "district": "southind",
-   "zone": null,
-   "heightCap": 50,
-   "kind": "pool-parking"
-  },
-  {
    "id": "chicago.southind.p0004",
    "parcels": [
     "chicago.southind.p0004"
    ],
    "area": 744,
    "frontage": 24,
+   "depth": 31,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.southind.p0005",
+   "parcels": [
+    "chicago.southind.p0005"
+   ],
+   "area": 1023,
+   "frontage": 33,
    "depth": 31,
    "district": "southind",
    "zone": null,
@@ -1513,6 +1532,19 @@
    "kind": "pool-parking"
   },
   {
+   "id": "chicago.southind.p0011",
+   "parcels": [
+    "chicago.southind.p0011"
+   ],
+   "area": 682,
+   "frontage": 31,
+   "depth": 22,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
    "id": "chicago.southind.p0014",
    "parcels": [
     "chicago.southind.p0014"
@@ -1520,6 +1552,19 @@
    "area": 975,
    "frontage": 25,
    "depth": 39,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.southind.p0016",
+   "parcels": [
+    "chicago.southind.p0016"
+   ],
+   "area": 624,
+   "frontage": 24,
+   "depth": 26,
    "district": "southind",
    "zone": null,
    "heightCap": 50,
@@ -1537,20 +1582,6 @@
    "zone": null,
    "heightCap": 50,
    "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.southind.p0018",
-   "parcels": [
-    "chicago.southind.p0018"
-   ],
-   "area": 1404,
-   "frontage": 39,
-   "depth": 36,
-   "district": "southind",
-   "zone": null,
-   "heightCap": 50,
-   "kind": "pool2-warehouse",
-   "tier": 2
   },
   {
    "id": "chicago.southind.p0021",
@@ -1590,6 +1621,20 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southind.p0024",
+   "parcels": [
+    "chicago.southind.p0024"
+   ],
+   "area": 1734,
+   "frontage": 34,
+   "depth": 51,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
    "kind": "pool-parking"
   },
   {
@@ -1603,7 +1648,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -1631,7 +1676,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -1645,7 +1690,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -1673,16 +1718,30 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
-   "id": "chicago.southind.p0033",
+   "id": "chicago.southind.p0031",
    "parcels": [
-    "chicago.southind.p0033"
+    "chicago.southind.p0031"
    ],
-   "area": 2091,
-   "frontage": 41,
+   "area": 1734,
+   "frontage": 34,
+   "depth": 51,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southind.p0032",
+   "parcels": [
+    "chicago.southind.p0032"
+   ],
+   "area": 2040,
+   "frontage": 40,
    "depth": 51,
    "district": "southind",
    "zone": null,
@@ -1715,7 +1774,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -1742,8 +1801,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
    "id": "chicago.southind.p0039",
@@ -1756,8 +1814,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
    "id": "chicago.southind.p0040",
@@ -1784,7 +1841,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -1798,7 +1855,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -1840,7 +1897,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-factory",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -1854,7 +1911,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -1868,7 +1925,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-factory",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -1882,7 +1939,8 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "chicago.southind.p0049",
@@ -1895,7 +1953,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -1963,7 +2021,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -1977,7 +2035,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -1991,7 +2049,8 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "chicago.southind.p0059",
@@ -2018,7 +2077,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -2060,7 +2119,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -2074,7 +2133,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -2101,7 +2160,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -2115,7 +2174,8 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "chicago.southind.p0069",
@@ -2128,7 +2188,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -2146,20 +2206,6 @@
    "tier": 2
   },
   {
-   "id": "chicago.southind.p0071",
-   "parcels": [
-    "chicago.southind.p0071"
-   ],
-   "area": 3339,
-   "frontage": 63,
-   "depth": 53,
-   "district": "southind",
-   "zone": null,
-   "heightCap": 50,
-   "kind": "pool2-factory",
-   "tier": 2
-  },
-  {
    "id": "chicago.southind.p0072",
    "parcels": [
     "chicago.southind.p0072"
@@ -2170,7 +2216,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -2184,8 +2230,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
    "id": "chicago.southind.p0074",
@@ -2198,7 +2243,8 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "chicago.southind.p0075",
@@ -2225,7 +2271,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -2239,7 +2285,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -2253,7 +2299,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -2267,7 +2313,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -2281,7 +2327,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -2295,7 +2341,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -2309,7 +2355,8 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "chicago.southind.p0085",
@@ -2339,6 +2386,20 @@
    "kind": "pool-parking"
   },
   {
+   "id": "chicago.southind.p0087",
+   "parcels": [
+    "chicago.southind.p0087"
+   ],
+   "area": 3705,
+   "frontage": 65,
+   "depth": 57,
+   "district": "southind",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
    "id": "chicago.southind.p0088",
    "parcels": [
     "chicago.southind.p0088"
@@ -2349,7 +2410,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-yard",
+   "kind": "pool2-factory",
    "tier": 2
   },
   {
@@ -2363,7 +2424,7 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool2-warehouse",
+   "kind": "pool2-yard",
    "tier": 2
   },
   {
@@ -2377,7 +2438,8 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "chicago.southind.p0091",
@@ -2390,7 +2452,8 @@
    "district": "southind",
    "zone": null,
    "heightCap": 50,
-   "kind": "pool-parking"
+   "kind": "pool2-warehouse",
+   "tier": 2
   },
   {
    "id": "chicago.southind.p0092",
@@ -2617,6 +2680,19 @@
    "tier": 2
   },
   {
+   "id": "chicago.southloop.p0015",
+   "parcels": [
+    "chicago.southloop.p0015"
+   ],
+   "area": 775,
+   "frontage": 25,
+   "depth": 31,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
    "id": "chicago.southloop.p0022",
    "parcels": [
     "chicago.southloop.p0022"
@@ -2645,38 +2721,12 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0028",
+   "id": "chicago.southloop.p0033",
    "parcels": [
-    "chicago.southloop.p0028"
+    "chicago.southloop.p0033"
    ],
-   "area": 713,
-   "frontage": 23,
-   "depth": 31,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.southloop.p0030",
-   "parcels": [
-    "chicago.southloop.p0030"
-   ],
-   "area": 868,
-   "frontage": 28,
-   "depth": 31,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.southloop.p0032",
-   "parcels": [
-    "chicago.southloop.p0032"
-   ],
-   "area": 651,
-   "frontage": 21,
+   "area": 992,
+   "frontage": 32,
    "depth": 31,
    "district": "southloop",
    "zone": null,
@@ -2697,26 +2747,13 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.southloop.p0036",
+   "id": "chicago.southloop.p0037",
    "parcels": [
-    "chicago.southloop.p0036"
+    "chicago.southloop.p0037"
    ],
-   "area": 156,
-   "frontage": 13,
+   "area": 252,
+   "frontage": 21,
    "depth": 12,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.southloop.p0045",
-   "parcels": [
-    "chicago.southloop.p0045"
-   ],
-   "area": 540,
-   "frontage": 36,
-   "depth": 15,
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
@@ -2730,6 +2767,34 @@
    "area": 1428,
    "frontage": 42,
    "depth": 34,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southloop.p0051",
+   "parcels": [
+    "chicago.southloop.p0051"
+   ],
+   "area": 1287,
+   "frontage": 39,
+   "depth": 33,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southloop.p0052",
+   "parcels": [
+    "chicago.southloop.p0052"
+   ],
+   "area": 1254,
+   "frontage": 38,
+   "depth": 33,
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
@@ -2751,12 +2816,12 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0060",
+   "id": "chicago.southloop.p0055",
    "parcels": [
-    "chicago.southloop.p0060"
+    "chicago.southloop.p0055"
    ],
-   "area": 1419,
-   "frontage": 43,
+   "area": 1353,
+   "frontage": 41,
    "depth": 33,
    "district": "southloop",
    "zone": null,
@@ -2765,12 +2830,12 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0064",
+   "id": "chicago.southloop.p0060",
    "parcels": [
-    "chicago.southloop.p0064"
+    "chicago.southloop.p0060"
    ],
-   "area": 924,
-   "frontage": 28,
+   "area": 1419,
+   "frontage": 43,
    "depth": 33,
    "district": "southloop",
    "zone": null,
@@ -2792,60 +2857,58 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0066",
+   "id": "chicago.southloop.p0075",
    "parcels": [
-    "chicago.southloop.p0066"
+    "chicago.southloop.p0075"
    ],
-   "area": 1287,
-   "frontage": 39,
+   "area": 1218,
+   "frontage": 42,
+   "depth": 29,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southloop.p0082",
+   "parcels": [
+    "chicago.southloop.p0082"
+   ],
+   "area": 1225,
+   "frontage": 35,
+   "depth": 35,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southloop.p0085",
+   "parcels": [
+    "chicago.southloop.p0085"
+   ],
+   "area": 943,
+   "frontage": 41,
+   "depth": 23,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.southloop.p0086",
+   "parcels": [
+    "chicago.southloop.p0086"
+   ],
+   "area": 825,
+   "frontage": 25,
    "depth": 33,
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.southloop.p0067",
-   "parcels": [
-    "chicago.southloop.p0067"
-   ],
-   "area": 1221,
-   "frontage": 37,
-   "depth": 33,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.southloop.p0079",
-   "parcels": [
-    "chicago.southloop.p0079"
-   ],
-   "area": 1204,
-   "frontage": 43,
-   "depth": 28,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.southloop.p0083",
-   "parcels": [
-    "chicago.southloop.p0083"
-   ],
-   "area": 1408,
-   "frontage": 44,
-   "depth": 32,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool2-apartment",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
    "id": "chicago.southloop.p0087",
@@ -2862,45 +2925,6 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0093",
-   "parcels": [
-    "chicago.southloop.p0093"
-   ],
-   "area": 1147,
-   "frontage": 37,
-   "depth": 31,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.southloop.p0095",
-   "parcels": [
-    "chicago.southloop.p0095"
-   ],
-   "area": 1178,
-   "frontage": 38,
-   "depth": 31,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.southloop.p0096",
-   "parcels": [
-    "chicago.southloop.p0096"
-   ],
-   "area": 961,
-   "frontage": 31,
-   "depth": 31,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool-parking"
-  },
-  {
    "id": "chicago.southloop.p0097",
    "parcels": [
     "chicago.southloop.p0097"
@@ -2913,6 +2937,32 @@
    "heightCap": 160,
    "kind": "pool2-apartment",
    "tier": 2
+  },
+  {
+   "id": "chicago.southloop.p0098",
+   "parcels": [
+    "chicago.southloop.p0098"
+   ],
+   "area": 480,
+   "frontage": 30,
+   "depth": 16,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.southloop.p0100",
+   "parcels": [
+    "chicago.southloop.p0100"
+   ],
+   "area": 1080,
+   "frontage": 27,
+   "depth": 40,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
   },
   {
    "id": "chicago.southloop.p0101",
@@ -2929,39 +2979,26 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0107",
+   "id": "chicago.southloop.p0109",
    "parcels": [
-    "chicago.southloop.p0107"
+    "chicago.southloop.p0109"
    ],
-   "area": 667,
-   "frontage": 23,
-   "depth": 29,
+   "area": 600,
+   "frontage": 24,
+   "depth": 25,
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.southloop.p0112",
+   "id": "chicago.southloop.p0114",
    "parcels": [
-    "chicago.southloop.p0112"
+    "chicago.southloop.p0114"
    ],
-   "area": 837,
-   "frontage": 31,
-   "depth": 27,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.southloop.p0113",
-   "parcels": [
-    "chicago.southloop.p0113"
-   ],
-   "area": 1435,
-   "frontage": 41,
-   "depth": 35,
+   "area": 1936,
+   "frontage": 44,
+   "depth": 44,
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
@@ -2979,16 +3016,28 @@
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
-   "kind": "pool2-apartment",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
-   "id": "chicago.southloop.p0124",
+   "id": "chicago.southloop.p0123",
    "parcels": [
-    "chicago.southloop.p0124"
+    "chicago.southloop.p0123"
    ],
-   "area": 1452,
-   "frontage": 44,
+   "area": 1110,
+   "frontage": 37,
+   "depth": 30,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.southloop.p0125",
+   "parcels": [
+    "chicago.southloop.p0125"
+   ],
+   "area": 1287,
+   "frontage": 39,
    "depth": 33,
    "district": "southloop",
    "zone": null,
@@ -2997,12 +3046,12 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0132",
+   "id": "chicago.southloop.p0130",
    "parcels": [
-    "chicago.southloop.p0132"
+    "chicago.southloop.p0130"
    ],
-   "area": 1320,
-   "frontage": 40,
+   "area": 1353,
+   "frontage": 41,
    "depth": 33,
    "district": "southloop",
    "zone": null,
@@ -3024,12 +3073,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.southloop.p0150",
+   "id": "chicago.southloop.p0142",
    "parcels": [
-    "chicago.southloop.p0150"
+    "chicago.southloop.p0142"
    ],
-   "area": 1386,
-   "frontage": 42,
+   "area": 1221,
+   "frontage": 37,
    "depth": 33,
    "district": "southloop",
    "zone": null,
@@ -3052,13 +3101,13 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0182",
+   "id": "chicago.southloop.p0174",
    "parcels": [
-    "chicago.southloop.p0182"
+    "chicago.southloop.p0174"
    ],
-   "area": 1280,
-   "frontage": 40,
-   "depth": 32,
+   "area": 1292,
+   "frontage": 38,
+   "depth": 34,
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
@@ -3066,26 +3115,12 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0187",
+   "id": "chicago.southloop.p0195",
    "parcels": [
-    "chicago.southloop.p0187"
+    "chicago.southloop.p0195"
    ],
-   "area": 1248,
-   "frontage": 39,
-   "depth": 32,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.southloop.p0196",
-   "parcels": [
-    "chicago.southloop.p0196"
-   ],
-   "area": 864,
-   "frontage": 27,
+   "area": 1120,
+   "frontage": 35,
    "depth": 32,
    "district": "southloop",
    "zone": null,
@@ -3121,12 +3156,26 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0215",
+   "id": "chicago.southloop.p0205",
    "parcels": [
-    "chicago.southloop.p0215"
+    "chicago.southloop.p0205"
    ],
-   "area": 1024,
-   "frontage": 32,
+   "area": 1804,
+   "frontage": 44,
+   "depth": 41,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southloop.p0214",
+   "parcels": [
+    "chicago.southloop.p0214"
+   ],
+   "area": 1088,
+   "frontage": 34,
    "depth": 32,
    "district": "southloop",
    "zone": null,
@@ -3134,12 +3183,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.southloop.p0226",
+   "id": "chicago.southloop.p0225",
    "parcels": [
-    "chicago.southloop.p0226"
+    "chicago.southloop.p0225"
    ],
-   "area": 1280,
-   "frontage": 40,
+   "area": 1216,
+   "frontage": 38,
    "depth": 32,
    "district": "southloop",
    "zone": null,
@@ -3148,27 +3197,40 @@
    "tier": 2
   },
   {
-   "id": "chicago.southloop.p0229",
+   "id": "chicago.southloop.p0233",
    "parcels": [
-    "chicago.southloop.p0229"
+    "chicago.southloop.p0233"
    ],
-   "area": 1248,
-   "frontage": 39,
-   "depth": 32,
-   "district": "southloop",
-   "zone": null,
-   "heightCap": 160,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.southloop.p0234",
-   "parcels": [
-    "chicago.southloop.p0234"
-   ],
-   "area": 1000,
-   "frontage": 40,
+   "area": 1075,
+   "frontage": 43,
    "depth": 25,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.southloop.p0247",
+   "parcels": [
+    "chicago.southloop.p0247"
+   ],
+   "area": 1290,
+   "frontage": 43,
+   "depth": 30,
+   "district": "southloop",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.southloop.p0274",
+   "parcels": [
+    "chicago.southloop.p0274"
+   ],
+   "area": 667,
+   "frontage": 29,
+   "depth": 23,
    "district": "southloop",
    "zone": null,
    "heightCap": 160,
@@ -3343,6 +3405,20 @@
    "tier": 3
   },
   {
+   "id": "chicago.streeterville.p0006",
+   "parcels": [
+    "chicago.streeterville.p0006"
+   ],
+   "area": 2288,
+   "frontage": 52,
+   "depth": 44,
+   "district": "streeterville",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
    "id": "chicago.streeterville.p0039",
    "parcels": [
     "chicago.streeterville.p0039"
@@ -3354,34 +3430,6 @@
    "zone": null,
    "heightCap": 260,
    "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.streeterville.p0045",
-   "parcels": [
-    "chicago.streeterville.p0045"
-   ],
-   "area": 1395,
-   "frontage": 31,
-   "depth": 45,
-   "district": "streeterville",
-   "zone": null,
-   "heightCap": 260,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.streeterville.p0046",
-   "parcels": [
-    "chicago.streeterville.p0046"
-   ],
-   "area": 1800,
-   "frontage": 45,
-   "depth": 40,
-   "district": "streeterville",
-   "zone": null,
-   "heightCap": 260,
-   "kind": "pool2-apartment",
-   "tier": 2
   },
   {
    "id": "chicago.streeterville.p0052",
@@ -3397,13 +3445,13 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.streeterville.p0054",
+   "id": "chicago.streeterville.p0053",
    "parcels": [
-    "chicago.streeterville.p0054"
+    "chicago.streeterville.p0053"
    ],
-   "area": 1365,
-   "frontage": 35,
-   "depth": 39,
+   "area": 1840,
+   "frontage": 46,
+   "depth": 40,
    "district": "streeterville",
    "zone": null,
    "heightCap": 260,
@@ -3411,13 +3459,41 @@
    "tier": 2
   },
   {
-   "id": "chicago.streeterville.p0076",
+   "id": "chicago.streeterville.p0067",
    "parcels": [
-    "chicago.streeterville.p0076"
+    "chicago.streeterville.p0067"
    ],
-   "area": 1976,
-   "frontage": 52,
-   "depth": 38,
+   "area": 1275,
+   "frontage": 51,
+   "depth": 25,
+   "district": "streeterville",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.streeterville.p0074",
+   "parcels": [
+    "chicago.streeterville.p0074"
+   ],
+   "area": 1504,
+   "frontage": 32,
+   "depth": 47,
+   "district": "streeterville",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "chicago.streeterville.p0080",
+   "parcels": [
+    "chicago.streeterville.p0080"
+   ],
+   "area": 1581,
+   "frontage": 51,
+   "depth": 31,
    "district": "streeterville",
    "zone": null,
    "heightCap": 260,
@@ -3438,13 +3514,13 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.streeterville.p0100",
+   "id": "chicago.streeterville.p0107",
    "parcels": [
-    "chicago.streeterville.p0100"
+    "chicago.streeterville.p0107"
    ],
-   "area": 1274,
-   "frontage": 49,
-   "depth": 26,
+   "area": 1334,
+   "frontage": 46,
+   "depth": 29,
    "district": "streeterville",
    "zone": null,
    "heightCap": 260,
@@ -3452,13 +3528,13 @@
    "tier": 2
   },
   {
-   "id": "chicago.streeterville.p0111",
+   "id": "chicago.streeterville.p0113",
    "parcels": [
-    "chicago.streeterville.p0111"
+    "chicago.streeterville.p0113"
    ],
-   "area": 2346,
-   "frontage": 46,
-   "depth": 51,
+   "area": 1320,
+   "frontage": 33,
+   "depth": 40,
    "district": "streeterville",
    "zone": null,
    "heightCap": 260,
@@ -3492,33 +3568,6 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0009",
-   "parcels": [
-    "chicago.westloop.p0009"
-   ],
-   "area": 1056,
-   "frontage": 24,
-   "depth": 44,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0010",
-   "parcels": [
-    "chicago.westloop.p0010"
-   ],
-   "area": 1496,
-   "frontage": 44,
-   "depth": 34,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 14,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
    "id": "chicago.westloop.p0022",
    "parcels": [
     "chicago.westloop.p0022"
@@ -3526,6 +3575,32 @@
    "area": 675,
    "frontage": 27,
    "depth": 25,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.westloop.p0026",
+   "parcels": [
+    "chicago.westloop.p0026"
+   ],
+   "area": 648,
+   "frontage": 24,
+   "depth": 27,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.westloop.p0027",
+   "parcels": [
+    "chicago.westloop.p0027"
+   ],
+   "area": 567,
+   "frontage": 27,
+   "depth": 21,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -3559,6 +3634,19 @@
    "tier": 2
   },
   {
+   "id": "chicago.westloop.p0037",
+   "parcels": [
+    "chicago.westloop.p0037"
+   ],
+   "area": 598,
+   "frontage": 23,
+   "depth": 26,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
    "id": "chicago.westloop.p0041",
    "parcels": [
     "chicago.westloop.p0041"
@@ -3566,6 +3654,19 @@
    "area": 456,
    "frontage": 19,
    "depth": 24,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.westloop.p0042",
+   "parcels": [
+    "chicago.westloop.p0042"
+   ],
+   "area": 204,
+   "frontage": 17,
+   "depth": 12,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -3598,52 +3699,39 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0056",
+   "id": "chicago.westloop.p0066",
    "parcels": [
-    "chicago.westloop.p0056"
+    "chicago.westloop.p0066"
    ],
-   "area": 336,
-   "frontage": 21,
-   "depth": 16,
+   "area": 520,
+   "frontage": 26,
+   "depth": 20,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0058",
+   "id": "chicago.westloop.p0068",
    "parcels": [
-    "chicago.westloop.p0058"
+    "chicago.westloop.p0068"
    ],
-   "area": 273,
-   "frontage": 21,
-   "depth": 13,
+   "area": 650,
+   "frontage": 25,
+   "depth": 26,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0091",
+   "id": "chicago.westloop.p0077",
    "parcels": [
-    "chicago.westloop.p0091"
+    "chicago.westloop.p0077"
    ],
-   "area": 800,
-   "frontage": 32,
-   "depth": 25,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0092",
-   "parcels": [
-    "chicago.westloop.p0092"
-   ],
-   "area": 1240,
+   "area": 1560,
    "frontage": 40,
-   "depth": 31,
+   "depth": 39,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -3651,78 +3739,26 @@
    "tier": 2
   },
   {
-   "id": "chicago.westloop.p0094",
+   "id": "chicago.westloop.p0090",
    "parcels": [
-    "chicago.westloop.p0094"
+    "chicago.westloop.p0090"
    ],
-   "area": 336,
-   "frontage": 28,
+   "area": 736,
+   "frontage": 23,
+   "depth": 32,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.westloop.p0097",
+   "parcels": [
+    "chicago.westloop.p0097"
+   ],
+   "area": 240,
+   "frontage": 20,
    "depth": 12,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0096",
-   "parcels": [
-    "chicago.westloop.p0096"
-   ],
-   "area": 192,
-   "frontage": 16,
-   "depth": 12,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0101",
-   "parcels": [
-    "chicago.westloop.p0101"
-   ],
-   "area": 648,
-   "frontage": 36,
-   "depth": 18,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0103",
-   "parcels": [
-    "chicago.westloop.p0103"
-   ],
-   "area": 576,
-   "frontage": 24,
-   "depth": 24,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0104",
-   "parcels": [
-    "chicago.westloop.p0104"
-   ],
-   "area": 1170,
-   "frontage": 39,
-   "depth": 30,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0111",
-   "parcels": [
-    "chicago.westloop.p0111"
-   ],
-   "area": 960,
-   "frontage": 32,
-   "depth": 30,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -3742,26 +3778,26 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0126",
+   "id": "chicago.westloop.p0124",
    "parcels": [
-    "chicago.westloop.p0126"
+    "chicago.westloop.p0124"
    ],
-   "area": 1116,
-   "frontage": 36,
-   "depth": 31,
+   "area": 980,
+   "frontage": 28,
+   "depth": 35,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0131",
+   "id": "chicago.westloop.p0125",
    "parcels": [
-    "chicago.westloop.p0131"
+    "chicago.westloop.p0125"
    ],
-   "area": 684,
-   "frontage": 36,
-   "depth": 19,
+   "area": 980,
+   "frontage": 28,
+   "depth": 35,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -3781,27 +3817,39 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0143",
+   "id": "chicago.westloop.p0149",
    "parcels": [
-    "chicago.westloop.p0143"
+    "chicago.westloop.p0149"
    ],
-   "area": 1440,
-   "frontage": 48,
-   "depth": 30,
+   "area": 425,
+   "frontage": 17,
+   "depth": 25,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
-   "kind": "pool2-warehouse",
-   "tier": 2
+   "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0152",
+   "id": "chicago.westloop.p0154",
    "parcels": [
-    "chicago.westloop.p0152"
+    "chicago.westloop.p0154"
    ],
-   "area": 928,
-   "frontage": 32,
-   "depth": 29,
+   "area": 1248,
+   "frontage": 39,
+   "depth": 32,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.westloop.p0156",
+   "parcels": [
+    "chicago.westloop.p0156"
+   ],
+   "area": 1184,
+   "frontage": 37,
+   "depth": 32,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -3822,51 +3870,12 @@
    "tier": 2
   },
   {
-   "id": "chicago.westloop.p0168",
+   "id": "chicago.westloop.p0179",
    "parcels": [
-    "chicago.westloop.p0168"
-   ],
-   "area": 736,
-   "frontage": 23,
-   "depth": 32,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0169",
-   "parcels": [
-    "chicago.westloop.p0169"
+    "chicago.westloop.p0179"
    ],
    "area": 992,
    "frontage": 31,
-   "depth": 32,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0176",
-   "parcels": [
-    "chicago.westloop.p0176"
-   ],
-   "area": 1152,
-   "frontage": 36,
-   "depth": 32,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0178",
-   "parcels": [
-    "chicago.westloop.p0178"
-   ],
-   "area": 672,
-   "frontage": 21,
    "depth": 32,
    "district": "westloop",
    "zone": null,
@@ -3886,6 +3895,32 @@
    "heightCap": 120,
    "kind": "pool2-warehouse",
    "tier": 2
+  },
+  {
+   "id": "chicago.westloop.p0182",
+   "parcels": [
+    "chicago.westloop.p0182"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.westloop.p0192",
+   "parcels": [
+    "chicago.westloop.p0192"
+   ],
+   "area": 957,
+   "frontage": 29,
+   "depth": 33,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
   },
   {
    "id": "chicago.westloop.p0200",
@@ -3940,25 +3975,12 @@
    "kind": "pool-parking"
   },
   {
-   "id": "chicago.westloop.p0210",
+   "id": "chicago.westloop.p0212",
    "parcels": [
-    "chicago.westloop.p0210"
+    "chicago.westloop.p0212"
    ],
    "area": 1024,
    "frontage": 32,
-   "depth": 32,
-   "district": "westloop",
-   "zone": null,
-   "heightCap": 120,
-   "kind": "pool-parking"
-  },
-  {
-   "id": "chicago.westloop.p0214",
-   "parcels": [
-    "chicago.westloop.p0214"
-   ],
-   "area": 960,
-   "frontage": 30,
    "depth": 32,
    "district": "westloop",
    "zone": null,
@@ -3999,6 +4021,19 @@
    "area": 630,
    "frontage": 21,
    "depth": 30,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chicago.westloop.p0222",
+   "parcels": [
+    "chicago.westloop.p0222"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -4069,6 +4104,20 @@
    "district": "westside",
    "zone": null,
    "heightCap": 28,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "chicago.westside.p0063",
+   "parcels": [
+    "chicago.westside.p0063"
+   ],
+   "area": 2254,
+   "frontage": 46,
+   "depth": 49,
+   "district": "westside",
+   "zone": null,
+   "heightCap": 28,
    "kind": "pool2-apartment",
    "tier": 2
   },
@@ -4080,20 +4129,6 @@
    "area": 1368,
    "frontage": 38,
    "depth": 36,
-   "district": "westside",
-   "zone": null,
-   "heightCap": 28,
-   "kind": "pool2-warehouse",
-   "tier": 2
-  },
-  {
-   "id": "chicago.westside.p0069",
-   "parcels": [
-    "chicago.westside.p0069"
-   ],
-   "area": 1218,
-   "frontage": 42,
-   "depth": 29,
    "district": "westside",
    "zone": null,
    "heightCap": 28,
@@ -4111,21 +4146,7 @@
    "district": "westside",
    "zone": null,
    "heightCap": 28,
-   "kind": "pool2-apartment",
-   "tier": 2
-  },
-  {
-   "id": "chicago.westside.p0072",
-   "parcels": [
-    "chicago.westside.p0072"
-   ],
-   "area": 1221,
-   "frontage": 33,
-   "depth": 37,
-   "district": "westside",
-   "zone": null,
-   "heightCap": 28,
-   "kind": "pool2-apartment",
+   "kind": "pool2-warehouse",
    "tier": 2
   },
   {
@@ -4269,31 +4290,31 @@
    "kind": "set"
   },
   {
-   "id": "set:chicago.southind.p0090+chicago.southind.p0091",
+   "id": "set:chicago.southind.p0004+chicago.southind.p0005",
    "parcels": [
-    "chicago.southind.p0090",
-    "chicago.southind.p0091"
+    "chicago.southind.p0004",
+    "chicago.southind.p0005"
    ],
-   "area": 6760,
-   "frontage": 104,
-   "depth": 65,
+   "area": 1767,
+   "frontage": 57,
+   "depth": 31,
    "district": "southind",
    "zone": null,
    "heightCap": 50,
    "kind": "set"
   },
   {
-   "id": "set:chicago.southloop.p0095+chicago.southloop.p0096",
+   "id": "set:chicago.southind.p0016+chicago.southind.p0017",
    "parcels": [
-    "chicago.southloop.p0095",
-    "chicago.southloop.p0096"
+    "chicago.southind.p0016",
+    "chicago.southind.p0017"
    ],
-   "area": 2139,
-   "frontage": 69,
-   "depth": 31,
-   "district": "southloop",
+   "area": 1560,
+   "frontage": 60,
+   "depth": 26,
+   "district": "southind",
    "zone": null,
-   "heightCap": 160,
+   "heightCap": 50,
    "kind": "set"
   },
   {
@@ -4311,14 +4332,14 @@
    "kind": "set"
   },
   {
-   "id": "set:chicago.westloop.p0168+chicago.westloop.p0169",
+   "id": "set:chicago.westloop.p0124+chicago.westloop.p0125",
    "parcels": [
-    "chicago.westloop.p0168",
-    "chicago.westloop.p0169"
+    "chicago.westloop.p0124",
+    "chicago.westloop.p0125"
    ],
-   "area": 1728,
-   "frontage": 54,
-   "depth": 32,
+   "area": 1960,
+   "frontage": 56,
+   "depth": 35,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
@@ -4333,6 +4354,20 @@
    "area": 495,
    "frontage": 45,
    "depth": 11,
+   "district": "westloop",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:chicago.westloop.p0222+chicago.westloop.p0223",
+   "parcels": [
+    "chicago.westloop.p0222",
+    "chicago.westloop.p0223"
+   ],
+   "area": 1081,
+   "frontage": 47,
+   "depth": 23,
    "district": "westloop",
    "zone": null,
    "heightCap": 120,
