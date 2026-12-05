@@ -8,16 +8,17 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7a done; 7b (Sydney) next",
+ "step": "7b done; 7c (Osaka) next",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
   "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:14 UTC, shots/v6b/runs/fast-2)",
   "6C": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T00:38Z, shots/v6c/runs/fast-3)",
-  "7": "in progress (7a: chi+bue regression running)",
+  "7": "in progress (7a, 7b passed: 7 of 26 cities; 7c Osaka next)",
   "8": "not started",
   "9": "not started",
-  "7a": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T02:50Z, shots/v7/runs/7a-fast-1)"
+  "7a": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T02:50Z, shots/v7/runs/7a-fast-1)",
+  "7b": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T09:30Z, shots/v7/runs/7b-fast-3)"
  },
  "qa_runs": {
   "base-serial-1": "complete 241/0/3/3, 6938 s",
@@ -32,7 +33,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T09:09:00Z",
+ "updated_utc": "2026-12-05T09:35:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -335,7 +336,16 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T07:24:22Z",
+   "end": "2026-12-05T09:20:30Z",
+   "kind": "7b-fast-3",
+   "result": "COMPLETE REGRESSION OK (300: 294/0/3/3, 116.1 min, qa-verify OK). 425 grouped differences vs 7a-fast-1 all classified (shots/v7/compare-7a-7b.txt); no true->false. 7b gate passed.",
+   "implMin": 0,
+   "qaMin": 116,
+   "adminMin": 20
   }
  ],
- "current": "7b-fast-3 regression (detached) after the openFnBtn wait fix."
+ "current": "7b gate written; Phase 7b ZIP; then 7c Osaka from scratch osa-wip."
 }

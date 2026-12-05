@@ -68,11 +68,17 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - **7a シカゴ＋ブエノスアイレス：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE7.md` §10）。完全回帰 `shots/v7/runs/7a-fast-1`：300 項目・294 成功・失敗 0・未実施 3・未確認 3（95.3 分）。6C との差 592 件を全件分類（`shots/v7/compare-6c-fast3.txt`）。
 - 7a の最終ビルドの写し：スクラッチの `ref7a-map.html`（`59e97526…`）と `ref7a-bridge.html`（`2f5b7dba…`）＝ 7b の比較の基準（REF_PREV_MAP／PREV_BATCH_BRIDGE）。引き継ぎ `docs/HANDOFF-7A.md`。
 
-### 次の作業（Phase 7b：シドニー）
+### 2026-12-05 09:30 UTC：7b 完了
 
-1. rev85 の用地 Lsyd* を確認（スクラッチ `sites.js`）、`syd-wip/` を src・tests に入れる（`apply.py`）。qa7 は累積（S01/S03/S12/S13 は Phase 7 の全都市、S04〜S09 は新しい束）。
-2. 予備地 46（probe `r00` で列挙）、候補の固定ファイル、三角形・ヒープ・らしさの確認、試行。
-3. manifest 7B（`--base docs/QA-MANIFEST-7A.json`）→ 全回帰（env に PREV_BATCH_BRIDGE=ref7a-bridge、REF_PREV_MAP=ref7a-map）→ PHASE7 → ZIP。
+- **7b シドニー：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE7.md` §10）。完全回帰 `shots/v7/runs/7b-fast-3`：300 項目・294 成功・失敗 0・未実施 3・未確認 3（116.1 分）。7a との差 425 件を全件分類（`shots/v7/compare-7a-7b.txt`）。
+- 7b-fast-1 はツールのバックグラウンドの上限（2 時間）で中断、7b-fast-2 は試験の補助関数 `openFnBtn` の待ち不足で B101/B104 失敗（記録して直した、判定は不変）。以後 runner は切り離して起動する。
+- 7b の最終ビルドの写し：スクラッチの `ref7b-map.html`（`11c2c31d…`）と `ref7b-bridge.html`（`ae94be07…`）＝ 7c の比較の基準。引き継ぎ `docs/HANDOFF-7B.md`。
+
+### 次の作業（Phase 7c：大阪）
+
+1. rev85 の用地 Losa* を確認（スクラッチ `sites.js`）、`osa-wip/`（プロファイル・地区・大阪城の素材・apply.py）を src に入れる。西の海（coastW）と計画の外の東の海岸で生成できるかを試す。
+2. 予備地 46（probe `r00` で列挙）、候補の固定ファイル、三角形・ヒープ・らしさ、qa7 に osa（`P7`・`BATCH`）、qa5b C02 を 8 都市に。
+3. manifest 7C（`--base docs/QA-MANIFEST-7B.json`）→ 切り離した全回帰（env に PREV_BATCH_BRIDGE=ref7b-bridge、REF_PREV_MAP=ref7b-map）→ PHASE7 → ZIP。
 
 ### （参考）Phase 7a の作業手順
 
