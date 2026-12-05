@@ -22,3 +22,10 @@
 618.363	B1-ERR 成功 受け入れ試験中に本編・地図のページエラーなし — []
 853.714	C01 seed 12345 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":42,"other-map-city":22},"conflicts":0,"dupl
 886.908	C03 成功 工事・竣工が多い状態での描画量（全体・中間・近景）が予算内：三角形 30万（全体/中間）・50万（ピーク）・描画呼び出し150（ヘッドレス Chromium の参考値。iPhone の FPS ではない） — {"overview":{"tris":215155,"calls":78},"close":{
+1142.259	C01 seed 2468 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":42,"other-map-city":22},"conflicts":0,"dupli
+1300.993	C01 seed 777 {"week":520,"tokyoEntities":8,"placed":8,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":42,"other-map-city":22},"conflicts":0,"duplic
+1456.119	C01 seed 31337 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":66,"unplacedTokyo":[],"reasons":{"city-not-built":43,"other-map-city":23},"conflicts":0,"dupl
+1611.022	C01 seed 9001 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":67,"unplacedTokyo":[],"reasons":{"city-not-built":45,"other-map-city":22},"conflicts":0,"dupli
+1611.037	C01 成功 長期容量：5 seed × 52/156/520週、区画の二重使用・保存位置の衝突・既存配置の移動・予約のリーク・描画エラーがない（未配置は理由つき） — {"seeds":[12345,2468,777,31337,9001],"end":[{"week":520,"tokyo":8,"placed":
+1611.038	C04 未実施 実機（iPhone / iPad）での確認 — 実機の計測結果を受け取っていないため。手順は docs/PHASE5B.md の「実機ベンチ手順」
+1611.226	SUMMARY {"成功":22,"未確認":2,"未実施":1}

@@ -427,6 +427,24 @@
    "implMin": 5,
    "qaMin": 18,
    "adminMin": 2
+  },
+  {
+   "start": "2026-12-05T14:36:00Z",
+   "end": "2026-12-05T15:05:00Z",
+   "kind": "7e-prep",
+   "result": "While 7d-fast-1 runs (no src/tests edits): Frankfurt drafted in a scratch copy (Main W-E, 10 districts, Wallanlagen 3 park strips, roemer/kaiserdom, de kit fachwerk/gruenderzeit). 46 reserves valid (0 errors); desktop overview 282.8k/126 calls, iPhone 191k; rev85 sites Lfra0 ind, Lfra1 com, Lfra2 res; 261 candidates. Research notes in PHASE7 §2.",
+   "implMin": 27,
+   "qaMin": 0,
+   "adminMin": 2
+  },
+  {
+   "start": "2026-12-05T15:08:00Z",
+   "end": "2026-12-05T15:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: 7d-fast-1 running (qa3, qa5e, qa5b-browser done, all exit 0). Model claude-opus-5-5 OK; hashes OK.",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
   }
  ],
  "current": "7d-fast-1 running since 14:34Z; do not run browsers or edit src/tests until it ends."

@@ -1266,5 +1266,561 @@
   "result": "成功",
   "actual": [],
   "shots": []
+ },
+ "ENG-01": {
+  "id": "ENG-01",
+  "title": "同じプロファイル・複数シード",
+  "steps": [
+   "東京・qa-ny・qa-hk・qa-ldn × シード 3 種で 2 回ずつ生成し正規化比較",
+   "ID の安定性・一意性、干渉チェック"
+  ],
+  "expected": "決定論、ID安定、衝突チェック",
+  "result": "成功",
+  "actual": {
+   "tokyo:1868": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1308,
+    "len": 141314
+   },
+   "tokyo:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1321,
+    "len": 141716
+   },
+   "tokyo:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1339,
+    "len": 145286
+   },
+   "qa-ny:1626": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1237,
+    "len": 131322
+   },
+   "qa-ny:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1213,
+    "len": 130375
+   },
+   "qa-ny:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1271,
+    "len": 136438
+   },
+   "qa-hk:1841": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1370,
+    "len": 148088
+   },
+   "qa-hk:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1312,
+    "len": 143560
+   },
+   "qa-hk:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1302,
+    "len": 142663
+   },
+   "qa-ldn:1666": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1337,
+    "len": 147338
+   },
+   "qa-ldn:7": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1291,
+    "len": 139286
+   },
+   "qa-ldn:424242": {
+    "same": true,
+    "idsStable": true,
+    "uniqueIds": true,
+    "check": {
+     "road": 0,
+     "water": 0,
+     "rail": 0,
+     "overlap": 0
+    },
+    "lots": 1336,
+    "len": 147398
+   }
+  },
+  "shots": []
+ },
+ "ENG-02": {
+  "id": "ENG-02",
+  "title": "左側通行と右側通行",
+  "steps": [
+   "同じ道路網・シードで東京（左）と qa-ny（右）を生成",
+   "道路・方向・車線ごとの中心線からのオフセット、停留所の側を比較"
+  ],
+  "expected": "車線・方向・交差点が設定どおり",
+  "result": "成功",
+  "actual": {
+   "drives": [
+    "left",
+    "right"
+   ],
+   "lanePairs": 102,
+   "laneOpposite": 102,
+   "busPairs": 22,
+   "busOpposite": 22,
+   "sampleL": [
+    {
+     "k": "r0:1:general",
+     "off": 1.63
+    },
+    {
+     "k": "r0:1:general",
+     "off": 4.88
+    },
+    {
+     "k": "r0:-1:general",
+     "off": -1.63
+    }
+   ],
+   "sampleR": [
+    {
+     "k": "r0:1:general",
+     "off": -1.63
+    },
+    {
+     "k": "r0:1:general",
+     "off": -4.88
+    },
+    {
+     "k": "r0:-1:general",
+     "off": 1.63
+    }
+   ]
+  },
+  "shots": []
+ },
+ "ENG-03": {
+  "id": "ENG-03",
+  "title": "急斜面・不規則道路・回転格子",
+  "steps": [
+   "?city=qa-ny / qa-hk / qa-ldn を実際に生成",
+   "各都市で用地取得→着工→竣工（通常の週送り）",
+   "特徴量：右側通行・回転格子、最大標高・擁壁、T字路数"
+  ],
+  "expected": "テストプロファイルの実際の生成と操作",
+  "result": "成功",
+  "actual": {
+   "qa-ny": {
+    "profile": {
+     "ok": true,
+     "errors": [],
+     "name": "QA: NY風（右側通行・回転グリッド）"
+    },
+    "drive": "right",
+    "curves": 20,
+    "junctions": null,
+    "walls": {
+     "runs": 0,
+     "segs": 0,
+     "len": 0
+    },
+    "bus": 22,
+    "hmax": 0,
+    "pid": "qa-ny.tama.p0359",
+    "siteId": "Lnyc_qanytama_p0359",
+    "buy": true,
+    "start": true,
+    "final": {
+     "phase": "done",
+     "fit": {
+      "ok": true,
+      "bw": 16.3,
+      "bd": 54.4,
+      "w": 19,
+      "d": 59,
+      "type": "apartment@B:xufing:f4",
+      "floors": 4
+     },
+     "ground": 0,
+     "check": {
+      "road": 0,
+      "water": 0,
+      "rail": 0,
+      "overlap": 0
+     }
+    },
+    "errors": []
+   },
+   "qa-hk": {
+    "profile": {
+     "ok": true,
+     "errors": [],
+     "name": "QA: HK風（急斜面・段地）"
+    },
+    "drive": "left",
+    "curves": 4,
+    "junctions": null,
+    "walls": {
+     "runs": 14,
+     "segs": 209,
+     "len": 836
+    },
+    "bus": 22,
+    "hmax": 129,
+    "pid": "qa-hk.tama.p0364",
+    "siteId": "Lhkg_qahktama_p0364",
+    "buy": true,
+    "start": true,
+    "final": {
+     "phase": "done",
+     "fit": {
+      "ok": true,
+      "bw": 18.6,
+      "bd": 13.4,
+      "w": 21,
+      "d": 19,
+      "type": "office@B:31mwgj:f6",
+      "floors": 6
+     },
+     "ground": 4.08,
+     "check": {
+      "road": 0,
+      "water": 0,
+      "rail": 0,
+      "overlap": 0
+     }
+    },
+    "errors": []
+   },
+   "qa-ldn": {
+    "profile": {
+     "ok": true,
+     "errors": [],
+     "name": "QA: London風（不規則道路）"
+    },
+    "drive": "left",
+    "curves": 18,
+    "junctions": {
+     "T": 3,
+     "X": 2,
+     "ends": 3
+    },
+    "walls": {
+     "runs": 0,
+     "segs": 0,
+     "len": 0
+    },
+    "bus": 22,
+    "hmax": 0,
+    "pid": "qa-ldn.tama.p0390",
+    "siteId": "Llon_qaldntama_p0390",
+    "buy": true,
+    "start": true,
+    "final": {
+     "phase": "done",
+     "fit": {
+      "ok": true,
+      "bw": 12.6,
+      "bd": 12.4,
+      "w": 15,
+      "d": 17,
+      "type": "commercial@B:12tz6jm:f7",
+      "floors": 7
+     },
+     "ground": 0,
+     "check": {
+      "road": 0,
+      "water": 0,
+      "rail": 0,
+      "overlap": 0
+     }
+    },
+    "errors": []
+   }
+  },
+  "shots": [
+   "ENG-03-qa-ny.jpg",
+   "ENG-03-qa-ny-area.jpg",
+   "ENG-03-qa-hk.jpg",
+   "ENG-03-qa-hk-area.jpg",
+   "ENG-03-qa-ldn.jpg",
+   "ENG-03-qa-ldn-area.jpg"
+  ]
+ },
+ "ENG-04": {
+  "id": "ENG-04",
+  "title": "東京景観・既存API・旧試作セーブ",
+  "steps": [
+   "Phase 3 のテスト（tests/qa3.js）を v4 ビルドに対して再実行",
+   "旧試作セーブの読込は LAND-21"
+  ],
+  "expected": "Phase 3 との回帰比較、既存テスト再実行",
+  "result": "成功",
+  "actual": {
+   "total": 63,
+   "pass": 62,
+   "fail": [],
+   "unverified": [
+    "iPhone / iPad on-device FPS, heat, memory"
+   ]
+  },
+  "shots": []
+ },
+ "ENG-errors": {
+  "id": "ENG-errors",
+  "title": "eng: JS エラーなし",
+  "steps": [],
+  "expected": "コンソールエラー 0",
+  "result": "成功",
+  "actual": [],
+  "shots": []
+ },
+ "NAV-01": {
+  "id": "NAV-01",
+  "title": "施設→機能→戻る、検索・通知",
+  "steps": [
+   "デスクトップ・iPhone 縦で：検索「更地」→ 区画",
+   "ロック中の「用地を取得」を開き理由が gate() と一致",
+   "戻る",
+   "本社→投資部門（PE/VC より先）→ 設置",
+   "UI から取得 → 計画・プレビュー → 取消（差分なし）",
+   "通知"
+  ],
+  "expected": "既存の導線、カメラ、権限チェックを維持",
+  "result": "成功",
+  "actual": {
+   "desktop": {
+    "searchHits": 7,
+    "selectedAfterSearch": {
+     "pid": "tokyo.shitamachi.p0165",
+     "vacant": true
+    },
+    "btns": [
+     "land.info",
+     "land.buy:locked"
+    ],
+    "lockedScreen": {
+     "open": true,
+     "text": "🔒 ロック中本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。試作データ（本編のデータではありません",
+     "gate": {
+      "ok": false,
+      "reason": "本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）"
+     }
+    },
+    "backClosed": true,
+    "hqInvEntrance": true,
+    "invOpened": true,
+    "phaseAfterUiBuy": "land",
+    "previewShown": true,
+    "cancelNoChange": true,
+    "notifications": true,
+    "errors": []
+   },
+   "iphone": {
+    "searchHits": 7,
+    "selectedAfterSearch": {
+     "pid": "tokyo.shitamachi.p0165",
+     "vacant": true
+    },
+    "btns": [
+     "land.info",
+     "land.buy:locked"
+    ],
+    "lockedScreen": {
+     "open": true,
+     "text": "🔒 ロック中本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）解放条件は本編 rev85 の STAGES / 機能ごとの条件を写したものです。ここから操作しても、経済側で同じ条件を確認するため迂回できません。試作データ（本編のデータではありません",
+     "gate": {
+      "ok": false,
+      "reason": "本社に投資部門を置くと使えます（本編 devBuy の条件：deptOn(\"inv\") と has(\"realty\")）"
+     }
+    },
+    "backClosed": true,
+    "hqInvEntrance": true,
+    "invOpened": true,
+    "phaseAfterUiBuy": "land",
+    "previewShown": true,
+    "cancelNoChange": true,
+    "notifications": true,
+    "errors": []
+   }
+  },
+  "shots": [
+   "NAV-01-desktop-locked.jpg",
+   "NAV-01-desktop-plan.jpg",
+   "NAV-01-iphone-locked.jpg",
+   "NAV-01-iphone-plan.jpg"
+  ]
+ },
+ "IX-01": {
+  "id": "IX-01",
+  "title": "縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし",
+  "steps": [
+   "iPhone 縦 390×844 / 横 844×390 で Pointer Events を合成",
+   "ドラッグ・2 本指ピンチ・回転ボタン・pointercancel 後のタップ・Escape・visibilitychange",
+   "再生成（再入場）・WebGL 無効のページ"
+  ],
+  "expected": "すべての操作が効き、固まらない。WebGL なしは理由を表示",
+  "result": "成功",
+  "actual": {
+   "portrait": {
+    "drag": true,
+    "pinch": true,
+    "rotate": true,
+    "tapAfterCancel": true,
+    "landMarkerHit": {
+     "pin": [
+      46,
+      46
+     ],
+     "hitSpan": 73,
+     "min44": true
+    },
+    "sheet": {
+     "top": 336,
+     "h": 434,
+     "vh": 844
+    },
+    "shot": "IX-portrait.jpg",
+    "backClosesPanel": true,
+    "background": {
+     "ready": true,
+     "fatal": false
+    },
+    "overlap": {
+     "d": 0,
+     "topIsMarker": false
+    },
+    "errors": []
+   },
+   "landscape": {
+    "drag": true,
+    "pinch": true,
+    "rotate": true,
+    "tapAfterCancel": true,
+    "landMarkerHit": {
+     "pin": [
+      47,
+      47
+     ],
+     "hitSpan": 73,
+     "min44": true
+    },
+    "sheet": {
+     "top": 84,
+     "h": 246,
+     "vh": 390
+    },
+    "shot": "IX-landscape.jpg",
+    "backClosesPanel": true,
+    "background": {
+     "ready": true,
+     "fatal": false
+    },
+    "overlap": {
+     "d": 0,
+     "topIsMarker": false
+    },
+    "errors": []
+   },
+   "reentry": {
+    "same": true,
+    "vacant": 7
+   },
+   "noWebGL": {
+    "fatal": true,
+    "text": "この端末・ブラウザでは WebGL を使えませんiPhone / iPad の場合: 設定 > アプリ > Safari > 詳細 > 機能フラグ で WebGL 関連の項目がオフになっていないか確認し、Safari で開き直してください。"
+   }
+  },
+  "shots": [
+   "IX-portrait.jpg",
+   "IX-landscape.jpg",
+   "IX-nowebgl.jpg"
+  ]
  }
 }

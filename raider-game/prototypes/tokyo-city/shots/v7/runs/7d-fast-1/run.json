@@ -98,7 +98,7 @@
   "playwright": "1.63.0",
   "chromium": "chromium-1243"
  },
- "commit": "2b6ddaa00e1490f55fae023c5c1aa1bf2fe76a45",
+ "commit": "582efa351d66a8b9a7ad9c7771226b5c2be99c2e",
  "dirty": 0,
  "fixtures": {
   "before": "9bc677a29ec359c2a9765a1a1db7c084ae2111bee4964f1ff73a907b2b21515d",
@@ -111,8 +111,8 @@
   "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
  },
  "startedAt": "2026-12-05T14:34:15.920Z",
- "wallSeconds": 645.6,
- "machineCpuS": 2397.7,
+ "wallSeconds": 1611.3,
+ "machineCpuS": 6074.9,
  "steps": {
   "qa5e-alloc": {
    "step": "qa5e-alloc",
@@ -177,6 +177,72 @@
      "file": "reg3/qa-report.json",
      "exists": true,
      "sha256": "fa4d2a8a8757f5f59268001db21eb7c309881ccc81cb729b8e058d9f3cce0464"
+    }
+   ]
+  },
+  "qa5e-long": {
+   "step": "qa5e-long",
+   "cmd": "qa5e.js long",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T14:36:00.630Z",
+   "startS": 104.7,
+   "seconds": 1250.4,
+   "machineCpuS": 4796.7,
+   "treeCpuS": 530,
+   "peakRssMB": 2122,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-long.json",
+     "exists": true,
+     "sha256": "f8b197eb9e7d58302c03b5b8a3c45b77e0cb162724c18662cb1238563c077a01"
+    }
+   ]
+  },
+  "qa5e-save": {
+   "step": "qa5e-save",
+   "cmd": "qa5e.js save",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T14:56:51.154Z",
+   "startS": 1355.2,
+   "seconds": 188.9,
+   "machineCpuS": 670,
+   "treeCpuS": 40,
+   "peakRssMB": 2372,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-save.json",
+     "exists": true,
+     "sha256": "11284d36f0c583760f8851e41557769dcda4200a1ca7dee28f679dd67f1a533b"
+    }
+   ]
+  },
+  "qa5b-browser": {
+   "step": "qa5b-browser",
+   "cmd": "qa5b.js browser",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T14:34:15.929Z",
+   "startS": 0,
+   "seconds": 1611.2,
+   "machineCpuS": 6074.9,
+   "treeCpuS": 1335,
+   "peakRssMB": 3204,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5b/qa5b-report-browser.json",
+     "exists": true,
+     "sha256": "402e62354c3b9dffba02cd7ea5b806adeaf172ebb6492c8670606297fc31f7ae"
     }
    ]
   }
