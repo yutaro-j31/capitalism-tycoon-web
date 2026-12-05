@@ -32,7 +32,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T03:00:00Z",
+ "updated_utc": "2026-12-05T03:10:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -254,7 +254,16 @@
    "implMin": 0,
    "qaMin": 95,
    "adminMin": 15
+  },
+  {
+   "start": "2026-12-05T02:50:00Z",
+   "end": "2026-12-05T03:09:00Z",
+   "kind": "7b-impl",
+   "result": "Hourly check 03:09: model claude-opus-5-5 OK, hashes OK, no full regression running. 7a ZIP sent (sha256 5ab2dd7e…4a88). 7b Sydney: rev85 sites Lsyd0 res / Lsyd1 res / Lsyd2 com (qa7 uses Lsyd0, Lsyd2); wiring applied; 46 reserves (3 park-cell retries); desktop overview 328k -> 297k (North Shore road spacing, Paddington / Inner West without front gardens, fewer trees; larger lots rejected: they broke the look); 518 candidates; research notes with sources; qa5b C02 -> 7 map cities. qa7 short trial running.",
+   "implMin": 19,
+   "qaMin": 0,
+   "adminMin": 2
   }
  ],
- "current": "7a gate passed. Next: 7b Sydney (scratch syd-wip)."
+ "current": "7b Sydney: qa7 short trial running; then manifest 7B and full regression."
 }
