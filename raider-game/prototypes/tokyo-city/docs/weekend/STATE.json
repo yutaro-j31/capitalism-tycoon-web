@@ -545,6 +545,15 @@
    "implMin": 2,
    "qaMin": 2,
    "adminMin": 0
+  },
+  {
+   "start": "2026-12-05T19:12:00Z",
+   "end": "2026-12-05T19:13:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: 7e-fast-2 running (started 19:11). Model claude-opus-5-5 OK; hashes OK.",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
   }
  ],
  "current": "7e-fast-2 running since 19:11Z; do not run browsers or edit src/tests until it ends."

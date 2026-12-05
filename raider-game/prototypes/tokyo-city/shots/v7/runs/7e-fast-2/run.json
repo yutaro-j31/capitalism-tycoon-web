@@ -99,7 +99,7 @@
   "playwright": "1.63.0",
   "chromium": "chromium-1243"
  },
- "commit": "6da93f559ffdaca0c4da06a13f269ce2a15ad8a6",
+ "commit": "f0e95baddba9c88eaa8bef4c40349793f7ed6f95",
  "dirty": 0,
  "fixtures": {
   "before": "5138b1a5c32017a93215112bfb60e5b066e63f669770c8ab3d4af3752f9f11b9",
@@ -112,8 +112,8 @@
   "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
  },
  "startedAt": "2026-12-05T19:11:05.347Z",
- "wallSeconds": 0.3,
- "machineCpuS": 1,
+ "wallSeconds": 104.2,
+ "machineCpuS": 363.7,
  "steps": {
   "qa5e-alloc": {
    "step": "qa5e-alloc",
@@ -134,6 +134,28 @@
      "file": "qa5e/qa5e-report-alloc.json",
      "exists": true,
      "sha256": "06f0c31dbd1e651794d30e6e6a353c6f7d9d9841bfc431c296b620182b57017a"
+    }
+   ]
+  },
+  "qa5e-look": {
+   "step": "qa5e-look",
+   "cmd": "qa5e.js look",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:11:05.742Z",
+   "startS": 0.4,
+   "seconds": 103.8,
+   "machineCpuS": 362.4,
+   "treeCpuS": 100,
+   "peakRssMB": 1271,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-look.json",
+     "exists": true,
+     "sha256": "603cbac76d45b03a1b9acd5ec1e3162ca4a2aeebff2fd9f12b67fb39a66673a8"
     }
    ]
   }
