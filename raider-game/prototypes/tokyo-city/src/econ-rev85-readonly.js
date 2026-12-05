@@ -18,7 +18,7 @@
   const VERSION = 'b0-3'; /* b0-3 (Phase 5E): one pass over all tiers, preferred band before tier */
   const SCHEMA = 'rev85ro/1';
   /* explicit city-ID table (never guessed from names). Phase 6A: Tokyo and New York have a map; Phase 6B: Hong Kong; Phase 6C: London. */
-  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon' };
+  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi' };
   const ZONE_N = { com: '商業地', res: '住宅地', ind: '工業地' };
   /* which map districts can host which rev85 zoning, with a preference rank (0 = best). Unlisted = not compatible.
      Owner-approvable table (docs/B0-ADAPTER.md §3). */
@@ -38,6 +38,9 @@
     london: { city: { com: 0 }, canarywharf: { com: 0 }, westend: { com: 0 }, mayfair: { com: 0, res: 1 }, bloomsbury: { res: 0, com: 1 },
       southbank: { com: 1, res: 1 }, eastend: { res: 0, com: 1, ind: 1 }, docklands: { res: 0, com: 1 }, eastind: { ind: 0, com: 2 },
       westres: { res: 0 }, northres: { res: 0 }, southres: { res: 0, com: 2 } },
+    /* Phase 7 (Owner-approvable, docs/PHASE7.md §3) */
+    chicago: { loop: { com: 0 }, rivernorth: { com: 0, res: 1 }, streeterville: { res: 0, com: 1 }, goldcoast: { res: 0 }, westloop: { com: 0, ind: 1 },
+      southloop: { res: 0, com: 1 }, northwest: { res: 0, com: 2 }, westside: { res: 0, ind: 2 }, southind: { ind: 0, com: 2 }, bungalownorth: { res: 0 }, bungalowwest: { res: 0 }, bungalowsouth: { res: 0, com: 2 } },
   };
   /* B0 proposal: the drawn area may be from 1/4 to 4x the economy's area. Outside that the entity is unplaced.
      The economy's area, price, FAR and schedule are never changed (only reported beside the drawing). */

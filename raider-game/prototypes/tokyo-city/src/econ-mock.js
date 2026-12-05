@@ -17,7 +17,7 @@ CE.MOCK_CITIES = [ /* the 26 cities of rev85's CITIES table (id, name, lon, lat)
   ['dxb', 'ドバイ', 55.3, 25.2], ['los', 'ラゴス', 3.4, 6.5], ['jnb', 'ヨハネスブルグ', 28, -26.2], ['bom', 'ムンバイ', 72.9, 19.1],
   ['sin', 'シンガポール', 103.8, 1.35], ['hkg', '香港', 114.2, 22.3], ['sha', '上海', 121.5, 31.2], ['sel', 'ソウル', 127, 37.6], ['syd', 'シドニー', 151.2, -33.9],
   ['tyo', '東京', 139.7, 35.7], ['osa', '大阪', 135.5, 34.7], ['ngo', '名古屋', 136.9, 35.2], ['fuk', '福岡', 130.4, 33.6], ['spk', '札幌', 141.35, 43.06],
-].map(([id, n, lon, lat]) => ({ id, n, lon, lat, built: id === 'tyo' || id === 'nyc' || id === 'hkg' || id === 'lon' })); /* Phase 6A: Tokyo and New York have a map; Phase 6B: Hong Kong; Phase 6C: London */
+].map(([id, n, lon, lat]) => ({ id, n, lon, lat, built: id === 'tyo' || id === 'nyc' || id === 'hkg' || id === 'lon' || id === 'chi' })); /* Phase 6A: Tokyo and New York have a map; Phase 6B: Hong Kong; Phase 6C: London; Phase 7: Chicago */
 
 /* rev85 STAGES (names and conditions copied as text, used for lock messages) */
 CE.MOCK_STAGES = [null,
