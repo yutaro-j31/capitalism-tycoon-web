@@ -33,7 +33,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T11:09:00Z",
+ "updated_utc": "2026-12-05T12:02:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -372,7 +372,16 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T09:53:00Z",
+   "end": "2026-12-05T11:59:00Z",
+   "kind": "7c-fast-1",
+   "result": "NOT OK (298 recorded: 292/0/3/3; qa4 NAV-01 and NET missing: qa4 exit 1, NAV panel land.buy present but not visible under load, click timeout). Everything else passed incl. qa7 S01-S14 with Osaka. qa4 NAV now waits for visible (same assertions; single qa4 nav run: NAV-01, NET pass). Manifest 7C regenerated with the change. 7c-fast-2 started 12:01.",
+   "implMin": 5,
+   "qaMin": 126,
+   "adminMin": 5
   }
  ],
- "current": "7c-fast-1 running (qa4 NAV failed: load race). After it ends: apply qa4 visibility wait, record in manifest 7C changedIn7, fresh 7c-fast-2."
+ "current": "7c-fast-2 detached regression running since 12:01Z."
 }
