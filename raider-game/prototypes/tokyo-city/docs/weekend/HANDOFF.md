@@ -80,12 +80,16 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - 7c-fast-1 は qa4 の NAV のボタン待ち不足で中断（記録して直した、判定は不変）。
 - 7c の最終ビルドの写し：スクラッチの `ref7c-map.html`（`b335954e…`）と `ref7c-bridge.html`（`69b74243…`）＝ 7d の比較の基準（env7d.sh を作る）。引き継ぎ `docs/HANDOFF-7C.md`。
 
-### 次の作業（Phase 7d：札幌）
+### 2026-12-05 16:55 UTC：7d 完了
 
-1. rev85 の用地 Lspk* を確認（スクラッチ `sites.js`、フィルタを spk に）、`spk-wip/apply.py` を適用、probe r00 で予備地を列挙。
-2. 予備地 46、候補の固定ファイル、三角形（デスクトップ全景 30 万以下）・らしさ、qa7 に spk（`P7`・`BATCH`）、qa5b C02 を 9 都市に。
-3. manifest 7D（`--base docs/QA-MANIFEST-7C.json`）→ 切り離した全回帰（env7d：ref7c）→ PHASE7 → ZIP。
-4. 期限：UTC 2026-12-06 06:00 以降は長い試験を新しく始めない。全回帰は約 2 時間 10 分なので、最後の全回帰の開始は 03:30 UTC ごろまで。
+- **7d 札幌：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE7.md` §10）。完全回帰 `shots/v7/runs/7d-fast-1`：300 項目・294 成功・失敗 0・未実施 3・未確認 3（134.6 分）。7c との差 434 件を全件分類（`shots/v7/compare-7c-7d.txt`）。
+- 7d の最終ビルドの写し：スクラッチの `ref7d-map.html`（`832d0e34…`）と `ref7d-bridge.html`（`9ddf3be9…`）＝ 7e の比較の基準（`env7e.sh`）。引き継ぎ `docs/HANDOFF-7D.md`。
+
+### 次の作業（Phase 7e：フランクフルト）
+
+1. スクラッチ `fra-wip/` の `apply.py`（src・build・bridge の配線）と `apply-tests.py`（qa7 の fra、C02 を 10 都市、run-all の候補 SHA、候補ファイル）を適用。下書きはスクラッチのコピー（`fra/raider-game/prototypes/tokyo-city`）で検査済み：予備地 46 のエラー 0、デスクトップ全景 282.8k・126 呼び出し、iPhone 191k、rev85 の用地 Lfra0 ind・Lfra1 com・Lfra2 res、候補 261。
+2. ビルド → qa7 短い試行（`OUT=$S/qa7-trial-x node tests/qa7.js short`、env7e）→ manifest 7E（`--base docs/QA-MANIFEST-7D.json`）→ 切り離した全回帰 → PHASE7 → ZIP。
+3. 期限：UTC 2026-12-06 06:00 以降は長い試験を新しく始めない。全回帰は約 2 時間 20 分なので、最後の全回帰の開始は 03:30 UTC ごろまで。
 
 ### （参考）Phase 7a の作業手順
 

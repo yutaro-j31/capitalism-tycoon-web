@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7d (Sapporo): regression 7d-fast-1 running",
+ "step": "7d gate passed; 7e (Frankfurt) next",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -19,7 +19,8 @@
   "9": "not started",
   "7a": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T02:50Z, shots/v7/runs/7a-fast-1)",
   "7b": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T09:30Z, shots/v7/runs/7b-fast-3)",
-  "7c": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T14:15Z, shots/v7/runs/7c-fast-2)"
+  "7c": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T14:15Z, shots/v7/runs/7c-fast-2)",
+  "7d": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T16:55Z, shots/v7/runs/7d-fast-1)"
  },
  "qa_runs": {
   "base-serial-1": "complete 241/0/3/3, 6938 s",
@@ -34,7 +35,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T14:35:00Z",
+ "updated_utc": "2026-12-05T16:58:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -454,7 +455,25 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T14:34:00Z",
+   "end": "2026-12-05T16:49:00Z",
+   "kind": "7d-regression",
+   "result": "7d-fast-1 COMPLETE REGRESSION OK 294/0/3/3, 134.6 min, qa-verify OK; vs 7c-fast-2 434 grouped diffs, all classified, 0 true→false / new fatal.",
+   "implMin": 0,
+   "qaMin": 135,
+   "adminMin": 0
+  },
+  {
+   "start": "2026-12-05T16:49:00Z",
+   "end": "2026-12-05T16:58:00Z",
+   "kind": "7d-gate",
+   "result": "7d gate: Claude 自律ゲート通過・Owner 未承認. PHASE7 §7.5/§8/§10, README, HANDOFF-7D, weekend HANDOFF updated; ref7d map/bridge copied, env7e.",
+   "implMin": 0,
+   "qaMin": 2,
+   "adminMin": 7
   }
  ],
- "current": "7d-fast-1 running since 14:34Z; do not run browsers or edit src/tests until it ends."
+ "current": "No regression running. 7e Frankfurt: apply fra-wip, trial, manifest 7E, regression."
 }
