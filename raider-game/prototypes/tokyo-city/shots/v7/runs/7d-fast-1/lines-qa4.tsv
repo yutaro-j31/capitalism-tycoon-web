@@ -1,0 +1,7 @@
+11.252	parcels {"fin":"tokyo.marunouchi.p0010","com":"tokyo.ginza.p0077","kanda":"tokyo.shitamachi.p0165","res":"tokyo.tama.p0283","pa":"tokyo.tama.p0485","pb":"tokyo.
+33.565	PASS LAND-01 建物のない売却可能な敷地をタップ {"parcels":[{"pid":"tokyo.marunouchi.p0010","focus":true,"sel":"tokyo.marunouchi.p0010","buildingId":null,"vacant":true,"panelHasS
+33.584	PASS LAND-02 道路・公園・水域・非売却地 {"pidB":"tokyo.nihonbashi.p0036","tries":{"building":null,"buyNoSite":false,"buyBuildingAsSite":false,"startNoDev":false,"splitBuildi
+43.109	PASS LAND-03 更地取得・権利調査 {"phaseBeforeBuy":"none","buy":{"ok":true,"applied":1,"phase":"dd","owner":"ent.player","paid":32.81},"startDuringDD":{"ok":false,"error"
+43.110	PASS LAND-04 資金不足・ロック・用途違反 {"lock":{"ok":false,"error":"投資部と不動産の機能が必要です（本社に投資部門を置き、「大株主」の段階で不動産が解放されます）","mapSame":true,"cashSame":true,"econSame":true,"phase":
+48.339	PASS LAND-05 建設プレビュー→取消 {"plan":{"gfa":11827,"cost":65.05,"weeks":123},"fit":{"ok":true,"capped":false,"typeAdjusted":false,"wantType":"office","type":"office",
+49.695	setup {"topUp":"モックの現金に +400億（テスト用。複数案件を同時に走らせるため）","buy_kanda":true,"buy_bay":true,"fit":{"fin":{"ok":true,"capped":false,"typeAdjusted":false,"wantType":"offi
