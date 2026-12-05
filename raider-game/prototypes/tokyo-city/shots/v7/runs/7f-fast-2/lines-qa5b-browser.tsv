@@ -20,3 +20,12 @@
 559.899	B201 成功 確定イベントの流れ：取得→権利調査完了→統合→着工→工事→竣工保有→売却（EQ1）、着工→資金不足で中断→再開（EQ2）、竣工時売却（EQ1 案件3） — {"eq1_project1":["acquired","dd-done","merged","started","progress","compl
 559.900	B204 未確認 複数案件・他社・統合・会社消滅：自然発生とハーネスを分けて記録 — {"naturalRivalEvents":256,"naturalRivalTokyo":0,"rivalKinds":["acquired","started","progress","completed-sold"],"ownP
 559.904	B1-ERR 成功 受け入れ試験中に本編・地図のページエラーなし — []
+768.198	C01 seed 12345 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":33,"other-map-city":31},"conflicts":0,"dupl
+793.577	C03 成功 工事・竣工が多い状態での描画量（全体・中間・近景）が予算内：三角形 30万（全体/中間）・50万（ピーク）・描画呼び出し150（ヘッドレス Chromium の参考値。iPhone の FPS ではない） — {"overview":{"tris":215205,"calls":78},"close":{
+1023.882	C01 seed 2468 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":33,"other-map-city":31},"conflicts":0,"dupli
+1195.771	C01 seed 777 {"week":520,"tokyoEntities":8,"placed":8,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":33,"other-map-city":31},"conflicts":0,"duplic
+1344.382	C01 seed 31337 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":66,"unplacedTokyo":[],"reasons":{"city-not-built":34,"other-map-city":32},"conflicts":0,"dupl
+1489.896	C01 seed 9001 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":67,"unplacedTokyo":[],"reasons":{"city-not-built":36,"other-map-city":31},"conflicts":0,"dupli
+1489.905	C01 成功 長期容量：5 seed × 52/156/520週、区画の二重使用・保存位置の衝突・既存配置の移動・予約のリーク・描画エラーがない（未配置は理由つき） — {"seeds":[12345,2468,777,31337,9001],"end":[{"week":520,"tokyo":8,"placed":
+1489.906	C04 未実施 実機（iPhone / iPad）での確認 — 実機の計測結果を受け取っていないため。手順は docs/PHASE5B.md の「実機ベンチ手順」
+1490.062	SUMMARY {"成功":22,"未確認":2,"未実施":1}

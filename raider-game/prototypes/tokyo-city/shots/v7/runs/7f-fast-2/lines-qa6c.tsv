@@ -1,0 +1,14 @@
+22.038	Q01 成功 ロンドンの地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的）・英国の素材 4 種が実際に建つ・左側通行 — {"check":[],"warnings":[],"reserveErrors":[],"tier3":46,"same":true,"buildings":2281,"uk":
+22.080	Q03 成功 ロンドン 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし） — {"layout":["london-L1.0","london-L1.0"],"count":[288,288],"same":true,"byTier":[175,67,46]}
+22.108	Q13 成功 ロンドンらしさ（データで確認）：連棟住宅は北・南の住宅地とイースト・エンドに、ジョージアン様式はブルームズベリー・メイフェア・ウエスト・エンドに、シティには細い超高層、カナリー・ワーフは超高層の集まりで一番高い、シティとカナリー・ワーフの連棟住宅は地区の境の混ざり（blend）だけ（その 2 地区の建物の
+22.141	Q14 成功 地域素材の型名は新しい名前だけ（共通・他都市の型を上書きしない、TYPE_EXTRA も重複なし・定義あり） — {"files":["assets-au.js","assets-chicago.js","assets-common.js","assets-de.js","assets-fr.js","a
+69.108	Q02 成功 東京・NY・香港の生成結果が 6B と同一（全記録・候補） — {"ref":"ref6b-map.html","refSha":"37656bcc45c5b8348ae5efed4fb9281062c1e029fa52a3de7e0c83257b7837bd","rows":{"tokyo":{"dif
+510.827	Q12 成功 4 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 22
+513.647	Q04 成功 4 都市の割り当て：各都市の用地はその都市の区画に、ほかの 3 都市の表では「別の地図都市」。増分＝全再計算（4 都市、表あり）。都市 ID の表は明示（tyo/nyc/hkg/lon） — {"log":[["lon0",true,null],["lon2",true,null],["hkg0",tru
+514.724	Q05 成功 セーブ／読み込み：S.map に 4 都市の表、読み込み後は 4 都市とも復元（表・配置が同一） — {"cities":{"tyo":{"layoutVersion":"tokyo-L4.0","candHash":"1d24053b9dba6aa2"},"nyc":{"layoutVersion":"
+515.678	Q06 成功 6B のセーブ（東京・NY・香港の表だけ）：ロンドンは経済から作り直し（配置は同一）、3 都市の表は変わらない、次のセーブでロンドンの表が書かれる — {"mode":"restored","lonMode":"rebuilt-city","nycMode":"restored","hkgMode":"r
+516.806	Q09 成功 ロンドンの表が壊れたセーブ：検査が都市名つきで拒否（lon:…）、地図データは隔離・上書きしない、経済は読み込み済み — {"why":"lon:duplicate-parcel:london.docklands.p0009","mode":"quarantined","reason":"lon:dupl
+518.947	Q07 成功 経済は原本 rev85 と同一（ロンドン・香港・NY・東京の用地取得と着工を含む同じ操作） — {"original":"39e5c90b7924b2be","copy":"39e5c90b7924b2be","originalCash":[5698.237432451834,0],"errs":[]}
+658.112	Q10 成功 地図の都市切替（4 都市）：世界地図の入れる都市は東京・NY・香港・ロンドンの 4 つ、東京→ロンドン→香港→NY→ロンドン→東京（iframe は常に 1 つ）。ロンドンを表示中に香港・NY・東京で取得して週を進めると、表示していない都市の表も更新され、香港・NY に入ると新しい用地を含む本編の割り当て
+658.401	Q11 成功 知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない） — {"unk":[{"ok":false,"error":"unknown-city"},{"ok":false,"error":"unknown-city"},{"ok":false,"error":"unk
+658.497	qa6c 13 tests, 0 failed
