@@ -33,7 +33,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T10:08:00Z",
+ "updated_utc": "2026-12-05T11:09:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -360,6 +360,15 @@
    "end": "2026-12-05T10:08:00Z",
    "kind": "hourly-check",
    "result": "SKIPPED_BUSY: 7c-fast-1 running (~15 min; qa3 done exit 0). Model claude-opus-5-5 OK; hashes OK. Meanwhile (non-CPU): Sapporo draft in scratch spk-wip, PHASE7 §2 research (Sapporo, Nagoya, Fukuoka).",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T11:08:00Z",
+   "end": "2026-12-05T11:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: 7c-fast-1 running (~75 min; all steps so far exit 0, qa7/qa7-long remaining). Model claude-opus-5-5 OK; hashes OK.",
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1

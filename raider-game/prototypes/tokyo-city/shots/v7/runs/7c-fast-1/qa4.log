@@ -30,3 +30,49 @@ PASS ENG-03 急斜面・不規則道路・回転格子 {"qa-ny":{"profile":{"ok"
 PASS ENG-04 東京景観・既存API・旧試作セーブ {"total":63,"pass":62,"fail":[],"unverified":["iPhone / iPad on-device FPS, heat, memory"]}
 PASS ENG-errors eng: JS エラーなし []
 PASS IX-01 縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし {"portrait":{"drag":true,"pinch":true,"rotate":true,"tapAfterCancel":true,"landMarkerHit":{"pin":[47,47],"hitSpan":73,"min44":true},"sheet":{"top":336,"h":434,"vh":844},"shot":"IX-portrait.jpg","backClosesPanel":true,"background":{"ready":true,"fatal":false},"overlap":{"d":0,"topIsMarker":false},"errors":[]},"landscape":{"drag":true,"pinch":true,"rotate":true,"tapAfterCancel":true,"landMarkerHit":
+PASS PERF-01 既存都市＋新築＋複数工事 {"bench":[{"label":"baseline","view":"overview","tris":282383,"calls":128,"msPerFrameSW":3.8},{"label":"baseline","view":"mid","tris":289556,"calls":123,"msPerFrameSW":2.4},{"label":"baseline","view":"max","tris":309004,"calls":70,"msPerFrameSW":2.2},{"label":"vacant-selected","view":null,"tris":419714,"calls":105,"msPerFrameSW":4.5},{"label":"construction-11","view":"overview","tris":283109,"call
+NOTRUN PERF-02 実機iPhone/iPad "実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照"
+PASS PERF-errors perf: JS エラーなし []
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+elementHandle.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at SECT.nav (/home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/tests/qa4.js:376:153)
+    at async worker (/home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/tests/qa-par.js:18:40)
+    at async Object.each (/home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/tests/qa-par.js:19:3)
+    at async /home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/tests/qa4.js:471:3 {
+  log: [
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    56 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.23.5

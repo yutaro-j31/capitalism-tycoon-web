@@ -30,3 +30,6 @@
 349.960	PASS ENG-04 東京景観・既存API・旧試作セーブ {"total":63,"pass":62,"fail":[],"unverified":["iPhone / iPad on-device FPS, heat, memory"]}
 349.960	PASS ENG-errors eng: JS エラーなし []
 495.621	PASS IX-01 縦横・片手タップ・ドラッグ・ピンチ・回転・pointercancel・背景復帰・重なり・ボトムシート・戻る・再入場・WebGLなし {"portrait":{"drag":true,"pinch":true,"rotate":true,"tapAfterCancel":true,"landMark
+1350.230	PASS PERF-01 既存都市＋新築＋複数工事 {"bench":[{"label":"baseline","view":"overview","tris":282383,"calls":128,"msPerFrameSW":3.8},{"label":"baseline","view":"mid","tris":
+1350.232	NOTRUN PERF-02 実機iPhone/iPad "実機が使えないため未実施（発熱・メモリの数値は作らない）。端末 JSON の取得手順は README の Owner 手順を参照"
+1350.232	PASS PERF-errors perf: JS エラーなし []
