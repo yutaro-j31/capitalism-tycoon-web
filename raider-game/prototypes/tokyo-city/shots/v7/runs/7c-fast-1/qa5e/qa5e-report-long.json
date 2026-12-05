@@ -1,6 +1,6 @@
 {
  "section": "long",
- "when": "2026-12-05T10:07:17.233Z",
+ "when": "2026-12-05T10:10:35.676Z",
  "adapter": "b0-3",
  "results": [],
  "extra": {
@@ -3029,7 +3029,524 @@
      "jsErrors": []
     }
    },
-   "e05": {}
+   "e05": {
+    "12345": {
+     "seed": 12345,
+     "weeks": 1040,
+     "merge": true,
+     "game": "dist/atlas-rev85-bridge.html",
+     "gameSha": "69b74243f4e67a5f3347663ab930d25beb4c8a6131d893a3d219ceda779b69dd",
+     "rows": [
+      {
+       "week": 52,
+       "tokyo": 5,
+       "placed": 5,
+       "byZone": {
+        "res": {
+         "n": 3,
+         "placed": 3
+        },
+        "com": {
+         "n": 1,
+         "placed": 1
+        },
+        "ind": {
+         "n": 1,
+         "placed": 1
+        }
+       },
+       "unplaced": [],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "merged": 1,
+        "occupy": 5
+       },
+       "tiers": {
+        "2": 2,
+        "3": 3
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 5,
+        "min": 0.936,
+        "p50": 1.01,
+        "max": 1.115,
+        "inBand": 5,
+        "outBand": 0
+       },
+       "saveBytes": 569134,
+       "mapBytes": 8673,
+       "mapMode": "full",
+       "historyLen": 1,
+       "syncMs": {
+        "p50": 1,
+        "p95": 3.4
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 1.7
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": false,
+       "mode": "new",
+       "econHash": "ce13e72a10573c77",
+       "capacity": {
+        "res:t2": {
+         "n": 16,
+         "big": 1
+        },
+        "com:t2": {
+         "n": 23,
+         "big": 1
+        },
+        "ind:t1": {
+         "n": 15,
+         "big": 0
+        },
+        "com:t1": {
+         "n": 55,
+         "big": 0
+        },
+        "res:t1": {
+         "n": 27,
+         "big": 0
+        },
+        "ind:t2": {
+         "n": 6,
+         "big": 0
+        },
+        "ind:t3": {
+         "n": 11,
+         "big": 10
+        },
+        "com:t3": {
+         "n": 9,
+         "big": 9
+        },
+        "res:t3": {
+         "n": 23,
+         "big": 23
+        }
+       }
+      },
+      {
+       "week": 156,
+       "tokyo": 14,
+       "placed": 14,
+       "byZone": {
+        "res": {
+         "n": 7,
+         "placed": 7
+        },
+        "com": {
+         "n": 3,
+         "placed": 3
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        }
+       },
+       "unplaced": [],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "merged": 1,
+        "occupy": 14
+       },
+       "tiers": {
+        "1": 2,
+        "2": 4,
+        "3": 8
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 14,
+        "min": 0.533,
+        "p50": 1,
+        "max": 1.181,
+        "inBand": 14,
+        "outBand": 0
+       },
+       "saveBytes": 864855,
+       "mapBytes": 12576,
+       "mapMode": "full",
+       "historyLen": 1,
+       "syncMs": {
+        "p50": 1.1,
+        "p95": 5.1
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 1.1
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": false,
+       "mode": "new",
+       "econHash": "50eecc1ad393fe1b",
+       "capacity": {
+        "res:t2": {
+         "n": 15,
+         "big": 1
+        },
+        "com:t2": {
+         "n": 21,
+         "big": 1
+        },
+        "ind:t1": {
+         "n": 15,
+         "big": 0
+        },
+        "com:t1": {
+         "n": 53,
+         "big": 0
+        },
+        "res:t1": {
+         "n": 26,
+         "big": 0
+        },
+        "ind:t2": {
+         "n": 5,
+         "big": 0
+        },
+        "ind:t3": {
+         "n": 9,
+         "big": 8
+        },
+        "com:t3": {
+         "n": 8,
+         "big": 8
+        },
+        "res:t3": {
+         "n": 21,
+         "big": 21
+        }
+       }
+      },
+      {
+       "week": 520,
+       "tokyo": 27,
+       "placed": 27,
+       "byZone": {
+        "res": {
+         "n": 15,
+         "placed": 15
+        },
+        "com": {
+         "n": 8,
+         "placed": 8
+        },
+        "ind": {
+         "n": 4,
+         "placed": 4
+        }
+       },
+       "unplaced": [],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "merged": 4,
+        "occupy": 27,
+        "retain": 14
+       },
+       "tiers": {
+        "1": 3,
+        "2": 6,
+        "3": 18
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 27,
+        "min": 0.521,
+        "p50": 1,
+        "max": 2.238,
+        "inBand": 26,
+        "outBand": 1
+       },
+       "saveBytes": 995258,
+       "mapBytes": 32430,
+       "mapMode": "full",
+       "historyLen": 18,
+       "syncMs": {
+        "p50": 1.5,
+        "p95": 8.4
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 0.7
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": false,
+       "mode": "new",
+       "econHash": "a0d633e6d9380037",
+       "capacity": {
+        "res:t2": {
+         "n": 6,
+         "big": 0
+        },
+        "com:t2": {
+         "n": 9,
+         "big": 0
+        },
+        "ind:t1": {
+         "n": 14,
+         "big": 0
+        },
+        "com:t1": {
+         "n": 51,
+         "big": 0
+        },
+        "res:t1": {
+         "n": 25,
+         "big": 0
+        },
+        "ind:t2": {
+         "n": 2,
+         "big": 0
+        },
+        "ind:t3": {
+         "n": 3,
+         "big": 3
+        },
+        "com:t3": {
+         "n": 4,
+         "big": 4
+        },
+        "res:t3": {
+         "n": 8,
+         "big": 8
+        }
+       }
+      },
+      {
+       "week": 780,
+       "tokyo": 36,
+       "placed": 36,
+       "byZone": {
+        "com": {
+         "n": 11,
+         "placed": 11
+        },
+        "res": {
+         "n": 18,
+         "placed": 18
+        },
+        "ind": {
+         "n": 7,
+         "placed": 7
+        }
+       },
+       "unplaced": [],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "merged": 4,
+        "occupy": 32,
+        "retain": 21,
+        "reserve": 3
+       },
+       "tiers": {
+        "1": 3,
+        "2": 7,
+        "3": 26
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 36,
+        "min": 0.34,
+        "p50": 1.05,
+        "max": 2.987,
+        "inBand": 32,
+        "outBand": 4
+       },
+       "saveBytes": 1055891,
+       "mapBytes": 41486,
+       "mapMode": "full",
+       "historyLen": 24,
+       "syncMs": {
+        "p50": 1.8,
+        "p95": 10
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 0.6
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": false,
+       "mode": "new",
+       "econHash": "fdbcf196c53ae849",
+       "capacity": {
+        "res:t2": {
+         "n": 6,
+         "big": 0
+        },
+        "com:t2": {
+         "n": 8,
+         "big": 0
+        },
+        "ind:t1": {
+         "n": 13,
+         "big": 0
+        },
+        "com:t1": {
+         "n": 49,
+         "big": 0
+        },
+        "res:t1": {
+         "n": 25,
+         "big": 0
+        },
+        "ind:t2": {
+         "n": 1,
+         "big": 0
+        },
+        "res:t3": {
+         "n": 1,
+         "big": 1
+        },
+        "com:t3": {
+         "n": 2,
+         "big": 2
+        }
+       }
+      },
+      {
+       "week": 1040,
+       "tokyo": 31,
+       "placed": 29,
+       "byZone": {
+        "com": {
+         "n": 11,
+         "placed": 11
+        },
+        "res": {
+         "n": 14,
+         "placed": 13
+        },
+        "ind": {
+         "n": 6,
+         "placed": 5
+        }
+       },
+       "unplaced": [
+        {
+         "key": "site:Ltyo65",
+         "reason": "area-out-of-tolerance",
+         "zone": "ind",
+         "area": 6232,
+         "kind": "project"
+        },
+        {
+         "key": "site:Ltyo66",
+         "reason": "area-out-of-tolerance",
+         "zone": "res",
+         "area": 3435,
+         "kind": "project"
+        }
+       ],
+       "duplicates": 0,
+       "leak": [],
+       "states": {
+        "merged": 5,
+        "occupy": 28,
+        "retain": 31
+       },
+       "tiers": {
+        "1": 4,
+        "2": 7,
+        "3": 18
+       },
+       "outliers": [],
+       "ratio": {
+        "n": 29,
+        "min": 0.314,
+        "p50": 1,
+        "max": 2.987,
+        "inBand": 26,
+        "outBand": 3
+       },
+       "saveBytes": 1141822,
+       "mapBytes": 49048,
+       "mapMode": "full",
+       "historyLen": 35,
+       "syncMs": {
+        "p50": 2,
+        "p95": 9.1
+       },
+       "persistMs": {
+        "p50": 0.3,
+        "p95": 0.6
+       },
+       "mapErrors": 0,
+       "verify": true,
+       "verifyScratch": false,
+       "mode": "new",
+       "econHash": "1bdc122819bad99b",
+       "capacity": {
+        "res:t2": {
+         "n": 3,
+         "big": 0
+        },
+        "com:t2": {
+         "n": 4,
+         "big": 0
+        },
+        "ind:t1": {
+         "n": 13,
+         "big": 0
+        },
+        "com:t1": {
+         "n": 48,
+         "big": 0
+        },
+        "res:t1": {
+         "n": 25,
+         "big": 0
+        },
+        "ind:t2": {
+         "n": 1,
+         "big": 0
+        },
+        "com:t3": {
+         "n": 2,
+         "big": 2
+        }
+       }
+      }
+     ],
+     "ops": {
+      "buys": 67,
+      "starts": 90,
+      "merges": 5,
+      "events": {
+       "site-listed": 194,
+       "acquired": 130,
+       "week-end": 1040,
+       "dd-done": 67,
+       "merged": 5,
+       "started": 124,
+       "progress": 11292,
+       "completed-sold": 92,
+       "completed-hold": 25,
+       "prop-sold": 11,
+       "halted": 2037,
+       "resumed": 238
+      },
+      "rev": 15255
+     },
+     "saveMs": {
+      "p50": 31.9,
+      "p95": 50
+     },
+     "ms": 197563,
+     "jsErrors": []
+    }
+   }
   }
  }
 }

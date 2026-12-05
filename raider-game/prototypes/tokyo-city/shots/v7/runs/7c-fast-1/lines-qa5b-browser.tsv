@@ -22,3 +22,4 @@
 526.315	B1-ERR 成功 受け入れ試験中に本編・地図のページエラーなし — []
 702.686	C01 seed 12345 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":44,"other-map-city":20},"conflicts":0,"dupl
 720.838	C03 成功 工事・竣工が多い状態での描画量（全体・中間・近景）が予算内：三角形 30万（全体/中間）・50万（ピーク）・描画呼び出し150（ヘッドレス Chromium の参考値。iPhone の FPS ではない） — {"overview":{"tris":215195,"calls":78},"close":{
+933.425	C01 seed 2468 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":44,"other-map-city":20},"conflicts":0,"dupli
