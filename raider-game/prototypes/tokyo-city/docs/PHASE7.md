@@ -43,7 +43,9 @@
 ### 次の束の候補（調査だけ、未実装）
 
 - 札幌（spk）：明治の計画格子。大通は 1871 年の計画の火防線、中央に約 13 街区の緑地。すすきのは大通の南。創成川が格子の南北の軸。出典：https://www.sapporo.travel/en/bunkazaisanpo/otomodori/ ／ https://www.city.sapporo.jp/keizai/kanko/tourist/documents/grid.pdf ／ https://en.wikipedia.org/wiki/Odori_Park
-- 大阪（osa）：御堂筋（幅 44 m、梅田〜難波の約 4 km）沿いのオフィス、梅田（キタ）と難波・道頓堀・心斎橋（ミナミ）、上町台地の大阪城。淀川の役割は未確認。出典：https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000538/538880/3en.pdf ／ https://www.nippon.com/en/guide-to-japan/gu900112/ ／ https://www.pref.osaka.lg.jp/documents/32421/gaiyouban20english.pdf
+- 大阪（osa）：御堂筋（幅 44 m、梅田〜難波の約 4 km）沿いのオフィス、梅田（キタ）と難波・道頓堀・心斎橋（ミナミ）、上町台地の大阪城。淀川の役割は未確認。
+  - 追加の調査（7c の準備、2026-12-05）：中之島は北の堂島川と南の土佐堀川にはさまれた東西約 3 km の細長い島で、西端に市役所、中央公会堂（1918 年）・府立中之島図書館・中之島公園（1891 年、市の最初の公園）、近くに日本銀行大阪支店、江戸時代には堂島の米市場。キタ（梅田：業務と交通の中心）とミナミ（難波・心斎橋）は御堂筋の両端、その間の船場に淀屋橋・本町の業務地区。上町台地は大阪城・天満橋から天王寺まで続き、最高点は天守の足元（標高 38 m）。湾岸はキタの西約 8 km。出典：https://www.city.osaka.lg.jp/contents/wdu020/enjoy/en/overview/policies_and_measures/nakanoshima.html ／ https://www.suito-osaka.jp/en/history/building_nakanoshima/ ／ https://en.wikipedia.org/wiki/Uemachi_Plateau ／ https://www.nippon.com/en/guide-to-japan/gu900112/ ／ https://insideosaka.com/osaka-districts/
+  - 生成器への当てはめ（下書き）：大阪湾＝西の海岸線（coastW）、堂島川・大川＝東西の川 1 本（中之島は川の南岸として描き、土佐堀川は描かない）、御堂筋＝並木の大通り。生成器は東の海岸線も必要とするので、計画の範囲の外（x ≒ 1,460）に置く（実際の大阪の東に海はない：表示の範囲には入らない）。大阪城の天守は大阪専用のランドマーク（`assets-osaka.js`）。建物は東京と同じ日本の素材。出典：https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000538/538880/3en.pdf ／ https://www.nippon.com/en/guide-to-japan/gu900112/ ／ https://www.pref.osaka.lg.jp/documents/32421/gaiyouban20english.pdf
 
 ## 3. 設計（7a）
 
