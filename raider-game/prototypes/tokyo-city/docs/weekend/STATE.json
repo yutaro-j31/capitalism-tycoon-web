@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7f (Paris + Seoul as one batch): scratch drafts done (reserves 46 each, candidates, tris within budget); combined qa7 short trial running in scratch",
+ "step": "7f (Paris + Seoul): applied to src/tests; qa7 short trial in scratch 13/0; regression 7f-fast-1 running",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -33,12 +33,13 @@
   "v6a/fast-2": "complete 253/0/3/3, 3920 s, verify OK — 6A gate run",
   "v6c/fast-1": "running (started 2026-12-04T20:44Z, plan fast, manifest 6C)",
   "v7/7e-fast-1": "NOT OK: 300 tests, 292 pass, 2 fail (qa5b B101/B104 second map tap under load), 3 not run, 3 unconfirmed; 107.1 min. Fixed qa5b tapParcel selection wait (helper only).",
-  "v7/7e-fast-2": "COMPLETE REGRESSION OK: 294 pass, 0 fail, 3 not run, 3 unconfirmed; 102.9 min; qa-verify OK; compare 7d->7e 437 diffs, 0 regressions."
+  "v7/7e-fast-2": "COMPLETE REGRESSION OK: 294 pass, 0 fail, 3 not run, 3 unconfirmed; 102.9 min; qa-verify OK; compare 7d->7e 437 diffs, 0 regressions.",
+  "v7/7f-fast-1": "running (started 2026-12-05T21:55Z, plan fast, manifest 7F)"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T21:44:00Z",
+ "updated_utc": "2026-12-05T21:55:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -593,7 +594,16 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T21:21:00Z",
+   "end": "2026-12-05T21:55:00Z",
+   "kind": "7f trial + apply",
+   "result": "qa7 short trial (Paris+Seoul, scratch): 13 tests, 0 failed; applied to repo (map identical to trial build); manifest 7F",
+   "implMin": 10,
+   "qaMin": 25,
+   "adminMin": 3
   }
  ],
- "current": "Scratch only (no repo src/tests change yet). Next: apply to repo, manifest 7F, regression 7f-fast-1."
+ "current": "7f-fast-1 running since ~21:55Z; do not run browsers or edit src/tests until it ends."
 }

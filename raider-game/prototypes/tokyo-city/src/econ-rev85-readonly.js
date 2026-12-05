@@ -18,7 +18,7 @@
   const VERSION = 'b0-3'; /* b0-3 (Phase 5E): one pass over all tiers, preferred band before tier */
   const SCHEMA = 'rev85ro/1';
   /* explicit city-ID table (never guessed from names). Phase 6A: Tokyo and New York have a map; Phase 6B: Hong Kong; Phase 6C: London. */
-  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka', spk: 'sapporo', fra: 'frankfurt' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra' };
+  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka', spk: 'sapporo', fra: 'frankfurt', par: 'paris', sel: 'seoul' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra', paris: 'par', seoul: 'sel' };
   const ZONE_N = { com: '商業地', res: '住宅地', ind: '工業地' };
   /* which map districts can host which rev85 zoning, with a preference rank (0 = best). Unlisted = not compatible.
      Owner-approvable table (docs/B0-ADAPTER.md §3). */
@@ -51,6 +51,10 @@
       maruyama: { res: 0, com: 1 }, sapnaebo: { ind: 0, com: 2 }, sapkita: { res: 0 }, nakajima: { res: 0, com: 1 } },
     frankfurt: { fraaltstadt: { com: 0 }, frabanken: { com: 0 }, frainnen: { com: 0 }, frawestend: { res: 0, com: 1 }, framesse: { com: 0, res: 1 },
       fraosthafen: { ind: 0, com: 2 }, fraaltsachs: { com: 0, res: 1 }, franordend: { res: 0 }, fraostend: { res: 0, ind: 1, com: 2 }, frasachsen: { res: 0, com: 1 } },
+    paris: { pardefense: { com: 0 }, paropera: { com: 0 }, parmarais: { com: 0, res: 1 }, parlatin: { com: 0, res: 1 }, parseptieme: { res: 0, com: 1 },
+      parseizieme: { res: 0 }, parplaine: { ind: 0, com: 2 }, parnord: { res: 0, com: 1 }, parest: { res: 0, com: 1 }, parsud: { res: 0, com: 1 } },
+    seoul: { seljongno: { com: 0 }, selbukchon: { res: 0, com: 1 }, selmyeong: { com: 0 }, selyongsan: { res: 0, com: 1 }, selyeouido: { com: 0 },
+      selgangnam: { com: 0, res: 1 }, selguro: { ind: 0, com: 2 }, selmapo: { res: 0, com: 1 }, selgangbuk: { res: 0, com: 1 }, selsouth: { res: 0, com: 1 } },
   };
   /* B0 proposal: the drawn area may be from 1/4 to 4x the economy's area. Outside that the entity is unplaced.
      The economy's area, price, FAR and schedule are never changed (only reported beside the drawing). */

@@ -35,6 +35,8 @@ const SYD_SITES = ['Lsyd0', 'Lsyd2']; /* rev85: Lsyd0 res, Lsyd1 res, Lsyd2 com 
 const OSA_SITES = ['Losa0', 'Losa2']; /* rev85: Losa0 res, Losa1 res, Losa2 ind (one res + the ind) */
 const SPK_SITES = ['Lspk0', 'Lspk1']; /* rev85 has two sites in Sapporo, both res (like Buenos Aires) */
 const FRA_SITES = ['Lfra0', 'Lfra1', 'Lfra2']; /* rev85: Lfra0 ind, Lfra1 com, Lfra2 res (all three zones) */
+const PAR_SITES = ['Lpar0', 'Lpar1', 'Lpar2']; /* rev85: Lpar0 ind, Lpar1 com, Lpar2 res (all three zones) */
+const SEL_SITES = ['Lsel0', 'Lsel2']; /* rev85: Lsel0 res, Lsel1 res, Lsel2 com (one res + the com, like Sydney) */
 const P7 = {
   chi: { map: 'chicago', name: 'シカゴ', layout: 'chicago-L1.0', sites: ['Lchi0', 'Lchi2'] /* rev85: com, res */, types: ['greystone', 'bungalow'], tier3: 46, drive: 'right',
     shots: { loop: { tx: 40, tz: 20, span: 420 }, rivernorth: { tx: 0, tz: -420, span: 480 }, lakefront: { tx: 600, tz: 0, span: 700, yaw: 3.3, pitch: 0.35 } },
@@ -97,9 +99,29 @@ const P7 = {
       return { pass: bkT >= 8 && tallBk > 3 * tallLow && gz >= 300 && gzTop.every(k => k === 'gruenderzeit') && fw >= 30 && coreFw < Math.max(1, bkN * 0.05) && jp === 0 && roemer && dom && !!L.river,
         title: 'フランクフルトらしさ：銀行街は超高層の集まり（8 以上、旧市街・アルト・ザクセンハウゼン・ノルトエントのどの建物の 3 倍より高い）、ノルトエントとザクセンハウゼンで一番多い型はグリュンダーツァイトの集合住宅（300 以上）、旧市街とアルト・ザクセンハウゼンに木骨組みの町家（30 以上、銀行街には境の混ざりだけ 5% 未満）、日本の雑居ビル・コンビニなし、レーマーと大聖堂あり、川（マイン川）あり（右側通行は S01）',
         data: { bankTowers: bkT, tallest: { banken: tallBk, low: tallLow }, gruenderzeit: gz, gruenderzeitTop: gzTop, fachwerk: fw, bankFachwerk: coreFw, bankBuildings: bkN, japaneseTypes: jp, roemer, kaiserdom: dom, river: L.river } }; } },
+  par: { map: 'paris', name: 'パリ', layout: 'paris-L1.0', sites: PAR_SITES, types: ['haussmann', 'parisold'], tier3: 46, drive: 'right',
+    shots: { defense: { tx: -780, tz: -160, span: 420 }, opera: { tx: -100, tz: -220, span: 420, yaw: 3.3, pitch: 0.35 }, eiffel: { tx: -560, tz: 330, span: 420 } },
+    look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
+      const DF = 'ラ・デファンス', CORE = ['オペラ・ルーヴル', 'マレ', 'カルチェ・ラタン・サン・ジェルマン'], HS = ['オペラ・ルーヴル', 'カルチェ・ラタン・サン・ジェルマン', '7 区（エッフェル塔・アンヴァリッド）', '北の住宅地（9 区・10 区・18 区）'], OLD = ['マレ', 'カルチェ・ラタン・サン・ジェルマン'];
+      const dfT = (d(DF).tower || 0) + (d(DF).slimtower || 0) + (d(DF).curved || 0) + (d(DF).twin || 0), tallDf = L.tall[DF] || 0, tallCore = Math.max(...CORE.map(n => L.tall[n] || 0));
+      const hs = sum(HS, 'haussmann'), hsTop = HS.map(n => (top([n])[0] || [])[0]), old = sum(OLD, 'parisold'), dfHs = sum([DF], 'haussmann'), dfN = Object.values(d(DF)).reduce((a, b) => a + b, 0);
+      const jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0), lm = L.landmarks || [], eiffel = lm.includes('eiffelTower'), nd = lm.includes('notreDame');
+      return { pass: dfT >= 8 && tallDf > 3 * tallCore && hs >= 600 && hsTop.every(k => k === 'haussmann') && old >= 30 && dfHs < Math.max(1, dfN * 0.05) && jp === 0 && eiffel && nd && !!L.river,
+        title: 'パリらしさ：ラ・デファンスは超高層の集まり（8 以上、オペラ・マレ・カルチェ・ラタンのどの建物の 3 倍より高い）、オペラ・カルチェ・ラタン・7 区・北の住宅地で一番多い型はオスマン様式の集合住宅（合わせて 600 以上）、マレとカルチェ・ラタンに古い町家（30 以上）、ラ・デファンスにオスマン様式は境の混ざりだけ（5% 未満）、日本の雑居ビル・コンビニなし、エッフェル塔とノートルダムあり、川（セーヌ川）あり（右側通行は S01）',
+        data: { defenseTowers: dfT, tallest: { defense: tallDf, core: tallCore }, haussmann: hs, haussmannTop: hsTop, parisold: old, defenseHaussmann: dfHs, defenseBuildings: dfN, japaneseTypes: jp, eiffelTower: eiffel, notreDame: nd, river: L.river } }; } },
+  sel: { map: 'seoul', name: 'ソウル', layout: 'seoul-L1.0', sites: SEL_SITES, types: ['hanok', 'kapt'], tier3: 46, drive: 'right',
+    shots: { yeouido: { tx: -640, tz: 440, span: 420 }, bukchon: { tx: 80, tz: -680, span: 420, yaw: 3.3, pitch: 0.35 }, gangnam: { tx: 560, tz: 440, span: 420 } },
+    look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
+      const TW = ['汝矣島', '江南'], BK = '北村・城北', RES = ['麻浦・西大門', '江北の住宅地', '龍山・南山のふもと', '南の住宅地（銅雀・瑞草）'];
+      const twT = TW.reduce((s, n) => s + (d(n).tower || 0) + (d(n).slimtower || 0) + (d(n).curved || 0) + (d(n).twin || 0), 0), tallTw = Math.max(...TW.map(n => L.tall[n] || 0)), tallBk = L.tall[BK] || 0;
+      const hanok = sum([BK], 'hanok'), bkTop = (top([BK])[0] || [])[0], kapt = sum(RES, 'kapt'), twHanok = sum(TW, 'hanok'), twN = TW.reduce((s, n) => s + Object.values(d(n)).reduce((a, b) => a + b, 0), 0);
+      const jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0), lm = L.landmarks || [], namsan = lm.includes('namsanTower'), gate = lm.includes('gwanghwamun');
+      return { pass: twT >= 15 && tallTw > 3 * tallBk && hanok >= 150 && bkTop === 'hanok' && kapt >= 100 && twHanok < Math.max(1, twN * 0.05) && jp === 0 && namsan && gate && !!L.river,
+        title: 'ソウルらしさ：汝矣島と江南は超高層の集まり（合わせて 15 以上、北村のどの建物の 3 倍より高い）、北村で一番多い型は韓屋（150 以上）、麻浦・江北・龍山・南の住宅地に団地の高層アパート（100 以上）、汝矣島と江南に韓屋は境の混ざりだけ（5% 未満）、日本の雑居ビル・コンビニなし、Nソウルタワーと光化門あり、川（漢江）あり（右側通行は S01）',
+        data: { towers: twT, tallest: { towers: tallTw, bukchon: tallBk }, hanok, bukchonTop: bkTop, kapt, towerHanok: twHanok, towerBuildings: twN, japaneseTypes: jp, namsanTower: namsan, gwanghwamun: gate, river: L.river } }; } },
 };
 /* the cities this batch adds (batch-specific checks: S02's "earlier cities", the purchases of S04, S06, S09, S10) */
-const BATCH = ['fra'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
+const BATCH = ['par', 'sel'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
 /* ---------- the map alone ---------- */
 async function mapPage(browser, file, city) {
   const ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];

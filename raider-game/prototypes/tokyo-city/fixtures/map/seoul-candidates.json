@@ -1,0 +1,4226 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout seoul-L1.0); Phase 7g first Seoul set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-seoul.js reserveSites)",
+ "layoutVersion": "seoul-L1.0",
+ "candSet": "seoul-C1",
+ "candidates": [
+  {
+   "id": "chain:seoul.selgangbuk.p0442+seoul.selgangbuk.p0441+seoul.selgangbuk.p0440",
+   "parcels": [
+    "seoul.selgangbuk.p0442",
+    "seoul.selgangbuk.p0441",
+    "seoul.selgangbuk.p0440"
+   ],
+   "area": 1120,
+   "frontage": 70,
+   "depth": 16,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selgangbuk.p0443+seoul.selgangbuk.p0442+seoul.selgangbuk.p0441",
+   "parcels": [
+    "seoul.selgangbuk.p0443",
+    "seoul.selgangbuk.p0442",
+    "seoul.selgangbuk.p0441"
+   ],
+   "area": 1040,
+   "frontage": 65,
+   "depth": 16,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selgangbuk.p0443+seoul.selgangbuk.p0442+seoul.selgangbuk.p0441+seoul.selgangbuk.p0440",
+   "parcels": [
+    "seoul.selgangbuk.p0443",
+    "seoul.selgangbuk.p0442",
+    "seoul.selgangbuk.p0441",
+    "seoul.selgangbuk.p0440"
+   ],
+   "area": 1488,
+   "frontage": 93,
+   "depth": 16,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selmapo.p0125+seoul.selmapo.p0112+seoul.selmapo.p0096",
+   "parcels": [
+    "seoul.selmapo.p0125",
+    "seoul.selmapo.p0112",
+    "seoul.selmapo.p0096"
+   ],
+   "area": 1540,
+   "frontage": 77,
+   "depth": 20,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selmapo.p0142+seoul.selmapo.p0125+seoul.selmapo.p0112",
+   "parcels": [
+    "seoul.selmapo.p0142",
+    "seoul.selmapo.p0125",
+    "seoul.selmapo.p0112"
+   ],
+   "area": 1600,
+   "frontage": 80,
+   "depth": 20,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selmapo.p0142+seoul.selmapo.p0125+seoul.selmapo.p0112+seoul.selmapo.p0096",
+   "parcels": [
+    "seoul.selmapo.p0142",
+    "seoul.selmapo.p0125",
+    "seoul.selmapo.p0112",
+    "seoul.selmapo.p0096"
+   ],
+   "area": 2240,
+   "frontage": 112,
+   "depth": 20,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selmapo.p0297+seoul.selmapo.p0288+seoul.selmapo.p0265",
+   "parcels": [
+    "seoul.selmapo.p0297",
+    "seoul.selmapo.p0288",
+    "seoul.selmapo.p0265"
+   ],
+   "area": 1920,
+   "frontage": 96,
+   "depth": 20,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selmapo.p0392+seoul.selmapo.p0393+seoul.selmapo.p0394",
+   "parcels": [
+    "seoul.selmapo.p0392",
+    "seoul.selmapo.p0393",
+    "seoul.selmapo.p0394"
+   ],
+   "area": 1600,
+   "frontage": 64,
+   "depth": 25,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:seoul.selsouth.p0040+seoul.selsouth.p0041+seoul.selsouth.p0042",
+   "parcels": [
+    "seoul.selsouth.p0040",
+    "seoul.selsouth.p0041",
+    "seoul.selsouth.p0042"
+   ],
+   "area": 3655,
+   "frontage": 85,
+   "depth": 43,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selbukchon.p0011",
+   "parcels": [
+    "seoul.selbukchon.p0011"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "selbukchon",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selbukchon.p0034",
+   "parcels": [
+    "seoul.selbukchon.p0034"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "selbukchon",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selbukchon.p0404",
+   "parcels": [
+    "seoul.selbukchon.p0404"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "selbukchon",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0034",
+   "parcels": [
+    "seoul.selgangbuk.p0034"
+   ],
+   "area": 370,
+   "frontage": 37,
+   "depth": 10,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0044",
+   "parcels": [
+    "seoul.selgangbuk.p0044"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0047",
+   "parcels": [
+    "seoul.selgangbuk.p0047"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0058",
+   "parcels": [
+    "seoul.selgangbuk.p0058"
+   ],
+   "area": 1560,
+   "frontage": 40,
+   "depth": 39,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0118",
+   "parcels": [
+    "seoul.selgangbuk.p0118"
+   ],
+   "area": 1365,
+   "frontage": 39,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0119",
+   "parcels": [
+    "seoul.selgangbuk.p0119"
+   ],
+   "area": 1260,
+   "frontage": 36,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0158",
+   "parcels": [
+    "seoul.selgangbuk.p0158"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0165",
+   "parcels": [
+    "seoul.selgangbuk.p0165"
+   ],
+   "area": 1365,
+   "frontage": 39,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0166",
+   "parcels": [
+    "seoul.selgangbuk.p0166"
+   ],
+   "area": 1260,
+   "frontage": 36,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0176",
+   "parcels": [
+    "seoul.selgangbuk.p0176"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0186",
+   "parcels": [
+    "seoul.selgangbuk.p0186"
+   ],
+   "area": 1292,
+   "frontage": 38,
+   "depth": 34,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0187",
+   "parcels": [
+    "seoul.selgangbuk.p0187"
+   ],
+   "area": 1560,
+   "frontage": 40,
+   "depth": 39,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0193",
+   "parcels": [
+    "seoul.selgangbuk.p0193"
+   ],
+   "area": 1330,
+   "frontage": 38,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0195",
+   "parcels": [
+    "seoul.selgangbuk.p0195"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0203",
+   "parcels": [
+    "seoul.selgangbuk.p0203"
+   ],
+   "area": 1287,
+   "frontage": 39,
+   "depth": 33,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0237",
+   "parcels": [
+    "seoul.selgangbuk.p0237"
+   ],
+   "area": 1218,
+   "frontage": 42,
+   "depth": 29,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0258",
+   "parcels": [
+    "seoul.selgangbuk.p0258"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0275",
+   "parcels": [
+    "seoul.selgangbuk.p0275"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0276",
+   "parcels": [
+    "seoul.selgangbuk.p0276"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0278",
+   "parcels": [
+    "seoul.selgangbuk.p0278"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0279",
+   "parcels": [
+    "seoul.selgangbuk.p0279"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0280",
+   "parcels": [
+    "seoul.selgangbuk.p0280"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0281",
+   "parcels": [
+    "seoul.selgangbuk.p0281"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0282",
+   "parcels": [
+    "seoul.selgangbuk.p0282"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0283",
+   "parcels": [
+    "seoul.selgangbuk.p0283"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0336",
+   "parcels": [
+    "seoul.selgangbuk.p0336"
+   ],
+   "area": 1248,
+   "frontage": 39,
+   "depth": 32,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0380",
+   "parcels": [
+    "seoul.selgangbuk.p0380"
+   ],
+   "area": 1260,
+   "frontage": 35,
+   "depth": 36,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0393",
+   "parcels": [
+    "seoul.selgangbuk.p0393"
+   ],
+   "area": 1240,
+   "frontage": 40,
+   "depth": 31,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0399",
+   "parcels": [
+    "seoul.selgangbuk.p0399"
+   ],
+   "area": 1520,
+   "frontage": 40,
+   "depth": 38,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0404",
+   "parcels": [
+    "seoul.selgangbuk.p0404"
+   ],
+   "area": 1258,
+   "frontage": 37,
+   "depth": 34,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0428",
+   "parcels": [
+    "seoul.selgangbuk.p0428"
+   ],
+   "area": 1400,
+   "frontage": 40,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0449",
+   "parcels": [
+    "seoul.selgangbuk.p0449"
+   ],
+   "area": 1330,
+   "frontage": 38,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0454",
+   "parcels": [
+    "seoul.selgangbuk.p0454"
+   ],
+   "area": 1260,
+   "frontage": 36,
+   "depth": 35,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.p0467",
+   "parcels": [
+    "seoul.selgangbuk.p0467"
+   ],
+   "area": 442,
+   "frontage": 34,
+   "depth": 13,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangbuk.p0481",
+   "parcels": [
+    "seoul.selgangbuk.p0481"
+   ],
+   "area": 1360,
+   "frontage": 40,
+   "depth": 34,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selgangbuk.r27",
+   "parcels": [
+    "seoul.selgangbuk.r27"
+   ],
+   "area": 10020,
+   "frontage": 95.2,
+   "depth": 105.3,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r28",
+   "parcels": [
+    "seoul.selgangbuk.r28"
+   ],
+   "area": 7885,
+   "frontage": 95.5,
+   "depth": 82.6,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r29",
+   "parcels": [
+    "seoul.selgangbuk.r29"
+   ],
+   "area": 5962,
+   "frontage": 72.2,
+   "depth": 82.6,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r30",
+   "parcels": [
+    "seoul.selgangbuk.r30"
+   ],
+   "area": 7909,
+   "frontage": 95.8,
+   "depth": 82.6,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r31",
+   "parcels": [
+    "seoul.selgangbuk.r31"
+   ],
+   "area": 7861,
+   "frontage": 95.2,
+   "depth": 82.6,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r32",
+   "parcels": [
+    "seoul.selgangbuk.r32"
+   ],
+   "area": 7401,
+   "frontage": 89.6,
+   "depth": 82.6,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r33",
+   "parcels": [
+    "seoul.selgangbuk.r33"
+   ],
+   "area": 8555,
+   "frontage": 81.3,
+   "depth": 105.3,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r34",
+   "parcels": [
+    "seoul.selgangbuk.r34"
+   ],
+   "area": 10050,
+   "frontage": 95.5,
+   "depth": 105.3,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r35",
+   "parcels": [
+    "seoul.selgangbuk.r35"
+   ],
+   "area": 7599,
+   "frontage": 72.2,
+   "depth": 105.3,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangbuk.r36",
+   "parcels": [
+    "seoul.selgangbuk.r36"
+   ],
+   "area": 10081,
+   "frontage": 95.8,
+   "depth": 105.3,
+   "district": "selgangbuk",
+   "zone": "res",
+   "heightCap": 70,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selgangnam.p0013",
+   "parcels": [
+    "seoul.selgangnam.p0013"
+   ],
+   "area": 360,
+   "frontage": 36,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0023",
+   "parcels": [
+    "seoul.selgangnam.p0023"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0034",
+   "parcels": [
+    "seoul.selgangnam.p0034"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0069",
+   "parcels": [
+    "seoul.selgangnam.p0069"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0070",
+   "parcels": [
+    "seoul.selgangnam.p0070"
+   ],
+   "area": 430,
+   "frontage": 43,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0071",
+   "parcels": [
+    "seoul.selgangnam.p0071"
+   ],
+   "area": 360,
+   "frontage": 36,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0072",
+   "parcels": [
+    "seoul.selgangnam.p0072"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0073",
+   "parcels": [
+    "seoul.selgangnam.p0073"
+   ],
+   "area": 480,
+   "frontage": 48,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0074",
+   "parcels": [
+    "seoul.selgangnam.p0074"
+   ],
+   "area": 550,
+   "frontage": 55,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0149",
+   "parcels": [
+    "seoul.selgangnam.p0149"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0150",
+   "parcels": [
+    "seoul.selgangnam.p0150"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selgangnam.p0151",
+   "parcels": [
+    "seoul.selgangnam.p0151"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selguro.r01",
+   "parcels": [
+    "seoul.selguro.r01"
+   ],
+   "area": 5209,
+   "frontage": 76.1,
+   "depth": 68.4,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r02",
+   "parcels": [
+    "seoul.selguro.r02"
+   ],
+   "area": 7440,
+   "frontage": 76.1,
+   "depth": 97.7,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r03",
+   "parcels": [
+    "seoul.selguro.r03"
+   ],
+   "area": 5880,
+   "frontage": 76.1,
+   "depth": 77.2,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r04",
+   "parcels": [
+    "seoul.selguro.r04"
+   ],
+   "area": 5862,
+   "frontage": 85.7,
+   "depth": 68.4,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r05",
+   "parcels": [
+    "seoul.selguro.r05"
+   ],
+   "area": 5565,
+   "frontage": 76.1,
+   "depth": 73.1,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r06",
+   "parcels": [
+    "seoul.selguro.r06"
+   ],
+   "area": 7105,
+   "frontage": 76.1,
+   "depth": 93.3,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r07",
+   "parcels": [
+    "seoul.selguro.r07"
+   ],
+   "area": 6618,
+   "frontage": 85.7,
+   "depth": 77.2,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r08",
+   "parcels": [
+    "seoul.selguro.r08"
+   ],
+   "area": 6901,
+   "frontage": 100.9,
+   "depth": 68.4,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r09",
+   "parcels": [
+    "seoul.selguro.r09"
+   ],
+   "area": 9856,
+   "frontage": 100.9,
+   "depth": 97.7,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r10",
+   "parcels": [
+    "seoul.selguro.r10"
+   ],
+   "area": 7790,
+   "frontage": 100.9,
+   "depth": 77.2,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r11",
+   "parcels": [
+    "seoul.selguro.r11"
+   ],
+   "area": 10870,
+   "frontage": 100.9,
+   "depth": 107.8,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r12",
+   "parcels": [
+    "seoul.selguro.r12"
+   ],
+   "area": 7372,
+   "frontage": 100.9,
+   "depth": 73.1,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r13",
+   "parcels": [
+    "seoul.selguro.r13"
+   ],
+   "area": 9413,
+   "frontage": 100.9,
+   "depth": 93.3,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selguro.r14",
+   "parcels": [
+    "seoul.selguro.r14"
+   ],
+   "area": 7976,
+   "frontage": 100.9,
+   "depth": 79.1,
+   "district": "selguro",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "seoul.seljongno.p0007",
+   "parcels": [
+    "seoul.seljongno.p0007"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0021",
+   "parcels": [
+    "seoul.seljongno.p0021"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0025",
+   "parcels": [
+    "seoul.seljongno.p0025"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0029",
+   "parcels": [
+    "seoul.seljongno.p0029"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0055",
+   "parcels": [
+    "seoul.seljongno.p0055"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0057",
+   "parcels": [
+    "seoul.seljongno.p0057"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0069",
+   "parcels": [
+    "seoul.seljongno.p0069"
+   ],
+   "area": 440,
+   "frontage": 20,
+   "depth": 22,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0071",
+   "parcels": [
+    "seoul.seljongno.p0071"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0087",
+   "parcels": [
+    "seoul.seljongno.p0087"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0088",
+   "parcels": [
+    "seoul.seljongno.p0088"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0096",
+   "parcels": [
+    "seoul.seljongno.p0096"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0098",
+   "parcels": [
+    "seoul.seljongno.p0098"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0100",
+   "parcels": [
+    "seoul.seljongno.p0100"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0101",
+   "parcels": [
+    "seoul.seljongno.p0101"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0102",
+   "parcels": [
+    "seoul.seljongno.p0102"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0103",
+   "parcels": [
+    "seoul.seljongno.p0103"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0104",
+   "parcels": [
+    "seoul.seljongno.p0104"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0105",
+   "parcels": [
+    "seoul.seljongno.p0105"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0106",
+   "parcels": [
+    "seoul.seljongno.p0106"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0107",
+   "parcels": [
+    "seoul.seljongno.p0107"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0108",
+   "parcels": [
+    "seoul.seljongno.p0108"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0109",
+   "parcels": [
+    "seoul.seljongno.p0109"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0110",
+   "parcels": [
+    "seoul.seljongno.p0110"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0111",
+   "parcels": [
+    "seoul.seljongno.p0111"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0113",
+   "parcels": [
+    "seoul.seljongno.p0113"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0114",
+   "parcels": [
+    "seoul.seljongno.p0114"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0130",
+   "parcels": [
+    "seoul.seljongno.p0130"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.seljongno.p0140",
+   "parcels": [
+    "seoul.seljongno.p0140"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0126",
+   "parcels": [
+    "seoul.selmapo.p0126"
+   ],
+   "area": 1296,
+   "frontage": 36,
+   "depth": 36,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selmapo.p0146",
+   "parcels": [
+    "seoul.selmapo.p0146"
+   ],
+   "area": 1224,
+   "frontage": 36,
+   "depth": 34,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selmapo.p0190",
+   "parcels": [
+    "seoul.selmapo.p0190"
+   ],
+   "area": 1296,
+   "frontage": 36,
+   "depth": 36,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selmapo.p0232",
+   "parcels": [
+    "seoul.selmapo.p0232"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0250",
+   "parcels": [
+    "seoul.selmapo.p0250"
+   ],
+   "area": 510,
+   "frontage": 34,
+   "depth": 15,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0375",
+   "parcels": [
+    "seoul.selmapo.p0375"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0376",
+   "parcels": [
+    "seoul.selmapo.p0376"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0377",
+   "parcels": [
+    "seoul.selmapo.p0377"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0378",
+   "parcels": [
+    "seoul.selmapo.p0378"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0379",
+   "parcels": [
+    "seoul.selmapo.p0379"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.p0380",
+   "parcels": [
+    "seoul.selmapo.p0380"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmapo.r20",
+   "parcels": [
+    "seoul.selmapo.r20"
+   ],
+   "area": 8740,
+   "frontage": 94.9,
+   "depth": 92.1,
+   "district": "selmapo",
+   "zone": "com",
+   "heightCap": 70,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selmapo.r21",
+   "parcels": [
+    "seoul.selmapo.r21"
+   ],
+   "area": 7356,
+   "frontage": 94.9,
+   "depth": 77.5,
+   "district": "selmapo",
+   "zone": "com",
+   "heightCap": 70,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selmapo.r22",
+   "parcels": [
+    "seoul.selmapo.r22"
+   ],
+   "area": 8111,
+   "frontage": 94.9,
+   "depth": 85.5,
+   "district": "selmapo",
+   "zone": "com",
+   "heightCap": 70,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selmapo.r23",
+   "parcels": [
+    "seoul.selmapo.r23"
+   ],
+   "area": 9637,
+   "frontage": 94.9,
+   "depth": 101.5,
+   "district": "selmapo",
+   "zone": "com",
+   "heightCap": 70,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selmapo.r24",
+   "parcels": [
+    "seoul.selmapo.r24"
+   ],
+   "area": 6317,
+   "frontage": 94.9,
+   "depth": 66.6,
+   "district": "selmapo",
+   "zone": "com",
+   "heightCap": 70,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selmapo.r25",
+   "parcels": [
+    "seoul.selmapo.r25"
+   ],
+   "area": 7732,
+   "frontage": 76.1,
+   "depth": 101.5,
+   "district": "selmapo",
+   "zone": "com",
+   "heightCap": 70,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selmapo.r26",
+   "parcels": [
+    "seoul.selmapo.r26"
+   ],
+   "area": 5068,
+   "frontage": 76.1,
+   "depth": 66.6,
+   "district": "selmapo",
+   "zone": "com",
+   "heightCap": 70,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selmyeong.p0016",
+   "parcels": [
+    "seoul.selmyeong.p0016"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0031",
+   "parcels": [
+    "seoul.selmyeong.p0031"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0049",
+   "parcels": [
+    "seoul.selmyeong.p0049"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0064",
+   "parcels": [
+    "seoul.selmyeong.p0064"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0087",
+   "parcels": [
+    "seoul.selmyeong.p0087"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0106",
+   "parcels": [
+    "seoul.selmyeong.p0106"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0128",
+   "parcels": [
+    "seoul.selmyeong.p0128"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0135",
+   "parcels": [
+    "seoul.selmyeong.p0135"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selmyeong.p0157",
+   "parcels": [
+    "seoul.selmyeong.p0157"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selsouth.p0010",
+   "parcels": [
+    "seoul.selsouth.p0010"
+   ],
+   "area": 1950,
+   "frontage": 50,
+   "depth": 39,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0012",
+   "parcels": [
+    "seoul.selsouth.p0012"
+   ],
+   "area": 1395,
+   "frontage": 45,
+   "depth": 31,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0015",
+   "parcels": [
+    "seoul.selsouth.p0015"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selsouth.p0023",
+   "parcels": [
+    "seoul.selsouth.p0023"
+   ],
+   "area": 494,
+   "frontage": 38,
+   "depth": 13,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selsouth.p0024",
+   "parcels": [
+    "seoul.selsouth.p0024"
+   ],
+   "area": 324,
+   "frontage": 36,
+   "depth": 9,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selsouth.p0032",
+   "parcels": [
+    "seoul.selsouth.p0032"
+   ],
+   "area": 442,
+   "frontage": 34,
+   "depth": 13,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selsouth.p0035",
+   "parcels": [
+    "seoul.selsouth.p0035"
+   ],
+   "area": 430,
+   "frontage": 43,
+   "depth": 10,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selsouth.p0037",
+   "parcels": [
+    "seoul.selsouth.p0037"
+   ],
+   "area": 490,
+   "frontage": 49,
+   "depth": 10,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selsouth.p0040",
+   "parcels": [
+    "seoul.selsouth.p0040"
+   ],
+   "area": 1376,
+   "frontage": 32,
+   "depth": 43,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0041",
+   "parcels": [
+    "seoul.selsouth.p0041"
+   ],
+   "area": 1290,
+   "frontage": 30,
+   "depth": 43,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0062",
+   "parcels": [
+    "seoul.selsouth.p0062"
+   ],
+   "area": 1927,
+   "frontage": 41,
+   "depth": 47,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0064",
+   "parcels": [
+    "seoul.selsouth.p0064"
+   ],
+   "area": 1862,
+   "frontage": 38,
+   "depth": 49,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0065",
+   "parcels": [
+    "seoul.selsouth.p0065"
+   ],
+   "area": 1620,
+   "frontage": 36,
+   "depth": 45,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0068",
+   "parcels": [
+    "seoul.selsouth.p0068"
+   ],
+   "area": 1702,
+   "frontage": 37,
+   "depth": 46,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0069",
+   "parcels": [
+    "seoul.selsouth.p0069"
+   ],
+   "area": 1224,
+   "frontage": 34,
+   "depth": 36,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0071",
+   "parcels": [
+    "seoul.selsouth.p0071"
+   ],
+   "area": 1440,
+   "frontage": 36,
+   "depth": 40,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0072",
+   "parcels": [
+    "seoul.selsouth.p0072"
+   ],
+   "area": 1440,
+   "frontage": 30,
+   "depth": 48,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0075",
+   "parcels": [
+    "seoul.selsouth.p0075"
+   ],
+   "area": 1400,
+   "frontage": 50,
+   "depth": 28,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0079",
+   "parcels": [
+    "seoul.selsouth.p0079"
+   ],
+   "area": 1472,
+   "frontage": 46,
+   "depth": 32,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0082",
+   "parcels": [
+    "seoul.selsouth.p0082"
+   ],
+   "area": 1728,
+   "frontage": 36,
+   "depth": 48,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0084",
+   "parcels": [
+    "seoul.selsouth.p0084"
+   ],
+   "area": 1800,
+   "frontage": 36,
+   "depth": 50,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0086",
+   "parcels": [
+    "seoul.selsouth.p0086"
+   ],
+   "area": 1800,
+   "frontage": 36,
+   "depth": 50,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0091",
+   "parcels": [
+    "seoul.selsouth.p0091"
+   ],
+   "area": 1665,
+   "frontage": 37,
+   "depth": 45,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0093",
+   "parcels": [
+    "seoul.selsouth.p0093"
+   ],
+   "area": 1240,
+   "frontage": 31,
+   "depth": 40,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0099",
+   "parcels": [
+    "seoul.selsouth.p0099"
+   ],
+   "area": 1728,
+   "frontage": 48,
+   "depth": 36,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0103",
+   "parcels": [
+    "seoul.selsouth.p0103"
+   ],
+   "area": 1218,
+   "frontage": 42,
+   "depth": 29,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0104",
+   "parcels": [
+    "seoul.selsouth.p0104"
+   ],
+   "area": 1302,
+   "frontage": 42,
+   "depth": 31,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0113",
+   "parcels": [
+    "seoul.selsouth.p0113"
+   ],
+   "area": 1406,
+   "frontage": 37,
+   "depth": 38,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0115",
+   "parcels": [
+    "seoul.selsouth.p0115"
+   ],
+   "area": 1564,
+   "frontage": 46,
+   "depth": 34,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0118",
+   "parcels": [
+    "seoul.selsouth.p0118"
+   ],
+   "area": 1700,
+   "frontage": 50,
+   "depth": 34,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0119",
+   "parcels": [
+    "seoul.selsouth.p0119"
+   ],
+   "area": 1344,
+   "frontage": 42,
+   "depth": 32,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0120",
+   "parcels": [
+    "seoul.selsouth.p0120"
+   ],
+   "area": 1638,
+   "frontage": 42,
+   "depth": 39,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0121",
+   "parcels": [
+    "seoul.selsouth.p0121"
+   ],
+   "area": 1470,
+   "frontage": 42,
+   "depth": 35,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0127",
+   "parcels": [
+    "seoul.selsouth.p0127"
+   ],
+   "area": 1392,
+   "frontage": 48,
+   "depth": 29,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0128",
+   "parcels": [
+    "seoul.selsouth.p0128"
+   ],
+   "area": 1800,
+   "frontage": 40,
+   "depth": 45,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0129",
+   "parcels": [
+    "seoul.selsouth.p0129"
+   ],
+   "area": 1575,
+   "frontage": 35,
+   "depth": 45,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0132",
+   "parcels": [
+    "seoul.selsouth.p0132"
+   ],
+   "area": 1517,
+   "frontage": 37,
+   "depth": 41,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0133",
+   "parcels": [
+    "seoul.selsouth.p0133"
+   ],
+   "area": 1408,
+   "frontage": 44,
+   "depth": 32,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0135",
+   "parcels": [
+    "seoul.selsouth.p0135"
+   ],
+   "area": 1221,
+   "frontage": 33,
+   "depth": 37,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0145",
+   "parcels": [
+    "seoul.selsouth.p0145"
+   ],
+   "area": 1394,
+   "frontage": 34,
+   "depth": 41,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0147",
+   "parcels": [
+    "seoul.selsouth.p0147"
+   ],
+   "area": 1400,
+   "frontage": 35,
+   "depth": 40,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0150",
+   "parcels": [
+    "seoul.selsouth.p0150"
+   ],
+   "area": 1288,
+   "frontage": 46,
+   "depth": 28,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0159",
+   "parcels": [
+    "seoul.selsouth.p0159"
+   ],
+   "area": 1302,
+   "frontage": 31,
+   "depth": 42,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0166",
+   "parcels": [
+    "seoul.selsouth.p0166"
+   ],
+   "area": 1443,
+   "frontage": 39,
+   "depth": 37,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0170",
+   "parcels": [
+    "seoul.selsouth.p0170"
+   ],
+   "area": 1369,
+   "frontage": 37,
+   "depth": 37,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0178",
+   "parcels": [
+    "seoul.selsouth.p0178"
+   ],
+   "area": 1295,
+   "frontage": 35,
+   "depth": 37,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0185",
+   "parcels": [
+    "seoul.selsouth.p0185"
+   ],
+   "area": 1450,
+   "frontage": 50,
+   "depth": 29,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0188",
+   "parcels": [
+    "seoul.selsouth.p0188"
+   ],
+   "area": 2160,
+   "frontage": 45,
+   "depth": 48,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0189",
+   "parcels": [
+    "seoul.selsouth.p0189"
+   ],
+   "area": 2112,
+   "frontage": 44,
+   "depth": 48,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0194",
+   "parcels": [
+    "seoul.selsouth.p0194"
+   ],
+   "area": 1400,
+   "frontage": 28,
+   "depth": 50,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0196",
+   "parcels": [
+    "seoul.selsouth.p0196"
+   ],
+   "area": 1645,
+   "frontage": 47,
+   "depth": 35,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0197",
+   "parcels": [
+    "seoul.selsouth.p0197"
+   ],
+   "area": 2400,
+   "frontage": 50,
+   "depth": 48,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0198",
+   "parcels": [
+    "seoul.selsouth.p0198"
+   ],
+   "area": 1300,
+   "frontage": 50,
+   "depth": 26,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0201",
+   "parcels": [
+    "seoul.selsouth.p0201"
+   ],
+   "area": 1216,
+   "frontage": 32,
+   "depth": 38,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0202",
+   "parcels": [
+    "seoul.selsouth.p0202"
+   ],
+   "area": 1480,
+   "frontage": 40,
+   "depth": 37,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0203",
+   "parcels": [
+    "seoul.selsouth.p0203"
+   ],
+   "area": 1833,
+   "frontage": 47,
+   "depth": 39,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0207",
+   "parcels": [
+    "seoul.selsouth.p0207"
+   ],
+   "area": 1440,
+   "frontage": 36,
+   "depth": 40,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0209",
+   "parcels": [
+    "seoul.selsouth.p0209"
+   ],
+   "area": 1548,
+   "frontage": 36,
+   "depth": 43,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0210",
+   "parcels": [
+    "seoul.selsouth.p0210"
+   ],
+   "area": 1640,
+   "frontage": 41,
+   "depth": 40,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0211",
+   "parcels": [
+    "seoul.selsouth.p0211"
+   ],
+   "area": 1680,
+   "frontage": 42,
+   "depth": 40,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0212",
+   "parcels": [
+    "seoul.selsouth.p0212"
+   ],
+   "area": 2209,
+   "frontage": 47,
+   "depth": 47,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0213",
+   "parcels": [
+    "seoul.selsouth.p0213"
+   ],
+   "area": 1700,
+   "frontage": 50,
+   "depth": 34,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0216",
+   "parcels": [
+    "seoul.selsouth.p0216"
+   ],
+   "area": 1320,
+   "frontage": 40,
+   "depth": 33,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.p0217",
+   "parcels": [
+    "seoul.selsouth.p0217"
+   ],
+   "area": 1457,
+   "frontage": 47,
+   "depth": 31,
+   "district": "selsouth",
+   "zone": null,
+   "heightCap": 80,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selsouth.r37",
+   "parcels": [
+    "seoul.selsouth.r37"
+   ],
+   "area": 9114,
+   "frontage": 97.7,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r38",
+   "parcels": [
+    "seoul.selsouth.r38"
+   ],
+   "area": 8226,
+   "frontage": 88.2,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r39",
+   "parcels": [
+    "seoul.selsouth.r39"
+   ],
+   "area": 7474,
+   "frontage": 80.1,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r40",
+   "parcels": [
+    "seoul.selsouth.r40"
+   ],
+   "area": 9513,
+   "frontage": 101.9,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r41",
+   "parcels": [
+    "seoul.selsouth.r41"
+   ],
+   "area": 7726,
+   "frontage": 82.8,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r42",
+   "parcels": [
+    "seoul.selsouth.r42"
+   ],
+   "area": 7151,
+   "frontage": 76.6,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r43",
+   "parcels": [
+    "seoul.selsouth.r43"
+   ],
+   "area": 8193,
+   "frontage": 87.8,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r44",
+   "parcels": [
+    "seoul.selsouth.r44"
+   ],
+   "area": 9154,
+   "frontage": 98.1,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r45",
+   "parcels": [
+    "seoul.selsouth.r45"
+   ],
+   "area": 8238,
+   "frontage": 88.3,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selsouth.r46",
+   "parcels": [
+    "seoul.selsouth.r46"
+   ],
+   "area": 6736,
+   "frontage": 72.2,
+   "depth": 93.3,
+   "district": "selsouth",
+   "zone": "res",
+   "heightCap": 80,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selyeouido.p0006",
+   "parcels": [
+    "seoul.selyeouido.p0006"
+   ],
+   "area": 221,
+   "frontage": 17,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0010",
+   "parcels": [
+    "seoul.selyeouido.p0010"
+   ],
+   "area": 416,
+   "frontage": 32,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0013",
+   "parcels": [
+    "seoul.selyeouido.p0013"
+   ],
+   "area": 625,
+   "frontage": 25,
+   "depth": 25,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0026",
+   "parcels": [
+    "seoul.selyeouido.p0026"
+   ],
+   "area": 585,
+   "frontage": 45,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0035",
+   "parcels": [
+    "seoul.selyeouido.p0035"
+   ],
+   "area": 572,
+   "frontage": 44,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0041",
+   "parcels": [
+    "seoul.selyeouido.p0041"
+   ],
+   "area": 528,
+   "frontage": 12,
+   "depth": 44,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0050",
+   "parcels": [
+    "seoul.selyeouido.p0050"
+   ],
+   "area": 228,
+   "frontage": 19,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0051",
+   "parcels": [
+    "seoul.selyeouido.p0051"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0053",
+   "parcels": [
+    "seoul.selyeouido.p0053"
+   ],
+   "area": 156,
+   "frontage": 13,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0056",
+   "parcels": [
+    "seoul.selyeouido.p0056"
+   ],
+   "area": 444,
+   "frontage": 12,
+   "depth": 37,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0062",
+   "parcels": [
+    "seoul.selyeouido.p0062"
+   ],
+   "area": 312,
+   "frontage": 26,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0067",
+   "parcels": [
+    "seoul.selyeouido.p0067"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0070",
+   "parcels": [
+    "seoul.selyeouido.p0070"
+   ],
+   "area": 418,
+   "frontage": 11,
+   "depth": 38,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0088",
+   "parcels": [
+    "seoul.selyeouido.p0088"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0089",
+   "parcels": [
+    "seoul.selyeouido.p0089"
+   ],
+   "area": 169,
+   "frontage": 13,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0090",
+   "parcels": [
+    "seoul.selyeouido.p0090"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0094",
+   "parcels": [
+    "seoul.selyeouido.p0094"
+   ],
+   "area": 275,
+   "frontage": 11,
+   "depth": 25,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0103",
+   "parcels": [
+    "seoul.selyeouido.p0103"
+   ],
+   "area": 234,
+   "frontage": 18,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0110",
+   "parcels": [
+    "seoul.selyeouido.p0110"
+   ],
+   "area": 540,
+   "frontage": 20,
+   "depth": 27,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0123",
+   "parcels": [
+    "seoul.selyeouido.p0123"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0138",
+   "parcels": [
+    "seoul.selyeouido.p0138"
+   ],
+   "area": 247,
+   "frontage": 19,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0139",
+   "parcels": [
+    "seoul.selyeouido.p0139"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0140",
+   "parcels": [
+    "seoul.selyeouido.p0140"
+   ],
+   "area": 468,
+   "frontage": 36,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0141",
+   "parcels": [
+    "seoul.selyeouido.p0141"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0142",
+   "parcels": [
+    "seoul.selyeouido.p0142"
+   ],
+   "area": 324,
+   "frontage": 27,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0147",
+   "parcels": [
+    "seoul.selyeouido.p0147"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0148",
+   "parcels": [
+    "seoul.selyeouido.p0148"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0150",
+   "parcels": [
+    "seoul.selyeouido.p0150"
+   ],
+   "area": 494,
+   "frontage": 38,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0151",
+   "parcels": [
+    "seoul.selyeouido.p0151"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.p0152",
+   "parcels": [
+    "seoul.selyeouido.p0152"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyeouido.r15",
+   "parcels": [
+    "seoul.selyeouido.r15"
+   ],
+   "area": 6492,
+   "frontage": 94.9,
+   "depth": 68.4,
+   "district": "selyeouido",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selyeouido.r16",
+   "parcels": [
+    "seoul.selyeouido.r16"
+   ],
+   "area": 9273,
+   "frontage": 94.9,
+   "depth": 97.7,
+   "district": "selyeouido",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selyeouido.r17",
+   "parcels": [
+    "seoul.selyeouido.r17"
+   ],
+   "area": 7329,
+   "frontage": 94.9,
+   "depth": 77.2,
+   "district": "selyeouido",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selyeouido.r18",
+   "parcels": [
+    "seoul.selyeouido.r18"
+   ],
+   "area": 10227,
+   "frontage": 94.9,
+   "depth": 107.8,
+   "district": "selyeouido",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selyeouido.r19",
+   "parcels": [
+    "seoul.selyeouido.r19"
+   ],
+   "area": 6936,
+   "frontage": 94.9,
+   "depth": 73.1,
+   "district": "selyeouido",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "seoul.selyongsan.p0001",
+   "parcels": [
+    "seoul.selyongsan.p0001"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0015",
+   "parcels": [
+    "seoul.selyongsan.p0015"
+   ],
+   "area": 1332,
+   "frontage": 37,
+   "depth": 36,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selyongsan.p0016",
+   "parcels": [
+    "seoul.selyongsan.p0016"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0040",
+   "parcels": [
+    "seoul.selyongsan.p0040"
+   ],
+   "area": 1216,
+   "frontage": 38,
+   "depth": 32,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selyongsan.p0099",
+   "parcels": [
+    "seoul.selyongsan.p0099"
+   ],
+   "area": 1330,
+   "frontage": 38,
+   "depth": 35,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "seoul.selyongsan.p0113",
+   "parcels": [
+    "seoul.selyongsan.p0113"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0114",
+   "parcels": [
+    "seoul.selyongsan.p0114"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0115",
+   "parcels": [
+    "seoul.selyongsan.p0115"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0116",
+   "parcels": [
+    "seoul.selyongsan.p0116"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0117",
+   "parcels": [
+    "seoul.selyongsan.p0117"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0118",
+   "parcels": [
+    "seoul.selyongsan.p0118"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0121",
+   "parcels": [
+    "seoul.selyongsan.p0121"
+   ],
+   "area": 310,
+   "frontage": 31,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0124",
+   "parcels": [
+    "seoul.selyongsan.p0124"
+   ],
+   "area": 310,
+   "frontage": 31,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0125",
+   "parcels": [
+    "seoul.selyongsan.p0125"
+   ],
+   "area": 507,
+   "frontage": 39,
+   "depth": 13,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0130",
+   "parcels": [
+    "seoul.selyongsan.p0130"
+   ],
+   "area": 325,
+   "frontage": 13,
+   "depth": 25,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0132",
+   "parcels": [
+    "seoul.selyongsan.p0132"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0133",
+   "parcels": [
+    "seoul.selyongsan.p0133"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "seoul.selyongsan.p0137",
+   "parcels": [
+    "seoul.selyongsan.p0137"
+   ],
+   "area": 480,
+   "frontage": 32,
+   "depth": 15,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "set:seoul.selgangbuk.p0158+seoul.selgangbuk.p0176",
+   "parcels": [
+    "seoul.selgangbuk.p0158",
+    "seoul.selgangbuk.p0176"
+   ],
+   "area": 638,
+   "frontage": 58,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangbuk.p0258+seoul.selgangbuk.p0276",
+   "parcels": [
+    "seoul.selgangbuk.p0258",
+    "seoul.selgangbuk.p0276"
+   ],
+   "area": 561,
+   "frontage": 51,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangbuk.p0278+seoul.selgangbuk.p0279",
+   "parcels": [
+    "seoul.selgangbuk.p0278",
+    "seoul.selgangbuk.p0279"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangbuk.p0279+seoul.selgangbuk.p0280",
+   "parcels": [
+    "seoul.selgangbuk.p0279",
+    "seoul.selgangbuk.p0280"
+   ],
+   "area": 693,
+   "frontage": 63,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangbuk.p0281+seoul.selgangbuk.p0282",
+   "parcels": [
+    "seoul.selgangbuk.p0281",
+    "seoul.selgangbuk.p0282"
+   ],
+   "area": 583,
+   "frontage": 53,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangbuk.p0282+seoul.selgangbuk.p0283",
+   "parcels": [
+    "seoul.selgangbuk.p0282",
+    "seoul.selgangbuk.p0283"
+   ],
+   "area": 671,
+   "frontage": 61,
+   "depth": 11,
+   "district": "selgangbuk",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangnam.p0023+seoul.selgangnam.p0034",
+   "parcels": [
+    "seoul.selgangnam.p0023",
+    "seoul.selgangnam.p0034"
+   ],
+   "area": 490,
+   "frontage": 49,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangnam.p0069+seoul.selgangnam.p0070",
+   "parcels": [
+    "seoul.selgangnam.p0069",
+    "seoul.selgangnam.p0070"
+   ],
+   "area": 870,
+   "frontage": 87,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangnam.p0070+seoul.selgangnam.p0071",
+   "parcels": [
+    "seoul.selgangnam.p0070",
+    "seoul.selgangnam.p0071"
+   ],
+   "area": 790,
+   "frontage": 79,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangnam.p0071+seoul.selgangnam.p0072",
+   "parcels": [
+    "seoul.selgangnam.p0071",
+    "seoul.selgangnam.p0072"
+   ],
+   "area": 650,
+   "frontage": 65,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selgangnam.p0149+seoul.selgangnam.p0150",
+   "parcels": [
+    "seoul.selgangnam.p0149",
+    "seoul.selgangnam.p0150"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "selgangnam",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0021+seoul.seljongno.p0029",
+   "parcels": [
+    "seoul.seljongno.p0021",
+    "seoul.seljongno.p0029"
+   ],
+   "area": 420,
+   "frontage": 42,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0055+seoul.seljongno.p0071",
+   "parcels": [
+    "seoul.seljongno.p0055",
+    "seoul.seljongno.p0071"
+   ],
+   "area": 550,
+   "frontage": 55,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0071+seoul.seljongno.p0096",
+   "parcels": [
+    "seoul.seljongno.p0071",
+    "seoul.seljongno.p0096"
+   ],
+   "area": 600,
+   "frontage": 60,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0087+seoul.seljongno.p0088",
+   "parcels": [
+    "seoul.seljongno.p0087",
+    "seoul.seljongno.p0088"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0104+seoul.seljongno.p0105",
+   "parcels": [
+    "seoul.seljongno.p0104",
+    "seoul.seljongno.p0105"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0106+seoul.seljongno.p0107",
+   "parcels": [
+    "seoul.seljongno.p0106",
+    "seoul.seljongno.p0107"
+   ],
+   "area": 737,
+   "frontage": 67,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0107+seoul.seljongno.p0108",
+   "parcels": [
+    "seoul.seljongno.p0107",
+    "seoul.seljongno.p0108"
+   ],
+   "area": 605,
+   "frontage": 55,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0113+seoul.seljongno.p0114",
+   "parcels": [
+    "seoul.seljongno.p0113",
+    "seoul.seljongno.p0114"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.seljongno.p0130+seoul.seljongno.p0140",
+   "parcels": [
+    "seoul.seljongno.p0130",
+    "seoul.seljongno.p0140"
+   ],
+   "area": 500,
+   "frontage": 50,
+   "depth": 10,
+   "district": "seljongno",
+   "zone": null,
+   "heightCap": 120,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmapo.p0375+seoul.selmapo.p0376",
+   "parcels": [
+    "seoul.selmapo.p0375",
+    "seoul.selmapo.p0376"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmapo.p0376+seoul.selmapo.p0377",
+   "parcels": [
+    "seoul.selmapo.p0376",
+    "seoul.selmapo.p0377"
+   ],
+   "area": 517,
+   "frontage": 47,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmapo.p0377+seoul.selmapo.p0378",
+   "parcels": [
+    "seoul.selmapo.p0377",
+    "seoul.selmapo.p0378"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmapo.p0378+seoul.selmapo.p0379",
+   "parcels": [
+    "seoul.selmapo.p0378",
+    "seoul.selmapo.p0379"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmapo.p0379+seoul.selmapo.p0380",
+   "parcels": [
+    "seoul.selmapo.p0379",
+    "seoul.selmapo.p0380"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "selmapo",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmyeong.p0087+seoul.selmyeong.p0106",
+   "parcels": [
+    "seoul.selmyeong.p0087",
+    "seoul.selmyeong.p0106"
+   ],
+   "area": 594,
+   "frontage": 54,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmyeong.p0106+seoul.selmyeong.p0128",
+   "parcels": [
+    "seoul.selmyeong.p0106",
+    "seoul.selmyeong.p0128"
+   ],
+   "area": 561,
+   "frontage": 51,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmyeong.p0128+seoul.selmyeong.p0135",
+   "parcels": [
+    "seoul.selmyeong.p0128",
+    "seoul.selmyeong.p0135"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selmyeong.p0135+seoul.selmyeong.p0157",
+   "parcels": [
+    "seoul.selmyeong.p0135",
+    "seoul.selmyeong.p0157"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "selmyeong",
+   "zone": null,
+   "heightCap": 110,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0010+seoul.selyeouido.p0026",
+   "parcels": [
+    "seoul.selyeouido.p0010",
+    "seoul.selyeouido.p0026"
+   ],
+   "area": 1001,
+   "frontage": 77,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0050+seoul.selyeouido.p0051",
+   "parcels": [
+    "seoul.selyeouido.p0050",
+    "seoul.selyeouido.p0051"
+   ],
+   "area": 504,
+   "frontage": 42,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0088+seoul.selyeouido.p0089",
+   "parcels": [
+    "seoul.selyeouido.p0088",
+    "seoul.selyeouido.p0089"
+   ],
+   "area": 546,
+   "frontage": 42,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0138+seoul.selyeouido.p0139",
+   "parcels": [
+    "seoul.selyeouido.p0138",
+    "seoul.selyeouido.p0139"
+   ],
+   "area": 559,
+   "frontage": 43,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0139+seoul.selyeouido.p0140",
+   "parcels": [
+    "seoul.selyeouido.p0139",
+    "seoul.selyeouido.p0140"
+   ],
+   "area": 780,
+   "frontage": 60,
+   "depth": 13,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0141+seoul.selyeouido.p0142",
+   "parcels": [
+    "seoul.selyeouido.p0141",
+    "seoul.selyeouido.p0142"
+   ],
+   "area": 576,
+   "frontage": 48,
+   "depth": 12,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0147+seoul.selyeouido.p0148",
+   "parcels": [
+    "seoul.selyeouido.p0147",
+    "seoul.selyeouido.p0148"
+   ],
+   "area": 430,
+   "frontage": 43,
+   "depth": 10,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyeouido.p0151+seoul.selyeouido.p0152",
+   "parcels": [
+    "seoul.selyeouido.p0151",
+    "seoul.selyeouido.p0152"
+   ],
+   "area": 480,
+   "frontage": 48,
+   "depth": 10,
+   "district": "selyeouido",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyongsan.p0001+seoul.selyongsan.p0016",
+   "parcels": [
+    "seoul.selyongsan.p0001",
+    "seoul.selyongsan.p0016"
+   ],
+   "area": 370,
+   "frontage": 37,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyongsan.p0113+seoul.selyongsan.p0114",
+   "parcels": [
+    "seoul.selyongsan.p0113",
+    "seoul.selyongsan.p0114"
+   ],
+   "area": 500,
+   "frontage": 50,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyongsan.p0114+seoul.selyongsan.p0115",
+   "parcels": [
+    "seoul.selyongsan.p0114",
+    "seoul.selyongsan.p0115"
+   ],
+   "area": 460,
+   "frontage": 46,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyongsan.p0115+seoul.selyongsan.p0116",
+   "parcels": [
+    "seoul.selyongsan.p0115",
+    "seoul.selyongsan.p0116"
+   ],
+   "area": 510,
+   "frontage": 51,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyongsan.p0116+seoul.selyongsan.p0117",
+   "parcels": [
+    "seoul.selyongsan.p0116",
+    "seoul.selyongsan.p0117"
+   ],
+   "area": 530,
+   "frontage": 53,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyongsan.p0117+seoul.selyongsan.p0118",
+   "parcels": [
+    "seoul.selyongsan.p0117",
+    "seoul.selyongsan.p0118"
+   ],
+   "area": 590,
+   "frontage": 59,
+   "depth": 10,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "set"
+  },
+  {
+   "id": "set:seoul.selyongsan.p0132+seoul.selyongsan.p0133",
+   "parcels": [
+    "seoul.selyongsan.p0132",
+    "seoul.selyongsan.p0133"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "selyongsan",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "set"
+  }
+ ]
+}

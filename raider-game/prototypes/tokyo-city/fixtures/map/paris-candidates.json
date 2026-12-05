@@ -1,0 +1,5806 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout paris-L1.0); Phase 7f first Paris set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-paris.js reserveSites)",
+ "layoutVersion": "paris-L1.0",
+ "candSet": "paris-C1",
+ "candidates": [
+  {
+   "id": "chain:paris.parest.p0020+paris.parest.p0021+paris.parest.p0022",
+   "parcels": [
+    "paris.parest.p0020",
+    "paris.parest.p0021",
+    "paris.parest.p0022"
+   ],
+   "area": 946,
+   "frontage": 43,
+   "depth": 22,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parest.p0070+paris.parest.p0071+paris.parest.p0072",
+   "parcels": [
+    "paris.parest.p0070",
+    "paris.parest.p0071",
+    "paris.parest.p0072"
+   ],
+   "area": 774,
+   "frontage": 43,
+   "depth": 18,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parnord.p0024+paris.parnord.p0025+paris.parnord.p0026",
+   "parcels": [
+    "paris.parnord.p0024",
+    "paris.parnord.p0025",
+    "paris.parnord.p0026"
+   ],
+   "area": 2496,
+   "frontage": 78,
+   "depth": 32,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parnord.p0058+paris.parnord.p0059+paris.parnord.p0060",
+   "parcels": [
+    "paris.parnord.p0058",
+    "paris.parnord.p0059",
+    "paris.parnord.p0060"
+   ],
+   "area": 1860,
+   "frontage": 62,
+   "depth": 30,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parnord.p0472+paris.parnord.p0473+paris.parnord.p0474",
+   "parcels": [
+    "paris.parnord.p0472",
+    "paris.parnord.p0473",
+    "paris.parnord.p0474"
+   ],
+   "area": 1496,
+   "frontage": 68,
+   "depth": 22,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parnord.p0472+paris.parnord.p0473+paris.parnord.p0474+paris.parnord.p0475",
+   "parcels": [
+    "paris.parnord.p0472",
+    "paris.parnord.p0473",
+    "paris.parnord.p0474",
+    "paris.parnord.p0475"
+   ],
+   "area": 1914,
+   "frontage": 87,
+   "depth": 22,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parnord.p0473+paris.parnord.p0474+paris.parnord.p0475",
+   "parcels": [
+    "paris.parnord.p0473",
+    "paris.parnord.p0474",
+    "paris.parnord.p0475"
+   ],
+   "area": 1452,
+   "frontage": 66,
+   "depth": 22,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parsud.p0027+paris.parsud.p0028+paris.parsud.p0029",
+   "parcels": [
+    "paris.parsud.p0027",
+    "paris.parsud.p0028",
+    "paris.parsud.p0029"
+   ],
+   "area": 1568,
+   "frontage": 56,
+   "depth": 28,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parsud.p0093+paris.parsud.p0094+paris.parsud.p0095",
+   "parcels": [
+    "paris.parsud.p0093",
+    "paris.parsud.p0094",
+    "paris.parsud.p0095"
+   ],
+   "area": 1071,
+   "frontage": 51,
+   "depth": 21,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parsud.p0205+paris.parsud.p0206+paris.parsud.p0207",
+   "parcels": [
+    "paris.parsud.p0205",
+    "paris.parsud.p0206",
+    "paris.parsud.p0207"
+   ],
+   "area": 1470,
+   "frontage": 70,
+   "depth": 21,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parsud.p0241+paris.parsud.p0242+paris.parsud.p0243",
+   "parcels": [
+    "paris.parsud.p0241",
+    "paris.parsud.p0242",
+    "paris.parsud.p0243"
+   ],
+   "area": 1470,
+   "frontage": 70,
+   "depth": 21,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parsud.p0310+paris.parsud.p0311+paris.parsud.p0312",
+   "parcels": [
+    "paris.parsud.p0310",
+    "paris.parsud.p0311",
+    "paris.parsud.p0312"
+   ],
+   "area": 1254,
+   "frontage": 66,
+   "depth": 19,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parsud.p0366+paris.parsud.p0367+paris.parsud.p0368",
+   "parcels": [
+    "paris.parsud.p0366",
+    "paris.parsud.p0367",
+    "paris.parsud.p0368"
+   ],
+   "area": 1302,
+   "frontage": 62,
+   "depth": 21,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:paris.parsud.p0391+paris.parsud.p0392+paris.parsud.p0393",
+   "parcels": [
+    "paris.parsud.p0391",
+    "paris.parsud.p0392",
+    "paris.parsud.p0393"
+   ],
+   "area": 1650,
+   "frontage": 66,
+   "depth": 25,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "paris.pardefense.p0030",
+   "parcels": [
+    "paris.pardefense.p0030"
+   ],
+   "area": 672,
+   "frontage": 12,
+   "depth": 56,
+   "district": "pardefense",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.pardefense.r15",
+   "parcels": [
+    "paris.pardefense.r15"
+   ],
+   "area": 9054,
+   "frontage": 89.2,
+   "depth": 101.5,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r16",
+   "parcels": [
+    "paris.pardefense.r16"
+   ],
+   "area": 6660,
+   "frontage": 89.2,
+   "depth": 74.6,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r17",
+   "parcels": [
+    "paris.pardefense.r17"
+   ],
+   "area": 7078,
+   "frontage": 94.8,
+   "depth": 74.6,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r18",
+   "parcels": [
+    "paris.pardefense.r18"
+   ],
+   "area": 6743,
+   "frontage": 89.2,
+   "depth": 75.6,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r19",
+   "parcels": [
+    "paris.pardefense.r19"
+   ],
+   "area": 7166,
+   "frontage": 94.8,
+   "depth": 75.6,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r20",
+   "parcels": [
+    "paris.pardefense.r20"
+   ],
+   "area": 5842,
+   "frontage": 77.3,
+   "depth": 75.6,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r21",
+   "parcels": [
+    "paris.pardefense.r21"
+   ],
+   "area": 9497,
+   "frontage": 89.2,
+   "depth": 106.4,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r22",
+   "parcels": [
+    "paris.pardefense.r22"
+   ],
+   "area": 10093,
+   "frontage": 94.8,
+   "depth": 106.4,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r23",
+   "parcels": [
+    "paris.pardefense.r23"
+   ],
+   "area": 8228,
+   "frontage": 77.3,
+   "depth": 106.4,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r24",
+   "parcels": [
+    "paris.pardefense.r24"
+   ],
+   "area": 8100,
+   "frontage": 89.2,
+   "depth": 90.8,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r25",
+   "parcels": [
+    "paris.pardefense.r25"
+   ],
+   "area": 8609,
+   "frontage": 94.8,
+   "depth": 90.8,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.pardefense.r26",
+   "parcels": [
+    "paris.pardefense.r26"
+   ],
+   "area": 7017,
+   "frontage": 77.3,
+   "depth": 90.8,
+   "district": "pardefense",
+   "zone": "com",
+   "heightCap": 230,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "paris.parest.p0027",
+   "parcels": [
+    "paris.parest.p0027"
+   ],
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0030",
+   "parcels": [
+    "paris.parest.p0030"
+   ],
+   "area": 234,
+   "frontage": 18,
+   "depth": 13,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0042",
+   "parcels": [
+    "paris.parest.p0042"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0043",
+   "parcels": [
+    "paris.parest.p0043"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0044",
+   "parcels": [
+    "paris.parest.p0044"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0046",
+   "parcels": [
+    "paris.parest.p0046"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0048",
+   "parcels": [
+    "paris.parest.p0048"
+   ],
+   "area": 270,
+   "frontage": 15,
+   "depth": 18,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0067",
+   "parcels": [
+    "paris.parest.p0067"
+   ],
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0088",
+   "parcels": [
+    "paris.parest.p0088"
+   ],
+   "area": 286,
+   "frontage": 13,
+   "depth": 22,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0093",
+   "parcels": [
+    "paris.parest.p0093"
+   ],
+   "area": 224,
+   "frontage": 16,
+   "depth": 14,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0094",
+   "parcels": [
+    "paris.parest.p0094"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parest.p0121",
+   "parcels": [
+    "paris.parest.p0121"
+   ],
+   "area": 322,
+   "frontage": 23,
+   "depth": 14,
+   "district": "parest",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0019",
+   "parcels": [
+    "paris.parlatin.p0019"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0022",
+   "parcels": [
+    "paris.parlatin.p0022"
+   ],
+   "area": 391,
+   "frontage": 17,
+   "depth": 23,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0026",
+   "parcels": [
+    "paris.parlatin.p0026"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0027",
+   "parcels": [
+    "paris.parlatin.p0027"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0028",
+   "parcels": [
+    "paris.parlatin.p0028"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0029",
+   "parcels": [
+    "paris.parlatin.p0029"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0031",
+   "parcels": [
+    "paris.parlatin.p0031"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0041",
+   "parcels": [
+    "paris.parlatin.p0041"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0086",
+   "parcels": [
+    "paris.parlatin.p0086"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0092",
+   "parcels": [
+    "paris.parlatin.p0092"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0093",
+   "parcels": [
+    "paris.parlatin.p0093"
+   ],
+   "area": 306,
+   "frontage": 17,
+   "depth": 18,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0098",
+   "parcels": [
+    "paris.parlatin.p0098"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0109",
+   "parcels": [
+    "paris.parlatin.p0109"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0118",
+   "parcels": [
+    "paris.parlatin.p0118"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0119",
+   "parcels": [
+    "paris.parlatin.p0119"
+   ],
+   "area": 340,
+   "frontage": 17,
+   "depth": 20,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0122",
+   "parcels": [
+    "paris.parlatin.p0122"
+   ],
+   "area": 580,
+   "frontage": 20,
+   "depth": 29,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0151",
+   "parcels": [
+    "paris.parlatin.p0151"
+   ],
+   "area": 594,
+   "frontage": 22,
+   "depth": 27,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0155",
+   "parcels": [
+    "paris.parlatin.p0155"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0159",
+   "parcels": [
+    "paris.parlatin.p0159"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0160",
+   "parcels": [
+    "paris.parlatin.p0160"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0166",
+   "parcels": [
+    "paris.parlatin.p0166"
+   ],
+   "area": 690,
+   "frontage": 30,
+   "depth": 23,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0230",
+   "parcels": [
+    "paris.parlatin.p0230"
+   ],
+   "area": 450,
+   "frontage": 25,
+   "depth": 18,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0257",
+   "parcels": [
+    "paris.parlatin.p0257"
+   ],
+   "area": 504,
+   "frontage": 21,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0258",
+   "parcels": [
+    "paris.parlatin.p0258"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0259",
+   "parcels": [
+    "paris.parlatin.p0259"
+   ],
+   "area": 406,
+   "frontage": 29,
+   "depth": 14,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0293",
+   "parcels": [
+    "paris.parlatin.p0293"
+   ],
+   "area": 546,
+   "frontage": 26,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0295",
+   "parcels": [
+    "paris.parlatin.p0295"
+   ],
+   "area": 384,
+   "frontage": 16,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0296",
+   "parcels": [
+    "paris.parlatin.p0296"
+   ],
+   "area": 360,
+   "frontage": 15,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0297",
+   "parcels": [
+    "paris.parlatin.p0297"
+   ],
+   "area": 528,
+   "frontage": 22,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0298",
+   "parcels": [
+    "paris.parlatin.p0298"
+   ],
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0299",
+   "parcels": [
+    "paris.parlatin.p0299"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0300",
+   "parcels": [
+    "paris.parlatin.p0300"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0301",
+   "parcels": [
+    "paris.parlatin.p0301"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0302",
+   "parcels": [
+    "paris.parlatin.p0302"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0320",
+   "parcels": [
+    "paris.parlatin.p0320"
+   ],
+   "area": 551,
+   "frontage": 29,
+   "depth": 19,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0321",
+   "parcels": [
+    "paris.parlatin.p0321"
+   ],
+   "area": 440,
+   "frontage": 20,
+   "depth": 22,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0341",
+   "parcels": [
+    "paris.parlatin.p0341"
+   ],
+   "area": 532,
+   "frontage": 28,
+   "depth": 19,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0347",
+   "parcels": [
+    "paris.parlatin.p0347"
+   ],
+   "area": 480,
+   "frontage": 24,
+   "depth": 20,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0348",
+   "parcels": [
+    "paris.parlatin.p0348"
+   ],
+   "area": 630,
+   "frontage": 30,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0351",
+   "parcels": [
+    "paris.parlatin.p0351"
+   ],
+   "area": 621,
+   "frontage": 27,
+   "depth": 23,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0357",
+   "parcels": [
+    "paris.parlatin.p0357"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0367",
+   "parcels": [
+    "paris.parlatin.p0367"
+   ],
+   "area": 500,
+   "frontage": 25,
+   "depth": 20,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0373",
+   "parcels": [
+    "paris.parlatin.p0373"
+   ],
+   "area": 598,
+   "frontage": 23,
+   "depth": 26,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0377",
+   "parcels": [
+    "paris.parlatin.p0377"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0394",
+   "parcels": [
+    "paris.parlatin.p0394"
+   ],
+   "area": 672,
+   "frontage": 24,
+   "depth": 28,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0405",
+   "parcels": [
+    "paris.parlatin.p0405"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0407",
+   "parcels": [
+    "paris.parlatin.p0407"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0408",
+   "parcels": [
+    "paris.parlatin.p0408"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0428",
+   "parcels": [
+    "paris.parlatin.p0428"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0445",
+   "parcels": [
+    "paris.parlatin.p0445"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0449",
+   "parcels": [
+    "paris.parlatin.p0449"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0464",
+   "parcels": [
+    "paris.parlatin.p0464"
+   ],
+   "area": 500,
+   "frontage": 25,
+   "depth": 20,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0473",
+   "parcels": [
+    "paris.parlatin.p0473"
+   ],
+   "area": 462,
+   "frontage": 22,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0483",
+   "parcels": [
+    "paris.parlatin.p0483"
+   ],
+   "area": 459,
+   "frontage": 27,
+   "depth": 17,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0492",
+   "parcels": [
+    "paris.parlatin.p0492"
+   ],
+   "area": 576,
+   "frontage": 24,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0513",
+   "parcels": [
+    "paris.parlatin.p0513"
+   ],
+   "area": 462,
+   "frontage": 22,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0518",
+   "parcels": [
+    "paris.parlatin.p0518"
+   ],
+   "area": 464,
+   "frontage": 16,
+   "depth": 29,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0519",
+   "parcels": [
+    "paris.parlatin.p0519"
+   ],
+   "area": 522,
+   "frontage": 29,
+   "depth": 18,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0521",
+   "parcels": [
+    "paris.parlatin.p0521"
+   ],
+   "area": 315,
+   "frontage": 15,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0524",
+   "parcels": [
+    "paris.parlatin.p0524"
+   ],
+   "area": 456,
+   "frontage": 19,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0530",
+   "parcels": [
+    "paris.parlatin.p0530"
+   ],
+   "area": 690,
+   "frontage": 30,
+   "depth": 23,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0540",
+   "parcels": [
+    "paris.parlatin.p0540"
+   ],
+   "area": 621,
+   "frontage": 23,
+   "depth": 27,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0543",
+   "parcels": [
+    "paris.parlatin.p0543"
+   ],
+   "area": 525,
+   "frontage": 25,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0544",
+   "parcels": [
+    "paris.parlatin.p0544"
+   ],
+   "area": 504,
+   "frontage": 24,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0545",
+   "parcels": [
+    "paris.parlatin.p0545"
+   ],
+   "area": 418,
+   "frontage": 19,
+   "depth": 22,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0551",
+   "parcels": [
+    "paris.parlatin.p0551"
+   ],
+   "area": 588,
+   "frontage": 28,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0566",
+   "parcels": [
+    "paris.parlatin.p0566"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0574",
+   "parcels": [
+    "paris.parlatin.p0574"
+   ],
+   "area": 462,
+   "frontage": 21,
+   "depth": 22,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0590",
+   "parcels": [
+    "paris.parlatin.p0590"
+   ],
+   "area": 648,
+   "frontage": 27,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0595",
+   "parcels": [
+    "paris.parlatin.p0595"
+   ],
+   "area": 540,
+   "frontage": 18,
+   "depth": 30,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0597",
+   "parcels": [
+    "paris.parlatin.p0597"
+   ],
+   "area": 396,
+   "frontage": 22,
+   "depth": 18,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0605",
+   "parcels": [
+    "paris.parlatin.p0605"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0611",
+   "parcels": [
+    "paris.parlatin.p0611"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0612",
+   "parcels": [
+    "paris.parlatin.p0612"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0613",
+   "parcels": [
+    "paris.parlatin.p0613"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0614",
+   "parcels": [
+    "paris.parlatin.p0614"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0615",
+   "parcels": [
+    "paris.parlatin.p0615"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0624",
+   "parcels": [
+    "paris.parlatin.p0624"
+   ],
+   "area": 460,
+   "frontage": 20,
+   "depth": 23,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0642",
+   "parcels": [
+    "paris.parlatin.p0642"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0646",
+   "parcels": [
+    "paris.parlatin.p0646"
+   ],
+   "area": 330,
+   "frontage": 15,
+   "depth": 22,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0647",
+   "parcels": [
+    "paris.parlatin.p0647"
+   ],
+   "area": 506,
+   "frontage": 23,
+   "depth": 22,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0665",
+   "parcels": [
+    "paris.parlatin.p0665"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0666",
+   "parcels": [
+    "paris.parlatin.p0666"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0678",
+   "parcels": [
+    "paris.parlatin.p0678"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0684",
+   "parcels": [
+    "paris.parlatin.p0684"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0693",
+   "parcels": [
+    "paris.parlatin.p0693"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0707",
+   "parcels": [
+    "paris.parlatin.p0707"
+   ],
+   "area": 493,
+   "frontage": 29,
+   "depth": 17,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0711",
+   "parcels": [
+    "paris.parlatin.p0711"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0712",
+   "parcels": [
+    "paris.parlatin.p0712"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0716",
+   "parcels": [
+    "paris.parlatin.p0716"
+   ],
+   "area": 437,
+   "frontage": 19,
+   "depth": 23,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0720",
+   "parcels": [
+    "paris.parlatin.p0720"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0735",
+   "parcels": [
+    "paris.parlatin.p0735"
+   ],
+   "area": 576,
+   "frontage": 24,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0741",
+   "parcels": [
+    "paris.parlatin.p0741"
+   ],
+   "area": 432,
+   "frontage": 24,
+   "depth": 18,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parlatin.p0742",
+   "parcels": [
+    "paris.parlatin.p0742"
+   ],
+   "area": 306,
+   "frontage": 17,
+   "depth": 18,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0030",
+   "parcels": [
+    "paris.parmarais.p0030"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0035",
+   "parcels": [
+    "paris.parmarais.p0035"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0037",
+   "parcels": [
+    "paris.parmarais.p0037"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0046",
+   "parcels": [
+    "paris.parmarais.p0046"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0051",
+   "parcels": [
+    "paris.parmarais.p0051"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0053",
+   "parcels": [
+    "paris.parmarais.p0053"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0057",
+   "parcels": [
+    "paris.parmarais.p0057"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0060",
+   "parcels": [
+    "paris.parmarais.p0060"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0099",
+   "parcels": [
+    "paris.parmarais.p0099"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0117",
+   "parcels": [
+    "paris.parmarais.p0117"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0144",
+   "parcels": [
+    "paris.parmarais.p0144"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0168",
+   "parcels": [
+    "paris.parmarais.p0168"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0171",
+   "parcels": [
+    "paris.parmarais.p0171"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0172",
+   "parcels": [
+    "paris.parmarais.p0172"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0173",
+   "parcels": [
+    "paris.parmarais.p0173"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0174",
+   "parcels": [
+    "paris.parmarais.p0174"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0219",
+   "parcels": [
+    "paris.parmarais.p0219"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0243",
+   "parcels": [
+    "paris.parmarais.p0243"
+   ],
+   "area": 247,
+   "frontage": 13,
+   "depth": 19,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0244",
+   "parcels": [
+    "paris.parmarais.p0244"
+   ],
+   "area": 399,
+   "frontage": 19,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0245",
+   "parcels": [
+    "paris.parmarais.p0245"
+   ],
+   "area": 315,
+   "frontage": 15,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0246",
+   "parcels": [
+    "paris.parmarais.p0246"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0251",
+   "parcels": [
+    "paris.parmarais.p0251"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0253",
+   "parcels": [
+    "paris.parmarais.p0253"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0255",
+   "parcels": [
+    "paris.parmarais.p0255"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0276",
+   "parcels": [
+    "paris.parmarais.p0276"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0279",
+   "parcels": [
+    "paris.parmarais.p0279"
+   ],
+   "area": 280,
+   "frontage": 20,
+   "depth": 14,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0282",
+   "parcels": [
+    "paris.parmarais.p0282"
+   ],
+   "area": 238,
+   "frontage": 14,
+   "depth": 17,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0293",
+   "parcels": [
+    "paris.parmarais.p0293"
+   ],
+   "area": 266,
+   "frontage": 14,
+   "depth": 19,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0296",
+   "parcels": [
+    "paris.parmarais.p0296"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0315",
+   "parcels": [
+    "paris.parmarais.p0315"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0317",
+   "parcels": [
+    "paris.parmarais.p0317"
+   ],
+   "area": 247,
+   "frontage": 19,
+   "depth": 13,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0352",
+   "parcels": [
+    "paris.parmarais.p0352"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0396",
+   "parcels": [
+    "paris.parmarais.p0396"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0415",
+   "parcels": [
+    "paris.parmarais.p0415"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0434",
+   "parcels": [
+    "paris.parmarais.p0434"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0435",
+   "parcels": [
+    "paris.parmarais.p0435"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0459",
+   "parcels": [
+    "paris.parmarais.p0459"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0469",
+   "parcels": [
+    "paris.parmarais.p0469"
+   ],
+   "area": 320,
+   "frontage": 20,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0470",
+   "parcels": [
+    "paris.parmarais.p0470"
+   ],
+   "area": 506,
+   "frontage": 22,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0477",
+   "parcels": [
+    "paris.parmarais.p0477"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0484",
+   "parcels": [
+    "paris.parmarais.p0484"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0486",
+   "parcels": [
+    "paris.parmarais.p0486"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0490",
+   "parcels": [
+    "paris.parmarais.p0490"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0493",
+   "parcels": [
+    "paris.parmarais.p0493"
+   ],
+   "area": 315,
+   "frontage": 15,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0494",
+   "parcels": [
+    "paris.parmarais.p0494"
+   ],
+   "area": 308,
+   "frontage": 14,
+   "depth": 22,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0495",
+   "parcels": [
+    "paris.parmarais.p0495"
+   ],
+   "area": 242,
+   "frontage": 11,
+   "depth": 22,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0497",
+   "parcels": [
+    "paris.parmarais.p0497"
+   ],
+   "area": 256,
+   "frontage": 16,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0506",
+   "parcels": [
+    "paris.parmarais.p0506"
+   ],
+   "area": 357,
+   "frontage": 17,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0509",
+   "parcels": [
+    "paris.parmarais.p0509"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0517",
+   "parcels": [
+    "paris.parmarais.p0517"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0526",
+   "parcels": [
+    "paris.parmarais.p0526"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0536",
+   "parcels": [
+    "paris.parmarais.p0536"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0537",
+   "parcels": [
+    "paris.parmarais.p0537"
+   ],
+   "area": 437,
+   "frontage": 19,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0545",
+   "parcels": [
+    "paris.parmarais.p0545"
+   ],
+   "area": 286,
+   "frontage": 13,
+   "depth": 22,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0548",
+   "parcels": [
+    "paris.parmarais.p0548"
+   ],
+   "area": 323,
+   "frontage": 17,
+   "depth": 19,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0550",
+   "parcels": [
+    "paris.parmarais.p0550"
+   ],
+   "area": 224,
+   "frontage": 14,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0551",
+   "parcels": [
+    "paris.parmarais.p0551"
+   ],
+   "area": 256,
+   "frontage": 16,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0552",
+   "parcels": [
+    "paris.parmarais.p0552"
+   ],
+   "area": 396,
+   "frontage": 22,
+   "depth": 18,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0554",
+   "parcels": [
+    "paris.parmarais.p0554"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0556",
+   "parcels": [
+    "paris.parmarais.p0556"
+   ],
+   "area": 266,
+   "frontage": 14,
+   "depth": 19,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0563",
+   "parcels": [
+    "paris.parmarais.p0563"
+   ],
+   "area": 285,
+   "frontage": 19,
+   "depth": 15,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0564",
+   "parcels": [
+    "paris.parmarais.p0564"
+   ],
+   "area": 336,
+   "frontage": 21,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0566",
+   "parcels": [
+    "paris.parmarais.p0566"
+   ],
+   "area": 462,
+   "frontage": 21,
+   "depth": 22,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0569",
+   "parcels": [
+    "paris.parmarais.p0569"
+   ],
+   "area": 255,
+   "frontage": 15,
+   "depth": 17,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0570",
+   "parcels": [
+    "paris.parmarais.p0570"
+   ],
+   "area": 260,
+   "frontage": 13,
+   "depth": 20,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0571",
+   "parcels": [
+    "paris.parmarais.p0571"
+   ],
+   "area": 300,
+   "frontage": 15,
+   "depth": 20,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0575",
+   "parcels": [
+    "paris.parmarais.p0575"
+   ],
+   "area": 440,
+   "frontage": 22,
+   "depth": 20,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0576",
+   "parcels": [
+    "paris.parmarais.p0576"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0584",
+   "parcels": [
+    "paris.parmarais.p0584"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0585",
+   "parcels": [
+    "paris.parmarais.p0585"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0587",
+   "parcels": [
+    "paris.parmarais.p0587"
+   ],
+   "area": 432,
+   "frontage": 18,
+   "depth": 24,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0589",
+   "parcels": [
+    "paris.parmarais.p0589"
+   ],
+   "area": 280,
+   "frontage": 20,
+   "depth": 14,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0590",
+   "parcels": [
+    "paris.parmarais.p0590"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0615",
+   "parcels": [
+    "paris.parmarais.p0615"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0616",
+   "parcels": [
+    "paris.parmarais.p0616"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0618",
+   "parcels": [
+    "paris.parmarais.p0618"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0622",
+   "parcels": [
+    "paris.parmarais.p0622"
+   ],
+   "area": 288,
+   "frontage": 18,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0624",
+   "parcels": [
+    "paris.parmarais.p0624"
+   ],
+   "area": 224,
+   "frontage": 16,
+   "depth": 14,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0650",
+   "parcels": [
+    "paris.parmarais.p0650"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0652",
+   "parcels": [
+    "paris.parmarais.p0652"
+   ],
+   "area": 456,
+   "frontage": 24,
+   "depth": 19,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0660",
+   "parcels": [
+    "paris.parmarais.p0660"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0671",
+   "parcels": [
+    "paris.parmarais.p0671"
+   ],
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0672",
+   "parcels": [
+    "paris.parmarais.p0672"
+   ],
+   "area": 256,
+   "frontage": 16,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0679",
+   "parcels": [
+    "paris.parmarais.p0679"
+   ],
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0683",
+   "parcels": [
+    "paris.parmarais.p0683"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0684",
+   "parcels": [
+    "paris.parmarais.p0684"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0703",
+   "parcels": [
+    "paris.parmarais.p0703"
+   ],
+   "area": 504,
+   "frontage": 24,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0705",
+   "parcels": [
+    "paris.parmarais.p0705"
+   ],
+   "area": 456,
+   "frontage": 19,
+   "depth": 24,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0706",
+   "parcels": [
+    "paris.parmarais.p0706"
+   ],
+   "area": 288,
+   "frontage": 12,
+   "depth": 24,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0712",
+   "parcels": [
+    "paris.parmarais.p0712"
+   ],
+   "area": 255,
+   "frontage": 15,
+   "depth": 17,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0713",
+   "parcels": [
+    "paris.parmarais.p0713"
+   ],
+   "area": 306,
+   "frontage": 18,
+   "depth": 17,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0715",
+   "parcels": [
+    "paris.parmarais.p0715"
+   ],
+   "area": 256,
+   "frontage": 16,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0716",
+   "parcels": [
+    "paris.parmarais.p0716"
+   ],
+   "area": 391,
+   "frontage": 17,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0717",
+   "parcels": [
+    "paris.parmarais.p0717"
+   ],
+   "area": 506,
+   "frontage": 22,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0720",
+   "parcels": [
+    "paris.parmarais.p0720"
+   ],
+   "area": 272,
+   "frontage": 17,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0721",
+   "parcels": [
+    "paris.parmarais.p0721"
+   ],
+   "area": 352,
+   "frontage": 22,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0726",
+   "parcels": [
+    "paris.parmarais.p0726"
+   ],
+   "area": 414,
+   "frontage": 23,
+   "depth": 18,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0728",
+   "parcels": [
+    "paris.parmarais.p0728"
+   ],
+   "area": 288,
+   "frontage": 16,
+   "depth": 18,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0729",
+   "parcels": [
+    "paris.parmarais.p0729"
+   ],
+   "area": 357,
+   "frontage": 17,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0730",
+   "parcels": [
+    "paris.parmarais.p0730"
+   ],
+   "area": 462,
+   "frontage": 22,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parmarais.p0733",
+   "parcels": [
+    "paris.parmarais.p0733"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0080",
+   "parcels": [
+    "paris.parnord.p0080"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0104",
+   "parcels": [
+    "paris.parnord.p0104"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0112",
+   "parcels": [
+    "paris.parnord.p0112"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0189",
+   "parcels": [
+    "paris.parnord.p0189"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0245",
+   "parcels": [
+    "paris.parnord.p0245"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0327",
+   "parcels": [
+    "paris.parnord.p0327"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0337",
+   "parcels": [
+    "paris.parnord.p0337"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0338",
+   "parcels": [
+    "paris.parnord.p0338"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0340",
+   "parcels": [
+    "paris.parnord.p0340"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0341",
+   "parcels": [
+    "paris.parnord.p0341"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0342",
+   "parcels": [
+    "paris.parnord.p0342"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0343",
+   "parcels": [
+    "paris.parnord.p0343"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0344",
+   "parcels": [
+    "paris.parnord.p0344"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0345",
+   "parcels": [
+    "paris.parnord.p0345"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0410",
+   "parcels": [
+    "paris.parnord.p0410"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0430",
+   "parcels": [
+    "paris.parnord.p0430"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0483",
+   "parcels": [
+    "paris.parnord.p0483"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0492",
+   "parcels": [
+    "paris.parnord.p0492"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0560",
+   "parcels": [
+    "paris.parnord.p0560"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0569",
+   "parcels": [
+    "paris.parnord.p0569"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parnord.p0720",
+   "parcels": [
+    "paris.parnord.p0720"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0001",
+   "parcels": [
+    "paris.paropera.p0001"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0002",
+   "parcels": [
+    "paris.paropera.p0002"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0003",
+   "parcels": [
+    "paris.paropera.p0003"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0004",
+   "parcels": [
+    "paris.paropera.p0004"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0005",
+   "parcels": [
+    "paris.paropera.p0005"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0006",
+   "parcels": [
+    "paris.paropera.p0006"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0007",
+   "parcels": [
+    "paris.paropera.p0007"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0011",
+   "parcels": [
+    "paris.paropera.p0011"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0012",
+   "parcels": [
+    "paris.paropera.p0012"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0013",
+   "parcels": [
+    "paris.paropera.p0013"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0014",
+   "parcels": [
+    "paris.paropera.p0014"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0015",
+   "parcels": [
+    "paris.paropera.p0015"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0016",
+   "parcels": [
+    "paris.paropera.p0016"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0017",
+   "parcels": [
+    "paris.paropera.p0017"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0018",
+   "parcels": [
+    "paris.paropera.p0018"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0019",
+   "parcels": [
+    "paris.paropera.p0019"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0020",
+   "parcels": [
+    "paris.paropera.p0020"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0021",
+   "parcels": [
+    "paris.paropera.p0021"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0022",
+   "parcels": [
+    "paris.paropera.p0022"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0436",
+   "parcels": [
+    "paris.paropera.p0436"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0442",
+   "parcels": [
+    "paris.paropera.p0442"
+   ],
+   "area": 462,
+   "frontage": 21,
+   "depth": 22,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0443",
+   "parcels": [
+    "paris.paropera.p0443"
+   ],
+   "area": 624,
+   "frontage": 24,
+   "depth": 26,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0445",
+   "parcels": [
+    "paris.paropera.p0445"
+   ],
+   "area": 667,
+   "frontage": 23,
+   "depth": 29,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0449",
+   "parcels": [
+    "paris.paropera.p0449"
+   ],
+   "area": 462,
+   "frontage": 22,
+   "depth": 21,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0450",
+   "parcels": [
+    "paris.paropera.p0450"
+   ],
+   "area": 420,
+   "frontage": 20,
+   "depth": 21,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0464",
+   "parcels": [
+    "paris.paropera.p0464"
+   ],
+   "area": 494,
+   "frontage": 26,
+   "depth": 19,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0465",
+   "parcels": [
+    "paris.paropera.p0465"
+   ],
+   "area": 448,
+   "frontage": 32,
+   "depth": 14,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0474",
+   "parcels": [
+    "paris.paropera.p0474"
+   ],
+   "area": 528,
+   "frontage": 22,
+   "depth": 24,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0478",
+   "parcels": [
+    "paris.paropera.p0478"
+   ],
+   "area": 594,
+   "frontage": 27,
+   "depth": 22,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0482",
+   "parcels": [
+    "paris.paropera.p0482"
+   ],
+   "area": 575,
+   "frontage": 23,
+   "depth": 25,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0483",
+   "parcels": [
+    "paris.paropera.p0483"
+   ],
+   "area": 450,
+   "frontage": 18,
+   "depth": 25,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0484",
+   "parcels": [
+    "paris.paropera.p0484"
+   ],
+   "area": 506,
+   "frontage": 23,
+   "depth": 22,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0487",
+   "parcels": [
+    "paris.paropera.p0487"
+   ],
+   "area": 650,
+   "frontage": 26,
+   "depth": 25,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0489",
+   "parcels": [
+    "paris.paropera.p0489"
+   ],
+   "area": 448,
+   "frontage": 28,
+   "depth": 16,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0490",
+   "parcels": [
+    "paris.paropera.p0490"
+   ],
+   "area": 644,
+   "frontage": 23,
+   "depth": 28,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0494",
+   "parcels": [
+    "paris.paropera.p0494"
+   ],
+   "area": 672,
+   "frontage": 21,
+   "depth": 32,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0495",
+   "parcels": [
+    "paris.paropera.p0495"
+   ],
+   "area": 640,
+   "frontage": 20,
+   "depth": 32,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0497",
+   "parcels": [
+    "paris.paropera.p0497"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0499",
+   "parcels": [
+    "paris.paropera.p0499"
+   ],
+   "area": 551,
+   "frontage": 29,
+   "depth": 19,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0504",
+   "parcels": [
+    "paris.paropera.p0504"
+   ],
+   "area": 300,
+   "frontage": 15,
+   "depth": 20,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0506",
+   "parcels": [
+    "paris.paropera.p0506"
+   ],
+   "area": 504,
+   "frontage": 24,
+   "depth": 21,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.paropera.p0507",
+   "parcels": [
+    "paris.paropera.p0507"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parplaine.r01",
+   "parcels": [
+    "paris.parplaine.r01"
+   ],
+   "area": 9287,
+   "frontage": 97.1,
+   "depth": 95.7,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r02",
+   "parcels": [
+    "paris.parplaine.r02"
+   ],
+   "area": 7621,
+   "frontage": 79.6,
+   "depth": 95.7,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r03",
+   "parcels": [
+    "paris.parplaine.r03"
+   ],
+   "area": 8563,
+   "frontage": 89.5,
+   "depth": 95.7,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r04",
+   "parcels": [
+    "paris.parplaine.r04"
+   ],
+   "area": 8717,
+   "frontage": 91.1,
+   "depth": 95.7,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r05",
+   "parcels": [
+    "paris.parplaine.r05"
+   ],
+   "area": 8414,
+   "frontage": 87.9,
+   "depth": 95.7,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r06",
+   "parcels": [
+    "paris.parplaine.r06"
+   ],
+   "area": 8646,
+   "frontage": 90.4,
+   "depth": 95.7,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r07",
+   "parcels": [
+    "paris.parplaine.r07"
+   ],
+   "area": 7422,
+   "frontage": 77.6,
+   "depth": 95.7,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r08",
+   "parcels": [
+    "paris.parplaine.r08"
+   ],
+   "area": 8046,
+   "frontage": 102.4,
+   "depth": 78.6,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r09",
+   "parcels": [
+    "paris.parplaine.r09"
+   ],
+   "area": 6260,
+   "frontage": 79.6,
+   "depth": 78.6,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r10",
+   "parcels": [
+    "paris.parplaine.r10"
+   ],
+   "area": 7034,
+   "frontage": 89.5,
+   "depth": 78.6,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r11",
+   "parcels": [
+    "paris.parplaine.r11"
+   ],
+   "area": 7160,
+   "frontage": 91.1,
+   "depth": 78.6,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r12",
+   "parcels": [
+    "paris.parplaine.r12"
+   ],
+   "area": 6911,
+   "frontage": 87.9,
+   "depth": 78.6,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r13",
+   "parcels": [
+    "paris.parplaine.r13"
+   ],
+   "area": 7102,
+   "frontage": 90.4,
+   "depth": 78.6,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parplaine.r14",
+   "parcels": [
+    "paris.parplaine.r14"
+   ],
+   "area": 6096,
+   "frontage": 77.6,
+   "depth": 78.6,
+   "district": "parplaine",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "paris.parseizieme.p0029",
+   "parcels": [
+    "paris.parseizieme.p0029"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "parseizieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseizieme.p0053",
+   "parcels": [
+    "paris.parseizieme.p0053"
+   ],
+   "area": 1320,
+   "frontage": 55,
+   "depth": 24,
+   "district": "parseizieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "paris.parseizieme.p0057",
+   "parcels": [
+    "paris.parseizieme.p0057"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "parseizieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseizieme.p0081",
+   "parcels": [
+    "paris.parseizieme.p0081"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parseizieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseizieme.p0088",
+   "parcels": [
+    "paris.parseizieme.p0088"
+   ],
+   "area": 1350,
+   "frontage": 27,
+   "depth": 50,
+   "district": "parseizieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "paris.parseizieme.p0089",
+   "parcels": [
+    "paris.parseizieme.p0089"
+   ],
+   "area": 1333,
+   "frontage": 43,
+   "depth": 31,
+   "district": "parseizieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "paris.parseizieme.p0093",
+   "parcels": [
+    "paris.parseizieme.p0093"
+   ],
+   "area": 1333,
+   "frontage": 31,
+   "depth": 43,
+   "district": "parseizieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "paris.parseptieme.p0016",
+   "parcels": [
+    "paris.parseptieme.p0016"
+   ],
+   "area": 666,
+   "frontage": 37,
+   "depth": 18,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0031",
+   "parcels": [
+    "paris.parseptieme.p0031"
+   ],
+   "area": 598,
+   "frontage": 23,
+   "depth": 26,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0032",
+   "parcels": [
+    "paris.parseptieme.p0032"
+   ],
+   "area": 532,
+   "frontage": 28,
+   "depth": 19,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0033",
+   "parcels": [
+    "paris.parseptieme.p0033"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0038",
+   "parcels": [
+    "paris.parseptieme.p0038"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0039",
+   "parcels": [
+    "paris.parseptieme.p0039"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0042",
+   "parcels": [
+    "paris.parseptieme.p0042"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0055",
+   "parcels": [
+    "paris.parseptieme.p0055"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0057",
+   "parcels": [
+    "paris.parseptieme.p0057"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0068",
+   "parcels": [
+    "paris.parseptieme.p0068"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0084",
+   "parcels": [
+    "paris.parseptieme.p0084"
+   ],
+   "area": 512,
+   "frontage": 16,
+   "depth": 32,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0096",
+   "parcels": [
+    "paris.parseptieme.p0096"
+   ],
+   "area": 493,
+   "frontage": 17,
+   "depth": 29,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0097",
+   "parcels": [
+    "paris.parseptieme.p0097"
+   ],
+   "area": 380,
+   "frontage": 20,
+   "depth": 19,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0110",
+   "parcels": [
+    "paris.parseptieme.p0110"
+   ],
+   "area": 580,
+   "frontage": 20,
+   "depth": 29,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0111",
+   "parcels": [
+    "paris.parseptieme.p0111"
+   ],
+   "area": 580,
+   "frontage": 20,
+   "depth": 29,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0116",
+   "parcels": [
+    "paris.parseptieme.p0116"
+   ],
+   "area": 391,
+   "frontage": 23,
+   "depth": 17,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0123",
+   "parcels": [
+    "paris.parseptieme.p0123"
+   ],
+   "area": 700,
+   "frontage": 25,
+   "depth": 28,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0126",
+   "parcels": [
+    "paris.parseptieme.p0126"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0150",
+   "parcels": [
+    "paris.parseptieme.p0150"
+   ],
+   "area": 198,
+   "frontage": 11,
+   "depth": 18,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0161",
+   "parcels": [
+    "paris.parseptieme.p0161"
+   ],
+   "area": 256,
+   "frontage": 16,
+   "depth": 16,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parseptieme.p0174",
+   "parcels": [
+    "paris.parseptieme.p0174"
+   ],
+   "area": 522,
+   "frontage": 18,
+   "depth": 29,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0003",
+   "parcels": [
+    "paris.parsud.p0003"
+   ],
+   "area": 240,
+   "frontage": 16,
+   "depth": 15,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0009",
+   "parcels": [
+    "paris.parsud.p0009"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0034",
+   "parcels": [
+    "paris.parsud.p0034"
+   ],
+   "area": 1482,
+   "frontage": 39,
+   "depth": 38,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "paris.parsud.p0037",
+   "parcels": [
+    "paris.parsud.p0037"
+   ],
+   "area": 225,
+   "frontage": 25,
+   "depth": 9,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0045",
+   "parcels": [
+    "paris.parsud.p0045"
+   ],
+   "area": 1612,
+   "frontage": 52,
+   "depth": 31,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "paris.parsud.p0046",
+   "parcels": [
+    "paris.parsud.p0046"
+   ],
+   "area": 408,
+   "frontage": 34,
+   "depth": 12,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0057",
+   "parcels": [
+    "paris.parsud.p0057"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0058",
+   "parcels": [
+    "paris.parsud.p0058"
+   ],
+   "area": 1591,
+   "frontage": 43,
+   "depth": 37,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "paris.parsud.p0083",
+   "parcels": [
+    "paris.parsud.p0083"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0088",
+   "parcels": [
+    "paris.parsud.p0088"
+   ],
+   "area": 360,
+   "frontage": 18,
+   "depth": 20,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0098",
+   "parcels": [
+    "paris.parsud.p0098"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0109",
+   "parcels": [
+    "paris.parsud.p0109"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0111",
+   "parcels": [
+    "paris.parsud.p0111"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0143",
+   "parcels": [
+    "paris.parsud.p0143"
+   ],
+   "area": 672,
+   "frontage": 24,
+   "depth": 28,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0163",
+   "parcels": [
+    "paris.parsud.p0163"
+   ],
+   "area": 434,
+   "frontage": 31,
+   "depth": 14,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0177",
+   "parcels": [
+    "paris.parsud.p0177"
+   ],
+   "area": 576,
+   "frontage": 24,
+   "depth": 24,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0185",
+   "parcels": [
+    "paris.parsud.p0185"
+   ],
+   "area": 228,
+   "frontage": 19,
+   "depth": 12,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0195",
+   "parcels": [
+    "paris.parsud.p0195"
+   ],
+   "area": 323,
+   "frontage": 19,
+   "depth": 17,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0254",
+   "parcels": [
+    "paris.parsud.p0254"
+   ],
+   "area": 361,
+   "frontage": 19,
+   "depth": 19,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0267",
+   "parcels": [
+    "paris.parsud.p0267"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0272",
+   "parcels": [
+    "paris.parsud.p0272"
+   ],
+   "area": 266,
+   "frontage": 19,
+   "depth": 14,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0292",
+   "parcels": [
+    "paris.parsud.p0292"
+   ],
+   "area": 456,
+   "frontage": 19,
+   "depth": 24,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0308",
+   "parcels": [
+    "paris.parsud.p0308"
+   ],
+   "area": 294,
+   "frontage": 21,
+   "depth": 14,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0334",
+   "parcels": [
+    "paris.parsud.p0334"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0345",
+   "parcels": [
+    "paris.parsud.p0345"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0403",
+   "parcels": [
+    "paris.parsud.p0403"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0456",
+   "parcels": [
+    "paris.parsud.p0456"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.p0463",
+   "parcels": [
+    "paris.parsud.p0463"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "paris.parsud.r27",
+   "parcels": [
+    "paris.parsud.r27"
+   ],
+   "area": 7711,
+   "frontage": 79.6,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r28",
+   "parcels": [
+    "paris.parsud.r28"
+   ],
+   "area": 7590,
+   "frontage": 78.4,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r29",
+   "parcels": [
+    "paris.parsud.r29"
+   ],
+   "area": 8664,
+   "frontage": 89.5,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r30",
+   "parcels": [
+    "paris.parsud.r30"
+   ],
+   "area": 9037,
+   "frontage": 93.3,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r31",
+   "parcels": [
+    "paris.parsud.r31"
+   ],
+   "area": 10074,
+   "frontage": 104.1,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r32",
+   "parcels": [
+    "paris.parsud.r32"
+   ],
+   "area": 7154,
+   "frontage": 73.9,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r33",
+   "parcels": [
+    "paris.parsud.r33"
+   ],
+   "area": 8826,
+   "frontage": 91.2,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r34",
+   "parcels": [
+    "paris.parsud.r34"
+   ],
+   "area": 9535,
+   "frontage": 98.5,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r35",
+   "parcels": [
+    "paris.parsud.r35"
+   ],
+   "area": 6787,
+   "frontage": 70.1,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r36",
+   "parcels": [
+    "paris.parsud.r36"
+   ],
+   "area": 9911,
+   "frontage": 102.4,
+   "depth": 96.8,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r37",
+   "parcels": [
+    "paris.parsud.r37"
+   ],
+   "area": 9006,
+   "frontage": 97.5,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r38",
+   "parcels": [
+    "paris.parsud.r38"
+   ],
+   "area": 7241,
+   "frontage": 78.4,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r39",
+   "parcels": [
+    "paris.parsud.r39"
+   ],
+   "area": 7396,
+   "frontage": 80.1,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r40",
+   "parcels": [
+    "paris.parsud.r40"
+   ],
+   "area": 8621,
+   "frontage": 93.3,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r41",
+   "parcels": [
+    "paris.parsud.r41"
+   ],
+   "area": 9610,
+   "frontage": 104.1,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r42",
+   "parcels": [
+    "paris.parsud.r42"
+   ],
+   "area": 6824,
+   "frontage": 73.9,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r43",
+   "parcels": [
+    "paris.parsud.r43"
+   ],
+   "area": 8420,
+   "frontage": 91.2,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r44",
+   "parcels": [
+    "paris.parsud.r44"
+   ],
+   "area": 9096,
+   "frontage": 98.5,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r45",
+   "parcels": [
+    "paris.parsud.r45"
+   ],
+   "area": 7356,
+   "frontage": 79.6,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "paris.parsud.r46",
+   "parcels": [
+    "paris.parsud.r46"
+   ],
+   "area": 9455,
+   "frontage": 102.4,
+   "depth": 92.4,
+   "district": "parsud",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "set:paris.parlatin.p0026+paris.parlatin.p0027",
+   "parcels": [
+    "paris.parlatin.p0026",
+    "paris.parlatin.p0027"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0027+paris.parlatin.p0028",
+   "parcels": [
+    "paris.parlatin.p0027",
+    "paris.parlatin.p0028"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0092+paris.parlatin.p0098",
+   "parcels": [
+    "paris.parlatin.p0092",
+    "paris.parlatin.p0098"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0295+paris.parlatin.p0296",
+   "parcels": [
+    "paris.parlatin.p0295",
+    "paris.parlatin.p0296"
+   ],
+   "area": 744,
+   "frontage": 31,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0296+paris.parlatin.p0297",
+   "parcels": [
+    "paris.parlatin.p0296",
+    "paris.parlatin.p0297"
+   ],
+   "area": 888,
+   "frontage": 37,
+   "depth": 24,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0299+paris.parlatin.p0300",
+   "parcels": [
+    "paris.parlatin.p0299",
+    "paris.parlatin.p0300"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0300+paris.parlatin.p0301",
+   "parcels": [
+    "paris.parlatin.p0300",
+    "paris.parlatin.p0301"
+   ],
+   "area": 350,
+   "frontage": 35,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0301+paris.parlatin.p0302",
+   "parcels": [
+    "paris.parlatin.p0301",
+    "paris.parlatin.p0302"
+   ],
+   "area": 350,
+   "frontage": 35,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0543+paris.parlatin.p0544",
+   "parcels": [
+    "paris.parlatin.p0543",
+    "paris.parlatin.p0544"
+   ],
+   "area": 1029,
+   "frontage": 49,
+   "depth": 21,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0611+paris.parlatin.p0612",
+   "parcels": [
+    "paris.parlatin.p0611",
+    "paris.parlatin.p0612"
+   ],
+   "area": 490,
+   "frontage": 49,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0612+paris.parlatin.p0613",
+   "parcels": [
+    "paris.parlatin.p0612",
+    "paris.parlatin.p0613"
+   ],
+   "area": 390,
+   "frontage": 39,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0613+paris.parlatin.p0614",
+   "parcels": [
+    "paris.parlatin.p0613",
+    "paris.parlatin.p0614"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0614+paris.parlatin.p0615",
+   "parcels": [
+    "paris.parlatin.p0614",
+    "paris.parlatin.p0615"
+   ],
+   "area": 390,
+   "frontage": 39,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0646+paris.parlatin.p0647",
+   "parcels": [
+    "paris.parlatin.p0646",
+    "paris.parlatin.p0647"
+   ],
+   "area": 836,
+   "frontage": 38,
+   "depth": 22,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parlatin.p0665+paris.parlatin.p0666",
+   "parcels": [
+    "paris.parlatin.p0665",
+    "paris.parlatin.p0666"
+   ],
+   "area": 450,
+   "frontage": 45,
+   "depth": 10,
+   "district": "parlatin",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0117+paris.parmarais.p0144",
+   "parcels": [
+    "paris.parmarais.p0117",
+    "paris.parmarais.p0144"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0173+paris.parmarais.p0174",
+   "parcels": [
+    "paris.parmarais.p0173",
+    "paris.parmarais.p0174"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0244+paris.parmarais.p0245",
+   "parcels": [
+    "paris.parmarais.p0244",
+    "paris.parmarais.p0245"
+   ],
+   "area": 714,
+   "frontage": 34,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0494+paris.parmarais.p0495",
+   "parcels": [
+    "paris.parmarais.p0494",
+    "paris.parmarais.p0495"
+   ],
+   "area": 550,
+   "frontage": 25,
+   "depth": 22,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0536+paris.parmarais.p0537",
+   "parcels": [
+    "paris.parmarais.p0536",
+    "paris.parmarais.p0537"
+   ],
+   "area": 920,
+   "frontage": 40,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0550+paris.parmarais.p0551",
+   "parcels": [
+    "paris.parmarais.p0550",
+    "paris.parmarais.p0551"
+   ],
+   "area": 480,
+   "frontage": 30,
+   "depth": 16,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0570+paris.parmarais.p0571",
+   "parcels": [
+    "paris.parmarais.p0570",
+    "paris.parmarais.p0571"
+   ],
+   "area": 560,
+   "frontage": 28,
+   "depth": 20,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0589+paris.parmarais.p0590",
+   "parcels": [
+    "paris.parmarais.p0589",
+    "paris.parmarais.p0590"
+   ],
+   "area": 532,
+   "frontage": 38,
+   "depth": 14,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0683+paris.parmarais.p0684",
+   "parcels": [
+    "paris.parmarais.p0683",
+    "paris.parmarais.p0684"
+   ],
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0705+paris.parmarais.p0706",
+   "parcels": [
+    "paris.parmarais.p0705",
+    "paris.parmarais.p0706"
+   ],
+   "area": 744,
+   "frontage": 31,
+   "depth": 24,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0712+paris.parmarais.p0713",
+   "parcels": [
+    "paris.parmarais.p0712",
+    "paris.parmarais.p0713"
+   ],
+   "area": 561,
+   "frontage": 33,
+   "depth": 17,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0716+paris.parmarais.p0717",
+   "parcels": [
+    "paris.parmarais.p0716",
+    "paris.parmarais.p0717"
+   ],
+   "area": 897,
+   "frontage": 39,
+   "depth": 23,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parmarais.p0729+paris.parmarais.p0730",
+   "parcels": [
+    "paris.parmarais.p0729",
+    "paris.parmarais.p0730"
+   ],
+   "area": 819,
+   "frontage": 39,
+   "depth": 21,
+   "district": "parmarais",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parnord.p0337+paris.parnord.p0338",
+   "parcels": [
+    "paris.parnord.p0337",
+    "paris.parnord.p0338"
+   ],
+   "area": 572,
+   "frontage": 52,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parnord.p0340+paris.parnord.p0341",
+   "parcels": [
+    "paris.parnord.p0340",
+    "paris.parnord.p0341"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parnord.p0342+paris.parnord.p0343",
+   "parcels": [
+    "paris.parnord.p0342",
+    "paris.parnord.p0343"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parnord.p0343+paris.parnord.p0344",
+   "parcels": [
+    "paris.parnord.p0343",
+    "paris.parnord.p0344"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parnord.p0344+paris.parnord.p0345",
+   "parcels": [
+    "paris.parnord.p0344",
+    "paris.parnord.p0345"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "parnord",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0001+paris.paropera.p0002",
+   "parcels": [
+    "paris.paropera.p0001",
+    "paris.paropera.p0002"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0003+paris.paropera.p0004",
+   "parcels": [
+    "paris.paropera.p0003",
+    "paris.paropera.p0004"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0005+paris.paropera.p0006",
+   "parcels": [
+    "paris.paropera.p0005",
+    "paris.paropera.p0006"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0011+paris.paropera.p0012",
+   "parcels": [
+    "paris.paropera.p0011",
+    "paris.paropera.p0012"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0013+paris.paropera.p0014",
+   "parcels": [
+    "paris.paropera.p0013",
+    "paris.paropera.p0014"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0016+paris.paropera.p0017",
+   "parcels": [
+    "paris.paropera.p0016",
+    "paris.paropera.p0017"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0018+paris.paropera.p0019",
+   "parcels": [
+    "paris.paropera.p0018",
+    "paris.paropera.p0019"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0020+paris.paropera.p0021",
+   "parcels": [
+    "paris.paropera.p0020",
+    "paris.paropera.p0021"
+   ],
+   "area": 583,
+   "frontage": 53,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0021+paris.paropera.p0022",
+   "parcels": [
+    "paris.paropera.p0021",
+    "paris.paropera.p0022"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0482+paris.paropera.p0483",
+   "parcels": [
+    "paris.paropera.p0482",
+    "paris.paropera.p0483"
+   ],
+   "area": 1025,
+   "frontage": 41,
+   "depth": 25,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.paropera.p0494+paris.paropera.p0495",
+   "parcels": [
+    "paris.paropera.p0494",
+    "paris.paropera.p0495"
+   ],
+   "area": 1312,
+   "frontage": 41,
+   "depth": 32,
+   "district": "paropera",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parseptieme.p0038+paris.parseptieme.p0039",
+   "parcels": [
+    "paris.parseptieme.p0038",
+    "paris.parseptieme.p0039"
+   ],
+   "area": 390,
+   "frontage": 39,
+   "depth": 10,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parseptieme.p0057+paris.parseptieme.p0068",
+   "parcels": [
+    "paris.parseptieme.p0057",
+    "paris.parseptieme.p0068"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parseptieme.p0110+paris.parseptieme.p0111",
+   "parcels": [
+    "paris.parseptieme.p0110",
+    "paris.parseptieme.p0111"
+   ],
+   "area": 1160,
+   "frontage": 40,
+   "depth": 29,
+   "district": "parseptieme",
+   "zone": null,
+   "heightCap": 37,
+   "kind": "set"
+  },
+  {
+   "id": "set:paris.parsud.p0403+paris.parsud.p0456",
+   "parcels": [
+    "paris.parsud.p0403",
+    "paris.parsud.p0456"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "parsud",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  }
+ ]
+}
