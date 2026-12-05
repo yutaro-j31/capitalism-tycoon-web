@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-05T15:06:18.880Z",
+ "when": "2026-12-05T15:08:52.917Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "9ddf3be91e7b2d40559eaa90e4b6cf1c001f29dd8004fa8a98c78eb6695fb813",
  "results": [
@@ -535,6 +535,65 @@
     "keyInDoc": true,
     "repoSha": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
     "attachedSha": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
+   }
+  },
+  {
+   "id": "H08",
+   "name": "会社消滅：工事中の現場は地図に残り（所有者なし・止まった工事）、区画は60週後も他の用地に使われない。竣工物件の会社が消えた場合は本編の扱い（物件の残存）どおりに描画。論理保留だけでなく CityMap の実体と画像で確認、解体はしない",
+   "status": "成功",
+   "detail": {
+    "construction": {
+     "before": {
+      "pid": "tokyo.tama.p0273",
+      "phase": "build",
+      "owner": "rev85.co:C30",
+      "progress": 0.1449275362318841,
+      "kind": "resi",
+      "buildingId": "B:tokyo.tama.p0273:1",
+      "stage": null,
+      "cause": "rev85-snapshot"
+     },
+     "after": {
+      "pid": "tokyo.tama.p0273",
+      "phase": "halt",
+      "owner": null,
+      "progress": 0.1449275362318841,
+      "kind": "resi",
+      "buildingId": "B:tokyo.tama.p0273:1",
+      "stage": null,
+      "cause": "company-gone-building-stands"
+     },
+     "after60w": {
+      "pid": "tokyo.tama.p0273",
+      "phase": "halt",
+      "owner": null,
+      "progress": 0.1449275362318841,
+      "kind": "resi",
+      "buildingId": "B:tokyo.tama.p0273:1",
+      "stage": null,
+      "cause": "company-gone-building-stands"
+     },
+     "parcels": [
+      "tokyo.tama.p0273"
+     ],
+     "reusedBy": []
+    },
+    "completed": {
+     "prop": "D2",
+     "before": null,
+     "after": null,
+     "gameAfter": {
+      "own": "C36"
+     }
+    },
+    "held": [
+     [
+      "site:Ltyo1",
+      "quarantine",
+      "company-gone-building-stands"
+     ]
+    ],
+    "harness": "他社の devBuy/devStart/delist（本編関数）"
    }
   }
  ],
@@ -4918,6 +4977,73 @@
    "keyInDoc": true,
    "repoSha": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
    "attachedSha": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
+  },
+  "h08": {
+   "mk": [
+    {
+     "co": "C30",
+     "site": "Ltyo1",
+     "r": "ok",
+     "devId": 1
+    },
+    {
+     "co": "C36",
+     "site": "Ltyo0",
+     "r": "ok",
+     "devId": 2
+    }
+   ],
+   "st": [
+    "build:resi",
+    "build:resi"
+   ],
+   "A0": {
+    "pid": "tokyo.tama.p0273",
+    "phase": "build",
+    "owner": "rev85.co:C30",
+    "progress": 0.1449275362318841,
+    "kind": "resi",
+    "buildingId": "B:tokyo.tama.p0273:1",
+    "stage": null,
+    "cause": "rev85-snapshot"
+   },
+   "A1": {
+    "pid": "tokyo.tama.p0273",
+    "phase": "halt",
+    "owner": null,
+    "progress": 0.1449275362318841,
+    "kind": "resi",
+    "buildingId": "B:tokyo.tama.p0273:1",
+    "stage": null,
+    "cause": "company-gone-building-stands"
+   },
+   "A2": {
+    "pid": "tokyo.tama.p0273",
+    "phase": "halt",
+    "owner": null,
+    "progress": 0.1449275362318841,
+    "kind": "resi",
+    "buildingId": "B:tokyo.tama.p0273:1",
+    "stage": null,
+    "cause": "company-gone-building-stands"
+   },
+   "B0": null,
+   "B1": null,
+   "prop": "D2",
+   "propAfter": {
+    "own": "C36"
+   },
+   "pidsA": [
+    "tokyo.tama.p0273"
+   ],
+   "reuse": [],
+   "held": [
+    [
+     "site:Ltyo1",
+     "quarantine",
+     "company-gone-building-stands"
+    ]
+   ]
   }
  }
 }
