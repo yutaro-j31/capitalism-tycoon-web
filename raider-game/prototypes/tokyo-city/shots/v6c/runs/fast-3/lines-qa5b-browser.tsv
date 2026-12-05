@@ -1,0 +1,31 @@
+18.301	B206a 成功 対照の前提：通常UI経路を2回（別コンテキスト）実行して状態ハッシュが全手順で一致（非決定的な項目がない） — {"steps":87,"differingSteps":0,"differingFields":[],"excluded":["ui（画面の状態：タブ・選択・表示設定。経済ではない）"]}
+313.169	B206-EQ1 成功 通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ1） — {"steps":177,"mismatches":0,"partsDiff":[],"week":[167,167],"rs":[421584247,421584247],"cas
+459.149	B206-EQ2 成功 通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ2） — {"steps":87,"mismatches":0,"partsDiff":[],"week":[81,81],"rs":[519956245,519956245],"cash":
+459.149	B206-EQ3 未確認 直接経営の開発会社を使った通常UIと地図の対照 — rev85 は操作のたびに recomputeCtrl で支配を計算し直すため、ハーネスで支配下にした会社は次の操作で元に戻る。自然な経路（株式取得・TOB）で直接経営の開発会社を作る長い手順は今回組めていない。会社を主体にした1回の要求（権
+469.572	A05b 成功 候補の区画はすべて地図上の敷地（道路・水面・線路ではない）で、施設・所有者のある建物ではなく、道路に面している。東京の基準 第1層 60・第2層 25・第3層 47・計 132（OD5E-02）、未知の層 0、候補 ID の重複 0。候補間の区画の重複は、仕様上の別案（第 1 層の set・第 2 層の
+495.761	B101 成功 地図のタップで用地取得（権利調査あり／なし）：本編の devbuy と同じ処理で取得され、地図は本編の状態から描き直される（通常UIとの状態一致は B206-EQ1） — {"taps":[true,true],"devp":[[1,"P","dd","Ltyo0",0,22.96],[2,"P","l
+499.709	B109 成功 地図の「1週進める」1回で本編の週が1回だけ進む（二重タップは1回、古い週の表示からの要求は拒否） — {"w0":0,"w1":1,"w2":2,"w3":2,"doubleTap":[true,true,true],"stale":{"ok":false,"code":"week-mismatch"
+513.109	B102 成功 計画・プレビュー・取消で本編の状態は変わらない（容積の選択肢は本編と同じ 90%既定・60・80・100%） — {"okFn":true,"sameHash":true,"rs":[973171610,973171610],"preview":{"txt":"状態\n保有・着工可能\n用途地域\n住宅
+526.091	B104 成功 地図から統合：本編 devmerge の条件・手数料（土地代の1%）・資金の動きがそのまま、非隣接の用地は地図でグループ表示（1区画にしない） — {"merged":{"devId":1,"absorbedId":2,"fee":0.3,"area":6016},"cashDelta":0.3,"de
+527.772	B103 成功 着工の拒否：存在しない案件・用途地域に合わない用途・本編にない容積・QA 操作は本編も地図も変えない（資金不足は B103b） — {"sameHash":true,"badId":{"ok":false,"code":"project-gone","error":"対象の案件がありません"},"bad
+527.773	B108 成功 失敗した要求の後、地図の絵（土地スナップショット）は本編と同じまま：地図だけが先に変わることはない — {"sameGame":true,"sameMap":true,"uiCompare":"B206-EQ2 で、通常UIの失敗（資金不足の取得）と地図の失敗が同じ状態ハッシュ（act の後処理も同じ）
+528.946	B107 成功 二重タップ（同じ要求ID）は1回だけ実行、古い rev・消えた対象は拒否、本編の処理中に来た要求は busy で拒否（直列化） — {"devp":[1,3],"first":{"ok":true,"code":null,"dup":false},"second":{"ok":true,"code":n
+529.330	B106 成功 主体の権限と資金の分離：個人口座(U)・他社・開発会社でない会社は拒否、直接経営の開発会社は会社の資金で取得し本社の現金は動かない（会社の支配はハーネス H5） — {"settleDelta":6,"U":{"ok":false,"code":"actor","error":"個人の口座では開発できま
+530.191	B110 成功 成功の後に地図の描画が失敗しても、本編の操作は再実行されない（同じ要求は重複として返る・描画の失敗は記録して例外にしない） — {"devp":[4,5],"first":{"ok":true,"reqId":"map:mx9mkhx1:11"},"again":{"ok":true,"dup":tru
+548.526	B203 成功 用地の補充は「画面描画（render）」と「週（step）」を区別して記録、読み取り・プレビュー・地図の描き直しは本編の乱数（S.rs）も状態も変えない — {"sameHash":true,"sameRs":true,"mathRandomInParent":0,"listed":{"render":
+549.122	B202 成功 イベントの rev は欠番なく単調増加、同じ週に複数のイベント、再読込で重複しない、古い世代・先の rev は空または欠落として返る — {"n":145,"revOk":true,"maxSameWeek":69,"dupNoNewLog":true,"future":{"ok":false,"gap
+549.152	B205 成功 欠落（世代違い）・逆行を検出したら B0 と同じ全体再同期を行い、差分で積み上げた結果と同じ配置になる — {"gap":"epoch","reverse":"reverse","sameAfterResync":true,"resyncs":[],"verify":{"ok":true,"same":
+549.516	C02 成功 地図未制作の都市（26都市中22）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る — {"site":"Ltor0","city":"tor","ok":true,"inGame":true,"unplaced":"city-not-built","cities":26,"cityI
+552.656	B103b 成功 資金不足の着工は本編の文言で拒否され、案件・現金・乱数・週は変わらない（新しいゲームの読み込みでは地図が全体再同期） — {"load":{"loadGap":"first","buy":{"ok":true,"code":null},"week":0,"placed":["site:Ltyo0","
+552.657	B201 成功 確定イベントの流れ：取得→権利調査完了→統合→着工→工事→竣工保有→売却（EQ1）、着工→資金不足で中断→再開（EQ2）、竣工時売却（EQ1 案件3） — {"eq1_project1":["acquired","dd-done","merged","started","progress","compl
+552.659	B204 未確認 複数案件・他社・統合・会社消滅：自然発生とハーネスを分けて記録 — {"naturalRivalEvents":256,"naturalRivalTokyo":0,"rivalKinds":["acquired","started","progress","completed-sold"],"ownP
+552.660	B1-ERR 成功 受け入れ試験中に本編・地図のページエラーなし — []
+739.338	C01 seed 12345 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":55,"other-map-city":9},"conflicts":0,"dupli
+762.928	C03 成功 工事・竣工が多い状態での描画量（全体・中間・近景）が予算内：三角形 30万（全体/中間）・50万（ピーク）・描画呼び出し150（ヘッドレス Chromium の参考値。iPhone の FPS ではない） — {"overview":{"tris":215195,"calls":78},"close":{
+993.850	C01 seed 2468 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":55,"other-map-city":9},"conflicts":0,"duplic
+1190.616	C01 seed 777 {"week":520,"tokyoEntities":8,"placed":8,"unplaced":64,"unplacedTokyo":[],"reasons":{"city-not-built":55,"other-map-city":9},"conflicts":0,"duplica
+1340.338	C01 seed 31337 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":66,"unplacedTokyo":[],"reasons":{"city-not-built":57,"other-map-city":9},"conflicts":0,"dupli
+1483.573	C01 seed 9001 {"week":520,"tokyoEntities":9,"placed":9,"unplaced":67,"unplacedTokyo":[],"reasons":{"city-not-built":58,"other-map-city":9},"conflicts":0,"duplic
+1483.584	C01 成功 長期容量：5 seed × 52/156/520週、区画の二重使用・保存位置の衝突・既存配置の移動・予約のリーク・描画エラーがない（未配置は理由つき） — {"seeds":[12345,2468,777,31337,9001],"end":[{"week":520,"tokyo":8,"placed":
+1483.585	C04 未実施 実機（iPhone / iPad）での確認 — 実機の計測結果を受け取っていないため。手順は docs/PHASE5B.md の「実機ベンチ手順」
+1483.756	SUMMARY {"成功":22,"未確認":2,"未実施":1}

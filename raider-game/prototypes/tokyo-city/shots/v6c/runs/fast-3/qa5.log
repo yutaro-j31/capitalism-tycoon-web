@@ -1,0 +1,34 @@
+CAND 成功 開発候補の一覧（検証用地＋駐車場・工事中＋隣接2区画） — {"n":132,"kinds":{"chain":14,"set":3,"pool-parking":45,"pool2-warehouse":5,"qa-site":7,"pool2-yard":1,"pool-construction":5,"reserve-yard":12,"reserve-parking":10,"pool2-apartment":5,"reserve-construction":25},"sameAsSavedFile":true}
+B0-19 成功 モックと読み取り専用の表示が区別され、QA ツールが読み取り専用に出ない・保存キーが分かれる — {"ro":{"badge":"本編 rev85・読み取り専用","ro":true,"next":"次の記録","keys":[],"pid":"tokyo.tama.r33","mock":false},"panelFns":["land.progress","land.info","land.dev"],"mock":{"badge":"試作（モック）","ro":false,"qa":true}}
+B0-18 成功 読み取り専用では経済への直接の要求をすべて拒否し、地図も経済も変わらない（操作ボタンも出さない） — {"allRefused":true,"msg":"読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち）","sameLand":true,"rejected":14,"buttons":null,"screen":{"fs":true,"ops":[],"ro":true}}
+B0-23 成功 施設 → 機能画面 → 戻る（読み取り専用では操作系の機能はロックし理由を表示） — {"fsClosed":true,"panelOpen":true,"hqLocked":true,"reason":"読み取り専用：本編 rev85 のスナップショットを表示しています。操作は本編の画面で行います（地図からの操作は B1 以降・Owner の承認待ち）","infoOpen":true}
+B0-13b 成功 unplaced は既存の「開発案件の一覧」から見られる — {"hasList":true,"n":64,"sample":"地図に置けないもの（unplaced：データは消さずに保持）（64）\n\nムンバイ東の用地・地図未制作の都市\nsite:Lbom0・rev85 city bom has no map yet・—\n地図に位置なし\nムンバイ港南の用地・地図未制作の都市\nsite:Lbom1・rev85 city bom has no map"}
+B0-12 成功 統合：離れた用地はグループ表示、隣接する区画なら地図上で 1 区画にまとめる（本編の devMerge は隣接を条件にしない） — {"nonAdj":{"groups":2,"parcels":["tokyo.tama.p0273","tokyo.tama.r33"]},"adjSet":"set:tokyo.tama.p0484+tokyo.tama.p0485","retired":true,"merged":[{"id":"tokyo.tama.t1","origin":["tokyo.tama.p0484","tokyo.tama.p0485"],"phase":"land"}]}
+B0-21b 成功 同じ記録の二重適用・古い記録への戻り・再同期で地図が一致 — {"dup":true,"reverse":true,"moved":true}
+B0-20b 成功 壊れた JSON を読み込んでも落ちず、誤った絵を出さない — {"a":"json-parse","b":"week-invalid","drawnAfterError":0,"alive":true}
+B0-16 成功 2 つのセーブ（シード・会社名が違う）の割り当て表が混ざらない — {"slots":["rev85:12345:テスト開発","rev85:2468:テスト開発"],"sameA":true,"differ":true}
+P1-01 成功 遠景でも 中断／建設中／完成／売却済 を文字で見分けられる（マーカーの状態チップ） — [{"n":"B0-RO-halt","chips":["⛔中断 22%"],"phase":"halt"},{"n":"B0-RO-build","chips":["建設中 39%"],"phase":"build"},{"n":"B0-RO-done","chips":["✓完成"],"phase":"done"},{"n":"B0-RO-psell","chips":["売却済"],"phase":"sold"},{"n":"B0-RO-sold-at-completion","chips":["売却済"],"phase":"sold"},{"n":"B0-RO-corporate","
+B0-24b 成功 読み取り専用の切替時間と描画量（ヘッドレス・CPU 描画の参考値） — {"showMsMax":90.2,"showMsAvg":58.9,"tris":336664,"calls":102}
+ERR 成功 ページのエラーなし — []
+B0-01 成功 同じ入力から同じ変換・入力ハッシュ不変（凍結した入力でも動く） — {"snapshots":39,"same":true,"unchanged":true,"frozenOk":true}
+B0-02 成功 東京の複数用地が別々の区画に置かれる — [["site:Ltyo0","tokyo.tama.r33",4407],["site:Ltyo1","tokyo.tama.p0273",1609],["site:Ltyo2","tokyo.minato.r09",4002]]
+B0-03 成功 他都市は地図に置かず一覧に残す・シードが違っても同じ用地は同じ位置・同名の用地を ID で区別 — {"otherCityUnplaced":64,"nonTokyoSites":64,"seeds":[12345,2468],"samePlace":true,"duplicateNames":[]}
+B0-04 成功 用地の補充（siteW/siteK）で既存の配置が動かない — {"replenishedAt":26,"Ltyo3":"tokyo.tama.r03","moved":[]}
+B0-05 成功 売り出し→権利調査→保有→建設→竣工保有で同じ物理位置 — {"cand":["tokyo.tama.r33"],"phases":["none","dd","land","build","done","sold"]}
+B0-06 成功 建設中・資金不足の中断を本編と同じ値で判定（haltNeed・spent/cost・竣工の後ろ倒し） — [{"w":0,"haltNeed":false,"halt":0,"phase":"build","prog":0,"game":0,"done":128},{"w":29,"haltNeed":true,"halt":1,"phase":"halt","prog":0.2187,"game":0.2187,"done":129},{"w":30,"haltNeed":true,"halt":2,"phase":"halt","prog":0.2187,"game":0.2187,"done":130},{"w":31,"haltNeed":true,"halt":3,"phase":"ha
+B0-07 成功 再開後は累計の p.halt が残っていても中断扱いにしない — {"pHalt":3,"haltNeed":null,"phase":"build"}
+B0-08 成功 竣工・保有は D<devId> の物件として同じ区画に残る — {"cand":"tokyo.tama.r33","propId":"D1"}
+B0-09 成功 竣工時売却（how=sell）は S.props を作らず、買い手を作らない — {"event":{"key":"site:Ltyo0","what":"completed-sold","confidence":"inferred","basis":"how=sell and the completion week 128 has passed; rev85 adds no S.props entry and records no buyer","devId":1},"drawn":{"phase":"sold","owner":null,"kind":"condo"}}
+B0-10 成功 竣工後の売却（psell → sellProp）は own:null・同じ建物のまま（解体しない） — {"event":{"key":"prop:D1","what":"sold-after-completion","confidence":"inferred","basis":"own went to null (rev85 sellProp); the buyer is not recorded","propId":"D1"},"buildKey":"rev85:D1"}
+B0-11 成功 詐欺・会社消滅・統合を「推定」、取得を「確定」、説明できないものを「不明」と区別 — {"fraud":"fraud","gone":"company-gone","merged":"merged","acquired":"confirmed","skipped":"gone/unknown","unexplained":"gone/unknown"}
+B0-13a 成功 割り当てに失敗した用地は理由つきで unplaced に入り、データを捨てない — {"strictTolerance":[["site:Ltyo1","area-out-of-tolerance"]],"noCandidates":[["site:Ltyo0","no-zone-candidate"],["site:Ltyo1","no-zone-candidate"],["site:Ltyo2","no-zone-candidate"],["site:Ltyo3","no-zone-candidate"]]}
+B0-14 成功 古いセーブ（項目なし）・未知の項目があっても落ちず、配置は同じ — {"unknownFields":["futureField"],"samePlacement":true,"note":"haltNeed が無い古い案件は中断なしとして扱う（rev85 も haltNeed==null で進行扱い）"}
+B0-15 成功 保存位置の衝突・消失は unplaced に隔離し、他の配置を上書きしない — {"unplaced":[["site:Ltyo0","anchor-missing"],["site:Ltyo2","anchor-conflict"],["site:Lbom0","city-not-built"],["site:Lbom1","city-not-built"],["site:Lbue0","city-not-built"],["site:Lbue1","city-not-built"],["site:Lchi0","city-not-built"],["site:Lchi1","city-not-built"],["site:Lchi2","city-not-built"
+B0-17 成功 本社（プレイヤー）・支配下の会社・他社を取り違えない — {"roles":{"3:C1":"controlled","4:P":"player"},"rivalRoles":["other","other","other"],"mapOwners":["rev85.co:C1","ent.player"]}
+B0-20a 成功 壊れた・欠けたスナップショットは例外を出さずに拒否（地図には描かない） — ["snapshot-missing","snapshot-missing","snapshot-not-object","snapshot-not-object","snapshot-not-object","week-invalid","sites-not-array","schema-unknown:rev99/1"]
+B0-21a 成功 同じ記録の再適用は同じ結果・逆順（古い記録）は最初から再生し直して一致 — {"week10":78,"week3":2}
+B0-24a 成功 アダプタの処理時間（Node、1 スナップショット） — {"msPerRun":2.36,"bytes":15011,"candidates":132}
+B0-22 成功 本編コピーの中でアダプタを動かしても、経済状態・乱数状態・セーブ文字列が変わらない（Math.random 呼び出し 0） — {"sameState":true,"sameSave":true,"sameRs":true,"mathRandomCalls":0,"placed":3,"deterministic":true,"week":3,"gameShaBefore":"6d7cb4064b664999","gameShaAfter":"6d7cb4064b664999","errors":[]}
+B0-25 未実施 実機（iPhone / iPad）での確認 — 実機の性能 JSON を受け取っていないため。CPU 描画の値を実機 FPS とは扱わない
+B0-26 成功 qa4 / qa3 の回帰（失敗 0） — {"qa4":{"成功":34,"未実施":1},"qa3":{"成功":62,"未検証":1}}
+SUMMARY {"成功":32,"未実施":1}

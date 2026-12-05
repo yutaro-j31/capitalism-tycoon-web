@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "6C (London) — full 4-city regression running",
- "step": "6C fast-2 regression running (started 22:09Z); Phase 7a wiring prepared in scratch",
+ "step": "6C fast-3 regression running (started 23:31Z)",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -31,7 +31,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-04T23:09:00Z",
+ "updated_utc": "2026-12-05T00:09:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -187,6 +187,24 @@
    "end": "2026-12-04T23:09:00Z",
    "kind": "hourly-check",
    "result": "SKIPPED_BUSY (v6c/fast-2 running, 17 step logs so far); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 2
+  },
+  {
+   "start": "2026-12-04T23:10:00Z",
+   "end": "2026-12-04T23:31:00Z",
+   "kind": "6C-fix2",
+   "result": "v6c/fast-2 NOT OK: qa6a N02 / qa6b P02 / qa6c Q02 failed on gen stats lodTris (shared yard far-LOD change). Reverted shared kit; London-only: east London yard weight 1.6->0.6. Desktop overview 294,436 / mid 290,186; Tokyo stats identical to 6B again; trial qa6c map+look Q01/Q02/Q03/Q12/Q13/Q14 pass. Fixture regenerated (288). fast-3 started 23:31",
+   "implMin": 15,
+   "qaMin": 6,
+   "adminMin": 2
+  },
+  {
+   "start": "2026-12-05T00:08:10Z",
+   "end": "2026-12-05T00:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY (v6c/fast-3 running); model claude-opus-5-5, rev85 31de292d / index.html 6d7cb406 OK",
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 2

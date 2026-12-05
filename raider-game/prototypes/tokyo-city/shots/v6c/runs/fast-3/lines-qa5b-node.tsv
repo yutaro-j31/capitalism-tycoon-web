@@ -1,0 +1,9 @@
+0.370	A03 成功 同じ入力・候補から同じ割当、候補順・経済の並び順を変えても同じ、新しい用地を足しても既存の配置は動かない — {"snapshots":8,"placed":3,"sameTwice":true,"shuffledCands":true,"reversedEcon":true,"moved":[],"ne
+0.370	A04 成功 優先帯 1/2–2倍が地区順位より先・帯の中では地区順位・絶対範囲 1/4–4倍・用途不適合・候補不足・道路なし/形の制約・同点は候補ID順 — {"bandOverRank":"b-shita","rankInsideBand":"a-maru","ratio45":"unplaced:area-out
+0.380	A05 成功 セット候補と単独候補が同じ区画を同時に使わない（物理区画で予約）・3区画以上のセットも扱える・実データでも二重使用なし — {"setFirst":["site:La@set:p1+p2","site:Lb@p3","site:Lc:pool-exhausted"],"singleFirst":["sit
+0.382	A06 成功 統合：確定イベントで統合先のグループに入る・再統合（統合済みの土地をさらに統合）も推移的にまとまる・未配置の土地の統合は区画を作らない・経済の面積はそのまま・区画の二重計上なし — {"afterTwoMerges":"pa+pb+pc","afterUnplacedMerge":"pa+pb+pc","
+0.397	A07 成功 理由不明の消失は隔離（理由・最終確認週・経済ID・区画を保持）・300週たっても自動で解放しない・再出現で同じ区画に戻る — {"held":{"state":"quarantine","quarantine":{"reason":"gone","lastConfirmedWeek":1,"econId"
+0.398	A08 成功 確定した詐欺・用地段階の会社消滅は解放、着工後の会社消滅は建物を壊さず隔離、竣工売却は建物を残す（所有者なし）、推定だけの消失は隔離 — {"states":["L1:release","L2:quarantine(company-gone-building-stands)","L3:release","
+0.442	A01 成功 原本（リポジトリの rev85 index.html・添付 rev85）は変更なし、対象版を特定（作業版＝添付 rev85 31de292d…、参照版＝リポジトリ版 6d7cb406…） — {"repoSha":"6d7cb4064b664999f608248cbe9eeadcfc9618c777de5
+0.468	A02 成功 最終同一ビルド（地図 HTML と隔離コピーの sha256 が一致）で qa3 / qa4 / qa5 を再実行：件数 0 なし・失敗 0（未実施・未検証は件数を明示） — {"counts":{"qa3":{"成功":62,"未検証":1},"qa4":{"成功":34,"未実施":1},"qa5":
+0.496	SUMMARY {"成功":8}
