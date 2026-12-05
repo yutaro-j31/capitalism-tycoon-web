@@ -35,7 +35,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T17:20:00Z",
+ "updated_utc": "2026-12-05T18:09:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -516,6 +516,15 @@
    "kind": "7g-prep",
    "result": "While 7e-fast-1 runs: Seoul researched (PHASE7 §2) and drafted in scratch sel-wip (Han W-E, 10 districts, kr kit hanok/kapt, gwanghwamun/namsanTower); scratch build OK on top of Paris. Browser checks after the regression.",
    "implMin": 3,
+   "qaMin": 0,
+   "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T18:08:00Z",
+   "end": "2026-12-05T18:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: 7e-fast-1 running (~49 min in; 14 steps done, all exit 0). Model claude-opus-5-5 OK; hashes OK.",
+   "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
   }
