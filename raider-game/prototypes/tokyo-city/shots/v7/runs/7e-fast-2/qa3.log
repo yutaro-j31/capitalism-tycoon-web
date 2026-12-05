@@ -8,3 +8,15 @@ PASS seed changes the city (1868 vs 7 differ)
 PASS intentional bridges/viaducts recorded with heights {"rails":[{"id":"A","deck":9,"why":"高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"},{"id":"B","deck":9,"why":"高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"}],"expressway":{"y":12,"why":"首都高（河川上・護岸沖の橋脚）"},"decks":[{"name":"渋谷駅西口デッキ","y":6.5,"why":"歩行者デッキ（車道の上 6.5 m、足元の敷地は予約済み）"},{"name":"渋谷駅南デッキ","y":6.5,"why":"歩行者デッキ（車道の上 6.5 m、足元の敷地は予
 PASS facade UV not stretched (window bay ≤ 6 m, floor ≤ 5 m) {"maxBayM":4.48,"maxFloorM":5,"edges":35184}
 PASS gen no JS errors []
+PASS nav[desktop] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[desktop] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[desktop] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[desktop] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[desktop] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[desktop] search → facility
+PASS nav[desktop] favourite listed in search
+PASS nav[desktop] notification → facility
+PASS nav[desktop] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":822}
+PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+PASS nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored
+PASS nav[desktop] no JS errors []
