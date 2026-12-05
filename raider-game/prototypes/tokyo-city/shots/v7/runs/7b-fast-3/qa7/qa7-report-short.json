@@ -1,0 +1,1786 @@
+{
+ "section": "short",
+ "when": "2026-12-05T08:46:22.875Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "ae94be078bec9f61eae9c1fbe5db4d69d32daa7111f6470ba462f737e14dee31",
+ "mapSha": "11c2c31d61cf06be96f09668e7425701ec76c15c876becfd5529551496e09489",
+ "results": [
+  {
+   "id": "S01",
+   "name": "Phase 7 の都市の地図（シカゴ・ブエノスアイレス・シドニー）：プロファイル検査・予備区画（tier 3）がすべて置ける・2 回の生成が同一（決定的）・その都市の素材が実際に建つ・通行の側",
+   "status": "成功",
+   "detail": {
+    "chi": {
+     "pass": true,
+     "check": [],
+     "warnings": [
+      "view が plan の外に出ています（外縁だけが見える）"
+     ],
+     "reserveErrors": [],
+     "tier3": 46,
+     "same": true,
+     "buildings": 1863,
+     "kit": {
+      "greystone": 152,
+      "bungalow": 98
+     },
+     "drive": "right",
+     "errs": []
+    },
+    "bue": {
+     "pass": true,
+     "check": [],
+     "warnings": [
+      "view が plan の外に出ています（外縁だけが見える）"
+     ],
+     "reserveErrors": [],
+     "tier3": 46,
+     "same": true,
+     "buildings": 3058,
+     "kit": {
+      "casachorizo": 457,
+      "beauxarts": 551
+     },
+     "drive": "right",
+     "errs": []
+    },
+    "syd": {
+     "pass": true,
+     "check": [],
+     "warnings": [],
+     "reserveErrors": [],
+     "tier3": 46,
+     "same": true,
+     "buildings": 2723,
+     "kit": {
+      "filigree": 385
+     },
+     "drive": "left",
+     "errs": []
+    }
+   }
+  },
+  {
+   "id": "S03",
+   "name": "Phase 7 の都市の候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）",
+   "status": "成功",
+   "detail": {
+    "chi": {
+     "pass": true,
+     "layout": [
+      "chicago-L1.0",
+      "chicago-L1.0"
+     ],
+     "count": [
+      315,
+      315
+     ],
+     "byTier": [
+      127,
+      142,
+      46
+     ]
+    },
+    "bue": {
+     "pass": true,
+     "layout": [
+      "buenosaires-L1.0",
+      "buenosaires-L1.0"
+     ],
+     "count": [
+      651,
+      651
+     ],
+     "byTier": [
+      480,
+      125,
+      46
+     ]
+    },
+    "syd": {
+     "pass": true,
+     "layout": [
+      "sydney-L1.0",
+      "sydney-L1.0"
+     ],
+     "count": [
+      518,
+      518
+     ],
+     "byTier": [
+      337,
+      135,
+      46
+     ]
+    }
+   }
+  },
+  {
+   "id": "S13",
+   "name": "Phase 7 の都市らしさ（データで確認、正確な街区配置は主張しない：docs/PHASE7.md §2）：シカゴらしさ：内側の住宅地で一番多い型はグレーストーン（80 以上）、バンガロー・ベルトで一番多い型はバンガロー（40 以上）、ループは超高層の集まり（ゴールド・コースト以外の住宅地のどの建物の 2 倍より高い）、ループに戸建て・二世帯住宅は境の混ざりだけ（2 棟以下）、日本の雑居ビル・コンビニなし、川あり ／ ブエノスアイレスらしさ：カサ・チョリソは南と西の住宅地に、古典様式の集合住宅はレコレタ・モンセラート・ミクロセントロに、プエルト・マデロは超高層の集まり（サン・テルモの 3 倍より高い）、中心にカサ・チョリソは境の混ざりだけ（2% 未満）、日本の雑居ビル・コンビニなし、川（リアチュエロ）あり ／ シドニーらしさ：パディントン・サリー・ヒルズと東部の住宅地で一番多い型はフィリグリー様式のテラスハウス（150 以上）、CBD は超高層の集まり（8 以上、テラスハウスの地区のどの建物の 4 倍より高い）、橋の北のノース・シドニーにも高層（2 以上）、ノース・ショアで一番多い型は戸建て、日本の雑居ビル・コンビニなし、港（ポート・ジャクソン）あり（左側通行は S01）",
+   "status": "成功",
+   "detail": {
+    "chi": {
+     "greystone": 115,
+     "innerTop": [
+      "greystone",
+      115
+     ],
+     "bungalow": 89,
+     "beltTop": [
+      "bungalow",
+      89
+     ],
+     "loopTowers": 51,
+     "tallest": {
+      "loop": 322,
+      "residential": 60
+     },
+     "coreHouses": 0,
+     "japaneseTypes": 0,
+     "river": {
+      "pts": 11,
+      "w": 46
+     }
+    },
+    "bue": {
+     "casachorizo": 333,
+     "beauxarts": 390,
+     "maderoTowers": 10,
+     "tallest": {
+      "madero": 237,
+      "santelmo": 40
+     },
+     "coreCasas": 0,
+     "coreBuildings": 255,
+     "japaneseTypes": 0,
+     "river": {
+      "pts": 11,
+      "w": 44
+     }
+    },
+    "syd": {
+     "filigree": 310,
+     "terraceTop": [
+      "filigree",
+      310
+     ],
+     "cbdTowers": 19,
+     "northSydneyTowers": 5,
+     "tallest": {
+      "cbd": 249,
+      "terraces": 26
+     },
+     "northShoreTop": "house",
+     "northShoreHouses": 403,
+     "japaneseTypes": 0,
+     "river": {
+      "pts": 13,
+      "w": 110
+     }
+    }
+   }
+  },
+  {
+   "id": "S14",
+   "name": "地域素材の型名は新しい名前だけ（共通・他都市の型を上書きしない、TYPE_EXTRA も重複なし・定義あり）、地区 ID は全都市で重複なし（地区のカメラの表も）",
+   "status": "成功",
+   "detail": {
+    "files": [
+     "assets-au.js",
+     "assets-chicago.js",
+     "assets-common.js",
+     "assets-hk.js",
+     "assets-japan.js",
+     "assets-latam.js",
+     "assets-tokyo.js",
+     "assets-uk.js",
+     "assets-usa.js"
+    ],
+    "twice": [],
+    "extraTwice": [],
+    "extraUndefined": [],
+    "n": 49,
+    "districtTwice": [],
+    "camTwice": [],
+    "districts": 78,
+    "cams": 69
+   }
+  },
+  {
+   "id": "S02",
+   "name": "既存の都市（6）の生成結果が前の段階と同一（全記録・候補）",
+   "status": "成功",
+   "detail": {
+    "ref": "ref7a-map.html",
+    "refSha": "59e975266d40043d6c29cdc2c3e61bf38d20a1634ede92f9e02909923413a00d",
+    "cities": [
+     "tokyo",
+     "newyork",
+     "hongkong",
+     "london",
+     "chicago",
+     "buenosaires"
+    ],
+    "rows": {
+     "tokyo": {
+      "diff": [],
+      "layout": [
+       "tokyo-L4.0",
+       "tokyo-L4.0"
+      ],
+      "cands": [
+       132,
+       132
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "ec7a0ec024bc9e02 n=1105",
+       "landmarks": "63ece04ab289369f n=8",
+       "trees": "309a50c1f6ea0c8b n=5404",
+       "cars": "a50338cbb6adfa85 n=1020",
+       "lamps": "f839a5a511c3a29d n=439",
+       "signals": "ff3e40ecc81bd0bd n=792",
+       "lanes": "198ea8d9df67eced n=124",
+       "busStops": "d0267ac51ce20a52 n=22",
+       "stats": "12419c7f8e0389e2"
+      }
+     },
+     "newyork": {
+      "diff": [],
+      "layout": [
+       "newyork-L1.0",
+       "newyork-L1.0"
+      ],
+      "cands": [
+       200,
+       200
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "57a8e97923ab08a0 n=1166",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "70f46f99888fce6e n=4073",
+       "cars": "935eb05cf07331e0 n=1401",
+       "lamps": "abdef4b5aa415988 n=497",
+       "signals": "f47b22f2c1e85d8d n=96",
+       "lanes": "ab10167ce4e5249c n=96",
+       "busStops": "9347218ca3561b48 n=22",
+       "stats": "7391b72d828b14a2"
+      }
+     },
+     "hongkong": {
+      "diff": [],
+      "layout": [
+       "hongkong-L1.0",
+       "hongkong-L1.0"
+      ],
+      "cands": [
+       240,
+       240
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "0896b19e614a9fee n=1174",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "72e29730d6b929aa n=4330",
+       "cars": "e947cbfa55a1dd61 n=1442",
+       "lamps": "be078d7577605983 n=473",
+       "signals": "4f53cda18c2baa0c n=0",
+       "lanes": "3a757904d91f76d3 n=72",
+       "busStops": "2c2d576e07d07b7a n=16",
+       "stats": "11751c9ad4bda19b"
+      }
+     },
+     "london": {
+      "diff": [],
+      "layout": [
+       "london-L1.0",
+       "london-L1.0"
+      ],
+      "cands": [
+       288,
+       288
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "8927c9d3f9bb25e8 n=2281",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "2a8993e1e4c8d9ec n=6846",
+       "cars": "bcc1086ac4176b84 n=1660",
+       "lamps": "c5c00443ef60d798 n=1360",
+       "signals": "47e794acd66fba3e n=600",
+       "lanes": "08d446125b67e226 n=132",
+       "busStops": "9764373a5c4e1ab0 n=36",
+       "stats": "749ad702017a33a9"
+      }
+     },
+     "chicago": {
+      "diff": [],
+      "layout": [
+       "chicago-L1.0",
+       "chicago-L1.0"
+      ],
+      "cands": [
+       315,
+       315
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "14d68b9f7e68119b n=1863",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "be2f07fb393368e6 n=5858",
+       "cars": "095c8dc97aac2c61 n=1444",
+       "lamps": "21beb5991ab0c446 n=1387",
+       "signals": "ff3a66a1233dbc65 n=288",
+       "lanes": "5be6af5b87aa547b n=72",
+       "busStops": "19b4467cf3b1d63c n=16",
+       "stats": "857406ac2049815f"
+      }
+     },
+     "buenosaires": {
+      "diff": [],
+      "layout": [
+       "buenosaires-L1.0",
+       "buenosaires-L1.0"
+      ],
+      "cands": [
+       651,
+       651
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "e84b8798288d875c n=3058",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "7b4a81da8dc53815 n=4923",
+       "cars": "e3a43d90af9f18b7 n=3918",
+       "lamps": "f64bc1b8c692f25e n=1373",
+       "signals": "6acd3daf95d846a4 n=72",
+       "lanes": "59cb1a7e0afa23e0 n=60",
+       "busStops": "c34befb3e69cccab n=12",
+       "stats": "41001d3cc7fdc1e0"
+      }
+     }
+    },
+    "differ": []
+   }
+  },
+  {
+   "id": "S12",
+   "name": "Phase 7 の都市（シカゴ・ブエノスアイレス・シドニー）の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）",
+   "status": "成功",
+   "detail": {
+    "bad": [],
+    "rows": {
+     "chicago/iphone": {
+      "loadMs": 6460,
+      "city": "chicago",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 182444,
+        "calls": 62
+       },
+       "mid": {
+        "tris": 134765,
+        "calls": 74
+       },
+       "max": {
+        "tris": 431429,
+        "calls": 58
+       }
+      },
+      "mem": {
+       "geometries": 206,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 617,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:chicago.loop.p0176:1",
+       "got": "chicago.loop.p0176",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "chicago/ipad": {
+      "loadMs": 7510,
+      "city": "chicago",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 205906,
+        "calls": 75
+       },
+       "mid": {
+        "tris": 452583,
+        "calls": 89
+       },
+       "max": {
+        "tris": 462639,
+        "calls": 62
+       }
+      },
+      "mem": {
+       "geometries": 206,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 632,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:chicago.loop.p0176:1",
+       "got": "chicago.loop.p0176",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "chicago/desktop": {
+      "loadMs": 9715,
+      "city": "chicago",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 269294,
+        "calls": 117
+       },
+       "mid": {
+        "tris": 204467,
+        "calls": 109
+       },
+       "max": {
+        "tris": 441843,
+        "calls": 71
+       }
+      },
+      "mem": {
+       "geometries": 397,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 592,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "buenosaires/iphone": {
+      "loadMs": 6816,
+      "city": "buenosaires",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 196122,
+        "calls": 58
+       },
+       "mid": {
+        "tris": 127884,
+        "calls": 63
+       },
+       "max": {
+        "tris": 396288,
+        "calls": 49
+       }
+      },
+      "mem": {
+       "geometries": 180,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 622,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:buenosaires.microcentro.p0152:1",
+       "got": "buenosaires.microcentro.p0152",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "buenosaires/ipad": {
+      "loadMs": 7934,
+      "city": "buenosaires",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 230674,
+        "calls": 75
+       },
+       "mid": {
+        "tris": 406416,
+        "calls": 73
+       },
+       "max": {
+        "tris": 399578,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 184,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 625,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:buenosaires.microcentro.p0151:1",
+       "got": "buenosaires.microcentro.p0151",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "buenosaires/desktop": {
+      "loadMs": 8776,
+      "city": "buenosaires",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 282972,
+        "calls": 113
+       },
+       "mid": {
+        "tris": 216114,
+        "calls": 97
+       },
+       "max": {
+        "tris": 376218,
+        "calls": 53
+       }
+      },
+      "mem": {
+       "geometries": 366,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 605,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sydney/iphone": {
+      "loadMs": 4971,
+      "city": "sydney",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 204501,
+        "calls": 64
+       },
+       "mid": {
+        "tris": 155387,
+        "calls": 70
+       },
+       "max": {
+        "tris": 230890,
+        "calls": 48
+       }
+      },
+      "mem": {
+       "geometries": 191,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 399,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "exchange",
+       "got": "sydney.sydcbd.p0019",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sydney/ipad": {
+      "loadMs": 6353,
+      "city": "sydney",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 233439,
+        "calls": 76
+       },
+       "mid": {
+        "tris": 367971,
+        "calls": 83
+       },
+       "max": {
+        "tris": 254546,
+        "calls": 52
+       }
+      },
+      "mem": {
+       "geometries": 185,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 378,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "exchange",
+       "got": "sydney.sydcbd.p0019",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sydney/desktop": {
+      "loadMs": 7114,
+      "city": "sydney",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 296647,
+        "calls": 121
+       },
+       "mid": {
+        "tris": 266972,
+        "calls": 106
+       },
+       "max": {
+        "tris": 279842,
+        "calls": 63
+       }
+      },
+      "mem": {
+       "geometries": 391,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 407,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     }
+    },
+    "shots": "s12-{city}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg, s13-{city}-{view}.jpg",
+    "note": "SwiftShader software rendering in a container; not device numbers"
+   }
+  },
+  {
+   "id": "S04",
+   "name": "7 都市の割り当て：各都市の用地はその都市の区画に、ほかの都市の表では「別の地図都市」。増分＝全再計算（全都市、表あり）。都市 ID の表は明示（tyo/nyc/hkg/lon/chi/bue/syd）",
+   "status": "成功",
+   "detail": {
+    "log": [
+     [
+      "Lsyd0",
+      true,
+      null
+     ],
+     [
+      "Lsyd2",
+      true,
+      null
+     ],
+     [
+      "nyc0",
+      true,
+      null
+     ],
+     [
+      "hkg0",
+      true,
+      null
+     ],
+     [
+      "lon0",
+      true,
+      null
+     ],
+     [
+      "chi0",
+      true,
+      null
+     ],
+     [
+      "bue0",
+      true,
+      null
+     ],
+     [
+      "tyo0",
+      true,
+      null
+     ],
+     [
+      "weeks",
+      true,
+      null
+     ],
+     [
+      "start-syd",
+      true,
+      null
+     ],
+     [
+      "start-nyc",
+      true,
+      null
+     ],
+     [
+      "start-hkg",
+      true,
+      null
+     ],
+     [
+      "start-lon",
+      true,
+      null
+     ],
+     [
+      "start-chi",
+      true,
+      null
+     ],
+     [
+      "start-bue",
+      true,
+      null
+     ],
+     [
+      "weeks2",
+      true,
+      null
+     ]
+    ],
+    "devp": [
+     [
+      1,
+      "Lsyd0",
+      "syd",
+      "build"
+     ],
+     [
+      2,
+      "Lsyd2",
+      "syd",
+      "land"
+     ],
+     [
+      3,
+      "Lnyc0",
+      "nyc",
+      "build"
+     ],
+     [
+      4,
+      "Lhkg0",
+      "hkg",
+      "build"
+     ],
+     [
+      5,
+      "Llon0",
+      "lon",
+      "build"
+     ],
+     [
+      6,
+      "Lchi0",
+      "chi",
+      "build"
+     ],
+     [
+      7,
+      "Lbue0",
+      "bue",
+      "build"
+     ],
+     [
+      8,
+      "Ltyo0",
+      "tyo",
+      "land"
+     ]
+    ],
+    "newPlaced": {
+     "syd": [
+      [
+       "site:Lsyd0",
+       "chain:sydney.northshore.p0056+sydney.northshore.p0057+sydney.northshore.p0058+sydney.northshore.p0059+sydney.northshore.p0060",
+       "occupy"
+      ],
+      [
+       "site:Lsyd1",
+       "sydney.northshore.r39",
+       "reserve"
+      ],
+      [
+       "site:Lsyd2",
+       "sydney.northsydney.p0021",
+       "occupy"
+      ]
+     ]
+    },
+    "own": true,
+    "others": true,
+    "ids": true,
+    "cities": [
+     "nyc",
+     "hkg",
+     "lon",
+     "chi",
+     "bue",
+     "syd"
+    ],
+    "verify": [
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     },
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    ],
+    "errs": [],
+    "note": "verify(true)（表なしの再計算）は E04 と同じく記録のみ"
+   }
+  },
+  {
+   "id": "S05",
+   "name": "セーブ／読み込み：S.map に全都市（7）の表、読み込み後は全都市とも復元（表・配置が同一）、新しい都市の版が記録される",
+   "status": "成功",
+   "detail": {
+    "cities": {
+     "tyo": {
+      "layoutVersion": "tokyo-L4.0",
+      "candHash": "1d24053b9dba6aa2"
+     },
+     "nyc": {
+      "layoutVersion": "newyork-L1.0",
+      "candHash": "1594f54c8b930802"
+     },
+     "hkg": {
+      "layoutVersion": "hongkong-L1.0",
+      "candHash": "a5236111638f2748"
+     },
+     "lon": {
+      "layoutVersion": "london-L1.0",
+      "candHash": "0b4c55a90a03ec0c"
+     },
+     "chi": {
+      "layoutVersion": "chicago-L1.0",
+      "candHash": "3d01698475ad056d"
+     },
+     "bue": {
+      "layoutVersion": "buenosaires-L1.0",
+      "candHash": "e9bda7262ce360ed"
+     },
+     "syd": {
+      "layoutVersion": "sydney-L1.0",
+      "candHash": "377da1d161c9b3ed"
+     }
+    },
+    "mode": "restored",
+    "modes": {
+     "nyc": "restored",
+     "hkg": "restored",
+     "lon": "restored",
+     "chi": "restored",
+     "bue": "restored",
+     "syd": "restored"
+    },
+    "bytes": 6855,
+    "newEntries": {
+     "syd": 3
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "name": "前の段階のセーブ（新しい都市の表なし）：新しい都市は経済から作り直し（配置は同一）、ほかの都市の表は変わらない、次のセーブで新しい都市の表が書かれる",
+   "status": "成功",
+   "detail": {
+    "mode": "restored",
+    "modes": {
+     "nyc": "restored",
+     "hkg": "restored",
+     "lon": "restored",
+     "chi": "restored",
+     "bue": "restored",
+     "syd": "rebuilt-city"
+    },
+    "placed": {
+     "syd": [
+      [
+       "site:Lsyd0",
+       "chain:sydney.northshore.p0056+sydney.northshore.p0057+sydney.northshore.p0058+sydney.northshore.p0059+sydney.northshore.p0060",
+       "occupy"
+      ],
+      [
+       "site:Lsyd1",
+       "sydney.northshore.r39",
+       "reserve"
+      ],
+      [
+       "site:Lsyd2",
+       "sydney.northsydney.p0021",
+       "occupy"
+      ]
+     ]
+    },
+    "savedAgain": true
+   }
+  },
+  {
+   "id": "S09",
+   "name": "シドニーの表が壊れたセーブ：検査が都市名つきで拒否（syd:…）、地図データは隔離・上書きしない、経済は読み込み済み",
+   "status": "成功",
+   "detail": {
+    "why": "syd:duplicate-parcel:sydney.northshore.p0056",
+    "mode": "quarantined",
+    "reason": "syd:duplicate-parcel:sydney.northshore.p0056",
+    "week": 7,
+    "kept": true
+   }
+  },
+  {
+   "id": "S07",
+   "name": "経済は原本 rev85 と同一（全都市の用地取得と着工を含む同じ操作）",
+   "status": "成功",
+   "detail": {
+    "original": "c552d20fb2b61d8e",
+    "copy": "c552d20fb2b61d8e",
+    "originalCash": [
+     5549.710699393228,
+     0
+    ],
+    "errs": []
+   }
+  },
+  {
+   "id": "S10",
+   "name": "地図の都市切替（全 7 都市）：世界地図の入れる都市は地図のある都市ちょうど（tyo/nyc/hkg/lon/chi/bue/syd）、東京→シドニー→ほかの全都市→シドニー→東京（iframe は常に 1 つ）。シドニーを表示中にほかの全都市で取得して週を進めると、表示していない都市の表も更新され、各都市に入ると新しい用地を含む本編の割り当てが出る",
+   "status": "成功",
+   "detail": {
+    "start": "tokyo",
+    "pins": [
+     "bue",
+     "chi",
+     "hkg",
+     "lon",
+     "nyc",
+     "syd",
+     "tyo"
+    ],
+    "first": {
+     "city": "sydney",
+     "placed": 3,
+     "coordinator": 3,
+     "title": "シドニーの地図（本編接続の試作）"
+    },
+    "hidden": {
+     "before": {
+      "tyo": "reserve",
+      "nyc": "reserve",
+      "hkg": "reserve",
+      "lon": "reserve",
+      "chi": "reserve",
+      "bue": "reserve"
+     },
+     "bought": {
+      "tyo": true,
+      "nyc": true,
+      "hkg": true,
+      "lon": true,
+      "chi": true,
+      "bue": true
+     },
+     "after": {
+      "tyo": "occupy",
+      "nyc": "occupy",
+      "hkg": "occupy",
+      "lon": "occupy",
+      "chi": "occupy",
+      "bue": "occupy"
+     },
+     "verify": {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    },
+    "seen": {
+     "nyc": {
+      "city": "newyork",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "8201a05cdf4b4ebd",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 76,
+        "gen": 11
+       }
+      },
+      "site": "occupy"
+     },
+     "hkg": {
+      "city": "hongkong",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "8201a05cdf4b4ebd",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 76,
+        "gen": 11
+       }
+      },
+      "site": "occupy"
+     },
+     "lon": {
+      "city": "london",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "8201a05cdf4b4ebd",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 76,
+        "gen": 11
+       }
+      },
+      "site": "occupy"
+     },
+     "chi": {
+      "city": "chicago",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "8201a05cdf4b4ebd",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 76,
+        "gen": 11
+       }
+      },
+      "site": "occupy"
+     },
+     "bue": {
+      "city": "buenosaires",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 2,
+       "unplaced": 65,
+       "rejected": [],
+       "inputHash": "8201a05cdf4b4ebd",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 76,
+        "gen": 11
+       }
+      },
+      "site": "occupy"
+     }
+    },
+    "again": {
+     "placed": 3,
+     "coordinator": 3,
+     "site": "occupy"
+    },
+    "tokyo": {
+     "placed": 3,
+     "coordinator": 3
+    },
+    "back": {
+     "city": "tyo",
+     "frames": 1
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "S11",
+   "name": "知らない都市・地図のない都市（tor）は開かない（切替・投影とも明示的に拒否）",
+   "status": "成功",
+   "detail": {
+    "unmapped": "tor",
+    "unk": [
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     }
+    ]
+   }
+  }
+ ],
+ "extra": {
+  "chiWorld": {
+   "digest": {
+    "buildings": "14d68b9f7e68119b n=1863",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "be2f07fb393368e6 n=5858",
+    "cars": "095c8dc97aac2c61 n=1444",
+    "lamps": "21beb5991ab0c446 n=1387",
+    "signals": "ff3a66a1233dbc65 n=288",
+    "lanes": "5be6af5b87aa547b n=72",
+    "busStops": "19b4467cf3b1d63c n=16",
+    "stats": "857406ac2049815f"
+   },
+   "types": {
+    "office": 277,
+    "commercial": 260,
+    "greystone": 152,
+    "bungalow": 98,
+    "house": 71,
+    "parking": 125,
+    "apartment": 284,
+    "castiron": 128,
+    "restaurant": 12,
+    "warehouse": 60,
+    "condo": 84,
+    "dept": 16,
+    "hotel": 43,
+    "curved": 2,
+    "tower": 73,
+    "public": 9,
+    "deco": 39,
+    "historic": 36,
+    "bank": 29,
+    "hq": 1,
+    "twin": 2,
+    "factory": 14,
+    "yard": 27,
+    "exchange": 1,
+    "construction": 20
+   },
+   "look": {
+    "byDist": {
+     "ウエスト・ループ": {
+      "office": 58,
+      "commercial": 39,
+      "house": 1,
+      "parking": 34,
+      "castiron": 56,
+      "condo": 8,
+      "warehouse": 18,
+      "restaurant": 1,
+      "dept": 3,
+      "apartment": 1,
+      "deco": 1,
+      "public": 1,
+      "tower": 1
+     },
+     "ウィッカー・パーク／ローガン・スクエア": {
+      "greystone": 55,
+      "bungalow": 6,
+      "house": 9,
+      "parking": 3,
+      "apartment": 35,
+      "commercial": 51,
+      "restaurant": 7,
+      "warehouse": 1,
+      "office": 1
+     },
+     "リバー・ノース": {
+      "castiron": 21,
+      "apartment": 9,
+      "commercial": 82,
+      "office": 48,
+      "dept": 7,
+      "hotel": 18,
+      "condo": 15,
+      "greystone": 16,
+      "deco": 9,
+      "tower": 11,
+      "parking": 16,
+      "bungalow": 1,
+      "house": 3,
+      "restaurant": 2
+     },
+     "西のバンガロー・ベルト": {
+      "bungalow": 89,
+      "apartment": 44,
+      "commercial": 26,
+      "greystone": 16,
+      "house": 53,
+      "parking": 12
+     },
+     "サウス・ループ": {
+      "apartment": 103,
+      "castiron": 39,
+      "condo": 31,
+      "commercial": 33,
+      "parking": 29,
+      "office": 44,
+      "greystone": 2,
+      "house": 1,
+      "restaurant": 2
+     },
+     "ゴールド・コースト／リンカーン・パーク": {
+      "greystone": 44,
+      "apartment": 30,
+      "parking": 3,
+      "condo": 12,
+      "hotel": 1,
+      "house": 3,
+      "commercial": 2,
+      "office": 1,
+      "castiron": 1
+     },
+     "ストリータービル": {
+      "greystone": 3,
+      "office": 46,
+      "apartment": 41,
+      "parking": 5,
+      "condo": 17,
+      "hotel": 8,
+      "curved": 2,
+      "tower": 12,
+      "public": 8
+     },
+     "ウエスト・サイド": {
+      "greystone": 16,
+      "apartment": 20,
+      "commercial": 9,
+      "parking": 1,
+      "house": 1,
+      "bungalow": 2,
+      "castiron": 1,
+      "warehouse": 6
+     },
+     "ループ": {
+      "office": 71,
+      "historic": 36,
+      "bank": 29,
+      "parking": 4,
+      "castiron": 9,
+      "deco": 29,
+      "tower": 49,
+      "commercial": 17,
+      "dept": 6,
+      "hotel": 16,
+      "hq": 1,
+      "twin": 2,
+      "exchange": 1,
+      "apartment": 1
+     },
+     "南西の工業地帯": {
+      "warehouse": 35,
+      "factory": 14,
+      "parking": 18,
+      "yard": 27,
+      "office": 8,
+      "castiron": 1,
+      "commercial": 1,
+      "condo": 1
+     },
+     "北のバンガロー・ベルト": {
+      "construction": 20
+     }
+    },
+    "tall": {
+     "ウエスト・ループ": 145,
+     "ウィッカー・パーク／ローガン・スクエア": 33,
+     "リバー・ノース": 198,
+     "西のバンガロー・ベルト": 16,
+     "サウス・ループ": 144,
+     "ゴールド・コースト／リンカーン・パーク": 125,
+     "ストリータービル": 219,
+     "ウエスト・サイド": 32,
+     "ループ": 322,
+     "南西の工業地帯": 144,
+     "北のバンガロー・ベルト": 60
+    },
+    "river": {
+     "pts": 11,
+     "w": 46
+    }
+   }
+  },
+  "bueWorld": {
+   "digest": {
+    "buildings": "e84b8798288d875c n=3058",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "7b4a81da8dc53815 n=4923",
+    "cars": "e3a43d90af9f18b7 n=3918",
+    "lamps": "f64bc1b8c692f25e n=1373",
+    "signals": "6acd3daf95d846a4 n=72",
+    "lanes": "59cb1a7e0afa23e0 n=60",
+    "busStops": "c34befb3e69cccab n=12",
+    "stats": "41001d3cc7fdc1e0"
+   },
+   "types": {
+    "beauxarts": 551,
+    "office": 123,
+    "commercial": 355,
+    "restaurant": 58,
+    "parking": 452,
+    "exchange": 1,
+    "historic": 53,
+    "hq": 1,
+    "bank": 9,
+    "apartment": 696,
+    "casachorizo": 457,
+    "house": 129,
+    "warehouse": 60,
+    "construction": 20,
+    "condo": 34,
+    "yard": 30,
+    "tower": 10,
+    "public": 2,
+    "twin": 1,
+    "embassy": 2,
+    "dept": 4,
+    "hotel": 1,
+    "curved": 1,
+    "factory": 8
+   },
+   "look": {
+    "byDist": {
+     "ミクロセントロ": {
+      "beauxarts": 43,
+      "office": 44,
+      "commercial": 34,
+      "restaurant": 4,
+      "parking": 14,
+      "exchange": 1,
+      "historic": 17,
+      "hq": 1,
+      "bank": 9,
+      "apartment": 2,
+      "dept": 4,
+      "tower": 2
+     },
+     "モンセラート・議会": {
+      "apartment": 26,
+      "office": 28,
+      "commercial": 77,
+      "parking": 35,
+      "beauxarts": 90,
+      "restaurant": 6,
+      "historic": 14,
+      "casachorizo": 2
+     },
+     "サン・テルモ": {
+      "beauxarts": 35,
+      "casachorizo": 52,
+      "commercial": 30,
+      "restaurant": 10,
+      "historic": 20,
+      "apartment": 50,
+      "parking": 7,
+      "house": 16,
+      "office": 2,
+      "public": 1,
+      "warehouse": 1
+     },
+     "リアチュエロの南（アベジャネーダ）": {
+      "apartment": 53,
+      "casachorizo": 46,
+      "office": 4,
+      "parking": 36,
+      "warehouse": 18,
+      "restaurant": 1,
+      "commercial": 3,
+      "house": 7,
+      "yard": 7,
+      "beauxarts": 1,
+      "factory": 1,
+      "historic": 1
+     },
+     "プエルト・マデロ": {
+      "office": 40,
+      "commercial": 3,
+      "tower": 8,
+      "public": 1,
+      "twin": 1,
+      "condo": 17,
+      "hotel": 1,
+      "curved": 1,
+      "apartment": 7,
+      "beauxarts": 1
+     },
+     "ラ・ボカ": {
+      "casachorizo": 34,
+      "apartment": 44,
+      "restaurant": 4,
+      "house": 1,
+      "parking": 7,
+      "warehouse": 14,
+      "commercial": 10,
+      "yard": 2
+     },
+     "西部の住宅地": {
+      "apartment": 140,
+      "parking": 17,
+      "casachorizo": 130,
+      "commercial": 35,
+      "beauxarts": 40,
+      "house": 56
+     },
+     "パレルモ": {
+      "construction": 20
+     },
+     "バルバネラ・アルマグロ": {
+      "apartment": 242,
+      "casachorizo": 117,
+      "restaurant": 31,
+      "beauxarts": 84,
+      "parking": 89,
+      "commercial": 123,
+      "house": 37,
+      "condo": 4
+     },
+     "レコレタ": {
+      "beauxarts": 257,
+      "apartment": 128,
+      "parking": 11,
+      "house": 9,
+      "commercial": 37,
+      "office": 2,
+      "condo": 13,
+      "embassy": 2,
+      "restaurant": 2,
+      "historic": 1
+     },
+     "バラカス": {
+      "parking": 236,
+      "yard": 21,
+      "apartment": 4,
+      "casachorizo": 76,
+      "commercial": 3,
+      "house": 3,
+      "warehouse": 27,
+      "factory": 7,
+      "office": 3
+     }
+    },
+    "tall": {
+     "ミクロセントロ": 170,
+     "モンセラート・議会": 50,
+     "サン・テルモ": 40,
+     "リアチュエロの南（アベジャネーダ）": 85,
+     "プエルト・マデロ": 237,
+     "ラ・ボカ": 33,
+     "西部の住宅地": 39,
+     "パレルモ": 64,
+     "バルバネラ・アルマグロ": 50,
+     "レコレタ": 66,
+     "バラカス": 45
+    },
+    "river": {
+     "pts": 11,
+     "w": 44
+    }
+   }
+  },
+  "sydWorld": {
+   "digest": {
+    "buildings": "ae5cc259d46cbbde n=2723",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "775dcedba684390d n=6841",
+    "cars": "290318d6edd690f0 n=3670",
+    "lamps": "ed93560a045d3e64 n=1633",
+    "signals": "0a1c7776d2ce7aef n=552",
+    "lanes": "fb177cfd0763d55a n=54",
+    "busStops": "0b4e04eaad9b297b n=22",
+    "stats": "5d1e853e37437a60"
+   },
+   "types": {
+    "historic": 5,
+    "commercial": 251,
+    "restaurant": 32,
+    "office": 138,
+    "apartment": 708,
+    "parking": 324,
+    "castiron": 22,
+    "condo": 12,
+    "house": 686,
+    "filigree": 385,
+    "tower": 21,
+    "slimtower": 5,
+    "hq": 1,
+    "exchange": 1,
+    "bank": 5,
+    "warehouse": 66,
+    "public": 2,
+    "dept": 1,
+    "hotel": 1,
+    "yard": 23,
+    "factory": 14,
+    "construction": 20
+   },
+   "look": {
+    "byDist": {
+     "ザ・ロックス": {
+      "historic": 2,
+      "commercial": 8,
+      "restaurant": 4,
+      "parking": 2,
+      "office": 1,
+      "filigree": 1
+     },
+     "ノース・シドニー": {
+      "office": 25,
+      "commercial": 23,
+      "apartment": 43,
+      "condo": 2,
+      "house": 14,
+      "parking": 18,
+      "tower": 5
+     },
+     "ピアモント・アルティモ": {
+      "apartment": 66,
+      "parking": 39,
+      "castiron": 22,
+      "office": 33,
+      "condo": 10,
+      "house": 3,
+      "restaurant": 1,
+      "commercial": 1,
+      "slimtower": 2,
+      "filigree": 1,
+      "warehouse": 6,
+      "public": 1
+     },
+     "インナー・ウエスト": {
+      "house": 84,
+      "apartment": 53,
+      "filigree": 71,
+      "commercial": 36,
+      "parking": 8
+     },
+     "ノース・ショア": {
+      "apartment": 345,
+      "house": 403,
+      "commercial": 150,
+      "parking": 25,
+      "filigree": 2,
+      "office": 1,
+      "construction": 20
+     },
+     "東部の住宅地（ウーララ）": {
+      "filigree": 129,
+      "house": 70,
+      "apartment": 81,
+      "restaurant": 12,
+      "parking": 23,
+      "office": 1
+     },
+     "CBD（中心業務地区）": {
+      "slimtower": 3,
+      "tower": 16,
+      "office": 19,
+      "historic": 3,
+      "commercial": 7,
+      "hq": 1,
+      "parking": 3,
+      "exchange": 1,
+      "bank": 5,
+      "restaurant": 1,
+      "dept": 1,
+      "public": 1,
+      "hotel": 1
+     },
+     "パディントン・サリー・ヒルズ": {
+      "restaurant": 14,
+      "house": 110,
+      "apartment": 117,
+      "parking": 37,
+      "commercial": 26,
+      "filigree": 181
+     },
+     "南の工業地帯（アレクサンドリア）": {
+      "apartment": 3,
+      "parking": 169,
+      "office": 58,
+      "warehouse": 60,
+      "house": 2,
+      "yard": 23,
+      "factory": 14
+     }
+    },
+    "tall": {
+     "ザ・ロックス": 49,
+     "ノース・シドニー": 129,
+     "ピアモント・アルティモ": 165,
+     "インナー・ウエスト": 20,
+     "ノース・ショア": 64,
+     "東部の住宅地（ウーララ）": 26,
+     "CBD（中心業務地区）": 249,
+     "パディントン・サリー・ヒルズ": 20,
+     "南の工業地帯（アレクサンドリア）": 37
+    },
+    "river": {
+     "pts": 13,
+     "w": 110
+    }
+   }
+  },
+  "s04": {
+   "econHash": "c552d20fb2b61d8e"
+  }
+ }
+}
