@@ -1,0 +1,8801 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout buenosaires-L1.0); Phase 7a first Buenos Aires set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-buenosaires.js reserveSites)",
+ "layoutVersion": "buenosaires-L1.0",
+ "candSet": "buenosaires-C1",
+ "candidates": [
+  {
+   "id": "buenosaires.avellaneda.p0004",
+   "parcels": [
+    "buenosaires.avellaneda.p0004"
+   ],
+   "area": 1700,
+   "frontage": 34,
+   "depth": 50,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0005",
+   "parcels": [
+    "buenosaires.avellaneda.p0005"
+   ],
+   "area": 1320,
+   "frontage": 40,
+   "depth": 33,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0007",
+   "parcels": [
+    "buenosaires.avellaneda.p0007"
+   ],
+   "area": 1444,
+   "frontage": 38,
+   "depth": 38,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0010",
+   "parcels": [
+    "buenosaires.avellaneda.p0010"
+   ],
+   "area": 1450,
+   "frontage": 29,
+   "depth": 50,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0011",
+   "parcels": [
+    "buenosaires.avellaneda.p0011"
+   ],
+   "area": 1200,
+   "frontage": 40,
+   "depth": 30,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0012",
+   "parcels": [
+    "buenosaires.avellaneda.p0012"
+   ],
+   "area": 616,
+   "frontage": 22,
+   "depth": 28,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0013",
+   "parcels": [
+    "buenosaires.avellaneda.p0013"
+   ],
+   "area": 644,
+   "frontage": 23,
+   "depth": 28,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0018",
+   "parcels": [
+    "buenosaires.avellaneda.p0018"
+   ],
+   "area": 600,
+   "frontage": 25,
+   "depth": 24,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0022",
+   "parcels": [
+    "buenosaires.avellaneda.p0022"
+   ],
+   "area": 1350,
+   "frontage": 50,
+   "depth": 27,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0023",
+   "parcels": [
+    "buenosaires.avellaneda.p0023"
+   ],
+   "area": 1750,
+   "frontage": 35,
+   "depth": 50,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0025",
+   "parcels": [
+    "buenosaires.avellaneda.p0025"
+   ],
+   "area": 675,
+   "frontage": 27,
+   "depth": 25,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0029",
+   "parcels": [
+    "buenosaires.avellaneda.p0029"
+   ],
+   "area": 1404,
+   "frontage": 39,
+   "depth": 36,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0034",
+   "parcels": [
+    "buenosaires.avellaneda.p0034"
+   ],
+   "area": 1488,
+   "frontage": 31,
+   "depth": 48,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0038",
+   "parcels": [
+    "buenosaires.avellaneda.p0038"
+   ],
+   "area": 1200,
+   "frontage": 25,
+   "depth": 48,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0042",
+   "parcels": [
+    "buenosaires.avellaneda.p0042"
+   ],
+   "area": 630,
+   "frontage": 30,
+   "depth": 21,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0048",
+   "parcels": [
+    "buenosaires.avellaneda.p0048"
+   ],
+   "area": 1536,
+   "frontage": 32,
+   "depth": 48,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0049",
+   "parcels": [
+    "buenosaires.avellaneda.p0049"
+   ],
+   "area": 648,
+   "frontage": 27,
+   "depth": 24,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0050",
+   "parcels": [
+    "buenosaires.avellaneda.p0050"
+   ],
+   "area": 616,
+   "frontage": 28,
+   "depth": 22,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0053",
+   "parcels": [
+    "buenosaires.avellaneda.p0053"
+   ],
+   "area": 336,
+   "frontage": 12,
+   "depth": 28,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0056",
+   "parcels": [
+    "buenosaires.avellaneda.p0056"
+   ],
+   "area": 540,
+   "frontage": 18,
+   "depth": 30,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0063",
+   "parcels": [
+    "buenosaires.avellaneda.p0063"
+   ],
+   "area": 420,
+   "frontage": 20,
+   "depth": 21,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0070",
+   "parcels": [
+    "buenosaires.avellaneda.p0070"
+   ],
+   "area": 280,
+   "frontage": 20,
+   "depth": 14,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0071",
+   "parcels": [
+    "buenosaires.avellaneda.p0071"
+   ],
+   "area": 1575,
+   "frontage": 45,
+   "depth": 35,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0073",
+   "parcels": [
+    "buenosaires.avellaneda.p0073"
+   ],
+   "area": 324,
+   "frontage": 18,
+   "depth": 18,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0074",
+   "parcels": [
+    "buenosaires.avellaneda.p0074"
+   ],
+   "area": 572,
+   "frontage": 26,
+   "depth": 22,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0076",
+   "parcels": [
+    "buenosaires.avellaneda.p0076"
+   ],
+   "area": 1225,
+   "frontage": 35,
+   "depth": 35,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0079",
+   "parcels": [
+    "buenosaires.avellaneda.p0079"
+   ],
+   "area": 270,
+   "frontage": 18,
+   "depth": 15,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0084",
+   "parcels": [
+    "buenosaires.avellaneda.p0084"
+   ],
+   "area": 1242,
+   "frontage": 27,
+   "depth": 46,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0090",
+   "parcels": [
+    "buenosaires.avellaneda.p0090"
+   ],
+   "area": 420,
+   "frontage": 20,
+   "depth": 21,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0091",
+   "parcels": [
+    "buenosaires.avellaneda.p0091"
+   ],
+   "area": 260,
+   "frontage": 13,
+   "depth": 20,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0094",
+   "parcels": [
+    "buenosaires.avellaneda.p0094"
+   ],
+   "area": 598,
+   "frontage": 23,
+   "depth": 26,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0095",
+   "parcels": [
+    "buenosaires.avellaneda.p0095"
+   ],
+   "area": 494,
+   "frontage": 19,
+   "depth": 26,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0098",
+   "parcels": [
+    "buenosaires.avellaneda.p0098"
+   ],
+   "area": 1292,
+   "frontage": 34,
+   "depth": 38,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0101",
+   "parcels": [
+    "buenosaires.avellaneda.p0101"
+   ],
+   "area": 1332,
+   "frontage": 36,
+   "depth": 37,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0103",
+   "parcels": [
+    "buenosaires.avellaneda.p0103"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0104",
+   "parcels": [
+    "buenosaires.avellaneda.p0104"
+   ],
+   "area": 361,
+   "frontage": 19,
+   "depth": 19,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0105",
+   "parcels": [
+    "buenosaires.avellaneda.p0105"
+   ],
+   "area": 1221,
+   "frontage": 37,
+   "depth": 33,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0113",
+   "parcels": [
+    "buenosaires.avellaneda.p0113"
+   ],
+   "area": 464,
+   "frontage": 16,
+   "depth": 29,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0116",
+   "parcels": [
+    "buenosaires.avellaneda.p0116"
+   ],
+   "area": 540,
+   "frontage": 30,
+   "depth": 18,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0117",
+   "parcels": [
+    "buenosaires.avellaneda.p0117"
+   ],
+   "area": 1392,
+   "frontage": 48,
+   "depth": 29,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0118",
+   "parcels": [
+    "buenosaires.avellaneda.p0118"
+   ],
+   "area": 1488,
+   "frontage": 31,
+   "depth": 48,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0119",
+   "parcels": [
+    "buenosaires.avellaneda.p0119"
+   ],
+   "area": 1702,
+   "frontage": 37,
+   "depth": 46,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0120",
+   "parcels": [
+    "buenosaires.avellaneda.p0120"
+   ],
+   "area": 1380,
+   "frontage": 30,
+   "depth": 46,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0122",
+   "parcels": [
+    "buenosaires.avellaneda.p0122"
+   ],
+   "area": 1476,
+   "frontage": 36,
+   "depth": 41,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0123",
+   "parcels": [
+    "buenosaires.avellaneda.p0123"
+   ],
+   "area": 660,
+   "frontage": 22,
+   "depth": 30,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0125",
+   "parcels": [
+    "buenosaires.avellaneda.p0125"
+   ],
+   "area": 570,
+   "frontage": 30,
+   "depth": 19,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0130",
+   "parcels": [
+    "buenosaires.avellaneda.p0130"
+   ],
+   "area": 1386,
+   "frontage": 33,
+   "depth": 42,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0134",
+   "parcels": [
+    "buenosaires.avellaneda.p0134"
+   ],
+   "area": 1232,
+   "frontage": 44,
+   "depth": 28,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0135",
+   "parcels": [
+    "buenosaires.avellaneda.p0135"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0140",
+   "parcels": [
+    "buenosaires.avellaneda.p0140"
+   ],
+   "area": 493,
+   "frontage": 17,
+   "depth": 29,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0141",
+   "parcels": [
+    "buenosaires.avellaneda.p0141"
+   ],
+   "area": 609,
+   "frontage": 21,
+   "depth": 29,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0142",
+   "parcels": [
+    "buenosaires.avellaneda.p0142"
+   ],
+   "area": 1218,
+   "frontage": 29,
+   "depth": 42,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0143",
+   "parcels": [
+    "buenosaires.avellaneda.p0143"
+   ],
+   "area": 1394,
+   "frontage": 41,
+   "depth": 34,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0144",
+   "parcels": [
+    "buenosaires.avellaneda.p0144"
+   ],
+   "area": 624,
+   "frontage": 26,
+   "depth": 24,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0145",
+   "parcels": [
+    "buenosaires.avellaneda.p0145"
+   ],
+   "area": 624,
+   "frontage": 26,
+   "depth": 24,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0146",
+   "parcels": [
+    "buenosaires.avellaneda.p0146"
+   ],
+   "area": 1452,
+   "frontage": 44,
+   "depth": 33,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0153",
+   "parcels": [
+    "buenosaires.avellaneda.p0153"
+   ],
+   "area": 506,
+   "frontage": 22,
+   "depth": 23,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0158",
+   "parcels": [
+    "buenosaires.avellaneda.p0158"
+   ],
+   "area": 1404,
+   "frontage": 36,
+   "depth": 39,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0159",
+   "parcels": [
+    "buenosaires.avellaneda.p0159"
+   ],
+   "area": 1716,
+   "frontage": 44,
+   "depth": 39,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0164",
+   "parcels": [
+    "buenosaires.avellaneda.p0164"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0166",
+   "parcels": [
+    "buenosaires.avellaneda.p0166"
+   ],
+   "area": 1419,
+   "frontage": 43,
+   "depth": 33,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.avellaneda.p0171",
+   "parcels": [
+    "buenosaires.avellaneda.p0171"
+   ],
+   "area": 440,
+   "frontage": 22,
+   "depth": 20,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0177",
+   "parcels": [
+    "buenosaires.avellaneda.p0177"
+   ],
+   "area": 323,
+   "frontage": 17,
+   "depth": 19,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0185",
+   "parcels": [
+    "buenosaires.avellaneda.p0185"
+   ],
+   "area": 342,
+   "frontage": 18,
+   "depth": 19,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0190",
+   "parcels": [
+    "buenosaires.avellaneda.p0190"
+   ],
+   "area": 492,
+   "frontage": 41,
+   "depth": 12,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.avellaneda.p0191",
+   "parcels": [
+    "buenosaires.avellaneda.p0191"
+   ],
+   "area": 234,
+   "frontage": 39,
+   "depth": 6,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0024",
+   "parcels": [
+    "buenosaires.balvanera.p0024"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0032",
+   "parcels": [
+    "buenosaires.balvanera.p0032"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0044",
+   "parcels": [
+    "buenosaires.balvanera.p0044"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0065",
+   "parcels": [
+    "buenosaires.balvanera.p0065"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0072",
+   "parcels": [
+    "buenosaires.balvanera.p0072"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0076",
+   "parcels": [
+    "buenosaires.balvanera.p0076"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0093",
+   "parcels": [
+    "buenosaires.balvanera.p0093"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0111",
+   "parcels": [
+    "buenosaires.balvanera.p0111"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0116",
+   "parcels": [
+    "buenosaires.balvanera.p0116"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0166",
+   "parcels": [
+    "buenosaires.balvanera.p0166"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0167",
+   "parcels": [
+    "buenosaires.balvanera.p0167"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0169",
+   "parcels": [
+    "buenosaires.balvanera.p0169"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0176",
+   "parcels": [
+    "buenosaires.balvanera.p0176"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0202",
+   "parcels": [
+    "buenosaires.balvanera.p0202"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0203",
+   "parcels": [
+    "buenosaires.balvanera.p0203"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0221",
+   "parcels": [
+    "buenosaires.balvanera.p0221"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0229",
+   "parcels": [
+    "buenosaires.balvanera.p0229"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0242",
+   "parcels": [
+    "buenosaires.balvanera.p0242"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0244",
+   "parcels": [
+    "buenosaires.balvanera.p0244"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0246",
+   "parcels": [
+    "buenosaires.balvanera.p0246"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0247",
+   "parcels": [
+    "buenosaires.balvanera.p0247"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0275",
+   "parcels": [
+    "buenosaires.balvanera.p0275"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0287",
+   "parcels": [
+    "buenosaires.balvanera.p0287"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0288",
+   "parcels": [
+    "buenosaires.balvanera.p0288"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0289",
+   "parcels": [
+    "buenosaires.balvanera.p0289"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0291",
+   "parcels": [
+    "buenosaires.balvanera.p0291"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0293",
+   "parcels": [
+    "buenosaires.balvanera.p0293"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0310",
+   "parcels": [
+    "buenosaires.balvanera.p0310"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0325",
+   "parcels": [
+    "buenosaires.balvanera.p0325"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0333",
+   "parcels": [
+    "buenosaires.balvanera.p0333"
+   ],
+   "area": 330,
+   "frontage": 15,
+   "depth": 22,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0362",
+   "parcels": [
+    "buenosaires.balvanera.p0362"
+   ],
+   "area": 364,
+   "frontage": 13,
+   "depth": 28,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0377",
+   "parcels": [
+    "buenosaires.balvanera.p0377"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0402",
+   "parcels": [
+    "buenosaires.balvanera.p0402"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0453",
+   "parcels": [
+    "buenosaires.balvanera.p0453"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0456",
+   "parcels": [
+    "buenosaires.balvanera.p0456"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0457",
+   "parcels": [
+    "buenosaires.balvanera.p0457"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0514",
+   "parcels": [
+    "buenosaires.balvanera.p0514"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0552",
+   "parcels": [
+    "buenosaires.balvanera.p0552"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0604",
+   "parcels": [
+    "buenosaires.balvanera.p0604"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0634",
+   "parcels": [
+    "buenosaires.balvanera.p0634"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0650",
+   "parcels": [
+    "buenosaires.balvanera.p0650"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0669",
+   "parcels": [
+    "buenosaires.balvanera.p0669"
+   ],
+   "area": 405,
+   "frontage": 27,
+   "depth": 15,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0675",
+   "parcels": [
+    "buenosaires.balvanera.p0675"
+   ],
+   "area": 350,
+   "frontage": 25,
+   "depth": 14,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0678",
+   "parcels": [
+    "buenosaires.balvanera.p0678"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0680",
+   "parcels": [
+    "buenosaires.balvanera.p0680"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0681",
+   "parcels": [
+    "buenosaires.balvanera.p0681"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0698",
+   "parcels": [
+    "buenosaires.balvanera.p0698"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0710",
+   "parcels": [
+    "buenosaires.balvanera.p0710"
+   ],
+   "area": 377,
+   "frontage": 13,
+   "depth": 29,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0725",
+   "parcels": [
+    "buenosaires.balvanera.p0725"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0727",
+   "parcels": [
+    "buenosaires.balvanera.p0727"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0737",
+   "parcels": [
+    "buenosaires.balvanera.p0737"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0752",
+   "parcels": [
+    "buenosaires.balvanera.p0752"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0753",
+   "parcels": [
+    "buenosaires.balvanera.p0753"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0754",
+   "parcels": [
+    "buenosaires.balvanera.p0754"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0755",
+   "parcels": [
+    "buenosaires.balvanera.p0755"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0764",
+   "parcels": [
+    "buenosaires.balvanera.p0764"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0767",
+   "parcels": [
+    "buenosaires.balvanera.p0767"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0768",
+   "parcels": [
+    "buenosaires.balvanera.p0768"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0769",
+   "parcels": [
+    "buenosaires.balvanera.p0769"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0825",
+   "parcels": [
+    "buenosaires.balvanera.p0825"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0859",
+   "parcels": [
+    "buenosaires.balvanera.p0859"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0860",
+   "parcels": [
+    "buenosaires.balvanera.p0860"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0861",
+   "parcels": [
+    "buenosaires.balvanera.p0861"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0862",
+   "parcels": [
+    "buenosaires.balvanera.p0862"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0872",
+   "parcels": [
+    "buenosaires.balvanera.p0872"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.p0882",
+   "parcels": [
+    "buenosaires.balvanera.p0882"
+   ],
+   "area": 360,
+   "frontage": 30,
+   "depth": 12,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.balvanera.r15",
+   "parcels": [
+    "buenosaires.balvanera.r15"
+   ],
+   "area": 7592,
+   "frontage": 85,
+   "depth": 89.4,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r16",
+   "parcels": [
+    "buenosaires.balvanera.r16"
+   ],
+   "area": 6682,
+   "frontage": 85,
+   "depth": 78.6,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r17",
+   "parcels": [
+    "buenosaires.balvanera.r17"
+   ],
+   "area": 7622,
+   "frontage": 85,
+   "depth": 89.7,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r18",
+   "parcels": [
+    "buenosaires.balvanera.r18"
+   ],
+   "area": 8434,
+   "frontage": 85,
+   "depth": 99.3,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r19",
+   "parcels": [
+    "buenosaires.balvanera.r19"
+   ],
+   "area": 6688,
+   "frontage": 85,
+   "depth": 78.7,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r20",
+   "parcels": [
+    "buenosaires.balvanera.r20"
+   ],
+   "area": 8511,
+   "frontage": 85,
+   "depth": 100.2,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r21",
+   "parcels": [
+    "buenosaires.balvanera.r21"
+   ],
+   "area": 8292,
+   "frontage": 92.8,
+   "depth": 89.4,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r22",
+   "parcels": [
+    "buenosaires.balvanera.r22"
+   ],
+   "area": 6757,
+   "frontage": 85.9,
+   "depth": 78.6,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r23",
+   "parcels": [
+    "buenosaires.balvanera.r23"
+   ],
+   "area": 7707,
+   "frontage": 85.9,
+   "depth": 89.7,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r24",
+   "parcels": [
+    "buenosaires.balvanera.r24"
+   ],
+   "area": 8529,
+   "frontage": 85.9,
+   "depth": 99.3,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r25",
+   "parcels": [
+    "buenosaires.balvanera.r25"
+   ],
+   "area": 6763,
+   "frontage": 85.9,
+   "depth": 78.7,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.balvanera.r26",
+   "parcels": [
+    "buenosaires.balvanera.r26"
+   ],
+   "area": 8607,
+   "frontage": 85.9,
+   "depth": 100.2,
+   "district": "balvanera",
+   "zone": "com",
+   "heightCap": 45,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.p0001",
+   "parcels": [
+    "buenosaires.barracas.p0001"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0002",
+   "parcels": [
+    "buenosaires.barracas.p0002"
+   ],
+   "area": 476,
+   "frontage": 28,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0003",
+   "parcels": [
+    "buenosaires.barracas.p0003"
+   ],
+   "area": 675,
+   "frontage": 27,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0010",
+   "parcels": [
+    "buenosaires.barracas.p0010"
+   ],
+   "area": 560,
+   "frontage": 20,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0012",
+   "parcels": [
+    "buenosaires.barracas.p0012"
+   ],
+   "area": 391,
+   "frontage": 17,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0014",
+   "parcels": [
+    "buenosaires.barracas.p0014"
+   ],
+   "area": 525,
+   "frontage": 25,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0015",
+   "parcels": [
+    "buenosaires.barracas.p0015"
+   ],
+   "area": 342,
+   "frontage": 18,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0017",
+   "parcels": [
+    "buenosaires.barracas.p0017"
+   ],
+   "area": 1645,
+   "frontage": 47,
+   "depth": 35,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0018",
+   "parcels": [
+    "buenosaires.barracas.p0018"
+   ],
+   "area": 1260,
+   "frontage": 36,
+   "depth": 35,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0021",
+   "parcels": [
+    "buenosaires.barracas.p0021"
+   ],
+   "area": 1512,
+   "frontage": 42,
+   "depth": 36,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0023",
+   "parcels": [
+    "buenosaires.barracas.p0023"
+   ],
+   "area": 667,
+   "frontage": 29,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0024",
+   "parcels": [
+    "buenosaires.barracas.p0024"
+   ],
+   "area": 506,
+   "frontage": 22,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0025",
+   "parcels": [
+    "buenosaires.barracas.p0025"
+   ],
+   "area": 494,
+   "frontage": 26,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0027",
+   "parcels": [
+    "buenosaires.barracas.p0027"
+   ],
+   "area": 529,
+   "frontage": 23,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0029",
+   "parcels": [
+    "buenosaires.barracas.p0029"
+   ],
+   "area": 437,
+   "frontage": 19,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0032",
+   "parcels": [
+    "buenosaires.barracas.p0032"
+   ],
+   "area": 399,
+   "frontage": 21,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0033",
+   "parcels": [
+    "buenosaires.barracas.p0033"
+   ],
+   "area": 360,
+   "frontage": 20,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0034",
+   "parcels": [
+    "buenosaires.barracas.p0034"
+   ],
+   "area": 342,
+   "frontage": 18,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0038",
+   "parcels": [
+    "buenosaires.barracas.p0038"
+   ],
+   "area": 726,
+   "frontage": 33,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0041",
+   "parcels": [
+    "buenosaires.barracas.p0041"
+   ],
+   "area": 285,
+   "frontage": 19,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0043",
+   "parcels": [
+    "buenosaires.barracas.p0043"
+   ],
+   "area": 500,
+   "frontage": 25,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0044",
+   "parcels": [
+    "buenosaires.barracas.p0044"
+   ],
+   "area": 588,
+   "frontage": 28,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0047",
+   "parcels": [
+    "buenosaires.barracas.p0047"
+   ],
+   "area": 391,
+   "frontage": 17,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0048",
+   "parcels": [
+    "buenosaires.barracas.p0048"
+   ],
+   "area": 462,
+   "frontage": 21,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0049",
+   "parcels": [
+    "buenosaires.barracas.p0049"
+   ],
+   "area": 644,
+   "frontage": 28,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0050",
+   "parcels": [
+    "buenosaires.barracas.p0050"
+   ],
+   "area": 378,
+   "frontage": 21,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0051",
+   "parcels": [
+    "buenosaires.barracas.p0051"
+   ],
+   "area": 418,
+   "frontage": 22,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0052",
+   "parcels": [
+    "buenosaires.barracas.p0052"
+   ],
+   "area": 490,
+   "frontage": 49,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0054",
+   "parcels": [
+    "buenosaires.barracas.p0054"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0055",
+   "parcels": [
+    "buenosaires.barracas.p0055"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0057",
+   "parcels": [
+    "buenosaires.barracas.p0057"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0058",
+   "parcels": [
+    "buenosaires.barracas.p0058"
+   ],
+   "area": 252,
+   "frontage": 18,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0065",
+   "parcels": [
+    "buenosaires.barracas.p0065"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0067",
+   "parcels": [
+    "buenosaires.barracas.p0067"
+   ],
+   "area": 396,
+   "frontage": 18,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0068",
+   "parcels": [
+    "buenosaires.barracas.p0068"
+   ],
+   "area": 374,
+   "frontage": 17,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0070",
+   "parcels": [
+    "buenosaires.barracas.p0070"
+   ],
+   "area": 384,
+   "frontage": 16,
+   "depth": 24,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0071",
+   "parcels": [
+    "buenosaires.barracas.p0071"
+   ],
+   "area": 676,
+   "frontage": 26,
+   "depth": 26,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0072",
+   "parcels": [
+    "buenosaires.barracas.p0072"
+   ],
+   "area": 396,
+   "frontage": 18,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0073",
+   "parcels": [
+    "buenosaires.barracas.p0073"
+   ],
+   "area": 528,
+   "frontage": 24,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0074",
+   "parcels": [
+    "buenosaires.barracas.p0074"
+   ],
+   "area": 368,
+   "frontage": 23,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0075",
+   "parcels": [
+    "buenosaires.barracas.p0075"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0076",
+   "parcels": [
+    "buenosaires.barracas.p0076"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0079",
+   "parcels": [
+    "buenosaires.barracas.p0079"
+   ],
+   "area": 418,
+   "frontage": 22,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0080",
+   "parcels": [
+    "buenosaires.barracas.p0080"
+   ],
+   "area": 399,
+   "frontage": 19,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0081",
+   "parcels": [
+    "buenosaires.barracas.p0081"
+   ],
+   "area": 630,
+   "frontage": 30,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0082",
+   "parcels": [
+    "buenosaires.barracas.p0082"
+   ],
+   "area": 552,
+   "frontage": 24,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0085",
+   "parcels": [
+    "buenosaires.barracas.p0085"
+   ],
+   "area": 493,
+   "frontage": 29,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0090",
+   "parcels": [
+    "buenosaires.barracas.p0090"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0091",
+   "parcels": [
+    "buenosaires.barracas.p0091"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0092",
+   "parcels": [
+    "buenosaires.barracas.p0092"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0094",
+   "parcels": [
+    "buenosaires.barracas.p0094"
+   ],
+   "area": 225,
+   "frontage": 15,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0096",
+   "parcels": [
+    "buenosaires.barracas.p0096"
+   ],
+   "area": 360,
+   "frontage": 30,
+   "depth": 12,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0097",
+   "parcels": [
+    "buenosaires.barracas.p0097"
+   ],
+   "area": 460,
+   "frontage": 23,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0099",
+   "parcels": [
+    "buenosaires.barracas.p0099"
+   ],
+   "area": 552,
+   "frontage": 24,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0101",
+   "parcels": [
+    "buenosaires.barracas.p0101"
+   ],
+   "area": 522,
+   "frontage": 18,
+   "depth": 29,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0103",
+   "parcels": [
+    "buenosaires.barracas.p0103"
+   ],
+   "area": 600,
+   "frontage": 30,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0105",
+   "parcels": [
+    "buenosaires.barracas.p0105"
+   ],
+   "area": 598,
+   "frontage": 26,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0106",
+   "parcels": [
+    "buenosaires.barracas.p0106"
+   ],
+   "area": 425,
+   "frontage": 17,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0107",
+   "parcels": [
+    "buenosaires.barracas.p0107"
+   ],
+   "area": 630,
+   "frontage": 30,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0109",
+   "parcels": [
+    "buenosaires.barracas.p0109"
+   ],
+   "area": 550,
+   "frontage": 25,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0114",
+   "parcels": [
+    "buenosaires.barracas.p0114"
+   ],
+   "area": 340,
+   "frontage": 20,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0115",
+   "parcels": [
+    "buenosaires.barracas.p0115"
+   ],
+   "area": 320,
+   "frontage": 20,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0116",
+   "parcels": [
+    "buenosaires.barracas.p0116"
+   ],
+   "area": 522,
+   "frontage": 29,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0118",
+   "parcels": [
+    "buenosaires.barracas.p0118"
+   ],
+   "area": 425,
+   "frontage": 17,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0120",
+   "parcels": [
+    "buenosaires.barracas.p0120"
+   ],
+   "area": 486,
+   "frontage": 27,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0121",
+   "parcels": [
+    "buenosaires.barracas.p0121"
+   ],
+   "area": 400,
+   "frontage": 20,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0123",
+   "parcels": [
+    "buenosaires.barracas.p0123"
+   ],
+   "area": 551,
+   "frontage": 29,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0125",
+   "parcels": [
+    "buenosaires.barracas.p0125"
+   ],
+   "area": 352,
+   "frontage": 22,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0126",
+   "parcels": [
+    "buenosaires.barracas.p0126"
+   ],
+   "area": 266,
+   "frontage": 19,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0127",
+   "parcels": [
+    "buenosaires.barracas.p0127"
+   ],
+   "area": 475,
+   "frontage": 25,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0128",
+   "parcels": [
+    "buenosaires.barracas.p0128"
+   ],
+   "area": 323,
+   "frontage": 17,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0132",
+   "parcels": [
+    "buenosaires.barracas.p0132"
+   ],
+   "area": 1320,
+   "frontage": 40,
+   "depth": 33,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0134",
+   "parcels": [
+    "buenosaires.barracas.p0134"
+   ],
+   "area": 500,
+   "frontage": 20,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0136",
+   "parcels": [
+    "buenosaires.barracas.p0136"
+   ],
+   "area": 432,
+   "frontage": 27,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0137",
+   "parcels": [
+    "buenosaires.barracas.p0137"
+   ],
+   "area": 570,
+   "frontage": 30,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0138",
+   "parcels": [
+    "buenosaires.barracas.p0138"
+   ],
+   "area": 285,
+   "frontage": 19,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0139",
+   "parcels": [
+    "buenosaires.barracas.p0139"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0141",
+   "parcels": [
+    "buenosaires.barracas.p0141"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0142",
+   "parcels": [
+    "buenosaires.barracas.p0142"
+   ],
+   "area": 377,
+   "frontage": 29,
+   "depth": 13,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0143",
+   "parcels": [
+    "buenosaires.barracas.p0143"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0144",
+   "parcels": [
+    "buenosaires.barracas.p0144"
+   ],
+   "area": 460,
+   "frontage": 23,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0147",
+   "parcels": [
+    "buenosaires.barracas.p0147"
+   ],
+   "area": 624,
+   "frontage": 24,
+   "depth": 26,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0150",
+   "parcels": [
+    "buenosaires.barracas.p0150"
+   ],
+   "area": 405,
+   "frontage": 15,
+   "depth": 27,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0151",
+   "parcels": [
+    "buenosaires.barracas.p0151"
+   ],
+   "area": 468,
+   "frontage": 26,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0152",
+   "parcels": [
+    "buenosaires.barracas.p0152"
+   ],
+   "area": 272,
+   "frontage": 17,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0153",
+   "parcels": [
+    "buenosaires.barracas.p0153"
+   ],
+   "area": 570,
+   "frontage": 30,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0157",
+   "parcels": [
+    "buenosaires.barracas.p0157"
+   ],
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0159",
+   "parcels": [
+    "buenosaires.barracas.p0159"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0162",
+   "parcels": [
+    "buenosaires.barracas.p0162"
+   ],
+   "area": 464,
+   "frontage": 29,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0163",
+   "parcels": [
+    "buenosaires.barracas.p0163"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0164",
+   "parcels": [
+    "buenosaires.barracas.p0164"
+   ],
+   "area": 240,
+   "frontage": 15,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0165",
+   "parcels": [
+    "buenosaires.barracas.p0165"
+   ],
+   "area": 240,
+   "frontage": 20,
+   "depth": 12,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0166",
+   "parcels": [
+    "buenosaires.barracas.p0166"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0168",
+   "parcels": [
+    "buenosaires.barracas.p0168"
+   ],
+   "area": 624,
+   "frontage": 24,
+   "depth": 26,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0169",
+   "parcels": [
+    "buenosaires.barracas.p0169"
+   ],
+   "area": 442,
+   "frontage": 17,
+   "depth": 26,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0170",
+   "parcels": [
+    "buenosaires.barracas.p0170"
+   ],
+   "area": 400,
+   "frontage": 25,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0172",
+   "parcels": [
+    "buenosaires.barracas.p0172"
+   ],
+   "area": 644,
+   "frontage": 23,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0173",
+   "parcels": [
+    "buenosaires.barracas.p0173"
+   ],
+   "area": 448,
+   "frontage": 16,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0174",
+   "parcels": [
+    "buenosaires.barracas.p0174"
+   ],
+   "area": 504,
+   "frontage": 18,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0175",
+   "parcels": [
+    "buenosaires.barracas.p0175"
+   ],
+   "area": 475,
+   "frontage": 19,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0176",
+   "parcels": [
+    "buenosaires.barracas.p0176"
+   ],
+   "area": 532,
+   "frontage": 19,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0178",
+   "parcels": [
+    "buenosaires.barracas.p0178"
+   ],
+   "area": 648,
+   "frontage": 24,
+   "depth": 27,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0179",
+   "parcels": [
+    "buenosaires.barracas.p0179"
+   ],
+   "area": 675,
+   "frontage": 25,
+   "depth": 27,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0181",
+   "parcels": [
+    "buenosaires.barracas.p0181"
+   ],
+   "area": 500,
+   "frontage": 20,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0182",
+   "parcels": [
+    "buenosaires.barracas.p0182"
+   ],
+   "area": 588,
+   "frontage": 21,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0183",
+   "parcels": [
+    "buenosaires.barracas.p0183"
+   ],
+   "area": 700,
+   "frontage": 28,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0184",
+   "parcels": [
+    "buenosaires.barracas.p0184"
+   ],
+   "area": 380,
+   "frontage": 19,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0185",
+   "parcels": [
+    "buenosaires.barracas.p0185"
+   ],
+   "area": 340,
+   "frontage": 17,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0186",
+   "parcels": [
+    "buenosaires.barracas.p0186"
+   ],
+   "area": 480,
+   "frontage": 20,
+   "depth": 24,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0187",
+   "parcels": [
+    "buenosaires.barracas.p0187"
+   ],
+   "area": 357,
+   "frontage": 17,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0194",
+   "parcels": [
+    "buenosaires.barracas.p0194"
+   ],
+   "area": 336,
+   "frontage": 21,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0195",
+   "parcels": [
+    "buenosaires.barracas.p0195"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0196",
+   "parcels": [
+    "buenosaires.barracas.p0196"
+   ],
+   "area": 420,
+   "frontage": 21,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0197",
+   "parcels": [
+    "buenosaires.barracas.p0197"
+   ],
+   "area": 255,
+   "frontage": 15,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0199",
+   "parcels": [
+    "buenosaires.barracas.p0199"
+   ],
+   "area": 493,
+   "frontage": 29,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0201",
+   "parcels": [
+    "buenosaires.barracas.p0201"
+   ],
+   "area": 476,
+   "frontage": 17,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0202",
+   "parcels": [
+    "buenosaires.barracas.p0202"
+   ],
+   "area": 460,
+   "frontage": 23,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0203",
+   "parcels": [
+    "buenosaires.barracas.p0203"
+   ],
+   "area": 660,
+   "frontage": 22,
+   "depth": 30,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0204",
+   "parcels": [
+    "buenosaires.barracas.p0204"
+   ],
+   "area": 600,
+   "frontage": 20,
+   "depth": 30,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0205",
+   "parcels": [
+    "buenosaires.barracas.p0205"
+   ],
+   "area": 255,
+   "frontage": 15,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0206",
+   "parcels": [
+    "buenosaires.barracas.p0206"
+   ],
+   "area": 289,
+   "frontage": 17,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0207",
+   "parcels": [
+    "buenosaires.barracas.p0207"
+   ],
+   "area": 384,
+   "frontage": 24,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0208",
+   "parcels": [
+    "buenosaires.barracas.p0208"
+   ],
+   "area": 272,
+   "frontage": 16,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0209",
+   "parcels": [
+    "buenosaires.barracas.p0209"
+   ],
+   "area": 272,
+   "frontage": 16,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0211",
+   "parcels": [
+    "buenosaires.barracas.p0211"
+   ],
+   "area": 462,
+   "frontage": 21,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0213",
+   "parcels": [
+    "buenosaires.barracas.p0213"
+   ],
+   "area": 1593,
+   "frontage": 27,
+   "depth": 59,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0218",
+   "parcels": [
+    "buenosaires.barracas.p0218"
+   ],
+   "area": 1888,
+   "frontage": 59,
+   "depth": 32,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0219",
+   "parcels": [
+    "buenosaires.barracas.p0219"
+   ],
+   "area": 1530,
+   "frontage": 45,
+   "depth": 34,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0222",
+   "parcels": [
+    "buenosaires.barracas.p0222"
+   ],
+   "area": 460,
+   "frontage": 23,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0224",
+   "parcels": [
+    "buenosaires.barracas.p0224"
+   ],
+   "area": 336,
+   "frontage": 16,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0225",
+   "parcels": [
+    "buenosaires.barracas.p0225"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0227",
+   "parcels": [
+    "buenosaires.barracas.p0227"
+   ],
+   "area": 440,
+   "frontage": 20,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0230",
+   "parcels": [
+    "buenosaires.barracas.p0230"
+   ],
+   "area": 550,
+   "frontage": 25,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0231",
+   "parcels": [
+    "buenosaires.barracas.p0231"
+   ],
+   "area": 432,
+   "frontage": 24,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0232",
+   "parcels": [
+    "buenosaires.barracas.p0232"
+   ],
+   "area": 667,
+   "frontage": 29,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0238",
+   "parcels": [
+    "buenosaires.barracas.p0238"
+   ],
+   "area": 357,
+   "frontage": 17,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0241",
+   "parcels": [
+    "buenosaires.barracas.p0241"
+   ],
+   "area": 638,
+   "frontage": 22,
+   "depth": 29,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0244",
+   "parcels": [
+    "buenosaires.barracas.p0244"
+   ],
+   "area": 1764,
+   "frontage": 49,
+   "depth": 36,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0247",
+   "parcels": [
+    "buenosaires.barracas.p0247"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0248",
+   "parcels": [
+    "buenosaires.barracas.p0248"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0249",
+   "parcels": [
+    "buenosaires.barracas.p0249"
+   ],
+   "area": 260,
+   "frontage": 20,
+   "depth": 13,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0252",
+   "parcels": [
+    "buenosaires.barracas.p0252"
+   ],
+   "area": 260,
+   "frontage": 20,
+   "depth": 13,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0253",
+   "parcels": [
+    "buenosaires.barracas.p0253"
+   ],
+   "area": 396,
+   "frontage": 18,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0254",
+   "parcels": [
+    "buenosaires.barracas.p0254"
+   ],
+   "area": 308,
+   "frontage": 14,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0261",
+   "parcels": [
+    "buenosaires.barracas.p0261"
+   ],
+   "area": 432,
+   "frontage": 24,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0265",
+   "parcels": [
+    "buenosaires.barracas.p0265"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0266",
+   "parcels": [
+    "buenosaires.barracas.p0266"
+   ],
+   "area": 420,
+   "frontage": 21,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0267",
+   "parcels": [
+    "buenosaires.barracas.p0267"
+   ],
+   "area": 504,
+   "frontage": 21,
+   "depth": 24,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0268",
+   "parcels": [
+    "buenosaires.barracas.p0268"
+   ],
+   "area": 432,
+   "frontage": 18,
+   "depth": 24,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0269",
+   "parcels": [
+    "buenosaires.barracas.p0269"
+   ],
+   "area": 420,
+   "frontage": 15,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0270",
+   "parcels": [
+    "buenosaires.barracas.p0270"
+   ],
+   "area": 476,
+   "frontage": 17,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0277",
+   "parcels": [
+    "buenosaires.barracas.p0277"
+   ],
+   "area": 560,
+   "frontage": 28,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0278",
+   "parcels": [
+    "buenosaires.barracas.p0278"
+   ],
+   "area": 435,
+   "frontage": 29,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0280",
+   "parcels": [
+    "buenosaires.barracas.p0280"
+   ],
+   "area": 448,
+   "frontage": 32,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0281",
+   "parcels": [
+    "buenosaires.barracas.p0281"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0282",
+   "parcels": [
+    "buenosaires.barracas.p0282"
+   ],
+   "area": 1564,
+   "frontage": 46,
+   "depth": 34,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0284",
+   "parcels": [
+    "buenosaires.barracas.p0284"
+   ],
+   "area": 357,
+   "frontage": 17,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0290",
+   "parcels": [
+    "buenosaires.barracas.p0290"
+   ],
+   "area": 960,
+   "frontage": 40,
+   "depth": 24,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0291",
+   "parcels": [
+    "buenosaires.barracas.p0291"
+   ],
+   "area": 525,
+   "frontage": 25,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0292",
+   "parcels": [
+    "buenosaires.barracas.p0292"
+   ],
+   "area": 667,
+   "frontage": 29,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0293",
+   "parcels": [
+    "buenosaires.barracas.p0293"
+   ],
+   "area": 660,
+   "frontage": 30,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0294",
+   "parcels": [
+    "buenosaires.barracas.p0294"
+   ],
+   "area": 1330,
+   "frontage": 38,
+   "depth": 35,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0296",
+   "parcels": [
+    "buenosaires.barracas.p0296"
+   ],
+   "area": 456,
+   "frontage": 19,
+   "depth": 24,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0298",
+   "parcels": [
+    "buenosaires.barracas.p0298"
+   ],
+   "area": 432,
+   "frontage": 27,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0299",
+   "parcels": [
+    "buenosaires.barracas.p0299"
+   ],
+   "area": 456,
+   "frontage": 24,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0301",
+   "parcels": [
+    "buenosaires.barracas.p0301"
+   ],
+   "area": 560,
+   "frontage": 28,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0302",
+   "parcels": [
+    "buenosaires.barracas.p0302"
+   ],
+   "area": 638,
+   "frontage": 29,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0303",
+   "parcels": [
+    "buenosaires.barracas.p0303"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0305",
+   "parcels": [
+    "buenosaires.barracas.p0305"
+   ],
+   "area": 1656,
+   "frontage": 46,
+   "depth": 36,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0306",
+   "parcels": [
+    "buenosaires.barracas.p0306"
+   ],
+   "area": 1978,
+   "frontage": 43,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0307",
+   "parcels": [
+    "buenosaires.barracas.p0307"
+   ],
+   "area": 2898,
+   "frontage": 63,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0308",
+   "parcels": [
+    "buenosaires.barracas.p0308"
+   ],
+   "area": 1932,
+   "frontage": 42,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0309",
+   "parcels": [
+    "buenosaires.barracas.p0309"
+   ],
+   "area": 2668,
+   "frontage": 58,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0310",
+   "parcels": [
+    "buenosaires.barracas.p0310"
+   ],
+   "area": 1794,
+   "frontage": 39,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0311",
+   "parcels": [
+    "buenosaires.barracas.p0311"
+   ],
+   "area": 2714,
+   "frontage": 59,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0313",
+   "parcels": [
+    "buenosaires.barracas.p0313"
+   ],
+   "area": 1935,
+   "frontage": 43,
+   "depth": 45,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0315",
+   "parcels": [
+    "buenosaires.barracas.p0315"
+   ],
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0316",
+   "parcels": [
+    "buenosaires.barracas.p0316"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0317",
+   "parcels": [
+    "buenosaires.barracas.p0317"
+   ],
+   "area": 1888,
+   "frontage": 59,
+   "depth": 32,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0318",
+   "parcels": [
+    "buenosaires.barracas.p0318"
+   ],
+   "area": 770,
+   "frontage": 35,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0320",
+   "parcels": [
+    "buenosaires.barracas.p0320"
+   ],
+   "area": 836,
+   "frontage": 38,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0321",
+   "parcels": [
+    "buenosaires.barracas.p0321"
+   ],
+   "area": 450,
+   "frontage": 25,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0322",
+   "parcels": [
+    "buenosaires.barracas.p0322"
+   ],
+   "area": 357,
+   "frontage": 21,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0323",
+   "parcels": [
+    "buenosaires.barracas.p0323"
+   ],
+   "area": 306,
+   "frontage": 18,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0324",
+   "parcels": [
+    "buenosaires.barracas.p0324"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0325",
+   "parcels": [
+    "buenosaires.barracas.p0325"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0327",
+   "parcels": [
+    "buenosaires.barracas.p0327"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0328",
+   "parcels": [
+    "buenosaires.barracas.p0328"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0329",
+   "parcels": [
+    "buenosaires.barracas.p0329"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0334",
+   "parcels": [
+    "buenosaires.barracas.p0334"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0335",
+   "parcels": [
+    "buenosaires.barracas.p0335"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0336",
+   "parcels": [
+    "buenosaires.barracas.p0336"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0339",
+   "parcels": [
+    "buenosaires.barracas.p0339"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0340",
+   "parcels": [
+    "buenosaires.barracas.p0340"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0342",
+   "parcels": [
+    "buenosaires.barracas.p0342"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0343",
+   "parcels": [
+    "buenosaires.barracas.p0343"
+   ],
+   "area": 1012,
+   "frontage": 44,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0346",
+   "parcels": [
+    "buenosaires.barracas.p0346"
+   ],
+   "area": 420,
+   "frontage": 28,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0351",
+   "parcels": [
+    "buenosaires.barracas.p0351"
+   ],
+   "area": 630,
+   "frontage": 35,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0356",
+   "parcels": [
+    "buenosaires.barracas.p0356"
+   ],
+   "area": 756,
+   "frontage": 28,
+   "depth": 27,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0359",
+   "parcels": [
+    "buenosaires.barracas.p0359"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0360",
+   "parcels": [
+    "buenosaires.barracas.p0360"
+   ],
+   "area": 468,
+   "frontage": 26,
+   "depth": 18,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0364",
+   "parcels": [
+    "buenosaires.barracas.p0364"
+   ],
+   "area": 1722,
+   "frontage": 42,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0365",
+   "parcels": [
+    "buenosaires.barracas.p0365"
+   ],
+   "area": 1517,
+   "frontage": 37,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0366",
+   "parcels": [
+    "buenosaires.barracas.p0366"
+   ],
+   "area": 1230,
+   "frontage": 30,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0367",
+   "parcels": [
+    "buenosaires.barracas.p0367"
+   ],
+   "area": 1353,
+   "frontage": 33,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0368",
+   "parcels": [
+    "buenosaires.barracas.p0368"
+   ],
+   "area": 1722,
+   "frontage": 42,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0369",
+   "parcels": [
+    "buenosaires.barracas.p0369"
+   ],
+   "area": 1804,
+   "frontage": 44,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0370",
+   "parcels": [
+    "buenosaires.barracas.p0370"
+   ],
+   "area": 1763,
+   "frontage": 43,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0371",
+   "parcels": [
+    "buenosaires.barracas.p0371"
+   ],
+   "area": 1927,
+   "frontage": 47,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0372",
+   "parcels": [
+    "buenosaires.barracas.p0372"
+   ],
+   "area": 2460,
+   "frontage": 60,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0375",
+   "parcels": [
+    "buenosaires.barracas.p0375"
+   ],
+   "area": 2166,
+   "frontage": 57,
+   "depth": 38,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0376",
+   "parcels": [
+    "buenosaires.barracas.p0376"
+   ],
+   "area": 950,
+   "frontage": 38,
+   "depth": 25,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0380",
+   "parcels": [
+    "buenosaires.barracas.p0380"
+   ],
+   "area": 368,
+   "frontage": 16,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0381",
+   "parcels": [
+    "buenosaires.barracas.p0381"
+   ],
+   "area": 644,
+   "frontage": 28,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0382",
+   "parcels": [
+    "buenosaires.barracas.p0382"
+   ],
+   "area": 759,
+   "frontage": 33,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0383",
+   "parcels": [
+    "buenosaires.barracas.p0383"
+   ],
+   "area": 1620,
+   "frontage": 45,
+   "depth": 36,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-factory",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.barracas.p0391",
+   "parcels": [
+    "buenosaires.barracas.p0391"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0392",
+   "parcels": [
+    "buenosaires.barracas.p0392"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0395",
+   "parcels": [
+    "buenosaires.barracas.p0395"
+   ],
+   "area": 475,
+   "frontage": 25,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0396",
+   "parcels": [
+    "buenosaires.barracas.p0396"
+   ],
+   "area": 323,
+   "frontage": 17,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0398",
+   "parcels": [
+    "buenosaires.barracas.p0398"
+   ],
+   "area": 361,
+   "frontage": 19,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0400",
+   "parcels": [
+    "buenosaires.barracas.p0400"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0401",
+   "parcels": [
+    "buenosaires.barracas.p0401"
+   ],
+   "area": 544,
+   "frontage": 34,
+   "depth": 16,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0404",
+   "parcels": [
+    "buenosaires.barracas.p0404"
+   ],
+   "area": 720,
+   "frontage": 48,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0407",
+   "parcels": [
+    "buenosaires.barracas.p0407"
+   ],
+   "area": 440,
+   "frontage": 22,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0410",
+   "parcels": [
+    "buenosaires.barracas.p0410"
+   ],
+   "area": 690,
+   "frontage": 30,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0412",
+   "parcels": [
+    "buenosaires.barracas.p0412"
+   ],
+   "area": 621,
+   "frontage": 27,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0417",
+   "parcels": [
+    "buenosaires.barracas.p0417"
+   ],
+   "area": 322,
+   "frontage": 14,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0420",
+   "parcels": [
+    "buenosaires.barracas.p0420"
+   ],
+   "area": 897,
+   "frontage": 39,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0421",
+   "parcels": [
+    "buenosaires.barracas.p0421"
+   ],
+   "area": 1219,
+   "frontage": 53,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0422",
+   "parcels": [
+    "buenosaires.barracas.p0422"
+   ],
+   "area": 897,
+   "frontage": 39,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0423",
+   "parcels": [
+    "buenosaires.barracas.p0423"
+   ],
+   "area": 1449,
+   "frontage": 63,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0424",
+   "parcels": [
+    "buenosaires.barracas.p0424"
+   ],
+   "area": 920,
+   "frontage": 40,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0425",
+   "parcels": [
+    "buenosaires.barracas.p0425"
+   ],
+   "area": 1035,
+   "frontage": 45,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0426",
+   "parcels": [
+    "buenosaires.barracas.p0426"
+   ],
+   "area": 1150,
+   "frontage": 50,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0427",
+   "parcels": [
+    "buenosaires.barracas.p0427"
+   ],
+   "area": 1127,
+   "frontage": 49,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0428",
+   "parcels": [
+    "buenosaires.barracas.p0428"
+   ],
+   "area": 760,
+   "frontage": 19,
+   "depth": 40,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0429",
+   "parcels": [
+    "buenosaires.barracas.p0429"
+   ],
+   "area": 782,
+   "frontage": 34,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0430",
+   "parcels": [
+    "buenosaires.barracas.p0430"
+   ],
+   "area": 782,
+   "frontage": 34,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0431",
+   "parcels": [
+    "buenosaires.barracas.p0431"
+   ],
+   "area": 483,
+   "frontage": 23,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0432",
+   "parcels": [
+    "buenosaires.barracas.p0432"
+   ],
+   "area": 644,
+   "frontage": 28,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0433",
+   "parcels": [
+    "buenosaires.barracas.p0433"
+   ],
+   "area": 759,
+   "frontage": 33,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0434",
+   "parcels": [
+    "buenosaires.barracas.p0434"
+   ],
+   "area": 782,
+   "frontage": 34,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0435",
+   "parcels": [
+    "buenosaires.barracas.p0435"
+   ],
+   "area": 580,
+   "frontage": 29,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.p0437",
+   "parcels": [
+    "buenosaires.barracas.p0437"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.barracas.r01",
+   "parcels": [
+    "buenosaires.barracas.r01"
+   ],
+   "area": 7413,
+   "frontage": 85,
+   "depth": 87.2,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r02",
+   "parcels": [
+    "buenosaires.barracas.r02"
+   ],
+   "area": 8038,
+   "frontage": 85,
+   "depth": 94.6,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r03",
+   "parcels": [
+    "buenosaires.barracas.r03"
+   ],
+   "area": 7017,
+   "frontage": 85,
+   "depth": 82.6,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r04",
+   "parcels": [
+    "buenosaires.barracas.r04"
+   ],
+   "area": 7628,
+   "frontage": 85,
+   "depth": 89.8,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r05",
+   "parcels": [
+    "buenosaires.barracas.r05"
+   ],
+   "area": 7496,
+   "frontage": 85.9,
+   "depth": 87.2,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r06",
+   "parcels": [
+    "buenosaires.barracas.r06"
+   ],
+   "area": 8129,
+   "frontage": 85.9,
+   "depth": 94.6,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r07",
+   "parcels": [
+    "buenosaires.barracas.r07"
+   ],
+   "area": 7096,
+   "frontage": 85.9,
+   "depth": 82.6,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r08",
+   "parcels": [
+    "buenosaires.barracas.r08"
+   ],
+   "area": 7714,
+   "frontage": 85.9,
+   "depth": 89.8,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r09",
+   "parcels": [
+    "buenosaires.barracas.r09"
+   ],
+   "area": 8096,
+   "frontage": 92.8,
+   "depth": 87.2,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r10",
+   "parcels": [
+    "buenosaires.barracas.r10"
+   ],
+   "area": 8779,
+   "frontage": 92.8,
+   "depth": 94.6,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r11",
+   "parcels": [
+    "buenosaires.barracas.r11"
+   ],
+   "area": 7664,
+   "frontage": 92.8,
+   "depth": 82.6,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r12",
+   "parcels": [
+    "buenosaires.barracas.r12"
+   ],
+   "area": 8331,
+   "frontage": 92.8,
+   "depth": 89.8,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r13",
+   "parcels": [
+    "buenosaires.barracas.r13"
+   ],
+   "area": 7411,
+   "frontage": 90.7,
+   "depth": 81.7,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.barracas.r14",
+   "parcels": [
+    "buenosaires.barracas.r14"
+   ],
+   "area": 8538,
+   "frontage": 95.1,
+   "depth": 89.8,
+   "district": "barracas",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.laboca.p0002",
+   "parcels": [
+    "buenosaires.laboca.p0002"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.laboca.p0004",
+   "parcels": [
+    "buenosaires.laboca.p0004"
+   ],
+   "area": 1368,
+   "frontage": 36,
+   "depth": 38,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0005",
+   "parcels": [
+    "buenosaires.laboca.p0005"
+   ],
+   "area": 1976,
+   "frontage": 52,
+   "depth": 38,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0007",
+   "parcels": [
+    "buenosaires.laboca.p0007"
+   ],
+   "area": 2478,
+   "frontage": 59,
+   "depth": 42,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0010",
+   "parcels": [
+    "buenosaires.laboca.p0010"
+   ],
+   "area": 2401,
+   "frontage": 49,
+   "depth": 49,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0011",
+   "parcels": [
+    "buenosaires.laboca.p0011"
+   ],
+   "area": 1960,
+   "frontage": 56,
+   "depth": 35,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0021",
+   "parcels": [
+    "buenosaires.laboca.p0021"
+   ],
+   "area": 1247,
+   "frontage": 43,
+   "depth": 29,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0022",
+   "parcels": [
+    "buenosaires.laboca.p0022"
+   ],
+   "area": 1595,
+   "frontage": 55,
+   "depth": 29,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0023",
+   "parcels": [
+    "buenosaires.laboca.p0023"
+   ],
+   "area": 1800,
+   "frontage": 50,
+   "depth": 36,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0040",
+   "parcels": [
+    "buenosaires.laboca.p0040"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.laboca.p0041",
+   "parcels": [
+    "buenosaires.laboca.p0041"
+   ],
+   "area": 300,
+   "frontage": 30,
+   "depth": 10,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.laboca.p0047",
+   "parcels": [
+    "buenosaires.laboca.p0047"
+   ],
+   "area": 1290,
+   "frontage": 43,
+   "depth": 30,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0048",
+   "parcels": [
+    "buenosaires.laboca.p0048"
+   ],
+   "area": 1650,
+   "frontage": 55,
+   "depth": 30,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0049",
+   "parcels": [
+    "buenosaires.laboca.p0049"
+   ],
+   "area": 1500,
+   "frontage": 50,
+   "depth": 30,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0060",
+   "parcels": [
+    "buenosaires.laboca.p0060"
+   ],
+   "area": 2184,
+   "frontage": 52,
+   "depth": 42,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0061",
+   "parcels": [
+    "buenosaires.laboca.p0061"
+   ],
+   "area": 1904,
+   "frontage": 56,
+   "depth": 34,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0062",
+   "parcels": [
+    "buenosaires.laboca.p0062"
+   ],
+   "area": 3172,
+   "frontage": 61,
+   "depth": 52,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-yard",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0065",
+   "parcels": [
+    "buenosaires.laboca.p0065"
+   ],
+   "area": 1656,
+   "frontage": 36,
+   "depth": 46,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0074",
+   "parcels": [
+    "buenosaires.laboca.p0074"
+   ],
+   "area": 3481,
+   "frontage": 59,
+   "depth": 59,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0076",
+   "parcels": [
+    "buenosaires.laboca.p0076"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.laboca.p0077",
+   "parcels": [
+    "buenosaires.laboca.p0077"
+   ],
+   "area": 2856,
+   "frontage": 56,
+   "depth": 51,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0081",
+   "parcels": [
+    "buenosaires.laboca.p0081"
+   ],
+   "area": 2548,
+   "frontage": 52,
+   "depth": 49,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0082",
+   "parcels": [
+    "buenosaires.laboca.p0082"
+   ],
+   "area": 2013,
+   "frontage": 61,
+   "depth": 33,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0086",
+   "parcels": [
+    "buenosaires.laboca.p0086"
+   ],
+   "area": 1782,
+   "frontage": 54,
+   "depth": 33,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0101",
+   "parcels": [
+    "buenosaires.laboca.p0101"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.laboca.p0102",
+   "parcels": [
+    "buenosaires.laboca.p0102"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.laboca.p0122",
+   "parcels": [
+    "buenosaires.laboca.p0122"
+   ],
+   "area": 1292,
+   "frontage": 38,
+   "depth": 34,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0124",
+   "parcels": [
+    "buenosaires.laboca.p0124"
+   ],
+   "area": 1836,
+   "frontage": 51,
+   "depth": 36,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0125",
+   "parcels": [
+    "buenosaires.laboca.p0125"
+   ],
+   "area": 1711,
+   "frontage": 59,
+   "depth": 29,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.laboca.p0126",
+   "parcels": [
+    "buenosaires.laboca.p0126"
+   ],
+   "area": 279,
+   "frontage": 31,
+   "depth": 9,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0057",
+   "parcels": [
+    "buenosaires.microcentro.p0057"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0072",
+   "parcels": [
+    "buenosaires.microcentro.p0072"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0074",
+   "parcels": [
+    "buenosaires.microcentro.p0074"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0121",
+   "parcels": [
+    "buenosaires.microcentro.p0121"
+   ],
+   "area": 494,
+   "frontage": 19,
+   "depth": 26,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0124",
+   "parcels": [
+    "buenosaires.microcentro.p0124"
+   ],
+   "area": 504,
+   "frontage": 21,
+   "depth": 24,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0132",
+   "parcels": [
+    "buenosaires.microcentro.p0132"
+   ],
+   "area": 621,
+   "frontage": 27,
+   "depth": 23,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0133",
+   "parcels": [
+    "buenosaires.microcentro.p0133"
+   ],
+   "area": 462,
+   "frontage": 21,
+   "depth": 22,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0134",
+   "parcels": [
+    "buenosaires.microcentro.p0134"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0135",
+   "parcels": [
+    "buenosaires.microcentro.p0135"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0138",
+   "parcels": [
+    "buenosaires.microcentro.p0138"
+   ],
+   "area": 676,
+   "frontage": 26,
+   "depth": 26,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0144",
+   "parcels": [
+    "buenosaires.microcentro.p0144"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0160",
+   "parcels": [
+    "buenosaires.microcentro.p0160"
+   ],
+   "area": 598,
+   "frontage": 23,
+   "depth": 26,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.microcentro.p0204",
+   "parcels": [
+    "buenosaires.microcentro.p0204"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0039",
+   "parcels": [
+    "buenosaires.monserrat.p0039"
+   ],
+   "area": 475,
+   "frontage": 25,
+   "depth": 19,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0060",
+   "parcels": [
+    "buenosaires.monserrat.p0060"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0061",
+   "parcels": [
+    "buenosaires.monserrat.p0061"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0101",
+   "parcels": [
+    "buenosaires.monserrat.p0101"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0118",
+   "parcels": [
+    "buenosaires.monserrat.p0118"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0119",
+   "parcels": [
+    "buenosaires.monserrat.p0119"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0125",
+   "parcels": [
+    "buenosaires.monserrat.p0125"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0131",
+   "parcels": [
+    "buenosaires.monserrat.p0131"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0140",
+   "parcels": [
+    "buenosaires.monserrat.p0140"
+   ],
+   "area": 675,
+   "frontage": 25,
+   "depth": 27,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0157",
+   "parcels": [
+    "buenosaires.monserrat.p0157"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0191",
+   "parcels": [
+    "buenosaires.monserrat.p0191"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0192",
+   "parcels": [
+    "buenosaires.monserrat.p0192"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0238",
+   "parcels": [
+    "buenosaires.monserrat.p0238"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0239",
+   "parcels": [
+    "buenosaires.monserrat.p0239"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0240",
+   "parcels": [
+    "buenosaires.monserrat.p0240"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0241",
+   "parcels": [
+    "buenosaires.monserrat.p0241"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0265",
+   "parcels": [
+    "buenosaires.monserrat.p0265"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0268",
+   "parcels": [
+    "buenosaires.monserrat.p0268"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0269",
+   "parcels": [
+    "buenosaires.monserrat.p0269"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0270",
+   "parcels": [
+    "buenosaires.monserrat.p0270"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0271",
+   "parcels": [
+    "buenosaires.monserrat.p0271"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0283",
+   "parcels": [
+    "buenosaires.monserrat.p0283"
+   ],
+   "area": 567,
+   "frontage": 27,
+   "depth": 21,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0291",
+   "parcels": [
+    "buenosaires.monserrat.p0291"
+   ],
+   "area": 672,
+   "frontage": 24,
+   "depth": 28,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0300",
+   "parcels": [
+    "buenosaires.monserrat.p0300"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0301",
+   "parcels": [
+    "buenosaires.monserrat.p0301"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0302",
+   "parcels": [
+    "buenosaires.monserrat.p0302"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0303",
+   "parcels": [
+    "buenosaires.monserrat.p0303"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0304",
+   "parcels": [
+    "buenosaires.monserrat.p0304"
+   ],
+   "area": 405,
+   "frontage": 27,
+   "depth": 15,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0317",
+   "parcels": [
+    "buenosaires.monserrat.p0317"
+   ],
+   "area": 540,
+   "frontage": 30,
+   "depth": 18,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0319",
+   "parcels": [
+    "buenosaires.monserrat.p0319"
+   ],
+   "area": 560,
+   "frontage": 28,
+   "depth": 20,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0328",
+   "parcels": [
+    "buenosaires.monserrat.p0328"
+   ],
+   "area": 243,
+   "frontage": 27,
+   "depth": 9,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0343",
+   "parcels": [
+    "buenosaires.monserrat.p0343"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0351",
+   "parcels": [
+    "buenosaires.monserrat.p0351"
+   ],
+   "area": 576,
+   "frontage": 36,
+   "depth": 16,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0352",
+   "parcels": [
+    "buenosaires.monserrat.p0352"
+   ],
+   "area": 384,
+   "frontage": 24,
+   "depth": 16,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.monserrat.p0357",
+   "parcels": [
+    "buenosaires.monserrat.p0357"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.palermo.r27",
+   "parcels": [
+    "buenosaires.palermo.r27"
+   ],
+   "area": 8624,
+   "frontage": 85,
+   "depth": 101.5,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r28",
+   "parcels": [
+    "buenosaires.palermo.r28"
+   ],
+   "area": 7653,
+   "frontage": 85,
+   "depth": 90.1,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r29",
+   "parcels": [
+    "buenosaires.palermo.r29"
+   ],
+   "area": 7599,
+   "frontage": 85,
+   "depth": 89.4,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r30",
+   "parcels": [
+    "buenosaires.palermo.r30"
+   ],
+   "area": 7134,
+   "frontage": 85,
+   "depth": 84,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r31",
+   "parcels": [
+    "buenosaires.palermo.r31"
+   ],
+   "area": 7923,
+   "frontage": 85,
+   "depth": 93.3,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r32",
+   "parcels": [
+    "buenosaires.palermo.r32"
+   ],
+   "area": 8721,
+   "frontage": 85.9,
+   "depth": 101.5,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r33",
+   "parcels": [
+    "buenosaires.palermo.r33"
+   ],
+   "area": 7739,
+   "frontage": 85.9,
+   "depth": 90.1,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r34",
+   "parcels": [
+    "buenosaires.palermo.r34"
+   ],
+   "area": 7684,
+   "frontage": 85.9,
+   "depth": 89.4,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r35",
+   "parcels": [
+    "buenosaires.palermo.r35"
+   ],
+   "area": 7214,
+   "frontage": 85.9,
+   "depth": 84,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r36",
+   "parcels": [
+    "buenosaires.palermo.r36"
+   ],
+   "area": 8012,
+   "frontage": 85.9,
+   "depth": 93.3,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r37",
+   "parcels": [
+    "buenosaires.palermo.r37"
+   ],
+   "area": 9653,
+   "frontage": 95.1,
+   "depth": 101.5,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r38",
+   "parcels": [
+    "buenosaires.palermo.r38"
+   ],
+   "area": 8567,
+   "frontage": 95.1,
+   "depth": 90.1,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r39",
+   "parcels": [
+    "buenosaires.palermo.r39"
+   ],
+   "area": 8299,
+   "frontage": 92.8,
+   "depth": 89.4,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r40",
+   "parcels": [
+    "buenosaires.palermo.r40"
+   ],
+   "area": 7791,
+   "frontage": 92.8,
+   "depth": 84,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r41",
+   "parcels": [
+    "buenosaires.palermo.r41"
+   ],
+   "area": 8653,
+   "frontage": 92.8,
+   "depth": 93.3,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r42",
+   "parcels": [
+    "buenosaires.palermo.r42"
+   ],
+   "area": 7403,
+   "frontage": 72.9,
+   "depth": 101.5,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r43",
+   "parcels": [
+    "buenosaires.palermo.r43"
+   ],
+   "area": 6569,
+   "frontage": 72.9,
+   "depth": 90.1,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r44",
+   "parcels": [
+    "buenosaires.palermo.r44"
+   ],
+   "area": 8987,
+   "frontage": 88.5,
+   "depth": 101.5,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r45",
+   "parcels": [
+    "buenosaires.palermo.r45"
+   ],
+   "area": 6124,
+   "frontage": 72.9,
+   "depth": 84,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.palermo.r46",
+   "parcels": [
+    "buenosaires.palermo.r46"
+   ],
+   "area": 6801,
+   "frontage": 72.9,
+   "depth": 93.3,
+   "district": "palermo",
+   "zone": "res",
+   "heightCap": 50,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "buenosaires.puertomadero.p0071",
+   "parcels": [
+    "buenosaires.puertomadero.p0071"
+   ],
+   "area": 1749,
+   "frontage": 53,
+   "depth": 33,
+   "district": "puertomadero",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.puertomadero.p0072",
+   "parcels": [
+    "buenosaires.puertomadero.p0072"
+   ],
+   "area": 1908,
+   "frontage": 36,
+   "depth": 53,
+   "district": "puertomadero",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.recoleta.p0042",
+   "parcels": [
+    "buenosaires.recoleta.p0042"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.recoleta.p0043",
+   "parcels": [
+    "buenosaires.recoleta.p0043"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.recoleta.p0044",
+   "parcels": [
+    "buenosaires.recoleta.p0044"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.recoleta.p0420",
+   "parcels": [
+    "buenosaires.recoleta.p0420"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.recoleta.p0421",
+   "parcels": [
+    "buenosaires.recoleta.p0421"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.recoleta.p0422",
+   "parcels": [
+    "buenosaires.recoleta.p0422"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.recoleta.p0423",
+   "parcels": [
+    "buenosaires.recoleta.p0423"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.recoleta.p0436",
+   "parcels": [
+    "buenosaires.recoleta.p0436"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0019",
+   "parcels": [
+    "buenosaires.santelmo.p0019"
+   ],
+   "area": 1443,
+   "frontage": 37,
+   "depth": 39,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0036",
+   "parcels": [
+    "buenosaires.santelmo.p0036"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0054",
+   "parcels": [
+    "buenosaires.santelmo.p0054"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0056",
+   "parcels": [
+    "buenosaires.santelmo.p0056"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0092",
+   "parcels": [
+    "buenosaires.santelmo.p0092"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0161",
+   "parcels": [
+    "buenosaires.santelmo.p0161"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0219",
+   "parcels": [
+    "buenosaires.santelmo.p0219"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0220",
+   "parcels": [
+    "buenosaires.santelmo.p0220"
+   ],
+   "area": 1833,
+   "frontage": 47,
+   "depth": 39,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0224",
+   "parcels": [
+    "buenosaires.santelmo.p0224"
+   ],
+   "area": 1860,
+   "frontage": 62,
+   "depth": 30,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0226",
+   "parcels": [
+    "buenosaires.santelmo.p0226"
+   ],
+   "area": 1674,
+   "frontage": 54,
+   "depth": 31,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0227",
+   "parcels": [
+    "buenosaires.santelmo.p0227"
+   ],
+   "area": 1700,
+   "frontage": 50,
+   "depth": 34,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0232",
+   "parcels": [
+    "buenosaires.santelmo.p0232"
+   ],
+   "area": 2352,
+   "frontage": 48,
+   "depth": 49,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0239",
+   "parcels": [
+    "buenosaires.santelmo.p0239"
+   ],
+   "area": 2668,
+   "frontage": 46,
+   "depth": 58,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0242",
+   "parcels": [
+    "buenosaires.santelmo.p0242"
+   ],
+   "area": 1890,
+   "frontage": 54,
+   "depth": 35,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0244",
+   "parcels": [
+    "buenosaires.santelmo.p0244"
+   ],
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.santelmo.p0247",
+   "parcels": [
+    "buenosaires.santelmo.p0247"
+   ],
+   "area": 2604,
+   "frontage": 62,
+   "depth": 42,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0252",
+   "parcels": [
+    "buenosaires.santelmo.p0252"
+   ],
+   "area": 2352,
+   "frontage": 48,
+   "depth": 49,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.santelmo.p0253",
+   "parcels": [
+    "buenosaires.santelmo.p0253"
+   ],
+   "area": 1645,
+   "frontage": 35,
+   "depth": 47,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "buenosaires.westba.p0024",
+   "parcels": [
+    "buenosaires.westba.p0024"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0033",
+   "parcels": [
+    "buenosaires.westba.p0033"
+   ],
+   "area": 350,
+   "frontage": 25,
+   "depth": 14,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0075",
+   "parcels": [
+    "buenosaires.westba.p0075"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0110",
+   "parcels": [
+    "buenosaires.westba.p0110"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0182",
+   "parcels": [
+    "buenosaires.westba.p0182"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0184",
+   "parcels": [
+    "buenosaires.westba.p0184"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0188",
+   "parcels": [
+    "buenosaires.westba.p0188"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0190",
+   "parcels": [
+    "buenosaires.westba.p0190"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0225",
+   "parcels": [
+    "buenosaires.westba.p0225"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0358",
+   "parcels": [
+    "buenosaires.westba.p0358"
+   ],
+   "area": 392,
+   "frontage": 28,
+   "depth": 14,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0376",
+   "parcels": [
+    "buenosaires.westba.p0376"
+   ],
+   "area": 360,
+   "frontage": 30,
+   "depth": 12,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0471",
+   "parcels": [
+    "buenosaires.westba.p0471"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "buenosaires.westba.p0483",
+   "parcels": [
+    "buenosaires.westba.p0483"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "chain:buenosaires.avellaneda.p0119+buenosaires.avellaneda.p0120+buenosaires.avellaneda.p0121",
+   "parcels": [
+    "buenosaires.avellaneda.p0119",
+    "buenosaires.avellaneda.p0120",
+    "buenosaires.avellaneda.p0121"
+   ],
+   "area": 4048,
+   "frontage": 88,
+   "depth": 46,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.avellaneda.p0174+buenosaires.avellaneda.p0175+buenosaires.avellaneda.p0176",
+   "parcels": [
+    "buenosaires.avellaneda.p0174",
+    "buenosaires.avellaneda.p0175",
+    "buenosaires.avellaneda.p0176"
+   ],
+   "area": 2507,
+   "frontage": 109,
+   "depth": 23,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0306+buenosaires.barracas.p0307+buenosaires.barracas.p0308",
+   "parcels": [
+    "buenosaires.barracas.p0306",
+    "buenosaires.barracas.p0307",
+    "buenosaires.barracas.p0308"
+   ],
+   "area": 6808,
+   "frontage": 148,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0306+buenosaires.barracas.p0307+buenosaires.barracas.p0308+buenosaires.barracas.p0309",
+   "parcels": [
+    "buenosaires.barracas.p0306",
+    "buenosaires.barracas.p0307",
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309"
+   ],
+   "area": 9476,
+   "frontage": 206,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0306+buenosaires.barracas.p0307+buenosaires.barracas.p0308+buenosaires.barracas.p0309+buenosaires.barracas.p0310",
+   "parcels": [
+    "buenosaires.barracas.p0306",
+    "buenosaires.barracas.p0307",
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309",
+    "buenosaires.barracas.p0310"
+   ],
+   "area": 11270,
+   "frontage": 245,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0306+buenosaires.barracas.p0307+buenosaires.barracas.p0308+buenosaires.barracas.p0309+buenosaires.barracas.p0310+buenosaires.barracas.p0311",
+   "parcels": [
+    "buenosaires.barracas.p0306",
+    "buenosaires.barracas.p0307",
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309",
+    "buenosaires.barracas.p0310",
+    "buenosaires.barracas.p0311"
+   ],
+   "area": 13984,
+   "frontage": 304,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0307+buenosaires.barracas.p0308+buenosaires.barracas.p0309",
+   "parcels": [
+    "buenosaires.barracas.p0307",
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309"
+   ],
+   "area": 7498,
+   "frontage": 163,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0307+buenosaires.barracas.p0308+buenosaires.barracas.p0309+buenosaires.barracas.p0310",
+   "parcels": [
+    "buenosaires.barracas.p0307",
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309",
+    "buenosaires.barracas.p0310"
+   ],
+   "area": 9292,
+   "frontage": 202,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0307+buenosaires.barracas.p0308+buenosaires.barracas.p0309+buenosaires.barracas.p0310+buenosaires.barracas.p0311",
+   "parcels": [
+    "buenosaires.barracas.p0307",
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309",
+    "buenosaires.barracas.p0310",
+    "buenosaires.barracas.p0311"
+   ],
+   "area": 12006,
+   "frontage": 261,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0308+buenosaires.barracas.p0309+buenosaires.barracas.p0310",
+   "parcels": [
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309",
+    "buenosaires.barracas.p0310"
+   ],
+   "area": 6394,
+   "frontage": 139,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0308+buenosaires.barracas.p0309+buenosaires.barracas.p0310+buenosaires.barracas.p0311",
+   "parcels": [
+    "buenosaires.barracas.p0308",
+    "buenosaires.barracas.p0309",
+    "buenosaires.barracas.p0310",
+    "buenosaires.barracas.p0311"
+   ],
+   "area": 9108,
+   "frontage": 198,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0309+buenosaires.barracas.p0310+buenosaires.barracas.p0311",
+   "parcels": [
+    "buenosaires.barracas.p0309",
+    "buenosaires.barracas.p0310",
+    "buenosaires.barracas.p0311"
+   ],
+   "area": 7176,
+   "frontage": 156,
+   "depth": 46,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0364+buenosaires.barracas.p0365+buenosaires.barracas.p0366",
+   "parcels": [
+    "buenosaires.barracas.p0364",
+    "buenosaires.barracas.p0365",
+    "buenosaires.barracas.p0366"
+   ],
+   "area": 4469,
+   "frontage": 109,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0364+buenosaires.barracas.p0365+buenosaires.barracas.p0366+buenosaires.barracas.p0367",
+   "parcels": [
+    "buenosaires.barracas.p0364",
+    "buenosaires.barracas.p0365",
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367"
+   ],
+   "area": 5822,
+   "frontage": 142,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0364+buenosaires.barracas.p0365+buenosaires.barracas.p0366+buenosaires.barracas.p0367+buenosaires.barracas.p0368",
+   "parcels": [
+    "buenosaires.barracas.p0364",
+    "buenosaires.barracas.p0365",
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367",
+    "buenosaires.barracas.p0368"
+   ],
+   "area": 7544,
+   "frontage": 184,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0364+buenosaires.barracas.p0365+buenosaires.barracas.p0366+buenosaires.barracas.p0367+buenosaires.barracas.p0368+buenosaires.barracas.p0369",
+   "parcels": [
+    "buenosaires.barracas.p0364",
+    "buenosaires.barracas.p0365",
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367",
+    "buenosaires.barracas.p0368",
+    "buenosaires.barracas.p0369"
+   ],
+   "area": 9348,
+   "frontage": 228,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0365+buenosaires.barracas.p0366+buenosaires.barracas.p0367",
+   "parcels": [
+    "buenosaires.barracas.p0365",
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367"
+   ],
+   "area": 4100,
+   "frontage": 100,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0365+buenosaires.barracas.p0366+buenosaires.barracas.p0367+buenosaires.barracas.p0368",
+   "parcels": [
+    "buenosaires.barracas.p0365",
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367",
+    "buenosaires.barracas.p0368"
+   ],
+   "area": 5822,
+   "frontage": 142,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0365+buenosaires.barracas.p0366+buenosaires.barracas.p0367+buenosaires.barracas.p0368+buenosaires.barracas.p0369",
+   "parcels": [
+    "buenosaires.barracas.p0365",
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367",
+    "buenosaires.barracas.p0368",
+    "buenosaires.barracas.p0369"
+   ],
+   "area": 7626,
+   "frontage": 186,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0366+buenosaires.barracas.p0367+buenosaires.barracas.p0368",
+   "parcels": [
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367",
+    "buenosaires.barracas.p0368"
+   ],
+   "area": 4305,
+   "frontage": 105,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0366+buenosaires.barracas.p0367+buenosaires.barracas.p0368+buenosaires.barracas.p0369",
+   "parcels": [
+    "buenosaires.barracas.p0366",
+    "buenosaires.barracas.p0367",
+    "buenosaires.barracas.p0368",
+    "buenosaires.barracas.p0369"
+   ],
+   "area": 6109,
+   "frontage": 149,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.barracas.p0367+buenosaires.barracas.p0368+buenosaires.barracas.p0369",
+   "parcels": [
+    "buenosaires.barracas.p0367",
+    "buenosaires.barracas.p0368",
+    "buenosaires.barracas.p0369"
+   ],
+   "area": 4879,
+   "frontage": 119,
+   "depth": 41,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.laboca.p0049+buenosaires.laboca.p0048+buenosaires.laboca.p0047",
+   "parcels": [
+    "buenosaires.laboca.p0049",
+    "buenosaires.laboca.p0048",
+    "buenosaires.laboca.p0047"
+   ],
+   "area": 4440,
+   "frontage": 148,
+   "depth": 30,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.recoleta.p0030+buenosaires.recoleta.p0031+buenosaires.recoleta.p0032",
+   "parcels": [
+    "buenosaires.recoleta.p0030",
+    "buenosaires.recoleta.p0031",
+    "buenosaires.recoleta.p0032"
+   ],
+   "area": 1254,
+   "frontage": 57,
+   "depth": 22,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.santelmo.p0101+buenosaires.santelmo.p0102+buenosaires.santelmo.p0103",
+   "parcels": [
+    "buenosaires.santelmo.p0101",
+    "buenosaires.santelmo.p0102",
+    "buenosaires.santelmo.p0103"
+   ],
+   "area": 1798,
+   "frontage": 62,
+   "depth": 29,
+   "district": "santelmo",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.westba.p0047+buenosaires.westba.p0046+buenosaires.westba.p0045",
+   "parcels": [
+    "buenosaires.westba.p0047",
+    "buenosaires.westba.p0046",
+    "buenosaires.westba.p0045"
+   ],
+   "area": 1173,
+   "frontage": 69,
+   "depth": 17,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.westba.p0072+buenosaires.westba.p0073+buenosaires.westba.p0074",
+   "parcels": [
+    "buenosaires.westba.p0072",
+    "buenosaires.westba.p0073",
+    "buenosaires.westba.p0074"
+   ],
+   "area": 480,
+   "frontage": 48,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.westba.p0162+buenosaires.westba.p0163+buenosaires.westba.p0164",
+   "parcels": [
+    "buenosaires.westba.p0162",
+    "buenosaires.westba.p0163",
+    "buenosaires.westba.p0164"
+   ],
+   "area": 1682,
+   "frontage": 58,
+   "depth": 29,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.westba.p0187+buenosaires.westba.p0186+buenosaires.westba.p0185",
+   "parcels": [
+    "buenosaires.westba.p0187",
+    "buenosaires.westba.p0186",
+    "buenosaires.westba.p0185"
+   ],
+   "area": 520,
+   "frontage": 52,
+   "depth": 10,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.westba.p0207+buenosaires.westba.p0208+buenosaires.westba.p0209",
+   "parcels": [
+    "buenosaires.westba.p0207",
+    "buenosaires.westba.p0208",
+    "buenosaires.westba.p0209"
+   ],
+   "area": 1098,
+   "frontage": 61,
+   "depth": 18,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:buenosaires.westba.p0298+buenosaires.westba.p0299+buenosaires.westba.p0300",
+   "parcels": [
+    "buenosaires.westba.p0298",
+    "buenosaires.westba.p0299",
+    "buenosaires.westba.p0300"
+   ],
+   "area": 1216,
+   "frontage": 64,
+   "depth": 19,
+   "district": "westba",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "set:buenosaires.avellaneda.p0094+buenosaires.avellaneda.p0095",
+   "parcels": [
+    "buenosaires.avellaneda.p0094",
+    "buenosaires.avellaneda.p0095"
+   ],
+   "area": 1092,
+   "frontage": 42,
+   "depth": 26,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.avellaneda.p0103+buenosaires.avellaneda.p0104",
+   "parcels": [
+    "buenosaires.avellaneda.p0103",
+    "buenosaires.avellaneda.p0104"
+   ],
+   "area": 798,
+   "frontage": 42,
+   "depth": 19,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.avellaneda.p0140+buenosaires.avellaneda.p0141",
+   "parcels": [
+    "buenosaires.avellaneda.p0140",
+    "buenosaires.avellaneda.p0141"
+   ],
+   "area": 1102,
+   "frontage": 38,
+   "depth": 29,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.avellaneda.p0144+buenosaires.avellaneda.p0145",
+   "parcels": [
+    "buenosaires.avellaneda.p0144",
+    "buenosaires.avellaneda.p0145"
+   ],
+   "area": 1248,
+   "frontage": 52,
+   "depth": 24,
+   "district": "avellaneda",
+   "zone": null,
+   "heightCap": 35,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0044+buenosaires.balvanera.p0072",
+   "parcels": [
+    "buenosaires.balvanera.p0044",
+    "buenosaires.balvanera.p0072"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0072+buenosaires.balvanera.p0076",
+   "parcels": [
+    "buenosaires.balvanera.p0072",
+    "buenosaires.balvanera.p0076"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0202+buenosaires.balvanera.p0229",
+   "parcels": [
+    "buenosaires.balvanera.p0202",
+    "buenosaires.balvanera.p0229"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0287+buenosaires.balvanera.p0288",
+   "parcels": [
+    "buenosaires.balvanera.p0287",
+    "buenosaires.balvanera.p0288"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0288+buenosaires.balvanera.p0289",
+   "parcels": [
+    "buenosaires.balvanera.p0288",
+    "buenosaires.balvanera.p0289"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0377+buenosaires.balvanera.p0402",
+   "parcels": [
+    "buenosaires.balvanera.p0377",
+    "buenosaires.balvanera.p0402"
+   ],
+   "area": 380,
+   "frontage": 38,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0456+buenosaires.balvanera.p0457",
+   "parcels": [
+    "buenosaires.balvanera.p0456",
+    "buenosaires.balvanera.p0457"
+   ],
+   "area": 470,
+   "frontage": 47,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0680+buenosaires.balvanera.p0681",
+   "parcels": [
+    "buenosaires.balvanera.p0680",
+    "buenosaires.balvanera.p0681"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0752+buenosaires.balvanera.p0753",
+   "parcels": [
+    "buenosaires.balvanera.p0752",
+    "buenosaires.balvanera.p0753"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0753+buenosaires.balvanera.p0754",
+   "parcels": [
+    "buenosaires.balvanera.p0753",
+    "buenosaires.balvanera.p0754"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0767+buenosaires.balvanera.p0768",
+   "parcels": [
+    "buenosaires.balvanera.p0767",
+    "buenosaires.balvanera.p0768"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0768+buenosaires.balvanera.p0769",
+   "parcels": [
+    "buenosaires.balvanera.p0768",
+    "buenosaires.balvanera.p0769"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.balvanera.p0861+buenosaires.balvanera.p0862",
+   "parcels": [
+    "buenosaires.balvanera.p0861",
+    "buenosaires.balvanera.p0862"
+   ],
+   "area": 370,
+   "frontage": 37,
+   "depth": 10,
+   "district": "balvanera",
+   "zone": null,
+   "heightCap": 45,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0023+buenosaires.barracas.p0024",
+   "parcels": [
+    "buenosaires.barracas.p0023",
+    "buenosaires.barracas.p0024"
+   ],
+   "area": 1173,
+   "frontage": 51,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0067+buenosaires.barracas.p0068",
+   "parcels": [
+    "buenosaires.barracas.p0067",
+    "buenosaires.barracas.p0068"
+   ],
+   "area": 770,
+   "frontage": 35,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0072+buenosaires.barracas.p0073",
+   "parcels": [
+    "buenosaires.barracas.p0072",
+    "buenosaires.barracas.p0073"
+   ],
+   "area": 924,
+   "frontage": 42,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0090+buenosaires.barracas.p0091",
+   "parcels": [
+    "buenosaires.barracas.p0090",
+    "buenosaires.barracas.p0091"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0091+buenosaires.barracas.p0092",
+   "parcels": [
+    "buenosaires.barracas.p0091",
+    "buenosaires.barracas.p0092"
+   ],
+   "area": 530,
+   "frontage": 53,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0127+buenosaires.barracas.p0128",
+   "parcels": [
+    "buenosaires.barracas.p0127",
+    "buenosaires.barracas.p0128"
+   ],
+   "area": 798,
+   "frontage": 42,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0168+buenosaires.barracas.p0169",
+   "parcels": [
+    "buenosaires.barracas.p0168",
+    "buenosaires.barracas.p0169"
+   ],
+   "area": 1066,
+   "frontage": 41,
+   "depth": 26,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0172+buenosaires.barracas.p0173",
+   "parcels": [
+    "buenosaires.barracas.p0172",
+    "buenosaires.barracas.p0173"
+   ],
+   "area": 1092,
+   "frontage": 39,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0173+buenosaires.barracas.p0174",
+   "parcels": [
+    "buenosaires.barracas.p0173",
+    "buenosaires.barracas.p0174"
+   ],
+   "area": 952,
+   "frontage": 34,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0178+buenosaires.barracas.p0179",
+   "parcels": [
+    "buenosaires.barracas.p0178",
+    "buenosaires.barracas.p0179"
+   ],
+   "area": 1323,
+   "frontage": 49,
+   "depth": 27,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0184+buenosaires.barracas.p0185",
+   "parcels": [
+    "buenosaires.barracas.p0184",
+    "buenosaires.barracas.p0185"
+   ],
+   "area": 720,
+   "frontage": 36,
+   "depth": 20,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0203+buenosaires.barracas.p0204",
+   "parcels": [
+    "buenosaires.barracas.p0203",
+    "buenosaires.barracas.p0204"
+   ],
+   "area": 1260,
+   "frontage": 42,
+   "depth": 30,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0205+buenosaires.barracas.p0206",
+   "parcels": [
+    "buenosaires.barracas.p0205",
+    "buenosaires.barracas.p0206"
+   ],
+   "area": 544,
+   "frontage": 32,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0208+buenosaires.barracas.p0209",
+   "parcels": [
+    "buenosaires.barracas.p0208",
+    "buenosaires.barracas.p0209"
+   ],
+   "area": 544,
+   "frontage": 32,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0224+buenosaires.barracas.p0225",
+   "parcels": [
+    "buenosaires.barracas.p0224",
+    "buenosaires.barracas.p0225"
+   ],
+   "area": 819,
+   "frontage": 39,
+   "depth": 21,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0253+buenosaires.barracas.p0254",
+   "parcels": [
+    "buenosaires.barracas.p0253",
+    "buenosaires.barracas.p0254"
+   ],
+   "area": 704,
+   "frontage": 32,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0267+buenosaires.barracas.p0268",
+   "parcels": [
+    "buenosaires.barracas.p0267",
+    "buenosaires.barracas.p0268"
+   ],
+   "area": 936,
+   "frontage": 39,
+   "depth": 24,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0269+buenosaires.barracas.p0270",
+   "parcels": [
+    "buenosaires.barracas.p0269",
+    "buenosaires.barracas.p0270"
+   ],
+   "area": 896,
+   "frontage": 32,
+   "depth": 28,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0280+buenosaires.barracas.p0281",
+   "parcels": [
+    "buenosaires.barracas.p0280",
+    "buenosaires.barracas.p0281"
+   ],
+   "area": 826,
+   "frontage": 59,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0302+buenosaires.barracas.p0303",
+   "parcels": [
+    "buenosaires.barracas.p0302",
+    "buenosaires.barracas.p0303"
+   ],
+   "area": 1122,
+   "frontage": 51,
+   "depth": 22,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0322+buenosaires.barracas.p0323",
+   "parcels": [
+    "buenosaires.barracas.p0322",
+    "buenosaires.barracas.p0323"
+   ],
+   "area": 663,
+   "frontage": 39,
+   "depth": 17,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0324+buenosaires.barracas.p0325",
+   "parcels": [
+    "buenosaires.barracas.p0324",
+    "buenosaires.barracas.p0325"
+   ],
+   "area": 420,
+   "frontage": 42,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0327+buenosaires.barracas.p0328",
+   "parcels": [
+    "buenosaires.barracas.p0327",
+    "buenosaires.barracas.p0328"
+   ],
+   "area": 450,
+   "frontage": 45,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0328+buenosaires.barracas.p0329",
+   "parcels": [
+    "buenosaires.barracas.p0328",
+    "buenosaires.barracas.p0329"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0334+buenosaires.barracas.p0335",
+   "parcels": [
+    "buenosaires.barracas.p0334",
+    "buenosaires.barracas.p0335"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0335+buenosaires.barracas.p0336",
+   "parcels": [
+    "buenosaires.barracas.p0335",
+    "buenosaires.barracas.p0336"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0339+buenosaires.barracas.p0340",
+   "parcels": [
+    "buenosaires.barracas.p0339",
+    "buenosaires.barracas.p0340"
+   ],
+   "area": 400,
+   "frontage": 40,
+   "depth": 10,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0381+buenosaires.barracas.p0382",
+   "parcels": [
+    "buenosaires.barracas.p0381",
+    "buenosaires.barracas.p0382"
+   ],
+   "area": 1403,
+   "frontage": 61,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0391+buenosaires.barracas.p0392",
+   "parcels": [
+    "buenosaires.barracas.p0391",
+    "buenosaires.barracas.p0392"
+   ],
+   "area": 742,
+   "frontage": 53,
+   "depth": 14,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0395+buenosaires.barracas.p0396",
+   "parcels": [
+    "buenosaires.barracas.p0395",
+    "buenosaires.barracas.p0396"
+   ],
+   "area": 798,
+   "frontage": 42,
+   "depth": 19,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0420+buenosaires.barracas.p0421",
+   "parcels": [
+    "buenosaires.barracas.p0420",
+    "buenosaires.barracas.p0421"
+   ],
+   "area": 2116,
+   "frontage": 92,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0421+buenosaires.barracas.p0422",
+   "parcels": [
+    "buenosaires.barracas.p0421",
+    "buenosaires.barracas.p0422"
+   ],
+   "area": 2116,
+   "frontage": 92,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0422+buenosaires.barracas.p0423",
+   "parcels": [
+    "buenosaires.barracas.p0422",
+    "buenosaires.barracas.p0423"
+   ],
+   "area": 2346,
+   "frontage": 102,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0423+buenosaires.barracas.p0424",
+   "parcels": [
+    "buenosaires.barracas.p0423",
+    "buenosaires.barracas.p0424"
+   ],
+   "area": 2369,
+   "frontage": 103,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0424+buenosaires.barracas.p0425",
+   "parcels": [
+    "buenosaires.barracas.p0424",
+    "buenosaires.barracas.p0425"
+   ],
+   "area": 1955,
+   "frontage": 85,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0425+buenosaires.barracas.p0426",
+   "parcels": [
+    "buenosaires.barracas.p0425",
+    "buenosaires.barracas.p0426"
+   ],
+   "area": 2185,
+   "frontage": 95,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0426+buenosaires.barracas.p0427",
+   "parcels": [
+    "buenosaires.barracas.p0426",
+    "buenosaires.barracas.p0427"
+   ],
+   "area": 2277,
+   "frontage": 99,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0429+buenosaires.barracas.p0430",
+   "parcels": [
+    "buenosaires.barracas.p0429",
+    "buenosaires.barracas.p0430"
+   ],
+   "area": 1564,
+   "frontage": 68,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0432+buenosaires.barracas.p0433",
+   "parcels": [
+    "buenosaires.barracas.p0432",
+    "buenosaires.barracas.p0433"
+   ],
+   "area": 1403,
+   "frontage": 61,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.barracas.p0433+buenosaires.barracas.p0434",
+   "parcels": [
+    "buenosaires.barracas.p0433",
+    "buenosaires.barracas.p0434"
+   ],
+   "area": 1541,
+   "frontage": 67,
+   "depth": 23,
+   "district": "barracas",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.laboca.p0101+buenosaires.laboca.p0102",
+   "parcels": [
+    "buenosaires.laboca.p0101",
+    "buenosaires.laboca.p0102"
+   ],
+   "area": 649,
+   "frontage": 59,
+   "depth": 11,
+   "district": "laboca",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.microcentro.p0133+buenosaires.microcentro.p0134",
+   "parcels": [
+    "buenosaires.microcentro.p0133",
+    "buenosaires.microcentro.p0134"
+   ],
+   "area": 946,
+   "frontage": 43,
+   "depth": 22,
+   "district": "microcentro",
+   "zone": null,
+   "heightCap": 160,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0060+buenosaires.monserrat.p0061",
+   "parcels": [
+    "buenosaires.monserrat.p0060",
+    "buenosaires.monserrat.p0061"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0118+buenosaires.monserrat.p0119",
+   "parcels": [
+    "buenosaires.monserrat.p0118",
+    "buenosaires.monserrat.p0119"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0191+buenosaires.monserrat.p0192",
+   "parcels": [
+    "buenosaires.monserrat.p0191",
+    "buenosaires.monserrat.p0192"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0238+buenosaires.monserrat.p0239",
+   "parcels": [
+    "buenosaires.monserrat.p0238",
+    "buenosaires.monserrat.p0239"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0239+buenosaires.monserrat.p0240",
+   "parcels": [
+    "buenosaires.monserrat.p0239",
+    "buenosaires.monserrat.p0240"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0240+buenosaires.monserrat.p0241",
+   "parcels": [
+    "buenosaires.monserrat.p0240",
+    "buenosaires.monserrat.p0241"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0268+buenosaires.monserrat.p0269",
+   "parcels": [
+    "buenosaires.monserrat.p0268",
+    "buenosaires.monserrat.p0269"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0269+buenosaires.monserrat.p0270",
+   "parcels": [
+    "buenosaires.monserrat.p0269",
+    "buenosaires.monserrat.p0270"
+   ],
+   "area": 430,
+   "frontage": 43,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0270+buenosaires.monserrat.p0271",
+   "parcels": [
+    "buenosaires.monserrat.p0270",
+    "buenosaires.monserrat.p0271"
+   ],
+   "area": 470,
+   "frontage": 47,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0300+buenosaires.monserrat.p0301",
+   "parcels": [
+    "buenosaires.monserrat.p0300",
+    "buenosaires.monserrat.p0301"
+   ],
+   "area": 539,
+   "frontage": 49,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0301+buenosaires.monserrat.p0302",
+   "parcels": [
+    "buenosaires.monserrat.p0301",
+    "buenosaires.monserrat.p0302"
+   ],
+   "area": 396,
+   "frontage": 36,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0302+buenosaires.monserrat.p0303",
+   "parcels": [
+    "buenosaires.monserrat.p0302",
+    "buenosaires.monserrat.p0303"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0343+buenosaires.monserrat.p0357",
+   "parcels": [
+    "buenosaires.monserrat.p0343",
+    "buenosaires.monserrat.p0357"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.monserrat.p0351+buenosaires.monserrat.p0352",
+   "parcels": [
+    "buenosaires.monserrat.p0351",
+    "buenosaires.monserrat.p0352"
+   ],
+   "area": 960,
+   "frontage": 60,
+   "depth": 16,
+   "district": "monserrat",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.recoleta.p0042+buenosaires.recoleta.p0043",
+   "parcels": [
+    "buenosaires.recoleta.p0042",
+    "buenosaires.recoleta.p0043"
+   ],
+   "area": 370,
+   "frontage": 37,
+   "depth": 10,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.recoleta.p0043+buenosaires.recoleta.p0044",
+   "parcels": [
+    "buenosaires.recoleta.p0043",
+    "buenosaires.recoleta.p0044"
+   ],
+   "area": 430,
+   "frontage": 43,
+   "depth": 10,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.recoleta.p0420+buenosaires.recoleta.p0421",
+   "parcels": [
+    "buenosaires.recoleta.p0420",
+    "buenosaires.recoleta.p0421"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.recoleta.p0421+buenosaires.recoleta.p0422",
+   "parcels": [
+    "buenosaires.recoleta.p0421",
+    "buenosaires.recoleta.p0422"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:buenosaires.recoleta.p0422+buenosaires.recoleta.p0423",
+   "parcels": [
+    "buenosaires.recoleta.p0422",
+    "buenosaires.recoleta.p0423"
+   ],
+   "area": 572,
+   "frontage": 52,
+   "depth": 11,
+   "district": "recoleta",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  }
+ ]
+}

@@ -360,7 +360,10 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     eastend: [500, -300, 360], docklands: [560, 140, 380], southbank: [-100, 200, 340], eastind: [880, -400, 380], westres: [-760, -100, 400], northres: [0, -700, 420], southres: [0, 420, 420],
     /* Phase 7: Chicago's districts */
     loop: [40, 20, 320], rivernorth: [-60, -480, 320], streeterville: [600, -480, 320], goldcoast: [300, -950, 380], westloop: [-650, 20, 340],
-    southloop: [200, 600, 360], northwest: [-450, -600, 360], westside: [-1300, 20, 400], southind: [-1000, 650, 400], bungalownorth: [-200, -1500, 420], bungalowwest: [-880, -560, 360], bungalowsouth: [-200, 1300, 420] };
+    southloop: [200, 600, 360], northwest: [-450, -600, 360], westside: [-1300, 20, 400], southind: [-1000, 650, 400], bungalownorth: [-200, -1500, 420], bungalowwest: [-880, -560, 360], bungalowsouth: [-200, 1300, 420],
+    /* Phase 7: Buenos Aires' districts */
+    puertomadero: [600, -150, 360], microcentro: [270, -170, 320], recoleta: [40, -650, 380], monserrat: [-170, -170, 340], santelmo: [250, 230, 340],
+    laboca: [410, 530, 340], barracas: [-400, 600, 400], balvanera: [-650, 0, 400], palermo: [0, -1100, 420], westba: [-650, -650, 400], avellaneda: [0, 1100, 420] };
   function go(target) {
     document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; }); const [k, v] = target.split(/:(.*)/s);
     if (nav.screen === 'world') hideWorld(true);
@@ -394,7 +397,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   function hideWorld(quiet) { const w = $('#worldmap'); w.classList.remove('open'); setTimeout(() => { if (!w.classList.contains('open')) w.hidden = true; }, 300); nav.screen = 'city'; nav.log.push('city'); if (!quiet && nav.worldCam) M.setCamera(nav.worldCam); }
   /* Phase 6A: entering another built city. Inside the game copy the overlay rebuilds the map on that city (the coordinator keeps both tables);
      the stand-alone prototype reloads itself with ?city=. Entering the city on screen only closes the world view, as before. */
-  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago' };
+  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires' };
   const hereCity = () => GAME_CITY[M.getCity().cityId] || 'tyo';
   function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; }
     if (id === hereCity()) { hideWorld(false); return; }
