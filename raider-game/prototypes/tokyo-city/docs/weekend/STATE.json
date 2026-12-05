@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7c done; 7d (Sapporo) next",
+ "step": "7d (Sapporo): wired, qa7 trial running",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -34,7 +34,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T14:16:00Z",
+ "updated_utc": "2026-12-05T14:14:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -409,6 +409,15 @@
    "implMin": 0,
    "qaMin": 127,
    "adminMin": 15
+  },
+  {
+   "start": "2026-12-05T14:13:00Z",
+   "end": "2026-12-05T14:14:00Z",
+   "kind": "hourly-check",
+   "result": "Model claude-opus-5-5 OK; hashes OK. No regression running; 7c gate passed and ZIP sent (Phase7c-Osaka-20261205.zip, sha256 ab93c415...093f). 7d Sapporo wired (Lspk0/Lspk1 res; Naebo district for ind reserves; desktop overview 291.6k); qa7 short trial running.",
+   "implMin": 25,
+   "qaMin": 0,
+   "adminMin": 2
   }
  ],
  "current": "7c gate written; Phase 7c ZIP; then 7d Sapporo from scratch spk-wip."
