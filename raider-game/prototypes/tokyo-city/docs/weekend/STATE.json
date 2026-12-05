@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7f (Paris + Seoul): applied to src/tests; qa7 short trial in scratch 13/0; regression 7f-fast-1 running",
+ "step": "7f (Paris + Seoul): applied; 7f-fast-1 NOT OK (qa3 probe city), fixed; regression 7f-fast-2 running",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -34,7 +34,8 @@
   "v6c/fast-1": "running (started 2026-12-04T20:44Z, plan fast, manifest 6C)",
   "v7/7e-fast-1": "NOT OK: 300 tests, 292 pass, 2 fail (qa5b B101/B104 second map tap under load), 3 not run, 3 unconfirmed; 107.1 min. Fixed qa5b tapParcel selection wait (helper only).",
   "v7/7e-fast-2": "COMPLETE REGRESSION OK: 294 pass, 0 fail, 3 not run, 3 unconfirmed; 102.9 min; qa-verify OK; compare 7d->7e 437 diffs, 0 regressions.",
-  "v7/7f-fast-1": "running (started 2026-12-05T21:55Z, plan fast, manifest 7F)"
+  "v7/7f-fast-1": "NOT OK — stopped 21:58Z: qa3 failed (the world-map probe for a city without a map still used Paris, which has a map since 7f). Fixed: probe is Lagos (qa3, qa6b P11, qa6c Q11; manifest renamedFrom)",
+  "v7/7f-fast-2": "running (started 2026-12-05T22:14Z, plan fast, manifest 7F regenerated with --probe-rename Paris:Lagos)"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
@@ -605,5 +606,5 @@
    "adminMin": 3
   }
  ],
- "current": "7f-fast-1 running since ~21:55Z; do not run browsers or edit src/tests until it ends."
+ "current": "7f-fast-2 running since ~22:14Z; do not run browsers or edit src/tests until it ends."
 }
