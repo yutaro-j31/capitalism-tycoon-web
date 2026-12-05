@@ -1,6 +1,6 @@
 {
  "title": "Phase 7c QA manifest (docs/QA-MANIFEST-7B.json items + qa7 S01-S14)",
- "generatedAt": "2026-12-05T09:52:52.829Z",
+ "generatedAt": "2026-12-05T12:01:01.683Z",
  "generatedFrom": "docs/QA-MANIFEST-7B.json + tests/qa7.js (expectations written before the 7c regression)",
  "batch": "7c",
  "base": {
@@ -401,6 +401,11 @@
    "step": "qa7",
    "id": "S13 (look data)",
    "why": "the look data adds the city landmarks list (look.landmarks) so Osaka can require its castle; the earlier cities checks are unchanged"
+  },
+  {
+   "step": "qa4",
+   "id": "NAV-01 (panel buttons land.buy, hq.inv, land.plan)",
+   "why": "wait for the panel button to be visible instead of an immediate lookup (7c-fast-1: under load land.buy was in the DOM but not visible, the click timed out and qa4 stopped before NAV-01/NET); same buttons, clicks and assertions, absent after 20 s is skipped as before"
   }
  ],
  "notes": [

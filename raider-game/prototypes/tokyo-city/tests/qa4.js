@@ -363,21 +363,21 @@ const PAR = require('./qa-par.js'), ALS = new (require('async_hooks').AsyncLocal
       await p.evaluate(fin => window.CityMap.focus(fin), fin); await wait(700);
       /* locked entrance: land.buy before the investment department -> same reason as gate() */
       o.btns = await p.evaluate(() => [...document.querySelectorAll('#panel [data-fn]')].map(b => b.dataset.fn + (b.classList.contains('locked') ? ':locked' : '')));
-      const btn = await p.$('#panel [data-fn="land.buy"]'); if (btn) { await btn.click(); await wait(500); }
+      const btn = await p.waitForSelector('#panel [data-fn="land.buy"]', { state: 'visible', timeout: 20000 }).catch(() => null); if (btn) { await btn.click(); await wait(500); }
       o.lockedScreen = await p.evaluate(() => { const fs = document.querySelector('#fs'); return { open: fs && !fs.hidden, text: fs ? fs.querySelector('.fs-body').textContent.slice(0, 160) : '', gate: window.__bridge.gate({ inv: true }) }; });
       shotsN.push(await shot(p, 'NAV-01-' + tag + '-locked'));
       await p.click('#fs-back').catch(() => { }); await wait(300); o.backClosed = await p.evaluate(() => document.querySelector('#fs').hidden || !document.querySelector('#fs').classList.contains('open'));
       /* HQ -> investment department first (PE/VC go through it) */
       const hq = await p.evaluate(() => { window.CityMap.focus('hq'); return true; }); await wait(700);
-      const inv = await p.$('#panel [data-fn="hq.inv"]'); o.hqInvEntrance = !!inv; if (inv) { await inv.click(); await wait(400); const d = await p.$('#fs [data-a="invdept"]'); if (d) { await d.click(); await wait(300); } }
+      const inv = await p.waitForSelector('#panel [data-fn="hq.inv"]', { state: 'visible', timeout: 20000 }).catch(() => null); o.hqInvEntrance = !!inv; if (inv) { await inv.click(); await wait(400); const d = await p.$('#fs [data-a="invdept"]'); if (d) { await d.click(); await wait(300); } }
       o.invOpened = await p.evaluate(() => window.__mock.s.invDept);
       await p.click('#fs-close').catch(() => { }); await wait(300);
       /* now buy through the UI, plan with preview, cancel (no change) */
-      await p.evaluate(fin => window.CityMap.focus(fin), fin); await wait(700); const b2 = await p.$('#panel [data-fn="land.buy"]'); if (b2) { await b2.click(); await wait(400); }
+      await p.evaluate(fin => window.CityMap.focus(fin), fin); await wait(700); const b2 = await p.waitForSelector('#panel [data-fn="land.buy"]', { state: 'visible', timeout: 20000 }).catch(() => null); /* 7c-fast-1: under load the button was in the DOM but not yet visible: wait for it (as qa5b openFnBtn) */ if (b2) { await b2.click(); await wait(400); }
       const buy = await p.$('#fs [data-a="ldbuy"][data-v=""]'); if (buy) { await buy.click(); await wait(600); }
       o.phaseAfterUiBuy = await p.evaluate(fin => window.__qa.phase(fin), fin);
       await p.click('#fs-close').catch(() => { }); await wait(300); await p.evaluate(fin => window.CityMap.focus(fin), fin); await wait(700);
-      const pl = await p.$('#panel [data-fn="land.plan"]'); if (pl) { await pl.click(); await wait(800); }
+      const pl = await p.waitForSelector('#panel [data-fn="land.plan"]', { state: 'visible', timeout: 20000 }).catch(() => null); if (pl) { await pl.click(); await wait(800); }
       const before = await p.evaluate(() => window.__qa.mapState());
       o.previewShown = await p.evaluate(() => !!window.CityMap.preview); shotsN.push(await shot(p, 'NAV-01-' + tag + '-plan'));
       const cancel = await p.$('#fs [data-a="plcancel"]'); if (cancel) { await cancel.click(); await wait(400); }

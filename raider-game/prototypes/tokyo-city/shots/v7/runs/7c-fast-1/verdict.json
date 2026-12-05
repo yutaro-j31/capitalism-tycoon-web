@@ -1,0 +1,26 @@
+{
+ "ok": false,
+ "partialOk": false,
+ "partial": false,
+ "summary": {
+  "tests": 298,
+  "成功": 292,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "expected": {
+  "tests": 300,
+  "成功": 294,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [
+  "step qa4 exited with 1",
+  "missing test: qa4 NAV-01",
+  "missing test: qa4 NET"
+ ],
+ "run": "shots/v7/runs/7c-fast-1",
+ "checkedAt": "2026-12-05T11:59:12.920Z"
+}
