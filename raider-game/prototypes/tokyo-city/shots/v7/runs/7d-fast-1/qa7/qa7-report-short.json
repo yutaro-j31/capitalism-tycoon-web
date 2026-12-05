@@ -1,6 +1,6 @@
 {
  "section": "short",
- "when": "2026-12-05T16:05:05.978Z",
+ "when": "2026-12-05T16:10:12.330Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "9ddf3be91e7b2d40559eaa90e4b6cf1c001f29dd8004fa8a98c78eb6695fb813",
  "mapSha": "832d0e34f07123e982ae1ac25e03b4fce1077637177f9faa74a43c7f6e837dcc",
@@ -1464,6 +1464,286 @@
      0
     ],
     "errs": []
+   }
+  },
+  {
+   "id": "S10",
+   "name": "地図の都市切替（全 9 都市）：世界地図の入れる都市は地図のある都市ちょうど（tyo/nyc/hkg/lon/chi/bue/syd/osa/spk）、東京→札幌→ほかの全都市→札幌→東京（iframe は常に 1 つ）。札幌を表示中にほかの全都市で取得して週を進めると、表示していない都市の表も更新され、各都市に入ると新しい用地を含む本編の割り当てが出る",
+   "status": "成功",
+   "detail": {
+    "start": "tokyo",
+    "pins": [
+     "bue",
+     "chi",
+     "hkg",
+     "lon",
+     "nyc",
+     "osa",
+     "spk",
+     "syd",
+     "tyo"
+    ],
+    "first": {
+     "city": "sapporo",
+     "placed": 2,
+     "coordinator": 2,
+     "title": "札幌の地図（本編接続の試作）"
+    },
+    "hidden": {
+     "before": {
+      "tyo": "reserve",
+      "nyc": "reserve",
+      "hkg": "reserve",
+      "lon": "reserve",
+      "chi": "reserve",
+      "bue": "reserve",
+      "syd": "reserve",
+      "osa": "reserve"
+     },
+     "bought": {
+      "tyo": true,
+      "nyc": true,
+      "hkg": true,
+      "lon": true,
+      "chi": true,
+      "bue": true,
+      "syd": true,
+      "osa": true
+     },
+     "after": {
+      "tyo": "occupy",
+      "nyc": "occupy",
+      "hkg": "occupy",
+      "lon": "occupy",
+      "chi": "occupy",
+      "bue": "occupy",
+      "syd": "occupy",
+      "osa": "occupy"
+     },
+     "verify": {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "osa": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "spk": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       }
+      },
+      "allSame": true
+     }
+    },
+    "seen": {
+     "nyc": {
+      "city": "newyork",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f694d5fe80a8c9d2",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 78,
+        "gen": 13
+       }
+      },
+      "site": "occupy"
+     },
+     "hkg": {
+      "city": "hongkong",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f694d5fe80a8c9d2",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 78,
+        "gen": 13
+       }
+      },
+      "site": "occupy"
+     },
+     "lon": {
+      "city": "london",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f694d5fe80a8c9d2",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 78,
+        "gen": 13
+       }
+      },
+      "site": "occupy"
+     },
+     "chi": {
+      "city": "chicago",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f694d5fe80a8c9d2",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 78,
+        "gen": 13
+       }
+      },
+      "site": "occupy"
+     },
+     "bue": {
+      "city": "buenosaires",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 2,
+       "unplaced": 65,
+       "rejected": [],
+       "inputHash": "f694d5fe80a8c9d2",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 78,
+        "gen": 13
+       }
+      },
+      "site": "occupy"
+     },
+     "syd": {
+      "city": "sydney",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f694d5fe80a8c9d2",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 78,
+        "gen": 13
+       }
+      },
+      "site": "occupy"
+     },
+     "osa": {
+      "city": "osaka",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f694d5fe80a8c9d2",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 78,
+        "gen": 13
+       }
+      },
+      "site": "occupy"
+     }
+    },
+    "again": {
+     "placed": 2,
+     "coordinator": 2,
+     "site": "occupy"
+    },
+    "tokyo": {
+     "placed": 3,
+     "coordinator": 3
+    },
+    "back": {
+     "city": "tyo",
+     "frames": 1
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "S11",
+   "name": "知らない都市・地図のない都市（tor）は開かない（切替・投影とも明示的に拒否）",
+   "status": "成功",
+   "detail": {
+    "unmapped": "tor",
+    "unk": [
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     }
+    ]
    }
   }
  ],

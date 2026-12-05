@@ -9,3 +9,6 @@
 1034.965	S06 成功 前の段階のセーブ（新しい都市の表なし）：新しい都市は経済から作り直し（配置は同一）、ほかの都市の表は変わらない、次のセーブで新しい都市の表が書かれる — {"mode":"restored","modes":{"nyc":"restored","hkg":"restored","lon":"restore
 1035.951	S09 成功 札幌の表が壊れたセーブ：検査が都市名つきで拒否（spk:…）、地図データは隔離・上書きしない、経済は読み込み済み — {"why":"spk:duplicate-parcel:sapporo.maruyama.p0350","mode":"quarantined","reason":"spk:duplic
 1039.299	S07 成功 経済は原本 rev85 と同一（全都市の用地取得と着工を含む同じ操作） — {"original":"8686eed7a8c2f3ce","copy":"8686eed7a8c2f3ce","originalCash":[5621.865609092227,0],"errs":[]}
+1345.378	S10 成功 地図の都市切替（全 9 都市）：世界地図の入れる都市は地図のある都市ちょうど（tyo/nyc/hkg/lon/chi/bue/syd/osa/spk）、東京→札幌→ほかの全都市→札幌→東京（iframe は常に 1 つ）。札幌を表示中にほかの全都市で取得して週を進めると、表示していない都市の表も更新され、
+1345.653	S11 成功 知らない都市・地図のない都市（tor）は開かない（切替・投影とも明示的に拒否） — {"unmapped":"tor","unk":[{"ok":false,"error":"unknown-city"},{"ok":false,"error":"unknown-city"},{"ok":false,"e
+1345.728	qa7 13 tests, 0 failed
