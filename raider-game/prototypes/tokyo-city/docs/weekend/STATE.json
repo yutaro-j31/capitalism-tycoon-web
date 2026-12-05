@@ -31,7 +31,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T01:20:00Z",
+ "updated_utc": "2026-12-05T02:08:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -232,6 +232,15 @@
    "end": "2026-12-05T01:18:00Z",
    "kind": "hourly-check",
    "result": "SKIPPED_BUSY: 7a-fast-1 running. Model claude-opus-5-5 OK; rev85 and raider-game/index.html hashes OK. Non-CPU work only (7b scratch prep).",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T02:07:00Z",
+   "end": "2026-12-05T02:08:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: 7a-fast-1 running (~57 min; at qa6c/qa6c-long). Model claude-opus-5-5 OK; rev85 and raider-game/index.html hashes OK.",
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
