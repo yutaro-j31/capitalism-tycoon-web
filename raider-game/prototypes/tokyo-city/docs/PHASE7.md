@@ -51,6 +51,10 @@
   - 追加の調査（7c の準備、2026-12-05）：中之島は北の堂島川と南の土佐堀川にはさまれた東西約 3 km の細長い島で、西端に市役所、中央公会堂（1918 年）・府立中之島図書館・中之島公園（1891 年、市の最初の公園）、近くに日本銀行大阪支店、江戸時代には堂島の米市場。キタ（梅田：業務と交通の中心）とミナミ（難波・心斎橋）は御堂筋の両端、その間の船場に淀屋橋・本町の業務地区。上町台地は大阪城・天満橋から天王寺まで続き、最高点は天守の足元（標高 38 m）。湾岸はキタの西約 8 km。出典：https://www.city.osaka.lg.jp/contents/wdu020/enjoy/en/overview/policies_and_measures/nakanoshima.html ／ https://www.suito-osaka.jp/en/history/building_nakanoshima/ ／ https://en.wikipedia.org/wiki/Uemachi_Plateau ／ https://www.nippon.com/en/guide-to-japan/gu900112/ ／ https://insideosaka.com/osaka-districts/
   - 生成器への当てはめ（下書き）：大阪湾＝西の海岸線（coastW）、堂島川・大川＝東西の川 1 本（中之島は川の南岸として描き、土佐堀川は描かない）、御堂筋＝並木の大通り。生成器は東の海岸線も必要とするので、計画の範囲の外（x ≒ 1,460）に置く（実際の大阪の東に海はない：表示の範囲には入らない）。大阪城の天守は大阪専用のランドマーク（`assets-osaka.js`）。建物は東京と同じ日本の素材。出典：https://www.city.osaka.lg.jp/toshikeikaku/cmsfiles/contents/0000538/538880/3en.pdf ／ https://www.nippon.com/en/guide-to-japan/gu900112/ ／ https://www.pref.osaka.lg.jp/documents/32421/gaiyouban20english.pdf
 
+- 名古屋（ngo、調査だけ）：戦後に街路を格子に引き直し、広い道路を火除けにした。栄の「100 メートル道路」（久屋大通）の中央分離帯に 1 km を超える久屋大通公園（戦後の整備）、公園の中に 180 m の旧名古屋テレビ塔（1954 年、現 中部電力 MIRAI TOWER）。中区に名古屋城と大きな官庁街。近年は名古屋駅（名駅）周辺の再開発が著しい。名駅の超高層・碁盤割・堀川の役割は今回の検索で出典が見つからず未確認。出典：https://en.wikipedia.org/wiki/Hisaya_%C5%8Cdori_Park ／ https://en.wikipedia.org/wiki/Sakae,_Nagoya ／ https://en.wikipedia.org/wiki/Naka-ku,_Nagoya ／ https://aichi-now.jp/en/spots/detail/924
+- 福岡（fuk、調査だけ）：もとは中央の川で分かれた 2 つの町（商人の博多と城下の福岡）。中洲は西の那珂川と東の博多川にはさまれた中洲（屋台で知られる歓楽街）。地下鉄空港線が博多・中洲川端・天神・大濠公園を順に結ぶ。大濠公園は天神の西、城の堀の跡の約 40 ha の公園（中央に池）。博多湾は中心の北。出典：https://en.wikivoyage.org/wiki/Fukuoka_(city) ／ https://en.wikivoyage.org/wiki/Hakata ／ https://www.japan.travel/en/spot/2260 ／ https://gofukuoka.jp/plan/detail/ca7168cb-bac8-44d0-9438-d0f9cf5d8825 ／ https://www.riam.kyushu-u.ac.jp/ship/ittc/direction/Fukuoka-subway-map.pdf
+  - 生成器への当てはめの見通し：博多湾は北の海で、生成器は東の海岸線を要る（大阪・札幌と同じく計画の外）。那珂川を川 1 本とし、中洲は川の東岸として描く（博多川は描かない）。
+
 ## 3. 設計（7a）
 
 | 都市 | 骨格 | 地区 | 地域素材 | 予備地（tier 3、46） |
