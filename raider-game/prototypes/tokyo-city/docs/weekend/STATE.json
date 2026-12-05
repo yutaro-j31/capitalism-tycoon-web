@@ -32,7 +32,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T03:10:00Z",
+ "updated_utc": "2026-12-05T04:08:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -263,7 +263,16 @@
    "implMin": 19,
    "qaMin": 0,
    "adminMin": 2
+  },
+  {
+   "start": "2026-12-05T03:12:00Z",
+   "end": "2026-12-05T04:08:00Z",
+   "kind": "7b-regression+7c-prep",
+   "result": "Manifest 7B written before the run; 7b-fast-1 started 03:14 (at qa6c-long at 04:07). Hourly check 04:07: SKIPPED_BUSY; model claude-opus-5-5 OK; hashes OK. Non-CPU work only: PHASE7 §4b/§5, Osaka research (sources) and an Osaka draft in scratch (profile, districts, castle landmark, wiring).",
+   "implMin": 25,
+   "qaMin": 0,
+   "adminMin": 3
   }
  ],
- "current": "7b Sydney: qa7 short trial running; then manifest 7B and full regression."
+ "current": "7b-fast-1 regression running; Osaka (7c) drafted in scratch."
 }

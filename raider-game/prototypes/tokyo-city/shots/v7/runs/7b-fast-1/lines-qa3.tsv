@@ -49,3 +49,15 @@
 291.018	PASS visual matrix rendered (A/B/C, day/dusk/night, overview/mid/max, 7 districts, 5 landmarks, edges) 29
 291.018	PASS budgets in every captured view (overview/mid ≤300k, all ≤500k, calls ≤150) []
 291.018	PASS vis no JS errors []
+298.735	PASS no horizontal overflow portrait-iphone {"sw":390,"cw":390}
+298.737	PASS portrait overview frames the city (most towers on screen, not a small diamond) {"tall":51,"onScreen":40}
+306.606	PASS no horizontal overflow landscape-iphone {"sw":844,"cw":844}
+315.568	PASS no horizontal overflow ipad {"sw":820,"cw":820}
+622.745	PASS resources: no growth after 100 selections, 20 style/quality changes, 5 re-entries {"start":{"geo":422,"tex":3,"prog":13,"heapMB":240},"afterSelect100":{"ge
+622.745	PASS res no JS errors []
+665.048	PASS bench: 8 active tests with avg/1% low/min FPS, P95, tris, calls, geometry/texture counts ["全景表示:2.5/1.2","中距離表示:2.4/0.8","最大ズーム:2.7/1.4","都市内の連続移動:2.7/1","
+665.048	PASS bench: idle test shows render suppression (few renders while idle) {"id":"idle","name":"アイドル（操作なし・描画抑制あり）","idle":true,"renderedFrames":2,"seconds":1.5,"re
+665.048	PASS bench: no estimated temperature / GPU memory
+665.048	PASS bench no JS errors []
+665.054	PASS no network requests (offline single file) []
+665.054	UNVERIFIED iPhone / iPad on-device FPS, heat, memory "実機が使えないため未検証（実機検証モードで計測できる）"

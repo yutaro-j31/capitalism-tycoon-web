@@ -1,0 +1,12 @@
+14.602	N01 成功 NY の地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的） — {"check":[],"warnings":[],"reserveErrors":[],"tier3":46,"same":true,"buildings":1166,"usa":{"brownstone":108,"ca
+14.630	N03 成功 NY 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし） — {"layout":["newyork-L1.0","newyork-L1.0"],"count":[200,200],"same":true,"byTier":[131,23,46]}
+32.307	N02 成功 東京の生成結果が 5F と同一（全記録） — {"ref":"ref5f-map.html","refSha":"b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10","diff":[],"layout":"tokyo-L4.0
+233.942	N12 成功 2 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 22
+235.738	N04 成功 2 都市の割り当て：NY の用地は NY の区画に、東京の表では「別の地図都市」。増分＝全再計算（両都市、表あり・表なし） — {"log":[["nyc0",true,null],["nyc1",true,null],["tyo0",true,null],["weeks",true,null],["st
+236.823	N05 成功 セーブ／読み込み：S.map に東京と NY の表、読み込み後は両都市とも復元（表・配置が同一） — {"cities":{"tyo":{"layoutVersion":"tokyo-L4.0","candHash":"1d24053b9dba6aa2"},"nyc":{"layoutVersion":"
+237.824	N06 成功 6A より前のセーブ（東京の表だけ）：NY は経済から作り直し（配置は同一）、東京の表は変わらない、次のセーブで NY の表が書かれる — {"mode":"restored","nycMode":"rebuilt-city","placed":[["site:Lnyc0","newyork.midtow
+238.797	N09 成功 NY の表が壊れたセーブ：検査が都市名つきで拒否（nyc:…）、地図データは隔離・上書きしない、経済は読み込み済み — {"why":"nyc:duplicate-parcel:newyork.midtown.p0017","mode":"quarantined","reason":"nyc:duplic
+240.354	N07 成功 経済は原本 rev85 と同一（NY の用地取得を含む同じ操作） — {"original":"b8b6345782dd0542","copy":"b8b6345782dd0542","errs":[]}
+294.267	N10 成功 地図の都市切替：世界地図から NY に入る→NY の地図（本編の割り当て）→東京に戻る（iframe は常に 1 つ） — {"start":"tokyo","ny":{"city":"newyork","placed":3,"coordinator":3,"title":"ニューヨークの地図（本編接続の
+294.528	N11 成功 知らない都市は開かない（切替・投影とも明示的に拒否） — {"unk":[{"ok":false,"error":"unknown-city"},{"ok":false,"error":"unknown-city"}]}
+294.630	qa6a 11 tests, 0 failed
