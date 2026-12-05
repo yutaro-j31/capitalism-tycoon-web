@@ -35,12 +35,12 @@
   "v7/7e-fast-1": "NOT OK: 300 tests, 292 pass, 2 fail (qa5b B101/B104 second map tap under load), 3 not run, 3 unconfirmed; 107.1 min. Fixed qa5b tapParcel selection wait (helper only).",
   "v7/7e-fast-2": "COMPLETE REGRESSION OK: 294 pass, 0 fail, 3 not run, 3 unconfirmed; 102.9 min; qa-verify OK; compare 7d->7e 437 diffs, 0 regressions.",
   "v7/7f-fast-1": "NOT OK — stopped 21:58Z: qa3 failed (the world-map probe for a city without a map still used Paris, which has a map since 7f). Fixed: probe is Lagos (qa3, qa6b P11, qa6c Q11; manifest renamedFrom)",
-  "v7/7f-fast-2": "running (started 2026-12-05T22:14Z, plan fast, manifest 7F regenerated with --probe-rename Paris:Lagos)"
+  "v7/7f-fast-2": "running (started 2026-12-05T21:58Z, plan fast, manifest 7F regenerated with --probe-rename Paris:Lagos)"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T21:55:00Z",
+ "updated_utc": "2026-12-05T22:09Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -604,7 +604,15 @@
    "implMin": 10,
    "qaMin": 25,
    "adminMin": 3
+  },
+  {
+   "start": "2026-12-05T22:07Z",
+   "end": "2026-12-05T22:09Z",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 2,
+   "result": "SKIPPED_BUSY — hourly check: time OK, model claude-opus-5-5, hashes rev85 31de292d… / index.html 6d7cb406… OK; 7f-fast-2 running (started 21:58Z)"
   }
  ],
- "current": "7f-fast-2 running since ~22:14Z; do not run browsers or edit src/tests until it ends."
+ "current": "7f-fast-2 running since 21:58Z; do not run browsers or edit src/tests until it ends."
 }
