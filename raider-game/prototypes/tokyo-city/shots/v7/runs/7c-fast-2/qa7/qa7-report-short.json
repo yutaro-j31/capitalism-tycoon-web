@@ -1,0 +1,938 @@
+{
+ "section": "short",
+ "when": "2026-12-05T13:07:11.986Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "69b74243f4e67a5f3347663ab930d25beb4c8a6131d893a3d219ceda779b69dd",
+ "mapSha": "b335954e604c8a517a0515448b21aa19b2884639222a4f3dd9bb4021a9fca74f",
+ "results": [
+  {
+   "id": "S01",
+   "name": "Phase 7 の都市の地図（シカゴ・ブエノスアイレス・シドニー・大阪）：プロファイル検査・予備区画（tier 3）がすべて置ける・2 回の生成が同一（決定的）・その都市の素材が実際に建つ・通行の側",
+   "status": "成功",
+   "detail": {
+    "chi": {
+     "pass": true,
+     "check": [],
+     "warnings": [
+      "view が plan の外に出ています（外縁だけが見える）"
+     ],
+     "reserveErrors": [],
+     "tier3": 46,
+     "same": true,
+     "buildings": 1863,
+     "kit": {
+      "greystone": 152,
+      "bungalow": 98
+     },
+     "drive": "right",
+     "errs": []
+    },
+    "bue": {
+     "pass": true,
+     "check": [],
+     "warnings": [
+      "view が plan の外に出ています（外縁だけが見える）"
+     ],
+     "reserveErrors": [],
+     "tier3": 46,
+     "same": true,
+     "buildings": 3058,
+     "kit": {
+      "casachorizo": 457,
+      "beauxarts": 551
+     },
+     "drive": "right",
+     "errs": []
+    },
+    "syd": {
+     "pass": true,
+     "check": [],
+     "warnings": [],
+     "reserveErrors": [],
+     "tier3": 46,
+     "same": true,
+     "buildings": 2723,
+     "kit": {
+      "filigree": 385
+     },
+     "drive": "left",
+     "errs": []
+    },
+    "osa": {
+     "pass": true,
+     "check": [],
+     "warnings": [],
+     "reserveErrors": [],
+     "tier3": 46,
+     "same": true,
+     "buildings": 2822,
+     "kit": {
+      "zakkyo": 27,
+      "konbini": 31
+     },
+     "drive": "left",
+     "errs": []
+    }
+   }
+  },
+  {
+   "id": "S03",
+   "name": "Phase 7 の都市の候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）",
+   "status": "成功",
+   "detail": {
+    "chi": {
+     "pass": true,
+     "layout": [
+      "chicago-L1.0",
+      "chicago-L1.0"
+     ],
+     "count": [
+      315,
+      315
+     ],
+     "byTier": [
+      127,
+      142,
+      46
+     ]
+    },
+    "bue": {
+     "pass": true,
+     "layout": [
+      "buenosaires-L1.0",
+      "buenosaires-L1.0"
+     ],
+     "count": [
+      651,
+      651
+     ],
+     "byTier": [
+      480,
+      125,
+      46
+     ]
+    },
+    "syd": {
+     "pass": true,
+     "layout": [
+      "sydney-L1.0",
+      "sydney-L1.0"
+     ],
+     "count": [
+      518,
+      518
+     ],
+     "byTier": [
+      337,
+      135,
+      46
+     ]
+    },
+    "osa": {
+     "pass": true,
+     "layout": [
+      "osaka-L1.0",
+      "osaka-L1.0"
+     ],
+     "count": [
+      456,
+      456
+     ],
+     "byTier": [
+      265,
+      145,
+      46
+     ]
+    }
+   }
+  },
+  {
+   "id": "S13",
+   "name": "Phase 7 の都市らしさ（データで確認、正確な街区配置は主張しない：docs/PHASE7.md §2）：シカゴらしさ：内側の住宅地で一番多い型はグレーストーン（80 以上）、バンガロー・ベルトで一番多い型はバンガロー（40 以上）、ループは超高層の集まり（ゴールド・コースト以外の住宅地のどの建物の 2 倍より高い）、ループに戸建て・二世帯住宅は境の混ざりだけ（2 棟以下）、日本の雑居ビル・コンビニなし、川あり ／ ブエノスアイレスらしさ：カサ・チョリソは南と西の住宅地に、古典様式の集合住宅はレコレタ・モンセラート・ミクロセントロに、プエルト・マデロは超高層の集まり（サン・テルモの 3 倍より高い）、中心にカサ・チョリソは境の混ざりだけ（2% 未満）、日本の雑居ビル・コンビニなし、川（リアチュエロ）あり ／ シドニーらしさ：パディントン・サリー・ヒルズと東部の住宅地で一番多い型はフィリグリー様式のテラスハウス（150 以上）、CBD は超高層の集まり（8 以上、テラスハウスの地区のどの建物の 4 倍より高い）、橋の北のノース・シドニーにも高層（2 以上）、ノース・ショアで一番多い型は戸建て、日本の雑居ビル・コンビニなし、港（ポート・ジャクソン）あり（左側通行は S01） ／ 大阪らしさ：梅田は超高層の集まり（15 以上、天満・上町・ミナミのどの建物の 3 倍より高い）、ミナミで一番多い型は商店（商店・飲食店・雑居ビルで 200 以上）、船場で一番多い型はオフィス、天満・上町・北の住宅地で一番多い型は戸建てか集合住宅、日本の雑居ビル・コンビニあり（30 以上）、大阪城あり、川（堂島川・大川）あり（左側通行は S01）",
+   "status": "成功",
+   "detail": {
+    "chi": {
+     "greystone": 115,
+     "innerTop": [
+      "greystone",
+      115
+     ],
+     "bungalow": 89,
+     "beltTop": [
+      "bungalow",
+      89
+     ],
+     "loopTowers": 51,
+     "tallest": {
+      "loop": 322,
+      "residential": 60
+     },
+     "coreHouses": 0,
+     "japaneseTypes": 0,
+     "river": {
+      "pts": 11,
+      "w": 46
+     }
+    },
+    "bue": {
+     "casachorizo": 333,
+     "beauxarts": 390,
+     "maderoTowers": 10,
+     "tallest": {
+      "madero": 237,
+      "santelmo": 40
+     },
+     "coreCasas": 0,
+     "coreBuildings": 255,
+     "japaneseTypes": 0,
+     "river": {
+      "pts": 11,
+      "w": 44
+     }
+    },
+    "syd": {
+     "filigree": 310,
+     "terraceTop": [
+      "filigree",
+      310
+     ],
+     "cbdTowers": 19,
+     "northSydneyTowers": 5,
+     "tallest": {
+      "cbd": 249,
+      "terraces": 26
+     },
+     "northShoreTop": "house",
+     "northShoreHouses": 403,
+     "japaneseTypes": 0,
+     "river": {
+      "pts": 13,
+      "w": 110
+     }
+    },
+    "osa": {
+     "umedaTowers": 30,
+     "tallest": {
+      "umeda": 249,
+      "low": 56
+     },
+     "minamiShops": 295,
+     "minamiTop": "commercial",
+     "sembaTop": "office",
+     "residentialTop": [
+      "house",
+      "house",
+      "house"
+     ],
+     "japaneseTypes": 58,
+     "castle": true,
+     "river": {
+      "pts": 11,
+      "w": 56
+     }
+    }
+   }
+  },
+  {
+   "id": "S14",
+   "name": "地域素材の型名は新しい名前だけ（共通・他都市の型を上書きしない、TYPE_EXTRA も重複なし・定義あり）、地区 ID は全都市で重複なし（地区のカメラの表も）",
+   "status": "成功",
+   "detail": {
+    "files": [
+     "assets-au.js",
+     "assets-chicago.js",
+     "assets-common.js",
+     "assets-hk.js",
+     "assets-japan.js",
+     "assets-latam.js",
+     "assets-osaka.js",
+     "assets-tokyo.js",
+     "assets-uk.js",
+     "assets-usa.js"
+    ],
+    "twice": [],
+    "extraTwice": [],
+    "extraUndefined": [],
+    "n": 49,
+    "districtTwice": [],
+    "camTwice": [],
+    "districts": 88,
+    "cams": 79
+   }
+  }
+ ],
+ "extra": {
+  "chiWorld": {
+   "digest": {
+    "buildings": "14d68b9f7e68119b n=1863",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "be2f07fb393368e6 n=5858",
+    "cars": "095c8dc97aac2c61 n=1444",
+    "lamps": "21beb5991ab0c446 n=1387",
+    "signals": "ff3a66a1233dbc65 n=288",
+    "lanes": "5be6af5b87aa547b n=72",
+    "busStops": "19b4467cf3b1d63c n=16",
+    "stats": "857406ac2049815f"
+   },
+   "types": {
+    "office": 277,
+    "commercial": 260,
+    "greystone": 152,
+    "bungalow": 98,
+    "house": 71,
+    "parking": 125,
+    "apartment": 284,
+    "castiron": 128,
+    "restaurant": 12,
+    "warehouse": 60,
+    "condo": 84,
+    "dept": 16,
+    "hotel": 43,
+    "curved": 2,
+    "tower": 73,
+    "public": 9,
+    "deco": 39,
+    "historic": 36,
+    "bank": 29,
+    "hq": 1,
+    "twin": 2,
+    "factory": 14,
+    "yard": 27,
+    "exchange": 1,
+    "construction": 20
+   },
+   "look": {
+    "byDist": {
+     "ウエスト・ループ": {
+      "office": 58,
+      "commercial": 39,
+      "house": 1,
+      "parking": 34,
+      "castiron": 56,
+      "condo": 8,
+      "warehouse": 18,
+      "restaurant": 1,
+      "dept": 3,
+      "apartment": 1,
+      "deco": 1,
+      "public": 1,
+      "tower": 1
+     },
+     "ウィッカー・パーク／ローガン・スクエア": {
+      "greystone": 55,
+      "bungalow": 6,
+      "house": 9,
+      "parking": 3,
+      "apartment": 35,
+      "commercial": 51,
+      "restaurant": 7,
+      "warehouse": 1,
+      "office": 1
+     },
+     "リバー・ノース": {
+      "castiron": 21,
+      "apartment": 9,
+      "commercial": 82,
+      "office": 48,
+      "dept": 7,
+      "hotel": 18,
+      "condo": 15,
+      "greystone": 16,
+      "deco": 9,
+      "tower": 11,
+      "parking": 16,
+      "bungalow": 1,
+      "house": 3,
+      "restaurant": 2
+     },
+     "西のバンガロー・ベルト": {
+      "bungalow": 89,
+      "apartment": 44,
+      "commercial": 26,
+      "greystone": 16,
+      "house": 53,
+      "parking": 12
+     },
+     "サウス・ループ": {
+      "apartment": 103,
+      "castiron": 39,
+      "condo": 31,
+      "commercial": 33,
+      "parking": 29,
+      "office": 44,
+      "greystone": 2,
+      "house": 1,
+      "restaurant": 2
+     },
+     "ゴールド・コースト／リンカーン・パーク": {
+      "greystone": 44,
+      "apartment": 30,
+      "parking": 3,
+      "condo": 12,
+      "hotel": 1,
+      "house": 3,
+      "commercial": 2,
+      "office": 1,
+      "castiron": 1
+     },
+     "ストリータービル": {
+      "greystone": 3,
+      "office": 46,
+      "apartment": 41,
+      "parking": 5,
+      "condo": 17,
+      "hotel": 8,
+      "curved": 2,
+      "tower": 12,
+      "public": 8
+     },
+     "ウエスト・サイド": {
+      "greystone": 16,
+      "apartment": 20,
+      "commercial": 9,
+      "parking": 1,
+      "house": 1,
+      "bungalow": 2,
+      "castiron": 1,
+      "warehouse": 6
+     },
+     "ループ": {
+      "office": 71,
+      "historic": 36,
+      "bank": 29,
+      "parking": 4,
+      "castiron": 9,
+      "deco": 29,
+      "tower": 49,
+      "commercial": 17,
+      "dept": 6,
+      "hotel": 16,
+      "hq": 1,
+      "twin": 2,
+      "exchange": 1,
+      "apartment": 1
+     },
+     "南西の工業地帯": {
+      "warehouse": 35,
+      "factory": 14,
+      "parking": 18,
+      "yard": 27,
+      "office": 8,
+      "castiron": 1,
+      "commercial": 1,
+      "condo": 1
+     },
+     "北のバンガロー・ベルト": {
+      "construction": 20
+     }
+    },
+    "tall": {
+     "ウエスト・ループ": 145,
+     "ウィッカー・パーク／ローガン・スクエア": 33,
+     "リバー・ノース": 198,
+     "西のバンガロー・ベルト": 16,
+     "サウス・ループ": 144,
+     "ゴールド・コースト／リンカーン・パーク": 125,
+     "ストリータービル": 219,
+     "ウエスト・サイド": 32,
+     "ループ": 322,
+     "南西の工業地帯": 144,
+     "北のバンガロー・ベルト": 60
+    },
+    "river": {
+     "pts": 11,
+     "w": 46
+    },
+    "landmarks": []
+   }
+  },
+  "bueWorld": {
+   "digest": {
+    "buildings": "e84b8798288d875c n=3058",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "7b4a81da8dc53815 n=4923",
+    "cars": "e3a43d90af9f18b7 n=3918",
+    "lamps": "f64bc1b8c692f25e n=1373",
+    "signals": "6acd3daf95d846a4 n=72",
+    "lanes": "59cb1a7e0afa23e0 n=60",
+    "busStops": "c34befb3e69cccab n=12",
+    "stats": "41001d3cc7fdc1e0"
+   },
+   "types": {
+    "beauxarts": 551,
+    "office": 123,
+    "commercial": 355,
+    "restaurant": 58,
+    "parking": 452,
+    "exchange": 1,
+    "historic": 53,
+    "hq": 1,
+    "bank": 9,
+    "apartment": 696,
+    "casachorizo": 457,
+    "house": 129,
+    "warehouse": 60,
+    "construction": 20,
+    "condo": 34,
+    "yard": 30,
+    "tower": 10,
+    "public": 2,
+    "twin": 1,
+    "embassy": 2,
+    "dept": 4,
+    "hotel": 1,
+    "curved": 1,
+    "factory": 8
+   },
+   "look": {
+    "byDist": {
+     "ミクロセントロ": {
+      "beauxarts": 43,
+      "office": 44,
+      "commercial": 34,
+      "restaurant": 4,
+      "parking": 14,
+      "exchange": 1,
+      "historic": 17,
+      "hq": 1,
+      "bank": 9,
+      "apartment": 2,
+      "dept": 4,
+      "tower": 2
+     },
+     "モンセラート・議会": {
+      "apartment": 26,
+      "office": 28,
+      "commercial": 77,
+      "parking": 35,
+      "beauxarts": 90,
+      "restaurant": 6,
+      "historic": 14,
+      "casachorizo": 2
+     },
+     "サン・テルモ": {
+      "beauxarts": 35,
+      "casachorizo": 52,
+      "commercial": 30,
+      "restaurant": 10,
+      "historic": 20,
+      "apartment": 50,
+      "parking": 7,
+      "house": 16,
+      "office": 2,
+      "public": 1,
+      "warehouse": 1
+     },
+     "リアチュエロの南（アベジャネーダ）": {
+      "apartment": 53,
+      "casachorizo": 46,
+      "office": 4,
+      "parking": 36,
+      "warehouse": 18,
+      "restaurant": 1,
+      "commercial": 3,
+      "house": 7,
+      "yard": 7,
+      "beauxarts": 1,
+      "factory": 1,
+      "historic": 1
+     },
+     "プエルト・マデロ": {
+      "office": 40,
+      "commercial": 3,
+      "tower": 8,
+      "public": 1,
+      "twin": 1,
+      "condo": 17,
+      "hotel": 1,
+      "curved": 1,
+      "apartment": 7,
+      "beauxarts": 1
+     },
+     "ラ・ボカ": {
+      "casachorizo": 34,
+      "apartment": 44,
+      "restaurant": 4,
+      "house": 1,
+      "parking": 7,
+      "warehouse": 14,
+      "commercial": 10,
+      "yard": 2
+     },
+     "西部の住宅地": {
+      "apartment": 140,
+      "parking": 17,
+      "casachorizo": 130,
+      "commercial": 35,
+      "beauxarts": 40,
+      "house": 56
+     },
+     "パレルモ": {
+      "construction": 20
+     },
+     "バルバネラ・アルマグロ": {
+      "apartment": 242,
+      "casachorizo": 117,
+      "restaurant": 31,
+      "beauxarts": 84,
+      "parking": 89,
+      "commercial": 123,
+      "house": 37,
+      "condo": 4
+     },
+     "レコレタ": {
+      "beauxarts": 257,
+      "apartment": 128,
+      "parking": 11,
+      "house": 9,
+      "commercial": 37,
+      "office": 2,
+      "condo": 13,
+      "embassy": 2,
+      "restaurant": 2,
+      "historic": 1
+     },
+     "バラカス": {
+      "parking": 236,
+      "yard": 21,
+      "apartment": 4,
+      "casachorizo": 76,
+      "commercial": 3,
+      "house": 3,
+      "warehouse": 27,
+      "factory": 7,
+      "office": 3
+     }
+    },
+    "tall": {
+     "ミクロセントロ": 170,
+     "モンセラート・議会": 50,
+     "サン・テルモ": 40,
+     "リアチュエロの南（アベジャネーダ）": 85,
+     "プエルト・マデロ": 237,
+     "ラ・ボカ": 33,
+     "西部の住宅地": 39,
+     "パレルモ": 64,
+     "バルバネラ・アルマグロ": 50,
+     "レコレタ": 66,
+     "バラカス": 45
+    },
+    "river": {
+     "pts": 11,
+     "w": 44
+    },
+    "landmarks": []
+   }
+  },
+  "sydWorld": {
+   "digest": {
+    "buildings": "ae5cc259d46cbbde n=2723",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "775dcedba684390d n=6841",
+    "cars": "290318d6edd690f0 n=3670",
+    "lamps": "ed93560a045d3e64 n=1633",
+    "signals": "0a1c7776d2ce7aef n=552",
+    "lanes": "fb177cfd0763d55a n=54",
+    "busStops": "0b4e04eaad9b297b n=22",
+    "stats": "5d1e853e37437a60"
+   },
+   "types": {
+    "historic": 5,
+    "commercial": 251,
+    "restaurant": 32,
+    "office": 138,
+    "apartment": 708,
+    "parking": 324,
+    "castiron": 22,
+    "condo": 12,
+    "house": 686,
+    "filigree": 385,
+    "tower": 21,
+    "slimtower": 5,
+    "hq": 1,
+    "exchange": 1,
+    "bank": 5,
+    "warehouse": 66,
+    "public": 2,
+    "dept": 1,
+    "hotel": 1,
+    "yard": 23,
+    "factory": 14,
+    "construction": 20
+   },
+   "look": {
+    "byDist": {
+     "ザ・ロックス": {
+      "historic": 2,
+      "commercial": 8,
+      "restaurant": 4,
+      "parking": 2,
+      "office": 1,
+      "filigree": 1
+     },
+     "ノース・シドニー": {
+      "office": 25,
+      "commercial": 23,
+      "apartment": 43,
+      "condo": 2,
+      "house": 14,
+      "parking": 18,
+      "tower": 5
+     },
+     "ピアモント・アルティモ": {
+      "apartment": 66,
+      "parking": 39,
+      "castiron": 22,
+      "office": 33,
+      "condo": 10,
+      "house": 3,
+      "restaurant": 1,
+      "commercial": 1,
+      "slimtower": 2,
+      "filigree": 1,
+      "warehouse": 6,
+      "public": 1
+     },
+     "インナー・ウエスト": {
+      "house": 84,
+      "apartment": 53,
+      "filigree": 71,
+      "commercial": 36,
+      "parking": 8
+     },
+     "ノース・ショア": {
+      "apartment": 345,
+      "house": 403,
+      "commercial": 150,
+      "parking": 25,
+      "filigree": 2,
+      "office": 1,
+      "construction": 20
+     },
+     "東部の住宅地（ウーララ）": {
+      "filigree": 129,
+      "house": 70,
+      "apartment": 81,
+      "restaurant": 12,
+      "parking": 23,
+      "office": 1
+     },
+     "CBD（中心業務地区）": {
+      "slimtower": 3,
+      "tower": 16,
+      "office": 19,
+      "historic": 3,
+      "commercial": 7,
+      "hq": 1,
+      "parking": 3,
+      "exchange": 1,
+      "bank": 5,
+      "restaurant": 1,
+      "dept": 1,
+      "public": 1,
+      "hotel": 1
+     },
+     "パディントン・サリー・ヒルズ": {
+      "restaurant": 14,
+      "house": 110,
+      "apartment": 117,
+      "parking": 37,
+      "commercial": 26,
+      "filigree": 181
+     },
+     "南の工業地帯（アレクサンドリア）": {
+      "apartment": 3,
+      "parking": 169,
+      "office": 58,
+      "warehouse": 60,
+      "house": 2,
+      "yard": 23,
+      "factory": 14
+     }
+    },
+    "tall": {
+     "ザ・ロックス": 49,
+     "ノース・シドニー": 129,
+     "ピアモント・アルティモ": 165,
+     "インナー・ウエスト": 20,
+     "ノース・ショア": 64,
+     "東部の住宅地（ウーララ）": 26,
+     "CBD（中心業務地区）": 249,
+     "パディントン・サリー・ヒルズ": 20,
+     "南の工業地帯（アレクサンドリア）": 37
+    },
+    "river": {
+     "pts": 13,
+     "w": 110
+    },
+    "landmarks": []
+   }
+  },
+  "osaWorld": {
+   "digest": {
+    "buildings": "5759411c598b5285 n=2822",
+    "landmarks": "06bab74c5ffed580 n=1",
+    "trees": "7e575321718a6a3b n=7023",
+    "cars": "489db64b6c401b90 n=3291",
+    "lamps": "4cf9d1473e716555 n=1093",
+    "signals": "a1d233be6899af35 n=600",
+    "lanes": "8305e5a3c4bf8276 n=44",
+    "busStops": "0986563b6f26a2d8 n=20",
+    "stats": "44cc23588135bb44"
+   },
+   "types": {
+    "house": 747,
+    "apartment": 596,
+    "restaurant": 142,
+    "parking": 284,
+    "konbini": 31,
+    "condo": 5,
+    "office": 384,
+    "shrine": 9,
+    "school": 1,
+    "tower": 27,
+    "commercial": 382,
+    "dept": 22,
+    "curved": 5,
+    "twin": 3,
+    "hotel": 9,
+    "zakkyo": 27,
+    "hq": 1,
+    "public": 3,
+    "warehouse": 55,
+    "bank": 9,
+    "historic": 8,
+    "exchange": 1,
+    "factory": 19,
+    "yard": 32,
+    "construction": 20
+   },
+   "look": {
+    "byDist": {
+     "北の住宅地（十三・淀川の南）": {
+      "house": 234,
+      "apartment": 107,
+      "restaurant": 6,
+      "parking": 76,
+      "konbini": 5,
+      "office": 4,
+      "shrine": 2,
+      "school": 1,
+      "tower": 1,
+      "commercial": 4,
+      "construction": 20
+     },
+     "福島・野田": {
+      "house": 54,
+      "apartment": 198,
+      "parking": 19,
+      "condo": 3,
+      "office": 105,
+      "konbini": 9,
+      "restaurant": 6,
+      "warehouse": 1
+     },
+     "梅田（キタ）": {
+      "condo": 1,
+      "office": 34,
+      "commercial": 26,
+      "tower": 22,
+      "apartment": 3,
+      "dept": 22,
+      "curved": 5,
+      "house": 1,
+      "restaurant": 2,
+      "twin": 3,
+      "hotel": 8,
+      "hq": 1,
+      "public": 1,
+      "konbini": 1,
+      "parking": 1
+     },
+     "天満・天神橋": {
+      "apartment": 119,
+      "house": 253,
+      "restaurant": 44,
+      "commercial": 71,
+      "parking": 33,
+      "zakkyo": 13,
+      "konbini": 3,
+      "shrine": 3,
+      "condo": 1,
+      "office": 1
+     },
+     "中之島・北浜": {
+      "office": 14,
+      "parking": 7,
+      "bank": 5,
+      "historic": 2,
+      "public": 2
+     },
+     "上町台地・天王寺": {
+      "apartment": 121,
+      "house": 204,
+      "parking": 36,
+      "office": 72,
+      "restaurant": 24,
+      "shrine": 4,
+      "konbini": 8
+     },
+     "船場・淀屋橋・本町": {
+      "commercial": 54,
+      "office": 89,
+      "apartment": 11,
+      "restaurant": 4,
+      "parking": 19,
+      "historic": 6,
+      "bank": 4,
+      "exchange": 1,
+      "tower": 4,
+      "zakkyo": 1
+     },
+     "湾岸（港・大正）": {
+      "parking": 31,
+      "warehouse": 54,
+      "factory": 19,
+      "office": 27,
+      "apartment": 36,
+      "yard": 32,
+      "commercial": 1,
+      "hotel": 1
+     },
+     "ミナミ（心斎橋・難波）": {
+      "commercial": 226,
+      "office": 38,
+      "restaurant": 56,
+      "zakkyo": 13,
+      "parking": 50,
+      "konbini": 5,
+      "apartment": 1,
+      "house": 1
+     },
+     "南の住宅地（阿倍野・住吉）": {
+      "parking": 12
+     }
+    },
+    "tall": {
+     "北の住宅地（十三・淀川の南）": 114,
+     "福島・野田": 66,
+     "梅田（キタ）": 249,
+     "天満・天神橋": 56,
+     "中之島・北浜": 61,
+     "上町台地・天王寺": 42,
+     "船場・淀屋橋・本町": 130,
+     "湾岸（港・大正）": 71,
+     "ミナミ（心斎橋・難波）": 53,
+     "南の住宅地（阿倍野・住吉）": 2
+    },
+    "river": {
+     "pts": 11,
+     "w": 56
+    },
+    "landmarks": [
+     "osakaCastle"
+    ]
+   }
+  }
+ }
+}
