@@ -46,3 +46,6 @@
 186.174	PASS econ: state survives WebGL context loss
 186.178	PASS test state isolated from normal play (separate storage key) "ok"
 186.178	PASS econ no JS errors []
+291.018	PASS visual matrix rendered (A/B/C, day/dusk/night, overview/mid/max, 7 districts, 5 landmarks, edges) 29
+291.018	PASS budgets in every captured view (overview/mid ≤300k, all ≤500k, calls ≤150) []
+291.018	PASS vis no JS errors []
