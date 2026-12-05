@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7d (Sapporo): wired, qa7 trial running",
+ "step": "7d (Sapporo): regression 7d-fast-1 running",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -34,7 +34,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T14:14:00Z",
+ "updated_utc": "2026-12-05T14:35:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -418,7 +418,16 @@
    "implMin": 25,
    "qaMin": 0,
    "adminMin": 2
+  },
+  {
+   "start": "2026-12-05T14:16:00Z",
+   "end": "2026-12-05T14:34:00Z",
+   "kind": "7d-trial",
+   "result": "qa7 short trial with Sapporo (5 Phase 7 cities): all S01-S07/S09-S14 pass. Manifest 7D written. 7d-fast-1 detached regression started 14:34 (env7d: ref7c map/bridge).",
+   "implMin": 5,
+   "qaMin": 18,
+   "adminMin": 2
   }
  ],
- "current": "7c gate written; Phase 7c ZIP; then 7d Sapporo from scratch spk-wip."
+ "current": "7d-fast-1 running since 14:34Z; do not run browsers or edit src/tests until it ends."
 }
