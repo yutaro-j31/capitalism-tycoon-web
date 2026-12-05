@@ -532,7 +532,7 @@
    "start": "2026-12-05T17:19:00Z",
    "end": "2026-12-05T19:07:00Z",
    "kind": "7e-regression",
-   "result": "7e-fast-1 NOT OK: 293/1... qa5b B101 and B104 failed (the second map tap of B101 bought nothing under load, as in 7b-fast-2; B104 depends on it). Everything else passed incl. qa7 (10 cities) and qa7-long. 456 grouped diffs vs 7d.",
+   "result": "7e-fast-1 NOT OK: 300 tests, 292 pass, 2 fail (qa5b B101 and B104 failed (the second map tap of B101 bought nothing under load, as in 7b-fast-2; B104 depends on it)), 3 not run, 3 unconfirmed. Everything else passed incl. qa7 (10 cities) and qa7-long. 456 grouped diffs vs 7d.",
    "implMin": 0,
    "qaMin": 108,
    "adminMin": 0
