@@ -46,3 +46,10 @@
 186.571	PASS econ: state survives WebGL context loss
 186.574	PASS test state isolated from normal play (separate storage key) "ok"
 186.574	PASS econ no JS errors []
+291.710	PASS visual matrix rendered (A/B/C, day/dusk/night, overview/mid/max, 7 districts, 5 landmarks, edges) 29
+291.711	PASS budgets in every captured view (overview/mid ≤300k, all ≤500k, calls ≤150) []
+291.711	PASS vis no JS errors []
+299.227	PASS no horizontal overflow portrait-iphone {"sw":390,"cw":390}
+299.230	PASS portrait overview frames the city (most towers on screen, not a small diamond) {"tall":51,"onScreen":40}
+307.289	PASS no horizontal overflow landscape-iphone {"sw":844,"cw":844}
+316.622	PASS no horizontal overflow ipad {"sw":820,"cw":820}
