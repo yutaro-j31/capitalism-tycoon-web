@@ -99,7 +99,7 @@
   "playwright": "1.63.0",
   "chromium": "chromium-1243"
  },
- "commit": "f0e95baddba9c88eaa8bef4c40349793f7ed6f95",
+ "commit": "020c145abab67c8c59a31ca1d98aeba221830d66",
  "dirty": 0,
  "fixtures": {
   "before": "5138b1a5c32017a93215112bfb60e5b066e63f669770c8ab3d4af3752f9f11b9",
@@ -112,8 +112,8 @@
   "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
  },
  "startedAt": "2026-12-05T19:11:05.347Z",
- "wallSeconds": 104.2,
- "machineCpuS": 363.7,
+ "wallSeconds": 2753.4,
+ "machineCpuS": 10214.4,
  "steps": {
   "qa5e-alloc": {
    "step": "qa5e-alloc",
@@ -156,6 +156,270 @@
      "file": "qa5e/qa5e-report-look.json",
      "exists": true,
      "sha256": "603cbac76d45b03a1b9acd5ec1e3162ca4a2aeebff2fd9f12b67fb39a66673a8"
+    }
+   ]
+  },
+  "qa3": {
+   "step": "qa3",
+   "cmd": "qa3.js",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:11:05.349Z",
+   "startS": 0,
+   "seconds": 611.1,
+   "machineCpuS": 2229,
+   "treeCpuS": 551,
+   "peakRssMB": 1945,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "reg3/qa-report.json",
+     "exists": true,
+     "sha256": "6cfd2f1e8c922ad2d18d4d4e250aa3f25310400ddf4907c0a761d14d54edfdf5"
+    }
+   ]
+  },
+  "qa5e-long": {
+   "step": "qa5e-long",
+   "cmd": "qa5e.js long",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:12:49.612Z",
+   "startS": 104.3,
+   "seconds": 1202.2,
+   "machineCpuS": 4555.1,
+   "treeCpuS": 529,
+   "peakRssMB": 2051,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-long.json",
+     "exists": true,
+     "sha256": "0329d18e62616e7385591c73f118b2adf3505fca7758bf4604bc751a2d0e6ca7"
+    }
+   ]
+  },
+  "qa5e-save": {
+   "step": "qa5e-save",
+   "cmd": "qa5e.js save",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:32:51.860Z",
+   "startS": 1306.5,
+   "seconds": 201.4,
+   "machineCpuS": 713.7,
+   "treeCpuS": 43,
+   "peakRssMB": 2563,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-save.json",
+     "exists": true,
+     "sha256": "1b6d0a544a7a38c0065b2bc6d9358f0f83f77b0cabdc756aedf24954dfd18a30"
+    }
+   ]
+  },
+  "qa5b-browser": {
+   "step": "qa5b-browser",
+   "cmd": "qa5b.js browser",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:11:05.359Z",
+   "startS": 0,
+   "seconds": 1545.8,
+   "machineCpuS": 5770,
+   "treeCpuS": 1318,
+   "peakRssMB": 3212,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5b/qa5b-report-browser.json",
+     "exists": true,
+     "sha256": "8286656107b4a77c8b3dec85d0d6986d06fe9ac9597a58b32d9834d04fa07524"
+    }
+   ]
+  },
+  "qa4": {
+   "step": "qa4",
+   "cmd": "qa4.js all",
+   "jobs": 2,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:21:16.569Z",
+   "startS": 611.2,
+   "seconds": 1496,
+   "machineCpuS": 5659.4,
+   "treeCpuS": 1456,
+   "peakRssMB": 4033,
+   "peakProcs": 19,
+   "reports": [
+    {
+     "file": "qa-report.json",
+     "exists": true,
+     "sha256": "5e68c665edb6138fdf9e89fd33c4a066273bec99561669a5ed5774a1058fb336"
+    }
+   ]
+  },
+  "qa5h": {
+   "step": "qa5h",
+   "cmd": "qa5h.js all",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:36:13.324Z",
+   "startS": 1508,
+   "seconds": 603.4,
+   "machineCpuS": 2270.8,
+   "treeCpuS": 676,
+   "peakRssMB": 2015,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5h/qa5h-report.json",
+     "exists": true,
+     "sha256": "6748f84e07eb5e439875571617dfd4df15cbcb7b6c603a5f280e8c23160cdb83"
+    }
+   ]
+  },
+  "qa5d": {
+   "step": "qa5d",
+   "cmd": "qa5d.js all",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:36:51.186Z",
+   "startS": 1545.8,
+   "seconds": 662.7,
+   "machineCpuS": 2485.8,
+   "treeCpuS": 677,
+   "peakRssMB": 1753,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5d/qa5d-report.json",
+     "exists": true,
+     "sha256": "a3f55842ce449a504711f5b479d07081d8167abd673d136dc41f3df5d06e2958"
+    }
+   ]
+  },
+  "qa5": {
+   "step": "qa5",
+   "cmd": "qa5.js all",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:46:12.705Z",
+   "startS": 2107.4,
+   "seconds": 121.9,
+   "machineCpuS": 438.6,
+   "treeCpuS": 121,
+   "peakRssMB": 1913,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5/qa5-report.json",
+     "exists": true,
+     "sha256": "2acb9e84261d877e8639065b263d83c3ae09b17b574985ce38545fa3e5eab0ce"
+    }
+   ]
+  },
+  "qa5b-node": {
+   "step": "qa5b-node",
+   "cmd": "qa5b.js node",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:48:14.660Z",
+   "startS": 2229.3,
+   "seconds": 0.6,
+   "machineCpuS": 2,
+   "treeCpuS": null,
+   "peakRssMB": null,
+   "peakProcs": null,
+   "reports": [
+    {
+     "file": "qa5b/qa5b-report-node.json",
+     "exists": true,
+     "sha256": "858e98afe0ffd2fcd5144ddf501062ec44c9f9e0ea5d183c68a5a74b9e7eaf2b"
+    }
+   ]
+  },
+  "qa6a": {
+   "step": "qa6a",
+   "cmd": "qa6a.js short",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:47:54.020Z",
+   "startS": 2208.7,
+   "seconds": 297.8,
+   "machineCpuS": 1060.8,
+   "treeCpuS": 283,
+   "peakRssMB": 1420,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa6a/qa6a-report-short.json",
+     "exists": true,
+     "sha256": "7042681c41c3139e9349e54b55905631e6dfe387d98cafd174b0ec3e67f5cafa"
+    }
+   ]
+  },
+  "qa6b": {
+   "step": "qa6b",
+   "cmd": "qa6b.js short",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:48:15.316Z",
+   "startS": 2230,
+   "seconds": 484.4,
+   "machineCpuS": 1742,
+   "treeCpuS": 457,
+   "peakRssMB": 1758,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa6b/qa6b-report-short.json",
+     "exists": true,
+     "sha256": "c14bc7a2a683097bee3f99a9800e82b959c15d80437ef076a8ed15b4463d2ed7"
+    }
+   ]
+  },
+  "qa5c": {
+   "step": "qa5c",
+   "cmd": "qa5c.js all",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T19:46:16.818Z",
+   "startS": 2111.5,
+   "seconds": 641.9,
+   "machineCpuS": 2309.9,
+   "treeCpuS": 387,
+   "peakRssMB": 2231,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa5c/qa5c-report.json",
+     "exists": true,
+     "sha256": "0a23eafcd6fa3b606264c66b22e3ae7e6081c1cd1d6393d7d865329ef3b4b491"
     }
    ]
   }

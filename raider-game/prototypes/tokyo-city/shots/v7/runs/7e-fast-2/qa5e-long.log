@@ -1,1 +1,16 @@
 E04 after seed 777 [[52,6,6],[156,14,14],[520,28,28]] 72621ms
+E04 before seed 777 [[52,6,6],[156,14,13],[520,28,13]] 65586ms
+E04 after seed 2468 [[52,6,6],[156,14,14],[520,28,28]] 76410ms
+E04 before seed 2468 [[52,6,6],[156,14,13],[520,28,13]] 73634ms
+E04 after seed 9001 [[52,6,6],[156,14,14],[520,28,28]] 82075ms
+E04 before seed 9001 [[52,6,6],[156,14,13],[520,28,13]] 70447ms
+E04 after seed 12345 [[52,6,6],[156,14,14],[520,28,28]] 88143ms
+E04 before seed 12345 [[52,6,6],[156,14,13],[520,28,13]] 92565ms
+E04 after seed 31337 [[52,6,6],[156,14,14],[520,28,28]] 99172ms
+E04 before seed 31337 [[52,6,6],[156,14,13],[520,28,13]] 98611ms
+E05 seed 12345 [[52,5,5],[156,14,14],[520,27,27],[780,36,36],[1040,31,29]] 216455ms
+E05 seed 777 [[52,5,5],[156,14,14],[520,27,27],[780,35,35],[1040,37,35]] 155762ms
+E04 成功 長期（5 seed × 52/156/520 週、G322 と同じ操作）：東京の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・地図のエラー 0、増分＝全体再計算、経済状態は旧版（Phase 5C/5D の隔離コピー）と同一 — {"perSeed":{"777":[{"week":52,"tokyo":6,"placed":6,"rate":1,"byZone":{"res":{"n":4,"placed":4},"com":{"n":1,"placed":1},"ind":{"n":1,"placed":1}},"unplaced":[],"tiers":{"2":2,"3":4}},{"week":156,"tokyo":14,"placed":14,"rate":1,"byZone":{"com":{"n":3,"placed":3},"ind":{"n":4,"placed":4},"res":{"n":7,"placed":7}},"unplaced":[],"tiers":{"1":2,"2":3,"3":9}},{"week":520,"tokyo":28,"placed":28,"rate":1,"byZone":{"res":{"n":18,"placed":18},"com":{"n":7,"placed":7},"ind":{"n":3,"placed":3}},"unplaced":[],"tiers":{"1":3,"2":5,"3":20}}],"2468":[{"week":52,"tokyo":6,"placed":6,"rate":1,"byZone":{"res":{"
+E05 成功 1040 週（2 seed、統合あり）：区画の二重使用・予約リーク・地図のエラー 0、増分＝全体、履歴 1,000 件以内。配置率・用途別の大規模用地の空き・売却/統合/会社消滅の件数を記録（配置率の合否は E04 で判定、ここは測定） — {"777":{"ops":{"buys":66,"starts":63,"merges":4,"events":{"site-listed":167,"acquired":106,"week-end":1040,"dd-done":66,"merged":4,"started":102,"progress":9585,"completed-sold":60,"completed-hold":31,"halted":694,"resumed":119,"prop-sold":7},"rev":11981},"rows":[{"week":52,"tokyo":5,"placed":5,"rate":1,"byZone":{"res":{"n":3,"placed":3},"com":{"n":1,"placed":1},"ind":{"n":1,"placed":1}},"states":{"merged":1,"occupy":5},"unplaced":[],"freeBig":{"res:t2":1,"com:t2":1,"ind:t1":0,"com:t1":0,"res:t1":0,"ind:t2":0,"ind:t3":10,"com:t3":9,"res:t3":23}},{"week":156,"tokyo":14,"placed":14,"rate":1,"byZ
+
+2 checks: 成功 2, 失敗 0, 未実施 0  -> /home/user/capitalism-tycoon-web/raider-game/prototypes/tokyo-city/shots/v7/runs/7e-fast-2/qa5e/qa5e-report-long.json
