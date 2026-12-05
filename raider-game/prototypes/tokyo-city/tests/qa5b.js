@@ -238,7 +238,12 @@ async function acceptTests(browser, runs) {
   await p.evaluate(() => window.__qa.setup(12345, 500));
   const { f, r: r0 } = await openMap(p);
   const H = () => p.evaluate(() => window.__qa.hash()), E = () => p.evaluate(() => window.__qa.econ());
-  const tapParcel = async siteKey => { const pid = await f.evaluate(k => { const x = CityMap.getSiteParcels().find(q => q.land && q.land.siteId === k); return x && x.parcelId; }, siteKey); if (!pid) return null; await f.evaluate(pid => CityMap.focus(pid), pid); await W(900); return pid; };
+  const tapParcel = async siteKey => { const pid = await f.evaluate(k => { const x = CityMap.getSiteParcels().find(q => q.land && q.land.siteId === k); return x && x.parcelId; }, siteKey); if (!pid) return null; await f.evaluate(pid => CityMap.focus(pid), pid);
+    /* Phase 7e: also wait (up to 20 s) until the map reports this parcel as selected with its panel open, before the usual 900 ms (7e-fast-1: the second
+       tap of B101 bought nothing under load, so B101 and B104 failed, as in 7b-fast-2; the panel could still belong to the previous parcel). Same focus,
+       same clicks, same assertions; a selection that never arrives continues as before. */
+    await f.waitForFunction(pid => { const s = CityMap.selected, pn = document.getElementById('panel'); return !!s && s.parcelId === pid && !!pn && !pn.hidden; }, pid, { timeout: 20000 }).catch(() => null);
+    await W(900); return pid; };
   /* Phase 6B: wait until the panel button is visible before the click (under parallel load the panel can still be opening after
      the focus; fast-1 timed out here once while the same step passed alone). Same button, same click, same assertions. */
   /* Phase 7b: no immediate "is the button there" exit before the wait either. Under load the panel can still show the PREVIOUS parcel
@@ -288,9 +293,9 @@ async function acceptTests(browser, runs) {
   let b101;
   { const h0 = await H(); const pid0 = await tapParcel('site:Ltyo0'); const okFn = pid0 && await openFnBtn('land.buy'); await shot('b101-buy-screen');
     if (okFn) { await f.click('#fs [data-a="ldbuy"][data-v="dd"]'); await W(400); await settle(); }
-    await fsClose(); const pid1 = await tapParcel('site:Ltyo1'); if (pid1 && await openFnBtn('land.buy')) { await f.click('#fs [data-a="ldbuy"][data-v=""]'); await W(400); await settle(); }
+    await fsClose(); const pid1 = await tapParcel('site:Ltyo1'); const okFn1 = !!pid1 && await openFnBtn('land.buy'); if (okFn1) { await f.click('#fs [data-a="ldbuy"][data-v=""]'); await W(400); await settle(); }
     const e = await E(), land0 = await f.evaluate(pid => (CityMap.getParcel(pid) || {}).land, pid0);
-    b101 = { taps: [!!pid0, !!pid1], devp: e.devp, mapPhase: land0 && land0.phase, owner: land0 && land0.owner, changed: h0 !== await H() };
+    b101 = { taps: [!!pid0, !!pid1], buyFn: [!!okFn, okFn1], devp: e.devp, mapPhase: land0 && land0.phase, owner: land0 && land0.owner, changed: h0 !== await H() };
     ok('B101', '地図のタップで用地取得（権利調査あり／なし）：本編の devbuy と同じ処理で取得され、地図は本編の状態から描き直される（通常UIとの状態一致は B206-EQ1）', e.devp.some(d => d[3] === 'Ltyo0' && d[2] === 'dd') && e.devp.some(d => d[3] === 'Ltyo1' && d[2] === 'land') && land0 && land0.phase === 'dd' && land0.owner === 'ent.player', b101);
     await fsClose(); }
   /* weeks pass from the map (B109 counts them) */

@@ -1,0 +1,27 @@
+{
+ "ok": false,
+ "partialOk": false,
+ "partial": false,
+ "summary": {
+  "tests": 300,
+  "成功": 292,
+  "失敗": 2,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "expected": {
+  "tests": 300,
+  "成功": 294,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [
+  "qa5b B101: 失敗, the manifest expects 成功",
+  "qa5b B101: 失敗 is not on the allow-list",
+  "qa5b B104: 失敗, the manifest expects 成功",
+  "qa5b B104: 失敗 is not on the allow-list"
+ ],
+ "run": "shots/v7/runs/7e-fast-1",
+ "checkedAt": "2026-12-05T19:06:44.403Z"
+}

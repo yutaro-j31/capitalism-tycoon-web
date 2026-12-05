@@ -1,6 +1,6 @@
 {
  "title": "Phase 7e QA manifest (docs/QA-MANIFEST-7D.json items + qa7 S01-S14)",
- "generatedAt": "2026-12-05T17:19:34.647Z",
+ "generatedAt": "2026-12-05T19:11:00.563Z",
  "generatedFrom": "docs/QA-MANIFEST-7D.json + tests/qa7.js (expectations written before the 7e regression)",
  "batch": "7e",
  "base": {
@@ -416,6 +416,11 @@
    "step": "qa5b-browser",
    "id": "C02",
    "why": "Frankfurt has a map now: built cities 10, the site is still taken from a city without a map; the title says 26 cities, 16 without a map"
+  },
+  {
+   "step": "qa5b-browser",
+   "id": "B101/B104 (tapParcel helper)",
+   "why": "7e-fast-1: under load the second tap of B101 bought nothing (as in 7b-fast-2), so B101 and B104 failed. tapParcel now also waits (up to 20 s) until the map reports the focused parcel as selected with its panel open, then the usual 900 ms; B101 records which buy dialogs opened (buyFn). Same focus, clicks and assertions. The accept section alone passed (B101, B104 OK)."
   }
  ],
  "notes": [
