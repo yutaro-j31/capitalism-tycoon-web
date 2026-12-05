@@ -30,6 +30,16 @@
 - 出典：https://buenosaires.gob.ar/gcaba_historico/primera-parte-el-analisis/capitulo-ii-el-inmueble-y-la-manzana ／ https://biblioteca.fadu.uba.ar/raad/pdf/bsasctetu.pdf ／ https://www.arquitectes.cat/es/printpdf/13146 ／ https://turismo.buenosaires.gob.ar/en/article/architecture ／ https://turismo.buenosaires.gob.ar/en/atractivo/casa-mínima
 - 生成器への当てはめ：ラ・プラタ川＝東の海岸線、リアチュエロ＝南の川で河口はラ・プラタ川（ラ・ボカ）。プエルト・マデロのドックは描かない（生成器に内陸の水面がない）。
 
+### シドニー（syd、7b）
+
+- ポート・ジャクソン：シドニー・ハーバー・ミドル・ハーバー・ノース・ハーバー・レーン・コーブ川・パラマタ川からなる港の水系で、入口のシドニー・ヘッズから西へ延びる。北岸は細い入江、南岸は広く丸い湾。1788 年、フィリップはボタニー湾を避けてポート・ジャクソンに入り、シドニー・コーブ（現在のサーキュラー・キー）が街の中心になった。
+- CBD：南側はゆがんだ格子、古い北側はサーキュラー・キーに向いた複数の格子が交わる。2 本の尾根（マッコーリー通りとヨーク通りの下）の間、タンク・ストリームの跡にピット通り。ノース・シドニーは港の橋で CBD とつながる別の商業地区。ピアモントは市の一部だが CBD ではなく内西の地区として扱われる。
+- テラスハウス：19 世紀初めからロンドンの型をもとに建てられた。パディントンでは 1840〜1890 年に地元の石で 3,800 戸、間口が 4.5 m ほどのものもあり、鋳鉄のレース（フィリグリー）のベランダとバルコニー・フリーズ・コーニス。1950〜60 年代に荒れ、閉じたバルコニーを開け鋳鉄の手すりを戻して人気が戻った。
+- ノース・ショア（クーリンガイ）：第一次世界大戦までのフェデレーション様式の戸建て、大きな区画と私庭、セットバックした家と並木の通り。
+- 出典：https://en.wikipedia.org/wiki/Port_Jackson ／ https://www.britannica.com/place/Sydney-New-South-Wales/History ／ https://en.wikipedia.org/wiki/Sydney_central_business_district ／ https://en.wikipedia.org/wiki/Terrace_houses_in_Australia ／ https://apps.environment.nsw.gov.au/dpcheritageapp/ViewHeritageItemDetails.aspx?ID=2421493 ／ https://insidestory.org.au/?p=54109 ／ https://www.krg.nsw.gov.au/Planning-and-development/Heritage/Heritage-and-density ／ https://www.sl.nsw.gov.au/node/61001
+- 見つからなかったもの：ノース・シドニーとピアモントの開発の詳しい経緯、鋳鉄の製造の詳細 → 一般的な記述にとどめる。
+- 生成器への当てはめ：港＝西から東へ流れる幅 110 の「川」（z ≒ −330、北岸と南岸を分ける）、東の海岸線＝シドニー・ヘッズの方向。港の入江・湾の複雑な形、ミドル・ハーバー、ダーリング・ハーバーは描かない（生成器の川は z(x) の 1 本）。ハーバー・ブリッジは描かない（生成器の橋は一般の道路橋だけ）。
+
 ### 次の束の候補（調査だけ、未実装）
 
 - 札幌（spk）：明治の計画格子。大通は 1871 年の計画の火防線、中央に約 13 街区の緑地。すすきのは大通の南。創成川が格子の南北の軸。出典：https://www.sapporo.travel/en/bunkazaisanpo/otomodori/ ／ https://www.city.sapporo.jp/keizai/kanko/tourist/documents/grid.pdf ／ https://en.wikipedia.org/wiki/Odori_Park
