@@ -500,6 +500,15 @@
    "implMin": 2,
    "qaMin": 27,
    "adminMin": 2
+  },
+  {
+   "start": "2026-12-05T17:20:00Z",
+   "end": "2026-12-05T17:50:00Z",
+   "kind": "7f-prep",
+   "result": "While 7e-fast-1 runs (no browsers, no src/tests edits): Paris researched (PHASE7 §2) and drafted in scratch par-wip (Seine, 10 districts incl. La Défense at the west edge and the 37 m centre, fr kit haussmann/parisold, eiffelTower/notreDame); scratch build OK. Reserves/triangles/rev85 sites to be checked after the regression.",
+   "implMin": 28,
+   "qaMin": 0,
+   "adminMin": 2
   }
  ],
  "current": "7e-fast-1 running since 17:19Z; do not run browsers or edit src/tests until it ends."
