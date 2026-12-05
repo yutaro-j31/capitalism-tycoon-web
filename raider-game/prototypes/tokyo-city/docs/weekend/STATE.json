@@ -368,11 +368,11 @@
    "start": "2026-12-05T11:08:00Z",
    "end": "2026-12-05T11:09:00Z",
    "kind": "hourly-check",
-   "result": "SKIPPED_BUSY: 7c-fast-1 running (~75 min; all steps so far exit 0, qa7/qa7-long remaining). Model claude-opus-5-5 OK; hashes OK.",
+   "result": "SKIPPED_BUSY: 7c-fast-1 running (~75 min; all steps so far exit 0, qa7/qa7-long remaining). Model claude-opus-5-5 OK; hashes OK. Found: qa4 exit 1 at 1952 s (NAV section: elementHandle.click timeout, the panel's land.buy button was in the DOM but not visible after focus; passed in 7a/7b runs). 7c-fast-1 will not be usable for the gate; letting it finish to see all results. Fix prepared in scratch (wait for the button to be visible, same selectors/clicks/assertions); applied only after the run ends, then a fresh regression.",
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
   }
  ],
- "current": "7c-fast-1 detached regression started 09:53Z (manifest 7C, env7c: ref7b map/bridge). Do not run browsers or edit src/tests until it ends."
+ "current": "7c-fast-1 running (qa4 NAV failed: load race). After it ends: apply qa4 visibility wait, record in manifest 7C changedIn7, fresh 7c-fast-2."
 }
