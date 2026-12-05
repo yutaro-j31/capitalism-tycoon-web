@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7f (Paris): scratch checks (reserves, sites, tris/look, candidates)",
+ "step": "7f (Paris + Seoul as one batch): scratch drafts done (reserves 46 each, candidates, tris within budget); combined qa7 short trial running in scratch",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -38,7 +38,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T21:00:00Z",
+ "updated_utc": "2026-12-05T21:21:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -575,7 +575,16 @@
    "implMin": 0,
    "qaMin": 103,
    "adminMin": 6
+  },
+  {
+   "start": "2026-12-05T21:00:00Z",
+   "end": "2026-12-05T21:21:00Z",
+   "kind": "7f scratch drafting",
+   "result": "Paris+Seoul drafts: disjoint district areas (overlap was blending the centre with the fallback), added streets so Bukchon/south lots reach a street; desktop overview Paris 295k, Seoul 281k",
+   "implMin": 18,
+   "qaMin": 0,
+   "adminMin": 3
   }
  ],
- "current": "7e gate written; ZIP Phase7e-Frankfurt next; then Paris in scratch, apply, regression 7f."
+ "current": "Scratch only (no repo src/tests change yet). Next: apply to repo, manifest 7F, regression 7f-fast-1."
 }
