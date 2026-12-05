@@ -1,0 +1,227 @@
+{
+ "section": "node",
+ "when": "2026-12-05T06:00:11.736Z",
+ "game": "atlas-rev85-bridge.html",
+ "results": [
+  {
+   "id": "A03",
+   "name": "同じ入力・候補から同じ割当、候補順・経済の並び順を変えても同じ、新しい用地を足しても既存の配置は動かない",
+   "status": "成功",
+   "detail": {
+    "snapshots": 8,
+    "placed": 3,
+    "sameTwice": true,
+    "shuffledCands": true,
+    "reversedEcon": true,
+    "moved": [],
+    "newPlaced": 1
+   }
+  },
+  {
+   "id": "A04",
+   "name": "優先帯 1/2–2倍が地区順位より先・帯の中では地区順位・絶対範囲 1/4–4倍・用途不適合・候補不足・道路なし/形の制約・同点は候補ID順",
+   "status": "成功",
+   "detail": {
+    "bandOverRank": "b-shita",
+    "rankInsideBand": "a-maru",
+    "ratio45": "unplaced:area-out-of-tolerance",
+    "ratio39": "a",
+    "zone": "unplaced:no-zone-candidate",
+    "tieBreak": "a",
+    "shortage": [
+     "pool-exhausted"
+    ],
+    "noRoad": "unplaced:no-road-or-shape",
+    "aspect10": "unplaced:no-road-or-shape",
+    "rule": "1 制約（用途・道路・形・予約）→ 2 優先帯 → 3 地区順位 → 4 |ln 面積比| → 5 容積・形・間口 → 6 候補ID"
+   }
+  },
+  {
+   "id": "A05",
+   "name": "セット候補と単独候補が同じ区画を同時に使わない（物理区画で予約）・3区画以上のセットも扱える・実データでも二重使用なし",
+   "status": "成功",
+   "detail": {
+    "setFirst": [
+     "site:La@set:p1+p2",
+     "site:Lb@p3",
+     "site:Lc:pool-exhausted"
+    ],
+    "singleFirst": [
+     "site:La@p1",
+     "site:Lb@p2",
+     "site:Lc@p3"
+    ],
+    "threeParcelSet": [
+     "p1+p2+p3"
+    ],
+    "realDuplicates": [],
+    "note": "道路・水面・施設との衝突なし（候補が更地の区画だけか）はブラウザ側 A05b で確認"
+   }
+  },
+  {
+   "id": "A06",
+   "name": "統合：確定イベントで統合先のグループに入る・再統合（統合済みの土地をさらに統合）も推移的にまとまる・未配置の土地の統合は区画を作らない・経済の面積はそのまま・区画の二重計上なし",
+   "status": "成功",
+   "detail": {
+    "afterTwoMerges": "pa+pb+pc",
+    "afterUnplacedMerge": "pa+pb+pc",
+    "econArea": 4000,
+    "roots": [
+     "site:La→site:Lc:merged",
+     "site:Lb→site:Lc:merged"
+    ],
+    "unplacedBefore": [
+     "site:Ld:pool-exhausted"
+    ],
+    "note": "隣接/非隣接の描き分け（隣接は1区画、非隣接はグループ、道路・川をまたぐ多角形を作らない）は地図側 A06b"
+   }
+  },
+  {
+   "id": "A07",
+   "name": "理由不明の消失は隔離（理由・最終確認週・経済ID・区画を保持）・300週たっても自動で解放しない・再出現で同じ区画に戻る",
+   "status": "成功",
+   "detail": {
+    "held": {
+     "state": "quarantine",
+     "quarantine": {
+      "reason": "gone",
+      "lastConfirmedWeek": 1,
+      "econId": "dev:1",
+      "parcels": [
+       "pa"
+      ],
+      "since": 2
+     }
+    },
+    "competitorTookIt": false,
+    "reappeared": "ca"
+   }
+  },
+  {
+   "id": "A08",
+   "name": "確定した詐欺・用地段階の会社消滅は解放、着工後の会社消滅は建物を壊さず隔離、竣工売却は建物を残す（所有者なし）、推定だけの消失は隔離",
+   "status": "成功",
+   "detail": {
+    "states": [
+     "L1:release",
+     "L2:quarantine(company-gone-building-stands)",
+     "L3:release",
+     "L4:quarantine(gone)",
+     "L5:retain",
+     "L6:quarantine(company-gone-inferred)"
+    ],
+    "soldDrawn": {
+     "phase": "sold",
+     "owner": null
+    },
+    "goneBuildingDrawn": {
+     "phase": "halt",
+     "owner": null,
+     "progress": 0.2,
+     "cause": "company-gone-building-stands"
+    },
+    "note": "L4 は消えた理由がない（不明）、L6 は会社消滅を推定しただけ（確定イベントなし）"
+   }
+  },
+  {
+   "id": "A01",
+   "name": "原本（リポジトリの rev85 index.html・添付 rev85）は変更なし、対象版を特定（作業版＝添付 rev85 31de292d…、参照版＝リポジトリ版 6d7cb406…）",
+   "status": "成功",
+   "detail": {
+    "repoSha": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+    "attachedSha": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683",
+    "bridgeManifest": {
+     "gameSha256": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683",
+     "outSha256": "ae94be078bec9f61eae9c1fbe5db4d69d32daa7111f6470ba462f737e14dee31",
+     "mapSha256": "11c2c31d61cf06be96f09668e7425701ec76c15c876becfd5529551496e09489"
+    },
+    "gitClean": true
+   }
+  },
+  {
+   "id": "A02",
+   "name": "最終同一ビルド（地図 HTML と隔離コピーの sha256 が一致）で qa3 / qa4 / qa5 を再実行：件数 0 なし・失敗 0（未実施・未検証は件数を明示）",
+   "status": "成功",
+   "detail": {
+    "counts": {
+     "qa3": {
+      "成功": 62,
+      "未検証": 1
+     },
+     "qa4": {
+      "成功": 34,
+      "未実施": 1
+     },
+     "qa5": {
+      "成功": 32,
+      "未実施": 1
+     }
+    },
+    "sameBuild": true,
+    "mapSha": "11c2c31d61cf06be",
+    "gameSha": "ae94be078bec9f61",
+    "buildTxt": [
+     "Phase 5F run cc81de619758 (2026-12-05T05:22:30.084Z), commit b14e2feab5c5d2408699a7dbcca264c41548e2f8",
+     "11c2c31d61cf06be96f09668e7425701ec76c15c876becfd5529551496e09489  dist/tokyo-city.html",
+     "ae94be078bec9f61eae9c1fbe5db4d69d32daa7111f6470ba462f737e14dee31  dist/atlas-rev85-bridge.html",
+     "9e1961ad00b30d765339fc29d33c16e490d04604eaf3128cc9fb2b1c0850e45d  bridge/patch-rev85.py",
+     "3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385  fixtures/map/tokyo-candidates.json",
+     "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  ../../index.html",
+     "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683  REV85",
+     "comparison builds:",
+     "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2  PREV_BRIDGE",
+     "7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf  PREV_MAP",
+     "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9  PREV5E_BRIDGE",
+     "1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77  PREV5F_BRIDGE (Phase 5F bridge, qa6a N08)",
+     "b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10  TOKYO_REF_MAP (Phase 5F map, qa6a N02)",
+     "6f7a1f6ab4d95d2b7fc24d5bc471f0bc7dc6530b876c522740e5ccc631f8340b  PREV6A_BRIDGE (Phase 6A bridge, qa6b P08)",
+     "b00f78179081f2d9e967786ec9f979cc910889509282ce1bad370f49e478b1aa  REF6A_MAP (Phase 6A map, qa6b P02)",
+     "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac  PREV6B_BRIDGE (Phase 6B bridge, qa6c Q08)",
+     "37656bcc45c5b8348ae5efed4fb9281062c1e029fa52a3de7e0c83257b7837bd  REF6B_MAP (Phase 6B map, qa6c Q02)",
+     "2f5b7dbaa1b8d145d51e6eba00b9afc658fa04fc6ce74490ae9d5bb5599c039c  PREV_BATCH_BRIDGE (previous Phase 7 batch / 6C bridge, qa7 S08)",
+     "59e975266d40043d6c29cdc2c3e61bf38d20a1634ede92f9e02909923413a00d  REF_PREV_MAP (previous batch / 6C map, qa7 S02)",
+     "74e4026e237591a39189951dfbf21aff5fcd8d251eb5b9f6912334841937bfc6  fixtures/map/london-candidates.json",
+     "0ab112dfe8bd3d712e35949513910ea006a27786fe5bd11aeb201b87aaff5094  fixtures/map/hongkong-candidates.json",
+     "38bfc5c3db0f8ba8c62d1547c720d67c240ac4620734214c56fcb63a4396e381  fixtures/map/newyork-candidates.json"
+    ]
+   }
+  }
+ ],
+ "extra": {
+  "candidates": {
+   "total": 132,
+   "sets": [
+    "chain:tokyo.tama.p0107+tokyo.tama.p0108+tokyo.tama.p0109",
+    "chain:tokyo.tama.p0128+tokyo.tama.p0129+tokyo.tama.p0130",
+    "chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+    "chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314",
+    "chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+    "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436",
+    "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+    "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+    "chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+    "chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+    "chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+    "chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+    "chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+    "chain:tokyo.tama.p0458+tokyo.tama.p0459+tokyo.tama.p0460",
+    "set:tokyo.bay.p0063+tokyo.bay.p0064",
+    "set:tokyo.bay.p0064+tokyo.bay.p0065",
+    "set:tokyo.tama.p0484+tokyo.tama.p0485"
+   ],
+   "parcels": 134,
+   "hardShapeExcluded": [
+    "set:tokyo.bay.p0063+tokyo.bay.p0064",
+    "set:tokyo.bay.p0064+tokyo.bay.p0065"
+   ],
+   "noRoad": [],
+   "simultaneousMax": 120,
+   "usable": 130,
+   "byZoneCompatible": {
+    "com": 130,
+    "res": 91,
+    "ind": 21
+   }
+  }
+ }
+}
