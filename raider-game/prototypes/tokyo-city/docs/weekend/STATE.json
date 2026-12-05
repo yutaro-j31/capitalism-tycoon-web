@@ -226,6 +226,15 @@
    "implMin": 30,
    "qaMin": 15,
    "adminMin": 4
+  },
+  {
+   "start": "2026-12-05T01:17:00Z",
+   "end": "2026-12-05T01:18:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: 7a-fast-1 running. Model claude-opus-5-5 OK; rev85 and raider-game/index.html hashes OK. Non-CPU work only (7b scratch prep).",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
   }
  ],
  "current": "7a-fast-1 regression running (started 01:10 UTC). 7b Sydney prepared in scratch (no src/tests edits during the run): profile/districts/assets-au, wiring script, qa7 made cumulative (S01/S03/S12/S13 over all Phase 7 cities)."

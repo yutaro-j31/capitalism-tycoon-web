@@ -1,6 +1,6 @@
 {
  "section": "browser",
- "when": "2026-12-05T01:15:11.168Z",
+ "when": "2026-12-05T01:17:41.910Z",
  "game": "atlas-rev85-bridge.html",
  "results": [
   {
@@ -37,6 +37,332 @@
      555.9027568660667
     ],
     "errors": 0
+   }
+  },
+  {
+   "id": "B206-EQ2",
+   "name": "通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ2）",
+   "status": "成功",
+   "detail": {
+    "steps": 87,
+    "mismatches": 0,
+    "partsDiff": [],
+    "week": [
+     81,
+     81
+    ],
+    "rs": [
+     519956245,
+     519956245
+    ],
+    "cash": [
+     77.43155339805831,
+     77.43155339805831
+    ],
+    "errors": 0
+   }
+  },
+  {
+   "id": "B206-EQ3",
+   "name": "直接経営の開発会社を使った通常UIと地図の対照",
+   "status": "未確認",
+   "detail": "rev85 は操作のたびに recomputeCtrl で支配を計算し直すため、ハーネスで支配下にした会社は次の操作で元に戻る。自然な経路（株式取得・TOB）で直接経営の開発会社を作る長い手順は今回組めていない。会社を主体にした1回の要求（権限・資金の分離）は B106 で確認"
+  },
+  {
+   "id": "A05b",
+   "name": "候補の区画はすべて地図上の敷地（道路・水面・線路ではない）で、施設・所有者のある建物ではなく、道路に面している。東京の基準 第1層 60・第2層 25・第3層 47・計 132（OD5E-02）、未知の層 0、候補 ID の重複 0。候補間の区画の重複は、仕様上の別案（第 1 層の set・第 2 層の chain が同じ敷地を別のまとまりで示すもの、同じ層・5C/5D 基準のまま）だけを根拠つきで認め、それ以外は 0。二重割当は 0（実データの全スナップショットと、重なる 2 つの連結が両方入る合成の場合）。地図の候補と固定の候補一覧の ID が同一。r02 は寸法だけの個別例外（OD5E-03）で、敷地・接道・重複の検査は他と同じ",
+   "status": "成功",
+   "detail": {
+    "n": 132,
+    "tier1": 60,
+    "tier2": 25,
+    "tier3": 47,
+    "unknownTier": [],
+    "dupIds": [],
+    "overlap": [
+     "tokyo.tama.p0315:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314",
+     "tokyo.tama.p0314:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314",
+     "tokyo.tama.p0316:chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+     "tokyo.tama.p0315:chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+     "tokyo.tama.p0314:chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+     "tokyo.tama.p0313:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+     "tokyo.tama.p0434:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+     "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+     "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+     "tokyo.tama.p0434:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0437:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0434:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0437:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0438:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+     "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+     "tokyo.tama.p0437:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+     "tokyo.tama.p0435:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0436:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0437:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0438:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+     "tokyo.tama.p0435:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0436:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0437:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0438:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0439:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0436:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0437:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0438:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.tama.p0439:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+     "tokyo.bay.p0064:set:tokyo.bay.p0063+tokyo.bay.p0064/set:tokyo.bay.p0064+tokyo.bay.p0065",
+     "tokyo.bay.p0063:set:tokyo.bay.p0063+tokyo.bay.p0064/tokyo.bay.p0063",
+     "tokyo.bay.p0064:set:tokyo.bay.p0064+tokyo.bay.p0065/tokyo.bay.p0064",
+     "tokyo.bay.p0065:set:tokyo.bay.p0064+tokyo.bay.p0065/tokyo.bay.p0065",
+     "tokyo.tama.p0484:set:tokyo.tama.p0484+tokyo.tama.p0485/tokyo.tama.p0484",
+     "tokyo.tama.p0485:set:tokyo.tama.p0484+tokyo.tama.p0485/tokyo.tama.p0485"
+    ],
+    "parcels": 134,
+    "bad": [],
+    "types": {
+     "house": 53,
+     "parking": 58,
+     "vacant": 12,
+     "warehouse": 5,
+     "yard": 13,
+     "construction": 29,
+     "apartment": 4
+    },
+    "noFront": [],
+    "r02": {
+     "id": "tokyo.bay.r02",
+     "area": 3216,
+     "frontage": 47.9,
+     "depth": 67.1,
+     "parcels": [
+      "tokyo.bay.r02"
+     ]
+    },
+    "sameIdsAsFixture": true,
+    "overlapClass": [
+     {
+      "overlap": "tokyo.tama.p0315:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0314:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0316:chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0315:chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0314:chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0313:chain:tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313/chain:tokyo.tama.p0316+tokyo.tama.p0315+tokyo.tama.p0314+tokyo.tama.p0313",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0434:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0434:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0437:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0434:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0437:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0438:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0435:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0436:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0437:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0435:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0436:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0437:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0438:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0435:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0436:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0437:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0438:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0439:chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0436:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0437:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0438:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0439:chain:tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439/chain:tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 2 chain/chain, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.bay.p0064:set:tokyo.bay.p0063+tokyo.bay.p0064/set:tokyo.bay.p0064+tokyo.bay.p0065",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 1 set/set, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.bay.p0063:set:tokyo.bay.p0063+tokyo.bay.p0064/tokyo.bay.p0063",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 1 set/pool-parking, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.bay.p0064:set:tokyo.bay.p0064+tokyo.bay.p0065/tokyo.bay.p0064",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 1 set/pool-parking, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.bay.p0065:set:tokyo.bay.p0064+tokyo.bay.p0065/tokyo.bay.p0065",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 1 set/pool-parking, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0484:set:tokyo.tama.p0484+tokyo.tama.p0485/tokyo.tama.p0484",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 1 set/qa-site, 5C/5D baseline)"
+     },
+     {
+      "overlap": "tokyo.tama.p0485:set:tokyo.tama.p0484+tokyo.tama.p0485/tokyo.tama.p0485",
+      "allowed": true,
+      "why": "alternative grouping of the same lots (tier 1 set/qa-site, 5C/5D baseline)"
+     }
+    ],
+    "overlapNotAllowed": [],
+    "overlapAllowed": 40,
+    "baselineRead": true,
+    "doubleAllocation": {
+     "realSnapshots": 39,
+     "duplicates": [],
+     "synthetic": {
+      "ok": true,
+      "error": null,
+      "placed": [
+       "site:LsynA@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436"
+      ],
+      "unplaced": [
+       "site:LsynB:pool-exhausted"
+      ],
+      "parcelTwice": []
+     }
+    }
    }
   }
  ],
@@ -212,6 +538,201 @@
      "ok"
     ]
    ]
+  },
+  "equiv-EQ2": {
+   "steps": 87,
+   "ms": {
+    "ui": 8384,
+    "map": 129849
+   },
+   "firstMismatch": [],
+   "partsDiff": [],
+   "uiEcon": {
+    "week": 81,
+    "rs": 519956245,
+    "cash": 77.43155339805831,
+    "devp": [
+     [
+      1,
+      "P",
+      "build",
+      "Ltyo0",
+      24.498446601941723,
+      22.96
+     ],
+     [
+      6,
+      "C37",
+      "build",
+      "Lbom2",
+      1.5375000000000003,
+      2.59
+     ]
+    ],
+    "props": [],
+    "sites": 66,
+    "cos": 68,
+    "ledger": 0
+   },
+   "mapEcon": {
+    "week": 81,
+    "rs": 519956245,
+    "cash": 77.43155339805831,
+    "devp": [
+     [
+      1,
+      "P",
+      "build",
+      "Ltyo0",
+      24.498446601941723,
+      22.96
+     ],
+     [
+      6,
+      "C37",
+      "build",
+      "Lbom2",
+      1.5375000000000003,
+      2.59
+     ]
+    ],
+    "props": [],
+    "sites": 66,
+    "cos": 68,
+    "ledger": 0
+   },
+   "map": {
+    "placed": [
+     "site:Ltyo0@tokyo.tama.r33:occupy",
+     "site:Ltyo1@tokyo.tama.p0273:reserve",
+     "site:Ltyo2@tokyo.minato.r09:reserve",
+     "site:Ltyo3@tokyo.tama.r03:reserve"
+    ],
+    "unplaced": [
+     "site:Lbom0:city-not-built",
+     "site:Lbom2:city-not-built",
+     "site:Lbue0:other-map-city",
+     "site:Lbue1:other-map-city",
+     "site:Lchi0:other-map-city",
+     "site:Lchi1:other-map-city",
+     "site:Lchi2:other-map-city",
+     "site:Ldxb0:city-not-built",
+     "site:Ldxb1:city-not-built",
+     "site:Ldxb2:city-not-built",
+     "site:Lfra0:city-not-built",
+     "site:Lfra1:city-not-built",
+     "site:Lfra2:city-not-built",
+     "site:Lfuk0:city-not-built",
+     "site:Lfuk2:city-not-built",
+     "site:Lhkg0:other-map-city",
+     "site:Lhkg1:other-map-city",
+     "site:Lhkg2:other-map-city",
+     "site:Ljnb0:city-not-built",
+     "site:Ljnb2:city-not-built",
+     "site:Llon0:other-map-city",
+     "site:Llon1:other-map-city",
+     "site:Llon2:other-map-city",
+     "site:Llos0:city-not-built",
+     "site:Llos1:city-not-built",
+     "site:Lmex0:city-not-built",
+     "site:Lmex1:city-not-built",
+     "site:Lngo0:city-not-built",
+     "site:Lngo1:city-not-built",
+     "site:Lnyc0:other-map-city",
+     "site:Lnyc1:other-map-city",
+     "site:Lnyc2:other-map-city",
+     "site:Losa0:city-not-built",
+     "site:Losa1:city-not-built",
+     "site:Losa2:city-not-built",
+     "site:Lpar0:city-not-built",
+     "site:Lpar1:city-not-built",
+     "site:Lpar2:city-not-built",
+     "site:Lsao0:city-not-built",
+     "site:Lsao1:city-not-built",
+     "site:Lsel0:city-not-built",
+     "site:Lsel1:city-not-built",
+     "site:Lsel2:city-not-built",
+     "site:Lsfo0:city-not-built",
+     "site:Lsfo1:city-not-built",
+     "site:Lsfo2:city-not-built",
+     "site:Lsha0:city-not-built",
+     "site:Lsha1:city-not-built",
+     "site:Lsha2:city-not-built",
+     "site:Lsin0:city-not-built",
+     "site:Lsin1:city-not-built",
+     "site:Lsin2:city-not-built",
+     "site:Lspk0:city-not-built",
+     "site:Lspk2:city-not-built",
+     "site:Lsto0:city-not-built",
+     "site:Lsto1:city-not-built",
+     "site:Lsyd0:city-not-built",
+     "site:Lsyd1:city-not-built",
+     "site:Lsyd2:city-not-built",
+     "site:Ltor0:city-not-built",
+     "site:Ltor1:city-not-built",
+     "site:Lzur0:city-not-built",
+     "site:Lzur1:city-not-built",
+     "site:Lzur2:city-not-built"
+    ],
+    "requests": 85,
+    "resyncs": [],
+    "err": null
+   },
+   "errors": {
+    "ui": [],
+    "map": []
+   },
+   "ops": [
+    [
+     "setup",
+     "",
+     ""
+    ],
+    [
+     "buy:Ltyo0",
+     "ok",
+     "ok"
+    ],
+    [
+     "buy:Ltyo2",
+     "ok",
+     "fail:refused"
+    ],
+    [
+     "start:1",
+     "ok",
+     "ok"
+    ],
+    [
+     "start:99",
+     "fail",
+     "fail:project-gone"
+    ],
+    [
+     "cash",
+     "ok",
+     "ok"
+    ]
+   ]
+  },
+  "runs": [
+   "EQ1",
+   "EQ2"
+  ],
+  "mapInit": {
+   "ok": true,
+   "week": 0,
+   "placed": 3,
+   "unplaced": 64,
+   "rejected": [],
+   "inputHash": "0ad49fcbcfd1ce88",
+   "gap": null,
+   "events": 0,
+   "cursor": {
+    "epoch": 1,
+    "rev": 67,
+    "gen": 2
+   }
   }
  }
 }
