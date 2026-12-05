@@ -1,6 +1,6 @@
 {
  "section": "browser",
- "when": "2026-12-05T12:05:56.761Z",
+ "when": "2026-12-05T12:08:13.968Z",
  "game": "atlas-rev85-bridge.html",
  "results": [
   {
@@ -38,6 +38,35 @@
     ],
     "errors": 0
    }
+  },
+  {
+   "id": "B206-EQ2",
+   "name": "通常UIと地図経路（別コンテキスト）で全手順の状態ハッシュ・経済RNG（S.rs）・会計・週が一致（EQ2）",
+   "status": "成功",
+   "detail": {
+    "steps": 87,
+    "mismatches": 0,
+    "partsDiff": [],
+    "week": [
+     81,
+     81
+    ],
+    "rs": [
+     519956245,
+     519956245
+    ],
+    "cash": [
+     77.43155339805831,
+     77.43155339805831
+    ],
+    "errors": 0
+   }
+  },
+  {
+   "id": "B206-EQ3",
+   "name": "直接経営の開発会社を使った通常UIと地図の対照",
+   "status": "未確認",
+   "detail": "rev85 は操作のたびに recomputeCtrl で支配を計算し直すため、ハーネスで支配下にした会社は次の操作で元に戻る。自然な経路（株式取得・TOB）で直接経営の開発会社を作る長い手順は今回組めていない。会社を主体にした1回の要求（権限・資金の分離）は B106 で確認"
   }
  ],
  "extra": {
@@ -208,6 +237,182 @@
     ],
     [
      "tab",
+     "ok",
+     "ok"
+    ]
+   ]
+  },
+  "equiv-EQ2": {
+   "steps": 87,
+   "ms": {
+    "ui": 8060,
+    "map": 127798
+   },
+   "firstMismatch": [],
+   "partsDiff": [],
+   "uiEcon": {
+    "week": 81,
+    "rs": 519956245,
+    "cash": 77.43155339805831,
+    "devp": [
+     [
+      1,
+      "P",
+      "build",
+      "Ltyo0",
+      24.498446601941723,
+      22.96
+     ],
+     [
+      6,
+      "C37",
+      "build",
+      "Lbom2",
+      1.5375000000000003,
+      2.59
+     ]
+    ],
+    "props": [],
+    "sites": 66,
+    "cos": 68,
+    "ledger": 0
+   },
+   "mapEcon": {
+    "week": 81,
+    "rs": 519956245,
+    "cash": 77.43155339805831,
+    "devp": [
+     [
+      1,
+      "P",
+      "build",
+      "Ltyo0",
+      24.498446601941723,
+      22.96
+     ],
+     [
+      6,
+      "C37",
+      "build",
+      "Lbom2",
+      1.5375000000000003,
+      2.59
+     ]
+    ],
+    "props": [],
+    "sites": 66,
+    "cos": 68,
+    "ledger": 0
+   },
+   "map": {
+    "placed": [
+     "site:Ltyo0@tokyo.tama.r33:occupy",
+     "site:Ltyo1@tokyo.tama.p0273:reserve",
+     "site:Ltyo2@tokyo.minato.r09:reserve",
+     "site:Ltyo3@tokyo.tama.r03:reserve"
+    ],
+    "unplaced": [
+     "site:Lbom0:city-not-built",
+     "site:Lbom2:city-not-built",
+     "site:Lbue0:other-map-city",
+     "site:Lbue1:other-map-city",
+     "site:Lchi0:other-map-city",
+     "site:Lchi1:other-map-city",
+     "site:Lchi2:other-map-city",
+     "site:Ldxb0:city-not-built",
+     "site:Ldxb1:city-not-built",
+     "site:Ldxb2:city-not-built",
+     "site:Lfra0:city-not-built",
+     "site:Lfra1:city-not-built",
+     "site:Lfra2:city-not-built",
+     "site:Lfuk0:city-not-built",
+     "site:Lfuk2:city-not-built",
+     "site:Lhkg0:other-map-city",
+     "site:Lhkg1:other-map-city",
+     "site:Lhkg2:other-map-city",
+     "site:Ljnb0:city-not-built",
+     "site:Ljnb2:city-not-built",
+     "site:Llon0:other-map-city",
+     "site:Llon1:other-map-city",
+     "site:Llon2:other-map-city",
+     "site:Llos0:city-not-built",
+     "site:Llos1:city-not-built",
+     "site:Lmex0:city-not-built",
+     "site:Lmex1:city-not-built",
+     "site:Lngo0:city-not-built",
+     "site:Lngo1:city-not-built",
+     "site:Lnyc0:other-map-city",
+     "site:Lnyc1:other-map-city",
+     "site:Lnyc2:other-map-city",
+     "site:Losa0:other-map-city",
+     "site:Losa1:other-map-city",
+     "site:Losa2:other-map-city",
+     "site:Lpar0:city-not-built",
+     "site:Lpar1:city-not-built",
+     "site:Lpar2:city-not-built",
+     "site:Lsao0:city-not-built",
+     "site:Lsao1:city-not-built",
+     "site:Lsel0:city-not-built",
+     "site:Lsel1:city-not-built",
+     "site:Lsel2:city-not-built",
+     "site:Lsfo0:city-not-built",
+     "site:Lsfo1:city-not-built",
+     "site:Lsfo2:city-not-built",
+     "site:Lsha0:city-not-built",
+     "site:Lsha1:city-not-built",
+     "site:Lsha2:city-not-built",
+     "site:Lsin0:city-not-built",
+     "site:Lsin1:city-not-built",
+     "site:Lsin2:city-not-built",
+     "site:Lspk0:city-not-built",
+     "site:Lspk2:city-not-built",
+     "site:Lsto0:city-not-built",
+     "site:Lsto1:city-not-built",
+     "site:Lsyd0:other-map-city",
+     "site:Lsyd1:other-map-city",
+     "site:Lsyd2:other-map-city",
+     "site:Ltor0:city-not-built",
+     "site:Ltor1:city-not-built",
+     "site:Lzur0:city-not-built",
+     "site:Lzur1:city-not-built",
+     "site:Lzur2:city-not-built"
+    ],
+    "requests": 85,
+    "resyncs": [],
+    "err": null
+   },
+   "errors": {
+    "ui": [],
+    "map": []
+   },
+   "ops": [
+    [
+     "setup",
+     "",
+     ""
+    ],
+    [
+     "buy:Ltyo0",
+     "ok",
+     "ok"
+    ],
+    [
+     "buy:Ltyo2",
+     "ok",
+     "fail:refused"
+    ],
+    [
+     "start:1",
+     "ok",
+     "ok"
+    ],
+    [
+     "start:99",
+     "fail",
+     "fail:project-gone"
+    ],
+    [
+     "cash",
      "ok",
      "ok"
     ]
