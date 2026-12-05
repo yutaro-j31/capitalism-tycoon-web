@@ -8,3 +8,13 @@
 19.227	PASS intentional bridges/viaducts recorded with heights {"rails":[{"id":"A","deck":9,"why":"高架鉄道（道路・建物の上を通過、橋脚は車道を避ける）"},{"id":"B","deck":9,"why":"高架鉄道（道路・建物の上を
 19.239	PASS facade UV not stretched (window bay ≤ 6 m, floor ≤ 5 m) {"maxBayM":4.48,"maxFloorM":5,"edges":35184}
 19.240	PASS gen no JS errors []
+75.448	PASS nav[desktop] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":
+75.448	PASS nav[desktop] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed
+75.448	PASS nav[desktop] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":t
+75.448	PASS nav[desktop] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed"
+75.448	PASS nav[desktop] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"clos
+77.318	PASS nav[desktop] search → facility
+79.245	PASS nav[desktop] favourite listed in search
+81.340	PASS nav[desktop] notification → facility
+85.061	PASS nav[desktop] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":1608}
+85.826	PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"

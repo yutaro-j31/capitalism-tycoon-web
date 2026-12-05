@@ -28,7 +28,21 @@ while ((m = re.exec(src))) { const id = m[2]; if (id === 'S99') continue;
   if (prev) prev.assertion.push(a); else N.push({ suite: 'qa7', step: id === 'S08' ? 'qa7-long' : 'qa7', id, title: titleOf(m[3]), status: '成功', assertion: [a] }); }
 const want = ['S01', 'S02', 'S03', 'S04', 'S05', 'S06', 'S07', 'S08', 'S09', 'S10', 'S11', 'S12', 'S13', 'S14'];
 const ids = N.map(x => x.id).sort(); if (ids.join() !== want.join()) { console.error('qa7 ids found: ' + ids.join()); process.exit(3); }
-const items = base.items.filter(x => x.suite !== 'qa7').map(x => Object.assign({}, x)).concat(N.sort((a, b) => a.id.localeCompare(b.id)));
+/* --probe-rename OLD:NEW (Phase 7f): the tests that probe "a city of rev85's table that has no map yet" move from OLD to NEW because OLD got a map.
+   The assertions are the same; qa3's item id carries the city name, so it is renamed (renamedFrom kept), and the qa3 / qa6b P11 / qa6c Q11
+   assertion records are re-pointed at the current lines (before: the old text). Statuses are unchanged. */
+const PR = arg('--probe-rename'), [PO, PN] = PR ? PR.split(':') : [null, null];
+const JA = { Paris: 'パリ', Lagos: 'ラゴス' };
+const lineRec = (file, needle, old) => { const t = fs.readFileSync(path.join(ROOT, file), 'utf8'), i = t.indexOf(needle); if (i < 0) { console.error('probe item not found in ' + file + ': ' + needle); process.exit(4); }
+  const s0 = t.lastIndexOf('\n', i) + 1, tx = t.slice(s0, t.indexOf('\n', i)).trim(); return { file, line: t.slice(0, s0).split('\n').length, sha256: h(tx), text: tx.slice(0, 400), before: old ? old.text : null }; };
+const probe = x => { if (!PR) return x;
+  if (x.step === 'qa3' && x.id.includes('(' + PO + ' not built: stays)')) { const r = Object.assign({}, x, { id: x.id.replace('(' + PO + ' not built', '(' + PN + ' not built'), title: x.title.replace('(' + PO + ' not built', '(' + PN + ' not built'), renamedFrom: x.id });
+    r.assertion = [lineRec('tests/qa3.js', '(' + PN + ' not built: stays)', (x.assertion || [])[0])]; return r; }
+  if ((x.suite === 'qa6b' && x.id === 'P11') || (x.suite === 'qa6c' && x.id === 'Q11')) { const f = 'tests/' + x.suite + '.js', r = Object.assign({}, x, { title: x.title.replace(new RegExp('(ロンドン|' + JA[PO] + ')はまだ地図がない'), JA[PN] + 'はまだ地図がない') /* P11's title still said London (6B wording) */ });
+    r.assertion = [lineRec(f, "ok('" + x.id + "'", (x.assertion || [])[0])]; return r; }
+  return x; };
+const items = base.items.filter(x => x.suite !== 'qa7').map(x => probe(Object.assign({}, x))).concat(N.sort((a, b) => a.id.localeCompare(b.id)));
+if (PR && !items.some(x => x.renamedFrom && x.step === 'qa3' && x.id.includes(PN))) { console.error('qa3 probe item (' + PO + ') not in the base manifest'); process.exit(4); }
 const totals = { tests: items.length }; for (const s of ['成功', '失敗', '未実施', '未確認']) totals[s] = items.filter(x => x.status === s || (s === '未確認' && x.status === '未検証')).length;
 const bySuite = {}; for (const x of items) { const b = bySuite[x.suite] || (bySuite[x.suite] = { tests: 0 }); b.tests++; b[x.status] = (b[x.status] || 0) + 1; }
 const man = { title: 'Phase ' + BATCH + ' QA manifest (' + BASE + ' items + qa7 S01-S14)', generatedAt: new Date().toISOString(), generatedFrom: BASE + ' + tests/qa7.js (expectations written before the ' + BATCH + ' regression)', batch: BATCH,

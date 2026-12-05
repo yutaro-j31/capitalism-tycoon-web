@@ -23,8 +23,8 @@ const stable = R.stable, H = s => crypto.createHash('sha256').update(s).digest('
 const LAUNCH = { args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--enable-precise-memory-info'] };
 /* the map cities of this phase: rev85 id -> map id (the same pairs as GAME_TO_MAP; checked in Q04) */
 const CITIES = [['tyo', 'tokyo'], ['nyc', 'newyork'], ['hkg', 'hongkong'], ['lon', 'london']], GC = CITIES.map(c => c[0]), MAPID = Object.fromEntries(CITIES);
-/* a city of rev85's table that still has no map (Q11): Paris */
-const UNMAPPED = 'par';
+/* a city of rev85's table that still has no map (Q11): Lagos (Paris until Phase 7f, which gave Paris a map) */
+const UNMAPPED = 'los';
 
 /* ---------- the map alone ---------- */
 async function mapPage(browser, file, city) {
@@ -293,7 +293,7 @@ async function uiTests(browser) {
       && ld2.city === 'london' && ld2.ready.ok && ld2.ready.placed === coL2 && ld2.site === 'occupy' && ty.city === 'tokyo' && ty.ready.ok && ty.ready.placed === coT && back.city === 'tyo' && back.frames === 1 && !g.errs.length,
     { start: c0, pins, london: { placed: ld.ready.placed, coordinator: coL, title: ld.title }, hidden: { before, after, hkgPlaced: coH.n, nycPlaced: coN.n, verify: verMid }, hk: { placed: hk.ready.placed, coordinator: coH.n, site: hk.site }, ny: { placed: ny.ready.placed, coordinator: coN.n, site: ny.site }, london2: { placed: ld2.ready.placed, coordinator: coL2, site: ld2.site }, tokyo: { placed: ty.ready.placed, coordinator: coT }, back, errs: g.errs.slice(0, 5) });
   const unk = await p.evaluate(u => [window.__b5map.switchCity('xxx'), window.__atlasMap.view('qa6c', 'xxx'), window.__atlasMap.view('qa6c', u), window.__b5map.switchCity(u)], UNMAPPED);
-  ok('Q11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok && !unk[3].ok, { unk });
+  ok('Q11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok && !unk[3].ok, { unk });
   await g.ctx.close();
 }
 

@@ -1,6 +1,6 @@
 {
  "title": "Phase 7f QA manifest (docs/QA-MANIFEST-7E.json items + qa7 S01-S14)",
- "generatedAt": "2026-12-05T21:52:42.650Z",
+ "generatedAt": "2026-12-05T21:56:04.197Z",
  "generatedFrom": "docs/QA-MANIFEST-7E.json + tests/qa7.js (expectations written before the 7f regression)",
  "batch": "7f",
  "base": {
@@ -426,6 +426,21 @@
    "step": "qa5b-browser",
    "id": "C02",
    "why": "Paris and Seoul have maps now: built cities 12, the site is still taken from a city without a map; the title says 26 cities, 14 without a map"
+  },
+  {
+   "step": "qa3",
+   "id": "nav[desktop|iphone] world map → (Lagos not built: stays) → Tokyo, camera restored",
+   "why": "Paris has a map now (7f), so the probe for a city without a map is Lagos; same assertion (renamedFrom kept)"
+  },
+  {
+   "step": "qa6b",
+   "id": "P11",
+   "why": "the city without a map is Lagos now (Paris got a map in 7f); same assertion"
+  },
+  {
+   "step": "qa6c",
+   "id": "Q11",
+   "why": "the city without a map is Lagos now (Paris got a map in 7f); same assertion"
   }
  ],
  "notes": [
@@ -3364,18 +3379,17 @@
   {
    "suite": "qa3",
    "step": "qa3",
-   "id": "nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored",
-   "title": "nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored",
+   "id": "nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored",
+   "title": "nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored",
    "status": "成功",
    "statusInOtherRun": "成功",
    "assertion": [
     {
      "file": "tests/qa3.js",
      "line": 75,
-     "idIsBuilt": true,
-     "sha256": "2172a46f9f72449c81d3c84bba7327c1f78df8b33697903ad4fbceadef61c607",
-     "text": "ok(`nav[${tag}] world map → (Paris not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))",
-     "before": "ok(`nav[${tag}] world map → (London not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
+     "sha256": "a4a9b0bc01b00d9fe05d93ca28cb54ef721bebb5ea81dc135961defdfd4cc46b",
+     "text": "ok(`nav[${tag}] world map → (Lagos not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1));",
+     "before": "ok(`nav[${tag}] world map → (Paris not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
     }
    ],
    "assertionSameAfter5F": true,
@@ -3384,7 +3398,7 @@
     "reg3/qa-report.json",
     "qa3.log"
    ],
-   "renamedFrom": "nav[desktop] world map → (London not built: stays) → Tokyo, camera restored"
+   "renamedFrom": "nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored"
   },
   {
    "suite": "qa3",
@@ -3709,18 +3723,17 @@
   {
    "suite": "qa3",
    "step": "qa3",
-   "id": "nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored",
-   "title": "nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored",
+   "id": "nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored",
+   "title": "nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored",
    "status": "成功",
    "statusInOtherRun": "成功",
    "assertion": [
     {
      "file": "tests/qa3.js",
      "line": 75,
-     "idIsBuilt": true,
-     "sha256": "2172a46f9f72449c81d3c84bba7327c1f78df8b33697903ad4fbceadef61c607",
-     "text": "ok(`nav[${tag}] world map → (Paris not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))",
-     "before": "ok(`nav[${tag}] world map → (London not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
+     "sha256": "a4a9b0bc01b00d9fe05d93ca28cb54ef721bebb5ea81dc135961defdfd4cc46b",
+     "text": "ok(`nav[${tag}] world map → (Lagos not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1));",
+     "before": "ok(`nav[${tag}] world map → (Paris not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1))"
     }
    ],
    "assertionSameAfter5F": true,
@@ -3729,7 +3742,7 @@
     "reg3/qa-report.json",
     "qa3.log"
    ],
-   "renamedFrom": "nav[iphone] world map → (London not built: stays) → Tokyo, camera restored"
+   "renamedFrom": "nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored"
   },
   {
    "suite": "qa3",
@@ -7853,14 +7866,15 @@
    "suite": "qa6b",
    "step": "qa6b",
    "id": "P11",
-   "title": "知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ロンドンはまだ地図がない）",
+   "title": "知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）",
    "status": "成功",
    "assertion": [
     {
      "file": "tests/qa6b.js",
      "line": 270,
-     "sha256": "44042e63f433842919fd74727b4aa36815387149260099ad5afe5cc84cffe459",
-     "text": "ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ロンドンはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });"
+     "sha256": "ea97f8e7762d07cd2aa36e842ee1caaa5f98bffaca7b43f744cc7d97dfd60391",
+     "text": "ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });",
+     "before": "ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ロンドンはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });"
     }
    ]
   },
@@ -8060,14 +8074,15 @@
    "suite": "qa6c",
    "step": "qa6c",
    "id": "Q11",
-   "title": "知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない）",
+   "title": "知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）",
    "status": "成功",
    "assertion": [
     {
      "file": "tests/qa6c.js",
      "line": 296,
-     "sha256": "9f57e4aef0cb1a3fad5a51653560aa5b0c3bd046f5dd7ed631f724077db97ba4",
-     "text": "ok('Q11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok && !unk[3].ok, { unk });"
+     "sha256": "656b632c0447ed92a3f6e53312aa1e6d2698344b4ed214e032abd4b47662021a",
+     "text": "ok('Q11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok && !unk[3].ok, { unk });",
+     "before": "ok('Q11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok && !unk[3].ok, { unk });"
     }
    ]
   },

@@ -266,8 +266,8 @@ async function uiTests(browser) {
     c0 === 'tokyo' && ['hkg', 'nyc', 'tyo'].every(c => pins.includes(c)) && pins.every(c => R.GAME_TO_MAP[c]) /* Phase 6C: London's pin is on too; every pin on is a mapped city */ && hk.city === 'hongkong' && hk.ready.ok && hk.ready.placed === coH && /香港/.test(hk.title || '') && bN.ok && bT.ok && coN.keys.includes(nycKey) && after.nyc === 'occupy' && after.tyo === 'occupy' && verMid.ok && verMid.allSame
       && ny.city === 'newyork' && ny.ready.ok && ny.ready.placed === coN.n && ny.lnyc0 === 'occupy' && ty.city === 'tokyo' && ty.ready.ok && ty.ready.placed === coT && back.city === 'tyo' && back.frames === 1 && !g.errs.length,
     { start: c0, pins, hk: { placed: hk.ready.placed, coordinator: coH, title: hk.title }, hidden: { before, after, nycPlaced: coN.n, verify: verMid }, ny: { placed: ny.ready.placed, coordinator: coN.n, lnyc0: ny.lnyc0 }, tokyo: { placed: ty.ready.placed, coordinator: coT }, back, errs: g.errs.slice(0, 5) });
-  const unk = await p.evaluate(() => [window.__b5map.switchCity('xxx'), window.__atlasMap.view('qa6b', 'xxx'), window.__atlasMap.view('qa6b', 'par')]); /* Phase 6C: London has a map now; Paris still has none */
-  ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });
+  const unk = await p.evaluate(() => [window.__b5map.switchCity('xxx'), window.__atlasMap.view('qa6b', 'xxx'), window.__atlasMap.view('qa6b', 'los')]); /* Phase 6C: London has a map now; Phase 7f: Paris too, so the probe is Lagos (still no map) */
+  ok('P11', '知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）', !unk[0].ok && unk[0].error === 'unknown-city' && !unk[1].ok && unk[1].error === 'unknown-city' && !unk[2].ok, { unk });
   await g.ctx.close();
 }
 

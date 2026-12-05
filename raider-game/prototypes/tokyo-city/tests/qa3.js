@@ -69,10 +69,10 @@ const ok=(k,v,d)=>{rep[k]={result:v===null?'未検証':v?'成功':'失敗',detai
    await p.click('#fs-close');await wait(600);await p.evaluate(()=>{window.__mock.s.stage=3;});
    /* world map round trip keeps camera */
    await settle(p);const c0=await p.evaluate(()=>window.CityMap.camera());await p.click('#world');await wait(500);const wOpen=await p.evaluate(()=>!document.getElementById('worldmap').hidden);
-   await p.evaluate(()=>document.querySelector('[data-city="par"]').dispatchEvent(new MouseEvent('click',{bubbles:true})));await wait(200);const stillWorld=await p.evaluate(()=>!document.getElementById('worldmap').hidden);
+   await p.evaluate(()=>document.querySelector('[data-city="los"]').dispatchEvent(new MouseEvent('click',{bubbles:true})));await wait(200);const stillWorld=await p.evaluate(()=>!document.getElementById('worldmap').hidden);
    await p.evaluate(()=>document.querySelector('[data-city="tyo"]').dispatchEvent(new MouseEvent('click',{bubbles:true})));await wait(600);const c1=await p.evaluate(()=>window.CityMap.camera());
    if(tag==='desktop'){await p.click('#world');await wait(500);await p.screenshot({path:OUT+'nav-world.jpg',quality:82});await p.click('#world-back');await wait(500);}
-   ok(`nav[${tag}] world map → (Paris not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1));
+   ok(`nav[${tag}] world map → (Lagos not built: stays) → Tokyo, camera restored`,wOpen&&stillWorld&&camEq(c0,c1));
    ok(`nav[${tag}] no JS errors`,errs.length===0,errs.slice(0,3));await ctx.close();}
  }
  /* ---------- 3. economy ↔ map: events, failure, duplicates, restore ---------- */
