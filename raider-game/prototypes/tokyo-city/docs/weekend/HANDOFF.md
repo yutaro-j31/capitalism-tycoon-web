@@ -63,7 +63,18 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - fast-1（デスクトップの三角形の予算超過）と fast-2（共通素材の変更で以前の都市の統計 `lodTris` が変わった）は記録して直した。ロンドンのデータと英国素材だけで調整。
 - 6C の最終ビルドの写し：スクラッチの `ref6c-map.html`（`14bc3859…`）と `ref6c-bridge.html`（`de5b4516…`）＝ Phase 7 の比較の基準（REF_PREV_MAP／N08_BEFORE）。
 
-### 次の作業（Phase 7a：シカゴ＋ブエノスアイレス）
+### 2026-12-05 02:55 UTC：7a 完了
+
+- **7a シカゴ＋ブエノスアイレス：Claude 自律ゲート通過・Owner 未承認**（`docs/PHASE7.md` §10）。完全回帰 `shots/v7/runs/7a-fast-1`：300 項目・294 成功・失敗 0・未実施 3・未確認 3（95.3 分）。6C との差 592 件を全件分類（`shots/v7/compare-6c-fast3.txt`）。
+- 7a の最終ビルドの写し：スクラッチの `ref7a-map.html`（`59e97526…`）と `ref7a-bridge.html`（`2f5b7dba…`）＝ 7b の比較の基準（REF_PREV_MAP／PREV_BATCH_BRIDGE）。引き継ぎ `docs/HANDOFF-7A.md`。
+
+### 次の作業（Phase 7b：シドニー）
+
+1. rev85 の用地 Lsyd* を確認（スクラッチ `sites.js`）、`syd-wip/` を src・tests に入れる（`apply.py`）。qa7 は累積（S01/S03/S12/S13 は Phase 7 の全都市、S04〜S09 は新しい束）。
+2. 予備地 46（probe `r00` で列挙）、候補の固定ファイル、三角形・ヒープ・らしさの確認、試行。
+3. manifest 7B（`--base docs/QA-MANIFEST-7A.json`）→ 全回帰（env に PREV_BATCH_BRIDGE=ref7a-bridge、REF_PREV_MAP=ref7a-map）→ PHASE7 → ZIP。
+
+### （参考）Phase 7a の作業手順
 
 1. スクラッチの下書き（`chi-wip/`・`bue-wip/`：プロファイル・地区・素材・配線スクリプト・qa7.js・qa-manifest-7.js）を src・tests に入れる（全回帰の間はしない）。
 2. 都市ごとに予備地 46（ind 14・com 12・res 20）を生成器の検査で選び、候補の固定ファイルを地図から書き出す。本編の用地 Lchi0/Lchi2・Lbue0/Lbue2 の用途を確認。

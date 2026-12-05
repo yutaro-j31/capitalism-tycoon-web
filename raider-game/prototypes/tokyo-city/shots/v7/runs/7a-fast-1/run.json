@@ -30,7 +30,7 @@
   ]
  ],
  "partial": false,
- "complete": false,
+ "complete": true,
  "tests": "tests",
  "testsSha": {
   "qa-compare.js": "efc7fd324aaf26e9c90d6628365a45fa1a5e4aad52a1fa6fd488477652f43e9c",
@@ -95,7 +95,7 @@
   "playwright": "1.63.0",
   "chromium": "chromium-1243"
  },
- "commit": "db12b42a3024ed7918b6f62909619aecac167cd7",
+ "commit": "a337e70d0640a5a31eabc3edfd20ac8162c87f3c",
  "dirty": 0,
  "fixtures": {
   "before": "8030c125ad4132cc2bfe7dda720179bdaf0b12a483872b009da16ff52f69552b",
@@ -108,8 +108,8 @@
   "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
  },
  "startedAt": "2026-12-05T01:10:02.604Z",
- "wallSeconds": 3447.6,
- "machineCpuS": 12729.9,
+ "wallSeconds": 5718.4,
+ "machineCpuS": 18044,
  "steps": {
   "qa5e-alloc": {
    "step": "qa5e-alloc",
@@ -438,6 +438,116 @@
      "file": "qa6a/qa6a-report-long.json",
      "exists": true,
      "sha256": "bc252b6350371072b6050d13b02218d36351b43babcd9e3b720eb0e08f766e7d"
+    }
+   ]
+  },
+  "qa6c-long": {
+   "step": "qa6c-long",
+   "cmd": "qa6c.js long",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T01:54:18.018Z",
+   "startS": 2655.4,
+   "seconds": 1138.9,
+   "machineCpuS": 4108.1,
+   "treeCpuS": 372,
+   "peakRssMB": 2673,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa6c/qa6c-report-long.json",
+     "exists": true,
+     "sha256": "a752bf3938d92dea52b57698b4d8336e0639a9999c18855c1f65e7ed73754e37"
+    }
+   ]
+  },
+  "qa6b-long": {
+   "step": "qa6b-long",
+   "cmd": "qa6b.js long",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T01:53:55.262Z",
+   "startS": 2632.7,
+   "seconds": 1424.5,
+   "machineCpuS": 5122.9,
+   "treeCpuS": 491,
+   "peakRssMB": 3437,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa6b/qa6b-report-long.json",
+     "exists": true,
+     "sha256": "10642cd179ec1aa2595e4eea5ad03b76eac1b8fc914aeb159e474a6017f63fb9"
+    }
+   ]
+  },
+  "qa6c": {
+   "step": "qa6c",
+   "cmd": "qa6c.js short",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T02:07:30.290Z",
+   "startS": 3447.7,
+   "seconds": 651.1,
+   "machineCpuS": 2286.4,
+   "treeCpuS": 625,
+   "peakRssMB": 1827,
+   "peakProcs": 7,
+   "reports": [
+    {
+     "file": "qa6c/qa6c-report-short.json",
+     "exists": true,
+     "sha256": "2bc3a417f679b0dee4709db2ce08e6ec01d231a8ada4b9af292c6b1031ce3fa4"
+    }
+   ]
+  },
+  "qa7": {
+   "step": "qa7",
+   "cmd": "qa7.js short",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T02:18:21.529Z",
+   "startS": 4098.9,
+   "seconds": 563.6,
+   "machineCpuS": 1506.1,
+   "treeCpuS": 586,
+   "peakRssMB": 1980,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa7/qa7-report-short.json",
+     "exists": true,
+     "sha256": "4349146143609cf2890d50fad460325f272ee2810188e4b66a0f628272f74f39"
+    }
+   ]
+  },
+  "qa7-long": {
+   "step": "qa7-long",
+   "cmd": "qa7.js long",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-05T02:13:17.026Z",
+   "startS": 3794.4,
+   "seconds": 1923.9,
+   "machineCpuS": 4077.7,
+   "treeCpuS": 722,
+   "peakRssMB": 4376,
+   "peakProcs": 8,
+   "reports": [
+    {
+     "file": "qa7/qa7-report-long.json",
+     "exists": true,
+     "sha256": "235d4736455e78a54cab531613716bb46c440ca71eb4dcdf33cb25c08dcee48a"
     }
    ]
   }

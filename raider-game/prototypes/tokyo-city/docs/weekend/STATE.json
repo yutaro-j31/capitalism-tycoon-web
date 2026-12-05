@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "Phase 7a regression 7a-fast-1 running (started 01:10Z)",
+ "step": "7a done; 7b (Sydney) next",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -16,7 +16,8 @@
   "6C": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T00:38Z, shots/v6c/runs/fast-3)",
   "7": "in progress (7a: chi+bue regression running)",
   "8": "not started",
-  "9": "not started"
+  "9": "not started",
+  "7a": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T02:50Z, shots/v7/runs/7a-fast-1)"
  },
  "qa_runs": {
   "base-serial-1": "complete 241/0/3/3, 6938 s",
@@ -31,7 +32,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T02:08:00Z",
+ "updated_utc": "2026-12-05T03:00:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -244,7 +245,16 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T02:45:00Z",
+   "end": "2026-12-05T03:00:00Z",
+   "kind": "7a-gate",
+   "result": "7a-fast-1 COMPLETE REGRESSION OK (300: 294/0/3/3, 95.3 min). Compared with 6C fast-3: 592 grouped differences all classified (new qa7, 4->6 mapped cities, save sizes, hashes, intended test changes, volatiles). Earlier cities' gen stats unchanged. 7a gate: Claude 自律ゲート通過・Owner 未承認. PHASE7 §7/§8/§10, README, HANDOFF-7A",
+   "implMin": 0,
+   "qaMin": 95,
+   "adminMin": 15
   }
  ],
- "current": "7a-fast-1 regression running (started 01:10 UTC). 7b Sydney prepared in scratch (no src/tests edits during the run): profile/districts/assets-au, wiring script, qa7 made cumulative (S01/S03/S12/S13 over all Phase 7 cities)."
+ "current": "7a gate passed. Next: 7b Sydney (scratch syd-wip)."
 }

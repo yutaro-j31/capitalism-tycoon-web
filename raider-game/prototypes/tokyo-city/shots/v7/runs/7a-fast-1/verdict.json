@@ -1,0 +1,22 @@
+{
+ "ok": true,
+ "partialOk": true,
+ "partial": false,
+ "summary": {
+  "tests": 300,
+  "成功": 294,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "expected": {
+  "tests": 300,
+  "成功": 294,
+  "失敗": 0,
+  "未実施": 3,
+  "未確認": 3
+ },
+ "problems": [],
+ "run": "shots/v7/runs/7a-fast-1",
+ "checkedAt": "2026-12-05T02:45:21.156Z"
+}
