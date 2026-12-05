@@ -31,7 +31,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T01:16:00Z",
+ "updated_utc": "2026-12-05T01:20:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -228,5 +228,5 @@
    "adminMin": 4
   }
  ],
- "current": "6C: fast-1 running"
+ "current": "7a-fast-1 regression running (started 01:10 UTC). 7b Sydney prepared in scratch (no src/tests edits during the run): profile/districts/assets-au, wiring script, qa7 made cumulative (S01/S03/S12/S13 over all Phase 7 cities)."
 }
