@@ -509,6 +509,15 @@
    "implMin": 3,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T17:24:00Z",
+   "end": "2026-12-05T17:28:00Z",
+   "kind": "7g-prep",
+   "result": "While 7e-fast-1 runs: Seoul researched (PHASE7 §2) and drafted in scratch sel-wip (Han W-E, 10 districts, kr kit hanok/kapt, gwanghwamun/namsanTower); scratch build OK on top of Paris. Browser checks after the regression.",
+   "implMin": 3,
+   "qaMin": 0,
+   "adminMin": 1
   }
  ],
  "current": "7e-fast-1 running since 17:19Z; do not run browsers or edit src/tests until it ends."
