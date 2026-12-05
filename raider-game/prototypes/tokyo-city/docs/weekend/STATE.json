@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7d gate passed; 7e (Frankfurt) next",
+ "step": "7e (Frankfurt): qa7 short trial",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -35,7 +35,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T16:58:00Z",
+ "updated_utc": "2026-12-05T17:09:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -473,7 +473,25 @@
    "implMin": 0,
    "qaMin": 2,
    "adminMin": 7
+  },
+  {
+   "start": "2026-12-05T16:58:00Z",
+   "end": "2026-12-05T17:08:00Z",
+   "kind": "7d-zip+7e-apply",
+   "result": "7d ZIP sent (Phase7d-Sapporo-20261205.zip, sha256 812dd81f...fddde). 7e Frankfurt applied to src/tests (build identical to the scratch-checked one); qa7 short trial started 16:52.",
+   "implMin": 6,
+   "qaMin": 0,
+   "adminMin": 4
+  },
+  {
+   "start": "2026-12-05T17:08:00Z",
+   "end": "2026-12-05T17:09:00Z",
+   "kind": "hourly-check",
+   "result": "SKIPPED_BUSY: qa7 short trial (with Frankfurt) running; S01/S02/S03/S13/S14 pass so far. Model claude-opus-5-5 OK; hashes OK.",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1
   }
  ],
- "current": "No regression running. 7e Frankfurt: apply fra-wip, trial, manifest 7E, regression."
+ "current": "qa7 short trial running (OUT=$S/qa7-trial-e); next manifest 7E and regression 7e-fast-1."
 }
