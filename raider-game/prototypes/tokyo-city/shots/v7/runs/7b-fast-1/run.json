@@ -96,7 +96,7 @@
   "playwright": "1.63.0",
   "chromium": "chromium-1243"
  },
- "commit": "341c336475bbd8f4ef1b61958d46f0df3110ebdb",
+ "commit": "b14e2feab5c5d2408699a7dbcca264c41548e2f8",
  "dirty": 0,
  "fixtures": {
   "before": "6ea7d0eb6769cfa7a471295fab21f3d7c8b082ee2eeb102eb97f284eadea6686",
@@ -109,8 +109,8 @@
   "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
  },
  "startedAt": "2026-12-05T03:22:06.275Z",
- "wallSeconds": 5139.2,
- "machineCpuS": 17954,
+ "wallSeconds": 7199.6,
+ "machineCpuS": 20932,
  "steps": {
   "qa5e-alloc": {
    "step": "qa5e-alloc",

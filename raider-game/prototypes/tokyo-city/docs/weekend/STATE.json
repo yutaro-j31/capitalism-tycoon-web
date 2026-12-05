@@ -32,7 +32,7 @@
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line"
  ],
- "updated_utc": "2026-12-05T05:09:00Z",
+ "updated_utc": "2026-12-05T05:25:00Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -281,7 +281,16 @@
    "implMin": 0,
    "qaMin": 0,
    "adminMin": 1
+  },
+  {
+   "start": "2026-12-05T03:14:00Z",
+   "end": "2026-12-05T05:14:00Z",
+   "kind": "7b-fast-1",
+   "result": "INCOMPLETE: stopped by the tool's 2-hour background limit during qa7-long (all earlier steps exit 0). Not used as a result. Restarted as 7b-fast-2 (05:23) detached from the tool (same build, same manifest).",
+   "implMin": 0,
+   "qaMin": 120,
+   "adminMin": 5
   }
  ],
- "current": "7b-fast-1 regression running; Osaka (7c) drafted in scratch."
+ "current": "7b-fast-2 regression running (detached, started 05:23)."
 }

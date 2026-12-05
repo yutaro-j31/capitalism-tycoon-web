@@ -1,0 +1,22 @@
+Phase 5F run cc81de619758 (2026-12-05T05:22:30.084Z), commit b14e2feab5c5d2408699a7dbcca264c41548e2f8
+11c2c31d61cf06be96f09668e7425701ec76c15c876becfd5529551496e09489  dist/tokyo-city.html
+ae94be078bec9f61eae9c1fbe5db4d69d32daa7111f6470ba462f737e14dee31  dist/atlas-rev85-bridge.html
+9e1961ad00b30d765339fc29d33c16e490d04604eaf3128cc9fb2b1c0850e45d  bridge/patch-rev85.py
+3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385  fixtures/map/tokyo-candidates.json
+6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023  ../../index.html
+31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683  REV85
+comparison builds:
+1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2  PREV_BRIDGE
+7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf  PREV_MAP
+0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9  PREV5E_BRIDGE
+1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77  PREV5F_BRIDGE (Phase 5F bridge, qa6a N08)
+b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10  TOKYO_REF_MAP (Phase 5F map, qa6a N02)
+6f7a1f6ab4d95d2b7fc24d5bc471f0bc7dc6530b876c522740e5ccc631f8340b  PREV6A_BRIDGE (Phase 6A bridge, qa6b P08)
+b00f78179081f2d9e967786ec9f979cc910889509282ce1bad370f49e478b1aa  REF6A_MAP (Phase 6A map, qa6b P02)
+dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac  PREV6B_BRIDGE (Phase 6B bridge, qa6c Q08)
+37656bcc45c5b8348ae5efed4fb9281062c1e029fa52a3de7e0c83257b7837bd  REF6B_MAP (Phase 6B map, qa6c Q02)
+2f5b7dbaa1b8d145d51e6eba00b9afc658fa04fc6ce74490ae9d5bb5599c039c  PREV_BATCH_BRIDGE (previous Phase 7 batch / 6C bridge, qa7 S08)
+59e975266d40043d6c29cdc2c3e61bf38d20a1634ede92f9e02909923413a00d  REF_PREV_MAP (previous batch / 6C map, qa7 S02)
+74e4026e237591a39189951dfbf21aff5fcd8d251eb5b9f6912334841937bfc6  fixtures/map/london-candidates.json
+0ab112dfe8bd3d712e35949513910ea006a27786fe5bd11aeb201b87aaff5094  fixtures/map/hongkong-candidates.json
+38bfc5c3db0f8ba8c62d1547c720d67c240ac4620734214c56fcb63a4396e381  fixtures/map/newyork-candidates.json
