@@ -46,7 +46,7 @@
   "7f: qa5e-save F2-01/02/03/11 cannot arrange BUG-01 with 12 cities (window 171 < 300). The window = economy delta of one week − A's stub map (cities) − history − copy envelope; it shrinks with each city. Lowering the 300 margin would weaken the test and still fail at 14 cities.",
   "7g: regional kit type names are global; SF's 'victorian' overwrote the UK kit's (London). qa6c Q14 caught it in the full regression; the scratch qa7 trial would not (it does not run qa6c). Renamed sfvictorian."
  ],
- "updated_utc": "2026-12-06T04:12Z",
+ "updated_utc": "2026-12-06T05:10Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -690,6 +690,14 @@
    "qaMin": 0,
    "adminMin": 3,
    "result": "hourly check OK (time, model, hashes). 7g-fast-1 NOT OK (type-name collision victorian SF/UK changed London) → stopped, renamed sfvictorian, rebuilt, 7g-fast-2 started 04:09Z"
+  },
+  {
+   "start": "2026-12-06T05:07Z",
+   "end": "2026-12-06T05:10Z",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 3,
+   "result": "SKIPPED_BUSY — hourly check OK (time, model, hashes); 7g-fast-2: 14 steps exit 0 (qa6a incl. N12 OK), qa6c / qa7 / qa7-long remaining; independent ZIP being built"
   }
  ],
  "current": "7g-fast-2 running since 04:09Z (~06:40Z). Final report + independent ZIP prepared before 06:00Z with 7g as running; updated if 7g-fast-2 ends OK before 07:00Z."
