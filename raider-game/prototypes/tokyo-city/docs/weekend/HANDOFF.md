@@ -99,15 +99,16 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
   - 7f-fast-2：qa5e の BUG-01 の準備の幅が都市の増加で 300 文字を下回った → B を 2 週後に保存するようにした。
 - 26 都市中 12 都市が実装済み。
 
-### 次の作業（Phase 7g：サンフランシスコ＋ドバイ）
+### 次の作業（Phase 7g：サンフランシスコ＋ドバイ）— 2026-12-06 04:12 UTC 更新
 
-- 7g は配線済み（コミット 24e251b）。全回帰 `7g-fast-1` を 02:29 UTC に開始し、約 05:00 に終わる見込み。時間がないため、qa7 の短い試行は省いて直接全回帰にした。地図はスクラッチの試作ビルドと同一。
+- `7g-fast-1` は NOT OK で中断した。サンフランシスコの素材が型 `victorian` を登録し、ロンドン（UK の素材）の同名の型を上書きした。ロンドンの地図が変わり、qa6c Q03・Q12・Q13・Q14 が失敗した。qa6a N12 の newyork/ipad のタップも失敗しており、7g-fast-2 で再確認する。
+- 型名を `sfvictorian` に直した（コミット 6713349）。`7g-fast-2` を 04:09 UTC に開始し、約 06:40 に終わる見込み。
 - 終わったら次の 3 つを行う：
-  - `node tests/qa-verify.js shots/v7/runs/7g-fast-1 --manifest docs/QA-MANIFEST-7G.json`
-  - `node <scratch>/cmp-group.js shots/v7/runs/7f-fast-3 shots/v7/runs/7g-fast-1 --group shots/v7/compare-7f-7g.txt`
-  - OK ならゲートの文書を書く（PHASE7 §7.8・§8・§10、HANDOFF-7G）と ZIP。
-- NOT OK なら直す時間はない（06:00 以降は長い試験を新しく始めない）。その場合は SF・ドバイを「一部」として報告する。
-- 06:00 UTC までに `docs/weekend/WEEKEND_FINAL_REPORT.md` と独立 ZIP を作る。07:00 に定期実行を OFF にする。
+  - `node tests/qa-verify.js shots/v7/runs/7g-fast-2 --manifest docs/QA-MANIFEST-7G.json`
+  - 7f との比較（`shots/v7/compare-7f-7g.txt`）
+  - OK ならゲート（PHASE7 §7.8・§8・§10、HANDOFF-7G）、WEEKEND_FINAL_REPORT §3a、ZIP。
+- 07:00 UTC までに終わらない、または NOT OK なら、サンフランシスコとドバイは「一部」とする。最後に通過した状態は 7f（12 都市）。
+- 06:00 UTC までに独立 ZIP（最終報告・STATE・HANDOFF・7f のビルド）を送る。07:00 に定期実行を OFF にする。
 
 ### （参考）Phase 7a の作業手順
 
