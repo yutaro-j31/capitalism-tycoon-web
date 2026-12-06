@@ -13,3 +13,6 @@ PASS nav[desktop] exchange: building→panel→function→back→close restores 
 PASS nav[desktop] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
 PASS nav[desktop] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
 PASS nav[desktop] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[desktop] search → facility
+PASS nav[desktop] favourite listed in search
+PASS nav[desktop] notification → facility
