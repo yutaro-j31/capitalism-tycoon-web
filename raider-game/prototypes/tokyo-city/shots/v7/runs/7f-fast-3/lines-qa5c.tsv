@@ -1,0 +1,31 @@
+7.991	G301 成功 旧セーブ（S.map なし・原本 rev85 で作成）：原本の経済ハッシュ＝読み込み後の経済ハッシュ。統合なしの現存案件は配置・未配置理由が完全一致、差は失われた履歴で説明できる統合案件だけで、その再構築は統合後面積・用途・経済ID・一意性・区画の重複なし・優先帯 0.5〜2 を満たす。独立 2 回の再
+10.830	G302 成功 S.map を取り除いた現行セーブ：経済は同じ、統合なしの現存案件は完全一致、差は統合案件だけで品質検査（面積・用途・経済ID・一意性・重複なし・優先帯）を満たす、独立 2 回の再構築で配置表が同一、新しい lineage を一度だけ作り再保存で安定（失われた履歴は作らない） — {"mode":"re
+15.717	G303 成功 現行の S.map を読み込み：割当表・配置・系統ID・経済が保存前と同一（restored）、増分と全体再計算が一致 — {"mode":"restored","samePlacement":true,"sameEntries":true,"lineage":true,"verify":{"ok":t
+21.949	G307 成功 再読み込み後に続けた 30 週が、再読み込みしなかった場合と同じ（経済ハッシュ・S.map の投影） — {"sameEconomy":true,"sameProjection":true}
+25.188	G304 成功 未知の項目（S.map 直下・他都市・割当表・各エントリ・系統・経済側）を読み込み後も保持して書き戻す（restored で検証を通る） — {"mode":"restored","kept":{"top":true,"otherCity":true,"table":true,"entry":true,
+38.498	G305 成功 壊れた地図データ（6 種）：経済は正常に読み込み、地図データは隔離して元のまま保存し続ける（上書きしない）・警告と書き出し（元データと同一）・「作り直す」はプレイヤーの確認後だけ（拒否なら変化なし）、作り直し後は検証を通る — [{"name":"duplicate-parcel","importErr
+42.410	G306 成功 版の違い：新しい schemaVersion の地図データは読み込まず上書きもしない（経済は進めてセーブできる・警告あり）／別の layoutVersion は保存位置（アンカー）で移行し、同じ区画が残るものは同じ配置 — {"future":{"mode":"future","untouched":t
+46.656	G309 成功 同じシード・同じ会社名の 2 つのゲーム：経済と配置は同じでも系統IDは別（crypto 128bit・シードや名前から作らない） — {"idsDiffer":true,"sameEconomy":true,"sameProjection":true,"idShape":true}
+48.593	G312 成功 通常の書き出し→読み込み→再セーブ（別のコンテキスト・同じコンテキスト）で系統ID・枝IDは変わらない — {"importOk":true,"sameIdOther":true,"sameIdSelf":true,"mode":"restored"}
+49.904	G311 成功 明示的な複製：同じ系統ID・新しい枝ID・親＝元の枝、元のゲームは変わらない、複製のさらに複製は親が複製の枝 — {"ok":true,"sameId":true,"newBranch":true,"parent":true,"originalUnchanged":true,"importOk":tru
+50.640	G308 成功 別スロット：本編のスロット（本体＋バックアップ）はそのまま。新しいゲームは新しい系統ID、バックアップから戻すと元の系統ID — {"backupHasLineage":true,"newGameNewLineage":true,"restoreFromBackup":true,"slotModel":
+51.072	G310 成功 改名（HARNESS の社名変更・本編の再出発による名前変更）で系統ID・枝IDは変わらない — {"harnessRename":true,"gameRename":true,"companyAfter":"あなた（個人投資家）"}
+56.434	G313 成功 セーブ失敗・容量不足：まず任意の履歴だけを削って保存、次に経済優先（地図を明示の空データに置換）、拒否は本編の警告で何も書かない、バックアップ失敗は本体に影響しない（取引成立とセーブ成立を別に記録） — {"trim":{"saved":true,"tries":["full:quota","histo
+56.477	G320 成功 容量不足・書き込み拒否・バックアップ失敗からの回復：退避後の再読み込みは同じ世代の控えから地図全体を復元（Phase 5E、退避前と全項目一致・同じ配置）、空きができれば次のセーブで地図全体を書き戻し警告が消える、拒否解除で本編の回復表示 — {"reloadAfterEvict":{"mode":"r
+59.373	G314 成功 中断：操作の直後に画面が消えても、読み込むのは最後に保存した「経済と地図の同じ世代」（S.map.saved.week ＝ 経済の週）、地図は経済と矛盾せず、増分と全体再計算が一致（localStorage の 1 回の書き込みは原子的） — {"mode":"restored","savedWeek"
+119.580	G318 成功 操作の直後（同じ処理の中・iframe を待たない）にセーブしても、取得した用地が S.map に取得済み（occupy）で入っている（全モード） — [["never",{"has":true,"state":"occupy","savedWeek":0,"week":0,"devp":3}],["o
+119.616	G319 成功 地図を開かない・開いたまま・閉じた・WebGL 失敗・バックグラウンド・途中で再読み込み：保存される S.map の投影と経済が 6 モードとも同一 — {"never":{"sameProj":true,"sameEcon":true,"imm":{"has":true,"state":"occupy
+167.804	G315 成功 地図の再入場（3 回）・見た目の切替（C/A）・本編側の都市切替：保存される S.map（投影・系統）と経済は変わらない — {"events":["reentry 0","style C","reentry 1","style A","reentry 2","game city switch"],"s
+170.264	G316 成功 地図の処理（同期・検証・全体再計算・分岐書き出し・セーブ書き込み）は本編の乱数 S.rs を進めず、Math.random も呼ばない（系統IDは crypto.getRandomValues） — {"rsSame":true,"hashSame":true,"mathRandom":0}
+173.569	G317 成功 旧版（原本 rev85、無改造）が新しいセーブを読み込める：経済は同一、S.map は未知の項目として保持されそのまま書き出される、戻すと本作は同じ系統で読める（旧版で進めた週は経済から追いつく） — {"importError":null,"differingKeys":[],"mapKeptByOl
+227.549	G323 成功 経済の同一性：原本 rev85（無改造）と本作（地図を開いたまま／開かない）で、S の全キー（除外は ui と map だけ、明示）・乱数 S.rs・会計・現金・週が一致。S.map の投影は本作の 2 つで別に比較 — {"comparedKeys":77,"excluded":["ui","map"
+244.400	G324 成功 保存済みの割当の維持（OD5E-06）：第1層 60・第2層 25 は 5C/5D 基準（38c63a8）とバイト単位で同一、第3層は第1・2層と区画が重ならない、連結 3〜8・隣接・縦横比 8 以下。旧版（b0-2・85 候補）で保存した割当表を現行（132 候補）に読み込むと既存配置の移動 0 件（
+244.682	G324b 成功 新規割当の旧新比較（保存表なし・OD5E-06）：差は全件を理由つきで出す（同一アルゴリズムでの候補差＝旧 G324 の延べ 130 件・4 用地の再照合／旧アルゴリズム＋旧候補 対 新アルゴリズム＋新候補）。優先帯内→帯外の悪化 0、絶対帯 0.25〜4 外への配置 0、配置→未配置 0、重複・不正
+315.981	G322 seed 12345 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":37,"other-map-city":31},"duplicates":0,
+391.790	G322 seed 2468 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":37,"other-map-city":31},"duplicates":0,"
+461.472	G322 seed 777 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":36,"other-map-city":32},"duplicates":0,"t
+536.731	G322 seed 31337 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":34,"other-map-city":32},"duplicates":0,
+616.256	G322 seed 9001 {"week":520,"tokyo":28,"placedTokyo":28,"placementRate":1,"unplacedTokyo":[],"reasons":{"city-not-built":33,"other-map-city":32},"duplicates":0,"
+616.311	G322 成功 長期（5 seed × 52/156/520 週・積極的な開発）：区画の二重使用なし・増分＝全体再計算・履歴 1,000 件以内・同期/保存の時間とセーブ容量を記録（ヘッドレス Chromium の参考値） — {"777":{"last":{"week":520,"tokyo":28,"placedT
+616.387	G321 成功 系統の総合：同名・同シード／分岐／改名／書き出し→読み込み→再セーブ／旧版との互換（G309・G311・G310・G312・G317 の結果） — [["G309","成功"],["G311","成功"],["G310","成功"],["G312","成功"],["G317","成功"]]
+616.441	SUMMARY {"成功":25}

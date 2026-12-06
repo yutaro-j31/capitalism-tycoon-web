@@ -1,0 +1,374 @@
+{
+ "section": "short",
+ "when": "2026-12-06T01:04:10.732Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "9c1ae8ab19173b8d6909ac65dd1878bf955118db1a3372620fe26a2a75b649c5",
+ "mapSha": "95ed7a5d2c8ca0251811752d1dcde72cd5e8702363312b3251a42c5965407d65",
+ "results": [
+  {
+   "id": "Q01",
+   "name": "ロンドンの地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的）・英国の素材 4 種が実際に建つ・左側通行",
+   "status": "成功",
+   "detail": {
+    "check": [],
+    "warnings": [],
+    "reserveErrors": [],
+    "tier3": 46,
+    "same": true,
+    "buildings": 2281,
+    "uk": {
+     "victorian": 772,
+     "georgian": 237,
+     "mansion": 62,
+     "slimtower": 20
+    },
+    "drive": "left",
+    "errs": []
+   }
+  },
+  {
+   "id": "Q03",
+   "name": "ロンドン 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし）",
+   "status": "成功",
+   "detail": {
+    "layout": [
+     "london-L1.0",
+     "london-L1.0"
+    ],
+    "count": [
+     288,
+     288
+    ],
+    "same": true,
+    "byTier": [
+     175,
+     67,
+     46
+    ]
+   }
+  },
+  {
+   "id": "Q13",
+   "name": "ロンドンらしさ（データで確認）：連棟住宅は北・南の住宅地とイースト・エンドに、ジョージアン様式はブルームズベリー・メイフェア・ウエスト・エンドに、シティには細い超高層、カナリー・ワーフは超高層の集まりで一番高い、シティとカナリー・ワーフの連棟住宅は地区の境の混ざり（blend）だけ（その 2 地区の建物の 2% 未満）、日本の雑居ビル・コンビニなし、川（テムズ）あり",
+   "status": "成功",
+   "detail": {
+    "victorian": 563,
+    "georgian": 171,
+    "citySlimtower": 15,
+    "canaryTowers": 12,
+    "tallest": {
+     "canaryWharf": 248,
+     "westEndGeorgian": 34
+    },
+    "vicInCityOrCW": 3,
+    "cityAndCWBuildings": 162,
+    "japaneseTypes": 0,
+    "river": {
+     "pts": 18,
+     "w": 70
+    },
+    "note": "正確な街区配置は主張しない（docs/PHASE6C.md §2）"
+   }
+  },
+  {
+   "id": "Q14",
+   "name": "地域素材の型名は新しい名前だけ（共通・他都市の型を上書きしない、TYPE_EXTRA も重複なし・定義あり）",
+   "status": "成功",
+   "detail": {
+    "files": [
+     "assets-au.js",
+     "assets-chicago.js",
+     "assets-common.js",
+     "assets-de.js",
+     "assets-fr.js",
+     "assets-frankfurt.js",
+     "assets-hk.js",
+     "assets-japan.js",
+     "assets-kr.js",
+     "assets-latam.js",
+     "assets-osaka.js",
+     "assets-paris.js",
+     "assets-sapporo.js",
+     "assets-seoul.js",
+     "assets-tokyo.js",
+     "assets-uk.js",
+     "assets-usa.js"
+    ],
+    "twice": [],
+    "extraTwice": [],
+    "extraUndefined": [],
+    "n": 58
+   }
+  },
+  {
+   "id": "Q02",
+   "name": "東京・NY・香港の生成結果が 6B と同一（全記録・候補）",
+   "status": "成功",
+   "detail": {
+    "ref": "ref6b-map.html",
+    "refSha": "37656bcc45c5b8348ae5efed4fb9281062c1e029fa52a3de7e0c83257b7837bd",
+    "rows": {
+     "tokyo": {
+      "diff": [],
+      "layout": [
+       "tokyo-L4.0",
+       "tokyo-L4.0"
+      ],
+      "cands": [
+       132,
+       132
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "ec7a0ec024bc9e02 n=1105",
+       "landmarks": "63ece04ab289369f n=8",
+       "trees": "309a50c1f6ea0c8b n=5404",
+       "cars": "a50338cbb6adfa85 n=1020",
+       "lamps": "f839a5a511c3a29d n=439",
+       "signals": "ff3e40ecc81bd0bd n=792",
+       "lanes": "198ea8d9df67eced n=124",
+       "busStops": "d0267ac51ce20a52 n=22",
+       "stats": "12419c7f8e0389e2"
+      }
+     },
+     "newyork": {
+      "diff": [],
+      "layout": [
+       "newyork-L1.0",
+       "newyork-L1.0"
+      ],
+      "cands": [
+       200,
+       200
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "57a8e97923ab08a0 n=1166",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "70f46f99888fce6e n=4073",
+       "cars": "935eb05cf07331e0 n=1401",
+       "lamps": "abdef4b5aa415988 n=497",
+       "signals": "f47b22f2c1e85d8d n=96",
+       "lanes": "ab10167ce4e5249c n=96",
+       "busStops": "9347218ca3561b48 n=22",
+       "stats": "7391b72d828b14a2"
+      }
+     },
+     "hongkong": {
+      "diff": [],
+      "layout": [
+       "hongkong-L1.0",
+       "hongkong-L1.0"
+      ],
+      "cands": [
+       240,
+       240
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "0896b19e614a9fee n=1174",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "72e29730d6b929aa n=4330",
+       "cars": "e947cbfa55a1dd61 n=1442",
+       "lamps": "be078d7577605983 n=473",
+       "signals": "4f53cda18c2baa0c n=0",
+       "lanes": "3a757904d91f76d3 n=72",
+       "busStops": "2c2d576e07d07b7a n=16",
+       "stats": "11751c9ad4bda19b"
+      }
+     }
+    },
+    "differ": []
+   }
+  }
+ ],
+ "extra": {
+  "lonWorld": {
+   "digest": {
+    "buildings": "8927c9d3f9bb25e8 n=2281",
+    "landmarks": "4f53cda18c2baa0c n=0",
+    "trees": "2a8993e1e4c8d9ec n=6846",
+    "cars": "bcc1086ac4176b84 n=1660",
+    "lamps": "c5c00443ef60d798 n=1360",
+    "signals": "47e794acd66fba3e n=600",
+    "lanes": "08d446125b67e226 n=132",
+    "busStops": "9764373a5c4e1ab0 n=36",
+    "stats": "749ad702017a33a9"
+   },
+   "types": {
+    "commercial": 214,
+    "georgian": 237,
+    "office": 184,
+    "parking": 168,
+    "restaurant": 63,
+    "historic": 9,
+    "slimtower": 20,
+    "exchange": 1,
+    "public": 3,
+    "victorian": 772,
+    "mansion": 62,
+    "apartment": 341,
+    "house": 92,
+    "bank": 3,
+    "construction": 20,
+    "yard": 19,
+    "factory": 7,
+    "warehouse": 34,
+    "tower": 7,
+    "condo": 24,
+    "hq": 1
+   },
+   "look": {
+    "byDist": {
+     "メイフェア": {
+      "commercial": 14,
+      "georgian": 46,
+      "office": 18,
+      "parking": 22,
+      "mansion": 5,
+      "restaurant": 4,
+      "victorian": 2
+     },
+     "ウエスト・エンド": {
+      "commercial": 27,
+      "georgian": 26,
+      "restaurant": 30,
+      "parking": 20,
+      "office": 9,
+      "victorian": 1
+     },
+     "シティ": {
+      "historic": 8,
+      "slimtower": 15,
+      "exchange": 1,
+      "public": 2,
+      "restaurant": 8,
+      "parking": 23,
+      "office": 35,
+      "bank": 3,
+      "commercial": 12,
+      "georgian": 1,
+      "house": 1
+     },
+     "サウスバンク": {
+      "commercial": 21,
+      "victorian": 43,
+      "office": 29,
+      "restaurant": 8,
+      "apartment": 29,
+      "parking": 21,
+      "public": 1,
+      "hq": 1
+     },
+     "ドックランズ": {
+      "apartment": 37,
+      "office": 14,
+      "victorian": 33,
+      "house": 12,
+      "georgian": 1,
+      "condo": 16,
+      "commercial": 8,
+      "parking": 2,
+      "warehouse": 2
+     },
+     "ブルームズベリー": {
+      "georgian": 99,
+      "office": 8,
+      "victorian": 41,
+      "house": 9,
+      "parking": 3,
+      "historic": 1,
+      "apartment": 2
+     },
+     "南ロンドンの住宅地": {
+      "apartment": 117,
+      "house": 28,
+      "victorian": 217,
+      "parking": 11,
+      "commercial": 52,
+      "mansion": 7,
+      "office": 7,
+      "georgian": 7,
+      "condo": 4,
+      "warehouse": 2,
+      "construction": 16
+     },
+     "イースト・エンド": {
+      "commercial": 33,
+      "victorian": 144,
+      "office": 21,
+      "apartment": 27,
+      "mansion": 6,
+      "house": 1,
+      "restaurant": 13,
+      "parking": 2
+     },
+     "北ロンドンの住宅地": {
+      "house": 4,
+      "apartment": 46,
+      "victorian": 202,
+      "mansion": 19,
+      "commercial": 29,
+      "construction": 4,
+      "parking": 14,
+      "georgian": 1,
+      "office": 1,
+      "yard": 1
+     },
+     "東ロンドンの工業地帯": {
+      "mansion": 3,
+      "yard": 18,
+      "factory": 7,
+      "apartment": 3,
+      "warehouse": 28,
+      "office": 23,
+      "commercial": 2,
+      "parking": 44
+     },
+     "ケンジントン・チェルシー": {
+      "apartment": 70,
+      "house": 36,
+      "victorian": 86,
+      "commercial": 15,
+      "georgian": 56,
+      "mansion": 22,
+      "parking": 5
+     },
+     "カナリー・ワーフ": {
+      "victorian": 3,
+      "tower": 7,
+      "office": 19,
+      "condo": 4,
+      "apartment": 10,
+      "slimtower": 5,
+      "warehouse": 2,
+      "house": 1,
+      "parking": 1,
+      "commercial": 1
+     }
+    },
+    "tall": {
+     "メイフェア": 30,
+     "ウエスト・エンド": 34,
+     "シティ": 178,
+     "サウスバンク": 102,
+     "ドックランズ": 125,
+     "ブルームズベリー": 26,
+     "南ロンドンの住宅地": 64,
+     "イースト・エンド": 41,
+     "北ロンドンの住宅地": 56,
+     "東ロンドンの工業地帯": 54,
+     "ケンジントン・チェルシー": 33,
+     "カナリー・ワーフ": 248
+    },
+    "river": {
+     "pts": 18,
+     "w": 70
+    }
+   }
+  }
+ }
+}
