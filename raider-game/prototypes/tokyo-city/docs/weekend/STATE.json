@@ -42,7 +42,7 @@
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line",
   "7f: qa5e-save F2-01/02/03/11 cannot arrange BUG-01 with 12 cities (window 171 < 300). The window = economy delta of one week − A's stub map (cities) − history − copy envelope; it shrinks with each city. Lowering the 300 margin would weaken the test and still fail at 14 cities."
  ],
- "updated_utc": "2026-12-06T01:09Z",
+ "updated_utc": "2026-12-06T02:08Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -646,6 +646,14 @@
    "qaMin": 0,
    "adminMin": 1,
    "result": "SKIPPED_BUSY — hourly check OK (time, model, hashes); 7f-fast-3: 15 steps done, all exit 0 (incl. qa5e-save), remaining running"
+  },
+  {
+   "start": "2026-12-06T02:07Z",
+   "end": "2026-12-06T02:08Z",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 1,
+   "result": "SKIPPED_BUSY — hourly check OK (time, model, hashes); 7f-fast-3: every step exit 0 so far (qa7 13/13), qa7-long running (slower than 7e, ~02:30Z). Plan: 7g applied and its full regression started right after the 7f verify (no separate trial: no time for trial + regression before 06:00Z)"
   }
  ],
  "current": "7f-fast-3 running since 00:06Z; no browsers / src / tests edits until it ends. Then 7f gate, then 7g (SF + Dubai: trial in scratch g7, apply7g.sh)."
