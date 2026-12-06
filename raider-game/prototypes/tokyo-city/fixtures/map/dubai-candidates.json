@@ -1,0 +1,4505 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout dubai-L1.0); Phase 7g first Dubai set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-dubai.js reserveSites)",
+ "layoutVersion": "dubai-L1.0",
+ "candSet": "dubai-C1",
+ "candidates": [
+  {
+   "id": "chain:dubai.dxbburdubai.p0036+dubai.dxbburdubai.p0037+dubai.dxbburdubai.p0038",
+   "parcels": [
+    "dubai.dxbburdubai.p0036",
+    "dubai.dxbburdubai.p0037",
+    "dubai.dxbburdubai.p0038"
+   ],
+   "area": 1452,
+   "frontage": 66,
+   "depth": 22,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:dubai.dxbburdubai.p0044+dubai.dxbburdubai.p0045+dubai.dxbburdubai.p0046",
+   "parcels": [
+    "dubai.dxbburdubai.p0044",
+    "dubai.dxbburdubai.p0045",
+    "dubai.dxbburdubai.p0046"
+   ],
+   "area": 1408,
+   "frontage": 64,
+   "depth": 22,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:dubai.dxbsatwa.p0045+dubai.dxbsatwa.p0046+dubai.dxbsatwa.p0047",
+   "parcels": [
+    "dubai.dxbsatwa.p0045",
+    "dubai.dxbsatwa.p0046",
+    "dubai.dxbsatwa.p0047"
+   ],
+   "area": 1122,
+   "frontage": 66,
+   "depth": 17,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:dubai.dxbsatwa.p0093+dubai.dxbsatwa.p0094+dubai.dxbsatwa.p0095",
+   "parcels": [
+    "dubai.dxbsatwa.p0093",
+    "dubai.dxbsatwa.p0094",
+    "dubai.dxbsatwa.p0095"
+   ],
+   "area": 1232,
+   "frontage": 56,
+   "depth": 22,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:dubai.dxbsatwa.p0098+dubai.dxbsatwa.p0099+dubai.dxbsatwa.p0100",
+   "parcels": [
+    "dubai.dxbsatwa.p0098",
+    "dubai.dxbsatwa.p0099",
+    "dubai.dxbsatwa.p0100"
+   ],
+   "area": 1518,
+   "frontage": 69,
+   "depth": 22,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:dubai.dxbsatwa.p0102+dubai.dxbsatwa.p0103+dubai.dxbsatwa.p0104",
+   "parcels": [
+    "dubai.dxbsatwa.p0102",
+    "dubai.dxbsatwa.p0103",
+    "dubai.dxbsatwa.p0104"
+   ],
+   "area": 1628,
+   "frontage": 74,
+   "depth": 22,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbalquoz.r01",
+   "parcels": [
+    "dubai.dxbalquoz.r01"
+   ],
+   "area": 7146,
+   "frontage": 92.6,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r02",
+   "parcels": [
+    "dubai.dxbalquoz.r02"
+   ],
+   "area": 6665,
+   "frontage": 86.4,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r03",
+   "parcels": [
+    "dubai.dxbalquoz.r03"
+   ],
+   "area": 7831,
+   "frontage": 101.5,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r04",
+   "parcels": [
+    "dubai.dxbalquoz.r04"
+   ],
+   "area": 4997,
+   "frontage": 64.8,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r05",
+   "parcels": [
+    "dubai.dxbalquoz.r05"
+   ],
+   "area": 6336,
+   "frontage": 82.1,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r06",
+   "parcels": [
+    "dubai.dxbalquoz.r06"
+   ],
+   "area": 5989,
+   "frontage": 77.6,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r07",
+   "parcels": [
+    "dubai.dxbalquoz.r07"
+   ],
+   "area": 7323,
+   "frontage": 94.9,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r08",
+   "parcels": [
+    "dubai.dxbalquoz.r08"
+   ],
+   "area": 6288,
+   "frontage": 81.5,
+   "depth": 77.2,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r09",
+   "parcels": [
+    "dubai.dxbalquoz.r09"
+   ],
+   "area": 8670,
+   "frontage": 92.6,
+   "depth": 93.6,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r10",
+   "parcels": [
+    "dubai.dxbalquoz.r10"
+   ],
+   "area": 8087,
+   "frontage": 86.4,
+   "depth": 93.6,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r11",
+   "parcels": [
+    "dubai.dxbalquoz.r11"
+   ],
+   "area": 9502,
+   "frontage": 101.5,
+   "depth": 93.6,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r12",
+   "parcels": [
+    "dubai.dxbalquoz.r12"
+   ],
+   "area": 6063,
+   "frontage": 64.8,
+   "depth": 93.6,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r13",
+   "parcels": [
+    "dubai.dxbalquoz.r13"
+   ],
+   "area": 10370,
+   "frontage": 110.8,
+   "depth": 93.6,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbalquoz.r14",
+   "parcels": [
+    "dubai.dxbalquoz.r14"
+   ],
+   "area": 7266,
+   "frontage": 77.6,
+   "depth": 93.6,
+   "district": "dxbalquoz",
+   "zone": "ind",
+   "heightCap": 30,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbbizbay.p0027",
+   "parcels": [
+    "dubai.dxbbizbay.p0027"
+   ],
+   "area": 528,
+   "frontage": 24,
+   "depth": 22,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0156",
+   "parcels": [
+    "dubai.dxbbizbay.p0156"
+   ],
+   "area": 702,
+   "frontage": 54,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0157",
+   "parcels": [
+    "dubai.dxbbizbay.p0157"
+   ],
+   "area": 676,
+   "frontage": 52,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0158",
+   "parcels": [
+    "dubai.dxbbizbay.p0158"
+   ],
+   "area": 676,
+   "frontage": 52,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0159",
+   "parcels": [
+    "dubai.dxbbizbay.p0159"
+   ],
+   "area": 663,
+   "frontage": 51,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0160",
+   "parcels": [
+    "dubai.dxbbizbay.p0160"
+   ],
+   "area": 715,
+   "frontage": 55,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0161",
+   "parcels": [
+    "dubai.dxbbizbay.p0161"
+   ],
+   "area": 650,
+   "frontage": 50,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0167",
+   "parcels": [
+    "dubai.dxbbizbay.p0167"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0178",
+   "parcels": [
+    "dubai.dxbbizbay.p0178"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0181",
+   "parcels": [
+    "dubai.dxbbizbay.p0181"
+   ],
+   "area": 338,
+   "frontage": 26,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0184",
+   "parcels": [
+    "dubai.dxbbizbay.p0184"
+   ],
+   "area": 351,
+   "frontage": 27,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0202",
+   "parcels": [
+    "dubai.dxbbizbay.p0202"
+   ],
+   "area": 221,
+   "frontage": 17,
+   "depth": 13,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbbizbay.p0210",
+   "parcels": [
+    "dubai.dxbbizbay.p0210"
+   ],
+   "area": 608,
+   "frontage": 32,
+   "depth": 19,
+   "district": "dxbbizbay",
+   "zone": null,
+   "heightCap": 220,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbburdubai.p0008",
+   "parcels": [
+    "dubai.dxbburdubai.p0008"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbburdubai.p0013",
+   "parcels": [
+    "dubai.dxbburdubai.p0013"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbburdubai.p0014",
+   "parcels": [
+    "dubai.dxbburdubai.p0014"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbburdubai.p0015",
+   "parcels": [
+    "dubai.dxbburdubai.p0015"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbburdubai.p0016",
+   "parcels": [
+    "dubai.dxbburdubai.p0016"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbburdubai.p0017",
+   "parcels": [
+    "dubai.dxbburdubai.p0017"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbburdubai.p0018",
+   "parcels": [
+    "dubai.dxbburdubai.p0018"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0019",
+   "parcels": [
+    "dubai.dxbdeira.p0019"
+   ],
+   "area": 567,
+   "frontage": 27,
+   "depth": 21,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0030",
+   "parcels": [
+    "dubai.dxbdeira.p0030"
+   ],
+   "area": 408,
+   "frontage": 24,
+   "depth": 17,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0040",
+   "parcels": [
+    "dubai.dxbdeira.p0040"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0053",
+   "parcels": [
+    "dubai.dxbdeira.p0053"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0056",
+   "parcels": [
+    "dubai.dxbdeira.p0056"
+   ],
+   "area": 552,
+   "frontage": 24,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0059",
+   "parcels": [
+    "dubai.dxbdeira.p0059"
+   ],
+   "area": 437,
+   "frontage": 23,
+   "depth": 19,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0060",
+   "parcels": [
+    "dubai.dxbdeira.p0060"
+   ],
+   "area": 414,
+   "frontage": 18,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0065",
+   "parcels": [
+    "dubai.dxbdeira.p0065"
+   ],
+   "area": 575,
+   "frontage": 25,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0071",
+   "parcels": [
+    "dubai.dxbdeira.p0071"
+   ],
+   "area": 252,
+   "frontage": 14,
+   "depth": 18,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0073",
+   "parcels": [
+    "dubai.dxbdeira.p0073"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0075",
+   "parcels": [
+    "dubai.dxbdeira.p0075"
+   ],
+   "area": 525,
+   "frontage": 25,
+   "depth": 21,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0089",
+   "parcels": [
+    "dubai.dxbdeira.p0089"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0090",
+   "parcels": [
+    "dubai.dxbdeira.p0090"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0091",
+   "parcels": [
+    "dubai.dxbdeira.p0091"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0092",
+   "parcels": [
+    "dubai.dxbdeira.p0092"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0093",
+   "parcels": [
+    "dubai.dxbdeira.p0093"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0095",
+   "parcels": [
+    "dubai.dxbdeira.p0095"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0096",
+   "parcels": [
+    "dubai.dxbdeira.p0096"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0098",
+   "parcels": [
+    "dubai.dxbdeira.p0098"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0099",
+   "parcels": [
+    "dubai.dxbdeira.p0099"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0102",
+   "parcels": [
+    "dubai.dxbdeira.p0102"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0107",
+   "parcels": [
+    "dubai.dxbdeira.p0107"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0109",
+   "parcels": [
+    "dubai.dxbdeira.p0109"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0111",
+   "parcels": [
+    "dubai.dxbdeira.p0111"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0112",
+   "parcels": [
+    "dubai.dxbdeira.p0112"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0115",
+   "parcels": [
+    "dubai.dxbdeira.p0115"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0116",
+   "parcels": [
+    "dubai.dxbdeira.p0116"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0117",
+   "parcels": [
+    "dubai.dxbdeira.p0117"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0118",
+   "parcels": [
+    "dubai.dxbdeira.p0118"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0119",
+   "parcels": [
+    "dubai.dxbdeira.p0119"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0120",
+   "parcels": [
+    "dubai.dxbdeira.p0120"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0121",
+   "parcels": [
+    "dubai.dxbdeira.p0121"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0122",
+   "parcels": [
+    "dubai.dxbdeira.p0122"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0123",
+   "parcels": [
+    "dubai.dxbdeira.p0123"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0124",
+   "parcels": [
+    "dubai.dxbdeira.p0124"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0127",
+   "parcels": [
+    "dubai.dxbdeira.p0127"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0128",
+   "parcels": [
+    "dubai.dxbdeira.p0128"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0129",
+   "parcels": [
+    "dubai.dxbdeira.p0129"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0130",
+   "parcels": [
+    "dubai.dxbdeira.p0130"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0131",
+   "parcels": [
+    "dubai.dxbdeira.p0131"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0132",
+   "parcels": [
+    "dubai.dxbdeira.p0132"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0133",
+   "parcels": [
+    "dubai.dxbdeira.p0133"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0134",
+   "parcels": [
+    "dubai.dxbdeira.p0134"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0135",
+   "parcels": [
+    "dubai.dxbdeira.p0135"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0137",
+   "parcels": [
+    "dubai.dxbdeira.p0137"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0138",
+   "parcels": [
+    "dubai.dxbdeira.p0138"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0141",
+   "parcels": [
+    "dubai.dxbdeira.p0141"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0142",
+   "parcels": [
+    "dubai.dxbdeira.p0142"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0143",
+   "parcels": [
+    "dubai.dxbdeira.p0143"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0145",
+   "parcels": [
+    "dubai.dxbdeira.p0145"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0146",
+   "parcels": [
+    "dubai.dxbdeira.p0146"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0147",
+   "parcels": [
+    "dubai.dxbdeira.p0147"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0149",
+   "parcels": [
+    "dubai.dxbdeira.p0149"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0150",
+   "parcels": [
+    "dubai.dxbdeira.p0150"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0151",
+   "parcels": [
+    "dubai.dxbdeira.p0151"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0152",
+   "parcels": [
+    "dubai.dxbdeira.p0152"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0153",
+   "parcels": [
+    "dubai.dxbdeira.p0153"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0154",
+   "parcels": [
+    "dubai.dxbdeira.p0154"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0156",
+   "parcels": [
+    "dubai.dxbdeira.p0156"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0157",
+   "parcels": [
+    "dubai.dxbdeira.p0157"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0159",
+   "parcels": [
+    "dubai.dxbdeira.p0159"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0160",
+   "parcels": [
+    "dubai.dxbdeira.p0160"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0161",
+   "parcels": [
+    "dubai.dxbdeira.p0161"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0162",
+   "parcels": [
+    "dubai.dxbdeira.p0162"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0163",
+   "parcels": [
+    "dubai.dxbdeira.p0163"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0164",
+   "parcels": [
+    "dubai.dxbdeira.p0164"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0165",
+   "parcels": [
+    "dubai.dxbdeira.p0165"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0166",
+   "parcels": [
+    "dubai.dxbdeira.p0166"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0168",
+   "parcels": [
+    "dubai.dxbdeira.p0168"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0169",
+   "parcels": [
+    "dubai.dxbdeira.p0169"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0171",
+   "parcels": [
+    "dubai.dxbdeira.p0171"
+   ],
+   "area": 330,
+   "frontage": 30,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0172",
+   "parcels": [
+    "dubai.dxbdeira.p0172"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0173",
+   "parcels": [
+    "dubai.dxbdeira.p0173"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0175",
+   "parcels": [
+    "dubai.dxbdeira.p0175"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0176",
+   "parcels": [
+    "dubai.dxbdeira.p0176"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0215",
+   "parcels": [
+    "dubai.dxbdeira.p0215"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0219",
+   "parcels": [
+    "dubai.dxbdeira.p0219"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0220",
+   "parcels": [
+    "dubai.dxbdeira.p0220"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0222",
+   "parcels": [
+    "dubai.dxbdeira.p0222"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0223",
+   "parcels": [
+    "dubai.dxbdeira.p0223"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0224",
+   "parcels": [
+    "dubai.dxbdeira.p0224"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0225",
+   "parcels": [
+    "dubai.dxbdeira.p0225"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0229",
+   "parcels": [
+    "dubai.dxbdeira.p0229"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0231",
+   "parcels": [
+    "dubai.dxbdeira.p0231"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0232",
+   "parcels": [
+    "dubai.dxbdeira.p0232"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0233",
+   "parcels": [
+    "dubai.dxbdeira.p0233"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0234",
+   "parcels": [
+    "dubai.dxbdeira.p0234"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0260",
+   "parcels": [
+    "dubai.dxbdeira.p0260"
+   ],
+   "area": 494,
+   "frontage": 26,
+   "depth": 19,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0266",
+   "parcels": [
+    "dubai.dxbdeira.p0266"
+   ],
+   "area": 588,
+   "frontage": 28,
+   "depth": 21,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0267",
+   "parcels": [
+    "dubai.dxbdeira.p0267"
+   ],
+   "area": 460,
+   "frontage": 20,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0268",
+   "parcels": [
+    "dubai.dxbdeira.p0268"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0269",
+   "parcels": [
+    "dubai.dxbdeira.p0269"
+   ],
+   "area": 450,
+   "frontage": 25,
+   "depth": 18,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0270",
+   "parcels": [
+    "dubai.dxbdeira.p0270"
+   ],
+   "area": 500,
+   "frontage": 20,
+   "depth": 25,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0271",
+   "parcels": [
+    "dubai.dxbdeira.p0271"
+   ],
+   "area": 459,
+   "frontage": 27,
+   "depth": 17,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0317",
+   "parcels": [
+    "dubai.dxbdeira.p0317"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0318",
+   "parcels": [
+    "dubai.dxbdeira.p0318"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0319",
+   "parcels": [
+    "dubai.dxbdeira.p0319"
+   ],
+   "area": 660,
+   "frontage": 30,
+   "depth": 22,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0320",
+   "parcels": [
+    "dubai.dxbdeira.p0320"
+   ],
+   "area": 440,
+   "frontage": 22,
+   "depth": 20,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0327",
+   "parcels": [
+    "dubai.dxbdeira.p0327"
+   ],
+   "area": 336,
+   "frontage": 28,
+   "depth": 12,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0332",
+   "parcels": [
+    "dubai.dxbdeira.p0332"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0334",
+   "parcels": [
+    "dubai.dxbdeira.p0334"
+   ],
+   "area": 609,
+   "frontage": 29,
+   "depth": 21,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0335",
+   "parcels": [
+    "dubai.dxbdeira.p0335"
+   ],
+   "area": 600,
+   "frontage": 25,
+   "depth": 24,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0341",
+   "parcels": [
+    "dubai.dxbdeira.p0341"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0380",
+   "parcels": [
+    "dubai.dxbdeira.p0380"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0391",
+   "parcels": [
+    "dubai.dxbdeira.p0391"
+   ],
+   "area": 260,
+   "frontage": 26,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0395",
+   "parcels": [
+    "dubai.dxbdeira.p0395"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0396",
+   "parcels": [
+    "dubai.dxbdeira.p0396"
+   ],
+   "area": 270,
+   "frontage": 27,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0397",
+   "parcels": [
+    "dubai.dxbdeira.p0397"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0398",
+   "parcels": [
+    "dubai.dxbdeira.p0398"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0399",
+   "parcels": [
+    "dubai.dxbdeira.p0399"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0400",
+   "parcels": [
+    "dubai.dxbdeira.p0400"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0406",
+   "parcels": [
+    "dubai.dxbdeira.p0406"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0409",
+   "parcels": [
+    "dubai.dxbdeira.p0409"
+   ],
+   "area": 690,
+   "frontage": 30,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0414",
+   "parcels": [
+    "dubai.dxbdeira.p0414"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.p0424",
+   "parcels": [
+    "dubai.dxbdeira.p0424"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdeira.r15",
+   "parcels": [
+    "dubai.dxbdeira.r15"
+   ],
+   "area": 9940,
+   "frontage": 110.8,
+   "depth": 89.7,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r16",
+   "parcels": [
+    "dubai.dxbdeira.r16"
+   ],
+   "area": 6965,
+   "frontage": 77.6,
+   "depth": 89.7,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r17",
+   "parcels": [
+    "dubai.dxbdeira.r17"
+   ],
+   "area": 6777,
+   "frontage": 75.5,
+   "depth": 89.7,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r18",
+   "parcels": [
+    "dubai.dxbdeira.r18"
+   ],
+   "area": 7314,
+   "frontage": 81.5,
+   "depth": 89.7,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r19",
+   "parcels": [
+    "dubai.dxbdeira.r19"
+   ],
+   "area": 9234,
+   "frontage": 102.9,
+   "depth": 89.7,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r20",
+   "parcels": [
+    "dubai.dxbdeira.r20"
+   ],
+   "area": 7368,
+   "frontage": 82.1,
+   "depth": 89.7,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r21",
+   "parcels": [
+    "dubai.dxbdeira.r21"
+   ],
+   "area": 11655,
+   "frontage": 110.8,
+   "depth": 105.2,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r22",
+   "parcels": [
+    "dubai.dxbdeira.r22"
+   ],
+   "area": 8167,
+   "frontage": 77.6,
+   "depth": 105.2,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r23",
+   "parcels": [
+    "dubai.dxbdeira.r23"
+   ],
+   "area": 7946,
+   "frontage": 75.5,
+   "depth": 105.2,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r24",
+   "parcels": [
+    "dubai.dxbdeira.r24"
+   ],
+   "area": 9986,
+   "frontage": 94.9,
+   "depth": 105.2,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r25",
+   "parcels": [
+    "dubai.dxbdeira.r25"
+   ],
+   "area": 10827,
+   "frontage": 102.9,
+   "depth": 105.2,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdeira.r26",
+   "parcels": [
+    "dubai.dxbdeira.r26"
+   ],
+   "area": 8640,
+   "frontage": 82.1,
+   "depth": 105.2,
+   "district": "dxbdeira",
+   "zone": "com",
+   "heightCap": 60,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbdowntown.p0117",
+   "parcels": [
+    "dubai.dxbdowntown.p0117"
+   ],
+   "area": 598,
+   "frontage": 26,
+   "depth": 23,
+   "district": "dxbdowntown",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdowntown.p0121",
+   "parcels": [
+    "dubai.dxbdowntown.p0121"
+   ],
+   "area": 527,
+   "frontage": 31,
+   "depth": 17,
+   "district": "dxbdowntown",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdowntown.p0129",
+   "parcels": [
+    "dubai.dxbdowntown.p0129"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "dxbdowntown",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbdowntown.p0144",
+   "parcels": [
+    "dubai.dxbdowntown.p0144"
+   ],
+   "area": 434,
+   "frontage": 31,
+   "depth": 14,
+   "district": "dxbdowntown",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbfahidi.p0080",
+   "parcels": [
+    "dubai.dxbfahidi.p0080"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "dxbfahidi",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbfahidi.p0099",
+   "parcels": [
+    "dubai.dxbfahidi.p0099"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "dxbfahidi",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbfahidi.p0100",
+   "parcels": [
+    "dubai.dxbfahidi.p0100"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "dxbfahidi",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0014",
+   "parcels": [
+    "dubai.dxbjumeirah.p0014"
+   ],
+   "area": 585,
+   "frontage": 39,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0028",
+   "parcels": [
+    "dubai.dxbjumeirah.p0028"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0043",
+   "parcels": [
+    "dubai.dxbjumeirah.p0043"
+   ],
+   "area": 540,
+   "frontage": 36,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0064",
+   "parcels": [
+    "dubai.dxbjumeirah.p0064"
+   ],
+   "area": 390,
+   "frontage": 26,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0072",
+   "parcels": [
+    "dubai.dxbjumeirah.p0072"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0085",
+   "parcels": [
+    "dubai.dxbjumeirah.p0085"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0099",
+   "parcels": [
+    "dubai.dxbjumeirah.p0099"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0112",
+   "parcels": [
+    "dubai.dxbjumeirah.p0112"
+   ],
+   "area": 495,
+   "frontage": 33,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0127",
+   "parcels": [
+    "dubai.dxbjumeirah.p0127"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0139",
+   "parcels": [
+    "dubai.dxbjumeirah.p0139"
+   ],
+   "area": 255,
+   "frontage": 17,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0152",
+   "parcels": [
+    "dubai.dxbjumeirah.p0152"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0169",
+   "parcels": [
+    "dubai.dxbjumeirah.p0169"
+   ],
+   "area": 600,
+   "frontage": 40,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0185",
+   "parcels": [
+    "dubai.dxbjumeirah.p0185"
+   ],
+   "area": 555,
+   "frontage": 37,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0199",
+   "parcels": [
+    "dubai.dxbjumeirah.p0199"
+   ],
+   "area": 315,
+   "frontage": 21,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0211",
+   "parcels": [
+    "dubai.dxbjumeirah.p0211"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0226",
+   "parcels": [
+    "dubai.dxbjumeirah.p0226"
+   ],
+   "area": 510,
+   "frontage": 34,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0236",
+   "parcels": [
+    "dubai.dxbjumeirah.p0236"
+   ],
+   "area": 420,
+   "frontage": 28,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0250",
+   "parcels": [
+    "dubai.dxbjumeirah.p0250"
+   ],
+   "area": 450,
+   "frontage": 30,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0251",
+   "parcels": [
+    "dubai.dxbjumeirah.p0251"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0253",
+   "parcels": [
+    "dubai.dxbjumeirah.p0253"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0260",
+   "parcels": [
+    "dubai.dxbjumeirah.p0260"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0270",
+   "parcels": [
+    "dubai.dxbjumeirah.p0270"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0280",
+   "parcels": [
+    "dubai.dxbjumeirah.p0280"
+   ],
+   "area": 480,
+   "frontage": 32,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0293",
+   "parcels": [
+    "dubai.dxbjumeirah.p0293"
+   ],
+   "area": 300,
+   "frontage": 20,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0308",
+   "parcels": [
+    "dubai.dxbjumeirah.p0308"
+   ],
+   "area": 585,
+   "frontage": 39,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0328",
+   "parcels": [
+    "dubai.dxbjumeirah.p0328"
+   ],
+   "area": 3025,
+   "frontage": 55,
+   "depth": 55,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0342",
+   "parcels": [
+    "dubai.dxbjumeirah.p0342"
+   ],
+   "area": 2035,
+   "frontage": 55,
+   "depth": 37,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0343",
+   "parcels": [
+    "dubai.dxbjumeirah.p0343"
+   ],
+   "area": 2808,
+   "frontage": 54,
+   "depth": 52,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0355",
+   "parcels": [
+    "dubai.dxbjumeirah.p0355"
+   ],
+   "area": 532,
+   "frontage": 38,
+   "depth": 14,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0379",
+   "parcels": [
+    "dubai.dxbjumeirah.p0379"
+   ],
+   "area": 2016,
+   "frontage": 48,
+   "depth": 42,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0390",
+   "parcels": [
+    "dubai.dxbjumeirah.p0390"
+   ],
+   "area": 1400,
+   "frontage": 28,
+   "depth": 50,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0402",
+   "parcels": [
+    "dubai.dxbjumeirah.p0402"
+   ],
+   "area": 1404,
+   "frontage": 36,
+   "depth": 39,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0403",
+   "parcels": [
+    "dubai.dxbjumeirah.p0403"
+   ],
+   "area": 1750,
+   "frontage": 35,
+   "depth": 50,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbjumeirah.p0407",
+   "parcels": [
+    "dubai.dxbjumeirah.p0407"
+   ],
+   "area": 644,
+   "frontage": 23,
+   "depth": 28,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbjumeirah.r27",
+   "parcels": [
+    "dubai.dxbjumeirah.r27"
+   ],
+   "area": 6912,
+   "frontage": 89.6,
+   "depth": 77.2,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r28",
+   "parcels": [
+    "dubai.dxbjumeirah.r28"
+   ],
+   "area": 8386,
+   "frontage": 89.6,
+   "depth": 93.6,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r29",
+   "parcels": [
+    "dubai.dxbjumeirah.r29"
+   ],
+   "area": 7729,
+   "frontage": 89.6,
+   "depth": 86.3,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r30",
+   "parcels": [
+    "dubai.dxbjumeirah.r30"
+   ],
+   "area": 7571,
+   "frontage": 89.6,
+   "depth": 84.5,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r31",
+   "parcels": [
+    "dubai.dxbjumeirah.r31"
+   ],
+   "area": 8705,
+   "frontage": 89.6,
+   "depth": 97.2,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r32",
+   "parcels": [
+    "dubai.dxbjumeirah.r32"
+   ],
+   "area": 7566,
+   "frontage": 98.1,
+   "depth": 77.2,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r33",
+   "parcels": [
+    "dubai.dxbjumeirah.r33"
+   ],
+   "area": 9180,
+   "frontage": 98.1,
+   "depth": 93.6,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r34",
+   "parcels": [
+    "dubai.dxbjumeirah.r34"
+   ],
+   "area": 8545,
+   "frontage": 98.1,
+   "depth": 87.1,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r35",
+   "parcels": [
+    "dubai.dxbjumeirah.r35"
+   ],
+   "area": 8288,
+   "frontage": 98.1,
+   "depth": 84.5,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r36",
+   "parcels": [
+    "dubai.dxbjumeirah.r36"
+   ],
+   "area": 8461,
+   "frontage": 98.1,
+   "depth": 86.3,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r37",
+   "parcels": [
+    "dubai.dxbjumeirah.r37"
+   ],
+   "area": 9529,
+   "frontage": 98.1,
+   "depth": 97.2,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r38",
+   "parcels": [
+    "dubai.dxbjumeirah.r38"
+   ],
+   "area": 10097,
+   "frontage": 107.9,
+   "depth": 93.6,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r39",
+   "parcels": [
+    "dubai.dxbjumeirah.r39"
+   ],
+   "area": 9399,
+   "frontage": 107.9,
+   "depth": 87.1,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r40",
+   "parcels": [
+    "dubai.dxbjumeirah.r40"
+   ],
+   "area": 9116,
+   "frontage": 107.9,
+   "depth": 84.5,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r41",
+   "parcels": [
+    "dubai.dxbjumeirah.r41"
+   ],
+   "area": 8916,
+   "frontage": 107.9,
+   "depth": 82.7,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r42",
+   "parcels": [
+    "dubai.dxbjumeirah.r42"
+   ],
+   "area": 9306,
+   "frontage": 107.9,
+   "depth": 86.3,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r43",
+   "parcels": [
+    "dubai.dxbjumeirah.r43"
+   ],
+   "area": 8407,
+   "frontage": 89.8,
+   "depth": 93.6,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r44",
+   "parcels": [
+    "dubai.dxbjumeirah.r44"
+   ],
+   "area": 7826,
+   "frontage": 89.8,
+   "depth": 87.1,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r45",
+   "parcels": [
+    "dubai.dxbjumeirah.r45"
+   ],
+   "area": 7590,
+   "frontage": 89.8,
+   "depth": 84.5,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbjumeirah.r46",
+   "parcels": [
+    "dubai.dxbjumeirah.r46"
+   ],
+   "area": 7423,
+   "frontage": 89.8,
+   "depth": 82.7,
+   "district": "dxbjumeirah",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "dubai.dxbsatwa.p0022",
+   "parcels": [
+    "dubai.dxbsatwa.p0022"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0034",
+   "parcels": [
+    "dubai.dxbsatwa.p0034"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0054",
+   "parcels": [
+    "dubai.dxbsatwa.p0054"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0078",
+   "parcels": [
+    "dubai.dxbsatwa.p0078"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0086",
+   "parcels": [
+    "dubai.dxbsatwa.p0086"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0096",
+   "parcels": [
+    "dubai.dxbsatwa.p0096"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0122",
+   "parcels": [
+    "dubai.dxbsatwa.p0122"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0143",
+   "parcels": [
+    "dubai.dxbsatwa.p0143"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0157",
+   "parcels": [
+    "dubai.dxbsatwa.p0157"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0176",
+   "parcels": [
+    "dubai.dxbsatwa.p0176"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0198",
+   "parcels": [
+    "dubai.dxbsatwa.p0198"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbsatwa.p0235",
+   "parcels": [
+    "dubai.dxbsatwa.p0235"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0007",
+   "parcels": [
+    "dubai.dxbszr.p0007"
+   ],
+   "area": 2052,
+   "frontage": 54,
+   "depth": 38,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbszr.p0014",
+   "parcels": [
+    "dubai.dxbszr.p0014"
+   ],
+   "area": 2090,
+   "frontage": 55,
+   "depth": 38,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "dubai.dxbszr.p0016",
+   "parcels": [
+    "dubai.dxbszr.p0016"
+   ],
+   "area": 572,
+   "frontage": 44,
+   "depth": 13,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0021",
+   "parcels": [
+    "dubai.dxbszr.p0021"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0030",
+   "parcels": [
+    "dubai.dxbszr.p0030"
+   ],
+   "area": 513,
+   "frontage": 27,
+   "depth": 19,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0031",
+   "parcels": [
+    "dubai.dxbszr.p0031"
+   ],
+   "area": 682,
+   "frontage": 31,
+   "depth": 22,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0089",
+   "parcels": [
+    "dubai.dxbszr.p0089"
+   ],
+   "area": 540,
+   "frontage": 54,
+   "depth": 10,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0090",
+   "parcels": [
+    "dubai.dxbszr.p0090"
+   ],
+   "area": 300,
+   "frontage": 30,
+   "depth": 10,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0091",
+   "parcels": [
+    "dubai.dxbszr.p0091"
+   ],
+   "area": 500,
+   "frontage": 50,
+   "depth": 10,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0092",
+   "parcels": [
+    "dubai.dxbszr.p0092"
+   ],
+   "area": 540,
+   "frontage": 54,
+   "depth": 10,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "dubai.dxbszr.p0112",
+   "parcels": [
+    "dubai.dxbszr.p0112"
+   ],
+   "area": 684,
+   "frontage": 38,
+   "depth": 18,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "set:dubai.dxbburdubai.p0013+dubai.dxbburdubai.p0014",
+   "parcels": [
+    "dubai.dxbburdubai.p0013",
+    "dubai.dxbburdubai.p0014"
+   ],
+   "area": 450,
+   "frontage": 45,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbburdubai.p0014+dubai.dxbburdubai.p0015",
+   "parcels": [
+    "dubai.dxbburdubai.p0014",
+    "dubai.dxbburdubai.p0015"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbburdubai.p0015+dubai.dxbburdubai.p0016",
+   "parcels": [
+    "dubai.dxbburdubai.p0015",
+    "dubai.dxbburdubai.p0016"
+   ],
+   "area": 420,
+   "frontage": 42,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbburdubai.p0016+dubai.dxbburdubai.p0017",
+   "parcels": [
+    "dubai.dxbburdubai.p0016",
+    "dubai.dxbburdubai.p0017"
+   ],
+   "area": 560,
+   "frontage": 56,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbburdubai.p0017+dubai.dxbburdubai.p0018",
+   "parcels": [
+    "dubai.dxbburdubai.p0017",
+    "dubai.dxbburdubai.p0018"
+   ],
+   "area": 520,
+   "frontage": 52,
+   "depth": 10,
+   "district": "dxbburdubai",
+   "zone": null,
+   "heightCap": 50,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0089+dubai.dxbdeira.p0090",
+   "parcels": [
+    "dubai.dxbdeira.p0089",
+    "dubai.dxbdeira.p0090"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0090+dubai.dxbdeira.p0091",
+   "parcels": [
+    "dubai.dxbdeira.p0090",
+    "dubai.dxbdeira.p0091"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0091+dubai.dxbdeira.p0092",
+   "parcels": [
+    "dubai.dxbdeira.p0091",
+    "dubai.dxbdeira.p0092"
+   ],
+   "area": 627,
+   "frontage": 57,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0095+dubai.dxbdeira.p0096",
+   "parcels": [
+    "dubai.dxbdeira.p0095",
+    "dubai.dxbdeira.p0096"
+   ],
+   "area": 470,
+   "frontage": 47,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0111+dubai.dxbdeira.p0112",
+   "parcels": [
+    "dubai.dxbdeira.p0111",
+    "dubai.dxbdeira.p0112"
+   ],
+   "area": 506,
+   "frontage": 46,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0115+dubai.dxbdeira.p0116",
+   "parcels": [
+    "dubai.dxbdeira.p0115",
+    "dubai.dxbdeira.p0116"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0116+dubai.dxbdeira.p0117",
+   "parcels": [
+    "dubai.dxbdeira.p0116",
+    "dubai.dxbdeira.p0117"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0117+dubai.dxbdeira.p0118",
+   "parcels": [
+    "dubai.dxbdeira.p0117",
+    "dubai.dxbdeira.p0118"
+   ],
+   "area": 627,
+   "frontage": 57,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0118+dubai.dxbdeira.p0119",
+   "parcels": [
+    "dubai.dxbdeira.p0118",
+    "dubai.dxbdeira.p0119"
+   ],
+   "area": 627,
+   "frontage": 57,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0119+dubai.dxbdeira.p0120",
+   "parcels": [
+    "dubai.dxbdeira.p0119",
+    "dubai.dxbdeira.p0120"
+   ],
+   "area": 572,
+   "frontage": 52,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0122+dubai.dxbdeira.p0123",
+   "parcels": [
+    "dubai.dxbdeira.p0122",
+    "dubai.dxbdeira.p0123"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0123+dubai.dxbdeira.p0124",
+   "parcels": [
+    "dubai.dxbdeira.p0123",
+    "dubai.dxbdeira.p0124"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0127+dubai.dxbdeira.p0128",
+   "parcels": [
+    "dubai.dxbdeira.p0127",
+    "dubai.dxbdeira.p0128"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0128+dubai.dxbdeira.p0129",
+   "parcels": [
+    "dubai.dxbdeira.p0128",
+    "dubai.dxbdeira.p0129"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0129+dubai.dxbdeira.p0130",
+   "parcels": [
+    "dubai.dxbdeira.p0129",
+    "dubai.dxbdeira.p0130"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0130+dubai.dxbdeira.p0131",
+   "parcels": [
+    "dubai.dxbdeira.p0130",
+    "dubai.dxbdeira.p0131"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0132+dubai.dxbdeira.p0133",
+   "parcels": [
+    "dubai.dxbdeira.p0132",
+    "dubai.dxbdeira.p0133"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0133+dubai.dxbdeira.p0134",
+   "parcels": [
+    "dubai.dxbdeira.p0133",
+    "dubai.dxbdeira.p0134"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0134+dubai.dxbdeira.p0135",
+   "parcels": [
+    "dubai.dxbdeira.p0134",
+    "dubai.dxbdeira.p0135"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0137+dubai.dxbdeira.p0138",
+   "parcels": [
+    "dubai.dxbdeira.p0137",
+    "dubai.dxbdeira.p0138"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0142+dubai.dxbdeira.p0143",
+   "parcels": [
+    "dubai.dxbdeira.p0142",
+    "dubai.dxbdeira.p0143"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0145+dubai.dxbdeira.p0146",
+   "parcels": [
+    "dubai.dxbdeira.p0145",
+    "dubai.dxbdeira.p0146"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0146+dubai.dxbdeira.p0147",
+   "parcels": [
+    "dubai.dxbdeira.p0146",
+    "dubai.dxbdeira.p0147"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0150+dubai.dxbdeira.p0151",
+   "parcels": [
+    "dubai.dxbdeira.p0150",
+    "dubai.dxbdeira.p0151"
+   ],
+   "area": 550,
+   "frontage": 50,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0151+dubai.dxbdeira.p0152",
+   "parcels": [
+    "dubai.dxbdeira.p0151",
+    "dubai.dxbdeira.p0152"
+   ],
+   "area": 583,
+   "frontage": 53,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0152+dubai.dxbdeira.p0153",
+   "parcels": [
+    "dubai.dxbdeira.p0152",
+    "dubai.dxbdeira.p0153"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0153+dubai.dxbdeira.p0154",
+   "parcels": [
+    "dubai.dxbdeira.p0153",
+    "dubai.dxbdeira.p0154"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0156+dubai.dxbdeira.p0157",
+   "parcels": [
+    "dubai.dxbdeira.p0156",
+    "dubai.dxbdeira.p0157"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0160+dubai.dxbdeira.p0161",
+   "parcels": [
+    "dubai.dxbdeira.p0160",
+    "dubai.dxbdeira.p0161"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0161+dubai.dxbdeira.p0162",
+   "parcels": [
+    "dubai.dxbdeira.p0161",
+    "dubai.dxbdeira.p0162"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0162+dubai.dxbdeira.p0163",
+   "parcels": [
+    "dubai.dxbdeira.p0162",
+    "dubai.dxbdeira.p0163"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0164+dubai.dxbdeira.p0165",
+   "parcels": [
+    "dubai.dxbdeira.p0164",
+    "dubai.dxbdeira.p0165"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0165+dubai.dxbdeira.p0166",
+   "parcels": [
+    "dubai.dxbdeira.p0165",
+    "dubai.dxbdeira.p0166"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0168+dubai.dxbdeira.p0169",
+   "parcels": [
+    "dubai.dxbdeira.p0168",
+    "dubai.dxbdeira.p0169"
+   ],
+   "area": 352,
+   "frontage": 32,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0171+dubai.dxbdeira.p0172",
+   "parcels": [
+    "dubai.dxbdeira.p0171",
+    "dubai.dxbdeira.p0172"
+   ],
+   "area": 583,
+   "frontage": 53,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0172+dubai.dxbdeira.p0173",
+   "parcels": [
+    "dubai.dxbdeira.p0172",
+    "dubai.dxbdeira.p0173"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0175+dubai.dxbdeira.p0176",
+   "parcels": [
+    "dubai.dxbdeira.p0175",
+    "dubai.dxbdeira.p0176"
+   ],
+   "area": 528,
+   "frontage": 48,
+   "depth": 11,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0219+dubai.dxbdeira.p0220",
+   "parcels": [
+    "dubai.dxbdeira.p0219",
+    "dubai.dxbdeira.p0220"
+   ],
+   "area": 400,
+   "frontage": 40,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0222+dubai.dxbdeira.p0223",
+   "parcels": [
+    "dubai.dxbdeira.p0222",
+    "dubai.dxbdeira.p0223"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0223+dubai.dxbdeira.p0224",
+   "parcels": [
+    "dubai.dxbdeira.p0223",
+    "dubai.dxbdeira.p0224"
+   ],
+   "area": 370,
+   "frontage": 37,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0224+dubai.dxbdeira.p0225",
+   "parcels": [
+    "dubai.dxbdeira.p0224",
+    "dubai.dxbdeira.p0225"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0231+dubai.dxbdeira.p0232",
+   "parcels": [
+    "dubai.dxbdeira.p0231",
+    "dubai.dxbdeira.p0232"
+   ],
+   "area": 380,
+   "frontage": 38,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0232+dubai.dxbdeira.p0233",
+   "parcels": [
+    "dubai.dxbdeira.p0232",
+    "dubai.dxbdeira.p0233"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0233+dubai.dxbdeira.p0234",
+   "parcels": [
+    "dubai.dxbdeira.p0233",
+    "dubai.dxbdeira.p0234"
+   ],
+   "area": 460,
+   "frontage": 46,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0267+dubai.dxbdeira.p0268",
+   "parcels": [
+    "dubai.dxbdeira.p0267",
+    "dubai.dxbdeira.p0268"
+   ],
+   "area": 943,
+   "frontage": 41,
+   "depth": 23,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0395+dubai.dxbdeira.p0396",
+   "parcels": [
+    "dubai.dxbdeira.p0395",
+    "dubai.dxbdeira.p0396"
+   ],
+   "area": 470,
+   "frontage": 47,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0397+dubai.dxbdeira.p0398",
+   "parcels": [
+    "dubai.dxbdeira.p0397",
+    "dubai.dxbdeira.p0398"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0398+dubai.dxbdeira.p0399",
+   "parcels": [
+    "dubai.dxbdeira.p0398",
+    "dubai.dxbdeira.p0399"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbdeira.p0399+dubai.dxbdeira.p0400",
+   "parcels": [
+    "dubai.dxbdeira.p0399",
+    "dubai.dxbdeira.p0400"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "dxbdeira",
+   "zone": null,
+   "heightCap": 60,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0014+dubai.dxbjumeirah.p0028",
+   "parcels": [
+    "dubai.dxbjumeirah.p0014",
+    "dubai.dxbjumeirah.p0028"
+   ],
+   "area": 930,
+   "frontage": 62,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0028+dubai.dxbjumeirah.p0043",
+   "parcels": [
+    "dubai.dxbjumeirah.p0028",
+    "dubai.dxbjumeirah.p0043"
+   ],
+   "area": 885,
+   "frontage": 59,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0043+dubai.dxbjumeirah.p0064",
+   "parcels": [
+    "dubai.dxbjumeirah.p0043",
+    "dubai.dxbjumeirah.p0064"
+   ],
+   "area": 930,
+   "frontage": 62,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0064+dubai.dxbjumeirah.p0072",
+   "parcels": [
+    "dubai.dxbjumeirah.p0064",
+    "dubai.dxbjumeirah.p0072"
+   ],
+   "area": 690,
+   "frontage": 46,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0072+dubai.dxbjumeirah.p0085",
+   "parcels": [
+    "dubai.dxbjumeirah.p0072",
+    "dubai.dxbjumeirah.p0085"
+   ],
+   "area": 600,
+   "frontage": 40,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0085+dubai.dxbjumeirah.p0099",
+   "parcels": [
+    "dubai.dxbjumeirah.p0085",
+    "dubai.dxbjumeirah.p0099"
+   ],
+   "area": 750,
+   "frontage": 50,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0099+dubai.dxbjumeirah.p0112",
+   "parcels": [
+    "dubai.dxbjumeirah.p0099",
+    "dubai.dxbjumeirah.p0112"
+   ],
+   "area": 945,
+   "frontage": 63,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0112+dubai.dxbjumeirah.p0127",
+   "parcels": [
+    "dubai.dxbjumeirah.p0112",
+    "dubai.dxbjumeirah.p0127"
+   ],
+   "area": 855,
+   "frontage": 57,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0127+dubai.dxbjumeirah.p0139",
+   "parcels": [
+    "dubai.dxbjumeirah.p0127",
+    "dubai.dxbjumeirah.p0139"
+   ],
+   "area": 615,
+   "frontage": 41,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0139+dubai.dxbjumeirah.p0152",
+   "parcels": [
+    "dubai.dxbjumeirah.p0139",
+    "dubai.dxbjumeirah.p0152"
+   ],
+   "area": 705,
+   "frontage": 47,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0152+dubai.dxbjumeirah.p0169",
+   "parcels": [
+    "dubai.dxbjumeirah.p0152",
+    "dubai.dxbjumeirah.p0169"
+   ],
+   "area": 1050,
+   "frontage": 70,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0185+dubai.dxbjumeirah.p0199",
+   "parcels": [
+    "dubai.dxbjumeirah.p0185",
+    "dubai.dxbjumeirah.p0199"
+   ],
+   "area": 870,
+   "frontage": 58,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0199+dubai.dxbjumeirah.p0211",
+   "parcels": [
+    "dubai.dxbjumeirah.p0199",
+    "dubai.dxbjumeirah.p0211"
+   ],
+   "area": 765,
+   "frontage": 51,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0211+dubai.dxbjumeirah.p0226",
+   "parcels": [
+    "dubai.dxbjumeirah.p0211",
+    "dubai.dxbjumeirah.p0226"
+   ],
+   "area": 960,
+   "frontage": 64,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0226+dubai.dxbjumeirah.p0236",
+   "parcels": [
+    "dubai.dxbjumeirah.p0226",
+    "dubai.dxbjumeirah.p0236"
+   ],
+   "area": 930,
+   "frontage": 62,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0236+dubai.dxbjumeirah.p0250",
+   "parcels": [
+    "dubai.dxbjumeirah.p0236",
+    "dubai.dxbjumeirah.p0250"
+   ],
+   "area": 870,
+   "frontage": 58,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0250+dubai.dxbjumeirah.p0260",
+   "parcels": [
+    "dubai.dxbjumeirah.p0250",
+    "dubai.dxbjumeirah.p0260"
+   ],
+   "area": 825,
+   "frontage": 55,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0260+dubai.dxbjumeirah.p0270",
+   "parcels": [
+    "dubai.dxbjumeirah.p0260",
+    "dubai.dxbjumeirah.p0270"
+   ],
+   "area": 705,
+   "frontage": 47,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0270+dubai.dxbjumeirah.p0280",
+   "parcels": [
+    "dubai.dxbjumeirah.p0270",
+    "dubai.dxbjumeirah.p0280"
+   ],
+   "area": 810,
+   "frontage": 54,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0280+dubai.dxbjumeirah.p0293",
+   "parcels": [
+    "dubai.dxbjumeirah.p0280",
+    "dubai.dxbjumeirah.p0293"
+   ],
+   "area": 780,
+   "frontage": 52,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbjumeirah.p0293+dubai.dxbjumeirah.p0308",
+   "parcels": [
+    "dubai.dxbjumeirah.p0293",
+    "dubai.dxbjumeirah.p0308"
+   ],
+   "area": 885,
+   "frontage": 59,
+   "depth": 15,
+   "district": "dxbjumeirah",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbsatwa.p0034+dubai.dxbsatwa.p0054",
+   "parcels": [
+    "dubai.dxbsatwa.p0034",
+    "dubai.dxbsatwa.p0054"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbsatwa.p0054+dubai.dxbsatwa.p0078",
+   "parcels": [
+    "dubai.dxbsatwa.p0054",
+    "dubai.dxbsatwa.p0078"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbsatwa.p0078+dubai.dxbsatwa.p0086",
+   "parcels": [
+    "dubai.dxbsatwa.p0078",
+    "dubai.dxbsatwa.p0086"
+   ],
+   "area": 583,
+   "frontage": 53,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbsatwa.p0122+dubai.dxbsatwa.p0143",
+   "parcels": [
+    "dubai.dxbsatwa.p0122",
+    "dubai.dxbsatwa.p0143"
+   ],
+   "area": 495,
+   "frontage": 45,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbsatwa.p0143+dubai.dxbsatwa.p0157",
+   "parcels": [
+    "dubai.dxbsatwa.p0143",
+    "dubai.dxbsatwa.p0157"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbsatwa.p0157+dubai.dxbsatwa.p0176",
+   "parcels": [
+    "dubai.dxbsatwa.p0157",
+    "dubai.dxbsatwa.p0176"
+   ],
+   "area": 374,
+   "frontage": 34,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbsatwa.p0176+dubai.dxbsatwa.p0198",
+   "parcels": [
+    "dubai.dxbsatwa.p0176",
+    "dubai.dxbsatwa.p0198"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "dxbsatwa",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:dubai.dxbszr.p0016+dubai.dxbszr.p0021",
+   "parcels": [
+    "dubai.dxbszr.p0016",
+    "dubai.dxbszr.p0021"
+   ],
+   "area": 936,
+   "frontage": 72,
+   "depth": 13,
+   "district": "dxbszr",
+   "zone": null,
+   "heightCap": 260,
+   "kind": "set"
+  }
+ ]
+}

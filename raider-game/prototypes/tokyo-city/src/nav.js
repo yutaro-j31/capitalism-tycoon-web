@@ -381,7 +381,13 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
     parseizieme: [-600, -200, 340], parplaine: [500, -900, 420], parnord: [0, -700, 420], parest: [900, -100, 380], parsud: [0, 700, 420],
     /* Phase 7: Seoul's districts */
     seljongno: [-60, -440, 360], selbukchon: [90, -700, 320], selmyeong: [-20, -230, 340], selyongsan: [-200, 0, 360], selyeouido: [-680, 440, 380],
-    selgangnam: [620, 450, 400], selguro: [-1200, 600, 420], selmapo: [-800, -300, 420], selgangbuk: [600, -600, 420], selsouth: [0, 700, 420] };
+    selgangnam: [620, 450, 400], selguro: [-1200, 600, 420], selmapo: [-800, -300, 420], selgangbuk: [600, -600, 420], selsouth: [0, 700, 420],
+    /* Phase 7: San Francisco's districts */
+    sffidi: [620, -360, 360], sfsoma: [600, 200, 400], sfchinatown: [200, -360, 300], sfunionsq: [-50, -360, 320], sfcivic: [50, 20, 360],
+    sfnorthbeach: [400, -700, 360], sfwestadd: [-550, 0, 420], sfmission: [50, 420, 380], sfdogpatch: [700, 800, 420], sfmarina: [-500, -700, 420], sfsunset: [-1200, 0, 420], sfsouth: [-550, 800, 420],
+    /* Phase 7: Dubai's districts */
+    dxbfahidi: [-100, -460, 320], dxbszr: [-300, 160, 400], dxbdowntown: [100, 300, 400], dxbbizbay: [600, 160, 420], dxbburdubai: [500, -460, 380],
+    dxbdeira: [0, -760, 380], dxbsatwa: [-650, -460, 380], dxbjumeirah: [-750, 300, 420], dxbalquoz: [300, 800, 420] };
   function go(target) {
     document.querySelectorAll('.sheet').forEach(s => { s.hidden = true; }); const [k, v] = target.split(/:(.*)/s);
     if (nav.screen === 'world') hideWorld(true);
@@ -415,7 +421,7 @@ CE.EconAdapter = function (game) { /* the bridge: snapshot out, intents in, even
   function hideWorld(quiet) { const w = $('#worldmap'); w.classList.remove('open'); setTimeout(() => { if (!w.classList.contains('open')) w.hidden = true; }, 300); nav.screen = 'city'; nav.log.push('city'); if (!quiet && nav.worldCam) M.setCamera(nav.worldCam); }
   /* Phase 6A: entering another built city. Inside the game copy the overlay rebuilds the map on that city (the coordinator keeps both tables);
      the stand-alone prototype reloads itself with ?city=. Entering the city on screen only closes the world view, as before. */
-  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra', paris: 'par', seoul: 'sel' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka', spk: 'sapporo', fra: 'frankfurt', par: 'paris', sel: 'seoul' };
+  const GAME_CITY = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra', paris: 'par', seoul: 'sel', sanfrancisco: 'sfo', dubai: 'dxb' }, MAP_CITY = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka', spk: 'sapporo', fra: 'frankfurt', par: 'paris', sel: 'seoul', sfo: 'sanfrancisco', dxb: 'dubai' };
   const hereCity = () => GAME_CITY[M.getCity().cityId] || 'tyo';
   function enterCity(id) { const c = CE.MOCK_CITIES.find(q => q.id === id); if (!c || !c.built) { toast(`${c ? c.n : id}はまだ制作していません（26都市の量産は Owner の承認後）`); return; }
     if (id === hereCity()) { hideWorld(false); return; }

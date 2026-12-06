@@ -11,7 +11,7 @@
 'use strict';
 CE.PROFILE_SCHEMA_VERSION = 2;
 /* the map's cityId <-> rev85 CITIES id. Explicit (never guessed from the name). QA test areas point at the city they imitate */
-CE.CITY_ID_MAP = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra', paris: 'par', seoul: 'sel', 'qa-ny': 'nyc', 'qa-hk': 'hkg', 'qa-ldn': 'lon' };
+CE.CITY_ID_MAP = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra', paris: 'par', seoul: 'sel', sanfrancisco: 'sfo', dubai: 'dxb', 'qa-ny': 'nyc', 'qa-hk': 'hkg', 'qa-ldn': 'lon' };
 CE.PROFILE_SCHEMA = {
   required: ['id', 'name', 'seed', 'layoutVersion', 'plan', 'view', 'coast', 'river', 'roads', 'districts', 'facilities', 'entities'],
   defaults: { schema: 2, gameCityId: null, vacantSites: [], roadGraph: null, rotGrid: [], curves: [], islands: [], canals: [], parks: [], plazas: [], decks: [], rails: [], ports: [], landmarks: [], terrain: null, expressway: null, bridge: null, shotengai: null, palace: null, core: null,

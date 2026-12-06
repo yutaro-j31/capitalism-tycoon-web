@@ -1,0 +1,4620 @@
+{
+ "provenance": "CityMap.getDevCandidates() from the built map (layout sanfrancisco-L1.0); Phase 7g first San Francisco set: tiers 1-2 from the generated lots, tier 3 = 46 reserve sites (profile-sanfrancisco.js reserveSites)",
+ "layoutVersion": "sanfrancisco-L1.0",
+ "candSet": "sanfrancisco-C1",
+ "candidates": [
+  {
+   "id": "chain:sanfrancisco.sfmarina.p0242+sanfrancisco.sfmarina.p0243+sanfrancisco.sfmarina.p0244",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0242",
+    "sanfrancisco.sfmarina.p0243",
+    "sanfrancisco.sfmarina.p0244"
+   ],
+   "area": 1652,
+   "frontage": 59,
+   "depth": 28,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfmission.p0167+sanfrancisco.sfmission.p0168+sanfrancisco.sfmission.p0169",
+   "parcels": [
+    "sanfrancisco.sfmission.p0167",
+    "sanfrancisco.sfmission.p0168",
+    "sanfrancisco.sfmission.p0169"
+   ],
+   "area": 846,
+   "frontage": 47,
+   "depth": 18,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfmission.p0167+sanfrancisco.sfmission.p0168+sanfrancisco.sfmission.p0169+sanfrancisco.sfmission.p0170",
+   "parcels": [
+    "sanfrancisco.sfmission.p0167",
+    "sanfrancisco.sfmission.p0168",
+    "sanfrancisco.sfmission.p0169",
+    "sanfrancisco.sfmission.p0170"
+   ],
+   "area": 1116,
+   "frontage": 62,
+   "depth": 18,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfmission.p0167+sanfrancisco.sfmission.p0168+sanfrancisco.sfmission.p0169+sanfrancisco.sfmission.p0170+sanfrancisco.sfmission.p0171",
+   "parcels": [
+    "sanfrancisco.sfmission.p0167",
+    "sanfrancisco.sfmission.p0168",
+    "sanfrancisco.sfmission.p0169",
+    "sanfrancisco.sfmission.p0170",
+    "sanfrancisco.sfmission.p0171"
+   ],
+   "area": 1332,
+   "frontage": 74,
+   "depth": 18,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfmission.p0168+sanfrancisco.sfmission.p0169+sanfrancisco.sfmission.p0170",
+   "parcels": [
+    "sanfrancisco.sfmission.p0168",
+    "sanfrancisco.sfmission.p0169",
+    "sanfrancisco.sfmission.p0170"
+   ],
+   "area": 720,
+   "frontage": 40,
+   "depth": 18,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfmission.p0168+sanfrancisco.sfmission.p0169+sanfrancisco.sfmission.p0170+sanfrancisco.sfmission.p0171",
+   "parcels": [
+    "sanfrancisco.sfmission.p0168",
+    "sanfrancisco.sfmission.p0169",
+    "sanfrancisco.sfmission.p0170",
+    "sanfrancisco.sfmission.p0171"
+   ],
+   "area": 936,
+   "frontage": 52,
+   "depth": 18,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfmission.p0169+sanfrancisco.sfmission.p0170+sanfrancisco.sfmission.p0171",
+   "parcels": [
+    "sanfrancisco.sfmission.p0169",
+    "sanfrancisco.sfmission.p0170",
+    "sanfrancisco.sfmission.p0171"
+   ],
+   "area": 720,
+   "frontage": 40,
+   "depth": 18,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfsunset.p0179+sanfrancisco.sfsunset.p0180+sanfrancisco.sfsunset.p0181",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0179",
+    "sanfrancisco.sfsunset.p0180",
+    "sanfrancisco.sfsunset.p0181"
+   ],
+   "area": 1219,
+   "frontage": 53,
+   "depth": 23,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfsunset.p0179+sanfrancisco.sfsunset.p0180+sanfrancisco.sfsunset.p0181+sanfrancisco.sfsunset.p0182",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0179",
+    "sanfrancisco.sfsunset.p0180",
+    "sanfrancisco.sfsunset.p0181",
+    "sanfrancisco.sfsunset.p0182"
+   ],
+   "area": 1656,
+   "frontage": 72,
+   "depth": 23,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "chain:sanfrancisco.sfsunset.p0180+sanfrancisco.sfsunset.p0181+sanfrancisco.sfsunset.p0182",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0180",
+    "sanfrancisco.sfsunset.p0181",
+    "sanfrancisco.sfsunset.p0182"
+   ],
+   "area": 1311,
+   "frontage": 57,
+   "depth": 23,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "chain",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfchinatown.p0016",
+   "parcels": [
+    "sanfrancisco.sfchinatown.p0016"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfchinatown",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfchinatown.p0032",
+   "parcels": [
+    "sanfrancisco.sfchinatown.p0032"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "sfchinatown",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfchinatown.p0061",
+   "parcels": [
+    "sanfrancisco.sfchinatown.p0061"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sfchinatown",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfchinatown.p0072",
+   "parcels": [
+    "sanfrancisco.sfchinatown.p0072"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfchinatown",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfchinatown.p0100",
+   "parcels": [
+    "sanfrancisco.sfchinatown.p0100"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sfchinatown",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfchinatown.p0120",
+   "parcels": [
+    "sanfrancisco.sfchinatown.p0120"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sfchinatown",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0013",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0013"
+   ],
+   "area": 609,
+   "frontage": 21,
+   "depth": 29,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0016",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0016"
+   ],
+   "area": 475,
+   "frontage": 25,
+   "depth": 19,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0045",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0045"
+   ],
+   "area": 180,
+   "frontage": 15,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0046",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0046"
+   ],
+   "area": 240,
+   "frontage": 20,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0062",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0062"
+   ],
+   "area": 528,
+   "frontage": 24,
+   "depth": 22,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0065",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0065"
+   ],
+   "area": 432,
+   "frontage": 36,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0066",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0066"
+   ],
+   "area": 348,
+   "frontage": 29,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0067",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0067"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0068",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0068"
+   ],
+   "area": 372,
+   "frontage": 31,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0069",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0069"
+   ],
+   "area": 204,
+   "frontage": 17,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0070",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0070"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0071",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0071"
+   ],
+   "area": 348,
+   "frontage": 29,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0084",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0084"
+   ],
+   "area": 575,
+   "frontage": 25,
+   "depth": 23,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0093",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0093"
+   ],
+   "area": 1716,
+   "frontage": 39,
+   "depth": 44,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0106",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0106"
+   ],
+   "area": 1702,
+   "frontage": 37,
+   "depth": 46,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0109",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0109"
+   ],
+   "area": 1400,
+   "frontage": 35,
+   "depth": 40,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0128",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0128"
+   ],
+   "area": 1806,
+   "frontage": 42,
+   "depth": 43,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0129",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0129"
+   ],
+   "area": 1980,
+   "frontage": 45,
+   "depth": 44,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0131",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0131"
+   ],
+   "area": 1536,
+   "frontage": 32,
+   "depth": 48,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0132",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0132"
+   ],
+   "area": 414,
+   "frontage": 23,
+   "depth": 18,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0133",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0133"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0134",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0134"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0135",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0135"
+   ],
+   "area": 455,
+   "frontage": 35,
+   "depth": 13,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0143",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0143"
+   ],
+   "area": 1380,
+   "frontage": 30,
+   "depth": 46,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0148",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0148"
+   ],
+   "area": 1260,
+   "frontage": 36,
+   "depth": 35,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0157",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0157"
+   ],
+   "area": 308,
+   "frontage": 11,
+   "depth": 28,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfcivic.p0159",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0159"
+   ],
+   "area": 416,
+   "frontage": 13,
+   "depth": 32,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r01",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r01"
+   ],
+   "area": 8680,
+   "frontage": 95.7,
+   "depth": 90.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r02",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r02"
+   ],
+   "area": 7594,
+   "frontage": 83.7,
+   "depth": 90.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r03",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r03"
+   ],
+   "area": 8044,
+   "frontage": 88.7,
+   "depth": 90.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r04",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r04"
+   ],
+   "area": 8195,
+   "frontage": 90.3,
+   "depth": 90.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r05",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r05"
+   ],
+   "area": 6657,
+   "frontage": 73.4,
+   "depth": 90.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r06",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r06"
+   ],
+   "area": 8162,
+   "frontage": 90,
+   "depth": 90.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r07",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r07"
+   ],
+   "area": 8630,
+   "frontage": 95.1,
+   "depth": 90.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r08",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r08"
+   ],
+   "area": 7719,
+   "frontage": 95.7,
+   "depth": 80.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r09",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r09"
+   ],
+   "area": 6753,
+   "frontage": 83.7,
+   "depth": 80.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r10",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r10"
+   ],
+   "area": 7153,
+   "frontage": 88.7,
+   "depth": 80.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r11",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r11"
+   ],
+   "area": 7287,
+   "frontage": 90.3,
+   "depth": 80.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r12",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r12"
+   ],
+   "area": 5920,
+   "frontage": 73.4,
+   "depth": 80.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r13",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r13"
+   ],
+   "area": 7258,
+   "frontage": 90,
+   "depth": 80.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfdogpatch.r14",
+   "parcels": [
+    "sanfrancisco.sfdogpatch.r14"
+   ],
+   "area": 7674,
+   "frontage": 95.1,
+   "depth": 80.7,
+   "district": "sfdogpatch",
+   "zone": "ind",
+   "heightCap": 40,
+   "kind": "reserve-yard",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0001",
+   "parcels": [
+    "sanfrancisco.sffidi.p0001"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0002",
+   "parcels": [
+    "sanfrancisco.sffidi.p0002"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0003",
+   "parcels": [
+    "sanfrancisco.sffidi.p0003"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0004",
+   "parcels": [
+    "sanfrancisco.sffidi.p0004"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0005",
+   "parcels": [
+    "sanfrancisco.sffidi.p0005"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0006",
+   "parcels": [
+    "sanfrancisco.sffidi.p0006"
+   ],
+   "area": 407,
+   "frontage": 37,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0007",
+   "parcels": [
+    "sanfrancisco.sffidi.p0007"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0008",
+   "parcels": [
+    "sanfrancisco.sffidi.p0008"
+   ],
+   "area": 418,
+   "frontage": 38,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0009",
+   "parcels": [
+    "sanfrancisco.sffidi.p0009"
+   ],
+   "area": 462,
+   "frontage": 42,
+   "depth": 11,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0070",
+   "parcels": [
+    "sanfrancisco.sffidi.p0070"
+   ],
+   "area": 208,
+   "frontage": 16,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0083",
+   "parcels": [
+    "sanfrancisco.sffidi.p0083"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0097",
+   "parcels": [
+    "sanfrancisco.sffidi.p0097"
+   ],
+   "area": 676,
+   "frontage": 52,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0107",
+   "parcels": [
+    "sanfrancisco.sffidi.p0107"
+   ],
+   "area": 481,
+   "frontage": 37,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0113",
+   "parcels": [
+    "sanfrancisco.sffidi.p0113"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0114",
+   "parcels": [
+    "sanfrancisco.sffidi.p0114"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0115",
+   "parcels": [
+    "sanfrancisco.sffidi.p0115"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0121",
+   "parcels": [
+    "sanfrancisco.sffidi.p0121"
+   ],
+   "area": 390,
+   "frontage": 30,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0128",
+   "parcels": [
+    "sanfrancisco.sffidi.p0128"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0129",
+   "parcels": [
+    "sanfrancisco.sffidi.p0129"
+   ],
+   "area": 208,
+   "frontage": 16,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0130",
+   "parcels": [
+    "sanfrancisco.sffidi.p0130"
+   ],
+   "area": 260,
+   "frontage": 20,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0139",
+   "parcels": [
+    "sanfrancisco.sffidi.p0139"
+   ],
+   "area": 360,
+   "frontage": 30,
+   "depth": 12,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0146",
+   "parcels": [
+    "sanfrancisco.sffidi.p0146"
+   ],
+   "area": 429,
+   "frontage": 33,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sffidi.p0152",
+   "parcels": [
+    "sanfrancisco.sffidi.p0152"
+   ],
+   "area": 455,
+   "frontage": 35,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0006",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0006"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0009",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0009"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0019",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0019"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0023",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0023"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0041",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0041"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0049",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0049"
+   ],
+   "area": 308,
+   "frontage": 28,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0055",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0055"
+   ],
+   "area": 336,
+   "frontage": 24,
+   "depth": 14,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0062",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0062"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0079",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0079"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0080",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0080"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0085",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0085"
+   ],
+   "area": 209,
+   "frontage": 19,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0102",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0102"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0106",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0106"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0137",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0137"
+   ],
+   "area": 290,
+   "frontage": 29,
+   "depth": 10,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0180",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0180"
+   ],
+   "area": 405,
+   "frontage": 27,
+   "depth": 15,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0181",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0181"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0184",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0184"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0185",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0185"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0202",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0202"
+   ],
+   "area": 378,
+   "frontage": 27,
+   "depth": 14,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0215",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0215"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0241",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0241"
+   ],
+   "area": 364,
+   "frontage": 28,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0248",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0248"
+   ],
+   "area": 247,
+   "frontage": 19,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0301",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0301"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0341",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0341"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0357",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0357"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0361",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0361"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0388",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0388"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0390",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0390"
+   ],
+   "area": 294,
+   "frontage": 21,
+   "depth": 14,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0402",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0402"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0433",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0433"
+   ],
+   "area": 300,
+   "frontage": 25,
+   "depth": 12,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0457",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0457"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmarina.p0461",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0461"
+   ],
+   "area": 420,
+   "frontage": 28,
+   "depth": 15,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0013",
+   "parcels": [
+    "sanfrancisco.sfmission.p0013"
+   ],
+   "area": 1400,
+   "frontage": 35,
+   "depth": 40,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0027",
+   "parcels": [
+    "sanfrancisco.sfmission.p0027"
+   ],
+   "area": 1225,
+   "frontage": 35,
+   "depth": 35,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0029",
+   "parcels": [
+    "sanfrancisco.sfmission.p0029"
+   ],
+   "area": 2000,
+   "frontage": 40,
+   "depth": 50,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0063",
+   "parcels": [
+    "sanfrancisco.sfmission.p0063"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0078",
+   "parcels": [
+    "sanfrancisco.sfmission.p0078"
+   ],
+   "area": 238,
+   "frontage": 17,
+   "depth": 14,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0093",
+   "parcels": [
+    "sanfrancisco.sfmission.p0093"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0104",
+   "parcels": [
+    "sanfrancisco.sfmission.p0104"
+   ],
+   "area": 253,
+   "frontage": 11,
+   "depth": 23,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0145",
+   "parcels": [
+    "sanfrancisco.sfmission.p0145"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0152",
+   "parcels": [
+    "sanfrancisco.sfmission.p0152"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0154",
+   "parcels": [
+    "sanfrancisco.sfmission.p0154"
+   ],
+   "area": 312,
+   "frontage": 24,
+   "depth": 13,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0155",
+   "parcels": [
+    "sanfrancisco.sfmission.p0155"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0159",
+   "parcels": [
+    "sanfrancisco.sfmission.p0159"
+   ],
+   "area": 264,
+   "frontage": 22,
+   "depth": 12,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0178",
+   "parcels": [
+    "sanfrancisco.sfmission.p0178"
+   ],
+   "area": 308,
+   "frontage": 22,
+   "depth": 14,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0198",
+   "parcels": [
+    "sanfrancisco.sfmission.p0198"
+   ],
+   "area": 225,
+   "frontage": 15,
+   "depth": 15,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0219",
+   "parcels": [
+    "sanfrancisco.sfmission.p0219"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0220",
+   "parcels": [
+    "sanfrancisco.sfmission.p0220"
+   ],
+   "area": 315,
+   "frontage": 21,
+   "depth": 15,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0225",
+   "parcels": [
+    "sanfrancisco.sfmission.p0225"
+   ],
+   "area": 315,
+   "frontage": 21,
+   "depth": 15,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0253",
+   "parcels": [
+    "sanfrancisco.sfmission.p0253"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0278",
+   "parcels": [
+    "sanfrancisco.sfmission.p0278"
+   ],
+   "area": 273,
+   "frontage": 21,
+   "depth": 13,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0280",
+   "parcels": [
+    "sanfrancisco.sfmission.p0280"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0291",
+   "parcels": [
+    "sanfrancisco.sfmission.p0291"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0339",
+   "parcels": [
+    "sanfrancisco.sfmission.p0339"
+   ],
+   "area": 1968,
+   "frontage": 48,
+   "depth": 41,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0340",
+   "parcels": [
+    "sanfrancisco.sfmission.p0340"
+   ],
+   "area": 1276,
+   "frontage": 44,
+   "depth": 29,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0341",
+   "parcels": [
+    "sanfrancisco.sfmission.p0341"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0342",
+   "parcels": [
+    "sanfrancisco.sfmission.p0342"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0347",
+   "parcels": [
+    "sanfrancisco.sfmission.p0347"
+   ],
+   "area": 1312,
+   "frontage": 32,
+   "depth": 41,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfmission.p0351",
+   "parcels": [
+    "sanfrancisco.sfmission.p0351"
+   ],
+   "area": 1344,
+   "frontage": 32,
+   "depth": 42,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfmission.r35",
+   "parcels": [
+    "sanfrancisco.sfmission.r35"
+   ],
+   "area": 8610,
+   "frontage": 94.9,
+   "depth": 90.7,
+   "district": "sfmission",
+   "zone": "res",
+   "heightCap": 24,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfmission.r36",
+   "parcels": [
+    "sanfrancisco.sfmission.r36"
+   ],
+   "area": 7008,
+   "frontage": 77.3,
+   "depth": 90.7,
+   "district": "sfmission",
+   "zone": "res",
+   "heightCap": 24,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfmission.r37",
+   "parcels": [
+    "sanfrancisco.sfmission.r37"
+   ],
+   "area": 9844,
+   "frontage": 108.5,
+   "depth": 90.7,
+   "district": "sfmission",
+   "zone": "res",
+   "heightCap": 24,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfmission.r38",
+   "parcels": [
+    "sanfrancisco.sfmission.r38"
+   ],
+   "area": 7048,
+   "frontage": 77.7,
+   "depth": 90.7,
+   "district": "sfmission",
+   "zone": "res",
+   "heightCap": 24,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfmission.r39",
+   "parcels": [
+    "sanfrancisco.sfmission.r39"
+   ],
+   "area": 8115,
+   "frontage": 89.5,
+   "depth": 90.7,
+   "district": "sfmission",
+   "zone": "res",
+   "heightCap": 24,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0006",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0006"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0031",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0031"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0033",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0033"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0034",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0034"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0037",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0037"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0054",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0054"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0057",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0057"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0058",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0058"
+   ],
+   "area": 230,
+   "frontage": 23,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0091",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0091"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0111",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0111"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0130",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0130"
+   ],
+   "area": 280,
+   "frontage": 28,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0132",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0132"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0138",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0138"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0161",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0161"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0174",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0174"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0191",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0191"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0192",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0192"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0193",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0193"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0202",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0202"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0206",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0206"
+   ],
+   "area": 252,
+   "frontage": 21,
+   "depth": 12,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0208",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0208"
+   ],
+   "area": 390,
+   "frontage": 13,
+   "depth": 30,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0224",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0224"
+   ],
+   "area": 250,
+   "frontage": 25,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0226",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0226"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0227",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0227"
+   ],
+   "area": 364,
+   "frontage": 26,
+   "depth": 14,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0230",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0230"
+   ],
+   "area": 240,
+   "frontage": 24,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0236",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0236"
+   ],
+   "area": 180,
+   "frontage": 18,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0249",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0249"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0271",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0271"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0283",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0283"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0286",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0286"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0292",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0292"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0295",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0295"
+   ],
+   "area": 198,
+   "frontage": 18,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0296",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0296"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0305",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0305"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0306",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0306"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0310",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0310"
+   ],
+   "area": 190,
+   "frontage": 19,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0321",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0321"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0324",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0324"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0325",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0325"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.p0362",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0362"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r15",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r15"
+   ],
+   "area": 6039,
+   "frontage": 77.7,
+   "depth": 77.7,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r16",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r16"
+   ],
+   "area": 6954,
+   "frontage": 89.5,
+   "depth": 77.7,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r17",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r17"
+   ],
+   "area": 7438,
+   "frontage": 95.7,
+   "depth": 77.7,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r18",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r18"
+   ],
+   "area": 6507,
+   "frontage": 83.7,
+   "depth": 77.7,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r19",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r19"
+   ],
+   "area": 5704,
+   "frontage": 73.4,
+   "depth": 77.7,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r20",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r20"
+   ],
+   "area": 7022,
+   "frontage": 90.3,
+   "depth": 77.7,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r21",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r21"
+   ],
+   "area": 7309,
+   "frontage": 77.7,
+   "depth": 94.1,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r22",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r22"
+   ],
+   "area": 8415,
+   "frontage": 89.5,
+   "depth": 94.1,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r23",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r23"
+   ],
+   "area": 9001,
+   "frontage": 95.7,
+   "depth": 94.1,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r24",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r24"
+   ],
+   "area": 7875,
+   "frontage": 83.7,
+   "depth": 94.1,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r25",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r25"
+   ],
+   "area": 8342,
+   "frontage": 88.7,
+   "depth": 94.1,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfnorthbeach.r26",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.r26"
+   ],
+   "area": 8498,
+   "frontage": 90.3,
+   "depth": 94.1,
+   "district": "sfnorthbeach",
+   "zone": "com",
+   "heightCap": 30,
+   "kind": "reserve-parking",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0002",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0002"
+   ],
+   "area": 1462,
+   "frontage": 43,
+   "depth": 34,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0004",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0004"
+   ],
+   "area": 330,
+   "frontage": 33,
+   "depth": 10,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0008",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0008"
+   ],
+   "area": 425,
+   "frontage": 25,
+   "depth": 17,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0021",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0021"
+   ],
+   "area": 484,
+   "frontage": 22,
+   "depth": 22,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0024",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0024"
+   ],
+   "area": 676,
+   "frontage": 26,
+   "depth": 26,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0044",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0044"
+   ],
+   "area": 644,
+   "frontage": 28,
+   "depth": 23,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0046",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0046"
+   ],
+   "area": 333,
+   "frontage": 37,
+   "depth": 9,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0063",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0063"
+   ],
+   "area": 1350,
+   "frontage": 30,
+   "depth": 45,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0074",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0074"
+   ],
+   "area": 300,
+   "frontage": 25,
+   "depth": 12,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0075",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0075"
+   ],
+   "area": 540,
+   "frontage": 27,
+   "depth": 20,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0076",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0076"
+   ],
+   "area": 651,
+   "frontage": 31,
+   "depth": 21,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0098",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0098"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0109",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0109"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0111",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0111"
+   ],
+   "area": 324,
+   "frontage": 27,
+   "depth": 12,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0112",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0112"
+   ],
+   "area": 240,
+   "frontage": 20,
+   "depth": 12,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0113",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0113"
+   ],
+   "area": 216,
+   "frontage": 18,
+   "depth": 12,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0114",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0114"
+   ],
+   "area": 450,
+   "frontage": 25,
+   "depth": 18,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0116",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0116"
+   ],
+   "area": 286,
+   "frontage": 22,
+   "depth": 13,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0132",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0132"
+   ],
+   "area": 195,
+   "frontage": 15,
+   "depth": 13,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0171",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0171"
+   ],
+   "area": 475,
+   "frontage": 19,
+   "depth": 25,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0181",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0181"
+   ],
+   "area": 507,
+   "frontage": 39,
+   "depth": 13,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0190",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0190"
+   ],
+   "area": 650,
+   "frontage": 26,
+   "depth": 25,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0260",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0260"
+   ],
+   "area": 1496,
+   "frontage": 34,
+   "depth": 44,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0264",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0264"
+   ],
+   "area": 1936,
+   "frontage": 44,
+   "depth": 44,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0265",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0265"
+   ],
+   "area": 1548,
+   "frontage": 43,
+   "depth": 36,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0269",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0269"
+   ],
+   "area": 2156,
+   "frontage": 49,
+   "depth": 44,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0300",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0300"
+   ],
+   "area": 1715,
+   "frontage": 35,
+   "depth": 49,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0308",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0308"
+   ],
+   "area": 2112,
+   "frontage": 48,
+   "depth": 44,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0316",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0316"
+   ],
+   "area": 1323,
+   "frontage": 49,
+   "depth": 27,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0320",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0320"
+   ],
+   "area": 528,
+   "frontage": 24,
+   "depth": 22,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0326",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0326"
+   ],
+   "area": 1350,
+   "frontage": 45,
+   "depth": 30,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool2-warehouse",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0342",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0342"
+   ],
+   "area": 483,
+   "frontage": 21,
+   "depth": 23,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0343",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0343"
+   ],
+   "area": 558,
+   "frontage": 31,
+   "depth": 18,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 40,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0344",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0344"
+   ],
+   "area": 665,
+   "frontage": 35,
+   "depth": 19,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsoma.p0348",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0348"
+   ],
+   "area": 651,
+   "frontage": 31,
+   "depth": 21,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsouth.r29",
+   "parcels": [
+    "sanfrancisco.sfsouth.r29"
+   ],
+   "area": 7442,
+   "frontage": 82,
+   "depth": 90.7,
+   "district": "sfsouth",
+   "zone": "res",
+   "heightCap": 18,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsouth.r30",
+   "parcels": [
+    "sanfrancisco.sfsouth.r30"
+   ],
+   "area": 8984,
+   "frontage": 99,
+   "depth": 90.7,
+   "district": "sfsouth",
+   "zone": "res",
+   "heightCap": 18,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsouth.r31",
+   "parcels": [
+    "sanfrancisco.sfsouth.r31"
+   ],
+   "area": 7275,
+   "frontage": 80.2,
+   "depth": 90.7,
+   "district": "sfsouth",
+   "zone": "res",
+   "heightCap": 18,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsouth.r32",
+   "parcels": [
+    "sanfrancisco.sfsouth.r32"
+   ],
+   "area": 7608,
+   "frontage": 83.9,
+   "depth": 90.7,
+   "district": "sfsouth",
+   "zone": "res",
+   "heightCap": 18,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsouth.r33",
+   "parcels": [
+    "sanfrancisco.sfsouth.r33"
+   ],
+   "area": 7517,
+   "frontage": 82.9,
+   "depth": 90.7,
+   "district": "sfsouth",
+   "zone": "res",
+   "heightCap": 18,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsouth.r34",
+   "parcels": [
+    "sanfrancisco.sfsouth.r34"
+   ],
+   "area": 7991,
+   "frontage": 88.1,
+   "depth": 90.7,
+   "district": "sfsouth",
+   "zone": "res",
+   "heightCap": 18,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0006",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0006"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0029",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0029"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0046",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0046"
+   ],
+   "area": 325,
+   "frontage": 25,
+   "depth": 13,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0083",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0083"
+   ],
+   "area": 360,
+   "frontage": 24,
+   "depth": 15,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0085",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0085"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0096",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0096"
+   ],
+   "area": 288,
+   "frontage": 24,
+   "depth": 12,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0107",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0107"
+   ],
+   "area": 253,
+   "frontage": 23,
+   "depth": 11,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0123",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0123"
+   ],
+   "area": 220,
+   "frontage": 22,
+   "depth": 10,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0130",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0130"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0135",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0135"
+   ],
+   "area": 160,
+   "frontage": 16,
+   "depth": 10,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0137",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0137"
+   ],
+   "area": 200,
+   "frontage": 20,
+   "depth": 10,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0183",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0183"
+   ],
+   "area": 322,
+   "frontage": 23,
+   "depth": 14,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0188",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0188"
+   ],
+   "area": 276,
+   "frontage": 23,
+   "depth": 12,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0197",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0197"
+   ],
+   "area": 312,
+   "frontage": 26,
+   "depth": 12,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0240",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0240"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0245",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0245"
+   ],
+   "area": 345,
+   "frontage": 23,
+   "depth": 15,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0258",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0258"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0304",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0304"
+   ],
+   "area": 170,
+   "frontage": 17,
+   "depth": 10,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0335",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0335"
+   ],
+   "area": 299,
+   "frontage": 23,
+   "depth": 13,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0338",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0338"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0414",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0414"
+   ],
+   "area": 322,
+   "frontage": 23,
+   "depth": 14,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.p0436",
+   "parcels": [
+    "sanfrancisco.sfsunset.p0436"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sfsunset",
+   "zone": null,
+   "heightCap": 14,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r27",
+   "parcels": [
+    "sanfrancisco.sfsunset.r27"
+   ],
+   "area": 9186,
+   "frontage": 101.3,
+   "depth": 90.7,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r28",
+   "parcels": [
+    "sanfrancisco.sfsunset.r28"
+   ],
+   "area": 8657,
+   "frontage": 109.3,
+   "depth": 79.2,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r40",
+   "parcels": [
+    "sanfrancisco.sfsunset.r40"
+   ],
+   "area": 6606,
+   "frontage": 71.2,
+   "depth": 92.8,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r41",
+   "parcels": [
+    "sanfrancisco.sfsunset.r41"
+   ],
+   "area": 5106,
+   "frontage": 71.2,
+   "depth": 71.8,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r42",
+   "parcels": [
+    "sanfrancisco.sfsunset.r42"
+   ],
+   "area": 9529,
+   "frontage": 109.3,
+   "depth": 87.2,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r43",
+   "parcels": [
+    "sanfrancisco.sfsunset.r43"
+   ],
+   "area": 10653,
+   "frontage": 109.3,
+   "depth": 97.5,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r44",
+   "parcels": [
+    "sanfrancisco.sfsunset.r44"
+   ],
+   "area": 7935,
+   "frontage": 71.2,
+   "depth": 111.5,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r45",
+   "parcels": [
+    "sanfrancisco.sfsunset.r45"
+   ],
+   "area": 4790,
+   "frontage": 71.2,
+   "depth": 67.3,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfsunset.r46",
+   "parcels": [
+    "sanfrancisco.sfsunset.r46"
+   ],
+   "area": 6184,
+   "frontage": 71.2,
+   "depth": 86.9,
+   "district": "sfsunset",
+   "zone": "res",
+   "heightCap": 14,
+   "kind": "reserve-construction",
+   "tier": 3
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0014",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0014"
+   ],
+   "area": 1224,
+   "frontage": 36,
+   "depth": 34,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0026",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0026"
+   ],
+   "area": 1260,
+   "frontage": 36,
+   "depth": 35,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0037",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0037"
+   ],
+   "area": 1444,
+   "frontage": 38,
+   "depth": 38,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0039",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0039"
+   ],
+   "area": 1292,
+   "frontage": 38,
+   "depth": 34,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0047",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0047"
+   ],
+   "area": 1332,
+   "frontage": 37,
+   "depth": 36,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0065",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0065"
+   ],
+   "area": 210,
+   "frontage": 21,
+   "depth": 10,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0070",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0070"
+   ],
+   "area": 319,
+   "frontage": 29,
+   "depth": 11,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfunionsq.p0076",
+   "parcels": [
+    "sanfrancisco.sfunionsq.p0076"
+   ],
+   "area": 1428,
+   "frontage": 34,
+   "depth": 42,
+   "district": "sfunionsq",
+   "zone": null,
+   "heightCap": 90,
+   "kind": "pool2-apartment",
+   "tier": 2
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0022",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0022"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0108",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0108"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0135",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0135"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0175",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0175"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0235",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0235"
+   ],
+   "area": 150,
+   "frontage": 15,
+   "depth": 10,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0351",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0351"
+   ],
+   "area": 315,
+   "frontage": 21,
+   "depth": 15,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0356",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0356"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0446",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0446"
+   ],
+   "area": 276,
+   "frontage": 12,
+   "depth": 23,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0559",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0559"
+   ],
+   "area": 231,
+   "frontage": 21,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0571",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0571"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0574",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0574"
+   ],
+   "area": 375,
+   "frontage": 25,
+   "depth": 15,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0592",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0592"
+   ],
+   "area": 330,
+   "frontage": 22,
+   "depth": 15,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0635",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0635"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0644",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0644"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0650",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0650"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0751",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0751"
+   ],
+   "area": 242,
+   "frontage": 22,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0908",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0908"
+   ],
+   "area": 297,
+   "frontage": 27,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0941",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0941"
+   ],
+   "area": 286,
+   "frontage": 26,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0942",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0942"
+   ],
+   "area": 187,
+   "frontage": 17,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0943",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0943"
+   ],
+   "area": 264,
+   "frontage": 24,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0944",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0944"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0945",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0945"
+   ],
+   "area": 165,
+   "frontage": 15,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0946",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0946"
+   ],
+   "area": 220,
+   "frontage": 20,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0948",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0948"
+   ],
+   "area": 176,
+   "frontage": 16,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "sanfrancisco.sfwestadd.p0949",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0949"
+   ],
+   "area": 275,
+   "frontage": 25,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "pool-parking"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0045+sanfrancisco.sfcivic.p0046",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0045",
+    "sanfrancisco.sfcivic.p0046"
+   ],
+   "area": 420,
+   "frontage": 35,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0065+sanfrancisco.sfcivic.p0066",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0065",
+    "sanfrancisco.sfcivic.p0066"
+   ],
+   "area": 780,
+   "frontage": 65,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0066+sanfrancisco.sfcivic.p0067",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0066",
+    "sanfrancisco.sfcivic.p0067"
+   ],
+   "area": 600,
+   "frontage": 50,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0067+sanfrancisco.sfcivic.p0068",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0067",
+    "sanfrancisco.sfcivic.p0068"
+   ],
+   "area": 624,
+   "frontage": 52,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0068+sanfrancisco.sfcivic.p0069",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0068",
+    "sanfrancisco.sfcivic.p0069"
+   ],
+   "area": 576,
+   "frontage": 48,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0069+sanfrancisco.sfcivic.p0070",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0069",
+    "sanfrancisco.sfcivic.p0070"
+   ],
+   "area": 480,
+   "frontage": 40,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0070+sanfrancisco.sfcivic.p0071",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0070",
+    "sanfrancisco.sfcivic.p0071"
+   ],
+   "area": 624,
+   "frontage": 52,
+   "depth": 12,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfcivic.p0133+sanfrancisco.sfcivic.p0134",
+   "parcels": [
+    "sanfrancisco.sfcivic.p0133",
+    "sanfrancisco.sfcivic.p0134"
+   ],
+   "area": 484,
+   "frontage": 44,
+   "depth": 11,
+   "district": "sfcivic",
+   "zone": null,
+   "heightCap": 70,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0070+sanfrancisco.sffidi.p0083",
+   "parcels": [
+    "sanfrancisco.sffidi.p0070",
+    "sanfrancisco.sffidi.p0083"
+   ],
+   "area": 572,
+   "frontage": 44,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0083+sanfrancisco.sffidi.p0097",
+   "parcels": [
+    "sanfrancisco.sffidi.p0083",
+    "sanfrancisco.sffidi.p0097"
+   ],
+   "area": 1040,
+   "frontage": 80,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0097+sanfrancisco.sffidi.p0107",
+   "parcels": [
+    "sanfrancisco.sffidi.p0097",
+    "sanfrancisco.sffidi.p0107"
+   ],
+   "area": 1157,
+   "frontage": 89,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0107+sanfrancisco.sffidi.p0121",
+   "parcels": [
+    "sanfrancisco.sffidi.p0107",
+    "sanfrancisco.sffidi.p0121"
+   ],
+   "area": 871,
+   "frontage": 67,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0113+sanfrancisco.sffidi.p0114",
+   "parcels": [
+    "sanfrancisco.sffidi.p0113",
+    "sanfrancisco.sffidi.p0114"
+   ],
+   "area": 350,
+   "frontage": 35,
+   "depth": 10,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0121+sanfrancisco.sffidi.p0146",
+   "parcels": [
+    "sanfrancisco.sffidi.p0121",
+    "sanfrancisco.sffidi.p0146"
+   ],
+   "area": 819,
+   "frontage": 63,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0128+sanfrancisco.sffidi.p0129",
+   "parcels": [
+    "sanfrancisco.sffidi.p0128",
+    "sanfrancisco.sffidi.p0129"
+   ],
+   "area": 533,
+   "frontage": 41,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sffidi.p0129+sanfrancisco.sffidi.p0130",
+   "parcels": [
+    "sanfrancisco.sffidi.p0129",
+    "sanfrancisco.sffidi.p0130"
+   ],
+   "area": 468,
+   "frontage": 36,
+   "depth": 13,
+   "district": "sffidi",
+   "zone": null,
+   "heightCap": 230,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfmarina.p0019+sanfrancisco.sfmarina.p0041",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0019",
+    "sanfrancisco.sfmarina.p0041"
+   ],
+   "area": 363,
+   "frontage": 33,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfmarina.p0184+sanfrancisco.sfmarina.p0185",
+   "parcels": [
+    "sanfrancisco.sfmarina.p0184",
+    "sanfrancisco.sfmarina.p0185"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "sfmarina",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfmission.p0219+sanfrancisco.sfmission.p0220",
+   "parcels": [
+    "sanfrancisco.sfmission.p0219",
+    "sanfrancisco.sfmission.p0220"
+   ],
+   "area": 660,
+   "frontage": 44,
+   "depth": 15,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfmission.p0341+sanfrancisco.sfmission.p0342",
+   "parcels": [
+    "sanfrancisco.sfmission.p0341",
+    "sanfrancisco.sfmission.p0342"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "sfmission",
+   "zone": null,
+   "heightCap": 24,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0033+sanfrancisco.sfnorthbeach.p0034",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0033",
+    "sanfrancisco.sfnorthbeach.p0034"
+   ],
+   "area": 370,
+   "frontage": 37,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0058+sanfrancisco.sfnorthbeach.p0091",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0058",
+    "sanfrancisco.sfnorthbeach.p0091"
+   ],
+   "area": 450,
+   "frontage": 45,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0091+sanfrancisco.sfnorthbeach.p0130",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0091",
+    "sanfrancisco.sfnorthbeach.p0130"
+   ],
+   "area": 500,
+   "frontage": 50,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0130+sanfrancisco.sfnorthbeach.p0174",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0130",
+    "sanfrancisco.sfnorthbeach.p0174"
+   ],
+   "area": 440,
+   "frontage": 44,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0174+sanfrancisco.sfnorthbeach.p0202",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0174",
+    "sanfrancisco.sfnorthbeach.p0202"
+   ],
+   "area": 320,
+   "frontage": 32,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0191+sanfrancisco.sfnorthbeach.p0192",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0191",
+    "sanfrancisco.sfnorthbeach.p0192"
+   ],
+   "area": 360,
+   "frontage": 36,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0192+sanfrancisco.sfnorthbeach.p0193",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0192",
+    "sanfrancisco.sfnorthbeach.p0193"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0202+sanfrancisco.sfnorthbeach.p0224",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0202",
+    "sanfrancisco.sfnorthbeach.p0224"
+   ],
+   "area": 410,
+   "frontage": 41,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0224+sanfrancisco.sfnorthbeach.p0249",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0224",
+    "sanfrancisco.sfnorthbeach.p0249"
+   ],
+   "area": 460,
+   "frontage": 46,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0249+sanfrancisco.sfnorthbeach.p0283",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0249",
+    "sanfrancisco.sfnorthbeach.p0283"
+   ],
+   "area": 380,
+   "frontage": 38,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0283+sanfrancisco.sfnorthbeach.p0310",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0283",
+    "sanfrancisco.sfnorthbeach.p0310"
+   ],
+   "area": 360,
+   "frontage": 36,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0305+sanfrancisco.sfnorthbeach.p0306",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0305",
+    "sanfrancisco.sfnorthbeach.p0306"
+   ],
+   "area": 429,
+   "frontage": 39,
+   "depth": 11,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0310+sanfrancisco.sfnorthbeach.p0324",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0310",
+    "sanfrancisco.sfnorthbeach.p0324"
+   ],
+   "area": 360,
+   "frontage": 36,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfnorthbeach.p0324+sanfrancisco.sfnorthbeach.p0362",
+   "parcels": [
+    "sanfrancisco.sfnorthbeach.p0324",
+    "sanfrancisco.sfnorthbeach.p0362"
+   ],
+   "area": 340,
+   "frontage": 34,
+   "depth": 10,
+   "district": "sfnorthbeach",
+   "zone": null,
+   "heightCap": 30,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfsoma.p0111+sanfrancisco.sfsoma.p0112",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0111",
+    "sanfrancisco.sfsoma.p0112"
+   ],
+   "area": 564,
+   "frontage": 47,
+   "depth": 12,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfsoma.p0116+sanfrancisco.sfsoma.p0132",
+   "parcels": [
+    "sanfrancisco.sfsoma.p0116",
+    "sanfrancisco.sfsoma.p0132"
+   ],
+   "area": 481,
+   "frontage": 37,
+   "depth": 13,
+   "district": "sfsoma",
+   "zone": null,
+   "heightCap": 200,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfwestadd.p0941+sanfrancisco.sfwestadd.p0942",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0941",
+    "sanfrancisco.sfwestadd.p0942"
+   ],
+   "area": 473,
+   "frontage": 43,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfwestadd.p0942+sanfrancisco.sfwestadd.p0943",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0942",
+    "sanfrancisco.sfwestadd.p0943"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfwestadd.p0943+sanfrancisco.sfwestadd.p0944",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0943",
+    "sanfrancisco.sfwestadd.p0944"
+   ],
+   "area": 440,
+   "frontage": 40,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfwestadd.p0944+sanfrancisco.sfwestadd.p0945",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0944",
+    "sanfrancisco.sfwestadd.p0945"
+   ],
+   "area": 341,
+   "frontage": 31,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfwestadd.p0945+sanfrancisco.sfwestadd.p0946",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0945",
+    "sanfrancisco.sfwestadd.p0946"
+   ],
+   "area": 385,
+   "frontage": 35,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 20,
+   "kind": "set"
+  },
+  {
+   "id": "set:sanfrancisco.sfwestadd.p0948+sanfrancisco.sfwestadd.p0949",
+   "parcels": [
+    "sanfrancisco.sfwestadd.p0948",
+    "sanfrancisco.sfwestadd.p0949"
+   ],
+   "area": 451,
+   "frontage": 41,
+   "depth": 11,
+   "district": "sfwestadd",
+   "zone": null,
+   "heightCap": 18,
+   "kind": "set"
+  }
+ ]
+}

@@ -18,7 +18,7 @@
   const VERSION = 'b0-3'; /* b0-3 (Phase 5E): one pass over all tiers, preferred band before tier */
   const SCHEMA = 'rev85ro/1';
   /* explicit city-ID table (never guessed from names). Phase 6A: Tokyo and New York have a map; Phase 6B: Hong Kong; Phase 6C: London. */
-  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka', spk: 'sapporo', fra: 'frankfurt', par: 'paris', sel: 'seoul' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra', paris: 'par', seoul: 'sel' };
+  const GAME_TO_MAP = { tyo: 'tokyo', nyc: 'newyork', hkg: 'hongkong', lon: 'london', chi: 'chicago', bue: 'buenosaires', syd: 'sydney', osa: 'osaka', spk: 'sapporo', fra: 'frankfurt', par: 'paris', sel: 'seoul', sfo: 'sanfrancisco', dxb: 'dubai' }, MAP_TO_GAME = { tokyo: 'tyo', newyork: 'nyc', hongkong: 'hkg', london: 'lon', chicago: 'chi', buenosaires: 'bue', sydney: 'syd', osaka: 'osa', sapporo: 'spk', frankfurt: 'fra', paris: 'par', seoul: 'sel', sanfrancisco: 'sfo', dubai: 'dxb' };
   const ZONE_N = { com: '商業地', res: '住宅地', ind: '工業地' };
   /* which map districts can host which rev85 zoning, with a preference rank (0 = best). Unlisted = not compatible.
      Owner-approvable table (docs/B0-ADAPTER.md §3). */
@@ -55,6 +55,10 @@
       parseizieme: { res: 0 }, parplaine: { ind: 0, com: 2 }, parnord: { res: 0, com: 1 }, parest: { res: 0, com: 1 }, parsud: { res: 0, com: 1 } },
     seoul: { seljongno: { com: 0 }, selbukchon: { res: 0, com: 1 }, selmyeong: { com: 0 }, selyongsan: { res: 0, com: 1 }, selyeouido: { com: 0 },
       selgangnam: { com: 0, res: 1 }, selguro: { ind: 0, com: 2 }, selmapo: { res: 0, com: 1 }, selgangbuk: { res: 0, com: 1 }, selsouth: { res: 0, com: 1 } },
+    sanfrancisco: { sffidi: { com: 0 }, sfsoma: { com: 0, ind: 1, res: 2 }, sfchinatown: { com: 0, res: 1 }, sfunionsq: { com: 0 }, sfcivic: { com: 0, res: 1 },
+      sfnorthbeach: { res: 0, com: 1 }, sfwestadd: { res: 0 }, sfmission: { res: 0, com: 1 }, sfdogpatch: { ind: 0, com: 2 }, sfmarina: { res: 0 }, sfsunset: { res: 0 }, sfsouth: { res: 0 } },
+    dubai: { dxbfahidi: { com: 0, res: 1 }, dxbszr: { com: 0 }, dxbdowntown: { com: 0, res: 1 }, dxbbizbay: { com: 0, res: 1 }, dxbburdubai: { res: 0, com: 1 },
+      dxbdeira: { com: 0, res: 1 }, dxbsatwa: { res: 0, com: 1 }, dxbjumeirah: { res: 0 }, dxbalquoz: { ind: 0, com: 2 } },
   };
   /* B0 proposal: the drawn area may be from 1/4 to 4x the economy's area. Outside that the entity is unplaced.
      The economy's area, price, FAR and schedule are never changed (only reported beside the drawing). */

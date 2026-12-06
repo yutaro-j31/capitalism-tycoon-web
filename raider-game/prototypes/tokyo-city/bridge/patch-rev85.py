@@ -533,7 +533,7 @@ OVERLAY = r"""
   const isMain = () => { try { return localStorage.getItem(mainKey()) === '1'; } catch (e) { return false; } };
   /* Phase 6A: one map city at a time. The map is the same document; the embedding page names the city (window.CE_CITY) before its code runs.
      Switching city replaces the iframe (WebGL and memory of the old city are released); the coordinator keeps every city's table either way. */
-  const CITY_MAP = { tyo: ['tokyo', '東京'], nyc: ['newyork', 'ニューヨーク'], hkg: ['hongkong', '香港'], lon: ['london', 'ロンドン'], chi: ['chicago', 'シカゴ'], bue: ['buenosaires', 'ブエノスアイレス'], syd: ['sydney', 'シドニー'], osa: ['osaka', '大阪'], spk: ['sapporo', '札幌'], fra: ['frankfurt', 'フランクフルト'], par: ['paris', 'パリ'], sel: ['seoul', 'ソウル'] }; let city = 'tyo';
+  const CITY_MAP = { tyo: ['tokyo', '東京'], nyc: ['newyork', 'ニューヨーク'], hkg: ['hongkong', '香港'], lon: ['london', 'ロンドン'], chi: ['chicago', 'シカゴ'], bue: ['buenosaires', 'ブエノスアイレス'], syd: ['sydney', 'シドニー'], osa: ['osaka', '大阪'], spk: ['sapporo', '札幌'], fra: ['frankfurt', 'フランクフルト'], par: ['paris', 'パリ'], sel: ['seoul', 'ソウル'], sfo: ['sanfrancisco', 'サンフランシスコ'], dxb: ['dubai', 'ドバイ'] }; let city = 'tyo';
   const withCity = (html, c) => c === 'tyo' ? html : html.replace(/<head([^>]*)>/i, (m0) => m0 + '<script>window.CE_CITY = ' + JSON.stringify(CITY_MAP[c][0]) + ';<\/script>');
   function build() { if (!src) { const b = atob(document.getElementById('b5mapsrc').textContent.trim()); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); src = new TextDecoder().decode(u); }
     ov = document.createElement('div'); ov.id = 'b5ov'; ov.style.cssText = 'position:fixed;inset:0;z-index:2147483100;background:#0b1622'; ov.dataset.city = city;
@@ -648,7 +648,7 @@ PATCHES = [
     ('B1 bridge before boot()', "\nboot();\n})();\n</script>", "\n" + B1 + "\nboot();\n})();\n</script>"),
 ]
 
-EXTRA_CITIES = [('nyc', 'newyork'), ('hkg', 'hongkong'), ('lon', 'london'), ('chi', 'chicago'), ('bue', 'buenosaires'), ('syd', 'sydney'), ('osa', 'osaka'), ('spk', 'sapporo'), ('fra', 'frankfurt'), ('par', 'paris'), ('sel', 'seoul')]  # Phase 6A/6B/6C/7: rev85 city id -> map city id (registry; Tokyo is the primary city)
+EXTRA_CITIES = [('nyc', 'newyork'), ('hkg', 'hongkong'), ('lon', 'london'), ('chi', 'chicago'), ('bue', 'buenosaires'), ('syd', 'sydney'), ('osa', 'osaka'), ('spk', 'sapporo'), ('fra', 'frankfurt'), ('par', 'paris'), ('sel', 'seoul'), ('sfo', 'sanfrancisco'), ('dxb', 'dubai')]  # Phase 6A/6B/6C/7: rev85 city id -> map city id (registry; Tokyo is the primary city)
 
 def build(game, mapf, out, cands=None):
     raw = open(game, 'rb').read(); sha = hashlib.sha256(raw).hexdigest()

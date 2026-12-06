@@ -37,6 +37,8 @@ const SPK_SITES = ['Lspk0', 'Lspk1']; /* rev85 has two sites in Sapporo, both re
 const FRA_SITES = ['Lfra0', 'Lfra1', 'Lfra2']; /* rev85: Lfra0 ind, Lfra1 com, Lfra2 res (all three zones) */
 const PAR_SITES = ['Lpar0', 'Lpar1', 'Lpar2']; /* rev85: Lpar0 ind, Lpar1 com, Lpar2 res (all three zones) */
 const SEL_SITES = ['Lsel0', 'Lsel2']; /* rev85: Lsel0 res, Lsel1 res, Lsel2 com (one res + the com, like Sydney) */
+const SFO_SITES = ['Lsfo0', 'Lsfo1', 'Lsfo2']; /* rev85: Lsfo0 com, Lsfo1 ind, Lsfo2 res (all three zones) */
+const DXB_SITES = ['Ldxb0', 'Ldxb1', 'Ldxb2']; /* rev85: Ldxb0 com, Ldxb1 ind, Ldxb2 res (all three zones) */
 const P7 = {
   chi: { map: 'chicago', name: 'シカゴ', layout: 'chicago-L1.0', sites: ['Lchi0', 'Lchi2'] /* rev85: com, res */, types: ['greystone', 'bungalow'], tier3: 46, drive: 'right',
     shots: { loop: { tx: 40, tz: 20, span: 420 }, rivernorth: { tx: 0, tz: -420, span: 480 }, lakefront: { tx: 600, tz: 0, span: 700, yaw: 3.3, pitch: 0.35 } },
@@ -119,9 +121,30 @@ const P7 = {
       return { pass: twT >= 15 && tallTw > 3 * tallBk && hanok >= 150 && bkTop === 'hanok' && kapt >= 100 && twHanok < Math.max(1, twN * 0.05) && jp === 0 && namsan && gate && !!L.river,
         title: 'ソウルらしさ：汝矣島と江南は超高層の集まり（合わせて 15 以上、北村のどの建物の 3 倍より高い）、北村で一番多い型は韓屋（150 以上）、麻浦・江北・龍山・南の住宅地に団地の高層アパート（100 以上）、汝矣島と江南に韓屋は境の混ざりだけ（5% 未満）、日本の雑居ビル・コンビニなし、Nソウルタワーと光化門あり、川（漢江）あり（右側通行は S01）',
         data: { towers: twT, tallest: { towers: tallTw, bukchon: tallBk }, hanok, bukchonTop: bkTop, kapt, towerHanok: twHanok, towerBuildings: twN, japaneseTypes: jp, namsanTower: namsan, gwanghwamun: gate, river: L.river } }; } },
+  sfo: { map: 'sanfrancisco', name: 'サンフランシスコ', layout: 'sanfrancisco-L1.0', sites: SFO_SITES, types: ['victorian', 'stucco'], tier3: 46, drive: 'right',
+    shots: { fidi: { tx: 620, tz: -320, span: 420 }, westadd: { tx: -450, tz: -100, span: 420, yaw: 3.3, pitch: 0.35 }, mission: { tx: 50, tz: 420, span: 420 } },
+    look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
+      const FD = 'フィナンシャル・ディストリクト', WA = 'ウェスタン・アディション・ヘイト', CT = 'チャイナタウン', SM = 'サウス・オブ・マーケット', SU = '西の住宅地（サンセット・リッチモンド）';
+      const fdT = (d(FD).tower || 0) + (d(FD).slimtower || 0) + (d(FD).curved || 0) + (d(FD).twin || 0), tallFd = L.tall[FD] || 0, tallWa = L.tall[WA] || 0;
+      const vic = sum([WA], 'victorian'), waTop = (top([WA])[0] || [])[0], tl = sum([CT], 'tonglau'), ctTop = (top([CT])[0] || [])[0], ci = sum([SM], 'castiron'), st = sum([SU], 'stucco'), suTop = (top([SU])[0] || [])[0];
+      const fdRow = sum([FD], 'victorian') + sum([FD], 'stucco'), fdN = Object.values(d(FD)).reduce((a, b) => a + b, 0);
+      const jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0), lm = L.landmarks || [], pyr = lm.includes('transamerica'), ferry = lm.includes('ferryBuilding');
+      return { pass: fdT >= 10 && tallFd > 4 * tallWa && vic >= 300 && waTop === 'victorian' && tl >= 40 && ctTop === 'tonglau' && ci >= 60 && st >= 150 && suTop === 'stucco' && fdRow < Math.max(1, fdN * 0.05) && jp === 0 && pyr && ferry,
+        title: 'サンフランシスコらしさ：フィナンシャル・ディストリクトは超高層の集まり（10 以上、ウェスタン・アディションのどの建物の 4 倍より高い）、ウェスタン・アディションで一番多い型はヴィクトリアン様式の木造連棟住宅（300 以上）、チャイナタウンで一番多い型は店舗併用住宅（40 以上）、サウス・オブ・マーケットに倉庫を改装したロフト（60 以上）、西の住宅地で一番多い型は漆喰の連棟住宅（150 以上）、フィナンシャル・ディストリクトに連棟住宅は境の混ざりだけ（5% 未満）、日本の雑居ビル・コンビニなし、トランスアメリカ・ピラミッドとフェリー・ビルディングあり（川は計画の外：都心に川がないため。右側通行は S01）',
+        data: { fidiTowers: fdT, tallest: { fidi: tallFd, westernAddition: tallWa }, victorian: vic, westernAdditionTop: waTop, tonglau: tl, chinatownTop: ctTop, castiron: ci, stucco: st, sunsetTop: suTop, fidiRowHouses: fdRow, fidiBuildings: fdN, japaneseTypes: jp, transamerica: pyr, ferryBuilding: ferry } }; } },
+  dxb: { map: 'dubai', name: 'ドバイ', layout: 'dubai-L1.0', sites: DXB_SITES, types: ['windtower', 'gulfvilla'], tier3: 46, drive: 'right',
+    shots: { szr: { tx: -300, tz: 60, span: 420 }, fahidi: { tx: -100, tz: -460, span: 420, yaw: 3.3, pitch: 0.35 }, downtown: { tx: 100, tz: 380, span: 420 } },
+    look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
+      const TW = ['シェイク・ザーイド・ロード', 'ダウンタウン・ドバイ', 'ビジネス・ベイ'], FA = 'アル・ファヒディ（バスタキヤ）', JU = 'ジュメイラ';
+      const twT = TW.reduce((s, n) => s + (d(n).tower || 0) + (d(n).slimtower || 0) + (d(n).curved || 0) + (d(n).twin || 0), 0), tallTw = Math.max(...TW.map(n => L.tall[n] || 0)), tallFa = L.tall[FA] || 0;
+      const wt = sum([FA], 'windtower'), faTop = (top([FA])[0] || [])[0], gv = sum([JU], 'gulfvilla'), juTop = (top([JU])[0] || [])[0], twLow = sum(TW, 'windtower') + sum(TW, 'gulfvilla'), twN = TW.reduce((s, n) => s + Object.values(d(n)).reduce((a, b) => a + b, 0), 0);
+      const jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0), lm = L.landmarks || [], burj = lm.includes('burjKhalifa'), emi = lm.includes('emiratesTowers');
+      return { pass: twT >= 30 && tallTw > 4 * tallFa && wt >= 50 && faTop === 'windtower' && gv >= 150 && juTop === 'gulfvilla' && twLow < Math.max(1, twN * 0.05) && jp === 0 && burj && emi && !!L.river,
+        title: 'ドバイらしさ：シェイク・ザーイド・ロード・ダウンタウン・ビジネス・ベイは超高層の集まり（合わせて 30 以上、アル・ファヒディのどの建物の 4 倍より高い）、アル・ファヒディで一番多い型は風の塔のある中庭の家（50 以上）、ジュメイラで一番多い型は塀に囲まれた戸建ての邸宅（150 以上）、超高層の地区に低い家は境の混ざりだけ（5% 未満）、日本の雑居ビル・コンビニなし、ブルジュ・ハリファとエミレーツ・タワーズあり、川（ドバイ・クリーク）あり（右側通行は S01）',
+        data: { towers: twT, tallest: { towers: tallTw, fahidi: tallFa }, windtower: wt, fahidiTop: faTop, gulfvilla: gv, jumeirahTop: juTop, towerLowHouses: twLow, towerBuildings: twN, japaneseTypes: jp, burjKhalifa: burj, emiratesTowers: emi, river: L.river } }; } },
 };
 /* the cities this batch adds (batch-specific checks: S02's "earlier cities", the purchases of S04, S06, S09, S10) */
-const BATCH = ['par', 'sel'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
+const BATCH = ['sfo', 'dxb'], NEW = Object.fromEntries(BATCH.map(c => [c, P7[c]])), NC = BATCH, PC = Object.keys(P7);
 /* ---------- the map alone ---------- */
 async function mapPage(browser, file, city) {
   const ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, deviceScaleFactor: 1 }), p = await ctx.newPage(), errs = [];
