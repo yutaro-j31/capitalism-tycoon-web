@@ -8,20 +8,21 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7f: 7f-fast-1 NOT OK (probe city), 7f-fast-2 NOT OK (qa5e setup window); both fixed; 7f-fast-3 running",
+ "step": "7f gate passed; 7g (SF + Dubai) regression 7g-fast-1 running",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
   "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:14 UTC, shots/v6b/runs/fast-2)",
   "6C": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T00:38Z, shots/v6c/runs/fast-3)",
-  "7": "in progress (7a, 7b, 7c passed: 8 of 26 cities; 7d Sapporo next)",
+  "7": "in progress (7a–7f passed: 12 of 26 cities; 7g SF + Dubai regression running)",
   "8": "not started",
   "9": "not started",
   "7a": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T02:50Z, shots/v7/runs/7a-fast-1)",
   "7b": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T09:30Z, shots/v7/runs/7b-fast-3)",
   "7c": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T14:15Z, shots/v7/runs/7c-fast-2)",
   "7d": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T16:55Z, shots/v7/runs/7d-fast-1)",
-  "7e": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T21:00Z, shots/v7/runs/7e-fast-2)"
+  "7e": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T21:00Z, shots/v7/runs/7e-fast-2)",
+  "7f": "Claude 自律ゲート通過・Owner 未承認 (2026-12-06T02:30Z, shots/v7/runs/7f-fast-3: 300 tests 294/0/3/3, verify OK, 142.0 min)"
  },
  "qa_runs": {
   "base-serial-1": "complete 241/0/3/3, 6938 s",
@@ -36,13 +37,14 @@
   "v7/7e-fast-2": "COMPLETE REGRESSION OK: 294 pass, 0 fail, 3 not run, 3 unconfirmed; 102.9 min; qa-verify OK; compare 7d->7e 437 diffs, 0 regressions.",
   "v7/7f-fast-1": "NOT OK — stopped 21:58Z: qa3 failed (the world-map probe for a city without a map still used Paris, which has a map since 7f). Fixed: probe is Lagos (qa3, qa6b P11, qa6c Q11; manifest renamedFrom)",
   "v7/7f-fast-2": "NOT OK — stopped 2026-12-05T23:59Z during qa7-long: qa5e-save failed (F2-01/02/03/10/11: BUG-01 setup window 171 < 300 with 12 cities). Other steps exited 0 before the stop (qa7 13/13).",
-  "v7/7f-fast-3": "running (started 2026-12-06T00:06Z, plan fast, manifest 7F with the qa5e setup change)"
+  "v7/7f-fast-3": "COMPLETE REGRESSION OK — 2026-12-06T00:06Z–02:28Z, 142.0 min, 300 tests 294/0/3/3; qa-verify OK; compare 7e→7f 551 grouped diffs, all classified, no regressions",
+  "v7/7g-fast-1": "running (started 2026-12-06T02:29Z, plan fast, manifest 7G; applied without a separate qa7 trial: no time for trial + regression before 06:00Z)"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line",
   "7f: qa5e-save F2-01/02/03/11 cannot arrange BUG-01 with 12 cities (window 171 < 300). The window = economy delta of one week − A's stub map (cities) − history − copy envelope; it shrinks with each city. Lowering the 300 margin would weaken the test and still fail at 14 cities."
  ],
- "updated_utc": "2026-12-06T02:08Z",
+ "updated_utc": "2026-12-06T02:50Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -654,7 +656,15 @@
    "qaMin": 0,
    "adminMin": 1,
    "result": "SKIPPED_BUSY — hourly check OK (time, model, hashes); 7f-fast-3: every step exit 0 so far (qa7 13/13), qa7-long running (slower than 7e, ~02:30Z). Plan: 7g applied and its full regression started right after the 7f verify (no separate trial: no time for trial + regression before 06:00Z)"
+  },
+  {
+   "start": "2026-12-06T02:28Z",
+   "end": "2026-12-06T02:50Z",
+   "implMin": 2,
+   "qaMin": 3,
+   "adminMin": 17,
+   "result": "7f gate (verify + compare); 7g applied (map identical to the scratch trial build) and 7g-fast-1 started 02:29Z; 7f docs (PHASE7 §5/§7.7/§8/§9/§10, README, HANDOFF-7F)"
   }
  ],
- "current": "7f-fast-3 running since 00:06Z; no browsers / src / tests edits until it ends. Then 7f gate, then 7g (SF + Dubai: trial in scratch g7, apply7g.sh)."
+ "current": "7g-fast-1 running since 02:29Z (~05:00Z). No browsers / src / tests edits until it ends. Then 7g gate or partial; WEEKEND_FINAL_REPORT.md and independent ZIP before 06:00Z."
 }

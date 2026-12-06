@@ -91,11 +91,23 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
 - 7e-fast-1 は qa5b B101/B104（負荷のもとで 2 回目の地図タップが何も買わない）で NOT OK。`tapParcel` の選択待ち（補助だけ、判定は不変）で直した。
 - 7e の最終ビルドの写し：スクラッチの `ref7e-map.html`（`b56dc4c9…`）と `ref7e-bridge.html`（`443b999d…`）＝ 7f の比較の基準（`env7f.sh`）。引き継ぎ `docs/HANDOFF-7E.md`。
 
-### 次の作業（Phase 7f：パリ）
+### 2026-12-06 02:30 UTC：7f 完了
 
-1. スクラッチ `par-wip/`（プロファイル・地区・素材・apply.py、スクラッチのビルドは成功）：予備地 46 を probe（r00）→ rsv-enum2 → rsv-err で選ぶ、rev85 の用地 Lpar* の確認、三角形とらしさ、候補地、apply-tests.py（C02 を 11 都市・26 都市中 15）。
-2. 適用 → ビルド → qa7 短い試行（env7f）→ manifest 7F（`--base docs/QA-MANIFEST-7E.json`）→ 切り離した全回帰 → PHASE7 → ZIP。
-3. 7g ソウル（`sel-wip/`）は時間があれば同じ流れ。最後の全回帰の開始は 2026-12-06 03:30 UTC ごろまで。06:00 以降は最終報告と ZIP。
+- パリ＋ソウル：Claude 自律ゲート通過・Owner 未承認（`shots/v7/runs/7f-fast-3`：300 項目・294/0/3/3、142.0 分、qa-verify OK）。詳細は `docs/PHASE7.md` §4f・§7.7・§10、`docs/HANDOFF-7F.md`。
+- やり直しは 2 回。原因と直しは §5 に記録した：
+  - 7f-fast-1：「地図のない都市」の確認先がパリのままだった → ラゴスに替えた。
+  - 7f-fast-2：qa5e の BUG-01 の準備の幅が都市の増加で 300 文字を下回った → B を 2 週後に保存するようにした。
+- 26 都市中 12 都市が実装済み。
+
+### 次の作業（Phase 7g：サンフランシスコ＋ドバイ）
+
+- 7g は配線済み（コミット 24e251b）。全回帰 `7g-fast-1` を 02:29 UTC に開始し、約 05:00 に終わる見込み。時間がないため、qa7 の短い試行は省いて直接全回帰にした。地図はスクラッチの試作ビルドと同一。
+- 終わったら次の 3 つを行う：
+  - `node tests/qa-verify.js shots/v7/runs/7g-fast-1 --manifest docs/QA-MANIFEST-7G.json`
+  - `node <scratch>/cmp-group.js shots/v7/runs/7f-fast-3 shots/v7/runs/7g-fast-1 --group shots/v7/compare-7f-7g.txt`
+  - OK ならゲートの文書を書く（PHASE7 §7.8・§8・§10、HANDOFF-7G）と ZIP。
+- NOT OK なら直す時間はない（06:00 以降は長い試験を新しく始めない）。その場合は SF・ドバイを「一部」として報告する。
+- 06:00 UTC までに `docs/weekend/WEEKEND_FINAL_REPORT.md` と独立 ZIP を作る。07:00 に定期実行を OFF にする。
 
 ### （参考）Phase 7a の作業手順
 
