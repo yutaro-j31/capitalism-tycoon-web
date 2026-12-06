@@ -1,6 +1,6 @@
 {
  "title": "Phase 7f QA manifest (docs/QA-MANIFEST-7E.json items + qa7 S01-S14)",
- "generatedAt": "2026-12-05T21:56:04.197Z",
+ "generatedAt": "2026-12-06T00:05:44.265Z",
  "generatedFrom": "docs/QA-MANIFEST-7E.json + tests/qa7.js (expectations written before the 7f regression)",
  "batch": "7f",
  "base": {
@@ -441,6 +441,11 @@
    "step": "qa6c",
    "id": "Q11",
    "why": "the city without a map is Lagos now (Paris got a map in 7f); same assertion"
+  },
+  {
+   "step": "qa5e-save",
+   "id": "F2-01, F2-02, F2-03 (a), F2-10 (afterBug01), F2-11",
+   "why": "setup only: the BUG-01 origin-cap window (B full body over A stored stub, minus the copy) fell to 171 units with 12 cities (A stub carries map.cities, ~67 units per city; 7e 305) below the unchanged 300-unit guard, so the scenario could not be arranged (7f-fast-2). These scenarios save B two weeks after A (bWeeks 2): window 1918. F2-11 compares the stored week with the memory week minus the row bWeeks instead of a fixed 1 (same exact-week check). Guard, checks and failure rules unchanged."
   }
  ],
  "notes": [

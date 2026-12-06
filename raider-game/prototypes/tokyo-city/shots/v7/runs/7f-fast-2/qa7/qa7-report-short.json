@@ -1,6 +1,6 @@
 {
  "section": "short",
- "when": "2026-12-05T23:09:41.378Z",
+ "when": "2026-12-05T23:38:08.472Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "9c1ae8ab19173b8d6909ac65dd1878bf955118db1a3372620fe26a2a75b649c5",
  "mapSha": "95ed7a5d2c8ca0251811752d1dcde72cd5e8702363312b3251a42c5965407d65",
@@ -475,6 +475,2045 @@
     "camTwice": [],
     "districts": 127,
     "cams": 118
+   }
+  },
+  {
+   "id": "S02",
+   "name": "既存の都市（10）の生成結果が前の段階と同一（全記録・候補）",
+   "status": "成功",
+   "detail": {
+    "ref": "ref7e-map.html",
+    "refSha": "b56dc4c9779518bc458a1a6f38996794e7ae2ab82f2efc4ef8ce2a8fdee703f8",
+    "cities": [
+     "tokyo",
+     "newyork",
+     "hongkong",
+     "london",
+     "chicago",
+     "buenosaires",
+     "sydney",
+     "osaka",
+     "sapporo",
+     "frankfurt"
+    ],
+    "rows": {
+     "tokyo": {
+      "diff": [],
+      "layout": [
+       "tokyo-L4.0",
+       "tokyo-L4.0"
+      ],
+      "cands": [
+       132,
+       132
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "ec7a0ec024bc9e02 n=1105",
+       "landmarks": "63ece04ab289369f n=8",
+       "trees": "309a50c1f6ea0c8b n=5404",
+       "cars": "a50338cbb6adfa85 n=1020",
+       "lamps": "f839a5a511c3a29d n=439",
+       "signals": "ff3e40ecc81bd0bd n=792",
+       "lanes": "198ea8d9df67eced n=124",
+       "busStops": "d0267ac51ce20a52 n=22",
+       "stats": "12419c7f8e0389e2"
+      }
+     },
+     "newyork": {
+      "diff": [],
+      "layout": [
+       "newyork-L1.0",
+       "newyork-L1.0"
+      ],
+      "cands": [
+       200,
+       200
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "57a8e97923ab08a0 n=1166",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "70f46f99888fce6e n=4073",
+       "cars": "935eb05cf07331e0 n=1401",
+       "lamps": "abdef4b5aa415988 n=497",
+       "signals": "f47b22f2c1e85d8d n=96",
+       "lanes": "ab10167ce4e5249c n=96",
+       "busStops": "9347218ca3561b48 n=22",
+       "stats": "7391b72d828b14a2"
+      }
+     },
+     "hongkong": {
+      "diff": [],
+      "layout": [
+       "hongkong-L1.0",
+       "hongkong-L1.0"
+      ],
+      "cands": [
+       240,
+       240
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "0896b19e614a9fee n=1174",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "72e29730d6b929aa n=4330",
+       "cars": "e947cbfa55a1dd61 n=1442",
+       "lamps": "be078d7577605983 n=473",
+       "signals": "4f53cda18c2baa0c n=0",
+       "lanes": "3a757904d91f76d3 n=72",
+       "busStops": "2c2d576e07d07b7a n=16",
+       "stats": "11751c9ad4bda19b"
+      }
+     },
+     "london": {
+      "diff": [],
+      "layout": [
+       "london-L1.0",
+       "london-L1.0"
+      ],
+      "cands": [
+       288,
+       288
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "8927c9d3f9bb25e8 n=2281",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "2a8993e1e4c8d9ec n=6846",
+       "cars": "bcc1086ac4176b84 n=1660",
+       "lamps": "c5c00443ef60d798 n=1360",
+       "signals": "47e794acd66fba3e n=600",
+       "lanes": "08d446125b67e226 n=132",
+       "busStops": "9764373a5c4e1ab0 n=36",
+       "stats": "749ad702017a33a9"
+      }
+     },
+     "chicago": {
+      "diff": [],
+      "layout": [
+       "chicago-L1.0",
+       "chicago-L1.0"
+      ],
+      "cands": [
+       315,
+       315
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "14d68b9f7e68119b n=1863",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "be2f07fb393368e6 n=5858",
+       "cars": "095c8dc97aac2c61 n=1444",
+       "lamps": "21beb5991ab0c446 n=1387",
+       "signals": "ff3a66a1233dbc65 n=288",
+       "lanes": "5be6af5b87aa547b n=72",
+       "busStops": "19b4467cf3b1d63c n=16",
+       "stats": "857406ac2049815f"
+      }
+     },
+     "buenosaires": {
+      "diff": [],
+      "layout": [
+       "buenosaires-L1.0",
+       "buenosaires-L1.0"
+      ],
+      "cands": [
+       651,
+       651
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "e84b8798288d875c n=3058",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "7b4a81da8dc53815 n=4923",
+       "cars": "e3a43d90af9f18b7 n=3918",
+       "lamps": "f64bc1b8c692f25e n=1373",
+       "signals": "6acd3daf95d846a4 n=72",
+       "lanes": "59cb1a7e0afa23e0 n=60",
+       "busStops": "c34befb3e69cccab n=12",
+       "stats": "41001d3cc7fdc1e0"
+      }
+     },
+     "sydney": {
+      "diff": [],
+      "layout": [
+       "sydney-L1.0",
+       "sydney-L1.0"
+      ],
+      "cands": [
+       518,
+       518
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "ae5cc259d46cbbde n=2723",
+       "landmarks": "4f53cda18c2baa0c n=0",
+       "trees": "775dcedba684390d n=6841",
+       "cars": "290318d6edd690f0 n=3670",
+       "lamps": "ed93560a045d3e64 n=1633",
+       "signals": "0a1c7776d2ce7aef n=552",
+       "lanes": "fb177cfd0763d55a n=54",
+       "busStops": "0b4e04eaad9b297b n=22",
+       "stats": "5d1e853e37437a60"
+      }
+     },
+     "osaka": {
+      "diff": [],
+      "layout": [
+       "osaka-L1.0",
+       "osaka-L1.0"
+      ],
+      "cands": [
+       456,
+       456
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "5759411c598b5285 n=2822",
+       "landmarks": "06bab74c5ffed580 n=1",
+       "trees": "7e575321718a6a3b n=7023",
+       "cars": "489db64b6c401b90 n=3291",
+       "lamps": "4cf9d1473e716555 n=1093",
+       "signals": "a1d233be6899af35 n=600",
+       "lanes": "8305e5a3c4bf8276 n=44",
+       "busStops": "0986563b6f26a2d8 n=20",
+       "stats": "44cc23588135bb44"
+      }
+     },
+     "sapporo": {
+      "diff": [],
+      "layout": [
+       "sapporo-L1.0",
+       "sapporo-L1.0"
+      ],
+      "cands": [
+       325,
+       325
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "a04cc3a611420239 n=2842",
+       "landmarks": "29e45a9b6d2c7dce n=2",
+       "trees": "4a7930775a62e107 n=7614",
+       "cars": "403c48de00781c42 n=2608",
+       "lamps": "39ab11dbc1226c07 n=983",
+       "signals": "73ee8021771e5e9d n=600",
+       "lanes": "cafa52d5801f81f9 n=44",
+       "busStops": "9eb54178c81e5de4 n=20",
+       "stats": "64f0eb5b209e425a"
+      }
+     },
+     "frankfurt": {
+      "diff": [],
+      "layout": [
+       "frankfurt-L1.0",
+       "frankfurt-L1.0"
+      ],
+      "cands": [
+       261,
+       261
+      ],
+      "candsSame": true,
+      "errs": [],
+      "digest": {
+       "buildings": "047bf259fa4e7bd0 n=2879",
+       "landmarks": "4d18c5519ad75907 n=2",
+       "trees": "93004de6fc218739 n=7098",
+       "cars": "beff82ba84ac3aaf n=1909",
+       "lamps": "5ac0780c66f521f9 n=1605",
+       "signals": "a85fe301ca3aa577 n=432",
+       "lanes": "bbabe28b19e8563d n=44",
+       "busStops": "eb9b9dea86022f41 n=20",
+       "stats": "8715046d9666851f"
+      }
+     }
+    },
+    "differ": []
+   }
+  },
+  {
+   "id": "S12",
+   "name": "Phase 7 の都市（シカゴ・ブエノスアイレス・シドニー・大阪・札幌・フランクフルト・パリ・ソウル）の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）",
+   "status": "成功",
+   "detail": {
+    "bad": [],
+    "rows": {
+     "chicago/iphone": {
+      "loadMs": 6000,
+      "city": "chicago",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 182444,
+        "calls": 62
+       },
+       "mid": {
+        "tris": 134655,
+        "calls": 74
+       },
+       "max": {
+        "tris": 431429,
+        "calls": 58
+       }
+      },
+      "mem": {
+       "geometries": 206,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 616,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:chicago.loop.p0176:1",
+       "got": "chicago.loop.p0176",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "chicago/ipad": {
+      "loadMs": 7828,
+      "city": "chicago",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 205906,
+        "calls": 75
+       },
+       "mid": {
+        "tris": 452583,
+        "calls": 89
+       },
+       "max": {
+        "tris": 462639,
+        "calls": 62
+       }
+      },
+      "mem": {
+       "geometries": 206,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 593,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:chicago.loop.p0176:1",
+       "got": "chicago.loop.p0176",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "chicago/desktop": {
+      "loadMs": 9450,
+      "city": "chicago",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 269294,
+        "calls": 117
+       },
+       "mid": {
+        "tris": 204467,
+        "calls": 109
+       },
+       "max": {
+        "tris": 441843,
+        "calls": 71
+       }
+      },
+      "mem": {
+       "geometries": 397,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 642,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "buenosaires/iphone": {
+      "loadMs": 7227,
+      "city": "buenosaires",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 196122,
+        "calls": 58
+       },
+       "mid": {
+        "tris": 127884,
+        "calls": 63
+       },
+       "max": {
+        "tris": 396188,
+        "calls": 49
+       }
+      },
+      "mem": {
+       "geometries": 180,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 723,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:buenosaires.microcentro.p0152:1",
+       "got": "buenosaires.microcentro.p0152",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "buenosaires/ipad": {
+      "loadMs": 7753,
+      "city": "buenosaires",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 230674,
+        "calls": 75
+       },
+       "mid": {
+        "tris": 406416,
+        "calls": 73
+       },
+       "max": {
+        "tris": 399578,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 184,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 625,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:buenosaires.microcentro.p0151:1",
+       "got": "buenosaires.microcentro.p0151",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "buenosaires/desktop": {
+      "loadMs": 8870,
+      "city": "buenosaires",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 282972,
+        "calls": 113
+       },
+       "mid": {
+        "tris": 216114,
+        "calls": 97
+       },
+       "max": {
+        "tris": 376218,
+        "calls": 53
+       }
+      },
+      "mem": {
+       "geometries": 366,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 605,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sydney/iphone": {
+      "loadMs": 4955,
+      "city": "sydney",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 204501,
+        "calls": 64
+       },
+       "mid": {
+        "tris": 155387,
+        "calls": 70
+       },
+       "max": {
+        "tris": 230890,
+        "calls": 48
+       }
+      },
+      "mem": {
+       "geometries": 191,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 404,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "exchange",
+       "got": "sydney.sydcbd.p0019",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sydney/ipad": {
+      "loadMs": 6169,
+      "city": "sydney",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 233439,
+        "calls": 76
+       },
+       "mid": {
+        "tris": 367971,
+        "calls": 83
+       },
+       "max": {
+        "tris": 254546,
+        "calls": 52
+       }
+      },
+      "mem": {
+       "geometries": 185,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 389,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "exchange",
+       "got": "sydney.sydcbd.p0019",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sydney/desktop": {
+      "loadMs": 7217,
+      "city": "sydney",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 296647,
+        "calls": 121
+       },
+       "mid": {
+        "tris": 266972,
+        "calls": 106
+       },
+       "max": {
+        "tris": 279842,
+        "calls": 63
+       }
+      },
+      "mem": {
+       "geometries": 391,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 379,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "osaka/iphone": {
+      "loadMs": 6171,
+      "city": "osaka",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 196453,
+        "calls": 57
+       },
+       "mid": {
+        "tris": 139127,
+        "calls": 71
+       },
+       "max": {
+        "tris": 268776,
+        "calls": 57
+       }
+      },
+      "mem": {
+       "geometries": 183,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 457,
+       "dom": 405
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:osaka.umeda.p0095:1",
+       "got": "osaka.umeda.p0095",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "osaka/ipad": {
+      "loadMs": 6941,
+      "city": "osaka",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 225915,
+        "calls": 70
+       },
+       "mid": {
+        "tris": 376125,
+        "calls": 89
+       },
+       "max": {
+        "tris": 275874,
+        "calls": 59
+       }
+      },
+      "mem": {
+       "geometries": 181,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 458,
+       "dom": 405
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:osaka.umeda.p0095:1",
+       "got": "osaka.umeda.p0095",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "osaka/desktop": {
+      "loadMs": 6762,
+      "city": "osaka",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 289608,
+        "calls": 109
+       },
+       "mid": {
+        "tris": 230684,
+        "calls": 103
+       },
+       "max": {
+        "tris": 282494,
+        "calls": 59
+       }
+      },
+      "mem": {
+       "geometries": 457,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 434,
+       "dom": 405
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sapporo/iphone": {
+      "loadMs": 5695,
+      "city": "sapporo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 186198,
+        "calls": 65
+       },
+       "mid": {
+        "tris": 140888,
+        "calls": 69
+       },
+       "max": {
+        "tris": 266113,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 195,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 475,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:sapporo.sapekimae.p0061:1",
+       "got": "sapporo.sapekimae.p0061",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sapporo/ipad": {
+      "loadMs": 6762,
+      "city": "sapporo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 224454,
+        "calls": 79
+       },
+       "mid": {
+        "tris": 349024,
+        "calls": 80
+       },
+       "max": {
+        "tris": 267711,
+        "calls": 52
+       }
+      },
+      "mem": {
+       "geometries": 186,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 472,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:sapporo.sapekimae.p0060:1",
+       "got": "sapporo.sapekimae.p0060",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "sapporo/desktop": {
+      "loadMs": 7077,
+      "city": "sapporo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 291562,
+        "calls": 133
+       },
+       "mid": {
+        "tris": 240134,
+        "calls": 106
+       },
+       "max": {
+        "tris": 202779,
+        "calls": 45
+       }
+      },
+      "mem": {
+       "geometries": 414,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 451,
+       "dom": 407
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "frankfurt/iphone": {
+      "loadMs": 8324,
+      "city": "frankfurt",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 186510,
+        "calls": 72
+       },
+       "mid": {
+        "tris": 191473,
+        "calls": 79
+       },
+       "max": {
+        "tris": 265597,
+        "calls": 51
+       }
+      },
+      "mem": {
+       "geometries": 207,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 917,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:frankfurt.frabanken.p0090:1",
+       "got": "frankfurt.frabanken.p0090",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "frankfurt/ipad": {
+      "loadMs": 9445,
+      "city": "frankfurt",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 218734,
+        "calls": 87
+       },
+       "mid": {
+        "tris": 475589,
+        "calls": 90
+       },
+       "max": {
+        "tris": 266599,
+        "calls": 54
+       }
+      },
+      "mem": {
+       "geometries": 205,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 794,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:frankfurt.frabanken.p0089:1",
+       "got": "frankfurt.frabanken.p0089",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "frankfurt/desktop": {
+      "loadMs": 9207,
+      "city": "frankfurt",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 282776,
+        "calls": 126
+       },
+       "mid": {
+        "tris": 268289,
+        "calls": 111
+       },
+       "max": {
+        "tris": 332289,
+        "calls": 65
+       }
+      },
+      "mem": {
+       "geometries": 359,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 770,
+       "dom": 407
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "paris/iphone": {
+      "loadMs": 10399,
+      "city": "paris",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 197666,
+        "calls": 67
+       },
+       "mid": {
+        "tris": 168518,
+        "calls": 73
+       },
+       "max": {
+        "tris": 429960,
+        "calls": 43
+       }
+      },
+      "mem": {
+       "geometries": 193,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 1162,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:paris.paropera.p0190:1",
+       "got": "paris.paropera.p0190",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "paris/ipad": {
+      "loadMs": 10730,
+      "city": "paris",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 237871,
+        "calls": 81
+       },
+       "mid": {
+        "tris": 338020,
+        "calls": 77
+       },
+       "max": {
+        "tris": 430022,
+        "calls": 44
+       }
+      },
+      "mem": {
+       "geometries": 204,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 1029,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:paris.paropera.p0209:1",
+       "got": "paris.paropera.p0209",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "paris/desktop": {
+      "loadMs": 11165,
+      "city": "paris",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 295305,
+        "calls": 120
+       },
+       "mid": {
+        "tris": 257376,
+        "calls": 104
+       },
+       "max": {
+        "tris": 446970,
+        "calls": 49
+       }
+      },
+      "mem": {
+       "geometries": 361,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 1011,
+       "dom": 407
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "seoul/iphone": {
+      "loadMs": 5638,
+      "city": "seoul",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 178312,
+        "calls": 70
+       },
+       "mid": {
+        "tris": 102912,
+        "calls": 65
+       },
+       "max": {
+        "tris": 169286,
+        "calls": 43
+       }
+      },
+      "mem": {
+       "geometries": 195,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 476,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:seoul.selgangnam.p0076:1",
+       "got": "seoul.selgangnam.p0076",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "seoul/ipad": {
+      "loadMs": 6087,
+      "city": "seoul",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 216398,
+        "calls": 82
+       },
+       "mid": {
+        "tris": 343400,
+        "calls": 77
+       },
+       "max": {
+        "tris": 169950,
+        "calls": 42
+       }
+      },
+      "mem": {
+       "geometries": 188,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 472,
+       "dom": 407
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:seoul.selgangnam.p0076:1",
+       "got": "seoul.selgangnam.p0076",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "seoul/desktop": {
+      "loadMs": 6721,
+      "city": "seoul",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 281464,
+        "calls": 121
+       },
+       "mid": {
+        "tris": 204966,
+        "calls": 95
+       },
+       "max": {
+        "tris": 197098,
+        "calls": 53
+       }
+      },
+      "mem": {
+       "geometries": 484,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 451,
+       "dom": 407
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     }
+    },
+    "shots": "s12-{city}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg, s13-{city}-{view}.jpg",
+    "note": "SwiftShader software rendering in a container; not device numbers"
+   }
+  },
+  {
+   "id": "S04",
+   "name": "12 都市の割り当て：各都市の用地はその都市の区画に、ほかの都市の表では「別の地図都市」。増分＝全再計算（全都市、表あり）。都市 ID の表は明示（tyo/nyc/hkg/lon/chi/bue/syd/osa/spk/fra/par/sel）",
+   "status": "成功",
+   "detail": {
+    "log": [
+     [
+      "Lpar0",
+      true,
+      null
+     ],
+     [
+      "Lpar1",
+      true,
+      null
+     ],
+     [
+      "Lpar2",
+      true,
+      null
+     ],
+     [
+      "Lsel0",
+      true,
+      null
+     ],
+     [
+      "Lsel2",
+      true,
+      null
+     ],
+     [
+      "nyc0",
+      true,
+      null
+     ],
+     [
+      "hkg0",
+      true,
+      null
+     ],
+     [
+      "lon0",
+      true,
+      null
+     ],
+     [
+      "chi0",
+      true,
+      null
+     ],
+     [
+      "bue0",
+      true,
+      null
+     ],
+     [
+      "syd0",
+      true,
+      null
+     ],
+     [
+      "osa0",
+      true,
+      null
+     ],
+     [
+      "spk0",
+      true,
+      null
+     ],
+     [
+      "fra0",
+      true,
+      null
+     ],
+     [
+      "tyo0",
+      true,
+      null
+     ],
+     [
+      "weeks",
+      true,
+      null
+     ],
+     [
+      "start-par",
+      true,
+      null
+     ],
+     [
+      "start-sel",
+      true,
+      null
+     ],
+     [
+      "start-nyc",
+      true,
+      null
+     ],
+     [
+      "start-hkg",
+      true,
+      null
+     ],
+     [
+      "start-lon",
+      true,
+      null
+     ],
+     [
+      "start-chi",
+      true,
+      null
+     ],
+     [
+      "start-bue",
+      true,
+      null
+     ],
+     [
+      "start-syd",
+      true,
+      null
+     ],
+     [
+      "start-osa",
+      true,
+      null
+     ],
+     [
+      "start-spk",
+      true,
+      null
+     ],
+     [
+      "start-fra",
+      true,
+      null
+     ],
+     [
+      "weeks2",
+      true,
+      null
+     ]
+    ],
+    "devp": [
+     [
+      1,
+      "Lpar0",
+      "par",
+      "build"
+     ],
+     [
+      2,
+      "Lpar1",
+      "par",
+      "land"
+     ],
+     [
+      3,
+      "Lpar2",
+      "par",
+      "land"
+     ],
+     [
+      4,
+      "Lsel0",
+      "sel",
+      "build"
+     ],
+     [
+      5,
+      "Lsel2",
+      "sel",
+      "land"
+     ],
+     [
+      6,
+      "Lnyc0",
+      "nyc",
+      "build"
+     ],
+     [
+      7,
+      "Lhkg0",
+      "hkg",
+      "build"
+     ],
+     [
+      8,
+      "Llon0",
+      "lon",
+      "build"
+     ],
+     [
+      9,
+      "Lchi0",
+      "chi",
+      "build"
+     ],
+     [
+      10,
+      "Lbue0",
+      "bue",
+      "build"
+     ],
+     [
+      11,
+      "Lsyd0",
+      "syd",
+      "build"
+     ],
+     [
+      12,
+      "Losa0",
+      "osa",
+      "build"
+     ],
+     [
+      13,
+      "Lspk0",
+      "spk",
+      "build"
+     ],
+     [
+      14,
+      "Lfra0",
+      "fra",
+      "build"
+     ],
+     [
+      15,
+      "Ltyo0",
+      "tyo",
+      "land"
+     ]
+    ],
+    "newPlaced": {
+     "par": [
+      [
+       "site:Lpar0",
+       "paris.parplaine.r10",
+       "occupy"
+      ],
+      [
+       "site:Lpar1",
+       "paris.pardefense.r20",
+       "occupy"
+      ],
+      [
+       "site:Lpar2",
+       "paris.parsud.r39",
+       "occupy"
+      ]
+     ],
+     "sel": [
+      [
+       "site:Lsel0",
+       "seoul.selgangbuk.r29",
+       "occupy"
+      ],
+      [
+       "site:Lsel1",
+       "chain:seoul.selmapo.p0142+seoul.selmapo.p0125+seoul.selmapo.p0112+seoul.selmapo.p0096",
+       "reserve"
+      ],
+      [
+       "site:Lsel2",
+       "seoul.selyeouido.r15",
+       "occupy"
+      ]
+     ]
+    },
+    "own": true,
+    "others": true,
+    "ids": true,
+    "cities": [
+     "nyc",
+     "hkg",
+     "lon",
+     "chi",
+     "bue",
+     "syd",
+     "osa",
+     "spk",
+     "fra",
+     "par",
+     "sel"
+    ],
+    "verify": [
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "osa": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "spk": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "fra": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "par": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sel": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     },
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "osa": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "spk": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "fra": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "par": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sel": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    ],
+    "errs": [],
+    "note": "verify(true)（表なしの再計算）は E04 と同じく記録のみ"
+   }
+  },
+  {
+   "id": "S05",
+   "name": "セーブ／読み込み：S.map に全都市（12）の表、読み込み後は全都市とも復元（表・配置が同一）、新しい都市の版が記録される",
+   "status": "成功",
+   "detail": {
+    "cities": {
+     "tyo": {
+      "layoutVersion": "tokyo-L4.0",
+      "candHash": "1d24053b9dba6aa2"
+     },
+     "nyc": {
+      "layoutVersion": "newyork-L1.0",
+      "candHash": "1594f54c8b930802"
+     },
+     "hkg": {
+      "layoutVersion": "hongkong-L1.0",
+      "candHash": "a5236111638f2748"
+     },
+     "lon": {
+      "layoutVersion": "london-L1.0",
+      "candHash": "0b4c55a90a03ec0c"
+     },
+     "chi": {
+      "layoutVersion": "chicago-L1.0",
+      "candHash": "3d01698475ad056d"
+     },
+     "bue": {
+      "layoutVersion": "buenosaires-L1.0",
+      "candHash": "e9bda7262ce360ed"
+     },
+     "syd": {
+      "layoutVersion": "sydney-L1.0",
+      "candHash": "377da1d161c9b3ed"
+     },
+     "osa": {
+      "layoutVersion": "osaka-L1.0",
+      "candHash": "d5d7b7db3af1ec73"
+     },
+     "spk": {
+      "layoutVersion": "sapporo-L1.0",
+      "candHash": "83a5b324d6635539"
+     },
+     "fra": {
+      "layoutVersion": "frankfurt-L1.0",
+      "candHash": "05c7b0cb4e7f2bf3"
+     },
+     "par": {
+      "layoutVersion": "paris-L1.0",
+      "candHash": "8451822906678c86"
+     },
+     "sel": {
+      "layoutVersion": "seoul-L1.0",
+      "candHash": "de98981475ae9c12"
+     }
+    },
+    "mode": "restored",
+    "modes": {
+     "nyc": "restored",
+     "hkg": "restored",
+     "lon": "restored",
+     "chi": "restored",
+     "bue": "restored",
+     "syd": "restored",
+     "osa": "restored",
+     "spk": "restored",
+     "fra": "restored",
+     "par": "restored",
+     "sel": "restored"
+    },
+    "bytes": 13270,
+    "newEntries": {
+     "par": 3,
+     "sel": 3
+    }
+   }
+  },
+  {
+   "id": "S06",
+   "name": "前の段階のセーブ（新しい都市の表なし）：新しい都市は経済から作り直し（配置は同一）、ほかの都市の表は変わらない、次のセーブで新しい都市の表が書かれる",
+   "status": "成功",
+   "detail": {
+    "mode": "restored",
+    "modes": {
+     "nyc": "restored",
+     "hkg": "restored",
+     "lon": "restored",
+     "chi": "restored",
+     "bue": "restored",
+     "syd": "restored",
+     "osa": "restored",
+     "spk": "restored",
+     "fra": "restored",
+     "par": "rebuilt-city",
+     "sel": "rebuilt-city"
+    },
+    "placed": {
+     "par": [
+      [
+       "site:Lpar0",
+       "paris.parplaine.r10",
+       "occupy"
+      ],
+      [
+       "site:Lpar1",
+       "paris.pardefense.r20",
+       "occupy"
+      ],
+      [
+       "site:Lpar2",
+       "paris.parsud.r39",
+       "occupy"
+      ]
+     ],
+     "sel": [
+      [
+       "site:Lsel0",
+       "seoul.selgangbuk.r29",
+       "occupy"
+      ],
+      [
+       "site:Lsel1",
+       "chain:seoul.selmapo.p0142+seoul.selmapo.p0125+seoul.selmapo.p0112+seoul.selmapo.p0096",
+       "reserve"
+      ],
+      [
+       "site:Lsel2",
+       "seoul.selyeouido.r15",
+       "occupy"
+      ]
+     ]
+    },
+    "savedAgain": true
+   }
+  },
+  {
+   "id": "S09",
+   "name": "パリの表が壊れたセーブ：検査が都市名つきで拒否（par:…）、地図データは隔離・上書きしない、経済は読み込み済み",
+   "status": "成功",
+   "detail": {
+    "why": "par:duplicate-parcel:paris.parplaine.r10",
+    "mode": "quarantined",
+    "reason": "par:duplicate-parcel:paris.parplaine.r10",
+    "week": 7,
+    "kept": true
+   }
+  },
+  {
+   "id": "S07",
+   "name": "経済は原本 rev85 と同一（全都市の用地取得と着工を含む同じ操作）",
+   "status": "成功",
+   "detail": {
+    "original": "d05d1585a9caf4f4",
+    "copy": "d05d1585a9caf4f4",
+    "originalCash": [
+     5052.716037448185,
+     0
+    ],
+    "errs": []
+   }
+  },
+  {
+   "id": "S10",
+   "name": "地図の都市切替（全 12 都市）：世界地図の入れる都市は地図のある都市ちょうど（tyo/nyc/hkg/lon/chi/bue/syd/osa/spk/fra/par/sel）、東京→パリ→ほかの全都市→パリ→東京（iframe は常に 1 つ）。パリを表示中にほかの全都市で取得して週を進めると、表示していない都市の表も更新され、各都市に入ると新しい用地を含む本編の割り当てが出る",
+   "status": "成功",
+   "detail": {
+    "start": "tokyo",
+    "pins": [
+     "bue",
+     "chi",
+     "fra",
+     "hkg",
+     "lon",
+     "nyc",
+     "osa",
+     "par",
+     "sel",
+     "spk",
+     "syd",
+     "tyo"
+    ],
+    "first": {
+     "city": "paris",
+     "placed": 3,
+     "coordinator": 3,
+     "title": "パリの地図（本編接続の試作）"
+    },
+    "hidden": {
+     "before": {
+      "tyo": "reserve",
+      "nyc": "reserve",
+      "hkg": "reserve",
+      "lon": "reserve",
+      "chi": "reserve",
+      "bue": "reserve",
+      "syd": "reserve",
+      "osa": "reserve",
+      "spk": "reserve",
+      "fra": "reserve",
+      "sel": "reserve"
+     },
+     "bought": {
+      "tyo": true,
+      "nyc": true,
+      "hkg": true,
+      "lon": true,
+      "chi": true,
+      "bue": true,
+      "syd": true,
+      "osa": true,
+      "spk": true,
+      "fra": true,
+      "sel": true
+     },
+     "after": {
+      "tyo": "occupy",
+      "nyc": "occupy",
+      "hkg": "occupy",
+      "lon": "occupy",
+      "chi": "occupy",
+      "bue": "occupy",
+      "syd": "occupy",
+      "osa": "occupy",
+      "spk": "occupy",
+      "fra": "occupy",
+      "sel": "occupy"
+     },
+     "verify": {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "osa": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "spk": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "fra": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "par": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sel": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    },
+    "seen": {
+     "nyc": {
+      "city": "newyork",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "hkg": {
+      "city": "hongkong",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "lon": {
+      "city": "london",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "chi": {
+      "city": "chicago",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "bue": {
+      "city": "buenosaires",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 2,
+       "unplaced": 65,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "syd": {
+      "city": "sydney",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "osa": {
+      "city": "osaka",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "spk": {
+      "city": "sapporo",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 2,
+       "unplaced": 65,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "fra": {
+      "city": "frankfurt",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     },
+     "sel": {
+      "city": "seoul",
+      "ready": {
+       "ok": true,
+       "week": 2,
+       "placed": 3,
+       "unplaced": 64,
+       "rejected": [],
+       "inputHash": "f1a48c74478fba33",
+       "gap": null,
+       "events": 0,
+       "cursor": {
+        "epoch": 1,
+        "rev": 81,
+        "gen": 16
+       }
+      },
+      "site": "occupy"
+     }
+    },
+    "again": {
+     "placed": 3,
+     "coordinator": 3,
+     "site": "occupy"
+    },
+    "tokyo": {
+     "placed": 3,
+     "coordinator": 3
+    },
+    "back": {
+     "city": "tyo",
+     "frames": 1
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "S11",
+   "name": "知らない都市・地図のない都市（tor）は開かない（切替・投影とも明示的に拒否）",
+   "status": "成功",
+   "detail": {
+    "unmapped": "tor",
+    "unk": [
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     }
+    ]
    }
   }
  ],
@@ -1796,6 +3835,9 @@
      "namsanTower"
     ]
    }
+  },
+  "s04": {
+   "econHash": "d05d1585a9caf4f4"
   }
  }
 }
