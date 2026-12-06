@@ -1,0 +1,3 @@
+15.358	N01 成功 NY の地図：プロファイル検査・予備区画 46・2 回の生成が同一（決定的） — {"check":[],"warnings":[],"reserveErrors":[],"tier3":46,"same":true,"buildings":1166,"usa":{"brownstone":108,"ca
+15.404	N03 成功 NY 候補地の固定ファイル＝地図が出す候補（版・内容とも同一、ID 重複なし） — {"layout":["newyork-L1.0","newyork-L1.0"],"count":[200,200],"same":true,"byTier":[131,23,46]}
+33.343	N02 成功 東京の生成結果が 5F と同一（全記録） — {"ref":"ref5f-map.html","refSha":"b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10","diff":[],"layout":"tokyo-L4.0
