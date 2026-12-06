@@ -6,7 +6,7 @@
  ],
  "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
  "branch": "claude/new-session-l5qfhl",
- "status": "weekend window ending: final state recorded",
+ "status": "STOPPED by Owner instruction 2026-12-06T06:09Z (trigger disabled)",
  "phase": "7",
  "step": "final: Phase 7 PARTIAL (12 of 26 + SF/Dubai partial); Phase 8/9 not started",
  "gates": {
@@ -47,7 +47,7 @@
   "7f: qa5e-save F2-01/02/03/11 cannot arrange BUG-01 with 12 cities (window 171 < 300). The window = economy delta of one week − A's stub map (cities) − history − copy envelope; it shrinks with each city. Lowering the 300 margin would weaken the test and still fail at 14 cities.",
   "7g: regional kit type names are global; SF's 'victorian' overwrote the UK kit's (London). qa6c Q14 caught it in the full regression; the scratch qa7 trial would not (it does not run qa6c). Renamed sfvictorian."
  ],
- "updated_utc": "2026-12-06T06:15Z",
+ "updated_utc": "2026-12-06T06:12Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -715,7 +715,15 @@
    "qaMin": 0,
    "adminMin": 8,
    "result": "hourly check OK (time, model, hashes). 7g-fast-2 stopped 06:08Z (S08 would end ~07:30Z, after the cutoff): partial. Final report §3a, STATE, HANDOFF written. Next hourly firing 07:07Z: disable the trigger, no GitHub."
+  },
+  {
+   "start": "2026-12-06T06:09Z",
+   "end": "2026-12-06T06:12Z",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 3,
+   "result": "Owner stop instruction (Weekend_Stop_and_Final_Delivery_20261206) received: trigger trig_01HiYFLcAkWkiVuFJTjmZGFv disabled 06:09:53Z (enabled=false confirmed); no QA running (7g-fast-2 stopped 06:08Z, partial); development ended. Last GitHub push = this commit; final delivery ZIP assembled locally."
   }
  ],
- "current": "Done for the weekend. At/after 07:00Z: no GitHub; disable trig_01HiYFLcAkWkiVuFJTjmZGFv."
+ "current": "Stopped. No development, no QA, no GitHub after this commit. Final delivery: Atlas_Capital_Claude_Weekend_20261204-20261206_Final.zip (local, sent via chat)."
 }
