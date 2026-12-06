@@ -1,0 +1,145 @@
+{
+ "runId": "d03eb143e878",
+ "plan": "fast",
+ "lanes": [
+  [
+   "qa3",
+   "qa4",
+   "qa5",
+   "qa5b-node",
+   "qa6b",
+   "qa6c-long",
+   "qa7-long"
+  ],
+  [
+   "qa5e-alloc",
+   "qa5e-look",
+   "qa5e-long",
+   "qa5e-save",
+   "qa5h",
+   "qa5c",
+   "qa6b-long"
+  ],
+  [
+   "qa5b-browser",
+   "qa5d",
+   "qa6a",
+   "qa6a-long",
+   "qa6c",
+   "qa7"
+  ]
+ ],
+ "partial": false,
+ "complete": false,
+ "tests": "tests",
+ "testsSha": {
+  "qa-compare.js": "efc7fd324aaf26e9c90d6628365a45fa1a5e4aad52a1fa6fd488477652f43e9c",
+  "qa-manifest-6a.js": "24e4070121c3d9dcb7bbfc1ef0846bc63d7bf61a3ebe425e02814688bb1f0d8f",
+  "qa-manifest-6b.js": "2b932c2610bf3981c4fca1d5a2d6995b5c8e6cc022014cbf5b633750a25b49db",
+  "qa-manifest-6c.js": "9c27c1765a62a27def297387814f543f688a757d350ce911613a495dc7fd7fb7",
+  "qa-manifest-7.js": "4f1d1c4153a8f40ab05b2ecdc066fdc283df3059d997f66ff75c63681ce5109f",
+  "qa-manifest.js": "dd1ecdf1bf646165d872965a37f8bf028b01166f9fe11a51edf1a380d60ee221",
+  "qa-par.js": "74e496549b4237b29604167ba1d1a70a0e32a838654a16251da1e809b1fe7da7",
+  "qa-reports.js": "c3e8d1a8e2a78487853830e46566ecaa7356237530da546b38ebd974c96d6078",
+  "qa-verify-selftest.js": "c746104d0ab7c9e0b1a78ffeb9ee835331d0b81e346223e45db8dd0bf2b106de",
+  "qa-verify.js": "07bd4b0dfcc144f968734fe7fdb3759d1e2c51eb38273518d9f747d159e5d5f1",
+  "qa-volatile.js": "5348806ead058ca752ae65a655bc386fa63ad182ea502a1fec672fd592afcf1a",
+  "qa3.js": "d67ed6719d97fc71a650a383a6bd0a71ae97af679839688cb31d1e29ffd20aa1",
+  "qa4.js": "18c335c58a70a0a06cc285da82eb7767d63e3ad46ab8e3ce9569d7e9010072f7",
+  "qa5.js": "0ce505dad5ae9a3dadd265dae0a22b9a1b2bfd9dec5007af91e354749c01047b",
+  "qa5b.js": "0574b153ac1315f6214fa3c208debb89fd7576823e23ef7acc1b8a4fe8cd24cc",
+  "qa5c.js": "8336e322918c8834dbcb9c6584fe69dd15b948fcfc2eb5117791dbd65b56f492",
+  "qa5d.js": "49b9116748bc54a5c205a8f268e07f3abf0808a0110d371aa3fd3a33727d1ecb",
+  "qa5e-quota.js": "c0da12cb49f1db31b214d8215b093be5d14da812bfb019b30e964bbecdc2c3b9",
+  "qa5e.js": "c70d3d1d1c9e44a75c44e7e2d7f81dc6912e9c4a427f5deecf12c63ba9ba3211",
+  "qa5h.js": "0c9d90dd0298747bd160580623fc596f869338d9e6683f424edcac4a55b78d02",
+  "qa6a.js": "b32ee4f28b377406114f32e5c9b949db1a55005b089c453855179c5639b6fadf",
+  "qa6b.js": "cdd73349f68363f0ac2850e14038bf2c643e9c99915dcb8ca716a53ab1ab6d31",
+  "qa6c.js": "459850ff3bfe9d0e75bceffa18f3384295d218c6727456999b06146adab7d68b",
+  "qa7.js": "27ad786864eb283dc6ed02c48560647187af7aa7a431c0dcb2b334e8e11de5f6",
+  "run-all.js": "4c44087c91ba30be39fa6e5c088acc29bba26b43e075aafe593b8811179ab28d",
+  "run-plan.js": "3b347ed930e3cb85f9052f80f51e10c8d3b97a8e7a981be8bb3b3bbb8f4b6502",
+  "shots5b.js": "72bde348c81219d715bf9c9e8565e6b8e8036b156e8cd5d4352af4ee1cf10d4f"
+ },
+ "build": {
+  "map": "7d4858fa22419dede353efcc4084b1f276d14aaf0af8e9e073839d7d42576fee",
+  "bridge": "937542a728bdc279482bc4d6291aaa4a8f2378457f18357bffc6acad9988c34b",
+  "patch": "f9714fbb3c7526e6c4d0ea264876c0b19a60ad5929cdcf03a70bccd7c09a1c7e",
+  "candidates": "3bfdab2eb1d47902561639ca7b63f9127e44c42411b31219a3d9bc7f04505385",
+  "index": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+  "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683",
+  "prevBridge": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
+  "prevMap": "7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf",
+  "prev5eBridge": "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9",
+  "prev5fBridge": "1ea2c83626014f4582bd615d59deaa97f71570c429b011be97445cf71de6ad77",
+  "candidatesNy": "38bfc5c3db0f8ba8c62d1547c720d67c240ac4620734214c56fcb63a4396e381",
+  "tokyoRefMap": "b04b056a6d05f911fda8acac04984e04ac212e0c0c131fdac8fdc02ab8b7fc10",
+  "candidatesHk": "0ab112dfe8bd3d712e35949513910ea006a27786fe5bd11aeb201b87aaff5094",
+  "prev6aBridge": "6f7a1f6ab4d95d2b7fc24d5bc471f0bc7dc6530b876c522740e5ccc631f8340b",
+  "ref6aMap": "b00f78179081f2d9e967786ec9f979cc910889509282ce1bad370f49e478b1aa",
+  "candidatesLdn": "74e4026e237591a39189951dfbf21aff5fcd8d251eb5b9f6912334841937bfc6",
+  "prev6bBridge": "dea43d2341ac31f536e6f192c2f70d0da88dbe7c3e46bc5f96227b63f71109ac",
+  "ref6bMap": "37656bcc45c5b8348ae5efed4fb9281062c1e029fa52a3de7e0c83257b7837bd",
+  "candidatesChi": "c2ca9fbd16f94ce29080a0a3a1d3aafbed51c73969157d37f1816e8ebf210ca7",
+  "candidatesBue": "0ef1657409bbd67a65fa055a7736ac9ef3ecd87abd8258158697801336134cbc",
+  "candidatesSyd": "55683d315014aba28317eababffda2408d2fc1084726f98cfb19bc9250f64dc2",
+  "candidatesOsa": "ffa01f3fc436087d5dfba5fe4bca5c0b8d731e1733b6044a10ddcac1c90943a5",
+  "candidatesSpk": "84a746384e1043c308938b69a1ffebd39e97784aab4c5f372ee66ac4e1ef09e0",
+  "candidatesFra": "618fb228311844942ef8cae8a0fd919775995efc77075937c5d994cc6d315197",
+  "candidatesPar": "f8400ea909e1397663b387201d298c5ae02991d41bc86479fe2f96a3324e3b86",
+  "candidatesSel": "163082a471e0a489a5f242ff9d829b522a96fe989825b4327bce21eeaa691b38",
+  "candidatesSfo": "68a87bcd7beada952a73fb50df62c0b4ce20a15eb5811139c579fda895ecc546",
+  "candidatesDxb": "62c143f85dcc643ba64d893ee774fb4292153dc15d7c10db7e1ae36fa72acfe1",
+  "prevBatchBridge": "9c1ae8ab19173b8d6909ac65dd1878bf955118db1a3372620fe26a2a75b649c5",
+  "refPrevMap": "95ed7a5d2c8ca0251811752d1dcde72cd5e8702363312b3251a42c5965407d65"
+ },
+ "env": {
+  "node": "v22.23.5",
+  "platform": "linux 6.18.44-fc-v1252",
+  "cpus": 4,
+  "cpuModel": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "memMB": 16087,
+  "python": "Python 3.13.18",
+  "playwright": "1.63.0",
+  "chromium": "chromium-1243"
+ },
+ "commit": "6713349d215b5979ba74946c4f89b76210a7b299",
+ "dirty": 0,
+ "fixtures": {
+  "before": "66fd30c312dd51d94f75a555ca982b6f4e2a0164cf7a944e63e45ab4e863bb8a",
+  "after": "66fd30c312dd51d94f75a555ca982b6f4e2a0164cf7a944e63e45ab4e863bb8a"
+ },
+ "protectedAfter": {
+  "index": "6d7cb4064b664999f608248cbe9eeadcfc9618c777de5933865f3b8f42a39023",
+  "map": "7d4858fa22419dede353efcc4084b1f276d14aaf0af8e9e073839d7d42576fee",
+  "bridge": "937542a728bdc279482bc4d6291aaa4a8f2378457f18357bffc6acad9988c34b",
+  "rev85": "31de292d8fc14c87784cbccd96ccf2077e9f3374189cf657714dccb8d77a1683"
+ },
+ "startedAt": "2026-12-06T04:08:55.436Z",
+ "wallSeconds": 0.4,
+ "machineCpuS": 1.3,
+ "steps": {
+  "qa5e-alloc": {
+   "step": "qa5e-alloc",
+   "cmd": "qa5e.js alloc",
+   "jobs": 1,
+   "nice": 0,
+   "exit": 0,
+   "signal": null,
+   "startedAt": "2026-12-06T04:08:55.443Z",
+   "startS": 0,
+   "seconds": 0.4,
+   "machineCpuS": 1.3,
+   "treeCpuS": null,
+   "peakRssMB": null,
+   "peakProcs": null,
+   "reports": [
+    {
+     "file": "qa5e/qa5e-report-alloc.json",
+     "exists": true,
+     "sha256": "d57905fb5bd76445916e52eb051874d3a53cd5b4f6506ca5f806102b82ef72f2"
+    }
+   ]
+  }
+ }
+}
