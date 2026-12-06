@@ -1,6 +1,6 @@
 {
  "section": "all",
- "when": "2026-12-06T03:07:52.821Z",
+ "when": "2026-12-06T03:14:27.461Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "1a5b1440cc4fca0c3e65da42f510c9b97459b88c6a19190fc10f76f7ad051457",
  "rev85": "cd350819-rev85-attached.html",
@@ -982,6 +982,325 @@
     },
     "fullList": "qa5c report extra.g324b"
    }
+  },
+  {
+   "id": "G322",
+   "name": "長期（5 seed × 52/156/520 週・積極的な開発）：区画の二重使用なし・増分＝全体再計算・履歴 1,000 件以内・同期/保存の時間とセーブ容量を記録（ヘッドレス Chromium の参考値）",
+   "status": "成功",
+   "detail": {
+    "777": {
+     "last": {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 30,
+       "other-map-city": 38
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 927198,
+      "mapBytes": 43807,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 879,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 5920,
+       "drops": {
+        "age": 5920,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 5920,
+       "epoch": 1,
+       "rev": 6799,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.5,
+       "p95": 4.9
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     "saveMs": {
+      "p50": 15.7,
+      "p95": 34.6
+     }
+    },
+    "2468": {
+     "last": {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 31,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 961239,
+      "mapBytes": 41074,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 894,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 5610,
+       "drops": {
+        "age": 5610,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 5610,
+       "epoch": 1,
+       "rev": 6504,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.6,
+       "p95": 6.2
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     "saveMs": {
+      "p50": 18.5,
+      "p95": 37.5
+     }
+    },
+    "9001": {
+     "last": {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 27,
+       "other-map-city": 38
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 983030,
+      "mapBytes": 42105,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 716,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 6143,
+       "drops": {
+        "age": 6143,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 6143,
+       "epoch": 1,
+       "rev": 6859,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.5,
+       "p95": 6
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.9
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     "saveMs": {
+      "p50": 16.2,
+      "p95": 36.9
+     }
+    },
+    "12345": {
+     "last": {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 31,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 997597,
+      "mapBytes": 46480,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 894,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 6184,
+       "drops": {
+        "age": 6184,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 6184,
+       "epoch": 1,
+       "rev": 7078,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.5,
+       "p95": 4.9
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.6
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     "saveMs": {
+      "p50": 15.3,
+      "p95": 34.3
+     }
+    },
+    "31337": {
+     "last": {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 28,
+       "other-map-city": 38
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 977723,
+      "mapBytes": 40930,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 709,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 5599,
+       "drops": {
+        "age": 5599,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 5599,
+       "epoch": 1,
+       "rev": 6308,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.6,
+       "p95": 6.3
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.8
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     "saveMs": {
+      "p50": 19.3,
+      "p95": 43.8
+     }
+    }
+   }
+  },
+  {
+   "id": "G321",
+   "name": "系統の総合：同名・同シード／分岐／改名／書き出し→読み込み→再セーブ／旧版との互換（G309・G311・G310・G312・G317 の結果）",
+   "status": "成功",
+   "detail": [
+    [
+     "G309",
+     "成功"
+    ],
+    [
+     "G311",
+     "成功"
+    ],
+    [
+     "G310",
+     "成功"
+    ],
+    [
+     "G312",
+     "成功"
+    ],
+    [
+     "G317",
+     "成功"
+    ]
+   ]
   }
  ],
  "extra": {
@@ -21584,6 +21903,798 @@
       "why": "unplaced reason changed city-not-built -> other-map-city"
      }
     ]
+   }
+  },
+  "g322": {
+   "777": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyo": 6,
+      "placedTokyo": 6,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 27,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo1@tokyo.tama.p0273",
+       "site:Ltyo4@tokyo.tama.p0411"
+      ],
+      "saveBytes": 577945,
+      "mapBytes": 13975,
+      "historyLen": 0,
+      "tableEntries": 6,
+      "log": {
+       "size": 316,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 0,
+       "drops": {
+        "age": 0,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 0,
+       "epoch": 1,
+       "rev": 316,
+       "gen": 84,
+       "oldestWeek": 0
+      },
+      "syncMs": {
+       "p50": 1.2,
+       "p95": 3.8
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 156,
+      "tokyo": 14,
+      "placedTokyo": 14,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 28,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo12@tokyo.tama.p0272"
+      ],
+      "saveBytes": 789989,
+      "mapBytes": 19990,
+      "historyLen": 1,
+      "tableEntries": 15,
+      "log": {
+       "size": 746,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 817,
+       "drops": {
+        "age": 817,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 817,
+       "epoch": 1,
+       "rev": 1563,
+       "gen": 229,
+       "oldestWeek": 104
+      },
+      "syncMs": {
+       "p50": 1.2,
+       "p95": 4.6
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 30,
+       "other-map-city": 38
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 927198,
+      "mapBytes": 43807,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 879,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 5920,
+       "drops": {
+        "age": 5920,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 5920,
+       "epoch": 1,
+       "rev": 6799,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.5,
+       "p95": 4.9
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     }
+    ],
+    "saveMs": {
+     "p50": 15.7,
+     "p95": 34.6
+    },
+    "ms": 73464,
+    "errs": []
+   },
+   "2468": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyo": 6,
+      "placedTokyo": 6,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 27,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo1@tokyo.tama.p0273",
+       "site:Ltyo4@tokyo.tama.p0411"
+      ],
+      "saveBytes": 581254,
+      "mapBytes": 13308,
+      "historyLen": 0,
+      "tableEntries": 6,
+      "log": {
+       "size": 322,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 0,
+       "drops": {
+        "age": 0,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 0,
+       "epoch": 1,
+       "rev": 322,
+       "gen": 84,
+       "oldestWeek": 0
+      },
+      "syncMs": {
+       "p50": 1.1,
+       "p95": 4.1
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 156,
+      "tokyo": 14,
+      "placedTokyo": 14,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 28,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo12@tokyo.tama.p0272"
+      ],
+      "saveBytes": 880321,
+      "mapBytes": 19487,
+      "historyLen": 1,
+      "tableEntries": 15,
+      "log": {
+       "size": 644,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 740,
+       "drops": {
+        "age": 740,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 740,
+       "epoch": 1,
+       "rev": 1384,
+       "gen": 229,
+       "oldestWeek": 104
+      },
+      "syncMs": {
+       "p50": 1.2,
+       "p95": 5.7
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 31,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 961239,
+      "mapBytes": 41074,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 894,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 5610,
+       "drops": {
+        "age": 5610,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 5610,
+       "epoch": 1,
+       "rev": 6504,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.6,
+       "p95": 6.2
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     }
+    ],
+    "saveMs": {
+     "p50": 18.5,
+     "p95": 37.5
+    },
+    "ms": 81753,
+    "errs": []
+   },
+   "9001": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyo": 6,
+      "placedTokyo": 6,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 28,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo1@tokyo.tama.p0273",
+       "site:Ltyo4@tokyo.tama.p0411"
+      ],
+      "saveBytes": 558085,
+      "mapBytes": 14468,
+      "historyLen": 0,
+      "tableEntries": 6,
+      "log": {
+       "size": 397,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 0,
+       "drops": {
+        "age": 0,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 0,
+       "epoch": 1,
+       "rev": 397,
+       "gen": 84,
+       "oldestWeek": 0
+      },
+      "syncMs": {
+       "p50": 1.1,
+       "p95": 5.9
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 1.1
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 156,
+      "tokyo": 14,
+      "placedTokyo": 14,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 27,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo12@tokyo.tama.p0272"
+      ],
+      "saveBytes": 801811,
+      "mapBytes": 19987,
+      "historyLen": 1,
+      "tableEntries": 15,
+      "log": {
+       "size": 664,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 861,
+       "drops": {
+        "age": 861,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 861,
+       "epoch": 1,
+       "rev": 1525,
+       "gen": 229,
+       "oldestWeek": 104
+      },
+      "syncMs": {
+       "p50": 1.2,
+       "p95": 5.3
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.6
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 27,
+       "other-map-city": 38
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 983030,
+      "mapBytes": 42105,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 716,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 6143,
+       "drops": {
+        "age": 6143,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 6143,
+       "epoch": 1,
+       "rev": 6859,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.5,
+       "p95": 6
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.9
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     }
+    ],
+    "saveMs": {
+     "p50": 16.2,
+     "p95": 36.9
+    },
+    "ms": 77316,
+    "errs": []
+   },
+   "12345": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyo": 6,
+      "placedTokyo": 6,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 28,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo1@tokyo.tama.p0273",
+       "site:Ltyo4@tokyo.tama.p0411"
+      ],
+      "saveBytes": 575306,
+      "mapBytes": 14466,
+      "historyLen": 0,
+      "tableEntries": 6,
+      "log": {
+       "size": 384,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 0,
+       "drops": {
+        "age": 0,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 0,
+       "epoch": 1,
+       "rev": 384,
+       "gen": 84,
+       "oldestWeek": 0
+      },
+      "syncMs": {
+       "p50": 1.2,
+       "p95": 3.3
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.6
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 156,
+      "tokyo": 14,
+      "placedTokyo": 14,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 28,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo12@tokyo.tama.p0272"
+      ],
+      "saveBytes": 871944,
+      "mapBytes": 19739,
+      "historyLen": 1,
+      "tableEntries": 15,
+      "log": {
+       "size": 675,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 886,
+       "drops": {
+        "age": 886,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 886,
+       "epoch": 1,
+       "rev": 1561,
+       "gen": 229,
+       "oldestWeek": 104
+      },
+      "syncMs": {
+       "p50": 1.2,
+       "p95": 4.4
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.6
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 31,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 997597,
+      "mapBytes": 46480,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 894,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 6184,
+       "drops": {
+        "age": 6184,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 6184,
+       "epoch": 1,
+       "rev": 7078,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.5,
+       "p95": 4.9
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.6
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     }
+    ],
+    "saveMs": {
+     "p50": 15.3,
+     "p95": 34.3
+    },
+    "ms": 73267,
+    "errs": []
+   },
+   "31337": {
+    "rows": [
+     {
+      "week": 52,
+      "tokyo": 6,
+      "placedTokyo": 6,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 27,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo1@tokyo.tama.p0273",
+       "site:Ltyo4@tokyo.tama.p0411"
+      ],
+      "saveBytes": 563971,
+      "mapBytes": 13071,
+      "historyLen": 0,
+      "tableEntries": 6,
+      "log": {
+       "size": 296,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 0,
+       "drops": {
+        "age": 0,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 0,
+       "epoch": 1,
+       "rev": 296,
+       "gen": 84,
+       "oldestWeek": 0
+      },
+      "syncMs": {
+       "p50": 1.1,
+       "p95": 4.4
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 156,
+      "tokyo": 14,
+      "placedTokyo": 14,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 27,
+       "other-map-city": 37
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo12@tokyo.tama.p0272"
+      ],
+      "saveBytes": 845280,
+      "mapBytes": 19237,
+      "historyLen": 1,
+      "tableEntries": 15,
+      "log": {
+       "size": 643,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 714,
+       "drops": {
+        "age": 714,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 714,
+       "epoch": 1,
+       "rev": 1357,
+       "gen": 229,
+       "oldestWeek": 104
+      },
+      "syncMs": {
+       "p50": 1.2,
+       "p95": 4.7
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.7
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     },
+     {
+      "week": 520,
+      "tokyo": 28,
+      "placedTokyo": 28,
+      "placementRate": 1,
+      "unplacedTokyo": [],
+      "reasons": {
+       "city-not-built": 28,
+       "other-map-city": 38
+      },
+      "duplicates": 0,
+      "tier2": [
+       "site:Ltyo4@tokyo.tama.p0411",
+       "site:Ltyo10@tokyo.bay.p0039",
+       "site:Ltyo19@tokyo.bay.p0013",
+       "site:Ltyo22@chain:tokyo.tama.p0434+tokyo.tama.p0435+tokyo.tama.p0436+tokyo.tama.p0437+tokyo.tama.p0438+tokyo.tama.p0439",
+       "site:Ltyo42@tokyo.bay.p0035"
+      ],
+      "saveBytes": 977723,
+      "mapBytes": 40930,
+      "historyLen": 17,
+      "tableEntries": 45,
+      "log": {
+       "size": 709,
+       "max": 10000,
+       "weeks": 52,
+       "dropped": 5599,
+       "drops": {
+        "age": 5599,
+        "week": 0,
+        "op": 0,
+        "epoch": 0
+       },
+       "floor": 5599,
+       "epoch": 1,
+       "rev": 6308,
+       "gen": 747,
+       "oldestWeek": 468
+      },
+      "syncMs": {
+       "p50": 1.6,
+       "p95": 6.3
+      },
+      "persistMs": {
+       "p50": 0.3,
+       "p95": 0.8
+      },
+      "errors": 0,
+      "verify": true,
+      "mode": "new"
+     }
+    ],
+    "saveMs": {
+     "p50": 19.3,
+     "p95": 43.8
+    },
+    "ms": 84483,
+    "errs": []
    }
   }
  }

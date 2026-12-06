@@ -121,15 +121,15 @@ const P7 = {
       return { pass: twT >= 15 && tallTw > 3 * tallBk && hanok >= 150 && bkTop === 'hanok' && kapt >= 100 && twHanok < Math.max(1, twN * 0.05) && jp === 0 && namsan && gate && !!L.river,
         title: 'ソウルらしさ：汝矣島と江南は超高層の集まり（合わせて 15 以上、北村のどの建物の 3 倍より高い）、北村で一番多い型は韓屋（150 以上）、麻浦・江北・龍山・南の住宅地に団地の高層アパート（100 以上）、汝矣島と江南に韓屋は境の混ざりだけ（5% 未満）、日本の雑居ビル・コンビニなし、Nソウルタワーと光化門あり、川（漢江）あり（右側通行は S01）',
         data: { towers: twT, tallest: { towers: tallTw, bukchon: tallBk }, hanok, bukchonTop: bkTop, kapt, towerHanok: twHanok, towerBuildings: twN, japaneseTypes: jp, namsanTower: namsan, gwanghwamun: gate, river: L.river } }; } },
-  sfo: { map: 'sanfrancisco', name: 'サンフランシスコ', layout: 'sanfrancisco-L1.0', sites: SFO_SITES, types: ['victorian', 'stucco'], tier3: 46, drive: 'right',
+  sfo: { map: 'sanfrancisco', name: 'サンフランシスコ', layout: 'sanfrancisco-L1.0', sites: SFO_SITES, types: ['sfvictorian', 'stucco'], tier3: 46, drive: 'right',
     shots: { fidi: { tx: 620, tz: -320, span: 420 }, westadd: { tx: -450, tz: -100, span: 420, yaw: 3.3, pitch: 0.35 }, mission: { tx: 50, tz: 420, span: 420 } },
     look: L => { const d = n => L.byDist[n] || {}, sum = (ns, k) => ns.reduce((s, n) => s + (d(n)[k] || 0), 0), top = ns => { const t = {}; for (const n of ns) for (const [k, v] of Object.entries(d(n))) t[k] = (t[k] || 0) + v; return Object.entries(t).sort((a, b) => b[1] - a[1]); };
       const FD = 'フィナンシャル・ディストリクト', WA = 'ウェスタン・アディション・ヘイト', CT = 'チャイナタウン', SM = 'サウス・オブ・マーケット', SU = '西の住宅地（サンセット・リッチモンド）';
       const fdT = (d(FD).tower || 0) + (d(FD).slimtower || 0) + (d(FD).curved || 0) + (d(FD).twin || 0), tallFd = L.tall[FD] || 0, tallWa = L.tall[WA] || 0;
-      const vic = sum([WA], 'victorian'), waTop = (top([WA])[0] || [])[0], tl = sum([CT], 'tonglau'), ctTop = (top([CT])[0] || [])[0], ci = sum([SM], 'castiron'), st = sum([SU], 'stucco'), suTop = (top([SU])[0] || [])[0];
-      const fdRow = sum([FD], 'victorian') + sum([FD], 'stucco'), fdN = Object.values(d(FD)).reduce((a, b) => a + b, 0);
+      const vic = sum([WA], 'sfvictorian'), waTop = (top([WA])[0] || [])[0], tl = sum([CT], 'tonglau'), ctTop = (top([CT])[0] || [])[0], ci = sum([SM], 'castiron'), st = sum([SU], 'stucco'), suTop = (top([SU])[0] || [])[0];
+      const fdRow = sum([FD], 'sfvictorian') + sum([FD], 'stucco'), fdN = Object.values(d(FD)).reduce((a, b) => a + b, 0);
       const jp = Object.values(L.byDist).reduce((s, x) => s + (x.konbini || 0) + (x.zakkyo || 0), 0), lm = L.landmarks || [], pyr = lm.includes('transamerica'), ferry = lm.includes('ferryBuilding');
-      return { pass: fdT >= 10 && tallFd > 4 * tallWa && vic >= 300 && waTop === 'victorian' && tl >= 40 && ctTop === 'tonglau' && ci >= 60 && st >= 150 && suTop === 'stucco' && fdRow < Math.max(1, fdN * 0.05) && jp === 0 && pyr && ferry,
+      return { pass: fdT >= 10 && tallFd > 4 * tallWa && vic >= 300 && waTop === 'sfvictorian' && tl >= 40 && ctTop === 'tonglau' && ci >= 60 && st >= 150 && suTop === 'stucco' && fdRow < Math.max(1, fdN * 0.05) && jp === 0 && pyr && ferry,
         title: 'サンフランシスコらしさ：フィナンシャル・ディストリクトは超高層の集まり（10 以上、ウェスタン・アディションのどの建物の 4 倍より高い）、ウェスタン・アディションで一番多い型はヴィクトリアン様式の木造連棟住宅（300 以上）、チャイナタウンで一番多い型は店舗併用住宅（40 以上）、サウス・オブ・マーケットに倉庫を改装したロフト（60 以上）、西の住宅地で一番多い型は漆喰の連棟住宅（150 以上）、フィナンシャル・ディストリクトに連棟住宅は境の混ざりだけ（5% 未満）、日本の雑居ビル・コンビニなし、トランスアメリカ・ピラミッドとフェリー・ビルディングあり（川は計画の外：都心に川がないため。右側通行は S01）',
         data: { fidiTowers: fdT, tallest: { fidi: tallFd, westernAddition: tallWa }, victorian: vic, westernAdditionTop: waTop, tonglau: tl, chinatownTop: ctTop, castiron: ci, stucco: st, sunsetTop: suTop, fidiRowHouses: fdRow, fidiBuildings: fdN, japaneseTypes: jp, transamerica: pyr, ferryBuilding: ferry } }; } },
   dxb: { map: 'dubai', name: 'ドバイ', layout: 'dubai-L1.0', sites: DXB_SITES, types: ['windtower', 'gulfvilla'], tier3: 46, drive: 'right',

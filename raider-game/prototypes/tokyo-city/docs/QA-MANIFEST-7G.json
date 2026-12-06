@@ -1,6 +1,6 @@
 {
  "title": "Phase 7g QA manifest (docs/QA-MANIFEST-7F.json items + qa7 S01-S14)",
- "generatedAt": "2026-12-06T02:28:53.003Z",
+ "generatedAt": "2026-12-06T04:08:40.706Z",
  "generatedFrom": "docs/QA-MANIFEST-7F.json + tests/qa7.js (expectations written before the 7g regression)",
  "batch": "7g",
  "base": {
@@ -16,8 +16,8 @@
   }
  },
  "build": {
-  "map": "9a6f482f85f28ab5e99bd2b4afeba3d02405dc8019cbc193af47bd6d29940a57",
-  "bridge": "1a5b1440cc4fca0c3e65da42f510c9b97459b88c6a19190fc10f76f7ad051457",
+  "map": "7d4858fa22419dede353efcc4084b1f276d14aaf0af8e9e073839d7d42576fee",
+  "bridge": "937542a728bdc279482bc4d6291aaa4a8f2378457f18357bffc6acad9988c34b",
   "prevBridge": "1cae4735e6186cee50a5f99199895f34af36a4f2f2c479a0d293e37b9cc177b2",
   "prevMap": "7dd8911c03b3ab872e9d13f799d4a82ab981964b36e074735b3ec40fa372eecf",
   "prev5eBridge": "0589cedc01bcb19ee527b2fcf09bf86f6febaf8d0257d95359ff1234875ae0a9",

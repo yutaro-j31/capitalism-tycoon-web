@@ -2,7 +2,8 @@
    Regional asset kit: SAN FRANCISCO (Phase 7; used by San Francisco together with the USA kit). Original models built from the
    shared parts; no third-party artwork. Same LOD contract as the common kit: structure from c.R only, drawn in the same order in every
    LOD; per-window detail from c.Rd; small parts at near / mid LOD only.
-     victorian  a late-19th-century wooden row house (the Western Addition, the Haight, the Mission): two or three storeys on a narrow
+     (type names are prefixed sf-: the UK kit already owns 'victorian' for London's terraces; type names are global, docs/PHASE7.md §9)
+     sfvictorian  a late-19th-century wooden row house (the Western Addition, the Haight, the Mission): two or three storeys on a narrow
                 lot, a full-height bay window on the street front, a raised entry with steps, a false front or a steep gable over a
                 bracketed cornice, painted wood in light or strong colours (docs/PHASE7.md §2)
      stucco     a mid-20th-century row house of the western avenues (the Sunset, the Richmond): two storeys of stucco, a garage on
@@ -14,7 +15,7 @@
   const PAINT = ['#e9d8b4', '#c9d8d2', '#e8c9c0', '#d6d2e6', '#f0e2a8', '#b9cdb0', '#e4b9a0', '#cfd8e6', '#f2efe6'];
   const STUCCO = ['#efe8dc', '#e6dccb', '#dcd6cc', '#f2ead6', '#e2e4dc', '#eadbc8'];
 
-  T.victorian = function (g, c, b) {
+  T.sfvictorian = function (g, c, b) {
     const R = c.R, wall = V(CE.C(PAINT[Math.floor(R() * PAINT.length)]), c.R, 0.03), trim = CE.C(R() < 0.6 ? '#f4f1ea' : '#4c5a63');
     const n = R() < 0.45 ? 3 : 2, gable = R() < 0.4, bayLeft = R() < 0.5, fh = 3.3, base = 1.4;
     const glass = mul(A.col(c, 'glass'), 0.8), roofC = CE.C('#5a5652');
@@ -43,10 +44,10 @@
     return { h: top + 0.6 };
   };
 
-  A.REGIONAL = A.REGIONAL || {}; A.REGIONAL.sf = ['victorian', 'stucco'];
+  A.REGIONAL = A.REGIONAL || {}; A.REGIONAL.sf = ['sfvictorian', 'stucco'];
   CE.TYPE_EXTRA = CE.TYPE_EXTRA || {};
   Object.assign(CE.TYPE_EXTRA, {
-    victorian: { min: [5, 12], max: [22, 50], feature: 2.4, name: 'ヴィクトリアン様式の木造連棟住宅' },
+    sfvictorian: { min: [5, 12], max: [22, 50], feature: 2.4, name: 'ヴィクトリアン様式の木造連棟住宅' },
     stucco: { min: [6, 12], max: [22, 50], feature: 2.2, name: '漆喰の連棟住宅（西の住宅地）' },
   });
 })();

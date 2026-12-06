@@ -1,6 +1,6 @@
 {
  "section": "short",
- "when": "2026-12-06T03:06:13.521Z",
+ "when": "2026-12-06T03:13:19.213Z",
  "game": "atlas-rev85-bridge.html",
  "gameSha": "1a5b1440cc4fca0c3e65da42f510c9b97459b88c6a19190fc10f76f7ad051457",
  "mapSha": "9a6f482f85f28ab5e99bd2b4afeba3d02405dc8019cbc193af47bd6d29940a57",
@@ -121,6 +121,858 @@
      }
     },
     "differ": []
+   }
+  },
+  {
+   "id": "P12",
+   "name": "3 都市の比較（iPhone 390×844・iPad 820×1180・デスクトップ）：ロード・全景/中距離/最接近の三角形と描画呼び出し（デスクトップは E09 と同じ 30 万・50 万、タッチの画面は地図自身の LOD の上限〔LM.target＋8,000〕・最接近 50 万、描画呼び出し 225 以内）・メモリ・タッチのドラッグ／ピンチ／建物のタップで選択／閉じる、ページのエラー 0。数値は SwiftShader（実機の FPS・メモリではない）",
+   "status": "成功",
+   "detail": {
+    "bad": [],
+    "rows": {
+     "tokyo/iphone": {
+      "loadMs": 4557,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 207259,
+        "calls": 74
+       },
+       "mid": {
+        "tris": 199712,
+        "calls": 82
+       },
+       "max": {
+        "tris": 272006,
+        "calls": 58
+       }
+      },
+      "mem": {
+       "geometries": 193,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 236,
+       "dom": 484
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:tokyo.marunouchi.p0009:1",
+       "got": "tokyo.marunouchi.p0009",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "tokyo/ipad": {
+      "loadMs": 5790,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 223705,
+        "calls": 106
+       },
+       "mid": {
+        "tris": 436191,
+        "calls": 96
+       },
+       "max": {
+        "tris": 313164,
+        "calls": 59
+       }
+      },
+      "mem": {
+       "geometries": 211,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 206,
+       "dom": 484
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "ib",
+       "got": "tokyo.marunouchi.p0011",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "tokyo/desktop": {
+      "loadMs": 7121,
+      "city": "tokyo",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 282383,
+        "calls": 128
+       },
+       "mid": {
+        "tris": 289566,
+        "calls": 123
+       },
+       "max": {
+        "tris": 308894,
+        "calls": 70
+       }
+      },
+      "mem": {
+       "geometries": 301,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 214,
+       "dom": 484
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/iphone": {
+      "loadMs": 4428,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 107193,
+        "calls": 40
+       },
+       "mid": {
+        "tris": 103781,
+        "calls": 60
+       },
+       "max": {
+        "tris": 174134,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 135,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 201,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "news",
+       "got": "newyork.midtown.p0035",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/ipad": {
+      "loadMs": 5027,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 117857,
+        "calls": 68
+       },
+       "mid": {
+        "tris": 277855,
+        "calls": 66
+       },
+       "max": {
+        "tris": 175604,
+        "calls": 50
+       }
+      },
+      "mem": {
+       "geometries": 152,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 211,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:newyork.midtown.p0034:1",
+       "got": "newyork.midtown.p0034",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "newyork/desktop": {
+      "loadMs": 5501,
+      "city": "newyork",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 151411,
+        "calls": 82
+       },
+       "mid": {
+        "tris": 195691,
+        "calls": 85
+       },
+       "max": {
+        "tris": 209671,
+        "calls": 53
+       }
+      },
+      "mem": {
+       "geometries": 204,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 210,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "hongkong/iphone": {
+      "loadMs": 6434,
+      "city": "hongkong",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 134309,
+        "calls": 48
+       },
+       "mid": {
+        "tris": 109859,
+        "calls": 71
+       },
+       "max": {
+        "tris": 444631,
+        "calls": 45
+       }
+      },
+      "mem": {
+       "geometries": 152,
+       "textures": 3,
+       "programs": 14,
+       "heapMB": 407,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:hongkong.central.p0033:1",
+       "got": "hongkong.central.p0033",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "hongkong/ipad": {
+      "loadMs": 7082,
+      "city": "hongkong",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 150411,
+        "calls": 125
+       },
+       "mid": {
+        "tris": 228893,
+        "calls": 85
+       },
+       "max": {
+        "tris": 471101,
+        "calls": 48
+       }
+      },
+      "mem": {
+       "geometries": 244,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 403,
+       "dom": 403
+      },
+      "drag": true,
+      "pinch": true,
+      "tap": {
+       "want": "B:hongkong.central.p0033:1",
+       "got": "hongkong.central.p0033",
+       "open": true,
+       "panel": true
+      },
+      "closed": true,
+      "errs": [],
+      "lodCeiling": 478000
+     },
+     "hongkong/desktop": {
+      "loadMs": 9157,
+      "city": "hongkong",
+      "fatal": false,
+      "perf": {
+       "overview": {
+        "tris": 245023,
+        "calls": 94
+       },
+       "mid": {
+        "tris": 194155,
+        "calls": 99
+       },
+       "max": {
+        "tris": 395257,
+        "calls": 55
+       }
+      },
+      "mem": {
+       "geometries": 334,
+       "textures": 3,
+       "programs": 13,
+       "heapMB": 411,
+       "dom": 403
+      },
+      "errs": [],
+      "lodCeiling": 478000
+     }
+    },
+    "shots": "p12-{tokyo,newyork,hongkong}-{iphone,ipad,desktop}-{overview,mid,max,tap}.jpg, p13-hongkong-{island,kowloon,harbour}.jpg",
+    "note": "SwiftShader software rendering in a container; not device numbers"
+   }
+  },
+  {
+   "id": "P04",
+   "name": "3 都市の割り当て：各都市の用地はその都市の区画に、ほかの 2 都市の表では「別の地図都市」。増分＝全再計算（3 都市、表あり）。都市 ID の表は明示（tyo/nyc/hkg）",
+   "status": "成功",
+   "detail": {
+    "log": [
+     [
+      "hkg0",
+      true,
+      null
+     ],
+     [
+      "hkg1",
+      true,
+      null
+     ],
+     [
+      "nyc0",
+      true,
+      null
+     ],
+     [
+      "tyo0",
+      true,
+      null
+     ],
+     [
+      "weeks",
+      true,
+      null
+     ],
+     [
+      "start-hkg",
+      true,
+      null
+     ],
+     [
+      "start-nyc",
+      true,
+      null
+     ],
+     [
+      "weeks2",
+      true,
+      null
+     ]
+    ],
+    "devp": [
+     [
+      1,
+      "Lhkg0",
+      "hkg",
+      "build"
+     ],
+     [
+      2,
+      "Lhkg1",
+      "hkg",
+      "land"
+     ],
+     [
+      3,
+      "Lnyc0",
+      "nyc",
+      "build"
+     ],
+     [
+      4,
+      "Ltyo0",
+      "tyo",
+      "land"
+     ]
+    ],
+    "hkg": [
+     [
+      "site:Lhkg0",
+      "hongkong.kowloonbay.p0010",
+      "occupy"
+     ],
+     [
+      "site:Lhkg1",
+      "chain:hongkong.westkowloon.p0008+hongkong.westkowloon.p0007+hongkong.westkowloon.p0006",
+      "occupy"
+     ],
+     [
+      "site:Lhkg2",
+      "hongkong.estates.p0035",
+      "reserve"
+     ]
+    ],
+    "own": true,
+    "others": true,
+    "ids": true,
+    "cities": [
+     "nyc",
+     "hkg",
+     "lon",
+     "chi",
+     "bue",
+     "syd",
+     "osa",
+     "spk",
+     "fra",
+     "par",
+     "sel",
+     "sfo",
+     "dxb"
+    ],
+    "verify": [
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "osa": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "spk": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "fra": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "par": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sel": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sfo": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "dxb": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     },
+     {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "osa": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "spk": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "fra": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "par": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sel": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sfo": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "dxb": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    ],
+    "errs": [],
+    "note": "verify(true)（表なしの再計算）は E04 と同じく記録のみ"
+   }
+  },
+  {
+   "id": "P05",
+   "name": "セーブ／読み込み：S.map に 3 都市の表、読み込み後は 3 都市とも復元（表・配置が同一）",
+   "status": "成功",
+   "detail": {
+    "cities": {
+     "tyo": {
+      "layoutVersion": "tokyo-L4.0",
+      "candHash": "1d24053b9dba6aa2"
+     },
+     "nyc": {
+      "layoutVersion": "newyork-L1.0",
+      "candHash": "1594f54c8b930802"
+     },
+     "hkg": {
+      "layoutVersion": "hongkong-L1.0",
+      "candHash": "a5236111638f2748"
+     },
+     "lon": {
+      "layoutVersion": "london-L1.0",
+      "candHash": "0b4c55a90a03ec0c"
+     },
+     "chi": {
+      "layoutVersion": "chicago-L1.0",
+      "candHash": "3d01698475ad056d"
+     },
+     "bue": {
+      "layoutVersion": "buenosaires-L1.0",
+      "candHash": "e9bda7262ce360ed"
+     },
+     "syd": {
+      "layoutVersion": "sydney-L1.0",
+      "candHash": "377da1d161c9b3ed"
+     },
+     "osa": {
+      "layoutVersion": "osaka-L1.0",
+      "candHash": "d5d7b7db3af1ec73"
+     },
+     "spk": {
+      "layoutVersion": "sapporo-L1.0",
+      "candHash": "83a5b324d6635539"
+     },
+     "fra": {
+      "layoutVersion": "frankfurt-L1.0",
+      "candHash": "05c7b0cb4e7f2bf3"
+     },
+     "par": {
+      "layoutVersion": "paris-L1.0",
+      "candHash": "8451822906678c86"
+     },
+     "sel": {
+      "layoutVersion": "seoul-L1.0",
+      "candHash": "de98981475ae9c12"
+     },
+     "sfo": {
+      "layoutVersion": "sanfrancisco-L1.0",
+      "candHash": "ed427452076d2689"
+     },
+     "dxb": {
+      "layoutVersion": "dubai-L1.0",
+      "candHash": "f7ce39220d916cec"
+     }
+    },
+    "mode": "restored",
+    "modes": {
+     "nyc": "restored",
+     "hkg": "restored"
+    },
+    "bytes": 11695,
+    "hkgEntries": 3
+   }
+  },
+  {
+   "id": "P06",
+   "name": "6A のセーブ（東京と NY の表だけ）：香港は経済から作り直し（配置は同一）、東京と NY の表は変わらない、次のセーブで香港の表が書かれる",
+   "status": "成功",
+   "detail": {
+    "mode": "restored",
+    "hkgMode": "rebuilt-city",
+    "nycMode": "restored",
+    "placed": [
+     [
+      "site:Lhkg0",
+      "hongkong.kowloonbay.p0010",
+      "occupy"
+     ],
+     [
+      "site:Lhkg1",
+      "chain:hongkong.westkowloon.p0008+hongkong.westkowloon.p0007+hongkong.westkowloon.p0006",
+      "occupy"
+     ],
+     [
+      "site:Lhkg2",
+      "hongkong.estates.p0035",
+      "reserve"
+     ]
+    ],
+    "savedAgain": true
+   }
+  },
+  {
+   "id": "P09",
+   "name": "香港の表が壊れたセーブ：検査が都市名つきで拒否（hkg:…）、地図データは隔離・上書きしない、経済は読み込み済み",
+   "status": "成功",
+   "detail": {
+    "why": "hkg:duplicate-parcel:hongkong.kowloonbay.p0010",
+    "mode": "quarantined",
+    "reason": "hkg:duplicate-parcel:hongkong.kowloonbay.p0010",
+    "week": 7,
+    "kept": true
+   }
+  },
+  {
+   "id": "P07",
+   "name": "経済は原本 rev85 と同一（香港・NY・東京の用地取得と着工を含む同じ操作）",
+   "status": "成功",
+   "detail": {
+    "original": "488b51e3fce257f2",
+    "copy": "488b51e3fce257f2",
+    "originalCash": [
+     5724.574800872885,
+     0
+    ],
+    "errs": []
+   }
+  },
+  {
+   "id": "P10",
+   "name": "地図の都市切替（3 都市）：世界地図の入れる都市は東京・NY・香港を含み、どれも地図のある都市（6C からロンドンも）、東京→香港→NY→東京（iframe は常に 1 つ）。香港を表示中に NY と東京で取得して週を進めると、表示していない都市の表も更新され、NY に入ると新しい用地を含む本編の割り当てが出る",
+   "status": "成功",
+   "detail": {
+    "start": "tokyo",
+    "pins": [
+     "bue",
+     "chi",
+     "dxb",
+     "fra",
+     "hkg",
+     "lon",
+     "nyc",
+     "osa",
+     "par",
+     "sel",
+     "sfo",
+     "spk",
+     "syd",
+     "tyo"
+    ],
+    "hk": {
+     "placed": 3,
+     "coordinator": 3,
+     "title": "香港の地図（本編接続の試作）"
+    },
+    "hidden": {
+     "before": {
+      "nyc": "reserve",
+      "tyo": "reserve"
+     },
+     "after": {
+      "nyc": "occupy",
+      "tyo": "occupy"
+     },
+     "nycPlaced": 3,
+     "verify": {
+      "ok": true,
+      "same": true,
+      "placed": 3,
+      "cities": {
+       "nyc": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "hkg": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "lon": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "chi": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "bue": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "syd": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "osa": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "spk": {
+        "ok": true,
+        "same": true,
+        "placed": 2
+       },
+       "fra": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "par": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sel": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "sfo": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       },
+       "dxb": {
+        "ok": true,
+        "same": true,
+        "placed": 3
+       }
+      },
+      "allSame": true
+     }
+    },
+    "ny": {
+     "placed": 3,
+     "coordinator": 3,
+     "lnyc0": "occupy"
+    },
+    "tokyo": {
+     "placed": 3,
+     "coordinator": 3
+    },
+    "back": {
+     "city": "tyo",
+     "frames": 1
+    },
+    "errs": []
+   }
+  },
+  {
+   "id": "P11",
+   "name": "知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）",
+   "status": "成功",
+   "detail": {
+    "unk": [
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     },
+     {
+      "ok": false,
+      "error": "unknown-city"
+     }
+    ]
    }
   }
  ],
@@ -266,6 +1118,9 @@
      }
     }
    }
+  },
+  "p04": {
+   "econHash": "488b51e3fce257f2"
   }
  }
 }
