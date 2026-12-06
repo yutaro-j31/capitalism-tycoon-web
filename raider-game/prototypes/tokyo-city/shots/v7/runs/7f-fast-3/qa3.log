@@ -29,3 +29,7 @@ PASS nav[iphone] selected building stays visible above the bottom sheet {"buildi
 PASS nav[iphone] search → facility
 PASS nav[iphone] favourite listed in search
 PASS nav[iphone] notification → facility
+PASS nav[iphone] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":1118}
+PASS nav[iphone] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+PASS nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored
+PASS nav[iphone] no JS errors []

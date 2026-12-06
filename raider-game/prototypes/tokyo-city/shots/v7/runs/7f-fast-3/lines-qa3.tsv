@@ -29,3 +29,7 @@
 135.684	PASS nav[iphone] search → facility
 137.171	PASS nav[iphone] favourite listed in search
 138.503	PASS nav[iphone] notification → facility
+140.863	PASS nav[iphone] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":1118}
+141.164	PASS nav[iphone] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+144.333	PASS nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored
+144.333	PASS nav[iphone] no JS errors []
