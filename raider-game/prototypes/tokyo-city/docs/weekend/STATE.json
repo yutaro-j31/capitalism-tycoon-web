@@ -44,7 +44,7 @@
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line",
   "7f: qa5e-save F2-01/02/03/11 cannot arrange BUG-01 with 12 cities (window 171 < 300). The window = economy delta of one week − A's stub map (cities) − history − copy envelope; it shrinks with each city. Lowering the 300 margin would weaken the test and still fail at 14 cities."
  ],
- "updated_utc": "2026-12-06T02:50Z",
+ "updated_utc": "2026-12-06T02:55Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -664,6 +664,14 @@
    "qaMin": 3,
    "adminMin": 17,
    "result": "7f gate (verify + compare); 7g applied (map identical to the scratch trial build) and 7g-fast-1 started 02:29Z; 7f docs (PHASE7 §5/§7.7/§8/§9/§10, README, HANDOFF-7F)"
+  },
+  {
+   "start": "2026-12-06T02:50Z",
+   "end": "2026-12-06T02:55Z",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 5,
+   "result": "ZIP Phase7f-Paris-Seoul-20261206.zip (sha256 e17bf22f…8cd0; source 740efd9, docs at the 7f gate, builds ref7f map 95ed7a5d… / bridge 9c1ae8ab…) sent; no rev85 / instruction files inside"
   }
  ],
  "current": "7g-fast-1 running since 02:29Z (~05:00Z). No browsers / src / tests edits until it ends. Then 7g gate or partial; WEEKEND_FINAL_REPORT.md and independent ZIP before 06:00Z."

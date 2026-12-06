@@ -20,3 +20,29 @@ PASS nav[desktop] locked function via search shows the unlock condition (no bypa
 PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
 PASS nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored
 PASS nav[desktop] no JS errors []
+PASS nav[iphone] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] selected building stays visible above the bottom sheet {"buildingY":136,"sheetTop":283}
+PASS nav[iphone] search → facility
+PASS nav[iphone] favourite listed in search
+PASS nav[iphone] notification → facility
+PASS nav[iphone] locked function via search shows the unlock condition (no bypass) {"lockedRow":"🔒 買収（TOB）試作（モック接続）","ms":977}
+PASS nav[iphone] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
+PASS nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored
+PASS nav[iphone] no JS errors []
+PASS econ: acquisition (TOB) → owner group, logo becomes the group sign {"ok":true,"applied":2,"parent":"ent.player","logo":{"color":"#c9a227","mark":"キ","id":"ent.player"}}
+PASS econ: property purchase → owner changes {"ok":true,"owner":"ent.player"}
+PASS econ: failed purchase changes nothing (map and cash) {"ok":false,"error":"現金が足りません（必要 100000億円）","unchanged":true}
+PASS econ: duplicate events are applied once {"dup":{"reapplied":0},"dup2":[1,0]}
+PASS econ: store open / close {"store":{"ok":true,"fid":"store:0004","brand":{"brand":"キャピタリア・カフェ","color":"#1f7a5a","open":true,"facilityId":"store:0004"}},"close":{"ok":true,"open":false,"listed":0}}
+PASS econ: HQ relocation {"ok":true,"from":"tokyo.marunouchi.p0006","to":"tokyo.shinjuku.p0018"}
+PASS econ: construction → completion after 2 weeks (same parcel) {"ok":true,"during":"construction/construction","after":"null/tower/30","sameBuildingIdDuringAndAfter":true,"parcelKept":true,"owner":"ent.player"}
+PASS econ: sale → owner changes away from player {"ok":true,"owner":"ent.re.kyobashi"}
+PASS econ: state survives style / time / quality changes
+PASS econ: state survives city re-entry from the world map
+PASS econ: state survives WebGL context loss
+PASS test state isolated from normal play (separate storage key) "ok"
+PASS econ no JS errors []
