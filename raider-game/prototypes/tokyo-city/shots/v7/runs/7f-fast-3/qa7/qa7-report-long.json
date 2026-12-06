@@ -1,0 +1,4764 @@
+{
+ "section": "long",
+ "when": "2026-12-06T02:28:03.116Z",
+ "game": "atlas-rev85-bridge.html",
+ "gameSha": "9c1ae8ab19173b8d6909ac65dd1878bf955118db1a3372620fe26a2a75b649c5",
+ "mapSha": "95ed7a5d2c8ca0251811752d1dcde72cd5e8702363312b3251a42c5965407d65",
+ "results": [
+  {
+   "id": "S08",
+   "name": "長期（5 seed × 52/156/520 週、E04 と同じ操作を全 12 都市で）：各都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点）。区画の二重使用・予約リーク・別都市の区画・地図のエラー 0、増分＝表の写しからの全再計算（全都市）、履歴 1,000 件以内、セーブは地図ごと保存（退避なし）、経済は前の段階の隔離コピーと同一",
+   "status": "成功",
+   "detail": {
+    "worst": {
+     "tyo": 1,
+     "nyc": 1,
+     "hkg": 1,
+     "lon": 1,
+     "chi": 1,
+     "bue": 1,
+     "syd": 1,
+     "osa": 1,
+     "spk": 1,
+     "fra": 1,
+     "par": 1,
+     "sel": 1
+    },
+    "econSameAsBefore": true,
+    "bad": 0,
+    "maxSaveBytes": 1011925,
+    "evicted": 0,
+    "scratchSame": {
+     "true": 9,
+     "false": 6
+    },
+    "badRows": [],
+    "perSeed": {
+     "777": {
+      "ops": {
+       "buys": {
+        "tyo": 6,
+        "nyc": 6,
+        "hkg": 5,
+        "lon": 6,
+        "chi": 6,
+        "bue": 4,
+        "syd": 5,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       },
+       "starts": {
+        "tyo": 123,
+        "nyc": 123,
+        "hkg": 5,
+        "lon": 123,
+        "chi": 123,
+        "bue": 4,
+        "syd": 5,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       }
+      },
+      "sec": 484,
+      "saveMs": {
+       "p50": 14.7,
+       "p95": 29.3
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 619153,
+        "mapBytes": 34886,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 1,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 829989,
+        "mapBytes": 42051,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 3,
+           "placed": 3
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 954579,
+        "mapBytes": 46355,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5
+         },
+         "unplaced": [],
+         "hist": 2
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       }
+      ]
+     },
+     "2468": {
+      "ops": {
+       "buys": {
+        "tyo": 6,
+        "nyc": 6,
+        "hkg": 5,
+        "lon": 5,
+        "chi": 6,
+        "bue": 4,
+        "syd": 6,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       },
+       "starts": {
+        "tyo": 123,
+        "nyc": 123,
+        "hkg": 5,
+        "lon": 5,
+        "chi": 123,
+        "bue": 4,
+        "syd": 123,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       }
+      },
+      "sec": 465,
+      "saveMs": {
+       "p50": 14.1,
+       "p95": 19.9
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 623775,
+        "mapBytes": 34818,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 1,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 869912,
+        "mapBytes": 41285,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 980064,
+        "mapBytes": 44945,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5
+         },
+         "unplaced": [],
+         "hist": 2
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       }
+      ]
+     },
+     "9001": {
+      "ops": {
+       "buys": {
+        "tyo": 6,
+        "nyc": 6,
+        "hkg": 5,
+        "lon": 5,
+        "chi": 6,
+        "bue": 4,
+        "syd": 5,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       },
+       "starts": {
+        "tyo": 123,
+        "nyc": 123,
+        "hkg": 5,
+        "lon": 5,
+        "chi": 123,
+        "bue": 4,
+        "syd": 5,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       }
+      },
+      "sec": 410,
+      "saveMs": {
+       "p50": 14.3,
+       "p95": 24.6
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 597922,
+        "mapBytes": 35019,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 1,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 857089,
+        "mapBytes": 40933,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 988795,
+        "mapBytes": 44958,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 7,
+         "placed": 7,
+         "byZone": {
+          "res": {
+           "n": 3,
+           "placed": 3
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 6
+         },
+         "unplaced": [],
+         "hist": 1
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       }
+      ]
+     },
+     "12345": {
+      "ops": {
+       "buys": {
+        "tyo": 6,
+        "nyc": 6,
+        "hkg": 5,
+        "lon": 5,
+        "chi": 6,
+        "bue": 4,
+        "syd": 6,
+        "osa": 5,
+        "spk": 4,
+        "fra": 6,
+        "par": 5,
+        "sel": 5
+       },
+       "starts": {
+        "tyo": 123,
+        "nyc": 123,
+        "hkg": 5,
+        "lon": 5,
+        "chi": 123,
+        "bue": 4,
+        "syd": 123,
+        "osa": 5,
+        "spk": 4,
+        "fra": 123,
+        "par": 5,
+        "sel": 5
+       }
+      },
+      "sec": 534,
+      "saveMs": {
+       "p50": 14.2,
+       "p95": 20.1
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 616472,
+        "mapBytes": 35633,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 1,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 914884,
+        "mapBytes": 42289,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "ind": {
+           "n": 3,
+           "placed": 3
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 971423,
+        "mapBytes": 50233,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 10,
+         "placed": 10,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 3
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5
+         },
+         "unplaced": [],
+         "hist": 2
+        },
+        "fra": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "ind": {
+           "n": 3,
+           "placed": 3
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       }
+      ]
+     },
+     "31337": {
+      "ops": {
+       "buys": {
+        "tyo": 6,
+        "nyc": 6,
+        "hkg": 6,
+        "lon": 5,
+        "chi": 6,
+        "bue": 4,
+        "syd": 6,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       },
+       "starts": {
+        "tyo": 123,
+        "nyc": 123,
+        "hkg": 123,
+        "lon": 5,
+        "chi": 123,
+        "bue": 4,
+        "syd": 123,
+        "osa": 5,
+        "spk": 4,
+        "fra": 5,
+        "par": 5,
+        "sel": 5
+       }
+      },
+      "sec": 532,
+      "saveMs": {
+       "p50": 15.4,
+       "p95": 20.3
+      },
+      "jsErrors": [],
+      "rows": [
+       {
+        "week": 52,
+        "saveBytes": 605670,
+        "mapBytes": 34822,
+        "mapMode": "full",
+        "tyo": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 1,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3,
+          "3": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 2
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 4,
+         "placed": 4,
+         "byZone": {
+          "res": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 1,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 156,
+        "saveBytes": 883902,
+        "mapBytes": 41955,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 7,
+         "placed": 7,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 2,
+          "2": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       },
+       {
+        "week": 520,
+        "saveBytes": 1011925,
+        "mapBytes": 47775,
+        "mapMode": "full",
+        "tyo": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "nyc": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "hkg": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 2,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "lon": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "chi": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "com": {
+           "n": 3,
+           "placed": 3
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 5,
+          "3": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "bue": {
+         "n": 6,
+         "placed": 6,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 1,
+           "placed": 1
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 3,
+          "2": 3
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "syd": {
+         "n": 9,
+         "placed": 9,
+         "byZone": {
+          "res": {
+           "n": 5,
+           "placed": 5
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 5,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "osa": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 4,
+          "3": 4
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "spk": {
+         "n": 7,
+         "placed": 7,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 1,
+           "placed": 1
+          }
+         },
+         "tiers": {
+          "1": 1,
+          "2": 6
+         },
+         "unplaced": [],
+         "hist": 3
+        },
+        "fra": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 3,
+          "3": 5
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "par": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "ind": {
+           "n": 2,
+           "placed": 2
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "res": {
+           "n": 4,
+           "placed": 4
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        },
+        "sel": {
+         "n": 8,
+         "placed": 8,
+         "byZone": {
+          "res": {
+           "n": 4,
+           "placed": 4
+          },
+          "com": {
+           "n": 2,
+           "placed": 2
+          },
+          "ind": {
+           "n": 2,
+           "placed": 2
+          }
+         },
+         "tiers": {
+          "2": 2,
+          "3": 6
+         },
+         "unplaced": [],
+         "hist": 0
+        }
+       }
+      ]
+     }
+    },
+    "before": {
+     "777": [
+      [
+       52,
+       "b9715dc9c0a5c906"
+      ],
+      [
+       156,
+       "3e7bf466c7427a47"
+      ],
+      [
+       520,
+       "7bf9ec40d008070b"
+      ]
+     ],
+     "2468": [
+      [
+       52,
+       "964317dfec8ebf40"
+      ],
+      [
+       156,
+       "b74770edf213bed8"
+      ],
+      [
+       520,
+       "0bf422836f6de972"
+      ]
+     ],
+     "9001": [
+      [
+       52,
+       "a0e818e2a0665c4d"
+      ],
+      [
+       156,
+       "64c3af7d9ce685f0"
+      ],
+      [
+       520,
+       "ebafa94f19304342"
+      ]
+     ],
+     "12345": [
+      [
+       52,
+       "33baa6eea110ae5f"
+      ],
+      [
+       156,
+       "08a9504fbb8c30be"
+      ],
+      [
+       520,
+       "7b08fe5d41327a90"
+      ]
+     ],
+     "31337": [
+      [
+       52,
+       "9bd011833b53e82c"
+      ],
+      [
+       156,
+       "31f89c51d6ffb1c0"
+      ],
+      [
+       520,
+       "70b521858f3671b4"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "extra": {}
+}

@@ -1,0 +1,551 @@
+qa3 tests/nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored :: detail ×1  (absent) → (undefined)
+qa3 tests/nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored :: expected ×1  (absent) → (undefined)
+qa3 tests/nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored :: shots ×1  (absent) → (undefined)
+qa3 tests/nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored :: status ×1  (absent) → 成功
+qa3 tests/nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored :: steps ×1  (absent) → (undefined)
+qa3 tests/nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored :: title ×1  (absent) → nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored
+qa3 tests/nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored :: detail ×1  (undefined) → (absent)
+qa3 tests/nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored :: expected ×1  (undefined) → (absent)
+qa3 tests/nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored :: shots ×1  (undefined) → (absent)
+qa3 tests/nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored :: status ×1  成功 → (absent)
+qa3 tests/nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored :: steps ×1  (undefined) → (absent)
+qa3 tests/nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored :: title ×1  nav[desktop] world map → (Paris not built: stays) → Tokyo, camera restored → (absent)
+qa3 tests/nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored :: detail ×1  (absent) → (undefined)
+qa3 tests/nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored :: expected ×1  (absent) → (undefined)
+qa3 tests/nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored :: shots ×1  (absent) → (undefined)
+qa3 tests/nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored :: status ×1  (absent) → 成功
+qa3 tests/nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored :: steps ×1  (absent) → (undefined)
+qa3 tests/nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored :: title ×1  (absent) → nav[iphone] world map → (Lagos not built: stays) → Tokyo, camera restored
+qa3 tests/nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored :: detail ×1  (undefined) → (absent)
+qa3 tests/nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored :: expected ×1  (undefined) → (absent)
+qa3 tests/nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored :: shots ×1  (undefined) → (absent)
+qa3 tests/nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored :: status ×1  成功 → (absent)
+qa3 tests/nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored :: steps ×1  (undefined) → (absent)
+qa3 tests/nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored :: title ×1  nav[iphone] world map → (Paris not built: stays) → Tokyo, camera restored → (absent)
+qa5 tests/B0-15 :: * ×6  city-not-built → other-map-city
+qa5b extra/capacity :: city-not-built ×15  39 → 33
+qa5b extra/capacity :: other-map-city ×15  25 → 31
+qa5b extra/equiv-EQ1 :: * ×6  site:Lpar0:city-not-built → site:Lpar0:other-map-city
+qa5b extra/equiv-EQ2 :: * ×6  site:Lpar0:city-not-built → site:Lpar0:other-map-city
+qa5b tests/A01 :: mapSha256 ×1  b56dc4c9779518bc458a1a6f38996794e7ae2ab82f2efc4ef8ce2a8fdee703f8 → 95ed7a5d2c8ca0251811752d1dcde72cd5e8702363312b3251a42c5965407d65
+qa5b tests/A01 :: outSha256 ×1  443b999d51bbc398fdad836c9a351287c9ded536cd881775714fa442f5785bd0 → 9c1ae8ab19173b8d6909ac65dd1878bf955118db1a3372620fe26a2a75b649c5
+qa5b tests/A02 :: gameSha ×1  443b999d51bbc398 → 9c1ae8ab19173b8d
+qa5b tests/A02 :: mapSha ×1  b56dc4c9779518bc → 95ed7a5d2c8ca025
+qa5b tests/B202 :: ok ×2  (absent) → true
+qa5b tests/B202 :: placed ×2  (absent) → 3
+qa5b tests/B202 :: same ×2  (absent) → true
+qa5b tests/B205 :: ok ×2  (absent) → true
+qa5b tests/B205 :: placed ×2  (absent) → 3
+qa5b tests/B205 :: same ×2  (absent) → true
+qa5b tests/C01 :: city-not-built ×5  39 → 33
+qa5b tests/C01 :: other-map-city ×5  25 → 31
+qa5b tests/C02 :: * ×8  fra → par
+qa5b tests/C02 :: title ×1  地図未制作の都市（26都市中16）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る → 地図未制作の都市（26都市中14）でも経済操作は本編で成立し、地図では理由つきの未配置として一覧に残る
+qa5b tests/C02 :: unbuilt ×1  16 → 14
+qa5c extra/g313 :: evicted ×1  383388 → 383522
+qa5c extra/g313 :: full ×1  391183 → 392869
+qa5c extra/g313 :: noHist ×1  391097 → 392783
+qa5c extra/g322 :: city-not-built ×15  39 → 33
+qa5c extra/g322 :: mapBytes ×15  10454 → 12242
+qa5c extra/g322 :: other-map-city ×15  25 → 31
+qa5c extra/g322 :: saveBytes ×15  574424 → 576212
+qa5c extra/g324b :: * ×16  site:Lspk0 → site:Lpar0
+qa5c extra/g324b :: at ×1235  t1-hold-psell.json@w2 → t1-hold-psell.json@w0
+qa5c extra/g324b :: cand ×488  tokyo.tama.p0378 → (absent)
+qa5c extra/g324b :: differences ×1  1105 → 1339
+qa5c extra/g324b :: inBand ×472  true → (absent)
+qa5c extra/g324b :: key ×1316  site:Lspk0 → site:Lpar0
+qa5c extra/g324b :: ratio ×488  0.571 → (absent)
+qa5c extra/g324b :: tier ×240  3 → (absent)
+qa5c extra/g324b :: unplaced reason changed city-not-built -> other-map-city ×1  975 → 1209
+qa5c extra/g324b :: unplaced ×868  city-not-built → (absent)
+qa5c extra/g324b :: why ×455  in-band -> in-band (closer |ln ratio| or district rank among lots inside the ban → unplaced reason changed city-not-built -> other-map-city
+qa5c tests/G303 :: ok ×2  (absent) → true
+qa5c tests/G303 :: placed ×2  (absent) → 3
+qa5c tests/G303 :: same ×2  (absent) → true
+qa5c tests/G314 :: ok ×2  (absent) → true
+qa5c tests/G314 :: placed ×2  (absent) → 3
+qa5c tests/G314 :: same ×2  (absent) → true
+qa5c tests/G322 :: city-not-built ×5  43 → 36
+qa5c tests/G322 :: mapBytes ×5  35472 → 39804
+qa5c tests/G322 :: other-map-city ×5  25 → 32
+qa5c tests/G322 :: saveBytes ×5  918863 → 923195
+qa5c tests/G324b :: * ×16  site:Lspk0 → site:Lpar0
+qa5c tests/G324b :: differences ×1  1105 → 1339
+qa5c tests/G324b :: unplaced reason changed city-not-built -> other-map-city ×1  975 → 1209
+qa5e extra/e06x :: bWeeks ×5  (absent) → 1
+qa5e extra/e06x :: body ×2  847167 → 849143
+qa5e extra/e06x :: bytes ×2  12743 → 14719
+qa5e extra/e06x :: cap ×3  849065 → 851041
+qa5e extra/e06x :: eco ×6  837294 → 837428
+qa5e extra/e06x :: full ×5  849023 → 850999
+qa5e extra/e06x :: len ×35  837287 → 837421
+qa5e extra/e06x :: lim ×5  837694 → 837828
+qa5e extra/e06x :: mapChars ×2  12742 → 14718
+qa5e extra/e06x :: next ×1  849023 → 850999
+qa5e extra/e06x :: used ×3  847210 → 849186
+qa5e extra/f2 :: bWeeks ×21  (absent) → 2
+qa5e extra/f2 :: bodyInStorage ×5  837287 → 837421
+qa5e extra/f2 :: cap ×5  863775 → 868668
+qa5e extra/f2 :: copyB ×5  13146 → 15123
+qa5e extra/f2 :: d ×4  1901 → 3648
+qa5e extra/f2 :: eco ×36  837294 → 837428
+qa5e extra/f2 :: exportWeek ×3  122 → 123
+qa5e extra/f2 :: full ×36  849023 → 850999
+qa5e extra/f2 :: fullB ×5  850923 → 854647
+qa5e extra/f2 :: hi ×5  13451 → 17041
+qa5e extra/f2 :: len ×126  837287 → 837421
+qa5e extra/f2 :: lim ×36  837694 → 837828
+qa5e extra/f2 :: lo ×4  13146 → 15123
+qa5e extra/f2 :: mapB ×5  12742 → 14719
+qa5e extra/f2 :: room ×5  13299 → 16082
+qa5e extra/f2 :: storedWeek ×1  122 → 123
+qa5e extra/f2 :: stubB ×5  839188 → 841069
+qa5e extra/f2 :: used ×5  850476 → 852586
+qa5e extra/f2 :: week ×5  122 → 123
+qa5e extra/long :: gameSha ×7  443b999d51bbc398fdad836c9a351287c9ded536cd881775714fa442f5785bd0 → 9c1ae8ab19173b8d6909ac65dd1878bf955118db1a3372620fe26a2a75b649c5
+qa5e extra/long :: mapBytes ×25  10454 → 12242
+qa5e extra/long :: saveBytes ×25  574424 → 576212
+qa5e tests/E06a :: bWeeks ×1  (absent) → 1
+qa5e tests/E06a :: eco ×1  837294 → 837428
+qa5e tests/E06a :: full ×1  849023 → 850999
+qa5e tests/E06a :: len ×7  837287 → 837421
+qa5e tests/E06a :: lim ×1  837694 → 837828
+qa5e tests/E06b :: bWeeks ×3  (absent) → 1
+qa5e tests/E06b :: eco ×3  837294 → 837428
+qa5e tests/E06b :: full ×3  849023 → 850999
+qa5e tests/E06b :: len ×21  837287 → 837421
+qa5e tests/E06b :: lim ×3  837694 → 837828
+qa5e tests/E06c :: bWeeks ×1  (absent) → 1
+qa5e tests/E06c :: eco ×1  837294 → 837428
+qa5e tests/E06c :: full ×1  849023 → 850999
+qa5e tests/E06c :: len ×7  837287 → 837421
+qa5e tests/E06c :: lim ×1  837694 → 837828
+qa5e tests/E06e :: bytes ×1  12743 → 14719
+qa5e tests/E06g :: body ×2  847167 → 849143
+qa5e tests/E06g :: cap ×3  849065 → 851041
+qa5e tests/E06g :: eco ×1  839179 → 839313
+qa5e tests/E06g :: mapChars ×2  12742 → 14718
+qa5e tests/E06g :: next ×1  849023 → 850999
+qa5e tests/E06g :: used ×3  847210 → 849186
+qa5e tests/E06h :: bytes ×1  12743 → 14719
+qa5e tests/E09 :: tris ×1  289876 → 289666
+qa5e tests/F2-01 :: bWeeks ×1  (absent) → 2
+qa5e tests/F2-01 :: bodyInStorage ×1  837287 → 837421
+qa5e tests/F2-01 :: cap ×1  863775 → 868668
+qa5e tests/F2-01 :: copyB ×1  13146 → 15123
+qa5e tests/F2-01 :: d ×1  1901 → 3648
+qa5e tests/F2-01 :: eco ×1  837294 → 837428
+qa5e tests/F2-01 :: exportWeek ×1  122 → 123
+qa5e tests/F2-01 :: full ×1  849023 → 850999
+qa5e tests/F2-01 :: fullB ×1  850923 → 854647
+qa5e tests/F2-01 :: hi ×1  13451 → 17041
+qa5e tests/F2-01 :: len ×5  837287 → 837421
+qa5e tests/F2-01 :: lim ×1  837694 → 837828
+qa5e tests/F2-01 :: lo ×1  13146 → 15123
+qa5e tests/F2-01 :: mapB ×1  12742 → 14719
+qa5e tests/F2-01 :: room ×1  13299 → 16082
+qa5e tests/F2-01 :: storedWeek ×1  122 → 123
+qa5e tests/F2-01 :: stubB ×1  839188 → 841069
+qa5e tests/F2-01 :: used ×1  850476 → 852586
+qa5e tests/F2-01 :: week ×2  122 → 123
+qa5e tests/F2-02 :: bWeeks ×1  (absent) → 2
+qa5e tests/F2-02 :: bodyInStorage ×1  837287 → 837421
+qa5e tests/F2-02 :: cap ×1  863775 → 868668
+qa5e tests/F2-02 :: copyB ×1  13146 → 15123
+qa5e tests/F2-02 :: d ×1  1901 → 3648
+qa5e tests/F2-02 :: eco ×1  837294 → 837428
+qa5e tests/F2-02 :: exportWeek ×1  122 → 123
+qa5e tests/F2-02 :: full ×1  849023 → 850999
+qa5e tests/F2-02 :: fullB ×1  850923 → 854647
+qa5e tests/F2-02 :: hi ×1  13451 → 17041
+qa5e tests/F2-02 :: len ×7  837287 → 837421
+qa5e tests/F2-02 :: lim ×1  837694 → 837828
+qa5e tests/F2-02 :: lo ×1  13146 → 15123
+qa5e tests/F2-02 :: mapB ×1  12742 → 14719
+qa5e tests/F2-02 :: room ×1  13299 → 16082
+qa5e tests/F2-02 :: stubB ×1  839188 → 841069
+qa5e tests/F2-02 :: used ×1  850476 → 852586
+qa5e tests/F2-02 :: week ×1  122 → 123
+qa5e tests/F2-03 :: bWeeks ×2  (absent) → 2
+qa5e tests/F2-03 :: bodyInStorage ×1  837287 → 837421
+qa5e tests/F2-03 :: cap ×1  863775 → 868668
+qa5e tests/F2-03 :: copyB ×1  13146 → 15123
+qa5e tests/F2-03 :: d ×1  1901 → 3648
+qa5e tests/F2-03 :: eco ×3  837294 → 837428
+qa5e tests/F2-03 :: exportWeek ×1  122 → 123
+qa5e tests/F2-03 :: full ×3  849023 → 850999
+qa5e tests/F2-03 :: fullB ×1  850923 → 854647
+qa5e tests/F2-03 :: hi ×1  13451 → 17041
+qa5e tests/F2-03 :: len ×4  837287 → 837421
+qa5e tests/F2-03 :: lim ×3  837694 → 837828
+qa5e tests/F2-03 :: lo ×1  13146 → 15123
+qa5e tests/F2-03 :: mapB ×1  12742 → 14719
+qa5e tests/F2-03 :: room ×1  13299 → 16082
+qa5e tests/F2-03 :: stubB ×1  839188 → 841069
+qa5e tests/F2-03 :: used ×1  850476 → 852586
+qa5e tests/F2-03 :: week ×1  122 → 123
+qa5e tests/F2-04 :: bWeeks ×1  (absent) → 1
+qa5e tests/F2-04 :: eco ×2  837294 → 837428
+qa5e tests/F2-04 :: full ×2  849023 → 850999
+qa5e tests/F2-04 :: len ×7  837287 → 837421
+qa5e tests/F2-04 :: lim ×2  837694 → 837828
+qa5e tests/F2-05 :: bWeeks ×1  (absent) → 1
+qa5e tests/F2-05 :: eco ×2  837294 → 837428
+qa5e tests/F2-05 :: full ×2  849023 → 850999
+qa5e tests/F2-05 :: len ×7  837287 → 837421
+qa5e tests/F2-05 :: lim ×2  837694 → 837828
+qa5e tests/F2-06 :: bWeeks ×4  (absent) → 1
+qa5e tests/F2-06 :: eco ×8  837294 → 837428
+qa5e tests/F2-06 :: full ×8  849023 → 850999
+qa5e tests/F2-06 :: len ×28  837287 → 837421
+qa5e tests/F2-06 :: lim ×8  837694 → 837828
+qa5e tests/F2-07 :: bWeeks ×4  (absent) → 1
+qa5e tests/F2-07 :: eco ×8  837294 → 837428
+qa5e tests/F2-07 :: full ×8  849023 → 850999
+qa5e tests/F2-07 :: len ×23  837287 → 837421
+qa5e tests/F2-07 :: lim ×8  837694 → 837828
+qa5e tests/F2-08 :: bWeeks ×5  (absent) → 1
+qa5e tests/F2-08 :: eco ×7  837294 → 837428
+qa5e tests/F2-08 :: full ×7  849023 → 850999
+qa5e tests/F2-08 :: len ×35  837287 → 837421
+qa5e tests/F2-08 :: lim ×7  837694 → 837828
+qa5e tests/F2-09 :: bWeeks ×2  (absent) → 1
+qa5e tests/F2-09 :: bodyInStorage ×1  837287 → 837421
+qa5e tests/F2-09 :: cap ×1  858000 → 861098
+qa5e tests/F2-09 :: copyB ×1  13146 → 15122
+qa5e tests/F2-09 :: eco ×3  837294 → 837428
+qa5e tests/F2-09 :: full ×3  849023 → 850999
+qa5e tests/F2-09 :: fullB ×1  850923 → 852899
+qa5e tests/F2-09 :: hi ×1  13146 → 15122
+qa5e tests/F2-09 :: len ×10  837287 → 837421
+qa5e tests/F2-09 :: lim ×3  837694 → 837828
+qa5e tests/F2-09 :: mapB ×1  12742 → 14718
+qa5e tests/F2-09 :: room ×1  7524 → 8512
+qa5e tests/F2-09 :: stubB ×1  839188 → 839322
+qa5e tests/F2-09 :: used ×1  850476 → 852586
+qa5e tests/F2-10 :: bodyInStorage ×1  837287 → 837421
+qa5e tests/F2-10 :: cap ×1  1701109 → 1706136
+qa5e tests/F2-10 :: copyB ×1  13146 → 15123
+qa5e tests/F2-10 :: d ×1  1901 → 3648
+qa5e tests/F2-10 :: eco ×1  839195 → 839329
+qa5e tests/F2-10 :: full ×1  850923 → 852899
+qa5e tests/F2-10 :: fullB ×1  850923 → 854647
+qa5e tests/F2-10 :: hi ×1  13451 → 17041
+qa5e tests/F2-10 :: lim ×1  839595 → 839729
+qa5e tests/F2-10 :: lo ×1  13146 → 15123
+qa5e tests/F2-10 :: mapB ×1  12742 → 14719
+qa5e tests/F2-10 :: room ×1  13299 → 16082
+qa5e tests/F2-10 :: stubB ×1  839188 → 841069
+qa5e tests/F2-10 :: used ×1  1687810 → 1690054
+qa5e tests/F2-10 :: week ×1  123 → 124
+qa5e tests/F2-11 :: bWeeks ×7  (absent) → 2
+qa5e tests/F2-11 :: memoryWeek ×2  122 → 123
+qa5e tests/F2-11 :: week ×2  122 → 123
+qa5h extra/h01 :: * ×18  city-not-built → other-map-city
+qa5h extra/h01 :: ok ×6  (absent) → true
+qa5h extra/h01 :: placed ×6  (absent) → 3
+qa5h extra/h01 :: same ×6  (absent) → true
+qa5h extra/h02 :: ok ×2  (absent) → true
+qa5h extra/h02 :: placed ×2  (absent) → 3
+qa5h extra/h02 :: same ×2  (absent) → true
+qa5h extra/h05 :: * ×30  city-not-built → other-map-city
+qa5h tests/H02 :: ok ×2  (absent) → true
+qa5h tests/H02 :: placed ×2  (absent) → 3
+qa5h tests/H02 :: same ×2  (absent) → true
+qa6a tests/N04 :: ok ×4  (absent) → true
+qa6a tests/N04 :: placed ×4  (absent) → 3
+qa6a tests/N04 :: same ×4  (absent) → true
+qa6a tests/N05 :: bytes ×1  8189 → 9801
+qa6a tests/N05 :: candHash ×2  (absent) → 8451822906678c86
+qa6a tests/N05 :: layoutVersion ×2  (absent) → paris-L1.0
+qa6a tests/N08 :: mapBytes ×15  12602 → 14604
+qa6a tests/N08 :: p50 ×5  16.3 → 15.3
+qa6a tests/N08 :: p95 ×5  35.8 → 33.9
+qa6a tests/N08 :: saveBytes ×15  578505 → 580507
+qa6a tests/N08 :: sec ×5  110 → 104
+qa6a tests/N12 :: calls ×1  54 → 53
+qa6a tests/N12 :: heapMB ×5  221 → 220
+qa6a tests/N12 :: loadMs ×6  5256 → 5033
+qa6a tests/N12 :: tris ×4  199712 → 199652
+qa6b tests/P04 :: * ×2  (absent) → par
+qa6b tests/P04 :: ok ×4  (absent) → true
+qa6b tests/P04 :: placed ×4  (absent) → 3
+qa6b tests/P04 :: same ×4  (absent) → true
+qa6b tests/P05 :: bytes ×1  8458 → 10104
+qa6b tests/P05 :: candHash ×2  (absent) → 8451822906678c86
+qa6b tests/P05 :: layoutVersion ×2  (absent) → paris-L1.0
+qa6b tests/P08 :: mapBytes ×15  14788 → 17006
+qa6b tests/P08 :: maxSaveBytes ×1  999768 → 1003976
+qa6b tests/P08 :: p50 ×5  16.3 → 15.8
+qa6b tests/P08 :: p95 ×4  38.2 → 37.6
+qa6b tests/P08 :: saveBytes ×15  582837 → 585055
+qa6b tests/P08 :: sec ×5  138 → 137
+qa6b tests/P10 :: * ×5  spk → par
+qa6b tests/P10 :: ok ×2  (absent) → true
+qa6b tests/P10 :: placed ×2  (absent) → 3
+qa6b tests/P10 :: same ×2  (absent) → true
+qa6b tests/P11 :: title ×1  知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない） → 知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）
+qa6b tests/P12 :: calls ×3  57 → 58
+qa6b tests/P12 :: heapMB ×9  220 → 224
+qa6b tests/P12 :: loadMs ×9  5842 → 4526
+qa6b tests/P12 :: tris ×7  207269 → 207259
+qa6c tests/Q04 :: * ×2  (absent) → par
+qa6c tests/Q04 :: ok ×4  (absent) → true
+qa6c tests/Q04 :: placed ×4  (absent) → 3
+qa6c tests/Q04 :: same ×4  (absent) → true
+qa6c tests/Q05 :: bytes ×1  8724 → 10404
+qa6c tests/Q05 :: candHash ×2  (absent) → 8451822906678c86
+qa6c tests/Q05 :: layoutVersion ×2  (absent) → paris-L1.0
+qa6c tests/Q08 :: mapBytes ×15  17116 → 19550
+qa6c tests/Q08 :: maxSaveBytes ×1  1002655 → 1006283
+qa6c tests/Q08 :: p50 ×5  15.6 → 15.7
+qa6c tests/Q08 :: p95 ×5  36 → 36.2
+qa6c tests/Q08 :: saveBytes ×15  586651 → 589085
+qa6c tests/Q08 :: sec ×5  149 → 151
+qa6c tests/Q10 :: * ×5  spk → par
+qa6c tests/Q10 :: ok ×2  (absent) → true
+qa6c tests/Q10 :: placed ×2  (absent) → 3
+qa6c tests/Q10 :: same ×2  (absent) → true
+qa6c tests/Q11 :: title ×1  知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、パリはまだ地図がない） → 知らない都市・地図のない都市は開かない（切替・投影とも明示的に拒否、ラゴスはまだ地図がない）
+qa6c tests/Q12 :: calls ×2  57 → 58
+qa6c tests/Q12 :: heapMB ×10  235 → 224
+qa6c tests/Q12 :: loadMs ×12  5470 → 4579
+qa6c tests/Q12 :: tris ×9  199712 → 199652
+qa6c tests/Q14 :: * ×13  assets-frankfurt.js → assets-fr.js
+qa6c tests/Q14 :: n ×1  53 → 58
+qa7 extra/parWorld :: * ×2  (absent) → eiffelTower
+qa7 extra/parWorld :: 16 区・17 区 ×1  (absent) → 88
+qa7 extra/parWorld :: 7 区（エッフェル塔・アンヴァリッド） ×1  (absent) → 44
+qa7 extra/parWorld :: apartment ×8  (absent) → 448
+qa7 extra/parWorld :: bank ×2  (absent) → 11
+qa7 extra/parWorld :: buildings ×1  (absent) → 2de91cbaa1a16943 n=3153
+qa7 extra/parWorld :: busStops ×1  (absent) → f7838a9ef43ba395 n=21
+qa7 extra/parWorld :: cars ×1  (absent) → 517684db3ba7616a n=2998
+qa7 extra/parWorld :: commercial ×6  (absent) → 321
+qa7 extra/parWorld :: condo ×4  (absent) → 21
+qa7 extra/parWorld :: construction ×2  (absent) → 20
+qa7 extra/parWorld :: curved ×2  (absent) → 5
+qa7 extra/parWorld :: dept ×2  (absent) → 3
+qa7 extra/parWorld :: exchange ×2  (absent) → 1
+qa7 extra/parWorld :: factory ×2  (absent) → 1
+qa7 extra/parWorld :: haussmann ×10  (absent) → 1339
+qa7 extra/parWorld :: historic ×6  (absent) → 77
+qa7 extra/parWorld :: hotel ×4  (absent) → 9
+qa7 extra/parWorld :: house ×6  (absent) → 181
+qa7 extra/parWorld :: hq ×2  (absent) → 1
+qa7 extra/parWorld :: lamps ×1  (absent) → f4e38a7f14ed188f n=1516
+qa7 extra/parWorld :: landmarks ×1  (absent) → 16331025d9271136 n=2
+qa7 extra/parWorld :: lanes ×1  (absent) → 7ba710e53e870ad9 n=52
+qa7 extra/parWorld :: office ×7  (absent) → 164
+qa7 extra/parWorld :: parisold ×5  (absent) → 64
+qa7 extra/parWorld :: parking ×10  (absent) → 358
+qa7 extra/parWorld :: pts ×1  (absent) → 10
+qa7 extra/parWorld :: public ×3  (absent) → 2
+qa7 extra/parWorld :: restaurant ×6  (absent) → 74
+qa7 extra/parWorld :: school ×2  (absent) → 1
+qa7 extra/parWorld :: signals ×1  (absent) → 66cfbd9298291ac5 n=240
+qa7 extra/parWorld :: stats ×1  (absent) → 92530bf2778620b2
+qa7 extra/parWorld :: tower ×4  (absent) → 38
+qa7 extra/parWorld :: trees ×1  (absent) → 52e17d419c90048f n=6189
+qa7 extra/parWorld :: w ×1  (absent) → 80
+qa7 extra/parWorld :: yard ×2  (absent) → 14
+qa7 extra/parWorld :: オペラ・ルーヴル ×1  (absent) → 51
+qa7 extra/parWorld :: カルチェ・ラタン・サン・ジェルマン ×1  (absent) → 37
+qa7 extra/parWorld :: プレーヌ・サン・ドニ（北の工業） ×1  (absent) → 14
+qa7 extra/parWorld :: マレ ×1  (absent) → 33
+qa7 extra/parWorld :: ラ・デファンス ×1  (absent) → 241
+qa7 extra/parWorld :: 北の住宅地（9 区・10 区・18 区） ×1  (absent) → 37
+qa7 extra/parWorld :: 南の住宅地（13 区・14 区・15 区） ×1  (absent) → 169
+qa7 extra/parWorld :: 東の住宅地（11 区・12 区・20 区） ×1  (absent) → 36
+qa7 extra/s04 :: econHash ×1  c1778a255cf182f0 → d05d1585a9caf4f4
+qa7 extra/selWorld :: * ×2  (absent) → gwanghwamun
+qa7 extra/selWorld :: apartment ×6  (absent) → 582
+qa7 extra/selWorld :: bank ×3  (absent) → 6
+qa7 extra/selWorld :: buildings ×1  (absent) → 3b66d5dfa2826e73 n=2136
+qa7 extra/selWorld :: busStops ×1  (absent) → 7933a28575cac40b n=28
+qa7 extra/selWorld :: cars ×1  (absent) → 9caeeef69f82cb05 n=1592
+qa7 extra/selWorld :: commercial ×9  (absent) → 371
+qa7 extra/selWorld :: condo ×2  (absent) → 7
+qa7 extra/selWorld :: construction ×3  (absent) → 20
+qa7 extra/selWorld :: curved ×2  (absent) → 4
+qa7 extra/selWorld :: dept ×3  (absent) → 6
+qa7 extra/selWorld :: exchange ×2  (absent) → 1
+qa7 extra/selWorld :: factory ×2  (absent) → 1
+qa7 extra/selWorld :: hanok ×3  (absent) → 310
+qa7 extra/selWorld :: historic ×3  (absent) → 16
+qa7 extra/selWorld :: hotel ×6  (absent) → 11
+qa7 extra/selWorld :: house ×6  (absent) → 39
+qa7 extra/selWorld :: hq ×2  (absent) → 1
+qa7 extra/selWorld :: kapt ×7  (absent) → 159
+qa7 extra/selWorld :: lamps ×1  (absent) → 79fdea7aca3c769f n=1504
+qa7 extra/selWorld :: landmarks ×1  (absent) → f1d44304bb3cc77f n=2
+qa7 extra/selWorld :: lanes ×1  (absent) → 4d7430bbe8c8fcf2 n=64
+qa7 extra/selWorld :: office ×9  (absent) → 323
+qa7 extra/selWorld :: parking ×10  (absent) → 140
+qa7 extra/selWorld :: pts ×1  (absent) → 6
+qa7 extra/selWorld :: public ×3  (absent) → 4
+qa7 extra/selWorld :: restaurant ×7  (absent) → 78
+qa7 extra/selWorld :: school ×2  (absent) → 1
+qa7 extra/selWorld :: signals ×1  (absent) → dc2282b97e72cfcd n=528
+qa7 extra/selWorld :: stats ×1  (absent) → 7b3e89d47b9a1fa5
+qa7 extra/selWorld :: tower ×6  (absent) → 41
+qa7 extra/selWorld :: trees ×1  (absent) → 77b715c77607b59a n=6311
+qa7 extra/selWorld :: twin ×2  (absent) → 1
+qa7 extra/selWorld :: w ×1  (absent) → 110
+qa7 extra/selWorld :: yard ×2  (absent) → 14
+qa7 extra/selWorld :: 九老・衿川（南西の工業） ×1  (absent) → 14
+qa7 extra/selWorld :: 北村・城北 ×1  (absent) → 26
+qa7 extra/selWorld :: 南の住宅地（銅雀・瑞草） ×1  (absent) → 204
+qa7 extra/selWorld :: 明洞・中区 ×1  (absent) → 120
+qa7 extra/selWorld :: 汝矣島 ×1  (absent) → 241
+qa7 extra/selWorld :: 江北の住宅地 ×1  (absent) → 68
+qa7 extra/selWorld :: 江南 ×1  (absent) → 208
+qa7 extra/selWorld :: 鍾路・光化門 ×1  (absent) → 129
+qa7 extra/selWorld :: 麻浦・西大門 ×1  (absent) → 68
+qa7 extra/selWorld :: 龍山・南山のふもと ×1  (absent) → 97
+qa7 tests/S01 :: buildings ×2  (absent) → 3153
+qa7 tests/S01 :: check ×2  (absent) → []
+qa7 tests/S01 :: drive ×2  (absent) → right
+qa7 tests/S01 :: errs ×2  (absent) → []
+qa7 tests/S01 :: hanok ×1  (absent) → 310
+qa7 tests/S01 :: haussmann ×1  (absent) → 1339
+qa7 tests/S01 :: kapt ×1  (absent) → 159
+qa7 tests/S01 :: parisold ×1  (absent) → 64
+qa7 tests/S01 :: pass ×2  (absent) → true
+qa7 tests/S01 :: reserveErrors ×2  (absent) → []
+qa7 tests/S01 :: same ×2  (absent) → true
+qa7 tests/S01 :: tier3 ×2  (absent) → 46
+qa7 tests/S01 :: title ×1  Phase 7 の都市の地図（シカゴ・ブエノスアイレス・シドニー・大阪・札幌・フランクフルト）：プロファイル検査・予備区画（tier 3）がすべて置ける・2 回 → Phase 7 の都市の地図（シカゴ・ブエノスアイレス・シドニー・大阪・札幌・フランクフルト・パリ・ソウル）：プロファイル検査・予備区画（tier 3）がすべて
+qa7 tests/S01 :: warnings ×2  (absent) → []
+qa7 tests/S02 :: * ×5  (absent) → frankfurt
+qa7 tests/S02 :: buildings ×1  (absent) → 047bf259fa4e7bd0 n=2879
+qa7 tests/S02 :: busStops ×1  (absent) → eb9b9dea86022f41 n=20
+qa7 tests/S02 :: candsSame ×1  (absent) → true
+qa7 tests/S02 :: cars ×1  (absent) → beff82ba84ac3aaf n=1909
+qa7 tests/S02 :: diff ×1  (absent) → []
+qa7 tests/S02 :: errs ×1  (absent) → []
+qa7 tests/S02 :: lamps ×1  (absent) → 5ac0780c66f521f9 n=1605
+qa7 tests/S02 :: landmarks ×1  (absent) → 4d18c5519ad75907 n=2
+qa7 tests/S02 :: lanes ×1  (absent) → bbabe28b19e8563d n=44
+qa7 tests/S02 :: ref ×1  ref7d-map.html → ref7e-map.html
+qa7 tests/S02 :: refSha ×1  832d0e34f07123e982ae1ac25e03b4fce1077637177f9faa74a43c7f6e837dcc → b56dc4c9779518bc458a1a6f38996794e7ae2ab82f2efc4ef8ce2a8fdee703f8
+qa7 tests/S02 :: signals ×1  (absent) → a85fe301ca3aa577 n=432
+qa7 tests/S02 :: stats ×1  (absent) → 8715046d9666851f
+qa7 tests/S02 :: title ×1  既存の都市（9）の生成結果が前の段階と同一（全記録・候補） → 既存の都市（10）の生成結果が前の段階と同一（全記録・候補）
+qa7 tests/S02 :: trees ×1  (absent) → 93004de6fc218739 n=7098
+qa7 tests/S03 :: * ×14  (absent) → paris-L1.0
+qa7 tests/S03 :: pass ×2  (absent) → true
+qa7 tests/S04 :: * ×105  Lfra0 → Lpar0
+qa7 tests/S04 :: ok ×4  (absent) → true
+qa7 tests/S04 :: placed ×4  (absent) → 3
+qa7 tests/S04 :: same ×4  (absent) → true
+qa7 tests/S04 :: title ×1  10 都市の割り当て：各都市の用地はその都市の区画に、ほかの都市の表では「別の地図都市」。増分＝全再計算（全都市、表あり）。都市 ID の表は明示（tyo/ny → 12 都市の割り当て：各都市の用地はその都市の区画に、ほかの都市の表では「別の地図都市」。増分＝全再計算（全都市、表あり）。都市 ID の表は明示（tyo/ny
+qa7 tests/S05 :: bytes ×1  10507 → 13270
+qa7 tests/S05 :: candHash ×2  (absent) → 8451822906678c86
+qa7 tests/S05 :: fra ×1  3 → (absent)
+qa7 tests/S05 :: layoutVersion ×2  (absent) → paris-L1.0
+qa7 tests/S05 :: par ×2  (absent) → restored
+qa7 tests/S05 :: sel ×2  (absent) → restored
+qa7 tests/S05 :: title ×1  セーブ／読み込み：S.map に全都市（10）の表、読み込み後は全都市とも復元（表・配置が同一）、新しい都市の版が記録される → セーブ／読み込み：S.map に全都市（12）の表、読み込み後は全都市とも復元（表・配置が同一）、新しい都市の版が記録される
+qa7 tests/S06 :: * ×27  site:Lfra0 → (absent)
+qa7 tests/S06 :: fra ×1  rebuilt-city → restored
+qa7 tests/S06 :: par ×1  (absent) → rebuilt-city
+qa7 tests/S06 :: sel ×1  (absent) → rebuilt-city
+qa7 tests/S07 :: * ×1  5500.7385502686975 → 5052.716037448185
+qa7 tests/S07 :: copy ×1  c1778a255cf182f0 → d05d1585a9caf4f4
+qa7 tests/S07 :: original ×1  c1778a255cf182f0 → d05d1585a9caf4f4
+qa7 tests/S08 :: * ×123  4 → 3
+qa7 tests/S08 :: bue ×2  5 → 4
+qa7 tests/S08 :: chi ×5  6 → 123
+qa7 tests/S08 :: false ×1  7 → 6
+qa7 tests/S08 :: fra ×9  6 → 5
+qa7 tests/S08 :: hist ×37  2 → 0
+qa7 tests/S08 :: hkg ×9  6 → 5
+qa7 tests/S08 :: lon ×9  6 → 123
+qa7 tests/S08 :: mapBytes ×15  28814 → 34886
+qa7 tests/S08 :: maxSaveBytes ×1  1028413 → 1011925
+qa7 tests/S08 :: n ×209  9 → 8
+qa7 tests/S08 :: nyc ×5  6 → 123
+qa7 tests/S08 :: osa ×10  6 → 5
+qa7 tests/S08 :: p50 ×5  18.4 → 14.7
+qa7 tests/S08 :: p95 ×5  40 → 29.3
+qa7 tests/S08 :: par ×11  (absent) → 1
+qa7 tests/S08 :: placed ×209  9 → 8
+qa7 tests/S08 :: saveBytes ×15  608900 → 619153
+qa7 tests/S08 :: sec ×5  237 → 484
+qa7 tests/S08 :: sel ×11  (absent) → 1
+qa7 tests/S08 :: spk ×2  5 → 4
+qa7 tests/S08 :: syd ×7  6 → 5
+qa7 tests/S08 :: title ×1  長期（5 seed × 52/156/520 週、E04 と同じ操作を全 10 都市で）：各都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点 → 長期（5 seed × 52/156/520 週、E04 と同じ操作を全 12 都市で）：各都市の地図対応の現存案件の配置率 90% 以上（全 seed・全時点
+qa7 tests/S08 :: true ×1  8 → 9
+qa7 tests/S08 :: tyo ×5  6 → 123
+qa7 tests/S08 :: unplaced ×30  (absent) → []
+qa7 tests/S09 :: reason ×1  fra:duplicate-parcel:frankfurt.fraosthafen.r10 → par:duplicate-parcel:paris.parplaine.r10
+qa7 tests/S09 :: title ×1  フランクフルトの表が壊れたセーブ：検査が都市名つきで拒否（fra:…）、地図データは隔離・上書きしない、経済は読み込み済み → パリの表が壊れたセーブ：検査が都市名つきで拒否（par:…）、地図データは隔離・上書きしない、経済は読み込み済み
+qa7 tests/S09 :: why ×1  fra:duplicate-parcel:frankfurt.fraosthafen.r10 → par:duplicate-parcel:paris.parplaine.r10
+qa7 tests/S10 :: * ×5  spk → par
+qa7 tests/S10 :: city ×3  frankfurt → paris
+qa7 tests/S10 :: epoch ×2  (absent) → 1
+qa7 tests/S10 :: events ×2  (absent) → 0
+qa7 tests/S10 :: fra ×3  (absent) → reserve
+qa7 tests/S10 :: gap ×2  (absent) → null
+qa7 tests/S10 :: gen ×10  14 → 16
+qa7 tests/S10 :: inputHash ×10  1ae0e275333dfc7b → f1a48c74478fba33
+qa7 tests/S10 :: ok ×4  (absent) → true
+qa7 tests/S10 :: placed ×4  (absent) → 3
+qa7 tests/S10 :: rejected ×2  (absent) → []
+qa7 tests/S10 :: rev ×10  79 → 81
+qa7 tests/S10 :: same ×2  (absent) → true
+qa7 tests/S10 :: sel ×3  (absent) → reserve
+qa7 tests/S10 :: site ×2  (absent) → occupy
+qa7 tests/S10 :: title ×2  地図の都市切替（全 10 都市）：世界地図の入れる都市は地図のある都市ちょうど（tyo/nyc/hkg/lon/chi/bue/syd/osa/spk/fra） → 地図の都市切替（全 12 都市）：世界地図の入れる都市は地図のある都市ちょうど（tyo/nyc/hkg/lon/chi/bue/syd/osa/spk/fra/
+qa7 tests/S10 :: unplaced ×2  (absent) → 64
+qa7 tests/S10 :: week ×2  (absent) → 2
+qa7 tests/S12 :: calls ×18  (absent) → 67
+qa7 tests/S12 :: city ×6  (absent) → paris
+qa7 tests/S12 :: closed ×4  (absent) → true
+qa7 tests/S12 :: dom ×6  (absent) → 407
+qa7 tests/S12 :: drag ×4  (absent) → true
+qa7 tests/S12 :: errs ×6  (absent) → []
+qa7 tests/S12 :: fatal ×6  (absent) → false
+qa7 tests/S12 :: geometries ×6  (absent) → 193
+qa7 tests/S12 :: got ×4  (absent) → paris.paropera.p0190
+qa7 tests/S12 :: heapMB ×23  635 → 618
+qa7 tests/S12 :: loadMs ×24  7650 → 6124
+qa7 tests/S12 :: lodCeiling ×6  (absent) → 478000
+qa7 tests/S12 :: open ×4  (absent) → true
+qa7 tests/S12 :: panel ×4  (absent) → true
+qa7 tests/S12 :: pinch ×4  (absent) → true
+qa7 tests/S12 :: programs ×6  (absent) → 14
+qa7 tests/S12 :: textures ×6  (absent) → 3
+qa7 tests/S12 :: title ×1  Phase 7 の都市（シカゴ・ブエノスアイレス・シドニー・大阪・札幌・フランクフルト）の比較（iPhone 390×844・iPad 820×1180・デスク → Phase 7 の都市（シカゴ・ブエノスアイレス・シドニー・大阪・札幌・フランクフルト・パリ・ソウル）の比較（iPhone 390×844・iPad 820×1
+qa7 tests/S12 :: tris ×20  134655 → 134765
+qa7 tests/S12 :: want ×4  (absent) → B:paris.paropera.p0190:1
+qa7 tests/S13 :: * ×4  (absent) → haussmann
+qa7 tests/S13 :: bukchon ×1  (absent) → 26
+qa7 tests/S13 :: bukchonTop ×1  (absent) → hanok
+qa7 tests/S13 :: core ×1  (absent) → 51
+qa7 tests/S13 :: defense ×1  (absent) → 241
+qa7 tests/S13 :: defenseBuildings ×1  (absent) → 94
+qa7 tests/S13 :: defenseHaussmann ×1  (absent) → 1
+qa7 tests/S13 :: defenseTowers ×1  (absent) → 40
+qa7 tests/S13 :: eiffelTower ×1  (absent) → true
+qa7 tests/S13 :: gwanghwamun ×1  (absent) → true
+qa7 tests/S13 :: hanok ×1  (absent) → 279
+qa7 tests/S13 :: haussmann ×1  (absent) → 924
+qa7 tests/S13 :: japaneseTypes ×2  (absent) → 0
+qa7 tests/S13 :: kapt ×1  (absent) → 133
+qa7 tests/S13 :: namsanTower ×1  (absent) → true
+qa7 tests/S13 :: notreDame ×1  (absent) → true
+qa7 tests/S13 :: parisold ×1  (absent) → 56
+qa7 tests/S13 :: pts ×2  (absent) → 10
+qa7 tests/S13 :: title ×1  Phase 7 の都市らしさ（データで確認、正確な街区配置は主張しない：docs/PHASE7.md §2）：シカゴらしさ：内側の住宅地で一番多い型はグレースト → Phase 7 の都市らしさ（データで確認、正確な街区配置は主張しない：docs/PHASE7.md §2）：シカゴらしさ：内側の住宅地で一番多い型はグレースト
+qa7 tests/S13 :: towerBuildings ×1  (absent) → 290
+qa7 tests/S13 :: towerHanok ×1  (absent) → 0
+qa7 tests/S13 :: towers ×2  (absent) → 38
+qa7 tests/S13 :: w ×2  (absent) → 80
+qa7 tests/S14 :: * ×13  assets-frankfurt.js → assets-fr.js
+qa7 tests/S14 :: cams ×1  98 → 118
+qa7 tests/S14 :: districts ×1  107 → 127
+qa7 tests/S14 :: n ×1  53 → 58
