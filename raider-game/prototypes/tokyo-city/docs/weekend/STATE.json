@@ -6,15 +6,15 @@
  ],
  "writer": "session_012UeVMYhqnaFw2a5ugQ4hby (single cloud session; the scheduled task resumes this conversation)",
  "branch": "claude/new-session-l5qfhl",
- "status": "RUNNING",
+ "status": "weekend window ending: final state recorded",
  "phase": "7",
- "step": "7f gate passed; 7g-fast-1 NOT OK (type-name collision), fixed; 7g-fast-2 running",
+ "step": "final: Phase 7 PARTIAL (12 of 26 + SF/Dubai partial); Phase 8/9 not started",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
   "6B": "Claude 自律ゲート通過・Owner 未承認 (2026-12-04 20:14 UTC, shots/v6b/runs/fast-2)",
   "6C": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T00:38Z, shots/v6c/runs/fast-3)",
-  "7": "in progress (7a–7f passed: 12 of 26 cities; 7g SF + Dubai regression running)",
+  "7": "PARTIAL — 7a–7f passed (12 of 26 cities); 7g SF + Dubai partial; 12 cities not started",
   "8": "not started",
   "9": "not started",
   "7a": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T02:50Z, shots/v7/runs/7a-fast-1)",
@@ -22,7 +22,8 @@
   "7c": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T14:15Z, shots/v7/runs/7c-fast-2)",
   "7d": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T16:55Z, shots/v7/runs/7d-fast-1)",
   "7e": "Claude 自律ゲート通過・Owner 未承認 (2026-12-05T21:00Z, shots/v7/runs/7e-fast-2)",
-  "7f": "Claude 自律ゲート通過・Owner 未承認 (2026-12-06T02:30Z, shots/v7/runs/7f-fast-3: 300 tests 294/0/3/3, verify OK, 142.0 min)"
+  "7f": "Claude 自律ゲート通過・Owner 未承認 (2026-12-06T02:30Z, shots/v7/runs/7f-fast-3: 300 tests 294/0/3/3, verify OK, 142.0 min)",
+  "7g": "not passed — PARTIAL (SF + Dubai wired; 7g-fast-2 all steps OK except unfinished S08; stopped for the deadline)"
  },
  "qa_runs": {
   "base-serial-1": "complete 241/0/3/3, 6938 s",
@@ -39,14 +40,14 @@
   "v7/7f-fast-2": "NOT OK — stopped 2026-12-05T23:59Z during qa7-long: qa5e-save failed (F2-01/02/03/10/11: BUG-01 setup window 171 < 300 with 12 cities). Other steps exited 0 before the stop (qa7 13/13).",
   "v7/7f-fast-3": "COMPLETE REGRESSION OK — 2026-12-06T00:06Z–02:28Z, 142.0 min, 300 tests 294/0/3/3; qa-verify OK; compare 7e→7f 551 grouped diffs, all classified, no regressions",
   "v7/7g-fast-1": "NOT OK — stopped 2026-12-06T04:08Z: qa6c Q03/Q12/Q13/Q14 failed (assets-sf.js registered type 'victorian', already owned by the UK kit, so London's map changed); qa6a N12 newyork/ipad tap failed (to re-check in 7g-fast-2)",
-  "v7/7g-fast-2": "running (started 2026-12-06T04:09Z, plan fast, manifest 7G regenerated; expected end ~06:40Z, before the 07:00Z cutoff)"
+  "v7/7g-fast-2": "PARTIAL — stopped 2026-12-06T06:08Z before the 07:00Z cutoff: every step exit 0 except qa7-long (S08) unfinished (2 of 5 seeds done; ~85 min left). qa6c London fixed, qa6a N12 OK, qa7 13/13. Not a complete regression: no 7g gate."
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line",
   "7f: qa5e-save F2-01/02/03/11 cannot arrange BUG-01 with 12 cities (window 171 < 300). The window = economy delta of one week − A's stub map (cities) − history − copy envelope; it shrinks with each city. Lowering the 300 margin would weaken the test and still fail at 14 cities.",
   "7g: regional kit type names are global; SF's 'victorian' overwrote the UK kit's (London). qa6c Q14 caught it in the full regression; the scratch qa7 trial would not (it does not run qa6c). Renamed sfvictorian."
  ],
- "updated_utc": "2026-12-06T05:12Z",
+ "updated_utc": "2026-12-06T06:15Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -706,7 +707,15 @@
    "qaMin": 0,
    "adminMin": 2,
    "result": "independent ZIP Weekend-Final-20261206.zip (sha256 cdd2a1cf…435d; HEAD source, docs, current 7g build + last-passed-7f builds) sent; no rev85 / instruction files"
+  },
+  {
+   "start": "2026-12-06T06:07Z",
+   "end": "2026-12-06T06:15Z",
+   "implMin": 0,
+   "qaMin": 0,
+   "adminMin": 8,
+   "result": "hourly check OK (time, model, hashes). 7g-fast-2 stopped 06:08Z (S08 would end ~07:30Z, after the cutoff): partial. Final report §3a, STATE, HANDOFF written. Next hourly firing 07:07Z: disable the trigger, no GitHub."
   }
  ],
- "current": "7g-fast-2 running since 04:09Z (~06:40Z). Final report + independent ZIP prepared before 06:00Z with 7g as running; updated if 7g-fast-2 ends OK before 07:00Z."
+ "current": "Done for the weekend. At/after 07:00Z: no GitHub; disable trig_01HiYFLcAkWkiVuFJTjmZGFv."
 }

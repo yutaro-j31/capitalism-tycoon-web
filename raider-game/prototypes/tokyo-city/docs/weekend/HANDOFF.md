@@ -99,16 +99,15 @@ Owner の指示書 `Capital_Story_Claude_Weekend_Autonomous_Development_v3.md`�
   - 7f-fast-2：qa5e の BUG-01 の準備の幅が都市の増加で 300 文字を下回った → B を 2 週後に保存するようにした。
 - 26 都市中 12 都市が実装済み。
 
-### 次の作業（Phase 7g：サンフランシスコ＋ドバイ）— 2026-12-06 04:12 UTC 更新
+### 2026-12-06 06:15 UTC：週末の終わり（最終状態）
 
-- `7g-fast-1` は NOT OK で中断した。サンフランシスコの素材が型 `victorian` を登録し、ロンドン（UK の素材）の同名の型を上書きした。ロンドンの地図が変わり、qa6c Q03・Q12・Q13・Q14 が失敗した。qa6a N12 の newyork/ipad のタップも失敗しており、7g-fast-2 で再確認する。
-- 型名を `sfvictorian` に直した（コミット 6713349）。`7g-fast-2` を 04:09 UTC に開始し、約 06:40 に終わる見込み。
-- 終わったら次の 3 つを行う：
-  - `node tests/qa-verify.js shots/v7/runs/7g-fast-2 --manifest docs/QA-MANIFEST-7G.json`
-  - 7f との比較（`shots/v7/compare-7f-7g.txt`）
-  - OK ならゲート（PHASE7 §7.8・§8・§10、HANDOFF-7G）、WEEKEND_FINAL_REPORT §3a、ZIP。
-- 07:00 UTC までに終わらない、または NOT OK なら、サンフランシスコとドバイは「一部」とする。最後に通過した状態は 7f（12 都市）。
-- 06:00 UTC までに独立 ZIP（最終報告・STATE・HANDOFF・7f のビルド）を送る。07:00 に定期実行を OFF にする。
+- 7g（サンフランシスコ＋ドバイ）は**一部**。`7g-fast-2` は S08 以外の全段が成功した（ロンドンの型名の重なりは直った）。S08 は 07:00 の期限に間に合わないため、06:08 に止めた。ゲートは未通過。
+- 最後に完全回帰を通った状態は 7f（12 都市、`7f-fast-3`）。ブランチの HEAD は 7g の配線を含む。
+- 最終報告：`docs/weekend/WEEKEND_FINAL_REPORT.md`。独立 ZIP は送付済み（Weekend-Final-20261206.zip）。
+- 次にやること（Owner の判断の後）：
+  - 7g の完全回帰をやり直す（`node tests/run-all.js --run shots/v7/runs/7g-fast-3 --plan fast --manifest docs/QA-MANIFEST-7G.json`、約 2.5 時間）。
+  - 残り 12 都市。
+  - 実機での確認（特にパリのメモリ）。
 
 ### （参考）Phase 7a の作業手順
 
