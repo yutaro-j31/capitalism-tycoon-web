@@ -8,7 +8,7 @@
  "branch": "claude/new-session-l5qfhl",
  "status": "RUNNING",
  "phase": "7",
- "step": "7f (Paris + Seoul): applied; 7f-fast-1 NOT OK (qa3 probe city), fixed; regression 7f-fast-2 running",
+ "step": "7f: 7f-fast-1 NOT OK (probe city), 7f-fast-2 NOT OK (qa5e setup window); both fixed; 7f-fast-3 running",
  "gates": {
   "5F": "Claude 自律ゲート通過・Owner 未承認 (fast-final-3: 3165 s, 241/0/3/3, verify OK; 6 heap MB diffs explained)",
   "6A": "Claude 自律ゲート通過・Owner 未承認 (v6a/fast-2: 3920 s, 259 tests 253/0/3/3, verify OK)",
@@ -35,13 +35,14 @@
   "v7/7e-fast-1": "NOT OK: 300 tests, 292 pass, 2 fail (qa5b B101/B104 second map tap under load), 3 not run, 3 unconfirmed; 107.1 min. Fixed qa5b tapParcel selection wait (helper only).",
   "v7/7e-fast-2": "COMPLETE REGRESSION OK: 294 pass, 0 fail, 3 not run, 3 unconfirmed; 102.9 min; qa-verify OK; compare 7d->7e 437 diffs, 0 regressions.",
   "v7/7f-fast-1": "NOT OK — stopped 21:58Z: qa3 failed (the world-map probe for a city without a map still used Paris, which has a map since 7f). Fixed: probe is Lagos (qa3, qa6b P11, qa6c Q11; manifest renamedFrom)",
-  "v7/7f-fast-2": "running (started 2026-12-05T21:58Z, plan fast, manifest 7F regenerated with --probe-rename Paris:Lagos)"
+  "v7/7f-fast-2": "NOT OK — stopped 2026-12-05T23:59Z during qa7-long: qa5e-save failed (F2-01/02/03/10/11: BUG-01 setup window 171 < 300 with 12 cities). Other steps exited 0 before the stop (qa7 13/13).",
+  "v7/7f-fast-3": "running (started 2026-12-06T00:06Z, plan fast, manifest 7F with the qa5e setup change)"
  },
  "findings": [
   "F2-03 root cause: rev85 retries a failed save every 2 s; the test read the save result in a separate round-trip (docs/PHASE6A.md §6); fixed in the 6A test line",
   "7f: qa5e-save F2-01/02/03/11 cannot arrange BUG-01 with 12 cities (window 171 < 300). The window = economy delta of one week − A's stub map (cities) − history − copy envelope; it shrinks with each city. Lowering the 300 margin would weaken the test and still fail at 14 cities."
  ],
- "updated_utc": "2026-12-05T23:20Z",
+ "updated_utc": "2026-12-06T00:07Z",
  "runs": [
   {
    "kind": "manual+autonomous",
@@ -621,7 +622,15 @@
    "qaMin": 0,
    "adminMin": 12,
    "result": "SKIPPED_BUSY — hourly check OK (time, model, hashes). 7f-fast-2 running; qa5e-save exited 1: F2-01/02/03/11 setup \"window too small\" (origin-cap window 171 < 300 units; 7e 305). Cause: A's stored stub body carries map.cities, which grows ~67 units per city, so B's full body over A's shrinks toward the copy size. Test-setup limit, not a game regression; investigating a fix that keeps the 300-unit margin."
+  },
+  {
+   "start": "2026-12-05T23:59Z",
+   "end": "2026-12-06T00:06Z",
+   "implMin": 4,
+   "qaMin": 3,
+   "adminMin": 1,
+   "result": "qa5e BUG-01 scenarios: bWeeks 2 (window 1918), F2-11 week gap from the row; qa5e save alone 27/27; 7f-fast-3 started"
   }
  ],
- "current": "7f-fast-2 running since 21:58Z; do not run browsers or edit src/tests until it ends."
+ "current": "7f-fast-3 running since 00:06Z; no browsers / src / tests edits until it ends. Then 7f gate, then 7g (SF + Dubai: trial in scratch g7, apply7g.sh)."
 }
