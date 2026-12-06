@@ -46,3 +46,6 @@ PASS econ: state survives city re-entry from the world map
 PASS econ: state survives WebGL context loss
 PASS test state isolated from normal play (separate storage key) "ok"
 PASS econ no JS errors []
+PASS visual matrix rendered (A/B/C, day/dusk/night, overview/mid/max, 7 districts, 5 landmarks, edges) 29
+PASS budgets in every captured view (overview/mid ≤300k, all ≤500k, calls ≤150) []
+PASS vis no JS errors []
