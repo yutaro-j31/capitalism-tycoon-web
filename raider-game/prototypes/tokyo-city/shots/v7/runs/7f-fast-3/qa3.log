@@ -20,3 +20,12 @@ PASS nav[desktop] locked function via search shows the unlock condition (no bypa
 PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
 PASS nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored
 PASS nav[desktop] no JS errors []
+PASS nav[iphone] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"closed":true,"camRestored":true}
+PASS nav[iphone] selected building stays visible above the bottom sheet {"buildingY":136,"sheetTop":283}
+PASS nav[iphone] search → facility
+PASS nav[iphone] favourite listed in search
+PASS nav[iphone] notification → facility

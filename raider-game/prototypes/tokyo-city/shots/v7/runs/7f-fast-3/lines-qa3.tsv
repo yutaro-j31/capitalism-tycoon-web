@@ -20,3 +20,12 @@
 89.842	PASS nav[desktop] intent sent directly is refused by the economy gate "「大株主」の段階で解放（条件：初めて5%以上を保有、または純資産80億円）"
 95.816	PASS nav[desktop] world map → (Lagos not built: stays) → Tokyo, camera restored
 95.816	PASS nav[desktop] no JS errors []
+131.285	PASS nav[iphone] hq: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"経営（グループ）","backPanel":true,"sameSel":true,"closed":t
+131.285	PASS nav[iphone] exchange: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"株式取引","backPanel":true,"sameSel":true,"closed"
+131.285	PASS nav[iphone] bank: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"融資・借入","backPanel":true,"sameSel":true,"closed":tr
+131.285	PASS nav[iphone] company: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"企業詳細","backPanel":true,"sameSel":true,"closed":
+131.285	PASS nav[iphone] realestate: building→panel→function→back→close restores camera & selection {"panel":true,"fsOpen":"物件一覧","backPanel":true,"sameSel":true,"close
+133.315	PASS nav[iphone] selected building stays visible above the bottom sheet {"buildingY":136,"sheetTop":283}
+135.684	PASS nav[iphone] search → facility
+137.171	PASS nav[iphone] favourite listed in search
+138.503	PASS nav[iphone] notification → facility
